@@ -128,7 +128,8 @@ test('available lists only configured, ready providers', () => {
   })
 
   expect(router.available('extract')).toEqual(['groq'])
-  expect(router.available('verify')).toEqual(['groq'])
+  // Groq is the extractor. It must never verify its own work.
+  expect(router.available('verify')).toEqual([])
   expect(router.available('extract', ['groq'])).toEqual([])
 })
 

@@ -96,8 +96,11 @@ export function loadConfig(
   const resolve = (relative: string): string => path.resolve(root, relative)
   const routing: Record<AiTask, ProviderId[]> = {
     extract: ["groq", "gemini"],
-    "extract-long": ["gemini", "groq"],
-    verify: ["gemini", "groq"],
+    // Cloudflare is an independent vendor and a safer long-page fallback.
+    // Verification never includes Groq: it is the primary extractor and must
+    // not check its own work. See docs/research/2026-11-28-free-ai-provider-limits.md.
+    "extract-long": ["gemini", "cloudflare"],
+    verify: ["gemini", "cloudflare"],
     discover: ["groq", "gemini"],
   }
 
