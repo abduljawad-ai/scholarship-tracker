@@ -378,6 +378,17 @@ test('warns when the only configured provider extracted the page', async () => {
   expect(readProgram(f).cycles[0]!.verification.deadline).toBe('provisional')
 })
 
+test('reports the verifier reason when a fact stays provisional', async () => {
+  const f = fixture()
+  const fake = fakeRouter({ verify: 'provisional' })
+
+  const result = await run(f, { router: fake.router })
+
+  expect(result.summary.published).toEqual(['example-program'])
+  expect(result.report.warnings).toEqual(['example-program: not supported'])
+  expect(readProgram(f).cycles[0]!.verification.deadline).toBe('provisional')
+})
+
 test('a schema violation is repaired once and then published', async () => {
   const f = fixture()
   const store = createMemoryStore()
