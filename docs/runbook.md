@@ -232,6 +232,15 @@ publish data.
 3. Run the workflow once by hand and confirm it commits. Only then is the site
    allowed to leave demo mode.
 
+### Provider routing
+
+`extract` and `discover` use Groq then Gemini. `extract-long` and `verify` use
+Gemini then Cloudflare Workers AI. Groq is never a verifier, and the verifier
+excludes every provider that touched the extraction. With only Groq configured,
+no fact can be verified and the run says so in `### Warnings`. The ranked
+free-tier research behind this order is in
+`docs/research/2026-11-28-free-ai-provider-limits.md`.
+
 GitHub emails the repository owner when a scheduled workflow fails, so no extra
 alert service is needed.
 
