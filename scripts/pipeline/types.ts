@@ -271,6 +271,8 @@ export interface RunReport {
   unhealthy: string[]
   /** Monitor-only sources whose page changed; a human must review them. */
   review: { sourceId: string; url: string; reason: string }[]
+  /** Conditions that did not fail the run but weakened its result. */
+  warnings: string[]
   candidates: number
   checked: number
   sources: Record<string, { fetched: number; published: number; failed: number }>
@@ -295,6 +297,7 @@ export interface RunSummary {
   paused: string[]
   unhealthy: string[]
   review: string[]
+  warnings: string[]
   candidates: number
   checked: number
 }

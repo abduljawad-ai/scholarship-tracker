@@ -56,6 +56,9 @@ export function renderSummary(report: RunReport): string {
       ...report.review.map((item) => `- ${item.sourceId}: ${item.url} (${item.reason})`),
     )
   }
+  if (report.warnings.length > 0) {
+    lines.push("", "### Warnings", ...report.warnings.map((item) => `- ${item}`))
+  }
   if (report.unhealthy.length > 0) {
     lines.push(
       "",

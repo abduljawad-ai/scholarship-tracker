@@ -25,6 +25,7 @@ function report(): RunReport {
         reason: 'Official page changed; review the cycle and guide by hand',
       },
     ],
+    warnings: ['No independent verifier for chevening-pakistan.'],
     candidates: 2,
     checked: 3,
     sources: {
@@ -76,6 +77,8 @@ test('renderSummary reports counts and lists the outcomes', () => {
   expect(markdown).toContain('Candidates: 2')
   expect(markdown).toContain('- chevening-pakistan')
   expect(markdown).toContain('- fulbright::https://www.usefp.org/: HTTP 500')
+  expect(markdown).toContain('### Warnings')
+  expect(markdown).toContain('- No independent verifier for chevening-pakistan.')
   expect(markdown).toContain('### Unhealthy sources')
   expect(markdown).toContain('- daad')
   expect(markdown).toContain('Discovery: 2 fetched, 1 accepted (round-cap)')

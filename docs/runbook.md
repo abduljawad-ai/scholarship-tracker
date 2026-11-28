@@ -150,7 +150,7 @@ Expected results:
 ### Local check recorded on 2026-11-28
 
 - `npm run typecheck`: 0 errors, 0 warnings (99 files)
-- `npm test`: 26 files, 257 tests passed
+- `npm test`: 26 files, 258 tests passed
 - `npm run eval`: 4 golden fixtures passed
 - `npm run build`: 14 pages, sitemap created
 - `npm run test:e2e`: 85 passed, 1 skipped (the banner test skips when data is fresh)
@@ -274,6 +274,12 @@ text is resent because the model must copy quotes character for character.
 Verification excludes every provider that touched the extraction, including the
 repairer. If the repair used the only other provider, the fact stays provisional
 rather than letting an extractor verify its own work.
+
+When a page has a deadline or apply link but no independent provider can verify
+it, the run report adds a `warnings` entry and the job summary prints
+`### Warnings`. The run still publishes, because a provisional fact is allowed;
+the warning exists so a successful-looking run does not hide the missing
+verifier.
 
 ### Review queue
 
