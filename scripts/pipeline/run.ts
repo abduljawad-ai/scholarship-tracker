@@ -380,6 +380,8 @@ export async function runPipeline(options: RunOptions): Promise<RunResult> {
   const failed: { item: string; error: string }[] = []
   const unhealthy = new Set<string>()
   const review: RunReport["review"] = []
+  const warnings: string[] = []
+  const warningSet = new Set<string>()
   const sourceStats: RunReport["sources"] = {}
   let checked = 0
   let processed = 0
@@ -393,6 +395,12 @@ export async function runPipeline(options: RunOptions): Promise<RunResult> {
     // or a checkpoint would silently erase every AI call made since then.
     state = { ...next, providers: store.get().providers }
     store.set(state)
+  }
+
+  const addWarning = (message: string): void => {
+    if (warningSet.has(message)) return
+    warningSet.add(message)
+    warnings.push(message)
   }
 
   const statFor = (id: string): RunReport["sources"][string] => {
@@ -586,6 +594,20 @@ export async function runPipeline(options: RunOptions): Promise<RunResult> {
           continue
         }
 
+        const needsVerification = extraction.cycles.some(
+          (cycle) => cycle.dates.deadline !== null || cycle.apply.url !== null,
+        )
+        if (
+          needsVerification &&
+          router.available("verify", [...extractionProviders]).length === 0
+        ) {
+          addWarning(
+            `No independent verifier for ${source.programId}: ` +
+              `the extraction used ${[...extractionProviders].join(", ")}. ` +
+              "Deadlines and apply links stay provisional.",
+          )
+        }
+
         const verified = await verifyExtraction(
           router,
           source,
@@ -720,6 +742,7 @@ export async function runPipeline(options: RunOptions): Promise<RunResult> {
     paused,
     unhealthy: [...unhealthy],
     review,
+    warnings,
     candidates: discoveryResult?.accepted.length ?? 0,
     checked,
     sources: sourceStats,
@@ -739,6 +762,7 @@ export async function runPipeline(options: RunOptions): Promise<RunResult> {
       paused,
       unhealthy: [...unhealthy],
       review: review.map((item) => item.url),
+      warnings,
       candidates: discoveryResult?.accepted.length ?? 0,
       checked,
     },

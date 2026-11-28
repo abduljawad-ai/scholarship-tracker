@@ -359,6 +359,25 @@ test('a successful item publishes the program and goes live', async () => {
   expect(readRunStatus(f).mode).toBe('live')
 })
 
+test('warns when the only configured provider extracted the page', async () => {
+  const f = fixture()
+  const fake = fakeRouter()
+  const router: Router = {
+    ...fake.router,
+    available: (task, exclude = []) =>
+      task === 'verify' && exclude.includes('groq') ? [] : ['groq'],
+  }
+
+  const result = await run(f, { router })
+
+  expect(result.summary.published).toEqual(['example-program'])
+  expect(result.report.warnings).toEqual([
+    'No independent verifier for example-program: the extraction used groq. Deadlines and apply links stay provisional.',
+  ])
+  expect(result.summary.warnings).toEqual(result.report.warnings)
+  expect(readProgram(f).cycles[0]!.verification.deadline).toBe('provisional')
+})
+
 test('a schema violation is repaired once and then published', async () => {
   const f = fixture()
   const store = createMemoryStore()
