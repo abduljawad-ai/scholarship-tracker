@@ -20,6 +20,7 @@ import type {
   AiRequest,
   Extraction,
   PipelineConfig,
+  ProviderId,
   Router,
   SourceConfig,
 } from '../../scripts/pipeline/types'
@@ -172,7 +173,7 @@ function fixture(
     writeFileSync(path.join(dataDir, `${program.programId}.json`), JSON.stringify(program, null, 2))
   }
   writeFileSync(path.join(root, 'pipeline/sources.json'), JSON.stringify(sources, null, 2))
-  for (const prompt of ['extract.md', 'verify.md', 'discover.md', 'discover-gaps.md']) {
+  for (const prompt of ['extract.md', 'repair.md', 'verify.md', 'discover.md', 'discover-gaps.md']) {
     copyFileSync(path.resolve('pipeline/prompts', prompt), path.join(promptsDir, prompt))
   }
 
@@ -212,9 +213,15 @@ interface FakeRouter {
   complete: ReturnType<typeof vi.fn>
 }
 
+interface FakeExtractResponse {
+  text: string
+  providerId?: ProviderId
+}
+
 function fakeRouter(
   options: {
     extraction?: Extraction
+    extractResponses?: FakeExtractResponse[]
     fail?: Error
     verify?: 'verified' | 'provisional'
     discoveryPageUrl?: string
@@ -222,10 +229,17 @@ function fakeRouter(
 ): FakeRouter {
   const extraction = options.extraction ?? extractionFixture()
   const discoveryPageUrl = options.discoveryPageUrl ?? PAGE_URL
+  let extractIndex = 0
 
-  const complete = vi.fn(async (request: AiRequest) => {
+  const complete = vi.fn(async (request: AiRequest, _options?: { exclude?: ProviderId[] }) => {
     if (request.task === 'extract' || request.task === 'extract-long') {
       if (options.fail) throw options.fail
+      const queue = options.extractResponses
+      const queued = queue && queue.length > 0 ? queue[Math.min(extractIndex, queue.length - 1)] : undefined
+      extractIndex += 1
+      if (queued) {
+        return { text: queued.text, providerId: queued.providerId ?? 'groq', model: 'test-model' }
+      }
       return { text: JSON.stringify(extraction), providerId: 'groq', model: 'test-model' }
     }
 
@@ -343,6 +357,99 @@ test('a successful item publishes the program and goes live', async () => {
   expect(program.cycles[0]!.apply.url).toBe(APPLY_URL)
   expect(program.cycles[0]!.verification.applyUrl).toBe('verified')
   expect(readRunStatus(f).mode).toBe('live')
+})
+
+test('a schema violation is repaired once and then published', async () => {
+  const f = fixture()
+  const store = createMemoryStore()
+  const bad = { ...extractionFixture(), sourceUrl: PAGE_URL, evidence: [] }
+  const fake = fakeRouter({
+    extractResponses: [
+      { text: JSON.stringify(bad), providerId: 'groq' },
+      { text: JSON.stringify(extractionFixture()), providerId: 'gemini' },
+    ],
+  })
+
+  const result = await run(f, { store, router: fake.router })
+
+  expect(result.summary.status).toBe('complete')
+  expect(result.summary.published).toEqual(['example-program'])
+
+  const extractCalls = fake.complete.mock.calls.filter(
+    ([request]) => request.task === 'extract' || request.task === 'extract-long',
+  )
+  expect(extractCalls).toHaveLength(2)
+  const repairRequest = extractCalls[1]![0] as AiRequest
+  expect(repairRequest.user).toContain('unrecognized_keys')
+  expect(repairRequest.user).toContain('sourceUrl')
+
+  const verifyCalls = fake.complete.mock.calls.filter(([request]) => request.task === 'verify')
+  expect(verifyCalls.length).toBeGreaterThan(0)
+  expect(verifyCalls[0]![1]).toEqual({ exclude: ['groq', 'gemini'] })
+})
+
+test('a quote that is not verbatim is repaired once and then published', async () => {
+  const f = fixture()
+  const store = createMemoryStore()
+  const bad = extractionFixture()
+  bad.guide = { steps: [], documents: ['Application form'], tips: [], timeline: [] }
+  bad.cycles[0]!.evidence.push({
+    field: 'guide.documents',
+    quote: 'An application package includes: An application form, ...',
+    sourceUrl: PAGE_URL,
+  })
+
+  const good = extractionFixture()
+  good.guide = { steps: [], documents: ['Application form'], tips: [], timeline: [] }
+  good.cycles[0]!.evidence.push({
+    field: 'guide.documents',
+    quote: 'Applications open on 1 August 2027',
+    sourceUrl: PAGE_URL,
+  })
+
+  const fake = fakeRouter({
+    extractResponses: [
+      { text: JSON.stringify(bad), providerId: 'groq' },
+      { text: JSON.stringify(good), providerId: 'groq' },
+    ],
+  })
+
+  const result = await run(f, { store, router: fake.router })
+
+  expect(result.summary.published).toEqual(['example-program'])
+
+  const extractCalls = fake.complete.mock.calls.filter(
+    ([request]) => request.task === 'extract' || request.task === 'extract-long',
+  )
+  expect(extractCalls).toHaveLength(2)
+  const repairRequest = extractCalls[1]![0] as AiRequest
+  expect(repairRequest.user).toContain('not in the page text')
+  expect(repairRequest.user).toContain('...')
+})
+
+test('a failed repair leaves the item failed without looping', async () => {
+  const f = fixture()
+  const store = createMemoryStore()
+  const bad = extractionFixture()
+  bad.cycles[0]!.evidence = bad.cycles[0]!.evidence.filter((item) => item.field !== 'deadline')
+  const fake = fakeRouter({
+    extractResponses: [
+      { text: JSON.stringify(bad), providerId: 'groq' },
+      { text: JSON.stringify(bad), providerId: 'groq' },
+    ],
+  })
+
+  const result = await run(f, { store, router: fake.router })
+
+  expect(result.summary.published).toEqual([])
+  expect(result.summary.failed).toEqual([KEY])
+  expect(store.get().run?.items[KEY]?.state).toBe('failed')
+  expect(store.get().run?.items[KEY]?.lastError).toMatch(/still invalid after one repair/)
+
+  const extractCalls = fake.complete.mock.calls.filter(
+    ([request]) => request.task === 'extract' || request.task === 'extract-long',
+  )
+  expect(extractCalls).toHaveLength(2)
 })
 
 test('item checkpoints preserve per-key call records written by the router', async () => {
@@ -481,19 +588,38 @@ test('dryRun writes no program, state, or run-status', async () => {
   expect(existsSync(f.reportsDir)).toBe(false)
 })
 
+test('dryRun reports provider calls recorded in the shared store', async () => {
+  const f = fixture()
+  const store = createMemoryStore()
+  const fake = fakeRouter()
+  const complete = vi.fn(async (request: AiRequest) => {
+    const response = await fake.router.complete(request)
+    store.set(recordProviderCall(store.get(), 'groq', '2026-11-27', 'groq:1'))
+    return response
+  })
+
+  const result = await run(f, {
+    store,
+    router: { available: fake.router.available, complete },
+    dryRun: true,
+  })
+
+  expect(result.report.providers.groq?.calls).toBeGreaterThan(0)
+  expect(store.get().providers.groq?.callsByDay['2026-11-27']).toBeGreaterThan(0)
+})
+
 test('provider exhaustion pauses the run and the next run resumes', async () => {
   const f = fixture()
   const store = createMemoryStore()
 
-  const first = await run(f, {
-    store,
-    router: fakeRouter({ fail: new ProvidersExhaustedError('quota exhausted') }).router,
-  })
+  const exhausted = fakeRouter({ fail: new ProvidersExhaustedError('quota exhausted') })
+  const first = await run(f, { store, router: exhausted.router })
 
   expect(first.summary.status).toBe('paused')
   expect(store.get().run?.status).toBe('paused')
   expect(store.get().run?.items[KEY]?.state).toBe('pending')
   expect(readRunStatus(f).mode).toBe('sample')
+  expect(exhausted.complete).toHaveBeenCalledTimes(1)
 
   const second = await run(f, {
     store,

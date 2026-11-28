@@ -102,10 +102,11 @@ export async function verifyFact(
   router: Router,
   fact: VerifiableFact,
   snapshot: PageSnapshot,
-  primaryProviderId: ProviderId,
+  extractorProviders: ProviderId | ProviderId[],
   promptsDir: string,
   options: VerifyOptions = {},
 ): Promise<VerifyResult> {
+  const excluded = Array.isArray(extractorProviders) ? extractorProviders : [extractorProviders]
   if (!quoteAppearsIn(fact.quote, snapshot.text)) {
     return provisional("The extractor quote is not in the source text")
   }
@@ -135,14 +136,14 @@ export async function verifyFact(
     }
   }
 
-  if (router.available("verify", [primaryProviderId]).length === 0) {
+  if (router.available("verify", excluded).length === 0) {
     return provisional("No second provider is available to verify this fact")
   }
 
   let response
   try {
     response = await router.complete(buildVerifyRequest(fact, snapshot, promptsDir), {
-      exclude: [primaryProviderId],
+      exclude: excluded,
     })
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err)

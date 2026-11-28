@@ -5,6 +5,7 @@ import { expect, test } from 'vitest'
 import {
   ExtractionParseError,
   buildExtractRequest,
+  buildRepairRequest,
   extractScholarship,
   mergeExtractions,
   parseExtraction,
@@ -12,7 +13,7 @@ import {
   validateExtraction,
 } from '../../scripts/pipeline/extract'
 import { loadPrompt, renderPrompt } from '../../scripts/pipeline/prompts'
-import type { Extraction, PageSnapshot, SourceConfig } from '../../scripts/pipeline/types'
+import type { AiRequest, Extraction, PageSnapshot, SourceConfig } from '../../scripts/pipeline/types'
 
 const PAGE_URL = 'https://www.chevening.org/scholarships/'
 const PAGE_TEXT = [
@@ -136,6 +137,85 @@ test('buildExtractRequest switches exactly above 24,000 characters', () => {
   expect(buildExtractRequest(SOURCE, { ...SNAPSHOT, text: 'a'.repeat(24_001) }, PROMPTS_DIR).task).toBe(
     'extract-long',
   )
+})
+
+test('buildRepairRequest keeps the original prompt and adds the errors and previous answer', () => {
+  const base = buildExtractRequest(SOURCE, SNAPSHOT, PROMPTS_DIR)
+  const request = buildRepairRequest(
+    base,
+    '{"pageKind":"program"}',
+    ['unrecognized_keys: sourceUrl'],
+    PROMPTS_DIR,
+  )
+
+  expect(request.task).toBe(base.task)
+  expect(request.temperature).toBe(base.temperature)
+  expect(request.maxOutputTokens).toBe(base.maxOutputTokens)
+  expect(request.user).toContain(base.user)
+  expect(request.user).toContain('unrecognized_keys: sourceUrl')
+  expect(request.user).toContain('{"pageKind":"program"}')
+})
+
+test('extractScholarship repairs a schema violation once', async () => {
+  const bad = JSON.stringify({
+    pageKind: 'program',
+    sourceUrl: PAGE_URL,
+    evidence: [],
+    cycles: [],
+    guide: null,
+  })
+  const requests: AiRequest[] = []
+  const router = {
+    available: () => ['groq' as const],
+    complete: async (request: AiRequest) => {
+      requests.push(request)
+      return {
+        text: requests.length === 1 ? bad : JSON.stringify(validExtraction()),
+        providerId: requests.length === 1 ? ('groq' as const) : ('gemini' as const),
+        model: 'test-model',
+      }
+    },
+  }
+
+  const result = await extractScholarship({
+    source: SOURCE,
+    snapshot: SNAPSHOT,
+    promptsDir: PROMPTS_DIR,
+    router,
+  })
+
+  expect(requests).toHaveLength(2)
+  expect(requests[1]!.user).toContain('unrecognized_keys')
+  expect(result.extraction).toEqual(validExtraction())
+  expect(result.providerIds).toEqual(['groq', 'gemini'])
+})
+
+test('extractScholarship fails after one failed repair', async () => {
+  const bad = JSON.stringify({
+    pageKind: 'program',
+    sourceUrl: PAGE_URL,
+    evidence: [],
+    cycles: [],
+    guide: null,
+  })
+  let calls = 0
+  const router = {
+    available: () => ['groq' as const],
+    complete: async () => {
+      calls += 1
+      return { text: bad, providerId: 'groq' as const, model: 'test-model' }
+    },
+  }
+
+  await expect(
+    extractScholarship({
+      source: SOURCE,
+      snapshot: SNAPSHOT,
+      promptsDir: PROMPTS_DIR,
+      router,
+    }),
+  ).rejects.toThrow(/still invalid after one repair/)
+  expect(calls).toBe(2)
 })
 
 test('a valid extraction passes with no errors', () => {

@@ -7,7 +7,7 @@ import { todayInPakistan } from "../../src/lib/cycle-status"
 import { loadProgramsFrom } from "../../src/lib/data"
 import type { Program } from "../../src/lib/schema"
 import { isPlausibleDate, isPlausibleDeadline, quoteSupportsDate } from "./dates"
-import { extractScholarship, validateExtraction } from "./extract"
+import { extractScholarship, repairExtraction, validateExtraction } from "./extract"
 import { clearRobotsCache, fetchText, robotsAllows, type FetchLike } from "./fetch"
 import { mergeExtraction, setRunStatusLive, writeProgramFile } from "./publish"
 import { ProvidersExhaustedError } from "./router"
@@ -177,7 +177,7 @@ async function verifyExtraction(
   source: SourceConfig,
   snapshot: PageSnapshot,
   extraction: Extraction,
-  primaryProviderId: ProviderId,
+  extractorProviders: ProviderId[],
   config: PipelineConfig,
   today: string,
   fetchImpl: FetchLike,
@@ -218,7 +218,7 @@ async function verifyExtraction(
         router,
         fact,
         snapshot,
-        primaryProviderId,
+        extractorProviders,
         config.promptsDir,
         { today },
       )
@@ -255,7 +255,7 @@ async function verifyExtraction(
           sourceUrl: evidence.sourceUrl,
         },
         snapshot,
-        primaryProviderId,
+        extractorProviders,
         config.promptsDir,
         { officialHosts: source.officialHosts, fetchImpl },
       )
@@ -349,7 +349,10 @@ export async function runPipeline(options: RunOptions): Promise<RunResult> {
   const runId = startedAt.replace(/[:.]/g, "-")
 
   const baseStore = options.store ?? createFileStore(config.statePath)
-  const store = dryRun ? createMemoryStore(baseStore.get()) : baseStore
+  // A dry run may share the caller's memory store with the router so the
+  // report sees every call. A file store is always replaced: a dry run must
+  // never write state to disk.
+  const store = dryRun && baseStore.kind === "file" ? createMemoryStore(baseStore.get()) : baseStore
 
   clearRobotsCache()
 
@@ -540,21 +543,30 @@ export async function runPipeline(options: RunOptions): Promise<RunResult> {
         }
 
         let extraction: Extraction
-        let primaryProviderId: ProviderId
+        const extractionProviders = new Set<ProviderId>()
 
         try {
-          const { extraction: extracted, providerId } = await extractScholarship({
+          const extracted = await extractScholarship({
             source,
             snapshot,
             promptsDir: config.promptsDir,
             router,
           })
-          primaryProviderId = providerId
-          extraction = extracted
+          for (const providerId of extracted.providerIds) extractionProviders.add(providerId)
+          extraction = extracted.extraction
 
           const errors = validateExtraction(extraction, snapshot, source)
           if (errors.length > 0) {
-            throw new Error(errors.join("; "))
+            const repaired = await repairExtraction({
+              source,
+              snapshot,
+              promptsDir: config.promptsDir,
+              router,
+              previous: extraction,
+              errors,
+            })
+            for (const providerId of repaired.providerIds) extractionProviders.add(providerId)
+            extraction = repaired.extraction
           }
         } catch (err) {
           if (err instanceof ProvidersExhaustedError) throw err
@@ -579,7 +591,7 @@ export async function runPipeline(options: RunOptions): Promise<RunResult> {
           source,
           snapshot,
           extraction,
-          primaryProviderId,
+          [...extractionProviders],
           config,
           today,
           fetchImpl,
