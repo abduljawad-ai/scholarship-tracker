@@ -8,7 +8,13 @@ import { loadProgramsFrom } from "../../src/lib/data"
 import type { Program } from "../../src/lib/schema"
 import { isPlausibleDate, isPlausibleDeadline, quoteSupportsDate } from "./dates"
 import { extractScholarship, repairExtraction, validateExtraction } from "./extract"
-import { clearRobotsCache, fetchText, robotsAllows, type FetchLike } from "./fetch"
+import {
+  clearRobotsCache,
+  fetchText,
+  FetchError,
+  robotsAllows,
+  type FetchLike,
+} from "./fetch"
 import { mergeExtraction, setRunStatusLive, writeProgramFile } from "./publish"
 import { ProvidersExhaustedError } from "./router"
 import { runDiscovery, type DiscoveryResult } from "./discover"
@@ -491,6 +497,12 @@ export async function runPipeline(options: RunOptions): Promise<RunResult> {
           })
         } catch (err) {
           const message = err instanceof Error ? err.message : String(err)
+          if (err instanceof FetchError && err.status === 403) {
+            addWarning(
+              `${source.sourceId}: HTTP 403. The site may block cloud IPs; ` +
+                "the source will retry after its cooldown.",
+            )
+          }
           commit(recordSourceFailure(state, source.sourceId, startedAt))
           commit(markItemFailed(state, key, message, startedAt, config.maxAttempts, false))
           failed.push({ item: key, error: message })

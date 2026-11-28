@@ -150,7 +150,7 @@ Expected results:
 ### Local check recorded on 2026-11-28
 
 - `npm run typecheck`: 0 errors, 0 warnings (99 files)
-- `npm test`: 26 files, 259 tests passed
+- `npm test`: 26 files, 260 tests passed
 - `npm run eval`: 4 golden fixtures passed
 - `npm run build`: 14 pages, sitemap created
 - `npm run test:e2e`: 85 passed, 1 skipped (the banner test skips when data is fresh)
@@ -287,6 +287,11 @@ actual reason, for example:
 The run still publishes, because a provisional fact is allowed; the warning
 exists so a successful-looking run does not hide the missing or broken
 verifier.
+
+An HTTP 403 is reported as a possible cloud-IP block. The source backs off and
+retries; five consecutive source failures retire it. Before resetting a retired
+source, confirm the page is reachable from a normal network, then clear its
+health entry in `pipeline/state.json`.
 
 ### Review queue
 

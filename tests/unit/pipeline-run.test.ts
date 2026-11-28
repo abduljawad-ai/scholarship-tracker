@@ -728,6 +728,17 @@ test('a short page is suspicious and keeps the last good data', async () => {
   expect(store.get().pages[KEY]?.textLength).toBeGreaterThan(400)
 })
 
+test('a 403 is reported as a possible cloud-IP block', async () => {
+  const f = fixture()
+
+  const result = await run(f, { fetchImpl: fakeFetch('', { status: 403 }) })
+
+  expect(result.summary.failed).toEqual([KEY])
+  expect(result.report.warnings).toContain(
+    'example: HTTP 403. The site may block cloud IPs; the source will retry after its cooldown.',
+  )
+})
+
 test('five consecutive fetch failures retire a source and block live mode', async () => {
   const f = fixture([source()])
   const store = createMemoryStore()
