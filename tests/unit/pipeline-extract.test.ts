@@ -171,7 +171,7 @@ test('extractScholarship repairs a schema violation once', async () => {
       requests.push(request)
       return {
         text: requests.length === 1 ? bad : JSON.stringify(validExtraction()),
-        providerId: requests.length === 1 ? 'groq' : 'gemini',
+        providerId: requests.length === 1 ? ('groq' as const) : ('gemini' as const),
         model: 'test-model',
       }
     },
