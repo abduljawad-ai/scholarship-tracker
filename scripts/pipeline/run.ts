@@ -166,6 +166,8 @@ interface VerifiedExtraction {
   extraction: Extraction
   verifiedFields: Set<string>
   guideVerified: boolean
+  /** Unique reasons a fact could not be verified. */
+  warnings: string[]
 }
 
 /**
@@ -184,6 +186,7 @@ async function verifyExtraction(
 ): Promise<VerifiedExtraction> {
   const sanitized = structuredClone(extraction)
   const verifiedFields = new Set<string>()
+  const warnings = new Set<string>()
 
   const deadlinePresent = sanitized.cycles.some((cycle) => cycle.dates.deadline !== null)
   if (deadlinePresent) {
@@ -222,7 +225,10 @@ async function verifyExtraction(
         config.promptsDir,
         { today },
       )
-      if (result.status !== "verified") allVerified = false
+      if (result.status !== "verified") {
+        allVerified = false
+        warnings.add(result.reason)
+      }
     }
 
     if (allVerified) verifiedFields.add("deadline")
@@ -259,7 +265,10 @@ async function verifyExtraction(
         config.promptsDir,
         { officialHosts: source.officialHosts, fetchImpl },
       )
-      if (result.status !== "verified") allVerified = false
+      if (result.status !== "verified") {
+        allVerified = false
+        warnings.add(result.reason)
+      }
     }
 
     if (allVerified) verifiedFields.add("applyUrl")
@@ -301,7 +310,7 @@ async function verifyExtraction(
     })
   }
 
-  return { extraction: sanitized, verifiedFields, guideVerified }
+  return { extraction: sanitized, verifiedFields, guideVerified, warnings: [...warnings] }
 }
 
 function providerStats(
@@ -618,6 +627,14 @@ export async function runPipeline(options: RunOptions): Promise<RunResult> {
           today,
           fetchImpl,
         )
+
+        for (const reason of verified.warnings) {
+          // The pre-check above already covers a missing provider with a more
+          // specific message. Everything else is a verifier failure worth
+          // showing, for example an invalid key or a rejected quote.
+          if (reason === "No second provider is available to verify this fact") continue
+          addWarning(`${source.programId}: ${reason}`)
+        }
 
         const merged = mergeExtraction(program, verified.extraction, source, {
           today,
