@@ -247,27 +247,27 @@ export interface ExtractOptions {
   chunkSize?: number
 }
 
-export async function extractScholarship(
-  options: ExtractOptions,
-): Promise<{ extraction: Extraction; providerId: ProviderId; keyLabel?: string }> {
+export interface ExtractionResult {
+  extraction: Extraction
+  providerId: ProviderId
+  /** Every provider that touched the answer, including a repairer. */
+  providerIds: ProviderId[]
+  keyLabel?: string
+}
+
+export async function extractScholarship(options: ExtractOptions): Promise<ExtractionResult> {
   const { source, snapshot, promptsDir, router, chunkSize = 20_000 } = options
 
   const chunks = splitTextIntoChunks(snapshot.text, chunkSize)
 
   if (chunks.length <= 1) {
-    const request = buildExtractRequest(source, snapshot, promptsDir)
-    const response = await router.complete(request)
-    const extraction = parseExtraction(response.text)
-    return {
-      extraction,
-      providerId: response.providerId,
-      keyLabel: response.keyLabel,
-    }
+    return completeExtraction(router, buildExtractRequest(source, snapshot, promptsDir), promptsDir)
   }
 
   let currentExtraction: Extraction | null = null
   let lastProviderId: ProviderId = "groq"
   let lastKeyLabel: string | undefined
+  const usedProviders = new Set<ProviderId>()
 
   for (let i = 0; i < chunks.length; i++) {
     const chunk = chunks[i]!
@@ -280,17 +280,20 @@ export async function extractScholarship(
       promptsDir,
     )
 
-    const response = await router.complete(request)
-    lastProviderId = response.providerId
-    lastKeyLabel = response.keyLabel
+    const completed = await completeExtraction(router, request, promptsDir)
+    lastProviderId = completed.providerId
+    lastKeyLabel = completed.keyLabel
+    for (const providerId of completed.providerIds) usedProviders.add(providerId)
 
-    const parsed = parseExtraction(response.text)
-    currentExtraction = currentExtraction ? mergeExtractions(currentExtraction, parsed) : parsed
+    currentExtraction = currentExtraction
+      ? mergeExtractions(currentExtraction, completed.extraction)
+      : completed.extraction
   }
 
   return {
     extraction: currentExtraction!,
     providerId: lastProviderId,
+    providerIds: [...usedProviders],
     keyLabel: lastKeyLabel,
   }
 }
@@ -309,6 +312,129 @@ export function buildExtractRequest(
   })
 
   return { task, system: EXTRACT_SYSTEM, user, temperature: 0, maxOutputTokens: 4096 }
+}
+
+const REPAIR_PREVIOUS_LIMIT = 8_000
+
+/**
+ * A second request that shows the model its rejected answer and the exact
+ * trust-check failures. It reuses the original request, so the model still has
+ * the same page text to copy quotes from.
+ */
+export function buildRepairRequest(
+  base: AiRequest,
+  previousText: string,
+  errors: string[],
+  promptsDir: string,
+): AiRequest {
+  const template = loadPrompt("repair", promptsDir)
+  const previous =
+    previousText.length > REPAIR_PREVIOUS_LIMIT
+      ? `${previousText.slice(0, REPAIR_PREVIOUS_LIMIT)}\n[previous answer truncated]`
+      : previousText
+  const correction = renderPrompt(template, {
+    errors: errors.map((error) => `- ${error}`).join("\n"),
+    previous,
+  })
+  return { ...base, user: `${base.user}\n\n${correction}` }
+}
+
+interface InspectedExtraction {
+  extraction: Extraction | null
+  errors: string[]
+}
+
+function inspectExtraction(
+  text: string,
+  validate?: (extraction: Extraction) => string[],
+): InspectedExtraction {
+  try {
+    const extraction = parseExtraction(text)
+    const errors = validate?.(extraction) ?? []
+    return errors.length === 0 ? { extraction, errors } : { extraction: null, errors }
+  } catch (err) {
+    if (err instanceof ExtractionParseError) {
+      return { extraction: null, errors: [err.message] }
+    }
+    throw err
+  }
+}
+
+/** One request, at most one structural repair, then a hard failure. */
+async function completeExtraction(
+  router: Router,
+  request: AiRequest,
+  promptsDir: string,
+): Promise<ExtractionResult> {
+  const first = await router.complete(request)
+  const firstCheck = inspectExtraction(first.text)
+  if (firstCheck.extraction !== null) {
+    return {
+      extraction: firstCheck.extraction,
+      providerId: first.providerId,
+      providerIds: [first.providerId],
+      keyLabel: first.keyLabel,
+    }
+  }
+
+  const repair = await router.complete(
+    buildRepairRequest(request, first.text, firstCheck.errors, promptsDir),
+  )
+  const repairCheck = inspectExtraction(repair.text)
+  if (repairCheck.extraction === null) {
+    throw new ExtractionParseError(
+      `Extraction still invalid after one repair: ${repairCheck.errors.join("; ")}`,
+    )
+  }
+
+  return {
+    extraction: repairCheck.extraction,
+    providerId: repair.providerId,
+    providerIds: [...new Set([first.providerId, repair.providerId])],
+    keyLabel: repair.keyLabel,
+  }
+}
+
+export interface RepairExtractionOptions {
+  source: SourceConfig
+  snapshot: PageSnapshot
+  promptsDir: string
+  router: Router
+  previous: Extraction
+  errors: string[]
+}
+
+/**
+ * Re-ask the model to fix a parsed extraction whose evidence failed the
+ * deterministic checks. The page is resent so the model can copy exact quotes.
+ * The repaired answer must pass the same checks; there is no third attempt.
+ */
+export async function repairExtraction(
+  options: RepairExtractionOptions,
+): Promise<ExtractionResult> {
+  const { source, snapshot, promptsDir, router, previous, errors } = options
+  const request = buildRepairRequest(
+    buildExtractRequest(source, snapshot, promptsDir),
+    JSON.stringify(previous),
+    errors,
+    promptsDir,
+  )
+  const response = await router.complete(request)
+  const check = inspectExtraction(response.text, (extraction) =>
+    validateExtraction(extraction, snapshot, source),
+  )
+  if (check.extraction === null) {
+    throw new ExtractionParseError(
+      `Extraction still invalid after one repair: ${check.errors.join("; ")}`,
+    )
+  }
+
+  return {
+    extraction: check.extraction,
+    providerId: response.providerId,
+    providerIds: [response.providerId],
+    keyLabel: response.keyLabel,
+  }
 }
 
 export function parseExtraction(text: string): Extraction {

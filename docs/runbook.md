@@ -150,7 +150,7 @@ Expected results:
 ### Local check recorded on 2026-11-28
 
 - `npm run typecheck`: 0 errors, 0 warnings (99 files)
-- `npm test`: 26 files, 230 tests passed
+- `npm test`: 26 files, 257 tests passed
 - `npm run eval`: 4 golden fixtures passed
 - `npm run build`: 14 pages, sitemap created
 - `npm run test:e2e`: 85 passed, 1 skipped (the banner test skips when data is fresh)
@@ -259,6 +259,21 @@ sections stay hidden until a human adds a quote (Plan 3 curation). This is
 intentional: the site must never publish an unsourced fact. A curated entry
 survives later runs because `mergeEvidence` preserves fields the extraction does
 not produce.
+
+### Rejected extractions get one repair
+
+A model answer that fails the trust checks is never published. Instead, the
+pipeline sends it back once with the exact validation errors, the original page
+text, and the previous answer. The repaired answer must pass the same schema and
+quote checks. A second failure marks the item failed; there is no third attempt.
+
+This handles shape drift (an extra top-level key) and paraphrased quotes (for
+example an ellipsis in place of a list) without weakening either gate. The page
+text is resent because the model must copy quotes character for character.
+
+Verification excludes every provider that touched the extraction, including the
+repairer. If the repair used the only other provider, the fact stays provisional
+rather than letting an extractor verify its own work.
 
 ### Review queue
 

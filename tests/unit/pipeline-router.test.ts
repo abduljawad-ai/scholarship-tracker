@@ -41,7 +41,7 @@ function fixture(options: FixtureOptions = {}) {
   const config = loadConfig({ GEMINI_API_KEY: 'g', GROQ_API_KEY: 'q' }, '/srv/app')
   const base = createMemoryStore(options.state ?? emptyState())
   const persist = vi.fn((next: PipelineState) => base.set(next))
-  const store = { get: base.get, set: persist }
+  const store = { kind: base.kind, get: base.get, set: persist }
   const fetchImpl = vi.fn<FetchLike>(async (url) =>
     url.includes('groq.com')
       ? (options.groq ?? (() => groqAnswer('from groq')))()

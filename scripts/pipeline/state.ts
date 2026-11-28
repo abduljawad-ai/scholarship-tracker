@@ -153,6 +153,8 @@ export function emptyState(): PipelineState {
  * clobber each other.
  */
 export interface StateStore {
+  /** A dry run may reuse a caller's memory store but never a file store. */
+  readonly kind: "memory" | "file"
   get(): PipelineState
   set(next: PipelineState): void
 }
@@ -160,6 +162,7 @@ export interface StateStore {
 export function createMemoryStore(initial: PipelineState = emptyState()): StateStore {
   let state = initial
   return {
+    kind: "memory",
     get: () => state,
     set: (next) => {
       state = next
@@ -170,6 +173,7 @@ export function createMemoryStore(initial: PipelineState = emptyState()): StateS
 export function createFileStore(file: string, initial: PipelineState = loadState(file)): StateStore {
   let state = initial
   return {
+    kind: "file",
     get: () => state,
     set: (next) => {
       state = next

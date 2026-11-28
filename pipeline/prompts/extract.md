@@ -18,14 +18,19 @@ Do not use outside knowledge. Never guess or infer a value.
 - `pageKind` is `program` for one scholarship page, `index` for a list of links,
   `unknown` for anything else (news, about, contact).
 - Every non-null date and the apply URL needs an evidence entry whose `field`
-  matches and whose `quote` is an exact sentence from the page.
+  matches and whose `quote` is copied exactly from the page.
 - Evidence fields: `opens`, `deadline`, `resultsDate`, `studyStart`, `applyUrl`,
   `status`, `guide.steps`, `guide.documents`, `guide.tips`, `guide.timeline`.
 - If a guide list is non-empty, include at least one evidence entry with that
-  guide field. Quote the sentence the item comes from.
+  guide field. Quote the exact sentence or list item that the guide entry comes from.
+- Copy every `quote` character for character from the page text. Do not
+  paraphrase, shorten, join separate list items, or use an ellipsis (`...`).
 - `sourceUrl` is the page URL exactly as given below.
 - Do not invent eligibility, funding, or provider names. This task extracts
   cycles, dates, the apply link, and guide items only.
+- The top-level object has exactly three keys: `pageKind`, `cycles`, `guide`.
+  Put `evidence` inside each cycle. Never add `sourceUrl`, `evidence`, or any
+  other key at the top level.
 - Return no markdown fences, no commentary, and no extra keys.
 
 ## JSON shape
