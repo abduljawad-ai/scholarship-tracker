@@ -222,13 +222,25 @@ publish data.
 ### One-time setup (owner)
 
 1. Add the provider secrets you have: **Settings → Secrets and variables →
-   Actions → New repository secret**. Names: `GEMINI_API_KEY` (or
-   `GEMINI_API_KEYS` / `GEMINI_API_KEY_1..N`), `GROQ_API_KEY` (or the same pool
-   forms), `BRAVE_API_KEY`, `EXA_API_KEYS`, `TAVILY_API_KEY`, and optionally
-   `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_MODEL`,
-   `OPENROUTER_API_KEY`, `OPENROUTER_MODEL`. See `.env.example`. With no AI
-   secrets the run exits 0 and changes nothing; with no search keys the search
-   pass is skipped and the registry still runs.
+   Actions → New repository secret**. Every secret below is optional; a missing
+   one is skipped, not fatal.
+
+   | Secret | Form | Where to get it |
+   | --- | --- | --- |
+   | `GEMINI_API_KEY` | single key, or `GEMINI_API_KEYS` as a list, or `GEMINI_API_KEY_1..20` | Google AI Studio → API keys |
+   | `GROQ_API_KEY` | single key, or `GROQ_API_KEYS`, or `GROQ_API_KEY_1..20` | Groq console → API keys |
+   | `BRAVE_API_KEY` | one key only | Brave Search API dashboard (card required for the free credit; about 1,000 queries per month) |
+   | `EXA_API_KEYS` | comma/semicolon/newline list, or `EXA_API_KEY_1..10`, or `EXA_API_KEY` | Exa dashboard → API keys (one key per consenting account) |
+   | `TAVILY_API_KEY` | one key only | Tavily dashboard → API keys (about 1,000 credits per month) |
+   | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_MODEL` | all three or none | Cloudflare dashboard → Workers AI |
+   | `OPENROUTER_API_KEY`, `OPENROUTER_MODEL` | both or none | OpenRouter dashboard → Keys |
+
+   The pool parser drops duplicates, so setting the same key in both the list
+   and the numbered form is safe. `BRAVE_API_KEY` and `TAVILY_API_KEY` are
+   deliberately single-account: their terms forbid sharing or rotating keys
+   across accounts (see `docs/research/2026-11-29-free-search-and-social-apis.md`).
+   With no AI secrets the run exits 0 and changes nothing; with no search keys
+   the search pass is skipped and the registry still runs.
 2. Set **Settings → Actions → General → Workflow permissions → Read and write**.
    The workflow requests `contents: write`; a repository or organization policy
    that caps workflow permissions at read-only will still block the data commit.
