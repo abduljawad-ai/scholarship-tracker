@@ -1,6 +1,7 @@
 ---
+import Icon from './Icon.astro'
 import type { ProgramIndexEntry } from '../lib/filters'
-import { formatDate, fundingLabel, studyLevelLabel } from '../lib/format'
+import { daysUntil, formatDate, fundingLabel, studyLevelLabel } from '../lib/format'
 
 interface Props {
   entry: ProgramIndexEntry
@@ -8,87 +9,134 @@ interface Props {
 }
 
 const { entry, officialUrl } = Astro.props
+const archived = entry.status === 'archived'
 const verifiedDeadline = entry.deadlineVerified && entry.nextDeadline !== null
 const deadlineMissing = entry.nextDeadline === null
-const archived = entry.status === 'archived'
-const stampClass = archived
-  ? 'stamp stamp--closed'
-  : verifiedDeadline
-    ? 'stamp stamp--verified'
-    : 'stamp stamp--check'
-const stampText = archived ? 'Archived' : verifiedDeadline ? 'Verified' : 'Provisional'
+
+const trust = archived ? 'closed' : verifiedDeadline ? 'verified' : 'provisional'
+const trustLabel = archived ? 'Archived cycle' : verifiedDeadline ? 'Verified' : 'Provisional'
+
+// A countdown is only honest when the date itself is verified. A provisional
+// or missing deadline keeps a word, never a number.
+const days = verifiedDeadline ? daysUntil(entry.nextDeadline!, new Date()) : null
+const countdown =
+  days === null
+    ? deadlineMissing
+      ? 'Not listed'
+      : 'Not confirmed'
+    : days < 0
+      ? 'Closed'
+      : days === 0
+        ? 'Closes today'
+        : days === 1
+          ? '1 day left'
+          : `${days} days left`
+
+const countdownTone =
+  days === null ? 'unconfirmed' : days <= 30 ? 'urgent' : 'verified'
+
+const providerMark = entry.provider
+  .split(/\s+/)
+  .filter((word) => /[A-Za-z]/.test(word))
+  .slice(0, 2)
+  .map((word) => word[0]!.toUpperCase())
+  .join('')
+
+const checkedLine =
+  entry.lastChecked !== null
+    ? `Checked ${formatDate(entry.lastChecked)} · ${entry.sourceCount} official ${
+        entry.sourceCount === 1 ? 'source' : 'sources'
+      }`
+    : entry.sourceCount > 0
+      ? `${entry.sourceCount} official ${entry.sourceCount === 1 ? 'source' : 'sources'}`
+      : 'No official source recorded'
 ---
 
-<article class="register-row" data-program-id={entry.programId} data-testid="listing-card">
-  <div class="register-row__inner" data-testid={`card-${entry.programId}`}>
-    <div class="register-row__stamp">
-      <span class={stampClass}>{stampText}</span>
-    </div>
-
-    <div class="register-row__body">
-      <h3 class="register-row__title">
-        <a href={`/listing/${entry.programId}/`}>{entry.title}</a>
-      </h3>
-      <p class="register-row__provider">{entry.provider}</p>
-
-      <ul class="register-row__tags" aria-label="Scholarship details">
-        {entry.fundedLevels.map((level) => (
-          <li class="badge">{studyLevelLabel(level)}</li>
-        ))}
-        {entry.fundingVerified ? (
-          <li class="badge badge--funding">{fundingLabel(entry.fundingType)}</li>
-        ) : (
-          <li class="badge">Funding unconfirmed</li>
-        )}
-        <li class="badge">{entry.country}</li>
-      </ul>
-
-      <p class="register-row__flags">
+<article class="feed-card" data-program-id={entry.programId} data-testid="listing-card">
+  <div class="feed-card__inner" data-testid={`card-${entry.programId}`}>
+    <div class="feed-card__top">
+      <div class="feed-card__flags">
+        <span class={`status-badge status-badge--${trust}`}>
+          <Icon name={archived ? 'clock' : verifiedDeadline ? 'check-circle' : 'info'} size={13} />
+          {trustLabel}
+        </span>
         <span
-          class="badge badge--eligible"
+          class="chip chip--eligible"
           data-eligible-pill
           hidden={!entry.likelyEligibleFor.includes('bachelor')}
         >
+          <Icon name="check" size={12} />
           Likely eligible
         </span>
         {archived && (
-          <span class="badge badge--closed" data-testid="closed-badge">Closed</span>
+          <span class="chip chip--closed" data-testid="closed-badge">Closed</span>
         )}
-      </p>
+      </div>
 
-      {archived && officialUrl && (
-        <a class="register-row__official" href={officialUrl} rel="noopener noreferrer">
-          View official page (closed cycle)
-        </a>
+      {/* A word-only state belongs in the deadline block once, not twice. */}
+      {!archived && days !== null && (
+        <span
+          class={`deadline-pill deadline-pill--${countdownTone}`}
+          data-countdown
+          data-deadline={verifiedDeadline ? entry.nextDeadline : undefined}
+          data-countdown-state={days === null ? 'unconfirmed' : days < 0 ? 'closed' : 'open'}
+        >
+          <Icon name="clock" size={13} />
+          <span data-countdown-text>{countdown}</span>
+        </span>
       )}
     </div>
 
-    <div class="register-row__deadline">
-      {archived ? (
-        <span class="slip slip--closed">
-          <span class="slip__label">Status</span>
-          <span class="slip__date">Applications closed</span>
-        </span>
-      ) : verifiedDeadline ? (
-        <span class="slip">
-          <span class="slip__label">Deadline</span>
-          <span class="slip__date">
-            <time datetime={entry.nextDeadline ?? undefined}>{formatDate(entry.nextDeadline!)}</time>
-          </span>
-        </span>
-      ) : deadlineMissing ? (
-        <span class="slip slip--unconfirmed">
-          <span class="slip__label">Deadline</span>
-          <span class="slip__date">Not listed</span>
-          <span class="slip__note">Check official page</span>
-        </span>
+    <div class="feed-card__heading">
+      <span class="provider-mark" aria-hidden="true">{providerMark}</span>
+      <div>
+        <p class="feed-card__provider">{entry.provider}</p>
+        <h3 class="feed-card__title">
+          <a href={`/listing/${entry.programId}/`}>{entry.title}</a>
+        </h3>
+      </div>
+    </div>
+
+    <ul class="feed-card__tags" aria-label="Scholarship details">
+      {entry.fundingVerified ? (
+        <li class="chip chip--funding">{fundingLabel(entry.fundingType)}</li>
       ) : (
-        <span class="slip slip--unconfirmed">
-          <span class="slip__label">Deadline</span>
-          <span class="slip__date">Not confirmed</span>
-          <span class="slip__note">Check official page</span>
-        </span>
+        <li class="chip">Funding unconfirmed</li>
       )}
+      {entry.fundedLevels.map((level) => (
+        <li class="chip chip--level">{studyLevelLabel(level)}</li>
+      ))}
+      <li class="chip">{entry.country}</li>
+    </ul>
+
+    <p class="feed-card__note">{checkedLine}</p>
+
+    <div class="feed-card__foot">
+      <div class="feed-card__deadline">
+        <span class="feed-card__deadline-label">Deadline</span>
+        {verifiedDeadline ? (
+          <span class="feed-card__deadline-value">
+            <time datetime={entry.nextDeadline!}>{formatDate(entry.nextDeadline!)}</time>
+          </span>
+        ) : (
+          <span class="feed-card__deadline-value feed-card__deadline-value--unconfirmed">
+            {deadlineMissing ? 'Not listed' : 'Not confirmed'}
+            <span class="feed-card__deadline-note">Check official page</span>
+          </span>
+        )}
+      </div>
+
+      <div class="feed-card__actions">
+        <a class="button--soft" href={`/listing/${entry.programId}/`}>
+          View details
+          <Icon name="arrow-right" size={16} />
+        </a>
+        {archived && officialUrl && (
+          <a class="feed-card__official" href={officialUrl} rel="noopener noreferrer">
+            View official page (closed cycle)
+          </a>
+        )}
+      </div>
     </div>
   </div>
 </article>

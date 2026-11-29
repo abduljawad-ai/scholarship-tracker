@@ -30,6 +30,28 @@ export function nextCycle(program: Program): Cycle | undefined {
   return live[0]
 }
 
+/**
+ * The most recent cycle of a program that is no longer live: among closed or
+ * archived cycles, the one with the latest deadline. Cycles with a null
+ * deadline sort last; if every closed cycle has a null deadline, returns the
+ * last one in array order. Returns undefined when the program has no closed
+ * cycle.
+ *
+ * An archived program still carries a real cycle with real sources, so the
+ * archive card reads its source count and last-checked date from here rather
+ * than claiming no source exists.
+ */
+export function latestClosedCycle(program: Program): Cycle | undefined {
+  const closed = program.cycles.filter((cycle) => !isLiveCycle(cycle))
+  const dated = closed.filter((cycle) => cycle.dates.deadline !== null)
+  if (dated.length > 0) {
+    return dated.reduce((best, cycle) =>
+      cycle.dates.deadline! > best.dates.deadline! ? cycle : best,
+    )
+  }
+  return closed.at(-1)
+}
+
 function byTitle(a: Program, b: Program): number {
   return a.title.localeCompare(b.title)
 }

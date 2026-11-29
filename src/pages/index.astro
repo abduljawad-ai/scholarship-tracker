@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro'
 import EmptyState from '../components/EmptyState.astro'
 import FilterBar from '../components/FilterBar.astro'
+import Icon from '../components/Icon.astro'
 import ListingCard from '../components/ListingCard.astro'
 import Pagination from '../components/Pagination.astro'
 import { APP_NAME } from '../lib/constants'
@@ -20,7 +21,7 @@ const countries = [...new Set(entries.map((entry) => entry.country))].sort((a, b
   a.localeCompare(b),
 )
 
-const deadlineDesk = programs
+const nextVerifiedDeadline = programs
   .flatMap((program) => {
     const cycle = nextCycle(program)
     if (
@@ -32,8 +33,7 @@ const deadlineDesk = programs
     }
     return [{ program, cycle, date: cycle.dates.deadline }]
   })
-  .sort((a, b) => a.date.localeCompare(b.date))
-  .slice(0, 3)
+  .sort((a, b) => a.date.localeCompare(b.date))[0]
 
 // One real evidence quote, straight from the published data.
 const proof = programs
@@ -53,106 +53,193 @@ const json = JSON.stringify(entries).replace(/</g, '\\u003c')
   description="A short, verified list of scholarships for Pakistani students. Filter by study level, country, funding and deadline, and check every official source."
   canonicalPath="/"
 >
-  <section class="masthead" aria-labelledby="hero-title">
-    <div class="masthead__copy">
-      <p class="eyebrow">Verified scholarship register · Pakistan</p>
-      <h1 id="hero-title" class="masthead__title">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__copy">
+      <p class="eyebrow eyebrow--pill">
+        <Icon name="shield" size={14} />
+        Verified student benefits · Sindh &amp; Pakistan
+      </p>
+      <h1 id="hero-title" class="hero__title">
         Find a scholarship you can actually apply for.
       </h1>
-      <p class="lede">
+      <p class="hero__lede">
         A short, checked list for Pakistani students. Every listing starts on the provider's
         official page, with the quote and the date we checked it.
       </p>
-      <p class="masthead__note">Built for Sindh · No account · Works on a slow connection</p>
-      <p class="masthead__actions">
-        <a class="button--primary" href="#find">Find scholarships</a>
+      <p class="hero__meta">
+        <span>Built for Sindh</span>
+        <span>No account</span>
+        <span>Works on a slow connection</span>
       </p>
     </div>
 
-    <aside class="deadline-desk" aria-labelledby="deadline-desk-title">
-      <div class="deadline-desk__head">
-        <p class="mono-label">Deadline desk</p>
-        <span class="stamp stamp--verified">Verified dates only</span>
-      </div>
-      <h2 id="deadline-desk-title">Next verified deadlines</h2>
-
-      {deadlineDesk.length > 0 ? (
-        <ul class="deadline-desk__list">
-          {deadlineDesk.map((item) => (
-            <li class="deadline-desk__item">
-              <a href={`/listing/${item.program.programId}/`}>{item.program.title}</a>
-              <span class="deadline-desk__date">
-                <time datetime={item.date}>{formatDate(item.date)}</time>
-              </span>
-              <span class="deadline-desk__cycle">{item.cycle.label}</span>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p class="deadline-desk__empty">
-          No deadline has been verified yet. Open a listing to check its official page.
-        </p>
-      )}
-
-      <p class="deadline-desk__note">
-        A date appears here only when the provider's own page or document confirms it.
-      </p>
-    </aside>
+    <ul class="hero__stats">
+      <li class="stat-card">
+        <p class="stat-card__label">Live listings</p>
+        <p class="stat-card__value">{programs.length}</p>
+        <p class="stat-card__note">Each one keeps a quote from an official source.</p>
+      </li>
+      <li class:list={['stat-card', !nextVerifiedDeadline && 'stat-card--provisional']}>
+        <p class="stat-card__label">Next verified deadline</p>
+        {nextVerifiedDeadline ? (
+          <>
+            <p class="stat-card__value stat-card__value--date">
+              <time datetime={nextVerifiedDeadline.date}>{formatDate(nextVerifiedDeadline.date)}</time>
+            </p>
+            <p class="stat-card__note">{nextVerifiedDeadline.program.title}</p>
+          </>
+        ) : (
+          <>
+            <p class="stat-card__value stat-card__value--date">Not confirmed yet</p>
+            <p class="stat-card__note">A date appears here only when a provider's own page confirms it.</p>
+          </>
+        )}
+      </li>
+    </ul>
   </section>
 
-  <section id="find" class="register-search" aria-labelledby="find-title">
-    <div class="register-search__head">
-      <h2 id="find-title">Filter the register</h2>
-      <p>Choose by level, country, funding or deadline.</p>
-    </div>
+  <section id="find" aria-labelledby="find-title">
+    <h2 id="find-title" class="sr-only">Find scholarships</h2>
 
-    <FilterBar countries={countries} />
+    <form class="filter-form" data-filter-form method="get" action="/">
+      <div class="search-band">
+        <div class="search-band__row">
+          <div class="search-field">
+            <span class="search-field__icon"><Icon name="search" size={18} /></span>
+            <label class="sr-only" for="search">Search</label>
+            <input
+              id="search"
+              type="search"
+              name="q"
+              data-filter="q"
+              placeholder="Programme, provider or country"
+              autocomplete="off"
+            />
+          </div>
+          <button type="submit" class="button--primary" data-find-submit>
+            <Icon name="search" size={16} />
+            Find scholarships
+          </button>
+        </div>
 
-    <div class="register-toolbar">
-      <p class="results-count" data-testid="results-count" aria-live="polite" aria-atomic="true">
-        {entries.length} {entries.length === 1 ? 'scholarship' : 'scholarships'}
-      </p>
-      <div class="register-toolbar__actions">
-        <div class="field field--sort">
-          <label class="field-label" for="sort">Sort by</label>
-          <select id="sort" data-filter="sort">
-            <option value="newest">Newest first</option>
-            <option value="best-funded">Best funded</option>
-            <option value="deadline">Soonest deadline</option>
-          </select>
+        <div class="search-band__actions">
+          <div class="field">
+            <label class="field-label" for="sort">Sort by</label>
+            <select id="sort" data-filter="sort" name="sort">
+              <option value="newest">Newest first</option>
+              <option value="best-funded">Best funded</option>
+              <option value="deadline">Soonest deadline</option>
+            </select>
+          </div>
+
+          <div class="view-toggle" data-view-toggle role="group" aria-label="Result layout">
+            <button
+              type="button"
+              class="view-toggle__button"
+              data-view="grid"
+              aria-pressed="true"
+              aria-label="Grid view"
+            >
+              <Icon name="grid" size={18} />
+            </button>
+            <button
+              type="button"
+              class="view-toggle__button"
+              data-view="list"
+              aria-pressed="false"
+              aria-label="List view"
+            >
+              <Icon name="list" size={18} />
+            </button>
+          </div>
+        </div>
+
+        <ul class="quick-ribbon" data-quick-ribbon aria-label="Quick filters">
+          <li>
+            <button type="button" class="quick-ribbon__chip" data-ribbon="all" aria-pressed="true">
+              All
+            </button>
+          </li>
+          <li>
+            <button type="button" class="quick-ribbon__chip" data-ribbon="eligible" aria-pressed="false">
+              <Icon name="check-circle" size={15} />
+              Likely eligible
+            </button>
+          </li>
+          <li>
+            <button type="button" class="quick-ribbon__chip" data-ribbon="fully" aria-pressed="false">
+              Fully funded
+            </button>
+          </li>
+          <li>
+            <button type="button" class="quick-ribbon__chip" data-ribbon="deadline30" aria-pressed="false">
+              <Icon name="clock" size={15} />
+              Next 30 days
+            </button>
+          </li>
+          <li>
+            <button type="button" class="quick-ribbon__chip" data-ribbon="bachelor" aria-pressed="false">
+              Bachelor's
+            </button>
+          </li>
+          <li>
+            <button type="button" class="quick-ribbon__chip" data-ribbon="master" aria-pressed="false">
+              Master's
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <div class="register-layout">
+        <FilterBar countries={countries} withSearch={false} />
+
+        <div class="register-main">
+          <div class="results-bar">
+            <p
+              class="results-count"
+              data-testid="results-count"
+              aria-live="polite"
+              aria-atomic="true"
+            >
+              Showing {entries.length} of {entries.length} scholarships
+            </p>
+            <button
+              type="button"
+              class="filter-toggle"
+              data-filter-toggle
+              aria-expanded="false"
+              aria-controls="filter-panel"
+            >
+              <Icon name="sliders" size={16} />
+              Filters
+              <span class="filter-toggle__count" data-filter-count hidden>0</span>
+            </button>
+          </div>
+
+          <ul class="active-filters" data-active-filters aria-label="Active filters"></ul>
+
+          <p class="eligible-note" id="eligible-note" data-testid="eligible-note" hidden>
+            Eligible only shows listings marked <strong>Likely eligible</strong> for your current
+            stage. Confirm the details on each official page before applying.
+          </p>
+
+          <noscript>
+            <p class="noscript-note">
+              Filters need JavaScript. Every current scholarship is listed below, and every listing
+              page works without it.
+            </p>
+          </noscript>
+
+          <!-- No-JS fallback: every active card is rendered on the server. -->
+          <div id="listing-grid" class="feed" data-view="grid" data-list-status="active">
+            {entries.map((entry) => <ListingCard entry={entry} />)}
+          </div>
+
+          <EmptyState />
+          <Pagination />
         </div>
       </div>
-    </div>
-
-    <p class="eligible-note" id="eligible-note" data-testid="eligible-note" hidden>
-      Eligible only shows listings marked <strong>Likely eligible</strong> for your current stage.
-      Confirm the details on each official page before applying.
-    </p>
-  </section>
-
-  <noscript>
-    <p class="noscript-note">
-      Filters need JavaScript. Every current scholarship is listed below, and every listing page
-      works without it.
-    </p>
-  </noscript>
-
-  <section aria-labelledby="register-title">
-    <h2 id="register-title" class="sr-only">Scholarship register</h2>
-
-    <div class="register__head" aria-hidden="true">
-      <span class="mono-label">Source</span>
-      <span class="mono-label">Scholarship</span>
-      <span class="mono-label">Deadline</span>
-    </div>
-
-    <!-- No-JS fallback: every active card is rendered on the server. -->
-    <div id="listing-grid" class="register" data-list-status="active">
-      {entries.map((entry) => <ListingCard entry={entry} />)}
-    </div>
-
-    <EmptyState />
-    <Pagination />
+    </form>
   </section>
 
   <section class="proof" aria-labelledby="proof-title">
@@ -166,15 +253,24 @@ const json = JSON.stringify(entries).replace(/</g, '\\u003c')
 
       <ul class="proof__labels">
         <li>
-          <span class="stamp stamp--verified">Verified</span>
+          <span class="status-badge status-badge--verified">
+            <Icon name="check-circle" size={13} />
+            Verified
+          </span>
           <span>Read on the provider's own page or document, with the quote stored.</span>
         </li>
         <li>
-          <span class="stamp stamp--check">Provisional</span>
+          <span class="status-badge status-badge--provisional">
+            <Icon name="info" size={13} />
+            Provisional
+          </span>
           <span>An official source exists, but the detail could not be fully checked.</span>
         </li>
         <li>
-          <span class="stamp stamp--neutral">Unverified</span>
+          <span class="status-badge status-badge--unverified">
+            <Icon name="info" size={13} />
+            Unverified
+          </span>
           <span>Not confirmed. A deadline is never shown as a date, and Apply stays hidden.</span>
         </li>
       </ul>
@@ -186,7 +282,7 @@ const json = JSON.stringify(entries).replace(/</g, '\\u003c')
       <figure class="proof__clipping">
         <div class="figure-meta">
           <span class="mono-label">Evidence quote</span>
-          <span class="stamp stamp--verified">Source quote</span>
+          <span class="status-badge status-badge--verified">Source quote</span>
         </div>
         <blockquote>{proof.evidence.quote}</blockquote>
         <figcaption>

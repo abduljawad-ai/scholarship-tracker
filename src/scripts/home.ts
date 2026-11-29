@@ -1,7 +1,9 @@
-// Client behaviour for the home listing. The program index arrives as embedded
-// JSON; this module stays browser-safe and never loads seed files or Node APIs.
+// Client behaviour for the home feed and the archive. The program index arrives
+// as embedded JSON; this module stays browser-safe and never loads seed files
+// or Node APIs.
 import { STUDY_LEVELS, type StudyLevel } from '../lib/constants'
 import { stagesForCurrentLevel } from '../lib/eligibility'
+import { studyLevelLabel } from '../lib/format'
 import {
   filterIndex,
   sortIndex,
@@ -19,6 +21,18 @@ type Sort = Parameters<typeof sortIndex>[1]
 const FUNDING_VALUES: Funding[] = ['all', 'fully', 'stipend', 'tuition', 'partial']
 const DEADLINE_VALUES: DeadlineWindow[] = ['all', '30', '90']
 const SORT_VALUES: Sort[] = ['newest', 'best-funded', 'deadline']
+
+const FUNDING_CHIP_LABELS: Record<Exclude<Funding, 'all'>, string> = {
+  fully: 'Fully funded',
+  tuition: 'Tuition covered',
+  stipend: 'Stipend',
+  partial: 'Partial funding',
+}
+
+const DEADLINE_CHIP_LABELS: Record<Exclude<DeadlineWindow, 'all'>, string> = {
+  '30': 'Deadline in 30 days',
+  '90': 'Deadline in 90 days',
+}
 
 interface State extends FilterState {
   sort: Sort
@@ -50,6 +64,28 @@ function readEntries(): ProgramIndexEntry[] {
   }
 }
 
+/** A countdown is only ever drawn from a verified date. */
+function countdownLabel(days: number): string {
+  if (days < 0) return 'Closed'
+  if (days === 0) return 'Closes today'
+  if (days === 1) return '1 day left'
+  return `${days} days left`
+}
+
+function refreshCountdowns(now: Date): void {
+  const today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate())
+  for (const pill of document.querySelectorAll<HTMLElement>('[data-countdown]')) {
+    const iso = pill.dataset.deadline
+    if (!iso) continue
+    const target = new Date(`${iso}T00:00:00Z`).getTime()
+    const days = Math.round((target - today) / 86_400_000)
+    const text = pill.querySelector<HTMLElement>('[data-countdown-text]')
+    if (text) text.textContent = countdownLabel(days)
+    pill.classList.toggle('deadline-pill--urgent', days >= 0 && days <= 30)
+    pill.classList.toggle('deadline-pill--verified', days > 30)
+  }
+}
+
 function init(): void {
   const grid = document.querySelector<HTMLElement>('#listing-grid')
   const form = document.querySelector<HTMLFormElement>('[data-filter-form]')
@@ -58,19 +94,31 @@ function init(): void {
   const empty = document.querySelector<HTMLElement>('[data-testid="empty-state"]')
   const pagination = document.querySelector<HTMLElement>('[data-testid="pagination"]')
   const pageStatus = document.querySelector<HTMLElement>('[data-testid="page-status"]')
-  const clear = document.querySelector<HTMLButtonElement>('[data-testid="clear-filters"]')
-  if (!grid || !form || !count || !empty || !pagination || !pageStatus || !clear) return
+  if (!grid || !form || !count || !empty || !pagination || !pageStatus) return
 
   const search = required<HTMLInputElement>(form, '[data-filter="q"]')
-  const level = required<HTMLSelectElement>(form, '[data-filter="level"]')
+  const levelGroup = required<HTMLElement>(form, '[data-filter="level"]')
   const current = form.querySelector<HTMLSelectElement>('[data-filter="current"]')
   const country = required<HTMLSelectElement>(form, '[data-filter="country"]')
-  const funding = required<HTMLSelectElement>(form, '[data-filter="funding"]')
-  const deadline = form.querySelector<HTMLSelectElement>('[data-filter="deadline"]')
+  const fundingGroup = required<HTMLElement>(form, '[data-filter="funding"]')
+  const deadlineGroup = form.querySelector<HTMLElement>('[data-filter="deadline"]')
   const eligible = form.querySelector<HTMLInputElement>('[data-filter="eligible"]')
   const sort = required<HTMLSelectElement>(document, '[data-filter="sort"]')
   const prev = required<HTMLButtonElement>(pagination, '[data-testid="prev-page"]')
   const next = required<HTMLButtonElement>(pagination, '[data-testid="next-page"]')
+  const clearButtons = document.querySelectorAll<HTMLButtonElement>('[data-clear-filters]')
+
+  const panel = document.querySelector<HTMLElement>('[data-filter-panel]')
+  const panelToggle = document.querySelector<HTMLButtonElement>('[data-filter-toggle]')
+  const chips = document.querySelector<HTMLElement>('[data-active-filters]')
+  const ribbon = document.querySelector<HTMLElement>('[data-quick-ribbon]')
+  const viewToggle = document.querySelector<HTMLElement>('[data-view-toggle]')
+
+  const levelInputs = [...levelGroup.querySelectorAll<HTMLInputElement>('input[type="radio"]')]
+  const fundingInputs = [...fundingGroup.querySelectorAll<HTMLInputElement>('input[type="radio"]')]
+  const deadlineInputs = deadlineGroup
+    ? [...deadlineGroup.querySelectorAll<HTMLInputElement>('input[type="radio"]')]
+    : []
 
   const listStatus: FilterState['status'] =
     grid.dataset.listStatus === 'archived' ? 'archived' : 'active'
@@ -133,13 +181,17 @@ function init(): void {
 
   const state = initialState()
 
+  function checkRadio(inputs: HTMLInputElement[], value: string): void {
+    for (const input of inputs) input.checked = input.value === value
+  }
+
   function syncControls(): void {
     search.value = state.query
-    level.value = state.level
+    checkRadio(levelInputs, state.level)
     if (current) current.value = state.currentLevel
     country.value = state.country ?? 'all'
-    funding.value = state.funding
-    if (deadline) deadline.value = state.deadlineWindow
+    checkRadio(fundingInputs, state.funding)
+    checkRadio(deadlineInputs, state.deadlineWindow)
     sort.value = state.sort
     if (eligible) eligible.checked = state.eligibleOnly
   }
@@ -151,7 +203,8 @@ function init(): void {
     if (current && state.currentLevel !== 'bachelor') params.set('current', state.currentLevel)
     if (state.country && state.country !== 'all') params.set('country', state.country)
     if (state.funding !== 'all') params.set('funding', state.funding)
-    if (deadline && state.deadlineWindow !== 'all') params.set('deadline', state.deadlineWindow)
+    if (deadlineGroup && state.deadlineWindow !== 'all')
+      params.set('deadline', state.deadlineWindow)
     if (state.sort !== 'newest') params.set('sort', state.sort)
     if (eligible && state.eligibleOnly) params.set('eligible', '1')
     if (state.page !== 1) params.set('page', String(state.page))
@@ -168,11 +221,103 @@ function init(): void {
     }
   }
 
+  interface ActiveFilter {
+    label: string
+    clear: () => void
+  }
+
+  function activeFilters(): ActiveFilter[] {
+    const list: ActiveFilter[] = []
+    if (state.query.trim() !== '') {
+      list.push({ label: `“${state.query.trim()}”`, clear: () => { state.query = '' } })
+    }
+    if (state.level !== 'all') {
+      const level = state.level
+      list.push({
+        label: studyLevelLabel(level),
+        clear: () => { state.level = 'all' },
+      })
+    }
+    if (state.country && state.country !== 'all') {
+      const chosen = state.country
+      list.push({ label: chosen, clear: () => { state.country = 'all' } })
+    }
+    if (state.funding !== 'all') {
+      const funding = state.funding
+      list.push({
+        label: FUNDING_CHIP_LABELS[funding as Exclude<Funding, 'all'>],
+        clear: () => { state.funding = 'all' },
+      })
+    }
+    if (deadlineGroup && state.deadlineWindow !== 'all') {
+      const horizon = state.deadlineWindow
+      list.push({
+        label: DEADLINE_CHIP_LABELS[horizon as Exclude<DeadlineWindow, 'all'>],
+        clear: () => { state.deadlineWindow = 'all' },
+      })
+    }
+    if (eligible && state.eligibleOnly) {
+      list.push({ label: 'Likely eligible', clear: () => { state.eligibleOnly = false } })
+    }
+    return list
+  }
+
+  function renderChips(list: ActiveFilter[]): void {
+    if (chips) {
+      chips.replaceChildren(
+        ...list.map((item) => {
+          const li = document.createElement('li')
+          li.className = 'active-filter'
+          const text = document.createElement('span')
+          text.textContent = item.label
+          const remove = document.createElement('button')
+          remove.type = 'button'
+          remove.className = 'active-filter__remove'
+          remove.setAttribute('aria-label', `Remove filter: ${item.label}`)
+          remove.textContent = '×'
+          remove.addEventListener('click', () => {
+            item.clear()
+            state.page = 1
+            syncControls()
+            render()
+          })
+          li.append(text, remove)
+          return li
+        }),
+      )
+    }
+
+    const total = list.length
+    for (const badge of document.querySelectorAll<HTMLElement>('[data-filter-count]')) {
+      badge.textContent = String(total)
+      badge.hidden = total === 0
+    }
+  }
+
+  function syncRibbon(): void {
+    if (!ribbon) return
+    for (const chip of ribbon.querySelectorAll<HTMLButtonElement>('[data-ribbon]')) {
+      const preset = chip.dataset.ribbon
+      const pressed =
+        preset === 'all'
+          ? activeFilters().length === 0
+          : preset === 'eligible'
+            ? state.eligibleOnly
+            : preset === 'fully'
+              ? state.funding === 'fully'
+              : preset === 'deadline30'
+                ? state.deadlineWindow === '30'
+                : preset === 'bachelor'
+                  ? state.level === 'bachelor'
+                  : preset === 'master'
+                    ? state.level === 'master'
+                    : false
+      chip.setAttribute('aria-pressed', pressed ? 'true' : 'false')
+    }
+  }
+
   function render(): void {
-    const filtered = sortIndex(
-      filterIndex(entries, { ...state }, new Date()),
-      state.sort,
-    )
+    const filtered = sortIndex(filterIndex(entries, { ...state }, new Date()), state.sort)
     const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE))
     state.page = Math.min(Math.max(state.page, 1), totalPages)
     const visible = filtered.slice((state.page - 1) * PAGE_SIZE, state.page * PAGE_SIZE)
@@ -183,13 +328,18 @@ function init(): void {
     grid!.replaceChildren(...nodes)
     updatePills(visible)
 
-    count!.textContent = `${filtered.length} ${filtered.length === 1 ? 'scholarship' : 'scholarships'}`
+    count!.textContent = `Showing ${visible.length} of ${filtered.length} ${
+      filtered.length === 1 ? 'scholarship' : 'scholarships'
+    }`
     if (note) note.hidden = !state.eligibleOnly
     empty!.hidden = filtered.length !== 0
     pagination!.hidden = totalPages <= 1
     prev!.disabled = state.page <= 1
     next!.disabled = state.page >= totalPages
     pageStatus!.textContent = `Page ${state.page} of ${totalPages}`
+
+    renderChips(activeFilters())
+    syncRibbon()
     syncUrl()
   }
 
@@ -198,13 +348,18 @@ function init(): void {
     render()
   }
 
-  form.addEventListener('submit', (event) => event.preventDefault())
+  form.addEventListener('submit', (event) => {
+    event.preventDefault()
+    // The primary action never dead-ends: it brings the results into view.
+    document.getElementById('listing-grid')?.scrollIntoView({ block: 'start', behavior: 'smooth' })
+  })
   search.addEventListener('input', () => {
     state.query = search.value
     changed()
   })
-  level.addEventListener('change', () => {
-    state.level = isStudyLevel(level.value) ? level.value : 'all'
+  levelGroup.addEventListener('change', () => {
+    const checked = levelInputs.find((input) => input.checked)
+    state.level = checked && isStudyLevel(checked.value) ? checked.value : 'all'
     changed()
   })
   current?.addEventListener('change', () => {
@@ -212,7 +367,7 @@ function init(): void {
     state.currentLevel = current.value
     // UI next-stage mapping only; eligibility is precomputed from applicant stages.
     state.level = stagesForCurrentLevel(state.currentLevel)[0]
-    level.value = state.level
+    checkRadio(levelInputs, state.level)
     try {
       localStorage.setItem(STORAGE_KEY, state.currentLevel)
     } catch {
@@ -224,12 +379,15 @@ function init(): void {
     state.country = country.value === 'all' ? 'all' : country.value
     changed()
   })
-  funding.addEventListener('change', () => {
-    state.funding = isOneOf(funding.value, FUNDING_VALUES) ? funding.value : 'all'
+  fundingGroup.addEventListener('change', () => {
+    const checked = fundingInputs.find((input) => input.checked)
+    state.funding = checked && isOneOf(checked.value, FUNDING_VALUES) ? checked.value : 'all'
     changed()
   })
-  deadline?.addEventListener('change', () => {
-    state.deadlineWindow = isOneOf(deadline.value, DEADLINE_VALUES) ? deadline.value : 'all'
+  deadlineGroup?.addEventListener('change', () => {
+    const checked = deadlineInputs.find((input) => input.checked)
+    state.deadlineWindow =
+      checked && isOneOf(checked.value, DEADLINE_VALUES) ? checked.value : 'all'
     changed()
   })
   sort.addEventListener('change', () => {
@@ -248,20 +406,71 @@ function init(): void {
     state.page += 1
     render()
   })
-  clear.addEventListener('click', () => {
-    state.query = ''
-    state.level = 'all'
-    if (current) state.currentLevel = 'bachelor'
-    state.country = 'all'
-    state.funding = 'all'
-    state.deadlineWindow = 'all'
-    state.sort = 'newest'
-    state.eligibleOnly = false
-    state.page = 1
+
+  for (const button of clearButtons) {
+    button.addEventListener('click', () => {
+      state.query = ''
+      state.level = 'all'
+      if (current) state.currentLevel = 'bachelor'
+      state.country = 'all'
+      state.funding = 'all'
+      state.deadlineWindow = 'all'
+      state.sort = 'newest'
+      state.eligibleOnly = false
+      state.page = 1
+      syncControls()
+      render()
+    })
+  }
+
+  // Quick ribbon: each chip sets one filter, so it stays a shortcut and never
+  // becomes a second, hidden filter model.
+  ribbon?.addEventListener('click', (event) => {
+    const target = event.target
+    if (!(target instanceof Element)) return
+    const chip = target.closest<HTMLButtonElement>('[data-ribbon]')
+    if (!chip) return
+    const preset = chip.dataset.ribbon
+    if (preset === 'all') {
+      state.query = ''
+      state.level = 'all'
+      state.country = 'all'
+      state.funding = 'all'
+      state.deadlineWindow = 'all'
+      state.eligibleOnly = false
+    } else if (preset === 'eligible') {
+      state.eligibleOnly = true
+    } else if (preset === 'fully') {
+      state.funding = 'fully'
+    } else if (preset === 'deadline30') {
+      state.deadlineWindow = '30'
+    } else if (preset === 'bachelor' || preset === 'master') {
+      state.level = preset
+    }
     syncControls()
-    render()
+    changed()
   })
 
+  panelToggle?.addEventListener('click', () => {
+    if (!panel) return
+    const open = panel.hasAttribute('data-open')
+    panel.toggleAttribute('data-open', !open)
+    panelToggle.setAttribute('aria-expanded', open ? 'false' : 'true')
+  })
+
+  viewToggle?.addEventListener('click', (event) => {
+    const target = event.target
+    if (!(target instanceof Element)) return
+    const button = target.closest<HTMLButtonElement>('[data-view]')
+    if (!button) return
+    const view = button.dataset.view === 'list' ? 'list' : 'grid'
+    grid.dataset.view = view
+    for (const other of viewToggle.querySelectorAll<HTMLButtonElement>('[data-view]')) {
+      other.setAttribute('aria-pressed', other.dataset.view === view ? 'true' : 'false')
+    }
+  })
+
+  refreshCountdowns(new Date())
   syncControls()
   render()
 }
