@@ -1,7 +1,7 @@
 // Client behaviour for the home feed and the archive. The program index arrives
 // as embedded JSON; this module stays browser-safe and never loads seed files
 // or Node APIs.
-import { STUDY_LEVELS, type StudyLevel } from '../lib/constants'
+import { DEFAULT_CURRENT_LEVEL, STUDY_LEVELS, type StudyLevel } from '../lib/constants'
 import { stagesForCurrentLevel } from '../lib/eligibility'
 import { studyLevelLabel } from '../lib/format'
 import {
@@ -164,7 +164,7 @@ function init(): void {
         ? urlCurrent
         : isStudyLevel(storedCurrent)
           ? storedCurrent
-          : 'bachelor',
+          : DEFAULT_CURRENT_LEVEL,
       country:
         countryParam && countryParam !== 'all' && knownCountries.has(countryParam)
           ? countryParam
@@ -351,7 +351,13 @@ function init(): void {
   form.addEventListener('submit', (event) => {
     event.preventDefault()
     // The primary action never dead-ends: it brings the results into view.
-    document.getElementById('listing-grid')?.scrollIntoView({ block: 'start', behavior: 'smooth' })
+    // Honour reduced-motion: the CSS scroll-behavior override cannot reach a
+    // JS-driven scroll, so the media query is checked here.
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    document.getElementById('listing-grid')?.scrollIntoView({
+      block: 'start',
+      behavior: reduceMotion ? 'auto' : 'smooth',
+    })
   })
   search.addEventListener('input', () => {
     state.query = search.value
@@ -411,7 +417,7 @@ function init(): void {
     button.addEventListener('click', () => {
       state.query = ''
       state.level = 'all'
-      if (current) state.currentLevel = 'bachelor'
+      if (current) state.currentLevel = DEFAULT_CURRENT_LEVEL
       state.country = 'all'
       state.funding = 'all'
       state.deadlineWindow = 'all'
