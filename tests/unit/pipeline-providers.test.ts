@@ -68,7 +68,7 @@ test('Gemini posts to the model endpoint with a JSON response type', async () =>
 
   const provider = createProvider(
     'gemini',
-    { apiKey: 'gemini-key', model: 'gemini-2.5-flash' },
+    { apiKey: 'gemini-key', model: 'gemini-3.8-flash' },
     fetchImpl,
   )
   const text = await provider.complete(REQUEST, SIGNAL)
@@ -77,7 +77,7 @@ test('Gemini posts to the model endpoint with a JSON response type', async () =>
 
   const call = readCall(fetchImpl)
   expect(call.url).toBe(
-    'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent',
   )
   expect(call.body.generationConfig).toMatchObject({ responseMimeType: 'application/json' })
   expect(call.body.systemInstruction).toEqual({ parts: [{ text: 'SYS' }] })

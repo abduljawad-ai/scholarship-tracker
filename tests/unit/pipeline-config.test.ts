@@ -12,7 +12,7 @@ test('GEMINI_API_KEY configures only Gemini with the default model', () => {
   expect(Object.keys(config.providers)).toEqual(['gemini'])
   expect(config.providers.gemini).toEqual({
     apiKey: 'test-key',
-    model: 'gemini-2.5-flash',
+    model: 'gemini-3.8-flash',
     keys: [{ label: 'gemini:1', apiKey: 'test-key' }],
   })
 })

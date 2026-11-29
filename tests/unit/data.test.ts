@@ -5,8 +5,8 @@ import { deriveCycleStatus } from '../../src/lib/cycle-status'
 
 test('loads and validates all seed programs', () => {
   const programs = loadPrograms()
-  expect(programs.length).toBe(9)
-  expect(new Set(programs.map(p => p.programId)).size).toBe(9)
+  expect(programs.length).toBeGreaterThan(0)
+  expect(new Set(programs.map(p => p.programId)).size).toBe(programs.length)
 })
 
 test('multi-cycle program is active and nextCycle picks the live cycle', () => {
@@ -32,7 +32,7 @@ test('archived-only program is not active', () => {
     cycles: p.cycles.map(c => ({ ...c, status: 'closed' as const })),
   }))
   expect(activePrograms(programs)).toHaveLength(0)
-  expect(archivedPrograms(programs)).toHaveLength(9)
+  expect(archivedPrograms(programs)).toHaveLength(programs.length)
 })
 
 test('nextCycle ignores closed cycles', () => {

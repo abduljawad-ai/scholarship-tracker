@@ -15,7 +15,7 @@ import type {
 export const USER_AGENT =
   "ScholarshipTrackerBot/1.0 (+https://github.com/abduljawad-ai/scholarship-tracker)"
 
-const DEFAULT_GEMINI_MODEL = "gemini-2.5-flash"
+const DEFAULT_GEMINI_MODEL = "gemini-3.8-flash"
 const DEFAULT_GROQ_MODEL = "openai/gpt-oss-120b"
 
 /**

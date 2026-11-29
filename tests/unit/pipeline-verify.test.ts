@@ -46,7 +46,7 @@ function fakeRouter(options: {
           reason: 'The page states the deadline.',
         }),
         providerId: 'gemini',
-        model: 'gemini-2.5-flash',
+        model: 'gemini-3.8-flash',
       }))) as Router['complete'],
   }
 }
@@ -215,7 +215,7 @@ test('agreement with a supporting quote is verified', async () => {
       reason: 'The page states the deadline.',
     }),
     providerId: 'gemini',
-    model: 'gemini-2.5-flash',
+    model: 'gemini-3.8-flash',
   }))
   const router = fakeRouter({ complete })
 
@@ -233,7 +233,7 @@ test('disagreement is provisional', async () => {
   const complete = vi.fn(async () => ({
     text: JSON.stringify({ agreed: false, quote: null, reason: 'The page says a different date.' }),
     providerId: 'gemini',
-    model: 'gemini-2.5-flash',
+    model: 'gemini-3.8-flash',
   }))
   const router = fakeRouter({ complete })
 
@@ -246,7 +246,7 @@ test('a verifier quote that is not in the page is provisional', async () => {
   const complete = vi.fn(async () => ({
     text: JSON.stringify({ agreed: true, quote: 'close on 9 December 2027', reason: 'ok' }),
     providerId: 'gemini',
-    model: 'gemini-2.5-flash',
+    model: 'gemini-3.8-flash',
   }))
   const router = fakeRouter({ complete })
 
