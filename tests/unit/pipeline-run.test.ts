@@ -173,7 +173,7 @@ function fixture(
     writeFileSync(path.join(dataDir, `${program.programId}.json`), JSON.stringify(program, null, 2))
   }
   writeFileSync(path.join(root, 'pipeline/sources.json'), JSON.stringify(sources, null, 2))
-  for (const prompt of ['extract.md', 'repair.md', 'verify.md', 'discover.md', 'discover-gaps.md']) {
+  for (const prompt of ['extract.md', 'repair.md', 'verify.md', 'discover.md', 'discover-gaps.md', 'extract-image.md', 'verify-image.md']) {
     copyFileSync(path.resolve('pipeline/prompts', prompt), path.join(promptsDir, prompt))
   }
 
@@ -995,4 +995,51 @@ test('parseArgs reads defaults and flags and rejects unknown options', () => {
   expect(parseArgs(['--force-search']).forceSearch).toBe(true)
   expect(() => parseArgs(['--unknown'])).toThrow()
   expect(() => parseArgs(['--max-items', '0'])).toThrow(/positive integer/)
+})
+
+test('an image page is read by the vision path and published', async () => {
+  const f = fixture()
+  const store = createMemoryStore()
+  const png = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])
+
+  const imageFetch: FetchLike = vi.fn(async (url: string) => {
+    if (url.endsWith('/robots.txt')) {
+      return new Response('User-agent: *\nAllow: /\n', {
+        status: 200,
+        headers: { 'content-type': 'text/plain' },
+      })
+    }
+    return new Response(png, { status: 200, headers: { 'content-type': 'image/png' } })
+  })
+
+  const imageExtraction = extractionFixture()
+  const router: Router = {
+    available: (task) => (task === 'verify-image' ? ['gemini'] : ['gemini']),
+    complete: async (request: AiRequest) => {
+      if (request.task === 'extract-image') {
+        // The request must carry the image bytes.
+        if (!request.image || request.image.mimeType !== 'image/png') {
+          throw new Error('extract-image request did not include the image')
+        }
+        return { text: JSON.stringify(imageExtraction), providerId: 'gemini', model: 'test' }
+      }
+      const field = /Field: (\w+)/.exec(request.user)?.[1] ?? 'deadline'
+      const quote =
+        field === 'applyUrl' ? 'Apply at https://example.org/apply/' : 'close on 1 December 2027'
+      return {
+        text: JSON.stringify({ agreed: true, quote, reason: 'ok' }),
+        providerId: 'gemini',
+        model: 'test',
+      }
+    },
+  }
+
+  const result = await run(f, { store, router, fetchImpl: imageFetch })
+
+  expect(result.summary.status).toBe('complete')
+  expect(result.summary.published).toEqual(['example-program'])
+  const program = readProgram(f)
+  expect(program.cycles[0]!.dates.deadline).toBe(DEADLINE)
+  // A vision-confirmed deadline is verified; the second model agreed.
+  expect(program.cycles[0]!.verification.deadline).toBe('verified')
 })

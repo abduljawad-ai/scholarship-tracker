@@ -7,6 +7,7 @@ import { todayInPakistan } from "../../src/lib/cycle-status"
 import { loadProgramsFrom } from "../../src/lib/data"
 import type { Program } from "../../src/lib/schema"
 import { extractScholarship, repairExtraction, validateExtraction } from "./extract"
+import { extractImageScholarship } from "./extract-image"
 import {
   clearRobotsCache,
   fetchText,
@@ -412,51 +413,20 @@ export async function runPipeline(options: RunOptions): Promise<RunResult> {
           continue
         }
 
+        // An image (or a scanned PDF kept as image bytes) has no text to length-
+        // check; it is validated by the vision path instead. Only text pages are
+        // subject to the short/shrunk-page guard.
         const suspicious =
-          snapshot.text.length < MIN_PAGE_LENGTH ||
-          (previousPage !== undefined &&
-            previousPage.textLength > 0 &&
-            snapshot.text.length < previousPage.textLength * 0.4)
+          snapshot.image === undefined &&
+          (snapshot.text.length < MIN_PAGE_LENGTH ||
+            (previousPage !== undefined &&
+              previousPage.textLength > 0 &&
+              snapshot.text.length < previousPage.textLength * 0.4))
 
         if (suspicious) {
           const message = `Suspicious page: ${snapshot.text.length} characters`
           commit(recordSourceFailure(state, source.sourceId, startedAt))
           commit(markItemFailed(state, key, message, startedAt, config.maxAttempts, false))
-          failed.push({ item: key, error: message })
-          statFor(source.sourceId).failed += 1
-          continue
-        }
-
-        let extraction: Extraction
-        const extractionProviders = new Set<ProviderId>()
-
-        try {
-          const extracted = await extractScholarship({
-            source,
-            snapshot,
-            promptsDir: config.promptsDir,
-            router,
-          })
-          for (const providerId of extracted.providerIds) extractionProviders.add(providerId)
-          extraction = extracted.extraction
-
-          const errors = validateExtraction(extraction, snapshot, source)
-          if (errors.length > 0) {
-            const repaired = await repairExtraction({
-              source,
-              snapshot,
-              promptsDir: config.promptsDir,
-              router,
-              previous: extraction,
-              errors,
-            })
-            for (const providerId of repaired.providerIds) extractionProviders.add(providerId)
-            extraction = repaired.extraction
-          }
-        } catch (err) {
-          if (err instanceof ProvidersExhaustedError) throw err
-          const message = err instanceof Error ? err.message : String(err)
-          commit(markItemFailed(state, key, message, startedAt, config.maxAttempts))
           failed.push({ item: key, error: message })
           statFor(source.sourceId).failed += 1
           continue
@@ -471,16 +441,89 @@ export async function runPipeline(options: RunOptions): Promise<RunResult> {
           continue
         }
 
+        // Vision path: the page is an image or a scanned PDF with no text layer.
+        // It runs its own extract + second-vision-model confirmation, so it does
+        // not go through the text verifyExtraction below.
+        if (snapshot.image) {
+          const vision = await extractImageScholarship({
+            source,
+            snapshot,
+            promptsDir: config.promptsDir,
+            router,
+            today,
+          })
+          for (const reason of vision.warnings) addWarning(`${source.programId}: ${reason}`)
+
+          const merged = mergeExtraction(program, vision.extraction, source, {
+            today,
+            now,
+            verifiedFields: vision.verifiedFields,
+            guideVerified: false,
+          })
+
+          if (!dryRun) writeProgramFile(merged, config.dataDir)
+          programs.set(merged.programId, merged)
+
+          commit(
+            updateItem(state, key, {
+              state: "published",
+              hash: snapshot.hash,
+              lastError: null,
+              updatedAt: startedAt,
+            }),
+          )
+          commit(updatePage(state, key, snapshot, startedAt))
+          commit(resetSourceHealth(state, source.sourceId, startedAt))
+          published.push(merged.programId)
+          statFor(source.sourceId).published += 1
+          continue
+        }
+
+        let extraction: Extraction
+        const textProviders = new Set<ProviderId>()
+
+        try {
+          const extracted = await extractScholarship({
+            source,
+            snapshot,
+            promptsDir: config.promptsDir,
+            router,
+          })
+          for (const providerId of extracted.providerIds) textProviders.add(providerId)
+          extraction = extracted.extraction
+
+          const errors = validateExtraction(extraction, snapshot, source)
+          if (errors.length > 0) {
+            const repaired = await repairExtraction({
+              source,
+              snapshot,
+              promptsDir: config.promptsDir,
+              router,
+              previous: extraction,
+              errors,
+            })
+            for (const providerId of repaired.providerIds) textProviders.add(providerId)
+            extraction = repaired.extraction
+          }
+        } catch (err) {
+          if (err instanceof ProvidersExhaustedError) throw err
+          const message = err instanceof Error ? err.message : String(err)
+          commit(markItemFailed(state, key, message, startedAt, config.maxAttempts))
+          failed.push({ item: key, error: message })
+          statFor(source.sourceId).failed += 1
+          continue
+        }
+
         const needsVerification = extraction.cycles.some(
           (cycle) => cycle.dates.deadline !== null || cycle.apply.url !== null,
         )
         if (
           needsVerification &&
-          router.available("verify", [...extractionProviders]).length === 0
+          router.available("verify", [...textProviders]).length === 0
         ) {
           addWarning(
             `No independent verifier for ${source.programId}: ` +
-              `the extraction used ${[...extractionProviders].join(", ")}. ` +
+              `the extraction used ${[...textProviders].join(", ")}. ` +
               "Deadlines and apply links stay provisional.",
           )
         }
@@ -490,7 +533,7 @@ export async function runPipeline(options: RunOptions): Promise<RunResult> {
           source,
           snapshot,
           extraction,
-          [...extractionProviders],
+          [...textProviders],
           config,
           today,
           fetchImpl,

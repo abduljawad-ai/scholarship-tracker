@@ -17,12 +17,24 @@ export function createCloudflareProvider(
     async complete(request: AiRequest, signal: AbortSignal): Promise<string> {
       const url = `https://api.cloudflare.com/client/v4/accounts/${settings.accountId}/ai/run/${settings.model}`
 
+      // Cloudflare Workers AI vision models take the image as a base64 data
+      // URL in the user content. Text-only tasks never set `image`.
+      const userContent = request.image
+        ? [
+            { type: "text", text: request.user },
+            {
+              type: "image_url",
+              image_url: { url: `data:${request.image.mimeType};base64,${request.image.data}` },
+            },
+          ]
+        : request.user
+
       const body = (await postJson(
         url,
         {
           messages: [
             { role: "system", content: request.system },
-            { role: "user", content: request.user },
+            { role: "user", content: userContent },
           ],
           temperature: request.temperature,
           max_tokens: request.maxOutputTokens,

@@ -126,7 +126,12 @@ export function loadConfig(
     // Verification never includes Groq: it is the primary extractor and must
     // not check its own work. See docs/research/2026-11-28-free-ai-provider-limits.md.
     "extract-long": ["gemini", "cloudflare"],
+    // Vision tasks need a model that accepts images. Gemini is the only
+    // configured provider with a free vision tier; Cloudflare is a fallback
+    // when an explicit vision model is set.
+    "extract-image": ["gemini", "cloudflare"],
     verify: ["gemini", "cloudflare"],
+    "verify-image": ["gemini", "cloudflare"],
     discover: ["groq", "gemini"],
   }
 
