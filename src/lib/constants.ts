@@ -4,6 +4,9 @@ export const PUBLIC_REPO_URL = "https://github.com/abduljawad-ai/scholarship-tra
 export const STUDY_LEVELS = ["matric", "intermediate", "bachelor", "master", "phd"] as const
 export type StudyLevel = (typeof STUDY_LEVELS)[number]
 
+/** The stage a visitor is assumed to be in before they choose one. */
+export const DEFAULT_CURRENT_LEVEL: StudyLevel = "bachelor"
+
 export const VERIFICATION_STATUSES = ["verified", "provisional", "unverified"] as const
 export type VerificationStatus = (typeof VERIFICATION_STATUSES)[number]
 

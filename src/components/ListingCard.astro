@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro'
+import { DEFAULT_CURRENT_LEVEL } from '../lib/constants'
 import type { ProgramIndexEntry } from '../lib/filters'
 import { daysUntil, formatDate, fundingLabel, studyLevelLabel } from '../lib/format'
 
@@ -92,7 +93,7 @@ const proofLine =
         <span
           class="chip chip--eligible"
           data-eligible-pill
-          hidden={!entry.likelyEligibleFor.includes('bachelor')}
+          hidden={!entry.likelyEligibleFor.includes(DEFAULT_CURRENT_LEVEL)}
         >
           <Icon name="check" size={12} />
           Likely eligible
