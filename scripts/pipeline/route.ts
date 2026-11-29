@@ -6,6 +6,7 @@ import { extractScholarship, repairExtraction, validateExtraction } from "./extr
 import { FetchError, fetchText, robotsAllows, type FetchLike } from "./fetch"
 import { leadIdFor, promoteLead, upsertLead, writeLeadFile } from "./leads"
 import { createProgramFromExtraction, writeProgramFile } from "./publish"
+import { writeDiscoveredSource } from "./sources"
 import { normalizeUrl } from "./text"
 import { assessTrust, classifyHost, type HostAuthority } from "./trust"
 import type {
@@ -426,6 +427,25 @@ export async function routeCandidates(options: RouteOptions): Promise<RouteResul
           })
 
           if (!dryRun) writeProgramFile(program, config.dataDir)
+          // Register the new program for the daily walk. Without this the
+          // program is published once and never re-checked, so its deadline
+          // silently goes stale. The overlay is machine-owned; the curated
+          // registry still wins on any sourceId collision.
+          if (!dryRun) {
+            writeDiscoveredSource(config.discoveredSourcesPath, {
+              // Derive the sourceId from the program, not the candidate: many
+              // search candidates share sourceId "search", which would collide.
+              sourceId: `auto-${program.programId}`,
+              programId: program.programId,
+              provider: candidate.provider,
+              officialHosts: officialHostsFor(host, registrySources),
+              pageUrls: [candidate.officialUrl],
+              indexUrls: [],
+              discovery: false,
+              archived: false,
+              mode: "extract",
+            })
+          }
           programs.set(program.programId, program)
           programIds.add(program.programId)
           programUrls.add(key)

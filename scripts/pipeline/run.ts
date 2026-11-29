@@ -27,7 +27,7 @@ import {
 import { loadLeadsFrom } from "./leads"
 import { routeCandidates, type RouteResult } from "./route"
 import { runSearchDiscovery, type SearchDiscoveryResult } from "./search/discover"
-import { loadSources } from "./sources"
+import { loadSourcesWithDiscovered } from "./sources"
 import {
   createFileStore,
   createMemoryStore,
@@ -221,7 +221,7 @@ export async function runPipeline(options: RunOptions): Promise<RunResult> {
 
   clearRobotsCache()
 
-  const sources = loadSources(config.registryPath)
+  const sources = loadSourcesWithDiscovered(config.registryPath, config.discoveredSourcesPath)
   const activeSources = sources.filter(
     (source) =>
       !source.archived && (sourceId === undefined || source.sourceId === sourceId),

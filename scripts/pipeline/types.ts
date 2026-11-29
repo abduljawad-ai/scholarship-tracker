@@ -173,6 +173,8 @@ export interface PipelineConfig {
   leadsDir: string
   statePath: string
   registryPath: string
+  /** Machine-owned overlay of sources the robot discovered and promoted. */
+  discoveredSourcesPath: string
   candidatesPath: string
   runStatusPath: string
   reportsDir: string

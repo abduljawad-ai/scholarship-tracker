@@ -135,6 +135,7 @@ export function loadConfig(
     leadsDir: resolve("src/data/leads"),
     statePath: resolve("pipeline/state.json"),
     registryPath: resolve("pipeline/sources.json"),
+    discoveredSourcesPath: resolve("pipeline/discovered-sources.json"),
     candidatesPath: resolve("pipeline/candidates.json"),
     runStatusPath: resolve("src/data/run-status.json"),
     reportsDir: resolve("pipeline/runs"),
