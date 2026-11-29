@@ -445,3 +445,25 @@ test("an existing program URL is not published twice", async () => {
   expect(result.candidates[0]?.status).toBe("published")
   expect(result.routed[0]?.destination).toBe("existing")
 })
+
+test("publishing a program registers a discovered source so later runs re-check it", async () => {
+  const { config } = workspace()
+  await routeCandidates({
+    config,
+    router: routerMock(),
+    now: NOW,
+    today: TODAY,
+    fetchImpl: fetchMock(),
+    programs: new Map(),
+    leads: [],
+    candidates: [candidate()],
+    pages: new Map([[PAGE_URL, PAGE]]),
+    registrySources: [SOURCE],
+  })
+
+  const overlay = JSON.parse(readFileSync(config.discoveredSourcesPath, "utf8"))
+  expect(overlay).toHaveLength(1)
+  expect(overlay[0].programId).toBe("example-scholarship-2027")
+  expect(overlay[0].mode).toBe("extract")
+  expect(overlay[0].pageUrls).toEqual([PAGE_URL])
+})

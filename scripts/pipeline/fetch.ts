@@ -46,6 +46,11 @@ const ALLOWED_TEXT_TYPES = new Set([
   "application/pdf",
 ])
 
+// Raster images are fetched as bytes and read by a vision model. SVG is text
+// (handled above as image/svg+xml is intentionally excluded — it is markup, not
+// a photo, and htmlToText already drops inline SVG).
+const ALLOWED_IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp"])
+
 const ACCEPT =
   "text/html, application/xhtml+xml, application/xml, text/xml, application/rss+xml, application/atom+xml, application/pdf, text/plain;q=0.9, */*;q=0.1"
 
@@ -122,6 +127,20 @@ export async function fetchText(
   const contentType = normalizeContentType(response.headers.get("content-type"))
   const finalUrl = response.url || url
 
+  if (ALLOWED_IMAGE_TYPES.has(contentType)) {
+    const bytes = new Uint8Array(await response.arrayBuffer())
+    const data = Buffer.from(bytes).toString("base64")
+    return {
+      url,
+      finalUrl,
+      status: response.status,
+      contentType,
+      hash: hashText(data),
+      text: "",
+      image: { mimeType: contentType, data },
+    }
+  }
+
   if (!ALLOWED_TEXT_TYPES.has(contentType)) {
     throw new FetchError(
       `Unsupported content type "${contentType || "unknown"}" for ${url}`,
@@ -133,7 +152,20 @@ export async function fetchText(
   if (contentType === "application/pdf") {
     const bytes = new Uint8Array(await response.arrayBuffer())
     const text = await pdfToText(bytes)
-    return { url, finalUrl, status: response.status, contentType, hash: hashText(text), text }
+    const snapshot: PageSnapshot = {
+      url,
+      finalUrl,
+      status: response.status,
+      contentType,
+      hash: hashText(text),
+      text,
+    }
+    // A scanned PDF has no text layer. Keep the bytes so the caller can send
+    // the first page to a vision model instead of failing the 400-char guard.
+    if (text.trim().length === 0) {
+      snapshot.image = { mimeType: "application/pdf", data: Buffer.from(bytes).toString("base64") }
+    }
+    return snapshot
   }
 
   const raw = await response.text()

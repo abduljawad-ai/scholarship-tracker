@@ -173,7 +173,7 @@ function fixture(
     writeFileSync(path.join(dataDir, `${program.programId}.json`), JSON.stringify(program, null, 2))
   }
   writeFileSync(path.join(root, 'pipeline/sources.json'), JSON.stringify(sources, null, 2))
-  for (const prompt of ['extract.md', 'repair.md', 'verify.md', 'discover.md', 'discover-gaps.md']) {
+  for (const prompt of ['extract.md', 'repair.md', 'verify.md', 'discover.md', 'discover-gaps.md', 'extract-image.md', 'verify-image.md']) {
     copyFileSync(path.resolve('pipeline/prompts', prompt), path.join(promptsDir, prompt))
   }
 
@@ -765,6 +765,24 @@ test('five consecutive fetch failures retire a source and block live mode', asyn
   expect(readRunStatus(f).mode).toBe('sample')
 })
 
+test('a permanent 404 dead-letters the item after the attempt budget', async () => {
+  const f = fixture()
+  const store = createMemoryStore()
+  const missing = fakeFetch('', { status: 404 })
+  const day = (n: number) => new Date(NOW.getTime() + n * 86_400_000)
+
+  await run(f, { store, fetchImpl: missing, now: day(0) })
+  await run(f, { store, fetchImpl: missing, now: day(1) })
+  await run(f, { store, fetchImpl: missing, now: day(2) })
+
+  expect(store.get().run?.items[KEY]?.state).toBe('dead')
+
+  // A dead item is never fetched again.
+  const fourth = await run(f, { store, fetchImpl: fakeFetch(), now: day(3) })
+  expect(fourth.summary.checked).toBe(0)
+  expect(fourth.summary.failed).toEqual([])
+})
+
 test('a source inside its backoff window is skipped', async () => {
   const f = fixture()
   const store = createMemoryStore()
@@ -977,4 +995,71 @@ test('parseArgs reads defaults and flags and rejects unknown options', () => {
   expect(parseArgs(['--force-search']).forceSearch).toBe(true)
   expect(() => parseArgs(['--unknown'])).toThrow()
   expect(() => parseArgs(['--max-items', '0'])).toThrow(/positive integer/)
+})
+
+test('an image page is read by the vision path and published', async () => {
+  const f = fixture()
+  const store = createMemoryStore()
+  const png = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])
+
+  const imageFetch: FetchLike = vi.fn(async (url: string) => {
+    if (url.endsWith('/robots.txt')) {
+      return new Response('User-agent: *\nAllow: /\n', {
+        status: 200,
+        headers: { 'content-type': 'text/plain' },
+      })
+    }
+    return new Response(png, { status: 200, headers: { 'content-type': 'image/png' } })
+  })
+
+  const imageExtraction = extractionFixture()
+  const router: Router = {
+    available: (task) => (task === 'verify-image' ? ['gemini'] : ['gemini']),
+    complete: async (request: AiRequest) => {
+      if (request.task === 'extract-image') {
+        // The request must carry the image bytes.
+        if (!request.image || request.image.mimeType !== 'image/png') {
+          throw new Error('extract-image request did not include the image')
+        }
+        return { text: JSON.stringify(imageExtraction), providerId: 'gemini', model: 'test' }
+      }
+      const field = /Field: (\w+)/.exec(request.user)?.[1] ?? 'deadline'
+      const quote =
+        field === 'applyUrl' ? 'Apply at https://example.org/apply/' : 'close on 1 December 2027'
+      return {
+        text: JSON.stringify({ agreed: true, quote, reason: 'ok' }),
+        providerId: 'gemini',
+        model: 'test',
+      }
+    },
+  }
+
+  const result = await run(f, { store, router, fetchImpl: imageFetch })
+
+  expect(result.summary.status).toBe('complete')
+  expect(result.summary.published).toEqual(['example-program'])
+  const program = readProgram(f)
+  expect(program.cycles[0]!.dates.deadline).toBe(DEADLINE)
+  // A vision-confirmed deadline is verified; the second model agreed.
+  expect(program.cycles[0]!.verification.deadline).toBe('verified')
+})
+
+test('warns when a discovery monitor source is a bare portal root with no index', async () => {
+  // A monitor source with programId null and a bare root URL, no index page.
+  const gated = source({
+    sourceId: 'gated',
+    programId: null,
+    pageUrls: ['https://portal.example.org/'],
+    indexUrls: [],
+    discovery: true,
+    mode: 'monitor',
+  })
+  const f = fixture([source(), gated])
+  const result = await run(f, { discovery: true })
+
+  expect(
+    result.summary.warnings.some(
+      (w) => w.includes('gated') && w.includes('bare portal root'),
+    ),
+  ).toBe(true)
 })

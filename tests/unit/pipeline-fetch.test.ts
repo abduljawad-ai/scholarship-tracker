@@ -213,3 +213,47 @@ test('robots.txt is cached per origin', async () => {
 
   expect(fetchImpl).toHaveBeenCalledTimes(1)
 })
+
+test('an image response returns base64 bytes and empty text', async () => {
+  const png = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])
+  const fetchImpl = vi.fn<FetchLike>(async () =>
+    response(png, { status: 200, headers: { 'content-type': 'image/png' } }),
+  )
+
+  const snapshot = await fetchText('https://example.com/poster.png', { fetchImpl })
+
+  expect(snapshot.contentType).toBe('image/png')
+  expect(snapshot.text).toBe('')
+  expect(snapshot.image?.mimeType).toBe('image/png')
+  expect(snapshot.image?.data).toBe(Buffer.from(png).toString('base64'))
+  expect(snapshot.hash).toMatch(/^[a-f0-9]{64}$/)
+})
+
+test('a scanned PDF with no text layer keeps its bytes for the vision path', async () => {
+  const pdfBytes = new Uint8Array([0x25, 0x50, 0x44, 0x46, 0x2d])
+  // pdfToText is mocked to return empty text, as a scanned PDF would.
+  const { pdfToText } = await import('../../scripts/pipeline/pdf')
+  vi.mocked(pdfToText).mockResolvedValueOnce('')
+
+  const fetchImpl = vi.fn<FetchLike>(async () =>
+    response(pdfBytes, { status: 200, headers: { 'content-type': 'application/pdf' } }),
+  )
+
+  const snapshot = await fetchText('https://example.com/scan.pdf', { fetchImpl })
+
+  expect(snapshot.text).toBe('')
+  expect(snapshot.image?.mimeType).toBe('application/pdf')
+  expect(snapshot.image?.data).toBe(Buffer.from(pdfBytes).toString('base64'))
+})
+
+test('a text PDF still returns text and no image', async () => {
+  const pdfBytes = new Uint8Array([0x25, 0x50, 0x44, 0x46, 0x2d])
+  const fetchImpl = vi.fn<FetchLike>(async () =>
+    response(pdfBytes, { status: 200, headers: { 'content-type': 'application/pdf' } }),
+  )
+
+  const snapshot = await fetchText('https://example.com/real.pdf', { fetchImpl })
+
+  expect(snapshot.text).toBe('PDF body')
+  expect(snapshot.image).toBeUndefined()
+})

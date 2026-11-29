@@ -1,7 +1,7 @@
 // Shared types for the data pipeline. Browser code must never import this
 // module; it is Node-only and describes the robot's contracts.
 
-export type AiTask = 'extract' | 'extract-long' | 'verify' | 'discover'
+export type AiTask = 'extract' | 'extract-long' | 'extract-image' | 'verify' | 'verify-image' | 'discover'
 
 export type ProviderId = 'gemini' | 'groq' | 'cloudflare' | 'openrouter'
 
@@ -46,6 +46,11 @@ export interface PageSnapshot {
   text: string
   /** Raw HTML for discovery link extraction; absent for PDFs and plain text. */
   html?: string
+  /**
+   * Base64 image bytes, present only for raster images. The vision path reads
+   * this; the text path ignores it. `mimeType` is the declared image type.
+   */
+  image?: { mimeType: string; data: string }
 }
 
 export interface EvidenceFact {
@@ -92,6 +97,12 @@ export interface AiRequest {
   user: string
   temperature: number
   maxOutputTokens: number
+  /**
+   * An image to read, for the vision tasks. Base64-encoded bytes plus the MIME
+   * type. Text-only providers ignore it; a vision request is only routed to a
+   * provider that can accept it.
+   */
+  image?: { mimeType: string; data: string }
 }
 
 export interface AiResponse {
@@ -173,6 +184,8 @@ export interface PipelineConfig {
   leadsDir: string
   statePath: string
   registryPath: string
+  /** Machine-owned overlay of sources the robot discovered and promoted. */
+  discoveredSourcesPath: string
   candidatesPath: string
   runStatusPath: string
   reportsDir: string

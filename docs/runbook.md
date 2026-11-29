@@ -256,6 +256,21 @@ no fact can be verified and the run says so in `### Warnings`. The ranked
 free-tier research behind this order is in
 `docs/research/2026-11-28-free-ai-provider-limits.md`.
 
+### Images and scanned PDFs (vision)
+
+Some official announcements exist only as a poster, a screenshot, or a scanned
+PDF with no text layer. When a fetched page is a raster image (JPEG/PNG/WebP) or
+a PDF whose text layer is empty, the robot reads it with a **vision model**
+(Gemini, then Cloudflare) instead of failing the short-page guard.
+
+The trust rule is the same, with one documented difference: an image has no
+source text to quote against, so an evidence `quote` is the model's
+**transcription** of what the image shows. A transcribed fact is published only
+when it is plausible (real calendar date, HTTPS apply link) **and** a second
+vision model reads the same value from the same image. Anything else is dropped,
+never guessed. The `extract-image` and `verify-image` tasks are routed like the
+other vision-capable work and honour the same key pools and cooldowns.
+
 GitHub emails the repository owner when a scheduled workflow fails, so no extra
 alert service is needed.
 
@@ -270,6 +285,13 @@ Every entry in `pipeline/sources.json` has a `mode`:
 
 Use `monitor` rather than guessing a cycle from prose. A monitor source keeps its
 last curated cycle in `src/data/` and never invents a deadline.
+
+A monitor source pointed at a bare portal root (for example
+`https://www.uok.edu.pk/`) is usually a login or landing page. Discovery can only
+read that host's `sitemap.xml`, not the public notice behind the portal. Prefer a
+public notices/announcement URL in `indexUrls`, and read the run report: it warns
+once per bare-root monitor source so the blind spot is visible rather than silent.
+Discovery scoring already prefers a public notice page over a bare root.
 
 ### Evidence gates the listing
 

@@ -1,8 +1,13 @@
-import { mkdtempSync, writeFileSync } from 'node:fs'
+import { mkdtempSync, writeFileSync, readFileSync, existsSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { expect, test } from 'vitest'
-import { loadSources } from '../../scripts/pipeline/sources'
+import {
+  loadSources,
+  loadSourcesWithDiscovered,
+  writeDiscoveredSource,
+} from '../../scripts/pipeline/sources'
+import type { SourceConfig } from '../../scripts/pipeline/types'
 
 function registryFile(content: unknown): string {
   const dir = mkdtempSync(path.join(tmpdir(), 'sources-'))
@@ -65,4 +70,78 @@ test('rejects an unknown field', () => {
 
 test('rejects a missing file with a readable error', () => {
   expect(() => loadSources('/nonexistent/pipeline/sources.json')).toThrow(/sources/i)
+})
+
+// --- discovered overlay (P4: re-check promoted programs) ---
+
+function tempDir(): string {
+  return mkdtempSync(path.join(tmpdir(), 'discovered-'))
+}
+
+const AUTO_SOURCE: SourceConfig = {
+  sourceId: 'auto-zebra-scholarship',
+  programId: 'zebra-scholarship',
+  provider: 'Example Foundation',
+  officialHosts: ['example.org'],
+  pageUrls: ['https://example.org/scholarship/'],
+  indexUrls: [],
+  discovery: false,
+  archived: false,
+  mode: 'extract',
+}
+
+test('loadSourcesWithDiscovered returns curated only when overlay is absent', () => {
+  const dir = tempDir()
+  const registry = path.join(dir, 'sources.json')
+  writeFileSync(registry, JSON.stringify([VALID_SOURCE]))
+  const discovered = path.join(dir, 'discovered-sources.json')
+
+  const sources = loadSourcesWithDiscovered(registry, discovered)
+  expect(sources).toHaveLength(1)
+  expect(sources[0]!.sourceId).toBe('chevening')
+})
+
+test('discovered overlay adds programs the curated registry does not have', () => {
+  const dir = tempDir()
+  const registry = path.join(dir, 'sources.json')
+  const discovered = path.join(dir, 'discovered-sources.json')
+  writeFileSync(registry, JSON.stringify([VALID_SOURCE]))
+  writeDiscoveredSource(discovered, AUTO_SOURCE)
+
+  const sources = loadSourcesWithDiscovered(registry, discovered)
+  expect(sources.map((s) => s.sourceId).sort()).toEqual(['auto-zebra-scholarship', 'chevening'])
+})
+
+test('curated registry wins on a duplicate sourceId', () => {
+  const dir = tempDir()
+  const registry = path.join(dir, 'sources.json')
+  const discovered = path.join(dir, 'discovered-sources.json')
+  // Curated chevening points at /scholarships/; overlay tries to override it.
+  writeFileSync(registry, JSON.stringify([VALID_SOURCE]))
+  writeDiscoveredSource(discovered, { ...AUTO_SOURCE, sourceId: 'chevening' })
+
+  const sources = loadSourcesWithDiscovered(registry, discovered)
+  const chevening = sources.find((s) => s.sourceId === 'chevening')!
+  expect(sources).toHaveLength(1)
+  expect(chevening.pageUrls[0]).toContain('/scholarships/')
+})
+
+test('writeDiscoveredSource replaces an existing entry with the same id', () => {
+  const dir = tempDir()
+  const discovered = path.join(dir, 'discovered-sources.json')
+  writeDiscoveredSource(discovered, AUTO_SOURCE)
+  writeDiscoveredSource(discovered, { ...AUTO_SOURCE, provider: 'Updated Foundation' })
+
+  const stored = JSON.parse(readFileSync(discovered, 'utf8'))
+  expect(stored).toHaveLength(1)
+  expect(stored[0].provider).toBe('Updated Foundation')
+})
+
+test('writeDiscoveredSource refuses an invalid source', () => {
+  const dir = tempDir()
+  const discovered = path.join(dir, 'discovered-sources.json')
+  expect(() =>
+    writeDiscoveredSource(discovered, { ...AUTO_SOURCE, pageUrls: ['http://insecure.example/'] }),
+  ).toThrow()
+  expect(existsSync(discovered)).toBe(false)
 })

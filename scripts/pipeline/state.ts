@@ -289,7 +289,9 @@ export function startOrResumeRun(
 
   const carried: Record<string, ItemCheckpoint> = {}
   for (const [key, item] of Object.entries(state.run?.items ?? {})) {
-    if (item.state === "failed" || item.state === "pending") {
+    // Carry dead items too: a dead-lettered page must stay skipped on later
+    // runs, otherwise it is re-queued and the attempt budget never sticks.
+    if (item.state === "failed" || item.state === "pending" || item.state === "dead") {
       carried[key] = item
     }
   }

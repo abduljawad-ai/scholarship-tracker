@@ -7,6 +7,7 @@ import { todayInPakistan } from "../../src/lib/cycle-status"
 import { loadProgramsFrom } from "../../src/lib/data"
 import type { Program } from "../../src/lib/schema"
 import { extractScholarship, repairExtraction, validateExtraction } from "./extract"
+import { extractImageScholarship } from "./extract-image"
 import {
   clearRobotsCache,
   fetchText,
@@ -27,7 +28,7 @@ import {
 import { loadLeadsFrom } from "./leads"
 import { routeCandidates, type RouteResult } from "./route"
 import { runSearchDiscovery, type SearchDiscoveryResult } from "./search/discover"
-import { loadSources } from "./sources"
+import { loadSourcesWithDiscovered } from "./sources"
 import {
   createFileStore,
   createMemoryStore,
@@ -80,6 +81,9 @@ export interface RunResult {
 const MIN_PAGE_LENGTH = 400
 const SOURCE_RETIRE_AFTER = 5
 const MAX_BACKOFF_MINUTES = 24 * 60
+// 4xx responses that mean the page is permanently gone. A 403 is excluded (it
+// may be a cloud-IP block that clears), as are 408/425/429 (retryable).
+const PERMANENT_FETCH_STATUSES = new Set([404, 410, 451])
 
 function defaultSourceHealth(): SourceHealth {
   return { lastFetchedAt: null, failures: 0, retired: false, nextEligibleAt: null }
@@ -218,7 +222,7 @@ export async function runPipeline(options: RunOptions): Promise<RunResult> {
 
   clearRobotsCache()
 
-  const sources = loadSources(config.registryPath)
+  const sources = loadSourcesWithDiscovered(config.registryPath, config.discoveredSourcesPath)
   const activeSources = sources.filter(
     (source) =>
       !source.archived && (sourceId === undefined || source.sourceId === sourceId),
@@ -345,14 +349,19 @@ export async function runPipeline(options: RunOptions): Promise<RunResult> {
           })
         } catch (err) {
           const message = err instanceof Error ? err.message : String(err)
-          if (err instanceof FetchError && err.status === 403) {
+          const status = err instanceof FetchError ? err.status : null
+          if (status === 403) {
             addWarning(
               `${source.sourceId}: HTTP 403. The site may block cloud IPs; ` +
                 "the source will retry after its cooldown.",
             )
           }
+          // A page that is gone (404/410/451) will never succeed, so dead-letter
+          // it after the normal attempt budget instead of retrying every run.
+          const permanent =
+            status !== null && PERMANENT_FETCH_STATUSES.has(status)
           commit(recordSourceFailure(state, source.sourceId, startedAt))
-          commit(markItemFailed(state, key, message, startedAt, config.maxAttempts, false))
+          commit(markItemFailed(state, key, message, startedAt, config.maxAttempts, permanent))
           failed.push({ item: key, error: message })
           statFor(source.sourceId).failed += 1
           continue
@@ -404,51 +413,20 @@ export async function runPipeline(options: RunOptions): Promise<RunResult> {
           continue
         }
 
+        // An image (or a scanned PDF kept as image bytes) has no text to length-
+        // check; it is validated by the vision path instead. Only text pages are
+        // subject to the short/shrunk-page guard.
         const suspicious =
-          snapshot.text.length < MIN_PAGE_LENGTH ||
-          (previousPage !== undefined &&
-            previousPage.textLength > 0 &&
-            snapshot.text.length < previousPage.textLength * 0.4)
+          snapshot.image === undefined &&
+          (snapshot.text.length < MIN_PAGE_LENGTH ||
+            (previousPage !== undefined &&
+              previousPage.textLength > 0 &&
+              snapshot.text.length < previousPage.textLength * 0.4))
 
         if (suspicious) {
           const message = `Suspicious page: ${snapshot.text.length} characters`
           commit(recordSourceFailure(state, source.sourceId, startedAt))
           commit(markItemFailed(state, key, message, startedAt, config.maxAttempts, false))
-          failed.push({ item: key, error: message })
-          statFor(source.sourceId).failed += 1
-          continue
-        }
-
-        let extraction: Extraction
-        const extractionProviders = new Set<ProviderId>()
-
-        try {
-          const extracted = await extractScholarship({
-            source,
-            snapshot,
-            promptsDir: config.promptsDir,
-            router,
-          })
-          for (const providerId of extracted.providerIds) extractionProviders.add(providerId)
-          extraction = extracted.extraction
-
-          const errors = validateExtraction(extraction, snapshot, source)
-          if (errors.length > 0) {
-            const repaired = await repairExtraction({
-              source,
-              snapshot,
-              promptsDir: config.promptsDir,
-              router,
-              previous: extraction,
-              errors,
-            })
-            for (const providerId of repaired.providerIds) extractionProviders.add(providerId)
-            extraction = repaired.extraction
-          }
-        } catch (err) {
-          if (err instanceof ProvidersExhaustedError) throw err
-          const message = err instanceof Error ? err.message : String(err)
-          commit(markItemFailed(state, key, message, startedAt, config.maxAttempts))
           failed.push({ item: key, error: message })
           statFor(source.sourceId).failed += 1
           continue
@@ -463,16 +441,89 @@ export async function runPipeline(options: RunOptions): Promise<RunResult> {
           continue
         }
 
+        // Vision path: the page is an image or a scanned PDF with no text layer.
+        // It runs its own extract + second-vision-model confirmation, so it does
+        // not go through the text verifyExtraction below.
+        if (snapshot.image) {
+          const vision = await extractImageScholarship({
+            source,
+            snapshot,
+            promptsDir: config.promptsDir,
+            router,
+            today,
+          })
+          for (const reason of vision.warnings) addWarning(`${source.programId}: ${reason}`)
+
+          const merged = mergeExtraction(program, vision.extraction, source, {
+            today,
+            now,
+            verifiedFields: vision.verifiedFields,
+            guideVerified: false,
+          })
+
+          if (!dryRun) writeProgramFile(merged, config.dataDir)
+          programs.set(merged.programId, merged)
+
+          commit(
+            updateItem(state, key, {
+              state: "published",
+              hash: snapshot.hash,
+              lastError: null,
+              updatedAt: startedAt,
+            }),
+          )
+          commit(updatePage(state, key, snapshot, startedAt))
+          commit(resetSourceHealth(state, source.sourceId, startedAt))
+          published.push(merged.programId)
+          statFor(source.sourceId).published += 1
+          continue
+        }
+
+        let extraction: Extraction
+        const textProviders = new Set<ProviderId>()
+
+        try {
+          const extracted = await extractScholarship({
+            source,
+            snapshot,
+            promptsDir: config.promptsDir,
+            router,
+          })
+          for (const providerId of extracted.providerIds) textProviders.add(providerId)
+          extraction = extracted.extraction
+
+          const errors = validateExtraction(extraction, snapshot, source)
+          if (errors.length > 0) {
+            const repaired = await repairExtraction({
+              source,
+              snapshot,
+              promptsDir: config.promptsDir,
+              router,
+              previous: extraction,
+              errors,
+            })
+            for (const providerId of repaired.providerIds) textProviders.add(providerId)
+            extraction = repaired.extraction
+          }
+        } catch (err) {
+          if (err instanceof ProvidersExhaustedError) throw err
+          const message = err instanceof Error ? err.message : String(err)
+          commit(markItemFailed(state, key, message, startedAt, config.maxAttempts))
+          failed.push({ item: key, error: message })
+          statFor(source.sourceId).failed += 1
+          continue
+        }
+
         const needsVerification = extraction.cycles.some(
           (cycle) => cycle.dates.deadline !== null || cycle.apply.url !== null,
         )
         if (
           needsVerification &&
-          router.available("verify", [...extractionProviders]).length === 0
+          router.available("verify", [...textProviders]).length === 0
         ) {
           addWarning(
             `No independent verifier for ${source.programId}: ` +
-              `the extraction used ${[...extractionProviders].join(", ")}. ` +
+              `the extraction used ${[...textProviders].join(", ")}. ` +
               "Deadlines and apply links stay provisional.",
           )
         }
@@ -482,7 +533,7 @@ export async function runPipeline(options: RunOptions): Promise<RunResult> {
           source,
           snapshot,
           extraction,
-          [...extractionProviders],
+          [...textProviders],
           config,
           today,
           fetchImpl,
@@ -559,6 +610,27 @@ export async function runPipeline(options: RunOptions): Promise<RunResult> {
         })
       } catch (err) {
         discoveryErrors.push(err instanceof Error ? err.message : String(err))
+      }
+
+      // A discovery monitor source pointed at a bare portal root with no index
+      // page is usually a login/landing page: discovery can only see its
+      // sitemap, not the public notice. Say so once so an operator can add the
+      // notices URL. This never invents a URL; it only flags the blind spot.
+      for (const source of activeSources) {
+        if (source.mode !== "monitor" || !source.discovery || source.archived) continue
+        const bareRoot = source.pageUrls.every((url) => {
+          try {
+            return new URL(url).pathname.replace(/\/$/, "") === ""
+          } catch {
+            return false
+          }
+        })
+        if (bareRoot && source.indexUrls.length === 0) {
+          addWarning(
+            `${source.sourceId}: monitor source is a bare portal root with no index page; ` +
+              "discovery can only read its sitemap. Add the public notices URL to indexUrls.",
+          )
+        }
       }
 
       // Search is a separate surface: it can find an official page that no

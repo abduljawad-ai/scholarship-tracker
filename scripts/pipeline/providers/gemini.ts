@@ -13,11 +13,18 @@ export function createGeminiProvider(
     async complete(request: AiRequest, signal: AbortSignal): Promise<string> {
       const url = `https://generativelanguage.googleapis.com/v1beta/models/${settings.model}:generateContent`
 
+      // A vision request attaches the image as an inline data part alongside
+      // the text. Text-only tasks never set `image`, so the body is unchanged.
+      const userParts: Array<Record<string, unknown>> = [{ text: request.user }]
+      if (request.image) {
+        userParts.push({ inlineData: { mimeType: request.image.mimeType, data: request.image.data } })
+      }
+
       const body = (await postJson(
         url,
         {
           systemInstruction: { parts: [{ text: request.system }] },
-          contents: [{ role: "user", parts: [{ text: request.user }] }],
+          contents: [{ role: "user", parts: userParts }],
           generationConfig: {
             temperature: request.temperature,
             maxOutputTokens: request.maxOutputTokens,
