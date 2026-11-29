@@ -1,0 +1,26 @@
+---
+import Icon from './Icon.astro'
+
+interface Props {
+  applyUrl: string
+  label: string
+  officialUrl: string
+}
+
+const { applyUrl, label, officialUrl } = Astro.props
+---
+
+{/* Sticky inside the cycle panel, so the button always belongs to the cycle
+    the reader is looking at. Only ever rendered when the link is verified. */}
+<div class="apply-bar">
+  <div class="apply-bar__inner">
+    <a class="button--primary" href={applyUrl} rel="noopener noreferrer">
+      <Icon name="external" size={16} />
+      Apply for {label} on the official portal
+    </a>
+    <a class="apply-bar__official" href={officialUrl} rel="noopener noreferrer">
+      <Icon name="source" size={15} />
+      Official page
+    </a>
+  </div>
+</div>

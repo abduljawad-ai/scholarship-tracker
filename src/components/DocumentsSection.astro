@@ -1,0 +1,26 @@
+---
+interface Props {
+  documents: string[]
+}
+
+const { documents } = Astro.props
+---
+
+{documents.length > 0 ? (
+  <>
+    <p class="section-card__lead">
+      Tick each item as you collect it. Nothing is saved — this is a checklist, not an upload.
+    </p>
+    <ul class="document-checklist">
+      {documents.map((document) => (
+        <li>
+          <label><input type="checkbox" /> {document}</label>
+        </li>
+      ))}
+    </ul>
+  </>
+) : (
+  <p class="trust-caveat">
+    No document list is published for this cycle — check the official page.
+  </p>
+)}

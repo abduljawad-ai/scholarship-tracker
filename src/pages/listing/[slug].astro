@@ -1,10 +1,15 @@
 ---
+import ApplyBar from '../../components/ApplyBar.astro'
+import DocumentsSection from '../../components/DocumentsSection.astro'
 import EligibilityNote from '../../components/EligibilityNote.astro'
 import FundingBadge from '../../components/FundingBadge.astro'
-import GuideSection from '../../components/GuideSection.astro'
+import Icon from '../../components/Icon.astro'
 import ReportIssueLink from '../../components/ReportIssueLink.astro'
+import SectionCard from '../../components/SectionCard.astro'
 import ShareButton from '../../components/ShareButton.astro'
-import TrackerControls from '../../components/TrackerControls.astro'
+import StatusPanel from '../../components/StatusPanel.astro'
+import StepsSection from '../../components/StepsSection.astro'
+import TimelineSection from '../../components/TimelineSection.astro'
 import VerificationBadge from '../../components/VerificationBadge.astro'
 import BaseLayout from '../../layouts/BaseLayout.astro'
 import { canApply } from '../../lib/apply'
@@ -14,6 +19,7 @@ import {
   formatDate,
   formatDeadline,
   formatMoney,
+  fundingLabel,
   studyLevelLabel,
 } from '../../lib/format'
 import type { Cycle, Program } from '../../lib/schema'
@@ -87,23 +93,34 @@ function evidencedDateTime(
   return value !== null && hasEvidence(cycle, field) ? value : undefined
 }
 
-function applyReason(cycle: Cycle): string {
-  if (isClosed(cycle)) {
-    return 'Applications are closed for this cycle.'
-  }
-  if (cycle.verification.applyUrl !== 'verified') {
-    return 'Apply link not verified — check official page.'
-  }
-  if (cycle.apply.url === null) {
-    return 'No application link listed — check official page.'
-  }
-  return ''
-}
-
 function lastCheckedIso(cycle: Cycle): string {
   const dates = cycle.sources.map((source) => source.lastVerified).sort()
   return dates[dates.length - 1] ?? program.lastUpdated.slice(0, 10)
 }
+
+/** The header pill is a word, never a day count, unless the date is verified. */
+function deadlinePill(cycle: Cycle): { tone: string; text: string; iso: string | null } {
+  if (isClosed(cycle)) return { tone: 'unconfirmed', text: 'Closed', iso: null }
+  const verified =
+    cycle.dates.deadline !== null && cycle.verification.deadline === 'verified'
+  if (verified) {
+    return {
+      tone: 'verified',
+      text: `Closes ${formatDate(cycle.dates.deadline!)}`,
+      iso: cycle.dates.deadline,
+    }
+  }
+  return {
+    tone: 'unconfirmed',
+    text: cycle.dates.deadline === null ? 'Not listed' : 'Not confirmed',
+    iso: null,
+  }
+}
+
+const headPill = deadlinePill(defaultCycle)
+const headTrust = needsCheck(defaultCycle) ? 'provisional' : 'verified'
+const headFundingVerified =
+  hasEvidence(defaultCycle, 'funding') && defaultCycle.verification.funding === 'verified'
 
 const nationalities =
   program.eligibility.nationalities.length === 0
@@ -134,40 +151,77 @@ const description = `${program.title} at ${program.provider} in ${program.countr
   canonicalPath={`/listing/${program.programId}/`}
 >
   <nav class="breadcrumb" aria-label="Breadcrumb">
-    <a href="/">← All scholarships</a>
+    <a href="/">
+      <Icon name="chevron-left" size={15} />
+      All scholarships
+    </a>
   </nav>
 
-  <header class="dossier-header">
-    <p class="eyebrow">{capitalize(program.providerType)} provider · {program.country}</p>
-    <div class="dossier-header__title">
-      <h1>{program.title}</h1>
-      <span class={needsCheck(defaultCycle) ? 'stamp stamp--check' : 'stamp stamp--verified'}>
-        {needsCheck(defaultCycle) ? 'Provisional' : 'Verified'}
+  <header class="listing-head">
+    <div class="listing-head__badges">
+      <span class={`status-badge status-badge--${headTrust}`}>
+        <Icon name={headTrust === 'verified' ? 'check-circle' : 'info'} size={13} />
+        {headTrust === 'verified' ? 'Verified' : 'Provisional'}
       </span>
-    </div>
-    <p class="lede">{program.provider}</p>
-
-    <ul class="badge-list" aria-label="Cycle status">
-      <li class="badge" data-status={defaultCycle.status}>
-        {capitalize(defaultCycle.status)} · {defaultCycle.label}
-      </li>
-      {needsCheck(defaultCycle) && (
-        <li class="badge badge--warning">Check official page</li>
+      <span
+        class:list={[
+          'status-badge',
+          isClosed(defaultCycle) ? 'status-badge--closed' : 'status-badge--verified',
+        ]}
+      >
+        <Icon name={isClosed(defaultCycle) ? 'clock' : 'check'} size={13} />
+        {capitalize(defaultCycle.status)}
+      </span>
+      {!isClosed(defaultCycle) && (
+        <span class={`deadline-pill deadline-pill--${headPill.tone}`}>
+          <Icon name="calendar" size={13} />
+          {headPill.iso ? <time datetime={headPill.iso}>{headPill.text}</time> : headPill.text}
+        </span>
       )}
+      {needsCheck(defaultCycle) && (
+        <span class="chip">Check official page</span>
+      )}
+    </div>
+
+    <p class="eyebrow">{capitalize(program.providerType)} provider · {program.country}</p>
+    <h1>{program.title}</h1>
+    <p class="listing-head__provider">{program.provider}</p>
+
+    <ul class="listing-head__chips" aria-label="Scholarship details">
+      {headFundingVerified ? (
+        <li class="chip chip--funding">
+          <Icon name="wallet" size={12} />
+          {fundingLabel(program.funding.type)}
+        </li>
+      ) : (
+        <li class="chip">Funding unconfirmed</li>
+      )}
+      {program.fundedLevels.map((level) => (
+        <li class="chip chip--level">{studyLevelLabel(level)}</li>
+      ))}
+      <li class="chip">
+        <Icon name="pin" size={12} />
+        {program.country}
+      </li>
     </ul>
 
-    <dl class="dossier-header__facts">
+    <dl class="listing-head__facts">
       <div>
         <dt>Last updated</dt>
         <dd><time datetime={program.lastUpdated.slice(0, 10)}>{updatedDate}</time></dd>
       </div>
       <div>
         <dt>Official page</dt>
-        <dd><a href={program.officialUrl} rel="noopener noreferrer">Visit official page</a></dd>
+        <dd>
+          <a href={program.officialUrl} rel="noopener noreferrer">
+            <Icon name="external" size={14} />
+            Visit official page
+          </a>
+        </dd>
       </div>
       <div>
-        <dt>Funded levels</dt>
-        <dd>{program.fundedLevels.map((level) => studyLevelLabel(level)).join(', ')}</dd>
+        <dt>Applies to</dt>
+        <dd>{program.applicantStages.map((stage) => studyLevelLabel(stage)).join(', ')}</dd>
       </div>
     </dl>
 
@@ -182,6 +236,7 @@ const description = `${program.title} at ${program.provider} in ${program.countr
         <button
           type="button"
           role="tab"
+          class="cycle-tab"
           id={`tab-${program.programId}-${cycle.cycleId}`}
           aria-controls={`panel-${program.programId}-${cycle.cycleId}`}
           aria-selected={cycle.cycleId === defaultCycle.cycleId}
@@ -204,22 +259,10 @@ const description = `${program.title} at ${program.provider} in ${program.countr
     const deadlineVerified =
       cycle.dates.deadline !== null && cycle.verification.deadline === 'verified'
     const deadlineValue = formatDeadline(cycle.dates.deadline, cycle.verification.deadline)
+    // A closed cycle with no recorded date is a status, not a missing fact.
+    const timelineDeadline =
+      closed && cycle.dates.deadline === null ? 'Applications closed' : deadlineValue
     const applyUrl = canApply(cycle) ? cycle.apply.url : null
-    const slipClass = closed
-      ? 'slip slip--closed'
-      : deadlineVerified
-        ? 'slip'
-        : 'slip slip--unconfirmed'
-    const slipLabel = closed ? 'Status' : 'Deadline'
-    const slipValue = closed
-      ? 'Applications closed'
-      : deadlineVerified
-        ? formatDate(cycle.dates.deadline!)
-        : cycle.dates.deadline === null
-          ? 'Not listed'
-          : 'Not confirmed'
-    const slipNote =
-      !closed && !deadlineVerified ? 'Check official page' : null
 
     const fundingSourced = hasEvidence(cycle, 'funding')
     const eligibilitySourced = hasEvidence(cycle, 'eligibility')
@@ -238,7 +281,7 @@ const description = `${program.title} at ${program.provider} in ${program.countr
       },
       {
         label: 'Deadline',
-        value: deadlineValue,
+        value: timelineDeadline,
         dateTime: deadlineVerified ? (cycle.dates.deadline ?? undefined) : undefined,
       },
       {
@@ -265,135 +308,31 @@ const description = `${program.title} at ${program.provider} in ${program.countr
       >
         <div class="cycle-panel__head">
           <h2>{cycle.label}</h2>
-          <ul class="badge-list" aria-label="Cycle verification">
-            <li class="badge" data-status={cycle.status}>{capitalize(cycle.status)}</li>
-            {needsCheck(cycle) && <li class="badge badge--warning">Check official page</li>}
+          <ul class="listing-head__badges" aria-label="Cycle verification">
+            <li
+              class:list={[
+                'status-badge',
+                closed ? 'status-badge--closed' : 'status-badge--verified',
+              ]}
+            >
+              <Icon name={closed ? 'clock' : 'check'} size={13} />
+              {capitalize(cycle.status)}
+            </li>
+            {needsCheck(cycle) && <li class="chip">Check official page</li>}
           </ul>
         </div>
 
         <div class="dossier">
-          <aside class="dossier__rail" aria-labelledby={`${panelId}-status-title`}>
-            <div class="status-panel">
-              <div class="status-panel__head">
-                <h2 id={`${panelId}-status-title`}>Cycle status</h2>
-                <span
-                  class={
-                    closed
-                      ? 'stamp stamp--closed'
-                      : cycle.status === 'open'
-                        ? 'stamp stamp--verified'
-                        : 'stamp stamp--check'
-                  }
-                >
-                  {capitalize(cycle.status)}
-                </span>
-              </div>
-
-              <div class="status-panel__deadline">
-                <span class={slipClass}>
-                  <span class="slip__label">{slipLabel}</span>
-                  <span class="slip__date">
-                    {deadlineVerified && !closed ? (
-                      <time datetime={cycle.dates.deadline ?? undefined}>{slipValue}</time>
-                    ) : (
-                      slipValue
-                    )}
-                  </span>
-                  {slipNote && <span class="slip__note">{slipNote}</span>}
-                </span>
-              </div>
-
-              <div class="status-panel__checks">
-                <VerificationBadge label="Deadline" status={cycle.verification.deadline} />
-                <VerificationBadge label="Apply link" status={cycle.verification.applyUrl} />
-              </div>
-
-              <div class="status-panel__actions">
-                {applyUrl !== null ? (
-                  <a class="button--primary" href={applyUrl}>
-                    Apply for {cycle.label} on the official portal
-                  </a>
-                ) : (
-                  <p class="apply-reason">{applyReason(cycle)}</p>
-                )}
-              </div>
-
-              <p class="status-panel__official">
-                <a href={program.officialUrl} rel="noopener noreferrer">Visit official page</a>
-              </p>
-
-              <div class="status-panel__tracker">
-                <h3>Track this application</h3>
-                <p>Keep a note of your progress on this device — no account needed.</p>
-                <TrackerControls
-                  programId={program.programId}
-                  cycle={cycle}
-                  idPrefix={`${program.programId}-${cycle.cycleId}`}
-                />
-              </div>
-
-              <p class="status-panel__meta">
-                Last checked:{' '}
-                <time datetime={lastCheckedIso(cycle)}>{formatDate(lastCheckedIso(cycle))}</time>
-                <span>{cycle.sources.length} official {cycle.sources.length === 1 ? 'source' : 'sources'}</span>
-              </p>
-            </div>
-          </aside>
-
           <div class="dossier__main">
-            <GuideSection
-              panelId={panelId}
-              steps={guideSteps}
-              documents={guideDocuments}
-              timeline={timeline}
-              tips={guideTips}
-            />
+            <SectionCard id={`${panelId}-dates-title`} title="Key dates" icon="calendar">
+              <TimelineSection timeline={timeline} />
+            </SectionCard>
 
-            <section class="detail-section" aria-labelledby={`${panelId}-funding-title`}>
-              <h2 id={`${panelId}-funding-title`}>Funding</h2>
-              {fundingSourced ? (
-                <>
-                  <FundingBadge
-                    type={program.funding.type}
-                    status={cycle.verification.funding}
-                  />
-                  <dl class="detail-facts">
-                    <div>
-                      <dt>Tuition</dt>
-                      <dd>
-                        {program.funding.tuitionCovered
-                          ? 'Tuition fees covered'
-                          : 'Tuition fees not covered'}
-                      </dd>
-                    </div>
-                    <div>
-                      <dt>Monthly stipend</dt>
-                      <dd>{stipend ?? 'Not listed'}</dd>
-                    </div>
-                  </dl>
-                  {program.funding.otherBenefits.length > 0 && (
-                    <>
-                      <h3>Other benefits</h3>
-                      <ul class="detail-list">
-                        {program.funding.otherBenefits.map((benefit) => <li>{benefit}</li>)}
-                      </ul>
-                    </>
-                  )}
-                </>
-              ) : (
-                <p class="trust-caveat">
-                  Funding details for this cycle have not been confirmed from the official
-                  page.{' '}
-                  <a href={primarySourceUrl} rel="noopener noreferrer">
-                    Check the official page
-                  </a>
-                  .
-                </p>
-              )}
-            </section>
-
-            <section class="detail-section" aria-labelledby={`${panelId}-eligibility-title`}>
-              <h2 id={`${panelId}-eligibility-title`}>Eligibility</h2>
+            <SectionCard
+              id={`${panelId}-eligibility-title`}
+              title="Eligibility"
+              icon="check-circle"
+            >
               {eligibilitySourced ? (
                 <>
                   <VerificationBadge
@@ -443,10 +382,59 @@ const description = `${program.title} at ${program.provider} in ${program.countr
                   .
                 </p>
               )}
-            </section>
+            </SectionCard>
 
-            <section class="detail-section" aria-labelledby={`${panelId}-sources-title`}>
-              <h2 id={`${panelId}-sources-title`}>Official sources</h2>
+            <SectionCard id={`${panelId}-funding-title`} title="Funding" icon="wallet">
+              {fundingSourced ? (
+                <>
+                  <FundingBadge
+                    type={program.funding.type}
+                    status={cycle.verification.funding}
+                  />
+                  <dl class="detail-facts">
+                    <div>
+                      <dt>Tuition</dt>
+                      <dd>
+                        {program.funding.tuitionCovered
+                          ? 'Tuition fees covered'
+                          : 'Tuition fees not covered'}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>Monthly stipend</dt>
+                      <dd>{stipend ?? 'Not listed'}</dd>
+                    </div>
+                  </dl>
+                  {program.funding.otherBenefits.length > 0 && (
+                    <>
+                      <h3 class="section-card__subtitle">Other benefits</h3>
+                      <ul class="detail-list">
+                        {program.funding.otherBenefits.map((benefit) => <li>{benefit}</li>)}
+                      </ul>
+                    </>
+                  )}
+                </>
+              ) : (
+                <p class="trust-caveat">
+                  Funding details for this cycle have not been confirmed from the official
+                  page.{' '}
+                  <a href={primarySourceUrl} rel="noopener noreferrer">
+                    Check the official page
+                  </a>
+                  .
+                </p>
+              )}
+            </SectionCard>
+
+            <SectionCard id={`${panelId}-documents-title`} title="Documents" icon="document">
+              <DocumentsSection documents={guideDocuments} />
+            </SectionCard>
+
+            <SectionCard id={`${panelId}-steps-title`} title="How to apply" icon="check">
+              <StepsSection steps={guideSteps} tips={guideTips} />
+            </SectionCard>
+
+            <SectionCard id={`${panelId}-sources-title`} title="Official sources" icon="source">
               <ul class="sources-list">
                 {cycle.sources.map((source) => (
                   <li>
@@ -458,10 +446,13 @@ const description = `${program.title} at ${program.provider} in ${program.countr
                   </li>
                 ))}
               </ul>
-            </section>
+            </SectionCard>
 
-            <section class="detail-section" aria-labelledby={`${panelId}-evidence-title`}>
-              <h2 id={`${panelId}-evidence-title`}>Evidence from official sources</h2>
+            <SectionCard
+              id={`${panelId}-evidence-title`}
+              title="Evidence quotes"
+              icon="shield"
+            >
               {cycle.evidence.length > 0 ? (
                 <ul class="evidence-list">
                   {cycle.evidence.map((item) => (
@@ -475,14 +466,32 @@ const description = `${program.title} at ${program.provider} in ${program.countr
               ) : (
                 <p>No evidence quotes are stored for this cycle.</p>
               )}
-            </section>
+            </SectionCard>
 
             <div class="detail-actions">
               <ShareButton title={program.title} />
               <ReportIssueLink program={program} cycle={cycle} />
             </div>
           </div>
+
+          <aside class="dossier__rail">
+            <StatusPanel
+              panelId={panelId}
+              cycle={cycle}
+              programId={program.programId}
+              officialUrl={program.officialUrl}
+              lastChecked={lastCheckedIso(cycle)}
+            />
+          </aside>
         </div>
+
+        {applyUrl !== null && (
+          <ApplyBar
+            applyUrl={applyUrl}
+            label={cycle.label}
+            officialUrl={program.officialUrl}
+          />
+        )}
       </section>
     )
   })}
