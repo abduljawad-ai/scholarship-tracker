@@ -765,6 +765,24 @@ test('five consecutive fetch failures retire a source and block live mode', asyn
   expect(readRunStatus(f).mode).toBe('sample')
 })
 
+test('a permanent 404 dead-letters the item after the attempt budget', async () => {
+  const f = fixture()
+  const store = createMemoryStore()
+  const missing = fakeFetch('', { status: 404 })
+  const day = (n: number) => new Date(NOW.getTime() + n * 86_400_000)
+
+  await run(f, { store, fetchImpl: missing, now: day(0) })
+  await run(f, { store, fetchImpl: missing, now: day(1) })
+  await run(f, { store, fetchImpl: missing, now: day(2) })
+
+  expect(store.get().run?.items[KEY]?.state).toBe('dead')
+
+  // A dead item is never fetched again.
+  const fourth = await run(f, { store, fetchImpl: fakeFetch(), now: day(3) })
+  expect(fourth.summary.checked).toBe(0)
+  expect(fourth.summary.failed).toEqual([])
+})
+
 test('a source inside its backoff window is skipped', async () => {
   const f = fixture()
   const store = createMemoryStore()

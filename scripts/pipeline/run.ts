@@ -80,6 +80,9 @@ export interface RunResult {
 const MIN_PAGE_LENGTH = 400
 const SOURCE_RETIRE_AFTER = 5
 const MAX_BACKOFF_MINUTES = 24 * 60
+// 4xx responses that mean the page is permanently gone. A 403 is excluded (it
+// may be a cloud-IP block that clears), as are 408/425/429 (retryable).
+const PERMANENT_FETCH_STATUSES = new Set([404, 410, 451])
 
 function defaultSourceHealth(): SourceHealth {
   return { lastFetchedAt: null, failures: 0, retired: false, nextEligibleAt: null }
@@ -345,14 +348,19 @@ export async function runPipeline(options: RunOptions): Promise<RunResult> {
           })
         } catch (err) {
           const message = err instanceof Error ? err.message : String(err)
-          if (err instanceof FetchError && err.status === 403) {
+          const status = err instanceof FetchError ? err.status : null
+          if (status === 403) {
             addWarning(
               `${source.sourceId}: HTTP 403. The site may block cloud IPs; ` +
                 "the source will retry after its cooldown.",
             )
           }
+          // A page that is gone (404/410/451) will never succeed, so dead-letter
+          // it after the normal attempt budget instead of retrying every run.
+          const permanent =
+            status !== null && PERMANENT_FETCH_STATUSES.has(status)
           commit(recordSourceFailure(state, source.sourceId, startedAt))
-          commit(markItemFailed(state, key, message, startedAt, config.maxAttempts, false))
+          commit(markItemFailed(state, key, message, startedAt, config.maxAttempts, permanent))
           failed.push({ item: key, error: message })
           statFor(source.sourceId).failed += 1
           continue
