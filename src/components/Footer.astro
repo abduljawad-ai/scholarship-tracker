@@ -6,12 +6,21 @@ const reportURL = `${PUBLIC_REPO_URL}/issues`
 
 <footer class="site-footer">
   <div class="container site-footer__inner">
+    <div>
+      <p class="site-footer__brand">
+        <img src="/brand/mortarboard.png" alt="" width="128" height="128" decoding="async" />
+        {APP_NAME}
+      </p>
+      <p class="site-footer__meta">Official sources only · No account · No tracking</p>
+    </div>
     <p class="site-footer__note">
       {APP_NAME} is independent and not affiliated with scholarship providers. Details can change —
       always verify eligibility and deadlines on the official source before applying.
     </p>
-    <a class="site-footer__link" href={reportURL} rel="noopener noreferrer">
-      Report an issue or correction
-    </a>
+    <div class="site-footer__links">
+      <a class="site-footer__link" href={reportURL} rel="noopener noreferrer">
+        Report an issue or correction
+      </a>
+    </div>
   </div>
 </footer>

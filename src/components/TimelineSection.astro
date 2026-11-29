@@ -1,0 +1,28 @@
+---
+interface TimelineItem {
+  label: string
+  value: string
+  dateTime?: string
+}
+
+interface Props {
+  timeline: TimelineItem[]
+}
+
+const { timeline } = Astro.props
+---
+
+<dl class="timeline-list">
+  {timeline.map((item) => (
+    <div>
+      <dt>{item.label}</dt>
+      <dd>
+        {item.dateTime ? (
+          <time datetime={item.dateTime}>{item.value}</time>
+        ) : (
+          item.value
+        )}
+      </dd>
+    </div>
+  ))}
+</dl>

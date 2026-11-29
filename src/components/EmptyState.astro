@@ -1,18 +1,30 @@
 ---
 interface Props {
+  eyebrow?: string
   title?: string
   body?: string
+  /** Rendered visible on the server, for a page with no filter script. */
+  visible?: boolean
+  /** Home and archive clear filters; a shelf with no filters does not. */
+  clearable?: boolean
 }
 
 const {
+  eyebrow = 'No matches',
   title = 'No scholarships match these filters',
   body = 'Try a different search, or clear the filters to see every current listing.',
+  visible = false,
+  clearable = true,
 } = Astro.props
 ---
 
-<div class="empty-state" data-testid="empty-state" hidden>
-  <p class="mono-label">No matches</p>
+<div class="empty-state" data-testid="empty-state" hidden={!visible}>
+  <p class="mono-label">{eyebrow}</p>
   <h3>{title}</h3>
   <p>{body}</p>
-  <button type="button" class="button--quiet" data-testid="clear-filters">Clear filters</button>
+  {clearable && (
+    <button type="button" class="button--quiet" data-testid="clear-filters" data-clear-filters>
+      Clear filters
+    </button>
+  )}
 </div>

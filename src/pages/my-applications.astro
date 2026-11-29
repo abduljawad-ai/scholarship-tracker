@@ -1,4 +1,5 @@
 ---
+import Icon from '../components/Icon.astro'
 import BaseLayout from '../layouts/BaseLayout.astro'
 import { APP_NAME } from '../lib/constants'
 import { loadPrograms } from '../lib/data'
@@ -36,7 +37,10 @@ const json = JSON.stringify(data).replace(/</g, '\\u003c')
 >
   <section class="page-intro" aria-labelledby="tracker-title">
     <div class="page-intro__copy">
-      <p class="eyebrow">On this device only</p>
+      <p class="eyebrow eyebrow--pill">
+        <Icon name="bookmark" size={14} />
+        On this device only
+      </p>
       <h1 id="tracker-title">My applications</h1>
       <p class="lede">
         Keep track of saved scholarships, application statuses, notes and deadlines. There is no
@@ -47,7 +51,10 @@ const json = JSON.stringify(data).replace(/</g, '\\u003c')
     <aside class="intro-slip" aria-labelledby="tracker-slip-title">
       <div class="intro-slip__head">
         <p class="mono-label">Your file</p>
-        <span class="stamp stamp--verified">On this device</span>
+        <span class="status-badge status-badge--verified">
+          <Icon name="shield" size={13} />
+          On this device
+        </span>
       </div>
       <h2 id="tracker-slip-title">No login. No server copy.</h2>
       <ul>

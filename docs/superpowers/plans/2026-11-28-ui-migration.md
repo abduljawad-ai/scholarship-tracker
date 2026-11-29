@@ -1,5 +1,10 @@
 # UI Migration — Compact Verified Feed and Extensible Details
 
+> **Superseded on 2026-11-29.** The operator chose the Stitch design itself
+> rather than the warm-paper direction this plan assumed. Use
+> `2026-11-29-civic-scholar-ui.md` instead. The details-layer contract below is
+> still a valid reference for a future pipeline change; the UI tasks are not.
+
 > **For agentic workers:** This plan is executed natively by the primary agent.
 > `AGENTS.md` §12 forbids coding subagents. Steps use checkbox (`- [ ]`) syntax
 > for tracking. Do not start Task 4 until the design-language assumption below

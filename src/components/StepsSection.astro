@@ -1,0 +1,27 @@
+---
+interface Props {
+  steps: string[]
+  tips?: string[]
+}
+
+const { steps, tips = [] } = Astro.props
+---
+
+{steps.length > 0 ? (
+  <ol class="guide-steps">
+    {steps.map((step) => <li>{step}</li>)}
+  </ol>
+) : (
+  <p class="trust-caveat">
+    No application steps are listed for this cycle — check the official page.
+  </p>
+)}
+
+{tips.length > 0 && (
+  <>
+    <h3 class="section-card__subtitle">Good to know</h3>
+    <ul class="detail-list">
+      {tips.map((tip) => <li>{tip}</li>)}
+    </ul>
+  </>
+)}

@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro'
 import EmptyState from '../components/EmptyState.astro'
 import FilterBar from '../components/FilterBar.astro'
+import Icon from '../components/Icon.astro'
 import ListingCard from '../components/ListingCard.astro'
 import Pagination from '../components/Pagination.astro'
 import { APP_NAME } from '../lib/constants'
@@ -31,7 +32,10 @@ const json = JSON.stringify(entries).replace(/</g, '\\u003c')
 >
   <section class="page-intro" aria-labelledby="archive-title">
     <div class="page-intro__copy">
-      <p class="eyebrow">Past opportunities</p>
+      <p class="eyebrow eyebrow--pill">
+        <Icon name="clock" size={14} />
+        Past opportunities
+      </p>
       <h1 id="archive-title">Scholarship archive</h1>
       <p class="lede">
         Scholarships whose application cycles have closed are kept here for reference. Check the
@@ -50,50 +54,66 @@ const json = JSON.stringify(entries).replace(/</g, '\\u003c')
     </aside>
   </section>
 
-  <div class="archive-layout">
-    <aside class="archive-filter" aria-label="Filter the archive">
-      <FilterBar countries={countries} mode="archived" />
-
-      <div class="field field--sort">
-        <label class="field-label" for="sort">Sort by</label>
-        <select id="sort" data-filter="sort">
-          <option value="newest">Newest first</option>
-          <option value="best-funded">Best funded</option>
-        </select>
+  <form class="filter-form" data-filter-form method="get" action="/archive/">
+    <div class="archive-layout">
+      <div class="archive-side">
+        <FilterBar countries={countries} mode="archived" />
       </div>
 
-      <p class="results-count" data-testid="results-count" aria-live="polite" aria-atomic="true">
-        {entries.length} {entries.length === 1 ? 'scholarship' : 'scholarships'}
-      </p>
+      <section class="archive-register" aria-labelledby="listing-heading">
+        <h2 id="listing-heading" class="sr-only">Archived scholarship listings</h2>
 
-      <p class="archive-filter__note">
-        The archive keeps every past cycle. It is never overwritten by a new intake.
-      </p>
-    </aside>
+        <div class="results-bar">
+          <p
+            class="results-count"
+            data-testid="results-count"
+            aria-live="polite"
+            aria-atomic="true"
+          >
+            Showing {entries.length} of {entries.length} scholarships
+          </p>
+          <button
+            type="button"
+            class="filter-toggle"
+            data-filter-toggle
+            aria-expanded="false"
+            aria-controls="filter-panel"
+          >
+            <Icon name="sliders" size={16} />
+            Filters
+            <span class="filter-toggle__count" data-filter-count hidden>0</span>
+          </button>
+        </div>
 
-    <section class="archive-register" aria-labelledby="listing-heading">
-      <h2 id="listing-heading" class="sr-only">Archived scholarship listings</h2>
+        <div class="archive-toolbar">
+          <div class="field">
+            <label class="field-label" for="sort">Sort by</label>
+            <select id="sort" data-filter="sort" name="sort">
+              <option value="newest">Newest first</option>
+              <option value="best-funded">Best funded</option>
+            </select>
+          </div>
 
-      <div class="register__head" aria-hidden="true">
-        <span class="mono-label">Source</span>
-        <span class="mono-label">Scholarship</span>
-        <span class="mono-label">Status</span>
-      </div>
+          <p class="archive-toolbar__note">
+            The archive keeps every past cycle. It is never overwritten by a new intake.
+          </p>
+        </div>
 
-      <!-- No-JS fallback: every archived card is rendered on the server. -->
-      <div id="listing-grid" class="register" data-list-status="archived">
-        {entries.map((entry) => (
-          <ListingCard entry={entry} officialUrl={officialUrls.get(entry.programId)} />
-        ))}
-      </div>
+        <!-- No-JS fallback: every archived card is rendered on the server. -->
+        <div id="listing-grid" class="feed" data-view="grid" data-list-status="archived">
+          {entries.map((entry) => (
+            <ListingCard entry={entry} officialUrl={officialUrls.get(entry.programId)} />
+          ))}
+        </div>
 
-      <EmptyState
-        title="No past scholarships match these filters"
-        body="Try a different search, or clear the filters to see every past listing."
-      />
-      <Pagination />
-    </section>
-  </div>
+        <EmptyState
+          title="No past scholarships match these filters"
+          body="Try a different search, or clear the filters to see every past listing."
+        />
+        <Pagination />
+      </section>
+    </div>
+  </form>
 
   <script type="application/json" id="program-index" is:inline set:html={json}></script>
 

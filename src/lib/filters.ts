@@ -1,7 +1,7 @@
 import type { FundingType } from "./constants"
 import { STUDY_LEVELS, type StudyLevel } from "./constants"
 import type { Program, Trust } from "./schema"
-import { isActive, nextCycle } from "./selectors"
+import { isActive, latestClosedCycle, nextCycle } from "./selectors"
 import { evaluateEligibility } from "./eligibility"
 
 export interface ProgramIndexEntry {
@@ -20,6 +20,10 @@ export interface ProgramIndexEntry {
   status: "active" | "archived"
   firstSeen: string
   likelyEligibleFor: StudyLevel[]
+  /** Latest `lastVerified` across the relevant cycle's official sources, or null. */
+  lastChecked: string | null
+  /** How many official sources the relevant cycle cites. */
+  sourceCount: number
   /** Deterministic trust stamp, when the robot assessed this program. */
   trust: Trust | null
 }
@@ -51,7 +55,11 @@ const FUNDING_SCORE: Record<FundingType, number> = {
 }
 
 export function toIndexEntry(program: Program): ProgramIndexEntry {
-  const cycle = nextCycle(program)
+  const liveCycle = nextCycle(program)
+  // An archived program still has a real cycle, with real sources and a real
+  // deadline. Reading only the live cycle made every archive card claim it had
+  // no official source at all.
+  const cycle = liveCycle ?? latestClosedCycle(program)
 
   let nextDeadline: string | null = null
   let deadlineVerified = false
@@ -73,11 +81,12 @@ export function toIndexEntry(program: Program): ProgramIndexEntry {
     : false
   const status: "active" | "archived" = isActive(program) ? "active" : "archived"
 
+  // Eligibility is only a claim about a cycle someone can still apply for.
   let likelyEligibleFor: StudyLevel[] = []
-  if (cycle) {
+  if (liveCycle) {
     const levels: StudyLevel[] = []
     for (const level of STUDY_LEVELS) {
-      const result = evaluateEligibility(program, cycle, {
+      const result = evaluateEligibility(program, liveCycle, {
         currentLevel: level,
         nationality: "PK",
       })
@@ -85,6 +94,16 @@ export function toIndexEntry(program: Program): ProgramIndexEntry {
     }
     likelyEligibleFor = levels
   }
+
+  // The card's "Checked <date> · N official sources" line reads straight from
+  // the relevant cycle's sources. No source dates means no date is shown.
+  const lastChecked = cycle
+    ? cycle.sources
+        .map((source) => source.lastVerified)
+        .sort()
+        .at(-1) ?? null
+    : null
+  const sourceCount = cycle ? cycle.sources.length : 0
 
   return {
     programId: program.programId,
@@ -102,6 +121,8 @@ export function toIndexEntry(program: Program): ProgramIndexEntry {
     status,
     firstSeen: program.firstSeen,
     likelyEligibleFor,
+    lastChecked,
+    sourceCount,
     trust: program.trust ?? null,
   }
 }

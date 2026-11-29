@@ -4,7 +4,7 @@ test('lists seed programs and filters by study level', async ({ page }) => {
   await page.goto('/')
   await expect(page.getByTestId('listing-card').first()).toBeVisible()
   const before = await page.getByTestId('listing-card').count()
-  await page.getByLabel(/study level/i).selectOption('phd')
+  await page.getByRole('radio', { name: 'PhD', exact: true }).check()
   const after = await page.getByTestId('listing-card').count()
   expect(after).toBeLessThanOrEqual(before)
 })
@@ -42,7 +42,9 @@ test('a card never states unconfirmed funding as a fact', async ({ page }) => {
 test('current level maps the study-level filter to the next stage', async ({ page }) => {
   await page.goto('/')
   await page.getByLabel(/i'm currently in/i).selectOption('matric')
-  await expect(page.getByLabel(/study level/i)).toHaveValue('intermediate')
+  await expect(
+    page.getByRole('radio', { name: 'Intermediate', exact: true }),
+  ).toBeChecked()
 })
 
 test('an unverified deadline is never rendered as a date', async ({ page }) => {

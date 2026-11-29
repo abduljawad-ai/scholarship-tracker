@@ -40,7 +40,9 @@ Never invent a generic hero or a row of three identical cards.
 
 ## 4. Type and space
 
-- Headings: Source Serif 4 Variable. Body: Inter Variable. No new font without a reason.
+- Headings and body: Inter Variable. One face, as `docs/design-brief.md` §7
+  requires; hierarchy comes from weight, tracking and scale. No new font
+  without a reason.
 - Use the existing type scale (`--type-xs` to `--type-5xl`). Body text is 16px minimum.
 - Measure 45–75ch. Body leading 1.5–1.7.
 - Use the 4px spacing scale (`--space-1` to `--space-12`).

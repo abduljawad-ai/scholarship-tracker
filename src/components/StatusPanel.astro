@@ -1,0 +1,98 @@
+---
+import Icon from './Icon.astro'
+import TrackerControls from './TrackerControls.astro'
+import VerificationBadge from './VerificationBadge.astro'
+import { applyReason, canApply } from '../lib/apply'
+import { formatDate } from '../lib/format'
+import type { Cycle } from '../lib/schema'
+
+interface Props {
+  panelId: string
+  cycle: Cycle
+  programId: string
+  officialUrl: string
+  lastChecked: string
+}
+
+const { panelId, cycle, programId, officialUrl, lastChecked } = Astro.props
+
+const closed = cycle.status === 'closed' || cycle.status === 'archived'
+const applicable = canApply(cycle)
+const reason = applicable ? '' : applyReason(cycle)
+const deadlineVerified =
+  cycle.dates.deadline !== null && cycle.verification.deadline === 'verified'
+
+const deadlineValue = closed
+  ? 'Applications closed'
+  : deadlineVerified
+    ? formatDate(cycle.dates.deadline!)
+    : cycle.dates.deadline === null
+      ? 'Not listed'
+      : 'Not confirmed'
+const deadlineNote = !closed && !deadlineVerified ? 'Check official page' : null
+
+const tone = closed
+  ? 'closed'
+  : cycle.status === 'open'
+    ? 'verified'
+    : 'provisional'
+---
+
+<div class="status-panel">
+  <div class="status-panel__head">
+    <h2 id={`${panelId}-status-title`}>Verification record</h2>
+    <span class={`status-badge status-badge--${tone}`}>
+      <Icon name={closed ? 'clock' : cycle.status === 'open' ? 'check-circle' : 'info'} size={13} />
+      {cycle.status.charAt(0).toUpperCase() + cycle.status.slice(1)}
+    </span>
+  </div>
+
+  <div class="status-panel__deadline">
+    <span class="status-panel__deadline-label">{closed ? 'Status' : 'Deadline'}</span>
+    <span class="status-panel__deadline-value">
+      {deadlineVerified && !closed ? (
+        <time datetime={cycle.dates.deadline ?? undefined}>{deadlineValue}</time>
+      ) : (
+        deadlineValue
+      )}
+    </span>
+    {deadlineNote && <span class="status-panel__deadline-note">{deadlineNote}</span>}
+  </div>
+
+  <div class="status-panel__checks">
+    <VerificationBadge label="Deadline" status={cycle.verification.deadline} />
+    <VerificationBadge label="Apply link" status={cycle.verification.applyUrl} />
+    <VerificationBadge label="Funding" status={cycle.verification.funding} />
+    <VerificationBadge label="Eligibility" status={cycle.verification.eligibility} />
+  </div>
+
+  {/* The Apply button lives in the sticky bar, never here: one saturated
+      action per viewport. When it is unsafe, this states the reason. */}
+  {!applicable && <p class="apply-reason">{reason}</p>}
+
+  <p class="status-panel__official">
+    <a href={officialUrl} rel="noopener noreferrer">
+      <Icon name="external" size={15} />
+      Visit official page
+    </a>
+  </p>
+
+  <div class="status-panel__tracker">
+    <h3>Track this application</h3>
+    <p>Keep a note of your progress on this device — no account needed.</p>
+    <TrackerControls
+      programId={programId}
+      cycle={cycle}
+      idPrefix={`${programId}-${cycle.cycleId}`}
+    />
+  </div>
+
+  <p class="status-panel__meta">
+    <span>
+      Last checked: <time datetime={lastChecked}>{formatDate(lastChecked)}</time>
+    </span>
+    <span>
+      {cycle.sources.length} official {cycle.sources.length === 1 ? 'source' : 'sources'}
+    </span>
+  </p>
+</div>

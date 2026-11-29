@@ -42,66 +42,76 @@ Rejected: Stripe's gradients, illustration style, and product-marketing tone —
 
 ## Typography
 
-Self-hosted variable fonts via Fontsource, imported in `src/styles/global.css` (no external font requests):
+Self-hosted variable font via Fontsource, imported in `src/styles/global.css` (no external font requests):
 
-- Headings: **Source Serif 4 Variable**, fallbacks `Georgia`, `Cambria`, `"Times New Roman"`, `serif`. Weight 600 for headings; optical sizing on.
-- Body: **Inter Variable**, fallbacks `system-ui`, `-apple-system`, `"Segoe UI"`, `Roboto`, `Helvetica`, `Arial`, `sans-serif`. Weight 400 body, 500–600 for UI labels.
+- Headings and body: **Inter Variable**, fallbacks `system-ui`, `-apple-system`, `"Segoe UI"`, `Roboto`, `Helvetica`, `Arial`, `sans-serif`. Headings 700 with negative tracking; body 400; labels 600–700 with slight positive tracking. There is one face; the Civic Scholar direction deliberately drops the earlier serif.
 - `font-display: swap` comes from Fontsource; preload is unnecessary because the CSS is bundled with the site.
 
 Type scale (rem tokens; px shown at a 16px root). Line heights are unitless tokens so text stays proportional when users zoom:
 
 | Token | Size | Line height | Use |
 | --- | --- | --- | --- |
-| `--type-xs` | 0.75rem / 12px | 1.5 | metadata |
-| `--type-sm` | 0.875rem / 14px | 1.5 | footer, helper text |
-| `--type-base` | 1rem / 16px | 1.625 | body |
-| `--type-lg` | 1.125rem / 18px | 1.55 | lede |
-| `--type-xl` | 1.25rem / 20px | 1.4 | section leads |
-| `--type-2xl` | 1.5rem / 24px | 1.3 | h3 |
-| `--type-3xl` | 2rem / 32px | 1.2 | h2 |
-| `--type-4xl` | 2.5rem / 40px | 1.15 | h1 (mobile) |
-| `--type-5xl` | 3rem / 48px | 1.1 | h1 (wide screens) |
+| `--type-xs` | 0.6875rem / 11px | 1.45 | badge and chip labels |
+| `--type-sm` | 0.8125rem / 13px | 1.5 | provider, metadata, helper text |
+| `--type-base` | 1rem / 16px | 1.625 | body prose |
+| `--type-lg` | 1.0625rem / 17px | 1.45 | card title |
+| `--type-xl` | 1.25rem / 20px | 1.4 | section title |
+| `--type-2xl` | 1.5rem / 24px | 1.3 | h1 on a phone |
+| `--type-3xl` | 1.875rem / 30px | 1.25 | h1 on a wide screen |
+| `--type-4xl` | 2.25rem / 36px | 1.2 | reserved |
+| `--type-5xl` | 2.75rem / 44px | 1.1 | reserved |
 
 ## Spacing and radii
 
 Spacing tokens: `--space-1` 4px, `--space-2` 8px, `--space-3` 12px, `--space-4` 16px, `--space-5` 24px, `--space-6` 32px, `--space-7` 40px, `--space-8` 48px, `--space-9` 64px, `--space-10` 80px, `--space-11` 96px, `--space-12` 128px. All in rem (base 0.25rem); Tailwind v4's `--spacing` is wired to `--space-1`, so utilities inherit the same scale.
 
-Radius tokens: `--radius-small` 4px (controls), `--radius-medium` 8px (cards/inputs), `--radius-large` 14px (panels), `--radius-pill` 999px (status pills).
+Radius tokens: `--radius-small` 8px (controls), `--radius-medium` 12px (cards, inputs), `--radius-large` 16px (panels), `--radius-pill` 999px (status pills, chips).
+
+Elevation: `--shadow-card` `0 1px 3px rgb(15 23 42 / 0.06), 0 1px 2px rgb(15 23 42 / 0.04)` for raised cards; `--shadow-raised` `0 4px 16px rgb(15 23 42 / 0.12)` for sticky bars and sheets. No coloured or diffuse glows.
 
 ## Palette and measured contrast
 
-Ratios were calculated from the sRGB hex values with the WCAG 2.x relative-luminance formula (linearised channels, `(L_lighter + 0.05) / (L_darker + 0.05)`). All text pairs below exceed WCAG AA (4.5:1 normal text; 3:1 large text and non-text focus indicators).
+Ratios were calculated from the sRGB hex values with the WCAG 2.x relative-luminance formula (linearised channels, `(L_lighter + 0.05) / (L_darker + 0.05)`). All text pairs below exceed WCAG AA (4.5:1 normal text; 3:1 large text and non-text focus indicators and control borders).
 
 | Role | Token | Light hex | Dark hex |
 | --- | --- | --- | --- |
-| Page background | `--color-bg` | `#fbfaf7` | `#101714` |
-| Raised surface | `--color-surface` | `#ffffff` | `#18221e` |
-| Muted surface | `--color-surface-alt` | `#f3f1eb` | `#202c27` |
-| Body text | `--color-text` | `#1c2723` | `#f2f4f0` |
-| Muted text | `--color-text-muted` | `#4f5b55` | `#c3cdc6` |
-| Accent (links, focus, marks) | `--color-accent` | `#0b5c3e` | `#7fd3ae` |
-| Accent hover / active | `--color-accent-strong` | `#083d29` | `#a5e7c8` |
-| Accent tint surface | `--color-accent-soft` | `#e6f0e9` | `#203b30` |
-| Text on accent button | `--color-accent-contrast` | `#ffffff` | `#0d1a14` |
-| Border | `--color-border` | `#d5d8d0` | `#3a4b42` |
-| Control border | `--color-control-border` | `#7a857e` | `#6b8074` |
-| Focus indicator | `--color-focus-ring` | `#0b5c3e` | `#7fd3ae` |
+| Page background | `--color-bg` | `#fbfaf7` | `#0f131c` |
+| Raised surface | `--color-surface` | `#ffffff` | `#111827` |
+| Muted surface | `--color-surface-alt` | `#f3f4f1` | `#162032` |
+| Body text | `--color-text` | `#0f172a` | `#f1f5f9` |
+| Muted text | `--color-text-muted` | `#475569` | `#94a3b8` |
+| Accent (links, focus, marks) | `--color-accent` | `#064e3b` | `#4edea3` |
+| Accent hover / active | `--color-accent-strong` | `#047857` | `#10b981` |
+| Accent tint surface | `--color-accent-soft` | `#ecfdf5` | `#064e3b` |
+| Text on accent button | `--color-accent-contrast` | `#ffffff` | `#042f1f` |
+| Decorative border | `--color-border` | `#e5e7eb` | `#1e293b` |
+| Control border | `--color-control-border` | `#7c8c9e` | `#64748b` |
+| Focus indicator | `--color-focus-ring` | `#047857` | `#4edea3` |
+
+Status tokens: `--color-verified-surface/text/border` `#ecfdf5`/`#065f46`/`#a7f3d0` light and `#064e3b`/`#a7f3d0`/`#10b981` dark; `--color-provisional-*` `#fffbeb`/`#92400e`/`#fde68a` light and `#451a03`/`#fbbf24`/`#92400e` dark; `--color-unverified-*` `#f1f5f9`/`#475569`/`#cbd5e1` light and `#1e293b`/`#cbd5e1`/`#334155` dark; `--color-urgent-surface/text` `#fef2f2`/`#991b1b` light and `#4c0519`/`#fda4af` dark; `--color-funding-surface/text` `#e0f2fe`/`#0369a1` light and `#0c4a6e`/`#7dd3fc` dark.
 
 Measured ratios:
 
 | Pair | Light | Dark |
 | --- | --- | --- |
-| Body text on page background | 14.75:1 (`#1c2723` / `#fbfaf7`) | 16.43:1 (`#f2f4f0` / `#101714`) |
-| Muted text on page background | 6.80:1 (`#4f5b55` / `#fbfaf7`) | 11.14:1 (`#c3cdc6` / `#101714`) |
-| Muted text on raised surface | 7.09:1 (`#4f5b55` / `#ffffff`) | 10.00:1 (`#c3cdc6` / `#18221e`) |
-| Accent link on raised surface | 8.03:1 (`#0b5c3e` / `#ffffff`) | 9.20:1 (`#7fd3ae` / `#18221e`) |
-| Accent link on accent tint | 6.89:1 (`#0b5c3e` / `#e6f0e9`) | 6.84:1 (`#7fd3ae` / `#203b30`) |
-| Accent-button text on accent background | 8.03:1 (`#ffffff` / `#0b5c3e`) | 10.07:1 (`#0d1a14` / `#7fd3ae`) |
-| Focus ring on page background | 7.69:1 (`#0b5c3e` / `#fbfaf7`) | 10.25:1 (`#7fd3ae` / `#101714`) |
-| Control border on raised surface (non-text) | 3.83:1 (`#7a857e` / `#ffffff`) | 3.86:1 (`#6b8074` / `#18221e`) |
-| Control border on page background (non-text) | 3.67:1 (`#7a857e` / `#fbfaf7`) | 4.30:1 (`#6b8074` / `#101714`) |
+| Body text on page background | 17.10:1 (`#0f172a` / `#fbfaf7`) | 16.96:1 (`#f1f5f9` / `#0f131c`) |
+| Body text on raised surface | 17.85:1 (`#0f172a` / `#ffffff`) | 16.19:1 (`#f1f5f9` / `#111827`) |
+| Muted text on page background | 7.26:1 (`#475569` / `#fbfaf7`) | 7.25:1 (`#94a3b8` / `#0f131c`) |
+| Muted text on raised surface | 7.58:1 (`#475569` / `#ffffff`) | 6.92:1 (`#94a3b8` / `#111827`) |
+| Muted text on muted surface | 6.86:1 (`#475569` / `#f3f4f1`) | 6.36:1 (`#94a3b8` / `#162032`) |
+| Accent link on raised surface | 9.72:1 (`#064e3b` / `#ffffff`) | 10.39:1 (`#4edea3` / `#111827`) |
+| Accent link on accent tint | 7.29:1 (`#065f46` / `#ecfdf5`) | 7.58:1 (`#a7f3d0` / `#064e3b`) |
+| Accent-button text on accent background | 9.72:1 (`#ffffff` / `#064e3b`) | 8.59:1 (`#042f1f` / `#4edea3`) |
+| Accent hover text on raised surface | 5.48:1 (`#047857` / `#ffffff`) | — |
+| Focus ring on page background | 5.30:1 (`#047857` / `#fbfaf7`) | 10.88:1 (`#4edea3` / `#0f131c`) |
+| Control border on raised surface (non-text) | 3.44:1 (`#7c8c9e` / `#ffffff`) | 3.73:1 (`#64748b` / `#111827`) |
+| Control border on muted surface (non-text) | 3.12:1 (`#7c8c9e` / `#f3f4f1`) | 3.43:1 (`#64748b` / `#162032`) |
+| Provisional badge text on its surface | 6.84:1 (`#92400e` / `#fffbeb`) | 8.97:1 (`#fbbf24` / `#451a03`) |
+| Unverified badge text on its surface | 6.92:1 (`#475569` / `#f1f5f9`) | 9.85:1 (`#cbd5e1` / `#1e293b`) |
+| Urgent pill text on its surface | 7.60:1 (`#991b1b` / `#fef2f2`) | 8.27:1 (`#fda4af` / `#4c0519`) |
+| Funding chip text on its surface | 5.17:1 (`#0369a1` / `#e0f2fe`) | 5.67:1 (`#7dd3fc` / `#0c4a6e`) |
 
-Status colours (added later with explicit icons/labels, never colour alone) will use accent tint for positive, warm amber `#8a4b08` on `#fff4e2` for caution, and `#9d2b25` on `#fdeceb` for negative; each pair is ≥ 4.5:1.
+The decorative `--color-border` is intentionally below 3:1: it separates cards that are also separated by spacing and shadow, and it never carries meaning. Every interactive boundary uses `--color-control-border` or the focus ring.
 
 ## Dark-mode mapping
 

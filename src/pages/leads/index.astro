@@ -51,8 +51,11 @@ function factorValue(value: number): string {
 
   {leads.length === 0 ? (
     <EmptyState
+      eyebrow="Nothing yet"
       title="No unconfirmed leads right now"
       body="The robot has not found a third-party report that is worth showing. The verified listing is the place to start."
+      visible
+      clearable={false}
     />
   ) : (
     <section class="leads-register" aria-labelledby="leads-heading">
