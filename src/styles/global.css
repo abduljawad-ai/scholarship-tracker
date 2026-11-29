@@ -1471,6 +1471,15 @@ legend.field-label {
   overflow-x: auto;
   list-style: none;
   scrollbar-width: none;
+  /* The strip scrolls on a phone; fade the edge so the clipped chip reads as
+     "there is more" rather than as a broken layout. */
+  mask-image: linear-gradient(to right, black calc(100% - 2.5rem), transparent);
+}
+
+@media (min-width: 64rem) {
+  .quick-ribbon {
+    mask-image: none;
+  }
 }
 
 .has-js .quick-ribbon {
@@ -2729,7 +2738,7 @@ legend.field-label {
   margin: 0;
   max-width: none;
   padding: var(--space-2) var(--space-3);
-  border-left: 3px solid var(--color-provisional-border);
+  border-left: 3px solid var(--color-provisional-text);
   border-radius: var(--radius-small);
   background: var(--color-surface-alt);
   color: var(--color-provisional-text);
@@ -2997,6 +3006,8 @@ legend.field-label {
 }
 
 .tracker-empty {
+  max-width: 44rem;
+  margin-inline: auto;
   padding: var(--space-5);
   border: 1px dashed var(--color-control-border);
   border-radius: var(--radius-large);
