@@ -1,0 +1,335 @@
+{
+  "runId": "2026-11-29T11-24-31-676Z",
+  "startedAt": "2026-11-29T11:24:31.676Z",
+  "finishedAt": "2026-11-29T11:30:11.083Z",
+  "status": "complete",
+  "published": [
+    "sindh-matric-scholarship",
+    "ytb-islamic-development-bank-isdb-joint-scholarship-program-",
+    "provision-of-higher-education-opportunities-for-the-students"
+  ],
+  "unchanged": [
+    "erasmus-mundus-joint-masters",
+    "hec-need-based",
+    "chevening-pakistan",
+    "fulbright-pakistan",
+    "daad-epos",
+    "sindh-endowment-fund",
+    "turkiye-burslari"
+  ],
+  "skipped": [],
+  "failed": [],
+  "paused": [],
+  "unhealthy": [],
+  "review": [],
+  "warnings": [
+    "sindh-matric-scholarship: The second provider failed: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started)."
+  ],
+  "candidates": 4,
+  "leads": 5,
+  "promoted": 0,
+  "checked": 8,
+  "sources": {
+    "erasmus": {
+      "fetched": 1,
+      "published": 1,
+      "failed": 0
+    },
+    "hec": {
+      "fetched": 1,
+      "published": 1,
+      "failed": 0
+    },
+    "chevening": {
+      "fetched": 1,
+      "published": 1,
+      "failed": 0
+    },
+    "fulbright": {
+      "fetched": 1,
+      "published": 1,
+      "failed": 0
+    },
+    "daad": {
+      "fetched": 1,
+      "published": 1,
+      "failed": 0
+    },
+    "sindh-endowment": {
+      "fetched": 1,
+      "published": 1,
+      "failed": 0
+    },
+    "sindh-matric": {
+      "fetched": 1,
+      "published": 1,
+      "failed": 0
+    },
+    "turkiye": {
+      "fetched": 1,
+      "published": 1,
+      "failed": 0
+    }
+  },
+  "providers": {
+    "groq": {
+      "calls": 21,
+      "errors": 1,
+      "cooldowns": 0,
+      "keys": {
+        "groq:1": {
+          "calls": 5,
+          "errors": 1,
+          "cooling": true
+        },
+        "groq:2": {
+          "calls": 2,
+          "errors": 1,
+          "cooling": true
+        },
+        "groq:3": {
+          "calls": 3,
+          "errors": 0,
+          "cooling": false
+        },
+        "groq:4": {
+          "calls": 2,
+          "errors": 0,
+          "cooling": false
+        },
+        "groq:5": {
+          "calls": 2,
+          "errors": 1,
+          "cooling": true
+        },
+        "groq:6": {
+          "calls": 2,
+          "errors": 1,
+          "cooling": true
+        },
+        "groq:7": {
+          "calls": 3,
+          "errors": 0,
+          "cooling": false
+        },
+        "groq:8": {
+          "calls": 2,
+          "errors": 1,
+          "cooling": true
+        }
+      }
+    },
+    "gemini": {
+      "calls": 0,
+      "errors": 1,
+      "cooldowns": 0,
+      "keys": {
+        "gemini:3": {
+          "calls": 0,
+          "errors": 1,
+          "cooling": true
+        },
+        "gemini:4": {
+          "calls": 0,
+          "errors": 1,
+          "cooling": true
+        },
+        "gemini:5": {
+          "calls": 0,
+          "errors": 1,
+          "cooling": true
+        },
+        "gemini:7": {
+          "calls": 0,
+          "errors": 1,
+          "cooling": true
+        },
+        "gemini:6": {
+          "calls": 0,
+          "errors": 1,
+          "cooling": true
+        }
+      }
+    }
+  },
+  "discovery": {
+    "rounds": [
+      {
+        "round": 1,
+        "queries": [
+          "UK Foreign, Commonwealth and Development Office scholarship",
+          "chevening.org scholarships",
+          "United States Educational Foundation in Pakistan scholarship",
+          "usefp.org scholarships",
+          "German Academic Exchange Service (DAAD) scholarship",
+          "daad.de scholarships"
+        ],
+        "fetched": 20,
+        "accepted": 4,
+        "gaps": [
+          "Sindh educational endowment scholarship",
+          "NED university scholarships",
+          "Northern Care Alliance fellowship"
+        ],
+        "stopReason": null
+      },
+      {
+        "round": 2,
+        "queries": [
+          "Punjab government scholarship",
+          "Balochistan higher education scholarship",
+          "Pakistan merit based scholarship",
+          "Women’s education scholarship Pakistan",
+          "Sindh educational endowment scholarship",
+          "NED university scholarships"
+        ],
+        "fetched": 20,
+        "accepted": 0,
+        "gaps": [],
+        "stopReason": "fetch-cap"
+      }
+    ],
+    "fetched": 40,
+    "accepted": 4,
+    "queries": [
+      "UK Foreign, Commonwealth and Development Office scholarship",
+      "chevening.org scholarships",
+      "United States Educational Foundation in Pakistan scholarship",
+      "usefp.org scholarships",
+      "German Academic Exchange Service (DAAD) scholarship",
+      "daad.de scholarships",
+      "European Commission (Erasmus Mundus) scholarship",
+      "eacea.ec.europa.eu scholarships",
+      "ec.europa.eu scholarships",
+      "Higher Education Commission of Pakistan scholarship",
+      "hec.gov.pk scholarships",
+      "Government of Sindh scholarship",
+      "sindh.gov.pk scholarships",
+      "Türkiye Bursları scholarship",
+      "turkiyeburslari.gov.tr scholarships",
+      "Punjab government scholarship",
+      "Balochistan higher education scholarship",
+      "Pakistan merit based scholarship",
+      "Women’s education scholarship Pakistan",
+      "Khyber Pakhtunkhwa scholarship program",
+      "Gilgit Baltistan student scholarship",
+      "World Bank scholarship Pakistan",
+      "British Council scholarships Pakistan",
+      "Punjab Educational Endowment Fund scholarship",
+      "peef.org.pk scholarships",
+      "National Vocational and Technical Training Commission scholarship",
+      "navttc.gov.pk scholarships",
+      "University of Karachi scholarship",
+      "uok.edu.pk scholarships",
+      "University of Sindh scholarship",
+      "usindh.edu.pk scholarships",
+      "Mehran University of Engineering and Technology scholarship",
+      "muet.edu.pk scholarships",
+      "NED University of Engineering and Technology scholarship",
+      "neduet.edu.pk scholarships",
+      "Liaquat University of Medical and Health Sciences scholarship",
+      "lumhs.edu.pk scholarships",
+      "Dow University of Health Sciences scholarship",
+      "duhs.edu.pk scholarships",
+      "Institute of Business Administration Karachi scholarship",
+      "iba.edu.pk scholarships",
+      "Sindh Agriculture University scholarship",
+      "sau.edu.pk scholarships",
+      "National University of Sciences and Technology scholarship",
+      "nust.edu.pk scholarships",
+      "COMSATS University Islamabad scholarship",
+      "comsats.edu.pk scholarships",
+      "Quaid-i-Azam University scholarship",
+      "qau.edu.pk scholarships",
+      "Pakistan Institute of Engineering and Applied Sciences scholarship",
+      "pieas.edu.pk scholarships",
+      "Lahore University of Management Sciences scholarship",
+      "lums.edu.pk scholarships",
+      "Government of Canada (Vanier Canada Graduate Scholarships) scholarship",
+      "vanier.gc.ca scholarships",
+      "Korean Government (Study in Korea) scholarship",
+      "studyinkorea.go.kr scholarships",
+      "Government of Japan (Study in Japan) scholarship",
+      "studyinjapan.go.jp scholarships",
+      "Chinese Government Scholarship (Campus China) scholarship",
+      "campuschina.org scholarships",
+      "Mastercard Foundation scholarship",
+      "mastercardfdn.org scholarships",
+      "Aga Khan Development Network scholarship",
+      "akdn.org scholarships",
+      "Sindh educational endowment scholarship",
+      "NED university scholarships",
+      "Northern Care Alliance fellowship"
+    ],
+    "stopReason": "fetch-cap",
+    "errors": [
+      "https://www.peef.org.pk/robots.txt: Network error for https://www.peef.org.pk/robots.txt: fetch failed",
+      "https://www.uok.edu.pk/scholarships.php: HTTP 404 for https://www.uok.edu.pk/scholarships.php",
+      "https://www.muet.edu.pk/sitemap.xml: HTTP 403 for https://www.muet.edu.pk/sitemap.xml",
+      "https://www.comsats.edu.pk/sitemap.xml: HTTP 403 for https://www.comsats.edu.pk/sitemap.xml",
+      "https://comsats.edu.pk/sitemap.xml: HTTP 403 for https://comsats.edu.pk/sitemap.xml",
+      "https://www.qau.edu.pk/sitemap.xml: HTTP 403 for https://www.qau.edu.pk/sitemap.xml",
+      "https://www.campuschina.org/robots.txt: HTTP 403 for https://www.campuschina.org/robots.txt",
+      "Gap analysis failed: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).",
+      "chevening-sids-scholarship-2026: Extraction still invalid after one repair: Program page has no cycles",
+      "allama-muhammad-iqbal-scholarship-for-central-asia-friendly--2026: Extraction still invalid after one repair: Program page has no cycles",
+      "sindh-educational-endowment-fund-trust-scholarship-2024-25-d-2026: Extraction still invalid after one repair: Extraction schema violation: [\n  {\n    \"code\": \"unrecognized_keys\",\n    \"keys\": [\n      \"evidence\"\n    ],\n    \"path\": [\n      \"guide\"\n    ],\n    \"message\": \"Unrecognized key: \\\"evidence\\\"\"\n  }\n]",
+      "scholarships-ned-ned-university-of-engineering-technology-2026: Extraction still invalid after one repair: Page is not a program page (pageKind: index); Program page has no cycles"
+    ],
+    "search": {
+      "queries": [],
+      "calls": 0,
+      "fetched": 0,
+      "candidates": 0,
+      "stopReason": "no-provider",
+      "skipped": [
+        "no search provider is configured"
+      ],
+      "errors": []
+    },
+    "routed": [
+      {
+        "candidateId": "chevening-asean-scholarship-2026",
+        "destination": "lead",
+        "leadId": "chevening-asean-scholarship-chevening",
+        "reason": "Lead only: G1: no official quote, so the item can only be a lead"
+      },
+      {
+        "candidateId": "ytb-islamic-development-bank-isdb-joint-scholarship-program--2026",
+        "destination": "program",
+        "programId": "ytb-islamic-development-bank-isdb-joint-scholarship-program-",
+        "reason": "Published as provisional"
+      },
+      {
+        "candidateId": "provision-of-higher-education-opportunities-for-the-students-2026",
+        "destination": "program",
+        "programId": "provision-of-higher-education-opportunities-for-the-students",
+        "reason": "Published as provisional"
+      },
+      {
+        "candidateId": "study-in-china-for-six-months-2026",
+        "destination": "lead",
+        "leadId": "study-in-china-for-six-months-higher-education-commission-of-pakistan",
+        "reason": "Lead only: G1: no official quote, so the item can only be a lead"
+      },
+      {
+        "candidateId": "allama-muhammad-iqbal-scholarships-for-afghan-students-phase-2026",
+        "destination": "lead",
+        "leadId": "allama-muhammad-iqbal-scholarships-for-afghan-students-phase-iii-gover",
+        "reason": "Lead only: G1: no official quote, so the item can only be a lead"
+      },
+      {
+        "candidateId": "punjab-educational-endowment-fund-peef-scholarships-2024-25--2026",
+        "destination": "lead",
+        "leadId": "punjab-educational-endowment-fund-peef-scholarships-2024-25-nust-nust",
+        "reason": "Lead only: G1: no official quote, so the item can only be a lead"
+      },
+      {
+        "candidateId": "grant-for-travelling-fellowship-at-northern-care-alliance-gl-2026",
+        "destination": "lead",
+        "leadId": "grant-for-travelling-fellowship-at-northern-care-alliance-global-healt",
+        "reason": "Lead only: G1: no official quote, so the item can only be a lead"
+      }
+    ]
+  }
+}
