@@ -5,6 +5,7 @@ import { STUDY_LEVELS, type StudyLevel } from '../lib/constants'
 import { studyLevelLabel } from '../lib/format'
 import {
   filterIndex,
+  sortGrouped,
   sortIndex,
   type FilterState,
   type ProgramIndexEntry,
@@ -121,7 +122,11 @@ function init(): void {
     : []
 
   const listStatus: FilterState['status'] =
-    grid.dataset.listStatus === 'archived' ? 'archived' : 'active'
+    grid.dataset.listStatus === 'archived'
+      ? 'archived'
+      : grid.dataset.listStatus === 'all'
+        ? 'all'
+        : 'active'
   const sortOptions = [...sort.options].map((option) => option.value)
 
   function sortFrom(value: string | null): Sort {
@@ -325,7 +330,7 @@ function init(): void {
   }
 
   function render(): void {
-    const filtered = sortIndex(filterIndex(entries, { ...state }, new Date()), state.sort)
+    const filtered = sortGrouped(filterIndex(entries, { ...state }, new Date()), state.sort)
     const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE))
     state.page = Math.min(Math.max(state.page, 1), totalPages)
     const visible = filtered.slice((state.page - 1) * PAGE_SIZE, state.page * PAGE_SIZE)

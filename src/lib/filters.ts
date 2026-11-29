@@ -256,3 +256,22 @@ export function sortIndex(
   }
   return copy
 }
+
+/** Group order for the unified home feed: active, then leads, then closed. */
+function groupRank(entry: ProgramIndexEntry): number {
+  if (entry.kind === "lead") return 1
+  return entry.lifecycle === "active" ? 0 : 2
+}
+
+/**
+ * Sort within the fixed group order (active → unverified → closed). The chosen
+ * sort applies inside each group, so a client re-sort never mixes the groups.
+ */
+export function sortGrouped(
+  entries: ProgramIndexEntry[],
+  sort: "newest" | "best-funded" | "deadline",
+): ProgramIndexEntry[] {
+  const groups: ProgramIndexEntry[][] = [[], [], []]
+  for (const entry of entries) groups[groupRank(entry)]!.push(entry)
+  return groups.flatMap((group) => sortIndex(group, sort))
+}

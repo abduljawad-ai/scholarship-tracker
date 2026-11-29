@@ -25,8 +25,12 @@ test('search with no matches shows the empty state', async ({ page }) => {
 test('filters by country', async ({ page }) => {
   await page.goto('/')
   await page.getByLabel(/country/i).selectOption('Germany')
-  await expect(page.getByTestId('listing-card')).toHaveCount(1)
   await expect(page.getByTestId('card-daad-epos')).toBeVisible()
+  // Every visible card is the chosen country.
+  const countries = await page.$$eval('[data-testid="listing-card"] .feed-card__tags', (els) =>
+    els.map((e) => e.textContent || ''),
+  )
+  expect(countries.every((c) => c.includes('Germany'))).toBe(true)
 })
 
 test('a card never states unconfirmed funding as a fact', async ({ page }) => {
@@ -68,4 +72,22 @@ test('current stage defaults to None and does not empty the list', async ({ page
   await expect(current).toHaveValue('none')
   const count = await page.locator('[data-testid="results-count"]').textContent()
   expect(count).toMatch(/Showing \d+ of \d+/)
+})
+
+test('home groups cards active → unknown → closed', async ({ page }) => {
+  await page.goto('/')
+  const order = await page.$$eval('[data-lifecycle]', (els) =>
+    els.map((e) => e.getAttribute('data-lifecycle') || ''),
+  )
+  const firstUnknown = order.indexOf('unknown')
+  const lastActive = order.lastIndexOf('active')
+  const firstClosed = order.indexOf('closed')
+  if (firstUnknown !== -1 && lastActive !== -1) expect(lastActive).toBeLessThan(firstUnknown)
+  if (firstClosed !== -1 && firstUnknown !== -1) expect(firstUnknown).toBeLessThan(firstClosed)
+})
+
+test('home has no hero stats or proof section', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.locator('.hero__stats')).toHaveCount(0)
+  await expect(page.locator('.proof')).toHaveCount(0)
 })

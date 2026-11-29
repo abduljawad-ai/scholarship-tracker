@@ -6,43 +6,33 @@ import Icon from '../components/Icon.astro'
 import ListingCard from '../components/ListingCard.astro'
 import Pagination from '../components/Pagination.astro'
 import { APP_NAME } from '../lib/constants'
-import { activePrograms, loadPrograms } from '../lib/data'
-import { formatDate } from '../lib/format'
-import { sortIndex, toIndexEntry } from '../lib/filters'
-import { nextCycle } from '../lib/selectors'
+import { loadPrograms, loadLeadsFrom, visibleLeads } from '../lib/data'
+import { sortIndex, toIndexEntry, toIndexEntryFromLead } from '../lib/filters'
 
 // Build-time only: the client reads the embedded index below, never data.ts.
-const programs = activePrograms(loadPrograms())
-const entries = sortIndex(
-  programs.map(toIndexEntry),
-  'newest',
-)
+// The home lists everything: active programs first, then unverified leads, then
+// closed programs. Each card carries its own lifecycle + trust labels.
+const programs = loadPrograms()
+const leads = visibleLeads(loadLeadsFrom('src/data/leads'))
+
+const activeEntries = programs
+  .filter((p) => toIndexEntry(p).status === 'active')
+  .map(toIndexEntry)
+const closedEntries = programs
+  .filter((p) => toIndexEntry(p).status === 'archived')
+  .map(toIndexEntry)
+const leadEntries = leads.map(toIndexEntryFromLead)
+
+// Active first (soonest deadline), then leads, then closed (newest first).
+const entries = [
+  ...sortIndex(activeEntries, 'deadline'),
+  ...leadEntries,
+  ...sortIndex(closedEntries, 'newest'),
+]
+
 const countries = [...new Set(entries.map((entry) => entry.country))].sort((a, b) =>
   a.localeCompare(b),
 )
-
-const nextVerifiedDeadline = programs
-  .flatMap((program) => {
-    const cycle = nextCycle(program)
-    if (
-      !cycle ||
-      cycle.dates.deadline === null ||
-      cycle.verification.deadline !== 'verified'
-    ) {
-      return []
-    }
-    return [{ program, cycle, date: cycle.dates.deadline }]
-  })
-  .sort((a, b) => a.date.localeCompare(b.date))[0]
-
-// One real evidence quote, straight from the published data.
-const proof = programs
-  .flatMap((program) =>
-    program.cycles.flatMap((cycle) =>
-      cycle.evidence.map((evidence) => ({ program, cycle, evidence })),
-    ),
-  )
-  .find((item) => item.evidence.quote.trim() !== '')
 
 // Prevent a title from closing the JSON script element.
 const json = JSON.stringify(entries).replace(/</g, '\\u003c')
@@ -72,30 +62,6 @@ const json = JSON.stringify(entries).replace(/</g, '\\u003c')
         <span>Works on a slow connection</span>
       </p>
     </div>
-
-    <ul class="hero__stats">
-      <li class="stat-card">
-        <p class="stat-card__label">Live listings</p>
-        <p class="stat-card__value">{programs.length}</p>
-        <p class="stat-card__note">Each one keeps a quote from an official source.</p>
-      </li>
-      <li class:list={['stat-card', !nextVerifiedDeadline && 'stat-card--provisional']}>
-        <p class="stat-card__label">Next verified deadline</p>
-        {nextVerifiedDeadline ? (
-          <>
-            <p class="stat-card__value stat-card__value--date">
-              <time datetime={nextVerifiedDeadline.date}>{formatDate(nextVerifiedDeadline.date)}</time>
-            </p>
-            <p class="stat-card__note">{nextVerifiedDeadline.program.title}</p>
-          </>
-        ) : (
-          <>
-            <p class="stat-card__value stat-card__value--date">Not confirmed yet</p>
-            <p class="stat-card__note">A date appears here only when a provider's own page confirms it.</p>
-          </>
-        )}
-      </li>
-    </ul>
   </section>
 
   <section id="find" aria-labelledby="find-title">
@@ -231,7 +197,7 @@ const json = JSON.stringify(entries).replace(/</g, '\\u003c')
           </noscript>
 
           <!-- No-JS fallback: every active card is rendered on the server. -->
-          <div id="listing-grid" class="feed" data-view="grid" data-list-status="active">
+          <div id="listing-grid" class="feed" data-view="grid" data-list-status="all">
             {entries.map((entry) => <ListingCard entry={entry} />)}
           </div>
 
@@ -242,65 +208,6 @@ const json = JSON.stringify(entries).replace(/</g, '\\u003c')
     </form>
   </section>
 
-  <section class="proof" aria-labelledby="proof-title">
-    <div class="proof__intro">
-      <p class="eyebrow">Proof, not promises</p>
-      <h2 id="proof-title">Every fact has a source</h2>
-      <p>
-        We keep the exact quote behind each important detail, the official page it came from, and
-        the date we last checked. A label tells you how far that check got.
-      </p>
-
-      <ul class="proof__labels">
-        <li>
-          <span class="status-badge status-badge--verified">
-            <Icon name="check-circle" size={13} />
-            Verified
-          </span>
-          <span>Read on the provider's own page or document, with the quote stored.</span>
-        </li>
-        <li>
-          <span class="status-badge status-badge--provisional">
-            <Icon name="info" size={13} />
-            Provisional
-          </span>
-          <span>An official source exists, but the detail could not be fully checked.</span>
-        </li>
-        <li>
-          <span class="status-badge status-badge--unverified">
-            <Icon name="info" size={13} />
-            Unverified
-          </span>
-          <span>Not confirmed. A deadline is never shown as a date, and Apply stays hidden.</span>
-        </li>
-      </ul>
-
-      <a class="proof__method-link" href="/about/">Read the full method</a>
-    </div>
-
-    {proof ? (
-      <figure class="proof__clipping">
-        <div class="figure-meta">
-          <span class="mono-label">Evidence quote</span>
-          <span class="status-badge status-badge--verified">Source quote</span>
-        </div>
-        <blockquote>{proof.evidence.quote}</blockquote>
-        <figcaption>
-          <span>Field: {proof.evidence.field}</span>
-          <a class="proof__source" href={proof.evidence.sourceUrl} rel="noopener noreferrer">
-            {proof.program.title} — view source
-          </a>
-        </figcaption>
-      </figure>
-    ) : (
-      <div class="proof__clipping">
-        <p class="mono-label">Evidence quote</p>
-        <p>
-          No evidence quote is published yet. Open a listing to see its official sources.
-        </p>
-      </div>
-    )}
-  </section>
 
   <script type="application/json" id="program-index" is:inline set:html={json}></script>
 

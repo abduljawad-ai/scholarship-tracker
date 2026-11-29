@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url"
 import { parseProgram, type Program } from "./schema"
 
 export { activePrograms, archivedPrograms, isActive, nextCycle } from "./selectors"
+export { loadLeadsFrom, visibleLeads } from "./leads"
 
 // Vite bundles this module into dist/.prerender/chunks at build time, so
 // import.meta.url no longer points at src/lib. Prefer the source tree from the
