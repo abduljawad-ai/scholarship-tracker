@@ -87,6 +87,21 @@ for (const route of routes) {
     const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth)
     expect(scrollWidth).toBeLessThanOrEqual(1024)
   })
+
+  // Von Restorff, per AGENTS.md §5: exactly one saturated action per viewport.
+  // The count is taken on rendered elements, so a hidden cycle panel's apply
+  // bar does not count against the page.
+  test(`one primary action on ${route.name}`, async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(route.path)
+
+    const primaries = await page.evaluate(() =>
+      [...document.querySelectorAll<HTMLElement>('.button--primary')]
+        .filter((element) => element.getClientRects().length > 0)
+        .map((element) => (element.textContent ?? '').trim().slice(0, 40)),
+    )
+    expect(primaries.length, primaries.join(' | ')).toBeLessThanOrEqual(1)
+  })
 }
 
 // The brief requires the same semantic tokens in dark mode. Capture the

@@ -9,7 +9,7 @@ test('home has title, description, and OG tags', async ({ page }) => {
 
 test('about page carries the sourcing disclaimer', async ({ page }) => {
   await page.goto('/about/')
-  await expect(page.getByText(/official sources/i)).toBeVisible()
+  await expect(page.getByText(/official sources used/i)).toBeVisible()
 })
 
 test('unknown page shows a useful 404', async ({ page }) => {
