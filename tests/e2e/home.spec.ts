@@ -39,16 +39,33 @@ test('a card never states unconfirmed funding as a fact', async ({ page }) => {
   ).toHaveCount(0)
 })
 
-test('current level maps the study-level filter to the next stage', async ({ page }) => {
+test('choosing a current stage does not force a study-level filter', async ({ page }) => {
   await page.goto('/')
   await page.getByLabel(/i'm currently in/i).selectOption('matric')
-  await expect(
-    page.getByRole('radio', { name: 'Intermediate', exact: true }),
-  ).toBeChecked()
+  // The old behaviour auto-checked a study level (the trap). It must not.
+  await expect(page.getByRole('radio', { name: 'All', exact: true })).toBeChecked()
 })
 
 test('an unverified deadline is never rendered as a date', async ({ page }) => {
   await page.goto('/listing/fulbright-pakistan/')
   await expect(page.getByText(/Deadline not confirmed/i)).toBeVisible()
   await expect(page.locator('time[datetime="2026-04-01"]')).toHaveCount(0)
+})
+
+test('choosing a study level reveals sort; All collapses it', async ({ page }) => {
+  await page.goto('/')
+  const sort = page.locator('[data-sort-row]')
+  await expect(sort).toBeHidden()
+  await page.getByRole('radio', { name: "Master's" }).check()
+  await expect(sort).toBeVisible()
+  await page.getByRole('radio', { name: 'All', exact: true }).check()
+  await expect(sort).toBeHidden()
+})
+
+test('current stage defaults to None and does not empty the list', async ({ page }) => {
+  await page.goto('/')
+  const current = page.locator('[data-filter="current"]')
+  await expect(current).toHaveValue('none')
+  const count = await page.locator('[data-testid="results-count"]').textContent()
+  expect(count).toMatch(/Showing \d+ of \d+/)
 })

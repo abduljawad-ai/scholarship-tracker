@@ -81,3 +81,8 @@ test('a lead entry has kind lead and unknown lifecycle', () => {
   expect(lead.lifecycle).toBe('unknown')
   expect(lead.status).toBe('archived') // leads sort into the "unverified" group, after active
 })
+
+test('none current level + eligibleOnly does not filter out entries', () => {
+  const out = filterIndex(entries, { query: '', level: 'all', currentLevel: 'none', eligibleOnly: true, funding: 'all', deadlineWindow: 'all', status: 'all' }, now)
+  expect(out.length).toBe(entries.length)
+})

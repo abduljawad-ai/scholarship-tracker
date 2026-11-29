@@ -40,7 +40,7 @@ export interface FilterState {
   query: string
   level: StudyLevel | "all"
   country?: string | "all"
-  currentLevel: StudyLevel
+  currentLevel: StudyLevel | "none"
   eligibleOnly: boolean
   funding: "all" | "fully" | "stipend" | "tuition" | "partial"
   deadlineWindow: "all" | "30" | "90"
@@ -211,7 +211,7 @@ export function filterIndex(
     if (filters.level !== "all" && !entry.fundedLevels.includes(filters.level)) continue
     if (filters.country && filters.country !== "all" && entry.country !== filters.country) continue
     if (filters.status !== "all" && entry.status !== filters.status) continue
-    if (filters.eligibleOnly) {
+    if (filters.eligibleOnly && filters.currentLevel !== "none") {
       if (entry.status !== "active") continue
       if (!entry.likelyEligibleFor.includes(filters.currentLevel)) continue
     }

@@ -56,6 +56,7 @@ const archived = mode === 'archived'
     <div class="field">
       <label class="field-label" for="current-level">I'm currently in</label>
       <select id="current-level" data-filter="current">
+        <option value="none" selected>None (show all)</option>
         {STUDY_LEVELS.map((level) => (
           <option value={level}>{studyLevelLabel(level)}</option>
         ))}

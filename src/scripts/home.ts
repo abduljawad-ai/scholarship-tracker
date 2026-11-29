@@ -1,8 +1,7 @@
 // Client behaviour for the home feed and the archive. The program index arrives
 // as embedded JSON; this module stays browser-safe and never loads seed files
 // or Node APIs.
-import { DEFAULT_CURRENT_LEVEL, STUDY_LEVELS, type StudyLevel } from '../lib/constants'
-import { stagesForCurrentLevel } from '../lib/eligibility'
+import { STUDY_LEVELS, type StudyLevel } from '../lib/constants'
 import { studyLevelLabel } from '../lib/format'
 import {
   filterIndex,
@@ -104,6 +103,7 @@ function init(): void {
   const deadlineGroup = form.querySelector<HTMLElement>('[data-filter="deadline"]')
   const eligible = form.querySelector<HTMLInputElement>('[data-filter="eligible"]')
   const sort = required<HTMLSelectElement>(document, '[data-filter="sort"]')
+  const sortRow = document.querySelector<HTMLElement>('[data-sort-row]')
   const prev = required<HTMLButtonElement>(pagination, '[data-testid="prev-page"]')
   const next = required<HTMLButtonElement>(pagination, '[data-testid="next-page"]')
   const clearButtons = document.querySelectorAll<HTMLButtonElement>('[data-clear-filters]')
@@ -164,7 +164,7 @@ function init(): void {
         ? urlCurrent
         : isStudyLevel(storedCurrent)
           ? storedCurrent
-          : DEFAULT_CURRENT_LEVEL,
+          : 'none',
       country:
         countryParam && countryParam !== 'all' && knownCountries.has(countryParam)
           ? countryParam
@@ -185,6 +185,12 @@ function init(): void {
     for (const input of inputs) input.checked = input.value === value
   }
 
+  function syncSortRow(): void {
+    if (!sortRow) return
+    // Reveal the sort control only once a study level is chosen; compact by default.
+    sortRow.hidden = state.level === 'all'
+  }
+
   function syncControls(): void {
     search.value = state.query
     checkRadio(levelInputs, state.level)
@@ -194,13 +200,14 @@ function init(): void {
     checkRadio(deadlineInputs, state.deadlineWindow)
     sort.value = state.sort
     if (eligible) eligible.checked = state.eligibleOnly
+    syncSortRow()
   }
 
   function syncUrl(): void {
     const params = new URLSearchParams()
     if (state.query.trim() !== '') params.set('q', state.query.trim())
     if (state.level !== 'all') params.set('level', state.level)
-    if (current && state.currentLevel !== 'bachelor') params.set('current', state.currentLevel)
+    if (current && state.currentLevel !== 'none') params.set('current', state.currentLevel)
     if (state.country && state.country !== 'all') params.set('country', state.country)
     if (state.funding !== 'all') params.set('funding', state.funding)
     if (deadlineGroup && state.deadlineWindow !== 'all')
@@ -217,7 +224,8 @@ function init(): void {
   function updatePills(visible: ProgramIndexEntry[]): void {
     for (const entry of visible) {
       const pill = cards.get(entry.programId)?.querySelector<HTMLElement>('[data-eligible-pill]')
-      if (pill) pill.hidden = !entry.likelyEligibleFor.includes(state.currentLevel)
+      // With no stage chosen, no "Likely eligible" pill is shown (no trap).
+      if (pill) pill.hidden = state.currentLevel === 'none' || !entry.likelyEligibleFor.includes(state.currentLevel)
     }
   }
 
@@ -366,14 +374,19 @@ function init(): void {
   levelGroup.addEventListener('change', () => {
     const checked = levelInputs.find((input) => input.checked)
     state.level = checked && isStudyLevel(checked.value) ? checked.value : 'all'
+    syncSortRow()
     changed()
   })
   current?.addEventListener('change', () => {
+    if (current.value === 'none') {
+      state.currentLevel = 'none'
+      changed()
+      return
+    }
     if (!isStudyLevel(current.value)) return
     state.currentLevel = current.value
-    // UI next-stage mapping only; eligibility is precomputed from applicant stages.
-    state.level = stagesForCurrentLevel(state.currentLevel)[0]
-    checkRadio(levelInputs, state.level)
+    // Choosing a stage sets eligibility only. It must NOT force a study-level
+    // filter — that was the trap that hid every other scholarship.
     try {
       localStorage.setItem(STORAGE_KEY, state.currentLevel)
     } catch {
@@ -417,7 +430,7 @@ function init(): void {
     button.addEventListener('click', () => {
       state.query = ''
       state.level = 'all'
-      if (current) state.currentLevel = DEFAULT_CURRENT_LEVEL
+      if (current) state.currentLevel = 'none'
       state.country = 'all'
       state.funding = 'all'
       state.deadlineWindow = 'all'
