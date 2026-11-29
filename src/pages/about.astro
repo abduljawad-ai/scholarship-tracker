@@ -1,4 +1,5 @@
 ---
+import Icon from '../components/Icon.astro'
 import BaseLayout from '../layouts/BaseLayout.astro'
 import { APP_NAME, PUBLIC_REPO_URL } from '../lib/constants'
 import { loadPrograms } from '../lib/data'
@@ -24,7 +25,10 @@ const proof = loadPrograms()
   <article>
     <section class="page-intro" aria-labelledby="about-title">
       <div class="page-intro__copy">
-        <p class="eyebrow">About</p>
+        <p class="eyebrow eyebrow--pill">
+          <Icon name="shield" size={14} />
+          About
+        </p>
         <h1 id="about-title">How Scholarship Tracker works</h1>
         <p class="lede">
           A free, independent directory of scholarships for Pakistani students. Every listing is
@@ -34,7 +38,13 @@ const proof = loadPrograms()
       </div>
 
       <aside class="intro-slip" aria-labelledby="about-slip-title">
-        <p class="mono-label">What this is not</p>
+        <div class="intro-slip__head">
+          <p class="mono-label">What this is not</p>
+          <span class="status-badge status-badge--verified">
+            <Icon name="check-circle" size={13} />
+            No account
+          </span>
+        </div>
         <h2 id="about-slip-title">No ads. No agents. No account.</h2>
         <ul>
           <li>No paid placement and no advertising trackers.</li>
@@ -50,7 +60,7 @@ const proof = loadPrograms()
 
       <div class="method__step">
         <p class="method__number">01</p>
-        <div>
+        <div class="method__body">
           <h2>Start on the provider's own page</h2>
           <p>
             Every listing links to the official sources used — the provider's own page,
@@ -63,7 +73,7 @@ const proof = loadPrograms()
 
       <div class="method__step">
         <p class="method__number">02</p>
-        <div>
+        <div class="method__body">
           <h2>Keep the quote behind the fact</h2>
           <p>
             We store the exact quote behind each important detail, so you can check it yourself
@@ -73,7 +83,7 @@ const proof = loadPrograms()
             <figure class="method-specimen">
               <div class="figure-meta">
                 <span class="mono-label">Evidence quote</span>
-                <span class="stamp stamp--verified">Source quote</span>
+                <span class="status-badge status-badge--verified">Source quote</span>
               </div>
               <blockquote>{proof.evidence.quote}</blockquote>
               <figcaption>
@@ -91,7 +101,7 @@ const proof = loadPrograms()
 
       <div class="method__step">
         <p class="method__number">03</p>
-        <div>
+        <div class="method__body">
           <h2>Label how far the check got</h2>
           <p>
             A daily automated check revisits each source, records what it finds, and updates the
@@ -100,14 +110,18 @@ const proof = loadPrograms()
           </p>
           <dl class="detail-facts">
             <div>
-              <dt><span class="stamp stamp--verified">Verified</span></dt>
+              <dt>
+                <span class="status-badge status-badge--verified">Verified</span>
+              </dt>
               <dd>
                 The detail was read on an official page or document, and the supporting quote is
                 kept with the listing.
               </dd>
             </div>
             <div>
-              <dt><span class="stamp stamp--check">Provisional</span></dt>
+              <dt>
+                <span class="status-badge status-badge--provisional">Provisional</span>
+              </dt>
               <dd>
                 An official source exists but could not be fully checked — for example, the page
                 blocks automated access, or the deadline appears only in an image or a Facebook
@@ -115,7 +129,9 @@ const proof = loadPrograms()
               </dd>
             </div>
             <div>
-              <dt><span class="stamp stamp--neutral">Unverified</span></dt>
+              <dt>
+                <span class="status-badge status-badge--unverified">Unverified</span>
+              </dt>
               <dd>
                 We could not confirm the detail. An unverified deadline is never shown as a date,
                 and an Apply button appears only for a verified, open cycle.
@@ -127,7 +143,7 @@ const proof = loadPrograms()
 
       <div class="method__step">
         <p class="method__number">04</p>
-        <div>
+        <div class="method__body">
           <h2>Send you to the official application</h2>
           <p>
             We do not process applications and we do not charge for listings. When a cycle is
