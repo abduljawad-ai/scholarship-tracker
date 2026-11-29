@@ -1,0 +1,79 @@
+---
+// Renders the flexible, AI-found body: typed blocks in order, like a blog post.
+// Each block is shown "as reported on the official page"; body facts never carry
+// the Verified badge (only deadline/apply stay strictly verified).
+import { renderableBlocks } from '../lib/details'
+import type { DetailBlock } from '../lib/schema'
+
+interface Props {
+  blocks: DetailBlock[] | undefined
+}
+
+const { blocks } = Astro.props
+const visible = renderableBlocks(blocks)
+// The source link is the first block that names one; the caption points there.
+const sourceUrl = visible.find(
+  (b): b is DetailBlock & { sourceUrl: string } =>
+    'sourceUrl' in b && typeof b.sourceUrl === 'string',
+)?.sourceUrl
+---
+
+{visible.length > 0 && (
+  <section class="details-body" aria-label="More details">
+    <p class="details-body__caption">
+      Reported on the official page
+      {sourceUrl && (
+        <a href={sourceUrl} rel="noopener noreferrer"> — view source</a>
+      )}
+    </p>
+    {visible.map((block) => (
+      <>
+        {block.type === 'heading' && <h3 class="details-body__heading">{block.heading}</h3>}
+        {block.type === 'paragraph' && (
+          <div class="details-body__para">
+            {block.heading && <h4 class="details-body__subhead">{block.heading}</h4>}
+            <p>{block.text}</p>
+          </div>
+        )}
+        {block.type === 'bullets' && (
+          <div class="details-body__para">
+            {block.heading && <h4 class="details-body__subhead">{block.heading}</h4>}
+            <ul class="details-body__list">
+              {block.items.map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
+        )}
+        {block.type === 'key-values' && (
+          <div class="details-body__para">
+            {block.heading && <h4 class="details-body__subhead">{block.heading}</h4>}
+            <dl class="details-body__kv">
+              {block.rows.map(([key, value]) => (
+                <div class="details-body__kv-row">
+                  <dt>{key}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        )}
+        {block.type === 'table' && (
+          <div class="details-body__para">
+            {block.heading && <h4 class="details-body__subhead">{block.heading}</h4>}
+            <div class="details-body__table-scroll">
+              <table class="details-body__table">
+                <thead>
+                  <tr>{block.columns.map((c) => <th scope="col">{c}</th>)}</tr>
+                </thead>
+                <tbody>
+                  {block.rows.map((row) => (
+                    <tr>{row.map((cell) => <td>{cell}</td>)}</tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
+      </>
+    ))}
+  </section>
+)}

@@ -1,5 +1,6 @@
 ---
 import ApplyBar from '../../components/ApplyBar.astro'
+import DetailBlocks from '../../components/DetailBlocks.astro'
 import DocumentsSection from '../../components/DocumentsSection.astro'
 import EligibilityNote from '../../components/EligibilityNote.astro'
 import FundingBadge from '../../components/FundingBadge.astro'
@@ -294,6 +295,8 @@ const headerStamp = bandLabel ?? (needsCheck(defaultCycle) ? 'Provisional' : 'Ve
       </ul>
     </details>
   )}
+
+  <DetailBlocks blocks={program.details} />
 
   {program.cycles.length > 1 && (
     <div class="cycle-tabs" role="tablist" aria-label="Application cycles">

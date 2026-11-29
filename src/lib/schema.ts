@@ -165,7 +165,7 @@ export const ProgramSchema = z
       .strict(),
     cycles: z.array(CycleSchema).min(1),
     trust: TrustSchema.optional(),
-    details: z.array(DetailBlockSchema).default([]),
+    details: z.array(DetailBlockSchema).optional(),
     firstSeen: IsoDateTime,
     lastUpdated: IsoDateTime,
   })

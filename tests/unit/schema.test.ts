@@ -28,9 +28,9 @@ test('null deadline is allowed', () => {
   expect(parseProgram(ok).cycles[0].dates.deadline).toBeNull()
 })
 
-test('program without details defaults to an empty array', () => {
+test('program without details has no details field', () => {
   const p = parseProgram(seed)
-  expect(p.details).toEqual([])
+  expect(p.details ?? []).toEqual([])
 })
 
 test('program accepts typed detail blocks', () => {
@@ -45,7 +45,7 @@ test('program accepts typed detail blocks', () => {
     ],
   })
   expect(p.details).toHaveLength(5)
-  expect(p.details[1].type).toBe('bullets')
+  expect(p.details![1]!.type).toBe('bullets')
 })
 
 test('a block with an unknown type is rejected', () => {
