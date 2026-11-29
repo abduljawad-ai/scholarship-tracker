@@ -3566,3 +3566,13 @@ legend.field-label {
     gap: var(--space-1);
   }
 }
+
+/* A lead is a pointer, not a fact: quieter, no Apply, clearly unconfirmed. */
+.feed-card--lead {
+  background: var(--color-surface-alt);
+  border-style: dashed;
+}
+
+.feed-card--lead .feed-card__title a {
+  color: var(--color-text);
+}

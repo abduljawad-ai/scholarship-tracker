@@ -462,17 +462,17 @@ test('details with an off-host sourceUrl are dropped at merge', () => {
   const extraction = {
     ...baseExtraction(),
     details: [
-      { type: 'bullets', heading: 'Docs', items: ['CNIC'], sourceUrl: PAGE_URL },
-      { type: 'bullets', heading: 'Bad', items: ['X'], sourceUrl: 'https://evil.example.net/x' },
+      { type: 'bullets' as const, heading: 'Docs', items: ['CNIC'], sourceUrl: PAGE_URL },
+      { type: 'bullets' as const, heading: 'Bad', items: ['X'], sourceUrl: 'https://evil.example.net/x' },
     ],
   } as Extraction
   const merged = mergeExtraction(baseProgram(), extraction, SOURCE, options())
   expect(merged.details).toHaveLength(1)
-  expect(merged.details![0]!.sourceUrl).toBe(PAGE_URL)
+  expect((merged.details![0] as { sourceUrl?: string }).sourceUrl).toBe(PAGE_URL)
 })
 
 test('empty extraction details keep the existing details', () => {
-  const program = { ...baseProgram(), details: [{ type: 'heading', heading: 'Keep' }] }
+  const program = { ...baseProgram(), details: [{ type: 'heading' as const, heading: 'Keep' }] }
   const merged = mergeExtraction(program, baseExtraction(), SOURCE, options())
   expect(merged.details).toEqual(program.details)
 })

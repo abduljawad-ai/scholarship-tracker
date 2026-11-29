@@ -1,6 +1,6 @@
 import type { FundingType } from "./constants"
 import { STUDY_LEVELS, type StudyLevel } from "./constants"
-import type { Program, Trust } from "./schema"
+import type { Program, Lead, Trust } from "./schema"
 import { isActive, latestClosedCycle, nextCycle } from "./selectors"
 import { evaluateEligibility } from "./eligibility"
 
@@ -26,6 +26,14 @@ export interface ProgramIndexEntry {
   sourceCount: number
   /** Deterministic trust stamp, when the robot assessed this program. */
   trust: Trust | null
+  /** "program" for a confirmed listing, "lead" for an unconfirmed pointer. */
+  kind: "program" | "lead"
+  /** Lifecycle for grouping/labels; "unknown" for an unchecked lead. */
+  lifecycle: "active" | "closed" | "unknown"
+  /** Trust label word shown on the card. */
+  trustLabel: "Verified" | "Provisional" | "Unverified"
+  /** Lead source URL, set only for kind === "lead". */
+  sourceUrl?: string
 }
 
 export interface FilterState {
@@ -124,6 +132,51 @@ export function toIndexEntry(program: Program): ProgramIndexEntry {
     lastChecked,
     sourceCount,
     trust: program.trust ?? null,
+    kind: "program",
+    lifecycle: status === "active" ? "active" : "closed",
+    trustLabel: trustLabelFor(program.trust ?? null, deadlineVerified),
+  }
+}
+
+function trustLabelFor(trust: Trust | null, deadlineVerified: boolean): "Verified" | "Provisional" | "Unverified" {
+  if (trust) {
+    if (trust.band === "verified") return "Verified"
+    if (trust.band === "provisional") return "Provisional"
+    return "Unverified"
+  }
+  return deadlineVerified ? "Verified" : "Provisional"
+}
+
+/**
+ * A lead is a pointer, not a fact: kind "lead", lifecycle "unknown" (we have not
+ * confirmed open/closed), trust "Unverified". It carries no deadline and no
+ * funding. `status` is "archived" so it sorts after active programs but is
+ * grouped separately by `kind` in the home feed.
+ */
+export function toIndexEntryFromLead(lead: Lead): ProgramIndexEntry {
+  return {
+    programId: lead.leadId,
+    slug: lead.leadId,
+    title: lead.title,
+    provider: lead.provider,
+    country: lead.country ?? "Not confirmed",
+    fundedLevels: [],
+    applicantStages: [],
+    nextDeadline: null,
+    deadlineVerified: false,
+    fundingType: "unknown",
+    fundingVerified: false,
+    fundingScore: 0,
+    status: "archived",
+    firstSeen: lead.firstSeenAt,
+    likelyEligibleFor: [],
+    lastChecked: lead.lastChecked,
+    sourceCount: 1,
+    trust: lead.trust,
+    kind: "lead",
+    lifecycle: "unknown",
+    trustLabel: "Unverified",
+    sourceUrl: lead.sourceUrl,
   }
 }
 
