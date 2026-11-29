@@ -1,8 +1,9 @@
 # Design brief — Scholarship Tracker
 
-Last updated: 2026-11-27
+Last updated: 2026-11-29
 Owner: design-lead
 Status: approved for the public site
+Design direction: Civic Scholar (see `new ui/stitch_scholarship_tracker_ui_redesign/civic_scholar/DESIGN.md`)
 
 ## 1. Job
 
@@ -53,11 +54,13 @@ Calm, plain-spoken, and specific. Short sentences. No hype. No "unlock your futu
 
 ## 7. Art direction
 
-- Warm paper neutrals and a deep emerald accent. The subject is guidance and trust, not finance or entertainment.
-- One saturated accent for the primary action. Everything else is neutral.
-- Serif headings for a calm, editorial feel; sans-serif body for fast reading; no third display face.
-- Generous space around text. Borders are a last resort; proximity groups first.
-- Light and dark modes use the same semantic tokens.
+- Civic Scholar: warm parchment surfaces, white raised cards, a disciplined forest-emerald accent, and deep slate text. The subject is guidance and trust, not finance or entertainment.
+- One saturated accent for the primary action. Everything else is neutral or a tint of the accent.
+- One typeface: Inter Variable, for headings and body. Hierarchy comes from weight, tracking and scale, not from a second face.
+- Verification is a first-class visual system: a verified, provisional or unverified badge, a countdown pill, and a source quote beside the fact it supports.
+- Generous space around text. Cards group by proximity and a hairline border; borders are not the primary grouping device.
+- Light and dark modes use the same semantic tokens. Dark mode is a first-class palette, not an inversion.
+- No gradients, no glassmorphism, no photography, no Material Symbols, no emoji as icons.
 
 ## 8. Palette
 
@@ -65,23 +68,38 @@ Use the tokens in `src/styles/global.css`. Do not add raw hex values to componen
 
 | Role | Light | Dark |
 | --- | --- | --- |
-| Background | `#fbfaf7` | `#101714` |
-| Surface | `#ffffff` | `#18221e` |
-| Text | `#1c2723` | `#f2f4f0` |
-| Muted text | `#4f5b55` | `#c3cdc6` |
-| Accent | `#0b5c3e` | `#7fd3ae` |
-| Accent contrast | `#ffffff` | `#0d1a14` |
-| Border | `#d5d8d0` | `#3a4b42` |
+| Background | `#fbfaf7` | `#0f131c` |
+| Surface | `#ffffff` | `#111827` |
+| Muted surface | `#f3f4f1` | `#162032` |
+| Text | `#0f172a` | `#f1f5f9` |
+| Muted text | `#475569` | `#94a3b8` |
+| Accent | `#064e3b` | `#4edea3` |
+| Accent hover / active | `#047857` | `#10b981` |
+| Accent tint surface | `#ecfdf5` | `#064e3b` |
+| Accent contrast | `#ffffff` | `#042f1f` |
+| Border (decorative) | `#e5e7eb` | `#1e293b` |
+| Control border | `#7c8c9e` | `#64748b` |
 
-All documented pairs are at least 4.5:1. See `docs/design-direction.md` for the measured table.
+Status tokens, each with a surface, text and border value:
+
+| Status | Light surface / text / border | Dark surface / text / border |
+| --- | --- | --- |
+| Verified | `#ecfdf5` / `#065f46` / `#a7f3d0` | `#064e3b` / `#a7f3d0` / `#10b981` |
+| Provisional | `#fffbeb` / `#92400e` / `#fde68a` | `#451a03` / `#fbbf24` / `#92400e` |
+| Unverified | `#f1f5f9` / `#475569` / `#cbd5e1` | `#1e293b` / `#cbd5e1` / `#334155` |
+| Urgent | `#fef2f2` / `#991b1b` | `#4c0519` / `#fda4af` |
+| Funding | `#e0f2fe` / `#0369a1` | `#0c4a6e` / `#7dd3fc` |
+
+All documented text pairs are at least 4.5:1; control borders at least 3:1. See `docs/design-direction.md` for the measured table.
 
 ## 9. Type and space
 
-- Headings: Source Serif 4 Variable, weight 600.
-- Body: Inter Variable, weight 400; 500–600 for labels.
-- Body text is 16px minimum. Measure 45–75ch. Body leading 1.625.
-- Type scale: `--type-xs` 12px to `--type-5xl` 48px. Fluid `clamp()` only for the hero heading.
-- Spacing: 4px base (`--space-1` to `--space-12`). Radius: 4px controls, 8px cards, 14px panels.
+- Headings and body: Inter Variable. Headings 700 with negative tracking (`-0.02em` at display sizes); body 400; labels 600–700 with slight positive tracking.
+- Body text is 16px minimum. Measure 45–75ch. Body leading 1.5–1.625.
+- Badges, chips, provider names and metadata may use 11–13px; prose and card titles may not.
+- Type scale: `--type-xs` 11px, `--type-sm` 13px, `--type-base` 16px, `--type-lg` 17px, `--type-xl` 20px, `--type-2xl` 24px, `--type-3xl` 30px, `--type-4xl` 36px, `--type-5xl` 44px. Fluid `clamp()` only for the hero heading.
+- Numerals in dates, money and counts use `font-variant-numeric: tabular-nums`.
+- Spacing: 4px base (`--space-1` to `--space-12`). Radius: 8px controls, 12px cards, 16px panels, 999px pills.
 - Hierarchy comes from contrast of scale, weight, and space, not from making everything bigger.
 
 ## 10. Motion
@@ -96,7 +114,13 @@ These are the names to use. The values live in `src/styles/global.css`.
 --color-bg; --color-surface; --color-surface-alt;
 --color-text; --color-text-muted;
 --color-accent; --color-accent-strong; --color-accent-soft; --color-accent-contrast;
---color-border; --color-focus-ring;
+--color-border; --color-control-border; --color-focus-ring;
+--color-verified-surface; --color-verified-text; --color-verified-border;
+--color-provisional-surface; --color-provisional-text; --color-provisional-border;
+--color-unverified-surface; --color-unverified-text; --color-unverified-border;
+--color-urgent-surface; --color-urgent-text;
+--color-funding-surface; --color-funding-text;
+--shadow-card; --shadow-raised;
 --font-body; --font-heading;
 --type-xs; --type-sm; --type-base; --type-lg; --type-xl; --type-2xl; --type-3xl; --type-4xl; --type-5xl;
 --space-1; --space-2; --space-3; --space-4; --space-5; --space-6;

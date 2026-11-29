@@ -38,7 +38,8 @@ Any one of these means the slice cannot ship, regardless of score:
 
 ### Hierarchy (3)
 
-- [ ] Display, text, and data faces are distinct.
+- [ ] Display, text, and data are distinguishable by scale, weight and tracking
+      (the approved brief uses one face, Inter Variable, for all three).
 - [ ] Scale contrast guides the scan path.
 - [ ] The primary button is the only saturated one.
 
