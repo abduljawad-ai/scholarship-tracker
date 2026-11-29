@@ -10,6 +10,7 @@
 // fails any of these is dropped, never guessed. The published evidence is
 // labelled as a transcription so the site never presents it as a text quote.
 import { z } from "zod"
+import { DetailBlockSchema } from "../../src/lib/schema"
 import { isPlausibleDate, isPlausibleDeadline } from "./dates"
 import { loadPrompt, renderPrompt } from "./prompts"
 import type {
@@ -69,6 +70,7 @@ const ExtractionSchema = z
     pageKind: z.enum(["program", "index", "unknown"]),
     cycles: z.array(ExtractedCycleSchema),
     guide: GuideSchema.nullable(),
+    details: z.array(DetailBlockSchema).optional(),
   })
   .strict()
 

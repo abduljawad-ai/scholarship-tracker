@@ -2,6 +2,7 @@
 // the page does not support. This is the first trust gate; verification is the
 // second.
 import { z } from "zod"
+import { DetailBlockSchema } from "../../src/lib/schema"
 import { loadPrompt, renderPrompt } from "./prompts"
 import { normalizeUrl, quoteAppearsIn } from "./text"
 import type {
@@ -69,6 +70,7 @@ export const ExtractionSchema = z
     pageKind: z.enum(["program", "index", "unknown"]),
     cycles: z.array(ExtractedCycleSchema),
     guide: GuideSchema.nullable(),
+    details: z.array(DetailBlockSchema).optional(),
   })
   .strict()
 

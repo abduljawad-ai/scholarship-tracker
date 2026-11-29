@@ -51,3 +51,9 @@ Provider: {{provider}}
 URL: {{sourceUrl}}
 
 The scholarship details are in the attached image.
+## Details (optional flexible body)
+
+If the image shows facts beyond the cycles — seat counts, stipend and currency,
+city/district lists, required certificates, timings — return them as `details`
+blocks (heading / paragraph / bullets / key-values / table), copying the text you
+read and putting the page URL in `sourceUrl`. Omit `details` if there are none.
