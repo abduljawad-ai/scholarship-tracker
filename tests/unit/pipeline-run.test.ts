@@ -1043,3 +1043,23 @@ test('an image page is read by the vision path and published', async () => {
   // A vision-confirmed deadline is verified; the second model agreed.
   expect(program.cycles[0]!.verification.deadline).toBe('verified')
 })
+
+test('warns when a discovery monitor source is a bare portal root with no index', async () => {
+  // A monitor source with programId null and a bare root URL, no index page.
+  const gated = source({
+    sourceId: 'gated',
+    programId: null,
+    pageUrls: ['https://portal.example.org/'],
+    indexUrls: [],
+    discovery: true,
+    mode: 'monitor',
+  })
+  const f = fixture([source(), gated])
+  const result = await run(f, { discovery: true })
+
+  expect(
+    result.summary.warnings.some(
+      (w) => w.includes('gated') && w.includes('bare portal root'),
+    ),
+  ).toBe(true)
+})

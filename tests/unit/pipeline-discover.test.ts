@@ -630,3 +630,31 @@ test('a discovery batch stays below the free-tier tokens-per-minute ceiling', ()
 
   expect(request.user.length).toBeLessThan(24_000)
 })
+
+test('scoreFrontier prefers a public notice over a bare portal root', () => {
+  const base = {
+    allowedHosts: ['example.org'],
+    discoveredVia: 'index' as const,
+    lastmod: null,
+  }
+
+  const notice = scoreFrontier({
+    ...base,
+    url: 'https://example.org/notices/2027-scholarship-announcement/',
+    host: 'example.org',
+  })
+  const portalRoot = scoreFrontier({
+    ...base,
+    url: 'https://example.org/',
+    host: 'example.org',
+  })
+  const loginRoot = scoreFrontier({
+    ...base,
+    url: 'https://example.org/index.html',
+    host: 'example.org',
+  })
+
+  expect(notice).toBeGreaterThan(portalRoot)
+  expect(portalRoot).toBeLessThan(0)
+  expect(loginRoot).toBeLessThan(0)
+})

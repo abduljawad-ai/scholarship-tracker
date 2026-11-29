@@ -286,6 +286,13 @@ Every entry in `pipeline/sources.json` has a `mode`:
 Use `monitor` rather than guessing a cycle from prose. A monitor source keeps its
 last curated cycle in `src/data/` and never invents a deadline.
 
+A monitor source pointed at a bare portal root (for example
+`https://www.uok.edu.pk/`) is usually a login or landing page. Discovery can only
+read that host's `sitemap.xml`, not the public notice behind the portal. Prefer a
+public notices/announcement URL in `indexUrls`, and read the run report: it warns
+once per bare-root monitor source so the blind spot is visible rather than silent.
+Discovery scoring already prefers a public notice page over a bare root.
+
 ### Evidence gates the listing
 
 The listing publishes a funding or eligibility section only when the cycle has a

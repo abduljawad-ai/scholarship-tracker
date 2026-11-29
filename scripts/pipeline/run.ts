@@ -612,6 +612,27 @@ export async function runPipeline(options: RunOptions): Promise<RunResult> {
         discoveryErrors.push(err instanceof Error ? err.message : String(err))
       }
 
+      // A discovery monitor source pointed at a bare portal root with no index
+      // page is usually a login/landing page: discovery can only see its
+      // sitemap, not the public notice. Say so once so an operator can add the
+      // notices URL. This never invents a URL; it only flags the blind spot.
+      for (const source of activeSources) {
+        if (source.mode !== "monitor" || !source.discovery || source.archived) continue
+        const bareRoot = source.pageUrls.every((url) => {
+          try {
+            return new URL(url).pathname.replace(/\/$/, "") === ""
+          } catch {
+            return false
+          }
+        })
+        if (bareRoot && source.indexUrls.length === 0) {
+          addWarning(
+            `${source.sourceId}: monitor source is a bare portal root with no index page; ` +
+              "discovery can only read its sitemap. Add the public notices URL to indexUrls.",
+          )
+        }
+      }
+
       // Search is a separate surface: it can find an official page that no
       // registry source links to. The frequency guard lives inside.
       try {

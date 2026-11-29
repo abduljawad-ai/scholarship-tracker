@@ -218,6 +218,11 @@ const STRONG_PATH = /(scholarship|scholarships|bursary|bursaries|grant|grants|aw
 const SECONDARY_PATH =
   /(financial[- ]?aid|fees|admissions?|prospectus|apply|applications?|international|students?|eligibility|study)/
 const NEGATIVE_PATH = /(news|blog|press|event|events|alumni|donate|donation|login|account|privacy|terms|contact|about|careers?|staff)/
+// A public notice/announcement page is where a gated portal usually publishes
+// the actual eligibility and deadline in the open. Prefer it over the portal root.
+const PUBLIC_NOTICE = /(notice|announcement|circular|notification|advertisement|press[- ]?release|bulletin)/
+// A bare origin or index root is typically a login/landing page, not a fact page.
+const PORTAL_ROOT = /^\/(?:index\.[a-z0-9]+)?$/i
 const MEDIA_EXTENSION =
   /\.(jpe?g|png|gif|svg|webp|ico|css|js|json|xml|zip|rar|7z|mp4|mp3|avi|mov|woff2?|ttf|eot|docx?|xlsx?|pptx?)$/i
 
@@ -263,6 +268,10 @@ export function scoreFrontier(input: FrontierInput): number {
   if (STRONG_PATH.test(haystack)) score += 40
   else if (SECONDARY_PATH.test(haystack)) score += 15
   if (NEGATIVE_PATH.test(haystack)) score -= 25
+  // A public notice that also names the award is the best discovery target; a
+  // bare portal root with no keyword is a login/landing page to avoid.
+  if (PUBLIC_NOTICE.test(haystack) && STRONG_PATH.test(haystack)) score += 20
+  if (PORTAL_ROOT.test(pathname) && !STRONG_PATH.test(haystack)) score -= 30
 
   score += VIA_SCORE[input.discoveredVia]
 
