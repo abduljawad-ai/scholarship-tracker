@@ -5,11 +5,13 @@ Every listing is a step-by-step guide built from official pages and documents, w
 the evidence quote and the date it was last checked. There are no accounts, and the
 application tracker stays in your browser.
 
-**Current status: Plan 1 — public site foundation.** The listings shown are a small
-seed set and the site is in **demo mode** (`src/data/run-status.json`), so the
-site-wide banner says automated updates are not connected yet. The daily scraper,
-admin console, and AI assistant arrive in later plans. Do not switch the banner to
-`live` until the automation is actually running.
+**Current status: public site with a live data pipeline.** The daily pipeline
+(`.github/workflows/pipeline.yml`, `scripts/pipeline/`) re-checks each official
+source, re-verifies facts, and commits refreshed data. `src/data/run-status.json`
+drives the freshness banner: `sample` always shows the demo notice, `live` shows a
+warning when the last successful run is missing or older than 36 hours. The
+`--live` flag is only set by a clean run, so the banner never claims live data
+without one. The listings are still a small, growing set.
 
 ## Stack
 
