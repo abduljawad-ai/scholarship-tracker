@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: '0 2 * * *' # 07:00 Asia/Karachi
   workflow_dispatch:
+    inputs:
+      force_search:
+        description: 'Bypass the 20h search frequency guard (manual runs)'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -93,8 +98,10 @@ jobs:
           TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
         run: |
           set -uo pipefail
+          FORCE_FLAG=""
+          if [ "${{ inputs.force_search }}" = "true" ]; then FORCE_FLAG="--force-search"; fi
           for i in $(seq 1 10); do
-            npm run pipeline -- --live --max-items 20
+            npm run pipeline -- --live --max-items 20 $FORCE_FLAG
             code=$?
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
