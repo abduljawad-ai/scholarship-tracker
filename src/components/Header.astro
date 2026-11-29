@@ -3,12 +3,14 @@ import { APP_NAME } from '../lib/constants'
 
 const path = Astro.url.pathname
 const links = [
+  { href: '/', label: 'Explore' },
   { href: '/archive/', label: 'Archive' },
   { href: '/my-applications/', label: 'My Applications' },
   { href: '/about/', label: 'About' },
 ]
 
 function isCurrent(href: string): boolean {
+  if (href === '/') return path === '/'
   return path === href || path.startsWith(href)
 }
 ---
@@ -16,19 +18,13 @@ function isCurrent(href: string): boolean {
 <header class="site-header">
   <div class="container site-header__inner">
     <a class="site-brand" href="/">
-      <svg
-        class="site-brand__mark"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.5"
-        aria-hidden="true"
-        focusable="false"
-      >
-        <rect x="2.5" y="4.5" width="19" height="15" rx="3"></rect>
-        <path d="M12 8v8M8.5 9v6M15.5 9v6" stroke-linecap="round"></path>
-      </svg>
-      <span>{APP_NAME}</span>
+      <span class="site-brand__mark">
+        <img src="/brand/mortarboard.png" alt="" width="128" height="128" decoding="async" />
+      </span>
+      <span class="site-brand__text">
+        <span class="site-brand__name">{APP_NAME}</span>
+        <span class="site-brand__badge">Civic data · Verified</span>
+      </span>
     </a>
 
     <nav class="site-nav" aria-label="Main navigation">

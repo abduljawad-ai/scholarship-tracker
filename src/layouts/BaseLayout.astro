@@ -57,6 +57,9 @@ const canonicalURL = site && !isLocalhost && !noindex
           'data-theme',
           stored === 'light' || stored === 'dark' ? stored : media.matches ? 'dark' : 'light'
         )
+        // Before first paint, so a JavaScript-only control never flashes in a
+        // no-JS layout and the filter panel stays visible without a script.
+        root.classList.add('has-js')
 
         if (media.addEventListener) {
           media.addEventListener('change', function (event) {
