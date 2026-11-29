@@ -340,6 +340,13 @@ too loose and the implementation chose the stricter reading.
   height so the footer does not float.
 - Re-run after those fixes: typecheck 0/0/0, 257 unit tests, 14-page build,
   91 e2e passed, 51 design shots.
+- Design review round 3 scored the re-captured shots **18/18 = 100/100,
+  PORTFOLIO-GRADE, zero automatic fails, SHIP**. Its three remaining nits
+  shipped in `fix(ui): keep the caveat edge, centre the empty file, cue the
+  ribbon`: the caveat rule now uses `--color-provisional-text` (6.4:1 light,
+  9.8:1 dark instead of 1.1:1), the tracker empty state is capped at 44rem and
+  centred, and the quick ribbon fades its right edge below 64rem so the
+  clipped chip reads as scrollable.
 
 ## Commit plan
 
