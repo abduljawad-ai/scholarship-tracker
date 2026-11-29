@@ -1,0 +1,227 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import EmptyState from '../../components/EmptyState.astro'
+import { APP_NAME } from '../../lib/constants'
+import { loadLeads, trustBandLabel } from '../../lib/leads'
+
+const leads = loadLeads()
+const foundViaLabel: Record<string, string> = {
+  brave: 'Brave search',
+  exa: 'Exa search',
+  tavily: 'Tavily search',
+  sitemap: 'Official sitemap',
+  rss: 'Official feed',
+  index: 'Official index page',
+  'wayback-cdx': 'Web archive',
+  'commoncrawl-cdx': 'Common Crawl',
+  search: 'Web search',
+}
+
+function factorValue(value: number): string {
+  return value > 0 ? `+${value}` : String(value)
+}
+---
+
+<BaseLayout
+  title={`Unconfirmed scholarships | ${APP_NAME}`}
+  description="Scholarships reported elsewhere that the robot has not yet confirmed on an official page. These are pointers, not verified listings."
+  noindex
+>
+  <section class="page-intro" aria-labelledby="leads-title">
+    <div class="page-intro__copy">
+      <p class="eyebrow">Reported elsewhere</p>
+      <h1 id="leads-title">Unconfirmed scholarships</h1>
+      <p class="lede">
+        These are pointers the robot found on other websites. They are not verified against an
+        official page yet, so this page shows no deadline, no amount, and no Apply button.
+      </p>
+    </div>
+
+    <aside class="intro-slip" aria-labelledby="leads-slip-title">
+      <p class="mono-label">How to read this page</p>
+      <h2 id="leads-slip-title">A pointer, not a promise</h2>
+      <p>
+        Open the page where the lead was found and check the provider's own website. If the lead
+        is later confirmed on an official page, it moves to the main listing and disappears from
+        here.
+      </p>
+      <a class="button--primary" href="/">Browse verified scholarships</a>
+    </aside>
+  </section>
+
+  {leads.length === 0 ? (
+    <EmptyState
+      title="No unconfirmed leads right now"
+      body="The robot has not found a third-party report that is worth showing. The verified listing is the place to start."
+    />
+  ) : (
+    <section class="leads-register" aria-labelledby="leads-heading">
+      <div class="leads-register__head">
+        <h2 id="leads-heading" class="mono-label">Unconfirmed leads</h2>
+        <p class="results-count" data-testid="leads-count">
+          {leads.length} {leads.length === 1 ? 'lead' : 'leads'}
+        </p>
+      </div>
+
+      <ul class="lead-list" role="list">
+        {leads.map((lead) => (
+          <li class="lead-card" data-testid="lead-card">
+            <div class="lead-card__top">
+              <span
+                class:list={[
+                  'stamp',
+                  lead.trust.band === 'unverified' ? 'lead-stamp--unverified' : 'lead-stamp--third-party',
+                ]}
+              >
+                {trustBandLabel(lead.trust.band)}
+              </span>
+              <span class="lead-card__score" aria-label={`Trust score ${lead.trust.score} out of 100`}>
+                Trust score {lead.trust.score}/100
+              </span>
+            </div>
+
+            <h3 class="lead-card__title">
+              <a href={lead.sourceUrl} rel="noopener noreferrer">{lead.title}</a>
+            </h3>
+
+            <p class="lead-card__meta">
+              {lead.provider}
+              {lead.country && <> · {lead.country}</>}
+              {' · '}Found via {foundViaLabel[lead.foundVia] ?? lead.foundVia}
+            </p>
+
+            <p class="lead-card__note">
+              This lead has not been confirmed on an official page. Check the provider's own
+              website before you rely on anything you read.
+            </p>
+
+            <details class="lead-card__breakdown">
+              <summary>Trust breakdown</summary>
+              <ul>
+                {lead.trust.factors.map((factor) => (
+                  <li>
+                    <span>{factor.note}</span>
+                    <span class="lead-card__points">{factorValue(factor.value)}</span>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+</BaseLayout>
+
+<style>
+  .leads-register {
+    margin-block: var(--space-8) var(--space-12);
+  }
+
+  .leads-register__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding-block-end: var(--space-3);
+    border-block-end: 1px solid var(--color-border);
+  }
+
+  .lead-list {
+    display: grid;
+    gap: var(--space-4);
+    margin: var(--space-5) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .lead-card {
+    padding: var(--space-5);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+    background: var(--color-surface);
+  }
+
+  .lead-card__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+    margin-block-end: var(--space-3);
+  }
+
+  .lead-stamp--third-party,
+  .lead-stamp--unverified {
+    background: var(--color-surface-alt);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+  }
+
+  .lead-card__score {
+    color: var(--color-text-muted);
+    font-size: var(--type-sm);
+  }
+
+  .lead-card__title {
+    margin: 0 0 var(--space-2);
+    font-size: var(--type-xl);
+    line-height: 1.25;
+  }
+
+  .lead-card__title a {
+    color: var(--color-text);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+
+  .lead-card__title a:hover {
+    color: var(--color-accent);
+  }
+
+  .lead-card__meta {
+    margin: 0 0 var(--space-3);
+    color: var(--color-text-muted);
+    font-size: var(--type-sm);
+  }
+
+  .lead-card__note {
+    max-width: 62ch;
+    margin: 0 0 var(--space-4);
+  }
+
+  .lead-card__breakdown {
+    border-block-start: 1px solid var(--color-border);
+    padding-block-start: var(--space-3);
+  }
+
+  .lead-card__breakdown summary {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  .lead-card__breakdown ul {
+    display: grid;
+    gap: var(--space-2);
+    margin: var(--space-3) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .lead-card__breakdown li {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-4);
+    font-size: var(--type-sm);
+    color: var(--color-text-muted);
+  }
+
+  .lead-card__points {
+    flex: none;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text);
+  }
+</style>

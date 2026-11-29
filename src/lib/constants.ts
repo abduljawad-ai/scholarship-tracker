@@ -13,7 +13,7 @@ export type CycleStatus = (typeof CYCLE_STATUSES)[number]
 export const PROVIDER_TYPES = ["gov", "university", "foundation", "org"] as const
 export type ProviderType = (typeof PROVIDER_TYPES)[number]
 
-export const FUNDING_TYPES = ["fully-funded", "stipend", "tuition", "partial"] as const
+export const FUNDING_TYPES = ["fully-funded", "stipend", "tuition", "partial", "unknown"] as const
 export type FundingType = (typeof FUNDING_TYPES)[number]
 
 export const SOURCE_TYPES = ["official-page", "official-pdf", "official-facebook", "aggregator"] as const

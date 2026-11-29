@@ -19,6 +19,29 @@ const IsoDateTime = z.string().regex(ISO_DATETIME_RE, "expected ISO datetime")
 const HttpsUrl = z.string().regex(HTTPS_URL_RE, "expected https URL")
 const AnyUrl = z.string().regex(ANY_URL_RE, "expected http(s) URL")
 
+export const TRUST_BANDS = ["verified", "provisional", "third-party", "unverified"] as const
+export type TrustBand = (typeof TRUST_BANDS)[number]
+
+export const TrustFactorSchema = z
+  .object({
+    id: z.string().min(1),
+    value: z.number(),
+    max: z.number().min(0),
+    note: z.string().min(1),
+  })
+  .strict()
+
+export const TrustSchema = z
+  .object({
+    score: z.number().min(0).max(100),
+    band: z.enum(TRUST_BANDS),
+    assessedAt: IsoDateTime,
+    factors: z.array(TrustFactorSchema),
+  })
+  .strict()
+
+export type Trust = z.infer<typeof TrustSchema>
+
 export const CycleSchema = z
   .object({
     cycleId: z.string().min(1),
@@ -80,8 +103,8 @@ export const ProgramSchema = z
     providerType: z.enum(PROVIDER_TYPES),
     country: z.string().min(1),
     officialUrl: HttpsUrl,
-    fundedLevels: z.array(z.enum(STUDY_LEVELS)).min(1),
-    applicantStages: z.array(z.enum(STUDY_LEVELS)).min(1),
+    fundedLevels: z.array(z.enum(STUDY_LEVELS)),
+    applicantStages: z.array(z.enum(STUDY_LEVELS)),
     fields: z.array(z.string()),
     eligibility: z
       .object({
@@ -112,14 +135,56 @@ export const ProgramSchema = z
       })
       .strict(),
     cycles: z.array(CycleSchema).min(1),
+    trust: TrustSchema.optional(),
     firstSeen: IsoDateTime,
     lastUpdated: IsoDateTime,
   })
   .strict()
 
+export const LeadSchema = z
+  .object({
+    leadId: z.string().regex(/^[a-z0-9-]+$/, "expected lowercase slug"),
+    title: z.string().min(1),
+    provider: z.string().min(1),
+    country: z.string().min(1).nullable(),
+    sourceUrl: HttpsUrl,
+    foundVia: z.enum([
+      "brave",
+      "exa",
+      "tavily",
+      "sitemap",
+      "rss",
+      "index",
+      "wayback-cdx",
+      "commoncrawl-cdx",
+      "search",
+    ]),
+    firstSeenAt: IsoDateTime,
+    lastChecked: DateStr,
+    status: z.enum(["lead", "promoted", "rejected"]),
+    rejectionReason: z.string().nullable(),
+    trust: TrustSchema,
+    evidence: z.array(
+      z
+        .object({
+          field: z.string().min(1),
+          quote: z.string().min(1),
+          sourceUrl: HttpsUrl,
+        })
+        .strict(),
+    ),
+    promotedTo: z.string().regex(/^[a-z0-9-]+$/).nullable().optional(),
+  })
+  .strict()
+
 export type Cycle = z.infer<typeof CycleSchema>
 export type Program = z.infer<typeof ProgramSchema>
+export type Lead = z.infer<typeof LeadSchema>
 
 export function parseProgram(input: unknown): Program {
   return ProgramSchema.parse(input)
+}
+
+export function parseLead(input: unknown): Lead {
+  return LeadSchema.parse(input)
 }

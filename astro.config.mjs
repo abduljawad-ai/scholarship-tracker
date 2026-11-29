@@ -12,7 +12,8 @@ export default defineConfig({
   integrations: [
     sitemap({
       // A 404 page is not a destination and must not appear in the sitemap.
-      filter: (page) => !page.includes('/404'),
+      // Unconfirmed leads are noindex pointers, so they stay out too.
+      filter: (page) => !page.includes('/404') && !page.includes('/leads'),
     }),
   ],
   vite: {

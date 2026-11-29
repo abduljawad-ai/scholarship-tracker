@@ -1,12 +1,15 @@
 // Pipeline configuration from the environment. Every path resolves against a
 // root so tests and dry runs never touch the real repository.
 import path from "node:path"
+import { parseKeyPool } from "./key-pool"
 import type {
   AiTask,
   PipelineConfig,
   ProviderId,
-  ProviderKeyConfig,
   ProviderSettings,
+  SearchBudgets,
+  SearchProviderId,
+  SearchProviderSettings,
 } from "./types"
 
 export const USER_AGENT =
@@ -15,57 +18,53 @@ export const USER_AGENT =
 const DEFAULT_GEMINI_MODEL = "gemini-2.5-flash"
 const DEFAULT_GROQ_MODEL = "openai/gpt-oss-120b"
 
+/**
+ * Monthly caps keep the free search credits predictable even when the
+ * workflow runs several segments in one day. Brave's $5 credit is about
+ * 1,000 queries; Exa's $10 credit covers search plus page text; Tavily is a
+ * fallback, not a second primary.
+ */
+export const DEFAULT_SEARCH_BUDGETS: SearchBudgets = {
+  maxQueriesPerRun: 12,
+  resultsPerQuery: 10,
+  maxFetchesPerRun: 20,
+  monthlyCalls: { brave: 900, exa: 300, tavily: 300 },
+  minIntervalMs: 20 * 60 * 60_000,
+}
+
+function singleKey(apiKey: string, label: string) {
+  return {
+    apiKey,
+    keys: [{ label, apiKey }],
+  }
+}
+
 export function loadConfig(
   env: Record<string, string | undefined>,
   root: string = process.cwd(),
 ): PipelineConfig {
   const providers: Partial<Record<ProviderId, ProviderSettings>> = {}
 
-  if (env.GEMINI_API_KEY) {
+  const geminiKeys = parseKeyPool(env, {
+    listVar: "GEMINI_API_KEYS",
+    numberedPrefix: "GEMINI_API_KEY_",
+    singleVar: "GEMINI_API_KEY",
+    labelPrefix: "gemini",
+  })
+  if (geminiKeys.length > 0) {
     providers.gemini = {
-      apiKey: env.GEMINI_API_KEY,
+      apiKey: geminiKeys[0]!.apiKey,
       model: env.GEMINI_MODEL || DEFAULT_GEMINI_MODEL,
-      keys: [{ label: "gemini:1", apiKey: env.GEMINI_API_KEY }],
+      keys: geminiKeys,
     }
   }
 
-  const groqKeys: ProviderKeyConfig[] = []
-  const seenGroqKeys = new Set<string>()
-
-  const addGroqKey = (rawKey: string, preferredLabel?: string) => {
-    const trimmed = rawKey.trim()
-    if (!trimmed || seenGroqKeys.has(trimmed)) return
-    seenGroqKeys.add(trimmed)
-    const label = preferredLabel ?? `groq:${groqKeys.length + 1}`
-    groqKeys.push({ label, apiKey: trimmed })
-  }
-
-  // 1. Delimited list of keys in GROQ_API_KEYS (supports comma, semicolon, or newline separated keys)
-  if (env.GROQ_API_KEYS) {
-    for (const part of env.GROQ_API_KEYS.split(/[\r\n,;]+/)) {
-      addGroqKey(part)
-    }
-  }
-
-  // 2. Scan all numbered keys GROQ_API_KEY_<number> dynamically with no upper limit
-  const numberedGroqIndices: number[] = []
-  for (const varName of Object.keys(env)) {
-    const match = /^GROQ_API_KEY_(\d+)$/.exec(varName)
-    if (match) {
-      numberedGroqIndices.push(parseInt(match[1]!, 10))
-    }
-  }
-  numberedGroqIndices.sort((a, b) => a - b)
-  for (const idx of numberedGroqIndices) {
-    const val = env[`GROQ_API_KEY_${idx}`]
-    if (val) addGroqKey(val, `groq:${idx}`)
-  }
-
-  // 3. Legacy single GROQ_API_KEY
-  if (env.GROQ_API_KEY) {
-    addGroqKey(env.GROQ_API_KEY, groqKeys.length === 0 ? "groq:1" : "groq:default")
-  }
-
+  const groqKeys = parseKeyPool(env, {
+    listVar: "GROQ_API_KEYS",
+    numberedPrefix: "GROQ_API_KEY_",
+    singleVar: "GROQ_API_KEY",
+    labelPrefix: "groq",
+  })
   if (groqKeys.length > 0) {
     providers.groq = {
       apiKey: groqKeys[0]!.apiKey,
@@ -93,6 +92,32 @@ export function loadConfig(
     }
   }
 
+  const searchProviders: Partial<Record<SearchProviderId, SearchProviderSettings>> = {}
+
+  // Brave and Tavily are deliberately single-account. Exa accepts the same
+  // pool forms as the AI providers because the operator supplies one key per
+  // consenting account, each used within its own limit.
+  if (env.BRAVE_API_KEY) {
+    searchProviders.brave = singleKey(env.BRAVE_API_KEY, "brave:1")
+  }
+
+  const exaKeys = parseKeyPool(env, {
+    listVar: "EXA_API_KEYS",
+    numberedPrefix: "EXA_API_KEY_",
+    singleVar: "EXA_API_KEY",
+    labelPrefix: "exa",
+  })
+  if (exaKeys.length > 0) {
+    searchProviders.exa = {
+      apiKey: exaKeys[0]!.apiKey,
+      keys: exaKeys,
+    }
+  }
+
+  if (env.TAVILY_API_KEY) {
+    searchProviders.tavily = singleKey(env.TAVILY_API_KEY, "tavily:1")
+  }
+
   const resolve = (relative: string): string => path.resolve(root, relative)
   const routing: Record<AiTask, ProviderId[]> = {
     extract: ["groq", "gemini"],
@@ -106,6 +131,7 @@ export function loadConfig(
 
   return {
     dataDir: resolve("src/data/programs"),
+    leadsDir: resolve("src/data/leads"),
     statePath: resolve("pipeline/state.json"),
     registryPath: resolve("pipeline/sources.json"),
     candidatesPath: resolve("pipeline/candidates.json"),
@@ -113,6 +139,10 @@ export function loadConfig(
     reportsDir: resolve("pipeline/runs"),
     promptsDir: resolve("pipeline/prompts"),
     providers,
+    search: {
+      providers: searchProviders,
+      budgets: DEFAULT_SEARCH_BUDGETS,
+    },
     routing,
     dailyCallLimit: 180,
     maxAttempts: 3,

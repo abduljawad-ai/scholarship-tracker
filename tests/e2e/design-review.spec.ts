@@ -6,6 +6,7 @@ const routes = [
   { path: '/', name: 'home' },
   { path: '/listing/chevening-pakistan/', name: 'listing' },
   { path: '/archive/', name: 'archive' },
+  { path: '/leads/', name: 'leads' },
   { path: '/my-applications/', name: 'my-applications' },
   { path: '/about/', name: 'about' },
   { path: '/does-not-exist/', name: '404' },

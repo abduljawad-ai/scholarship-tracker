@@ -26,10 +26,18 @@ The site is not a news feed and not an aggregator. It is a short, verified guide
 | Listing | Apply on the official portal (only when the cycle is verified and open) | Save to My Applications, visit the official page |
 | Archive | Browse open scholarships (go home) | Open a closed guide |
 | My Applications | Browse scholarships when empty; export the backup when there are saved items | Change status, add a note, remove |
+| Unconfirmed | Open the page where the lead was found | Browse the main listing |
 | About | Browse scholarships | Report an issue |
 | 404 | Go home | Browse the archive |
 
 Only one saturated primary button per viewport. The Apply button is the only saturated action on a listing. When Apply is not safe, the page explains why instead of showing a dead button.
+
+### Unconfirmed page
+
+- **Job:** show the leads the robot found elsewhere, honestly, so a student can decide whether a pointer is worth opening — without mistaking it for a verified scholarship.
+- **Audience:** the same student, mid-comparison, who has already seen the main listing and wants to know what else exists.
+- **One action:** open the page where the lead was found. It is an external link, not an Apply button. The page's primary action is to return to the verified listing.
+- **Proof:** every lead names where it was found and shows its trust breakdown. It never shows a deadline, an amount, or an Apply button. The page says, in plain words, that these are unconfirmed pointers.
 
 ## 4. Proof at the moment of doubt
 

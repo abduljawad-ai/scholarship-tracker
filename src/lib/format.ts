@@ -32,6 +32,7 @@ const FUNDING_LABELS: Record<FundingType, string> = {
   stipend: "Stipend",
   tuition: "Tuition covered",
   partial: "Partial funding",
+  unknown: "Not confirmed",
 }
 
 export function fundingLabel(type: FundingType): string {

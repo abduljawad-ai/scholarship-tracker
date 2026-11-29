@@ -15,6 +15,7 @@ export interface CliOptions {
   dryRun: boolean
   live: boolean
   discovery: boolean
+  forceSearch: boolean
 }
 
 export function parseArgs(argv: string[]): CliOptions {
@@ -26,6 +27,7 @@ export function parseArgs(argv: string[]): CliOptions {
       "dry-run": { type: "boolean" },
       live: { type: "boolean" },
       "no-discovery": { type: "boolean" },
+      "force-search": { type: "boolean" },
     },
     strict: true,
     allowPositionals: false,
@@ -43,6 +45,7 @@ export function parseArgs(argv: string[]): CliOptions {
     dryRun: values["dry-run"] ?? false,
     live: values.live ?? false,
     discovery: !(values["no-discovery"] ?? false),
+    forceSearch: values["force-search"] ?? false,
   }
 }
 
@@ -73,6 +76,7 @@ export async function main(
     sourceId: options.sourceId,
     allowLive: options.live,
     discovery: options.discovery,
+    forceSearch: options.forceSearch,
   })
 
   const summary = renderSummary(result.report)

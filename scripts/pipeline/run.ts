@@ -6,7 +6,6 @@ import { existsSync } from "node:fs"
 import { todayInPakistan } from "../../src/lib/cycle-status"
 import { loadProgramsFrom } from "../../src/lib/data"
 import type { Program } from "../../src/lib/schema"
-import { isPlausibleDate, isPlausibleDeadline, quoteSupportsDate } from "./dates"
 import { extractScholarship, repairExtraction, validateExtraction } from "./extract"
 import {
   clearRobotsCache,
@@ -17,7 +16,16 @@ import {
 } from "./fetch"
 import { mergeExtraction, setRunStatusLive, writeProgramFile } from "./publish"
 import { ProvidersExhaustedError } from "./router"
-import { runDiscovery, type DiscoveryResult } from "./discover"
+import {
+  loadCandidates,
+  mergeCandidates,
+  runDiscovery,
+  saveCandidates,
+  type DiscoveryResult,
+} from "./discover"
+import { loadLeadsFrom } from "./leads"
+import { routeCandidates, type RouteResult } from "./route"
+import { runSearchDiscovery, type SearchDiscoveryResult } from "./search/discover"
 import { loadSources } from "./sources"
 import {
   createFileStore,
@@ -27,7 +35,6 @@ import {
   updateItem,
   type StateStore,
 } from "./state"
-import { quoteAppearsIn } from "./text"
 import type {
   DiscoveryRunReport,
   Extraction,
@@ -41,8 +48,7 @@ import type {
   SourceConfig,
   SourceHealth,
 } from "./types"
-import { isAllowedApplyUrl } from "./urls"
-import { verifyFact, type VerifiableFact } from "./verify"
+import { verifyExtraction } from "./verify-extraction"
 import { writeReport } from "./report"
 
 export interface RunOptions {
@@ -58,6 +64,8 @@ export interface RunOptions {
   allowLive: boolean
   /** Maintenance runs can skip the discovery loop and only check known pages. */
   discovery?: boolean
+  /** Manual runs may bypass the 20-hour search guard. */
+  forceSearch?: boolean
   /** Injected by tests so fetch retries do not spend real time. */
   sleep?: (ms: number) => Promise<void>
   random?: () => number
@@ -71,17 +79,6 @@ export interface RunResult {
 const MIN_PAGE_LENGTH = 400
 const SOURCE_RETIRE_AFTER = 5
 const MAX_BACKOFF_MINUTES = 24 * 60
-
-const DATE_WINDOWS: Record<
-  "opens" | "resultsDate" | "studyStart",
-  { pastYears: number; futureYears: number }
-> = {
-  opens: { pastYears: 2, futureYears: 3 },
-  resultsDate: { pastYears: 0, futureYears: 4 },
-  studyStart: { pastYears: 0, futureYears: 4 },
-}
-
-const GUIDE_FIELDS = ["steps", "documents", "tips", "timeline"] as const
 
 function defaultSourceHealth(): SourceHealth {
   return { lastFetchedAt: null, failures: 0, retired: false, nextEligibleAt: null }
@@ -168,157 +165,6 @@ function sourceIsHealthy(source: SourceConfig, state: ReturnType<StateStore["get
   return Date.parse(health.nextEligibleAt) <= now.getTime()
 }
 
-interface VerifiedExtraction {
-  extraction: Extraction
-  verifiedFields: Set<string>
-  guideVerified: boolean
-  /** Unique reasons a fact could not be verified. */
-  warnings: string[]
-}
-
-/**
- * Deterministic checks first, then the second model. A deadline that cannot be
- * supported is removed from the extraction rather than stored as a guess.
- */
-async function verifyExtraction(
-  router: Router,
-  source: SourceConfig,
-  snapshot: PageSnapshot,
-  extraction: Extraction,
-  extractorProviders: ProviderId[],
-  config: PipelineConfig,
-  today: string,
-  fetchImpl: FetchLike,
-): Promise<VerifiedExtraction> {
-  const sanitized = structuredClone(extraction)
-  const verifiedFields = new Set<string>()
-  const warnings = new Set<string>()
-
-  const deadlinePresent = sanitized.cycles.some((cycle) => cycle.dates.deadline !== null)
-  if (deadlinePresent) {
-    let allVerified = true
-
-    for (const cycle of sanitized.cycles) {
-      const value = cycle.dates.deadline
-      if (value === null) continue
-
-      const evidence = cycle.evidence.find((item) => item.field === "deadline")
-      const deterministic =
-        evidence !== undefined &&
-        quoteAppearsIn(evidence.quote, snapshot.text) &&
-        quoteSupportsDate(evidence.quote, value) &&
-        isPlausibleDeadline(value, today) &&
-        (cycle.dates.opens === null || value >= cycle.dates.opens)
-
-      if (!deterministic) {
-        cycle.dates.deadline = null
-        cycle.evidence = cycle.evidence.filter((item) => item.field !== "deadline")
-        allVerified = false
-        continue
-      }
-
-      const fact: VerifiableFact = {
-        field: "deadline",
-        value,
-        quote: evidence.quote,
-        sourceUrl: evidence.sourceUrl,
-      }
-      const result = await verifyFact(
-        router,
-        fact,
-        snapshot,
-        extractorProviders,
-        config.promptsDir,
-        { today },
-      )
-      if (result.status !== "verified") {
-        allVerified = false
-        warnings.add(result.reason)
-      }
-    }
-
-    if (allVerified) verifiedFields.add("deadline")
-  }
-
-  const applyPresent = sanitized.cycles.some((cycle) => cycle.apply.url !== null)
-  if (applyPresent) {
-    let allVerified = true
-
-    for (const cycle of sanitized.cycles) {
-      const value = cycle.apply.url
-      if (value === null) continue
-
-      const evidence = cycle.evidence.find((item) => item.field === "applyUrl")
-      if (
-        evidence === undefined ||
-        !quoteAppearsIn(evidence.quote, snapshot.text) ||
-        !isAllowedApplyUrl(value, source.officialHosts)
-      ) {
-        allVerified = false
-        continue
-      }
-
-      const result = await verifyFact(
-        router,
-        {
-          field: "applyUrl",
-          value,
-          quote: evidence.quote,
-          sourceUrl: evidence.sourceUrl,
-        },
-        snapshot,
-        extractorProviders,
-        config.promptsDir,
-        { officialHosts: source.officialHosts, fetchImpl },
-      )
-      if (result.status !== "verified") {
-        allVerified = false
-        warnings.add(result.reason)
-      }
-    }
-
-    if (allVerified) verifiedFields.add("applyUrl")
-  }
-
-  for (const field of ["opens", "resultsDate", "studyStart"] as const) {
-    const present = sanitized.cycles.some((cycle) => cycle.dates[field] !== null)
-    if (!present) continue
-
-    const allVerified = sanitized.cycles.every((cycle) => {
-      const value = cycle.dates[field]
-      if (value === null) return true
-
-      const evidence = cycle.evidence.find((item) => item.field === field)
-      return (
-        evidence !== undefined &&
-        quoteAppearsIn(evidence.quote, snapshot.text) &&
-        quoteSupportsDate(evidence.quote, value) &&
-        isPlausibleDate(value, today, DATE_WINDOWS[field])
-      )
-    })
-
-    if (allVerified) verifiedFields.add(field)
-  }
-
-  let guideVerified = false
-  if (sanitized.guide !== null) {
-    guideVerified = GUIDE_FIELDS.every((field) => {
-      const items = sanitized.guide![field].filter((item) => item.trim().length > 0)
-      if (items.length === 0) return true
-
-      return sanitized.cycles.some((cycle) =>
-        cycle.evidence.some(
-          (evidence) =>
-            evidence.field === `guide.${field}` &&
-            quoteAppearsIn(evidence.quote, snapshot.text),
-        ),
-      )
-    })
-  }
-
-  return { extraction: sanitized, verifiedFields, guideVerified, warnings: [...warnings] }
-}
-
 function providerStats(
   state: ReturnType<StateStore["get"]>,
   today: string,
@@ -383,7 +229,6 @@ export async function runPipeline(options: RunOptions): Promise<RunResult> {
       programs.set(program.programId, program)
     }
   }
-
   let state = startOrResumeRun(store.get(), runId, startedAt)
   store.set(state)
   const currentRunId = state.run!.runId
@@ -402,6 +247,8 @@ export async function runPipeline(options: RunOptions): Promise<RunResult> {
   let processed = 0
   let status: RunStatus = "running"
   let discoveryResult: DiscoveryResult | null = null
+  let searchResult: SearchDiscoveryResult | null = null
+  let routingResult: RouteResult | null = null
   const discoveryErrors: string[] = []
 
   const commit = (next: ReturnType<StateStore["get"]>): void => {
@@ -714,6 +561,70 @@ export async function runPipeline(options: RunOptions): Promise<RunResult> {
       } catch (err) {
         discoveryErrors.push(err instanceof Error ? err.message : String(err))
       }
+
+      // Search is a separate surface: it can find an official page that no
+      // registry source links to. The frequency guard lives inside.
+      try {
+        searchResult = await runSearchDiscovery({
+          config,
+          router,
+          store,
+          sources: activeSources,
+          now,
+          fetchImpl,
+          sleep: options.sleep,
+          random: options.random,
+          force: options.forceSearch,
+        })
+      } catch (err) {
+        discoveryErrors.push(err instanceof Error ? err.message : String(err))
+      }
+      state = store.get()
+
+      // The candidates file is an audit trail now, not a review gate. Append
+      // the search candidates, then route every pending item.
+      let candidates = loadCandidates(config.candidatesPath)
+      if (searchResult && searchResult.candidates.length > 0) {
+        candidates = mergeCandidates(candidates, searchResult.candidates, 200)
+        saveCandidates(config.candidatesPath, candidates)
+      }
+
+      const priorCycles = new Map<string, number>()
+      for (const program of programs.values()) {
+        try {
+          const host = new URL(program.officialUrl).hostname.toLowerCase().replace(/^www\d*\./, "")
+          priorCycles.set(host, (priorCycles.get(host) ?? 0) + 1)
+        } catch {
+          // A malformed official URL is already a data error; skip the hint.
+        }
+      }
+
+      try {
+        routingResult = await routeCandidates({
+          config,
+          router,
+          now,
+          today,
+          fetchImpl,
+          programs,
+          leads: loadLeadsFrom(config.leadsDir),
+          candidates,
+          pages: new Map([
+            ...(discoveryResult?.pages ?? []),
+            ...(searchResult?.pages ?? []),
+          ]),
+          registrySources: activeSources,
+          priorCycles,
+          dryRun,
+        })
+        saveCandidates(config.candidatesPath, routingResult.candidates)
+        for (const program of routingResult.programs) {
+          programs.set(program.programId, program)
+          if (!published.includes(program.programId)) published.push(program.programId)
+        }
+      } catch (err) {
+        discoveryErrors.push(err instanceof Error ? err.message : String(err))
+      }
       state = store.get()
     }
 
@@ -741,12 +652,22 @@ export async function runPipeline(options: RunOptions): Promise<RunResult> {
     }
   }
 
+  const searchQuiet =
+    searchResult === null ||
+    (searchResult.calls === 0 &&
+      searchResult.fetched === 0 &&
+      searchResult.candidates.length === 0 &&
+      searchResult.errors.length === 0 &&
+      searchResult.stopReason === "done")
+  const routingQuiet = routingResult === null || routingResult.routed.length === 0
   const discoveryQuiet =
-    discoveryResult === null ||
-    (discoveryResult.stopReason === "none" &&
-      discoveryResult.fetched === 0 &&
-      discoveryResult.accepted.length === 0 &&
-      discoveryResult.errors.length === 0)
+    (discoveryResult === null ||
+      (discoveryResult.stopReason === "none" &&
+        discoveryResult.fetched === 0 &&
+        discoveryResult.accepted.length === 0 &&
+        discoveryResult.errors.length === 0)) &&
+    searchQuiet &&
+    routingQuiet
   const discoveryReport: DiscoveryRunReport | null =
     discoveryQuiet && discoveryErrors.length === 0
       ? null
@@ -757,6 +678,20 @@ export async function runPipeline(options: RunOptions): Promise<RunResult> {
           queries: discoveryResult?.queries ?? [],
           stopReason: discoveryResult?.stopReason ?? "none",
           errors: [...(discoveryResult?.errors ?? []), ...discoveryErrors],
+          ...(searchResult
+            ? {
+                search: {
+                  queries: searchResult.queries,
+                  calls: searchResult.calls,
+                  fetched: searchResult.fetched,
+                  candidates: searchResult.candidates.length,
+                  stopReason: searchResult.stopReason,
+                  skipped: searchResult.skipped,
+                  errors: searchResult.errors,
+                },
+              }
+            : {}),
+          ...(routingResult ? { routed: routingResult.routed } : {}),
         }
 
   const report: RunReport = {

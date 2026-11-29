@@ -23,6 +23,7 @@ import type {
   PipelineConfig,
   PipelineState,
   Router,
+  SearchProviderId,
   SourceConfig,
 } from "./types"
 import { isAllowedApplyUrl, isAllowedHost } from "./urls"
@@ -65,11 +66,22 @@ export const CandidateSchema = z
     evidence: z.array(EvidenceSchema).min(1),
     sourceId: z.string().min(1),
     discoveredAt: z.string().min(1),
-    status: z.literal("pending-review"),
+    status: z.enum(["pending-review", "published", "lead", "rejected"]),
     foundByQuery: z.string().nullable().optional(),
     discoveredVia: DiscoveredViaSchema.optional(),
+    searchProvider: z.enum(["brave", "exa", "tavily"]).optional(),
     firstSeenAt: z.string().optional(),
     discoveryScore: z.number().optional(),
+    routeReason: z.string().optional(),
+    programId: z.string().nullable().optional(),
+    leadId: z.string().nullable().optional(),
+    trust: z
+      .object({
+        score: z.number().min(0).max(100),
+        band: z.enum(["verified", "provisional", "third-party", "unverified"]),
+      })
+      .strict()
+      .optional(),
   })
   .strict()
 
@@ -621,6 +633,8 @@ export interface DiscoveryResult {
   queries: string[]
   errors: string[]
   stopReason: DiscoveryStopReason
+  /** Pages fetched this run, keyed by normalized URL. Not part of the report. */
+  pages?: Map<string, PageSnapshot>
 }
 
 export interface DiscoveryOptions {
@@ -955,9 +969,10 @@ interface PageMeta {
   via: DiscoveredVia
   foundByQuery: string
   score: number
+  searchProvider?: SearchProviderId
 }
 
-function candidateIdFor(
+export function candidateIdFor(
   title: string,
   deadline: string | null,
   discoveredAt: string,
@@ -980,7 +995,7 @@ function candidateIdFor(
   return id
 }
 
-function candidateFromPage(
+export function candidateFromPage(
   draft: DiscoveredPage,
   page: PageSnapshot,
   meta: PageMeta,
@@ -1038,6 +1053,7 @@ function candidateFromPage(
     status: "pending-review",
     foundByQuery: meta.foundByQuery,
     discoveredVia: meta.via,
+    ...(meta.searchProvider ? { searchProvider: meta.searchProvider } : {}),
     firstSeenAt: now.toISOString(),
     discoveryScore: meta.score,
   }
@@ -1068,6 +1084,7 @@ export async function runDiscovery(options: DiscoveryOptions): Promise<Discovery
     queries: [],
     errors: [],
     stopReason: "none",
+    pages: new Map(),
   }
 
   if (discoverySources.length === 0) return result
@@ -1273,6 +1290,8 @@ export async function runDiscovery(options: DiscoveryOptions): Promise<Discovery
               score: item.score,
             },
           })
+          result.pages?.set(normalizeUrl(fetched.snapshot.finalUrl), fetched.snapshot)
+          result.pages?.set(normalizeUrl(item.url), fetched.snapshot)
         }
       } else {
         discovery = markSeen(discovery, item.url, null, null, now.toISOString())
