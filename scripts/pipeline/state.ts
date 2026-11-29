@@ -120,6 +120,7 @@ const DiscoveryStateSchema = z
     queries: z.array(DiscoveryQuerySchema),
     hostHealth: z.record(z.string(), DiscoveryHostHealthSchema),
     lastSearchAt: z.string().nullable().optional(),
+    lastSearchAttemptAt: z.string().nullable().optional(),
   })
   .strict()
 
@@ -176,7 +177,13 @@ const PipelineStateSchema = z
   .strict()
 
 export function emptyDiscovery(): DiscoveryState {
-  return { seenUrls: {}, queries: [], hostHealth: {}, lastSearchAt: null }
+  return {
+    seenUrls: {},
+    queries: [],
+    hostHealth: {},
+    lastSearchAt: null,
+    lastSearchAttemptAt: null,
+  }
 }
 
 export function emptySearch(): SearchState {

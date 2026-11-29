@@ -372,6 +372,12 @@ never invents the missing value.
 
 `pipeline/candidates.json` is now an audit trail, not a review gate. It records
 what was seen, where it was routed, and why. Keep it in the data commit.
+Pending entries are never pruned (the merge cap bounds them); published, lead,
+and rejected entries age out after 90 days so the file stays readable.
+
+A lead that is later confirmed on the same official URL is marked `promoted`
+with a `promotedTo` program id. It stays on disk for audit but leaves the
+Unconfirmed shelf, so one scholarship is never listed twice.
 
 #### Search discovery
 
@@ -384,8 +390,13 @@ Budgets live in `scripts/pipeline/config.ts` and are deliberately small:
 
 - 12 queries per run, 10 results per query, 20 page fetches per run
 - 900 Brave calls, 300 Exa calls, 300 Tavily calls per month
-- A 20-hour minimum interval between search passes, so the ten-segment
-  workflow cannot spend a month of credit in one day
+- A 20-hour minimum interval between successful search passes, so the
+  ten-segment workflow cannot spend a month of credit in one day
+- A 2-hour backoff after a pass that ended with errors, so one bad provider
+  neither silences search for a day nor burns the month's credit
+
+The state records `lastSearchAt` (last clean pass) and `lastSearchAttemptAt`
+(last attempt, clean or not). Only a clean pass earns the 20-hour interval.
 
 A manual run can bypass the interval with `--force-search`. Use it sparingly.
 
@@ -399,6 +410,10 @@ To run maintenance without discovery or search:
 ```bash
 npm run pipeline -- --no-discovery
 ```
+
+Routing still runs: pending candidates from an earlier run are drained even
+when discovery is switched off. Only the discovery and search surfaces are
+skipped.
 
 ### Trust score
 

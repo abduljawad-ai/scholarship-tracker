@@ -189,6 +189,27 @@ export function mergeCandidates(
   return result
 }
 
+/** Settled candidates older than this are dropped from the audit trail. */
+export const CANDIDATE_RETENTION_DAYS = 90
+
+/**
+ * Keep the candidates file bounded. Pending items are never dropped here (the
+ * merge cap bounds them); settled entries age out after the retention window so
+ * the audit trail stays readable instead of growing on every run.
+ */
+export function pruneCandidates(
+  candidates: Candidate[],
+  now: Date,
+  retentionDays: number = CANDIDATE_RETENTION_DAYS,
+): Candidate[] {
+  const cutoff = now.getTime() - retentionDays * 86_400_000
+  return candidates.filter((item) => {
+    if (item.status === "pending-review") return true
+    const discovered = Date.parse(item.discoveredAt)
+    return Number.isNaN(discovered) || discovered >= cutoff
+  })
+}
+
 // ---------------------------------------------------------------------------
 // URL surfaces and scoring
 // ---------------------------------------------------------------------------

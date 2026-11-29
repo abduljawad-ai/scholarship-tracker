@@ -38,3 +38,25 @@ Spec: `docs/superpowers/specs/2026-11-29-discovery-trust-autopublish-design.md`
 - [x] Runbook and About copy describe auto-publish and leads.
 - [x] Full gate: typecheck, unit, build, e2e, design shots.
 - [ ] Design rubric score at 90 with zero automatic fails (`docs/design-review.md`).
+
+## P5 — production hardening
+
+Found by auditing the shipped pipeline against its own promises.
+
+- [x] A failed search pass records `lastSearchAttemptAt` only, so one bad run no
+      longer silences search for 20 hours; a 2-hour backoff prevents a broken
+      provider from burning the monthly budget.
+- [x] A lead whose URL is later published as a program is marked `promoted`
+      with `promotedTo`, written to disk, and removed from the Unconfirmed
+      shelf. The page copy now keeps its promise.
+- [x] `pruneCandidates` ages out published/lead/rejected audit entries after
+      90 days; pending entries are still never dropped.
+- [x] Routing runs independently of `--no-discovery`, so a maintenance run
+      drains the pending queue instead of stranding it.
+- [x] `routingResult.errors` reaches the run report instead of being swallowed;
+      a stuck candidate now says why.
+- [x] The report and summary count search candidates, leads, and promotions.
+- [x] Tests: provisional-program route, lead promotion, `visibleLeads`,
+      candidate pruning, failed-pass state, retry backoff, routing with
+      discovery off, `/leads/` noindex + no date/Apply, sitemap exclusion.
+

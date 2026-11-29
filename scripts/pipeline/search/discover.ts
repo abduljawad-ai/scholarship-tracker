@@ -29,6 +29,7 @@ import { createSearchClient } from "./client"
 export type SearchStopReason =
   | "disabled"
   | "frequency"
+  | "retry-backoff"
   | "no-provider"
   | "no-queries"
   | "fetch-cap"
@@ -185,11 +186,24 @@ export async function runSearchDiscovery(
   }
 
   const discovery = store.get().discovery
-  if (!options.force && discovery.lastSearchAt) {
-    const last = Date.parse(discovery.lastSearchAt)
-    if (!Number.isNaN(last) && now.getTime() - last < budgets.minIntervalMs) {
+  if (!options.force) {
+    const lastSuccess = discovery.lastSearchAt ? Date.parse(discovery.lastSearchAt) : Number.NaN
+    if (!Number.isNaN(lastSuccess) && now.getTime() - lastSuccess < budgets.minIntervalMs) {
       result.stopReason = "frequency"
-      result.skipped.push("the last search pass was under 20 hours ago")
+      result.skipped.push("the last successful search pass was under 20 hours ago")
+      return result
+    }
+
+    // A failed pass must not wait the full interval, and must not retry on
+    // every workflow segment either: one bad provider should not silence
+    // discovery for a day, and a broken one should not burn the month's
+    // credit in a day.
+    const lastAttempt = discovery.lastSearchAttemptAt
+      ? Date.parse(discovery.lastSearchAttemptAt)
+      : Number.NaN
+    if (!Number.isNaN(lastAttempt) && now.getTime() - lastAttempt < budgets.retryBackoffMs) {
+      result.stopReason = "retry-backoff"
+      result.skipped.push("the last search attempt failed; retrying after a short backoff")
       return result
     }
   }
@@ -359,10 +373,18 @@ export async function runSearchDiscovery(
 
   result.candidates = accepted.slice(0, 30)
 
+  // Only a clean pass earns the long interval. A pass that ended with errors
+  // records the attempt alone, so the retry backoff applies and the next
+  // segment can try again instead of waiting 20 hours.
+  const healthy = result.errors.length === 0
   const state = store.get()
   store.set({
     ...state,
-    discovery: { ...state.discovery, lastSearchAt: now.toISOString() },
+    discovery: {
+      ...state.discovery,
+      lastSearchAttemptAt: now.toISOString(),
+      ...(healthy ? { lastSearchAt: now.toISOString() } : {}),
+    },
   })
 
   return result

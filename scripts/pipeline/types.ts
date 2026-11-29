@@ -134,8 +134,10 @@ export interface SearchBudgets {
   resultsPerQuery: number
   maxFetchesPerRun: number
   monthlyCalls: Record<SearchProviderId, number>
-  /** Minimum gap between two search-discovery passes. */
+  /** Minimum gap between two successful search-discovery passes. */
   minIntervalMs: number
+  /** Gap before retrying a pass that ended with errors. */
+  retryBackoffMs: number
 }
 
 export interface SearchResult {
@@ -261,8 +263,10 @@ export interface DiscoveryState {
   seenUrls: Record<string, DiscoverySeenUrl>
   queries: DiscoveryQuery[]
   hostHealth: Record<string, DiscoveryHostHealth>
-  /** ISO timestamp of the last paid search-discovery pass. */
+  /** ISO timestamp of the last successful search-discovery pass. */
   lastSearchAt?: string | null
+  /** ISO timestamp of the last attempt, successful or not. Drives failure backoff. */
+  lastSearchAttemptAt?: string | null
 }
 
 export interface PipelineState {
@@ -334,6 +338,8 @@ export interface DiscoveryRunReport {
     programId?: string
     leadId?: string
   }>
+  /** Lead ids that were published as programs in this pass. */
+  promoted?: string[]
 }
 
 export interface RunReport {
@@ -352,6 +358,10 @@ export interface RunReport {
   /** Conditions that did not fail the run but weakened its result. */
   warnings: string[]
   candidates: number
+  /** Candidates routed to the unconfirmed shelf this run. */
+  leads: number
+  /** Leads that became programs this run. */
+  promoted: number
   checked: number
   sources: Record<string, { fetched: number; published: number; failed: number }>
   providers: Record<
@@ -377,5 +387,7 @@ export interface RunSummary {
   review: string[]
   warnings: string[]
   candidates: number
+  leads: number
+  promoted: number
   checked: number
 }

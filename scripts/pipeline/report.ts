@@ -27,6 +27,8 @@ export function renderSummary(report: RunReport): string {
     `- Paused: ${report.paused.length}`,
     `- Review needed: ${report.review.length}`,
     `- Candidates: ${report.candidates}`,
+    `- Leads: ${report.leads}`,
+    `- Promoted: ${report.promoted}`,
     `- Unhealthy sources: ${report.unhealthy.length}`,
   ]
 

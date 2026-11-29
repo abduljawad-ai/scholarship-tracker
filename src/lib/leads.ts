@@ -35,8 +35,13 @@ export function loadLeadsFrom(dir: string): Lead[] {
 }
 
 /** Visible leads, newest first. Promoted and rejected entries stay on disk for audit. */
-export function loadLeads(): Lead[] {
-  return loadLeadsFrom(LEADS_DIR)
+export function visibleLeads(leads: Lead[]): Lead[] {
+  return leads
     .filter((lead) => lead.status === "lead")
     .sort((a, b) => b.firstSeenAt.localeCompare(a.firstSeenAt))
+}
+
+/** The public shelf: only leads that are still unconfirmed. */
+export function loadLeads(): Lead[] {
+  return visibleLeads(loadLeadsFrom(LEADS_DIR))
 }

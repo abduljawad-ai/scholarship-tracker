@@ -30,6 +30,7 @@ export const DEFAULT_SEARCH_BUDGETS: SearchBudgets = {
   maxFetchesPerRun: 20,
   monthlyCalls: { brave: 900, exa: 300, tavily: 300 },
   minIntervalMs: 20 * 60 * 60_000,
+  retryBackoffMs: 2 * 60 * 60_000,
 }
 
 function singleKey(apiKey: string, label: string) {

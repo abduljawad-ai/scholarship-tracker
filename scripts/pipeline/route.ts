@@ -4,7 +4,7 @@
 import type { Lead, Program, Trust } from "../../src/lib/schema"
 import { extractScholarship, repairExtraction, validateExtraction } from "./extract"
 import { FetchError, fetchText, robotsAllows, type FetchLike } from "./fetch"
-import { leadIdFor, upsertLead, writeLeadFile } from "./leads"
+import { leadIdFor, promoteLead, upsertLead, writeLeadFile } from "./leads"
 import { createProgramFromExtraction, writeProgramFile } from "./publish"
 import { normalizeUrl } from "./text"
 import { assessTrust, classifyHost, type HostAuthority } from "./trust"
@@ -48,6 +48,8 @@ export interface RouteResult {
   leads: Lead[]
   candidates: Candidate[]
   routed: RoutedCandidate[]
+  /** Lead ids that became programs in this pass. */
+  promoted: string[]
   errors: string[]
 }
 
@@ -193,6 +195,7 @@ export async function routeCandidates(options: RouteOptions): Promise<RouteResul
     leads: options.leads,
     candidates: options.candidates.map((item) => ({ ...item })),
     routed: [],
+    promoted: [],
     errors: [],
   }
 
@@ -203,8 +206,24 @@ export async function routeCandidates(options: RouteOptions): Promise<RouteResul
   const programUrls = new Set(
     [...programs.values()].map((program) => normalizeUrl(program.officialUrl)),
   )
+  const programByUrl = new Map(
+    [...programs.values()].map((program) => [normalizeUrl(program.officialUrl), program.programId]),
+  )
   const programIds = new Set(programs.keys())
   const registryHosts = registrySources.flatMap((source) => source.officialHosts)
+
+  // A lead and a program must never describe the same page. Whenever a URL is
+  // known to be a program, the matching pointer leaves the public shelf.
+  const promoteForUrl = (urlKey: string, programId: string): void => {
+    const previousLead = existingByUrl.get(urlKey)
+    if (!previousLead || previousLead.status === "promoted") return
+
+    const promoted = promoteLead(previousLead, programId, today)
+    if (!dryRun) writeLeadFile(promoted, config.leadsDir)
+    existingByUrl.set(urlKey, promoted)
+    result.leads = upsertLead(result.leads, promoted)
+    result.promoted.push(promoted.leadId)
+  }
 
   for (let index = 0; index < result.candidates.length; index += 1) {
     const candidate = result.candidates[index]!
@@ -234,6 +253,8 @@ export async function routeCandidates(options: RouteOptions): Promise<RouteResul
     }
 
     if (programUrls.has(key)) {
+      const existingProgramId = programByUrl.get(key)
+      if (existingProgramId) promoteForUrl(key, existingProgramId)
       result.candidates[index] = {
         ...candidate,
         status: "published",
@@ -409,6 +430,12 @@ export async function routeCandidates(options: RouteOptions): Promise<RouteResul
           programIds.add(program.programId)
           programUrls.add(key)
           result.programs.push(program)
+
+          // The same page was previously only a pointer. Now that it is a
+          // program, the lead must leave the public shelf: two listings for
+          // one scholarship is the exact confusion the leads split prevents.
+          promoteForUrl(key, program.programId)
+
           result.candidates[index] = {
             ...candidate,
             status: "published",

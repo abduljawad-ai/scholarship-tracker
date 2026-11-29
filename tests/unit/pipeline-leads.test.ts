@@ -2,7 +2,8 @@ import { existsSync, mkdtempSync, readFileSync, readdirSync } from "node:fs"
 import { tmpdir } from "node:os"
 import path from "node:path"
 import { expect, test } from "vitest"
-import { leadIdFor, loadLeadsFrom, upsertLead, writeLeadFile } from "../../scripts/pipeline/leads"
+import { leadIdFor, loadLeadsFrom, promoteLead, upsertLead, writeLeadFile } from "../../scripts/pipeline/leads"
+import { visibleLeads } from "../../src/lib/leads"
 import type { Lead } from "../../src/lib/schema"
 
 function lead(overrides: Partial<Lead> = {}): Lead {
@@ -75,4 +76,28 @@ test("upsert replaces by id and preserves the rest of the trail", () => {
   expect(next).toHaveLength(2)
   expect(next.find((item) => item.leadId === "one")?.status).toBe("promoted")
   expect(next.find((item) => item.leadId === "two")?.title).toBe("Second")
+})
+
+test("promotion points the lead at its program and clears a rejection", () => {
+  const promoted = promoteLead(
+    lead({ status: "rejected", rejectionReason: "Trust route rejected" }),
+    "example-scholarship",
+    "2026-12-01",
+  )
+
+  expect(promoted.status).toBe("promoted")
+  expect(promoted.promotedTo).toBe("example-scholarship")
+  expect(promoted.rejectionReason).toBeNull()
+  expect(promoted.lastChecked).toBe("2026-12-01")
+})
+
+test("the public shelf hides promoted and rejected leads, newest first", () => {
+  const visible = visibleLeads([
+    lead({ leadId: "old", firstSeenAt: "2026-11-01T00:00:00.000Z" }),
+    lead({ leadId: "promoted", status: "promoted", promotedTo: "example-scholarship" }),
+    lead({ leadId: "new", firstSeenAt: "2026-11-28T00:00:00.000Z" }),
+    lead({ leadId: "rejected", status: "rejected" }),
+  ])
+
+  expect(visible.map((item) => item.leadId)).toEqual(["new", "old"])
 })

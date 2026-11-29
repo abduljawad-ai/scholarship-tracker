@@ -55,3 +55,18 @@ export function upsertLead(existing: Lead[], incoming: Lead): Lead[] {
   next[index] = incoming
   return next
 }
+
+/**
+ * Mark a lead as promoted once the same page has been published as a program.
+ * The record stays on disk for audit but disappears from the public shelf, so
+ * a confirmed scholarship is never listed twice.
+ */
+export function promoteLead(lead: Lead, programId: string, today: string): Lead {
+  return {
+    ...lead,
+    status: "promoted",
+    promotedTo: programId,
+    rejectionReason: null,
+    lastChecked: today,
+  }
+}

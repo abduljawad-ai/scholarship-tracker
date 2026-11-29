@@ -155,6 +155,52 @@ test("an official search result is fetched and classified into a candidate", asy
   expect(candidate.deadline).toBe("2027-03-03")
   expect(result.pages.get(OFFICIAL_URL)?.text).toContain("Overseas Scholarship 2027")
   expect(store.get().discovery.lastSearchAt).toBe(NOW.toISOString())
+  expect(store.get().discovery.lastSearchAttemptAt).toBe(NOW.toISOString())
+})
+
+test("a failed pass records the attempt but not a success", async () => {
+  const store = createMemoryStore()
+  const fetchImpl: FetchLike = async (url) => {
+    const target = String(url)
+    if (target.startsWith("https://api.search.brave.com/")) {
+      return new Response("upstream error", { status: 500 })
+    }
+    return new Response("", { status: 404 })
+  }
+
+  const result = await runSearchDiscovery({
+    config: searchConfig(),
+    router: discoverRouter(),
+    store,
+    sources: [SOURCE],
+    now: NOW,
+    fetchImpl,
+    sleep: async () => {},
+  })
+
+  expect(result.errors.length).toBeGreaterThan(0)
+  // The failure must not count as a successful pass: otherwise one bad run
+  // silences search for the full 20-hour interval.
+  expect(store.get().discovery.lastSearchAt).toBeNull()
+  expect(store.get().discovery.lastSearchAttemptAt).toBe(NOW.toISOString())
+})
+
+test("a recently failed pass waits for the short backoff, not 20 hours", async () => {
+  const initial = emptyState()
+  initial.discovery.lastSearchAttemptAt = "2026-11-29T06:30:00.000Z" // 90 minutes ago
+  const store = createMemoryStore(initial)
+
+  const result = await runSearchDiscovery({
+    config: searchConfig(),
+    router: discoverRouter(),
+    store,
+    sources: [SOURCE],
+    now: NOW,
+  })
+
+  expect(result.stopReason).toBe("retry-backoff")
+  expect(result.calls).toBe(0)
+  expect(store.get().discovery.lastSearchAt).toBeNull()
 })
 
 test("an aggregator is followed to the official page it links to", async () => {

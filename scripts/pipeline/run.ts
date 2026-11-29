@@ -19,6 +19,7 @@ import { ProvidersExhaustedError } from "./router"
 import {
   loadCandidates,
   mergeCandidates,
+  pruneCandidates,
   runDiscovery,
   saveCandidates,
   type DiscoveryResult,
@@ -541,12 +542,10 @@ export async function runPipeline(options: RunOptions): Promise<RunResult> {
     // Discovery is a review queue, never a publication. It runs after the
     // known-program queue, is skipped by dry runs, and its failures are
     // reported without failing the run.
-    if (
-      discoveryEnabled &&
-      status !== "paused" &&
-      !dryRun &&
-      !(checked === 0 && failed.length > 0)
-    ) {
+    const discoveryAllowed =
+      status !== "paused" && !dryRun && !(checked === 0 && failed.length > 0)
+
+    if (discoveryAllowed && discoveryEnabled) {
       try {
         discoveryResult = await runDiscovery({
           config,
@@ -582,48 +581,61 @@ export async function runPipeline(options: RunOptions): Promise<RunResult> {
       state = store.get()
 
       // The candidates file is an audit trail now, not a review gate. Append
-      // the search candidates, then route every pending item.
+      // the search candidates so the routing pass below sees them.
       let candidates = loadCandidates(config.candidatesPath)
       if (searchResult && searchResult.candidates.length > 0) {
         candidates = mergeCandidates(candidates, searchResult.candidates, 200)
         saveCandidates(config.candidatesPath, candidates)
       }
+    }
 
-      const priorCycles = new Map<string, number>()
-      for (const program of programs.values()) {
+    // Routing is deliberately independent of discovery: a maintenance run with
+    // `--no-discovery` must still drain the pending queue, otherwise an item
+    // discovered yesterday can sit unrouted forever.
+    if (discoveryAllowed) {
+      const candidates = loadCandidates(config.candidatesPath)
+      if (candidates.some((item) => item.status === "pending-review")) {
+        const priorCycles = new Map<string, number>()
+        for (const program of programs.values()) {
+          try {
+            const host = new URL(program.officialUrl)
+              .hostname.toLowerCase()
+              .replace(/^www\d*\./, "")
+            priorCycles.set(host, (priorCycles.get(host) ?? 0) + 1)
+          } catch {
+            // A malformed official URL is already a data error; skip the hint.
+          }
+        }
+
         try {
-          const host = new URL(program.officialUrl).hostname.toLowerCase().replace(/^www\d*\./, "")
-          priorCycles.set(host, (priorCycles.get(host) ?? 0) + 1)
-        } catch {
-          // A malformed official URL is already a data error; skip the hint.
+          routingResult = await routeCandidates({
+            config,
+            router,
+            now,
+            today,
+            fetchImpl,
+            programs,
+            leads: loadLeadsFrom(config.leadsDir),
+            candidates,
+            pages: new Map([
+              ...(discoveryResult?.pages ?? []),
+              ...(searchResult?.pages ?? []),
+            ]),
+            registrySources: activeSources,
+            priorCycles,
+            dryRun,
+          })
+          saveCandidates(
+            config.candidatesPath,
+            pruneCandidates(routingResult.candidates, now),
+          )
+          for (const program of routingResult.programs) {
+            programs.set(program.programId, program)
+            if (!published.includes(program.programId)) published.push(program.programId)
+          }
+        } catch (err) {
+          discoveryErrors.push(err instanceof Error ? err.message : String(err))
         }
-      }
-
-      try {
-        routingResult = await routeCandidates({
-          config,
-          router,
-          now,
-          today,
-          fetchImpl,
-          programs,
-          leads: loadLeadsFrom(config.leadsDir),
-          candidates,
-          pages: new Map([
-            ...(discoveryResult?.pages ?? []),
-            ...(searchResult?.pages ?? []),
-          ]),
-          registrySources: activeSources,
-          priorCycles,
-          dryRun,
-        })
-        saveCandidates(config.candidatesPath, routingResult.candidates)
-        for (const program of routingResult.programs) {
-          programs.set(program.programId, program)
-          if (!published.includes(program.programId)) published.push(program.programId)
-        }
-      } catch (err) {
-        discoveryErrors.push(err instanceof Error ? err.message : String(err))
       }
       state = store.get()
     }
@@ -659,7 +671,9 @@ export async function runPipeline(options: RunOptions): Promise<RunResult> {
       searchResult.candidates.length === 0 &&
       searchResult.errors.length === 0 &&
       searchResult.stopReason === "done")
-  const routingQuiet = routingResult === null || routingResult.routed.length === 0
+  const routingQuiet =
+    routingResult === null ||
+    (routingResult.routed.length === 0 && routingResult.errors.length === 0)
   const discoveryQuiet =
     (discoveryResult === null ||
       (discoveryResult.stopReason === "none" &&
@@ -677,7 +691,11 @@ export async function runPipeline(options: RunOptions): Promise<RunResult> {
           accepted: discoveryResult?.accepted.length ?? 0,
           queries: discoveryResult?.queries ?? [],
           stopReason: discoveryResult?.stopReason ?? "none",
-          errors: [...(discoveryResult?.errors ?? []), ...discoveryErrors],
+          errors: [
+            ...(discoveryResult?.errors ?? []),
+            ...(routingResult?.errors ?? []),
+            ...discoveryErrors,
+          ],
           ...(searchResult
             ? {
                 search: {
@@ -692,6 +710,9 @@ export async function runPipeline(options: RunOptions): Promise<RunResult> {
               }
             : {}),
           ...(routingResult ? { routed: routingResult.routed } : {}),
+          ...(routingResult && routingResult.promoted.length > 0
+            ? { promoted: routingResult.promoted }
+            : {}),
         }
 
   const report: RunReport = {
@@ -707,7 +728,12 @@ export async function runPipeline(options: RunOptions): Promise<RunResult> {
     unhealthy: [...unhealthy],
     review,
     warnings,
-    candidates: discoveryResult?.accepted.length ?? 0,
+    // Everything this run turned up, across both discovery surfaces.
+    candidates:
+      (discoveryResult?.accepted.length ?? 0) + (searchResult?.candidates.length ?? 0),
+    leads:
+      routingResult?.routed.filter((item) => item.destination === "lead").length ?? 0,
+    promoted: routingResult?.promoted.length ?? 0,
     checked,
     sources: sourceStats,
     providers: providerStats(state, today, now),
@@ -727,7 +753,11 @@ export async function runPipeline(options: RunOptions): Promise<RunResult> {
       unhealthy: [...unhealthy],
       review: review.map((item) => item.url),
       warnings,
-      candidates: discoveryResult?.accepted.length ?? 0,
+      candidates:
+        (discoveryResult?.accepted.length ?? 0) + (searchResult?.candidates.length ?? 0),
+      leads:
+        routingResult?.routed.filter((item) => item.destination === "lead").length ?? 0,
+      promoted: routingResult?.promoted.length ?? 0,
       checked,
     },
     report,

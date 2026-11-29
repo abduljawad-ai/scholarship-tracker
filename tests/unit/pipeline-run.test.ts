@@ -316,6 +316,7 @@ async function run(f: Fixture, options: Partial<RunOptions> = {}): Promise<RunRe
     maxItems = 20,
     allowLive = true,
     sourceId,
+    discovery,
   } = options
 
   return runPipeline({
@@ -328,6 +329,7 @@ async function run(f: Fixture, options: Partial<RunOptions> = {}): Promise<RunRe
     maxItems,
     allowLive,
     sourceId,
+    discovery,
     sleep: async () => {},
   })
 }
@@ -868,6 +870,10 @@ test('discovery queues a candidate without touching published programs', async (
   expect(result.report.candidates).toBe(1)
   expect(result.report.discovery?.accepted).toBe(1)
   expect(result.report.discovery?.stopReason).toBe('no-signal')
+  // The routing pass runs, cannot publish this fixture (its quotes point at a
+  // different page), and must say so rather than leave the queue silently stuck.
+  expect(result.report.discovery?.routed).toEqual([])
+  expect(result.report.discovery?.errors.length).toBeGreaterThan(0)
 
   const queue = JSON.parse(readFileSync(f.config.candidatesPath, 'utf8')) as {
     candidates: Array<{ officialUrl: string; status: string }>
@@ -876,6 +882,78 @@ test('discovery queues a candidate without touching published programs', async (
   expect(queue.candidates[0]?.officialUrl).toBe(DISCOVERY_PAGE_URL)
   expect(queue.candidates[0]?.status).toBe('pending-review')
   expect(readFileSync(path.join(f.dataDir, 'example-program.json'), 'utf8')).toBe(programBefore)
+})
+
+test('a pending candidate is routed even when discovery is switched off', async () => {
+  const PENDING_URL = 'https://example.org/scholarships/pending/'
+  const f = fixture()
+  mkdirSync(path.dirname(f.config.candidatesPath), { recursive: true })
+  writeFileSync(
+    f.config.candidatesPath,
+    JSON.stringify({
+      version: 1,
+      candidates: [
+        {
+          candidateId: 'pending-scholarship',
+          title: 'Pending Scholarship 2027',
+          provider: 'Example Provider',
+          country: 'Pakistan',
+          officialUrl: PENDING_URL,
+          deadline: DEADLINE,
+          applyUrl: APPLY_URL,
+          evidence: [
+            {
+              field: 'deadline',
+              quote: 'close on 1 December 2027',
+              sourceUrl: PENDING_URL,
+            },
+          ],
+          sourceId: 'search',
+          discoveredAt: NOW.toISOString(),
+          status: 'pending-review',
+        },
+      ],
+    }),
+  )
+
+  // Quotes must belong to the page they were extracted from, so the fixture
+  // extraction is retargeted at the pending page.
+  const base = fakeRouter()
+  const extraction = extractionFixture()
+  const pendingExtraction: Extraction = {
+    ...extraction,
+    cycles: extraction.cycles.map((cycle) => ({
+      ...cycle,
+      evidence: cycle.evidence.map((item) => ({ ...item, sourceUrl: PENDING_URL })),
+    })),
+  }
+  const router: Router = {
+    available: base.router.available,
+    complete: async (request, options) => {
+      if (request.task === 'extract' || request.task === 'extract-long') {
+        return {
+          text: JSON.stringify(
+            request.user.includes(PENDING_URL) ? pendingExtraction : extraction,
+          ),
+          providerId: 'groq',
+          model: 'test-model',
+        }
+      }
+      return base.router.complete(request, options)
+    },
+  }
+
+  const result = await run(f, { discovery: false, router })
+
+  expect(result.summary.status).toBe('complete')
+  expect(result.summary.published).toContain('pending-scholarship-2027')
+
+  const queue = JSON.parse(readFileSync(f.config.candidatesPath, 'utf8')) as {
+    candidates: Array<{ status: string; programId?: string }>
+  }
+  expect(queue.candidates[0]?.status).toBe('published')
+  expect(queue.candidates[0]?.programId).toBe('pending-scholarship-2027')
+  expect(existsSync(path.join(f.dataDir, 'pending-scholarship-2027.json'))).toBe(true)
 })
 
 test('parseArgs reads defaults and flags and rejects unknown options', () => {
