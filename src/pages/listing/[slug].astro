@@ -125,7 +125,25 @@ const stipend =
   program.funding.monthlyStipend !== null && program.funding.currency !== null
     ? formatMoney(program.funding.monthlyStipend, program.funding.currency)
     : null
-const description = `${program.title} at ${program.provider} in ${program.country}. Read the verified application guide, funding, eligibility and official sources.`
+const description = `${program.title} at ${program.provider} in ${program.country}. Read the application guide, funding, eligibility and official sources.`
+
+const bandLabel = program.trust
+  ? {
+      verified: 'Verified',
+      provisional: 'Provisional',
+      'third-party': 'Reported elsewhere',
+      unverified: 'Unconfirmed',
+    }[program.trust.band]
+  : null
+const headerStamp = bandLabel ?? (needsCheck(defaultCycle) ? 'Provisional' : 'Verified')
+const headerStampClass =
+  bandLabel !== null
+    ? bandLabel === 'Verified'
+      ? 'stamp stamp--verified'
+      : 'stamp stamp--check'
+    : needsCheck(defaultCycle)
+      ? 'stamp stamp--check'
+      : 'stamp stamp--verified'
 ---
 
 <BaseLayout
@@ -141,8 +159,8 @@ const description = `${program.title} at ${program.provider} in ${program.countr
     <p class="eyebrow">{capitalize(program.providerType)} provider · {program.country}</p>
     <div class="dossier-header__title">
       <h1>{program.title}</h1>
-      <span class={needsCheck(defaultCycle) ? 'stamp stamp--check' : 'stamp stamp--verified'}>
-        {needsCheck(defaultCycle) ? 'Provisional' : 'Verified'}
+      <span class={headerStampClass}>
+        {headerStamp}
       </span>
     </div>
     <p class="lede">{program.provider}</p>
@@ -167,7 +185,11 @@ const description = `${program.title} at ${program.provider} in ${program.countr
       </div>
       <div>
         <dt>Funded levels</dt>
-        <dd>{program.fundedLevels.map((level) => studyLevelLabel(level)).join(', ')}</dd>
+        <dd>
+          {program.fundedLevels.length > 0
+            ? program.fundedLevels.map((level) => studyLevelLabel(level)).join(', ')
+            : 'Not confirmed'}
+        </dd>
       </div>
     </dl>
 
@@ -175,6 +197,26 @@ const description = `${program.title} at ${program.provider} in ${program.countr
       Summarized from official sources on {updatedDate}; always confirm on the official page.
     </p>
   </header>
+
+  {program.trust && (
+    <details class="trust-panel">
+      <summary>
+        Trust score {program.trust.score}/100 — {headerStamp}
+      </summary>
+      <p class="trust-panel__intro">
+        Scored from the official page, the evidence quotes, and a second check. A high
+        score never upgrades a fact that lacks a quote.
+      </p>
+      <ul class="trust-factors">
+        {program.trust.factors.map((factor) => (
+          <li class="trust-factor">
+            <span class="trust-factor__note">{factor.note}</span>
+            <span class="trust-factor__value">{factor.value} / {factor.max}</span>
+          </li>
+        ))}
+      </ul>
+    </details>
+  )}
 
   {program.cycles.length > 1 && (
     <div class="cycle-tabs" role="tablist" aria-label="Application cycles">

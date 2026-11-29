@@ -28,3 +28,27 @@ test('sitemap and robots are published', async ({ request }) => {
   expect(robots.status()).toBe(200)
   expect(await robots.text()).toContain('Sitemap:')
 })
+
+test('the unconfirmed shelf is noindex and never enters the sitemap', async ({ request }) => {
+  const page = await request.get('/leads/')
+  expect(page.status()).toBe(200)
+  const html = await page.text()
+
+  // A lead is a pointer. It must never carry a deadline or an Apply button,
+  // and it must stay out of search indexes.
+  expect(html).toMatch(/<meta[^>]+name="robots"[^>]+content="noindex"/)
+  expect(html).not.toMatch(/<time[\s>]/)
+  expect(html).not.toMatch(/datetime=/)
+  expect(html).not.toMatch(/<a[^>]*>\s*Apply\s*<\/a>/i)
+
+  const index = await request.get('/sitemap-index.xml')
+  const indexText = await index.text()
+  const locations = [...indexText.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]!)
+  expect(locations.length).toBeGreaterThan(0)
+
+  for (const location of locations) {
+    const child = await request.get(new URL(location).pathname)
+    expect(child.status()).toBe(200)
+    expect(await child.text()).not.toContain('/leads')
+  }
+})

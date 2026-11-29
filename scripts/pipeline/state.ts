@@ -13,6 +13,10 @@ import type {
   PipelineState,
   ProviderId,
   ProviderUsage,
+  SearchProviderId,
+  SearchProviderUsage,
+  SearchResult,
+  SearchState,
 } from "./types"
 
 export class StateError extends Error {
@@ -115,6 +119,46 @@ const DiscoveryStateSchema = z
     seenUrls: z.record(z.string(), DiscoverySeenUrlSchema),
     queries: z.array(DiscoveryQuerySchema),
     hostHealth: z.record(z.string(), DiscoveryHostHealthSchema),
+    lastSearchAt: z.string().nullable().optional(),
+    lastSearchAttemptAt: z.string().nullable().optional(),
+  })
+  .strict()
+
+const SearchKeyUsageSchema = z
+  .object({
+    callsByMonth: z.record(z.string(), z.number().int().min(0)),
+    cooldownUntil: z.string().nullable(),
+    lastError: z.string().nullable(),
+  })
+  .strict()
+
+const SearchProviderUsageSchema = z
+  .object({
+    callsByMonth: z.record(z.string(), z.number().int().min(0)),
+    keys: z.record(z.string(), SearchKeyUsageSchema),
+  })
+  .strict()
+
+const SearchCacheEntrySchema = z
+  .object({
+    at: z.string(),
+    results: z.array(
+      z
+        .object({
+          url: z.string(),
+          title: z.string(),
+          snippet: z.string(),
+          provider: z.enum(["brave", "exa", "tavily"]),
+        })
+        .strict(),
+    ),
+  })
+  .strict()
+
+const SearchStateSchema = z
+  .object({
+    usage: z.record(z.string(), SearchProviderUsageSchema),
+    cache: z.record(z.string(), SearchCacheEntrySchema),
   })
   .strict()
 
@@ -127,12 +171,23 @@ const PipelineStateSchema = z
     providers: z.record(z.string(), ProviderUsageSchema),
     // Optional so state written before discovery existed still loads.
     discovery: DiscoveryStateSchema.optional(),
+    search: SearchStateSchema.optional(),
     lastSuccessfulRun: z.string().nullable(),
   })
   .strict()
 
 export function emptyDiscovery(): DiscoveryState {
-  return { seenUrls: {}, queries: [], hostHealth: {} }
+  return {
+    seenUrls: {},
+    queries: [],
+    hostHealth: {},
+    lastSearchAt: null,
+    lastSearchAttemptAt: null,
+  }
+}
+
+export function emptySearch(): SearchState {
+  return { usage: {}, cache: {} }
 }
 
 export function emptyState(): PipelineState {
@@ -143,6 +198,7 @@ export function emptyState(): PipelineState {
     sources: {},
     providers: {},
     discovery: emptyDiscovery(),
+    search: emptySearch(),
     lastSuccessfulRun: null,
   }
 }
@@ -197,7 +253,11 @@ export function loadState(file: string): PipelineState {
   if (!parsed.success) {
     throw new StateError(`Invalid pipeline state at ${file}: ${parsed.error.message}`)
   }
-  return { ...parsed.data, discovery: parsed.data.discovery ?? emptyDiscovery() }
+  return {
+    ...parsed.data,
+    discovery: parsed.data.discovery ?? emptyDiscovery(),
+    search: parsed.data.search ?? emptySearch(),
+  }
 }
 
 /** Atomic write: a crash never leaves a half-written checkpoint. */
@@ -438,4 +498,171 @@ export function callsOn(state: PipelineState, day: string): number {
     (total, usage) => total + (usage.callsByDay[day] ?? 0),
     0,
   )
+}
+
+// ---------------------------------------------------------------------------
+// Search usage and query cache
+// ---------------------------------------------------------------------------
+
+/** UTC month key, e.g. `2026-11`. Free search credits reset monthly. */
+export function searchMonth(now: Date): string {
+  return now.toISOString().slice(0, 7)
+}
+
+function searchUsageOf(
+  state: PipelineState,
+  provider: SearchProviderId,
+): SearchProviderUsage {
+  return (
+    state.search?.usage[provider] ?? {
+      callsByMonth: {},
+      keys: {},
+    }
+  )
+}
+
+export function recordSearchCall(
+  state: PipelineState,
+  provider: SearchProviderId,
+  keyLabel: string,
+  month: string,
+): PipelineState {
+  const usage = searchUsageOf(state, provider)
+  const key = usage.keys[keyLabel] ?? {
+    callsByMonth: {},
+    cooldownUntil: null,
+    lastError: null,
+  }
+
+  const next: SearchProviderUsage = {
+    ...usage,
+    callsByMonth: {
+      ...usage.callsByMonth,
+      [month]: (usage.callsByMonth[month] ?? 0) + 1,
+    },
+    keys: {
+      ...usage.keys,
+      [keyLabel]: {
+        ...key,
+        callsByMonth: {
+          ...key.callsByMonth,
+          [month]: (key.callsByMonth[month] ?? 0) + 1,
+        },
+      },
+    },
+  }
+
+  return {
+    ...state,
+    search: {
+      usage: { ...state.search?.usage, [provider]: next },
+      cache: state.search?.cache ?? {},
+    },
+  }
+}
+
+export function setSearchKeyCooldown(
+  state: PipelineState,
+  provider: SearchProviderId,
+  keyLabel: string,
+  until: string,
+  lastError?: string | null,
+): PipelineState {
+  const usage = searchUsageOf(state, provider)
+  const key = usage.keys[keyLabel] ?? {
+    callsByMonth: {},
+    cooldownUntil: null,
+    lastError: null,
+  }
+
+  const next: SearchProviderUsage = {
+    ...usage,
+    keys: {
+      ...usage.keys,
+      [keyLabel]: {
+        ...key,
+        cooldownUntil: until,
+        lastError: lastError === undefined ? key.lastError : lastError,
+      },
+    },
+  }
+
+  return {
+    ...state,
+    search: {
+      usage: { ...state.search?.usage, [provider]: next },
+      cache: state.search?.cache ?? {},
+    },
+  }
+}
+
+export function searchKeyReady(
+  state: PipelineState,
+  provider: SearchProviderId,
+  keyLabel: string,
+  now: Date,
+): boolean {
+  const until = state.search?.usage[provider]?.keys[keyLabel]?.cooldownUntil
+  if (until === null || until === undefined) return true
+  const untilMs = Date.parse(until)
+  return Number.isNaN(untilMs) || untilMs <= now.getTime()
+}
+
+export function searchCallsThisMonth(
+  state: PipelineState,
+  provider: SearchProviderId,
+  month: string,
+): number {
+  return state.search?.usage[provider]?.callsByMonth[month] ?? 0
+}
+
+export function searchCacheKey(provider: SearchProviderId, query: string): string {
+  return `${provider}:${query.trim().toLowerCase()}`
+}
+
+export function getCachedSearch(
+  state: PipelineState,
+  provider: SearchProviderId,
+  query: string,
+  now: Date,
+  ttlMs: number,
+): SearchResult[] | null {
+  const entry = state.search?.cache[searchCacheKey(provider, query)]
+  if (!entry) return null
+  const at = Date.parse(entry.at)
+  if (Number.isNaN(at) || at + ttlMs < now.getTime()) return null
+  return entry.results
+}
+
+export function setCachedSearch(
+  state: PipelineState,
+  provider: SearchProviderId,
+  query: string,
+  results: SearchResult[],
+  now: Date,
+  maxEntries = 200,
+): PipelineState {
+  const cache = {
+    ...(state.search?.cache ?? {}),
+    [searchCacheKey(provider, query)]: { at: now.toISOString(), results },
+  }
+
+  // Keep the cache bounded: drop entries older than seven days, then keep the
+  // newest `maxEntries`.
+  const cutoff = now.getTime() - 7 * 24 * 60 * 60_000
+  const fresh = Object.entries(cache)
+    .filter(([, entry]) => {
+      const at = Date.parse(entry.at)
+      return !Number.isNaN(at) && at >= cutoff
+    })
+    .sort(([, a], [, b]) => Date.parse(b.at) - Date.parse(a.at))
+    .slice(0, maxEntries)
+
+  return {
+    ...state,
+    search: {
+      usage: state.search?.usage ?? {},
+      cache: Object.fromEntries(fresh),
+    },
+  }
 }

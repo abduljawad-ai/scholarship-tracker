@@ -4,7 +4,7 @@
 import { mkdirSync, renameSync, writeFileSync } from "node:fs"
 import path from "node:path"
 import { deriveCycleStatus } from "../../src/lib/cycle-status"
-import { parseProgram, type Cycle, type Program } from "../../src/lib/schema"
+import { parseProgram, type Cycle, type Program, type Trust } from "../../src/lib/schema"
 import type { ExtractedCycle, Extraction, SourceConfig } from "./types"
 
 export interface MergeOptions {
@@ -253,6 +253,99 @@ export function mergeExtraction(
         : program.guide,
     cycles,
     lastUpdated: options.now.toISOString(),
+  }
+}
+
+export interface NewProgramInput {
+  programId: string
+  title: string
+  provider: string
+  providerType: Program["providerType"]
+  country: string
+  officialUrl: string
+  extraction: Extraction
+  source: SourceConfig
+  trust: Trust
+  verifiedFields: Set<string>
+  guideVerified: boolean
+  today: string
+  now: Date
+}
+
+/**
+ * Build a new program from an official page the robot discovered itself.
+ * Fields the extraction cannot support stay empty or `unknown`; they are never
+ * guessed. The program is still valid, but its trust stamp will be provisional.
+ */
+export function createProgramFromExtraction(input: NewProgramInput): Program {
+  const options: MergeOptions = {
+    today: input.today,
+    now: input.now,
+    verifiedFields: input.verifiedFields,
+    guideVerified: input.guideVerified,
+  }
+
+  const used = new Set<string>()
+  const cycles: Cycle[] = input.extraction.cycles.map((extracted) => {
+    const base = cycleIdFromLabel(
+      extracted.label,
+      extracted.dates.deadline ?? extracted.dates.opens,
+    )
+    let cycleId = base
+    let suffix = 2
+    while (used.has(cycleId)) {
+      cycleId = `${base}-${suffix}`
+      suffix += 1
+    }
+    used.add(cycleId)
+    return createCycle(cycleId, extracted, input.source, input.extraction, options)
+  })
+
+  if (cycles.length === 0) {
+    throw new Error("Cannot create a program without at least one cycle")
+  }
+
+  const guide =
+    input.guideVerified && input.extraction.guide !== null
+      ? {
+          steps: [...input.extraction.guide.steps],
+          documents: [...input.extraction.guide.documents],
+          tips: [...input.extraction.guide.tips],
+          timeline: [...input.extraction.guide.timeline],
+        }
+      : { steps: [], documents: [], tips: [], timeline: [] }
+
+  return {
+    programId: input.programId,
+    title: input.title,
+    provider: input.provider,
+    providerType: input.providerType,
+    country: input.country,
+    officialUrl: input.officialUrl,
+    fundedLevels: [],
+    applicantStages: [],
+    fields: [],
+    eligibility: {
+      nationalities: [],
+      ageMax: null,
+      minDegree: null,
+      minMarks: null,
+      englishTest: null,
+      experienceYears: null,
+      other: [],
+    },
+    funding: {
+      type: "unknown",
+      tuitionCovered: false,
+      monthlyStipend: null,
+      currency: null,
+      otherBenefits: [],
+    },
+    guide,
+    cycles,
+    trust: input.trust,
+    firstSeen: input.now.toISOString(),
+    lastUpdated: input.now.toISOString(),
   }
 }
 

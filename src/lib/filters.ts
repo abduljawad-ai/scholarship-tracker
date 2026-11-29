@@ -1,6 +1,6 @@
 import type { FundingType } from "./constants"
 import { STUDY_LEVELS, type StudyLevel } from "./constants"
-import type { Program } from "./schema"
+import type { Program, Trust } from "./schema"
 import { isActive, nextCycle } from "./selectors"
 import { evaluateEligibility } from "./eligibility"
 
@@ -20,6 +20,8 @@ export interface ProgramIndexEntry {
   status: "active" | "archived"
   firstSeen: string
   likelyEligibleFor: StudyLevel[]
+  /** Deterministic trust stamp, when the robot assessed this program. */
+  trust: Trust | null
 }
 
 export interface FilterState {
@@ -45,6 +47,7 @@ const FUNDING_SCORE: Record<FundingType, number> = {
   stipend: 2,
   tuition: 1,
   partial: 0.5,
+  unknown: 0,
 }
 
 export function toIndexEntry(program: Program): ProgramIndexEntry {
@@ -99,6 +102,7 @@ export function toIndexEntry(program: Program): ProgramIndexEntry {
     status,
     firstSeen: program.firstSeen,
     likelyEligibleFor,
+    trust: program.trust ?? null,
   }
 }
 

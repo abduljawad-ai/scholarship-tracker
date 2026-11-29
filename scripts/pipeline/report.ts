@@ -27,6 +27,8 @@ export function renderSummary(report: RunReport): string {
     `- Paused: ${report.paused.length}`,
     `- Review needed: ${report.review.length}`,
     `- Candidates: ${report.candidates}`,
+    `- Leads: ${report.leads}`,
+    `- Promoted: ${report.promoted}`,
     `- Unhealthy sources: ${report.unhealthy.length}`,
   ]
 
@@ -34,6 +36,23 @@ export function renderSummary(report: RunReport): string {
     lines.push(
       `- Discovery: ${report.discovery.fetched} fetched, ${report.discovery.accepted} accepted (${report.discovery.stopReason})`,
     )
+    if (report.discovery.search) {
+      const search = report.discovery.search
+      lines.push(
+        `- Search: ${search.calls} calls, ${search.fetched} fetched, ${search.candidates} candidates (${search.stopReason})`,
+      )
+    }
+    if (report.discovery.routed && report.discovery.routed.length > 0) {
+      const counts = report.discovery.routed.reduce<Record<string, number>>((totals, item) => {
+        totals[item.destination] = (totals[item.destination] ?? 0) + 1
+        return totals
+      }, {})
+      lines.push(
+        `- Routed: ${Object.entries(counts)
+          .map(([destination, count]) => `${count} ${destination}`)
+          .join(", ")}`,
+      )
+    }
   }
 
   if (report.published.length > 0) {

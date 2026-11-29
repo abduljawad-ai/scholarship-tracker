@@ -5,6 +5,8 @@ export type AiTask = 'extract' | 'extract-long' | 'verify' | 'discover'
 
 export type ProviderId = 'gemini' | 'groq' | 'cloudflare' | 'openrouter'
 
+export type SearchProviderId = 'brave' | 'exa' | 'tavily'
+
 export type RunStatus = 'running' | 'paused' | 'complete' | 'failed'
 
 export type ItemState =
@@ -122,8 +124,53 @@ export interface ProviderSettings {
   keys?: ProviderKeyConfig[]
 }
 
+export interface SearchProviderSettings {
+  apiKey: string
+  keys: ProviderKeyConfig[]
+}
+
+export interface SearchBudgets {
+  maxQueriesPerRun: number
+  resultsPerQuery: number
+  maxFetchesPerRun: number
+  monthlyCalls: Record<SearchProviderId, number>
+  /** Minimum gap between two successful search-discovery passes. */
+  minIntervalMs: number
+  /** Gap before retrying a pass that ended with errors. */
+  retryBackoffMs: number
+}
+
+export interface SearchResult {
+  url: string
+  title: string
+  snippet: string
+  provider: SearchProviderId
+}
+
+export interface SearchKeyUsage {
+  callsByMonth: Record<string, number>
+  cooldownUntil: string | null
+  lastError: string | null
+}
+
+export interface SearchProviderUsage {
+  callsByMonth: Record<string, number>
+  keys: Record<string, SearchKeyUsage>
+}
+
+export interface SearchCacheEntry {
+  at: string
+  results: SearchResult[]
+}
+
+export interface SearchState {
+  usage: Record<string, SearchProviderUsage>
+  cache: Record<string, SearchCacheEntry>
+}
+
 export interface PipelineConfig {
   dataDir: string
+  leadsDir: string
   statePath: string
   registryPath: string
   candidatesPath: string
@@ -131,6 +178,10 @@ export interface PipelineConfig {
   reportsDir: string
   promptsDir: string
   providers: Partial<Record<ProviderId, ProviderSettings>>
+  search: {
+    providers: Partial<Record<SearchProviderId, SearchProviderSettings>>
+    budgets: SearchBudgets
+  }
   routing: Record<AiTask, ProviderId[]>
   dailyCallLimit: number
   maxAttempts: number
@@ -212,6 +263,10 @@ export interface DiscoveryState {
   seenUrls: Record<string, DiscoverySeenUrl>
   queries: DiscoveryQuery[]
   hostHealth: Record<string, DiscoveryHostHealth>
+  /** ISO timestamp of the last successful search-discovery pass. */
+  lastSearchAt?: string | null
+  /** ISO timestamp of the last attempt, successful or not. Drives failure backoff. */
+  lastSearchAttemptAt?: string | null
 }
 
 export interface PipelineState {
@@ -221,6 +276,7 @@ export interface PipelineState {
   sources: Record<string, SourceHealth>
   providers: Record<string, ProviderUsage>
   discovery: DiscoveryState
+  search?: SearchState
   lastSuccessfulRun: string | null
 }
 
@@ -235,11 +291,21 @@ export interface Candidate {
   evidence: EvidenceFact[]
   sourceId: string
   discoveredAt: string
-  status: 'pending-review'
+  status: 'pending-review' | 'published' | 'lead' | 'rejected'
   foundByQuery?: string | null
   discoveredVia?: DiscoveredVia
+  /** Set when the URL came from a paid search provider. */
+  searchProvider?: SearchProviderId
   firstSeenAt?: string
   discoveryScore?: number
+  /** Why the router chose this destination. Kept as the audit trail. */
+  routeReason?: string
+  programId?: string | null
+  leadId?: string | null
+  trust?: {
+    score: number
+    band: 'verified' | 'provisional' | 'third-party' | 'unverified'
+  }
 }
 
 export interface DiscoveryRunReport {
@@ -256,6 +322,24 @@ export interface DiscoveryRunReport {
   queries: string[]
   stopReason: string
   errors: string[]
+  search?: {
+    queries: string[]
+    calls: number
+    fetched: number
+    candidates: number
+    stopReason: string
+    skipped: string[]
+    errors: string[]
+  }
+  routed?: Array<{
+    candidateId: string
+    destination: "program" | "lead" | "reject" | "existing"
+    reason: string
+    programId?: string
+    leadId?: string
+  }>
+  /** Lead ids that were published as programs in this pass. */
+  promoted?: string[]
 }
 
 export interface RunReport {
@@ -274,6 +358,10 @@ export interface RunReport {
   /** Conditions that did not fail the run but weakened its result. */
   warnings: string[]
   candidates: number
+  /** Candidates routed to the unconfirmed shelf this run. */
+  leads: number
+  /** Leads that became programs this run. */
+  promoted: number
   checked: number
   sources: Record<string, { fetched: number; published: number; failed: number }>
   providers: Record<
@@ -299,5 +387,7 @@ export interface RunSummary {
   review: string[]
   warnings: string[]
   candidates: number
+  leads: number
+  promoted: number
   checked: number
 }

@@ -12,6 +12,7 @@ import {
   parseCandidates,
   parseDiscoveryResponse,
   parseGapResponse,
+  pruneCandidates,
   runDiscovery,
   saveCandidates,
   scoreFrontier,
@@ -278,6 +279,29 @@ function candidate(overrides: Partial<Candidate> = {}): Candidate {
     ...overrides,
   }
 }
+
+test('pruneCandidates keeps pending items and ages out settled ones', () => {
+  const now = new Date('2026-11-29T08:00:00.000Z')
+  const fresh = '2026-11-20T00:00:00.000Z'
+  const stale = '2026-06-01T00:00:00.000Z'
+
+  const kept = pruneCandidates(
+    [
+      candidate({ candidateId: 'pending-old', status: 'pending-review', discoveredAt: stale }),
+      candidate({ candidateId: 'published-fresh', status: 'published', discoveredAt: fresh }),
+      candidate({ candidateId: 'published-old', status: 'published', discoveredAt: stale }),
+      candidate({ candidateId: 'rejected-old', status: 'rejected', discoveredAt: stale }),
+      candidate({ candidateId: 'lead-fresh', status: 'lead', discoveredAt: fresh }),
+    ],
+    now,
+  )
+
+  expect(kept.map((item) => item.candidateId)).toEqual([
+    'pending-old',
+    'published-fresh',
+    'lead-fresh',
+  ])
+})
 
 test('normalizeUrl drops fragments, default ports, and trailing slashes', () => {
   expect(normalizeUrl('https://Example.org:443/a/#section')).toBe('https://example.org/a')

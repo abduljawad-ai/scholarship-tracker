@@ -222,10 +222,13 @@ publish data.
 ### One-time setup (owner)
 
 1. Add the provider secrets you have: **Settings → Secrets and variables →
-   Actions → New repository secret**. Names: `GEMINI_API_KEY`, `GROQ_API_KEY`,
-   and optionally `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`,
-   `CLOUDFLARE_MODEL`, `OPENROUTER_API_KEY`, `OPENROUTER_MODEL`. See
-   `.env.example`. With no secrets the run exits 0 and changes nothing.
+   Actions → New repository secret**. Names: `GEMINI_API_KEY` (or
+   `GEMINI_API_KEYS` / `GEMINI_API_KEY_1..N`), `GROQ_API_KEY` (or the same pool
+   forms), `BRAVE_API_KEY`, `EXA_API_KEYS`, `TAVILY_API_KEY`, and optionally
+   `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_MODEL`,
+   `OPENROUTER_API_KEY`, `OPENROUTER_MODEL`. See `.env.example`. With no AI
+   secrets the run exits 0 and changes nothing; with no search keys the search
+   pass is skipped and the registry still runs.
 2. Set **Settings → Actions → General → Workflow permissions → Read and write**.
    The workflow requests `contents: write`; a repository or organization policy
    that caps workflow permissions at read-only will still block the data commit.
@@ -350,23 +353,79 @@ extract sources, so a provider outage never blocks the free hash checks.
 
 Never hand-edit files in `src/data/`; the robot owns them.
 
-### Discovery queue
+### Discovery and auto-publish
 
-New scholarships are never published automatically. Discovery writes
-`pipeline/candidates.json` with `status: "pending-review"`. A human reviews
-each candidate, adds it to `pipeline/sources.json` and `src/data/programs/`,
-and only then does it appear on the site.
+New scholarships are discovered from the registry, sitemaps, feeds, and a
+bounded web search, then routed automatically. There is no human approval step;
+the trust rules decide the destination.
 
-Discovery runs after the checks, with hard budgets: 3 rounds, 6 queries per
-round, 40 page fetches, 10 accepted candidates per run, and a 35-minute soft
-stop. It only writes `pipeline/candidates.json` and `pipeline/state.json`; it
-never touches `src/data/programs/`.
+| Destination | When | Where it goes |
+| --- | --- | --- |
+| Program | Official host, every core fact has a quote, a second provider confirms it, score ≥ 80 | `src/data/programs/`, published |
+| Provisional program | Official host, score 60–79, or one detail unconfirmed | `src/data/programs/`, published as provisional |
+| Lead | Reputable third party or publication, score 35–59 | `src/data/leads/`, the Unconfirmed shelf |
+| Rejected | Aggregator, unknown or social host, or score < 35 | `pipeline/candidates.json` audit trail only |
 
-To run maintenance without discovery (for example after editing a source):
+A provisional program may have an empty `fundedLevels`, `applicantStages`, or
+`funding.type: "unknown"`. The UI renders those as “Not confirmed”; the pipeline
+never invents the missing value.
+
+`pipeline/candidates.json` is now an audit trail, not a review gate. It records
+what was seen, where it was routed, and why. Keep it in the data commit.
+Pending entries are never pruned (the merge cap bounds them); published, lead,
+and rejected entries age out after 90 days so the file stays readable.
+
+A lead that is later confirmed on the same official URL is marked `promoted`
+with a `promotedTo` program id. It stays on disk for audit but leaves the
+Unconfirmed shelf, so one scholarship is never listed twice.
+
+#### Search discovery
+
+Search is a discovery surface, never a fact source. Official hosts are fetched
+and classified; aggregators are followed to the official page they link to but
+are never quoted; recognised bodies and publications become pointer leads with
+no deadline and no Apply button.
+
+Budgets live in `scripts/pipeline/config.ts` and are deliberately small:
+
+- 12 queries per run, 10 results per query, 20 page fetches per run
+- 900 Brave calls, 300 Exa calls, 300 Tavily calls per month
+- A 20-hour minimum interval between successful search passes, so the
+  ten-segment workflow cannot spend a month of credit in one day
+- A 2-hour backoff after a pass that ended with errors, so one bad provider
+  neither silences search for a day nor burns the month's credit
+
+The state records `lastSearchAt` (last clean pass) and `lastSearchAttemptAt`
+(last attempt, clean or not). Only a clean pass earns the 20-hour interval.
+
+A manual run can bypass the interval with `--force-search`. Use it sparingly.
+
+Leads live in `src/data/leads/`, are `noindex`, and are excluded from the
+sitemap, site search, archive, and tracker. They carry a title, provider,
+country, where they were found, and the trust breakdown. They never carry a
+deadline, an Apply button, or a verified claim.
+
+To run maintenance without discovery or search:
 
 ```bash
 npm run pipeline -- --no-discovery
 ```
+
+Routing still runs: pending candidates from an earlier run are drained even
+when discovery is switched off. Only the discovery and search surfaces are
+skipped.
+
+### Trust score
+
+Every routed item gets a deterministic score from 0 to 100, stored with its
+factors. The factors are source authority (30), evidence quality (20),
+independent verification (20), corroboration (10), freshness (5), completeness
+(5), and source history (10), with penalties for conflicts and scam signals.
+Gates cap the band; a high score never lifts a fact above its evidence.
+
+The listing card and detail page show the stamp and, on the detail page, the
+factor breakdown. Keep the explanation visible: the score exists to be checked,
+not to be taken on faith.
 
 ### Groq multi-key pool rotation
 

@@ -8,7 +8,13 @@ No fact is published without an official source. No UI is written without a brie
 
 ## 1. Trust rules (non-negotiable)
 
-- Every published fact needs a quote from an official page or PDF. Aggregators are discovery only.
+- Every published **program** fact needs a quote from an official page or PDF. Aggregators are discovery only.
+- Auto-publish is governed by the deterministic trust score: official host + every core fact quoted + a second provider confirming + score ≥ 80 → published as `verified`; official host but score 60–79 or one detail unconfirmed → published as `provisional`; reputable third party 35–59 → a lead; aggregator, unknown host, or < 35 → rejected. There is no human approval step.
+- A provisional program may have empty `fundedLevels` / `applicantStages` and `funding.type: "unknown"`. Render "Not confirmed"; never invent the missing value.
+- Leads are pointers, not facts. A lead may name the title, provider, country, where it was
+  found, and its trust breakdown, but it never carries a deadline, an Apply button, or a claim
+  presented as verified. Leads live in `src/data/leads/`, are `noindex`, and are excluded from
+  the sitemap, site search, archive, and tracker.
 - Label each fact `verified`, `provisional`, or `unverified`.
 - Never render an unverified or provisional deadline as a date. Show "not confirmed".
 - Show Apply only for a verified, open or upcoming cycle with a real apply URL.
@@ -83,7 +89,7 @@ Never present unreviewed UI as done. First drafts are never done.
 - [ ] All four viewports clean; standalone targets at least 44×44px.
 - [ ] All states implemented; AA contrast verified.
 - [ ] Screenshots attached; rubric at least 90 with zero automatic fails.
-- [ ] Trust rules hold: every fact has a source; unverified deadlines are not dates.
+- [ ] Trust rules hold: every program fact has a source; leads stay pointers; unverified deadlines are not dates.
 
 ## 10. Data rules
 

@@ -11,18 +11,41 @@ const { entry, officialUrl } = Astro.props
 const verifiedDeadline = entry.deadlineVerified && entry.nextDeadline !== null
 const deadlineMissing = entry.nextDeadline === null
 const archived = entry.status === 'archived'
+const trust = entry.trust
+
+const bandLabel = trust
+  ? {
+      verified: 'Verified',
+      provisional: 'Provisional',
+      'third-party': 'Reported elsewhere',
+      unverified: 'Unconfirmed',
+    }[trust.band]
+  : null
+
+const bandNote = trust
+  ? {
+      verified: 'Official page and a second check agree.',
+      provisional: 'Official page; one detail is still unconfirmed.',
+      'third-party': 'Reported elsewhere; not a published fact.',
+      unverified: 'Unconfirmed; check the official page.',
+    }[trust.band]
+  : null
+
+const stampText = archived ? 'Archived' : (bandLabel ?? (verifiedDeadline ? 'Verified' : 'Provisional'))
 const stampClass = archived
   ? 'stamp stamp--closed'
-  : verifiedDeadline
+  : trust?.band === 'verified' || (!trust && verifiedDeadline)
     ? 'stamp stamp--verified'
     : 'stamp stamp--check'
-const stampText = archived ? 'Archived' : verifiedDeadline ? 'Verified' : 'Provisional'
 ---
 
 <article class="register-row" data-program-id={entry.programId} data-testid="listing-card">
   <div class="register-row__inner" data-testid={`card-${entry.programId}`}>
     <div class="register-row__stamp">
       <span class={stampClass}>{stampText}</span>
+      {trust && !archived && (
+        <span class="register-row__trust">Trust {trust.score}/100</span>
+      )}
     </div>
 
     <div class="register-row__body">
@@ -32,9 +55,13 @@ const stampText = archived ? 'Archived' : verifiedDeadline ? 'Verified' : 'Provi
       <p class="register-row__provider">{entry.provider}</p>
 
       <ul class="register-row__tags" aria-label="Scholarship details">
-        {entry.fundedLevels.map((level) => (
-          <li class="badge">{studyLevelLabel(level)}</li>
-        ))}
+        {entry.fundedLevels.length > 0 ? (
+          entry.fundedLevels.map((level) => (
+            <li class="badge">{studyLevelLabel(level)}</li>
+          ))
+        ) : (
+          <li class="badge">Levels not confirmed</li>
+        )}
         {entry.fundingVerified ? (
           <li class="badge badge--funding">{fundingLabel(entry.fundingType)}</li>
         ) : (
@@ -55,6 +82,10 @@ const stampText = archived ? 'Archived' : verifiedDeadline ? 'Verified' : 'Provi
           <span class="badge badge--closed" data-testid="closed-badge">Closed</span>
         )}
       </p>
+
+      {trust && !archived && bandNote && (
+        <p class="register-row__trust-note">{bandNote}</p>
+      )}
 
       {archived && officialUrl && (
         <a class="register-row__official" href={officialUrl} rel="noopener noreferrer">

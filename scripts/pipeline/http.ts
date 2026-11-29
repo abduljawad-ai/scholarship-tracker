@@ -122,37 +122,17 @@ export interface JsonPostOptions {
   fetchImpl?: FetchLike
 }
 
-export async function postJson(
-  url: string,
-  body: unknown,
-  options: JsonPostOptions,
-): Promise<unknown> {
-  const { headers = {}, signal, fetchImpl = fetch } = options
+export interface JsonGetOptions {
+  headers?: Record<string, string>
+  signal: AbortSignal
+  fetchImpl?: FetchLike
+}
 
-  const response = await fetchImpl(url, {
-    method: "POST",
-    headers: { "content-type": "application/json", ...headers },
-    body: JSON.stringify(body),
-    signal,
-  })
-
-  const raw = await response.text()
-  let parsed: unknown = null
-  if (raw) {
-    try {
-      parsed = JSON.parse(raw)
-    } catch {
-      parsed = null
-    }
-  }
-
-  if (response.ok) {
-    if (parsed === null) {
-      throw new ProviderRequestError(`Invalid JSON response from ${url}`, response.status)
-    }
-    return parsed
-  }
-
+function throwForResponse(
+  response: Response,
+  parsed: unknown,
+  raw: string,
+): never {
   const message = extractErrorMessage(parsed) ?? (raw.slice(0, 300) || `HTTP ${response.status}`)
 
   if (response.status === 401 || response.status === 403) {
@@ -167,4 +147,64 @@ export async function postJson(
     throw new ProviderQuotaError(message, retryWait)
   }
   throw new ProviderRequestError(message, response.status)
+}
+
+async function readJson(response: Response): Promise<{ parsed: unknown; raw: string }> {
+  const raw = await response.text()
+  let parsed: unknown = null
+  if (raw) {
+    try {
+      parsed = JSON.parse(raw)
+    } catch {
+      parsed = null
+    }
+  }
+  return { parsed, raw }
+}
+
+export async function postJson(
+  url: string,
+  body: unknown,
+  options: JsonPostOptions,
+): Promise<unknown> {
+  const { headers = {}, signal, fetchImpl = fetch } = options
+
+  const response = await fetchImpl(url, {
+    method: "POST",
+    headers: { "content-type": "application/json", ...headers },
+    body: JSON.stringify(body),
+    signal,
+  })
+
+  const { parsed, raw } = await readJson(response)
+
+  if (response.ok) {
+    if (parsed === null) {
+      throw new ProviderRequestError(`Invalid JSON response from ${url}`, response.status)
+    }
+    return parsed
+  }
+
+  throwForResponse(response, parsed, raw)
+}
+
+export async function getJson(url: string, options: JsonGetOptions): Promise<unknown> {
+  const { headers = {}, signal, fetchImpl = fetch } = options
+
+  const response = await fetchImpl(url, {
+    method: "GET",
+    headers: { accept: "application/json", ...headers },
+    signal,
+  })
+
+  const { parsed, raw } = await readJson(response)
+
+  if (response.ok) {
+    if (parsed === null) {
+      throw new ProviderRequestError(`Invalid JSON response from ${url}`, response.status)
+    }
+    return parsed
+  }
+
+  throwForResponse(response, parsed, raw)
 }
