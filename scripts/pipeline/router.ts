@@ -12,6 +12,7 @@ import {
   coolKeyGroup,
   keyReady,
   recordProviderCall,
+  recordProviderTokens,
   setProviderCooldown,
   syncKeyFingerprints,
   type StateStore,
@@ -22,6 +23,7 @@ import type {
   PipelineConfig,
   Provider,
   ProviderId,
+  ProviderResult,
   Router,
 } from "./types"
 
@@ -134,11 +136,11 @@ export function createRouter(deps: RouterDeps): Router {
 
             let singleKeyRetries = 0
             let succeeded = false
-            let singleKeyText = ""
+            let singleKeyResult: ProviderResult = { text: "" }
 
             while (!succeeded) {
               try {
-                singleKeyText = await keyInst.provider.complete(
+                singleKeyResult = await keyInst.provider.complete(
                   request,
                   AbortSignal.timeout(config.requestTimeoutMs),
                 )
@@ -180,14 +182,18 @@ export function createRouter(deps: RouterDeps): Router {
             }
 
             if (succeeded) {
-              store.set(
-                recordProviderCall(store.get(), id, todayInPakistan(currentTime()), keyInst.label),
-              )
+              const callDay = todayInPakistan(currentTime())
+              let next = recordProviderCall(store.get(), id, callDay, keyInst.label)
+              if (singleKeyResult.usage) {
+                next = recordProviderTokens(next, id, callDay, keyInst.label, singleKeyResult.usage)
+              }
+              store.set(next)
               return {
-                text: singleKeyText,
+                text: singleKeyResult.text,
                 providerId: id,
                 model: keyInst.provider.model,
                 keyLabel: keyInst.label,
+                usage: singleKeyResult.usage,
               }
             }
             break
@@ -214,21 +220,25 @@ export function createRouter(deps: RouterDeps): Router {
             }
 
             try {
-              const text = await keyInst.provider.complete(
+              const result = await keyInst.provider.complete(
                 request,
                 AbortSignal.timeout(config.requestTimeoutMs),
               )
 
               rotationIndex[id] = (idx + 1) % pool.length
 
-              store.set(
-                recordProviderCall(store.get(), id, todayInPakistan(date), keyInst.label),
-              )
+              const callDay = todayInPakistan(date)
+              let next = recordProviderCall(store.get(), id, callDay, keyInst.label)
+              if (result.usage) {
+                next = recordProviderTokens(next, id, callDay, keyInst.label, result.usage)
+              }
+              store.set(next)
               return {
-                text,
+                text: result.text,
                 providerId: id,
                 model: keyInst.provider.model,
                 keyLabel: keyInst.label,
+                usage: result.usage,
               }
             } catch (err) {
               lastError = err instanceof Error ? err : new Error(String(err))

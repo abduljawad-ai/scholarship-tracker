@@ -19,6 +19,7 @@ import type {
   SearchProviderUsage,
   SearchResult,
   SearchState,
+  TokenUsage,
 } from "./types"
 import { keyFingerprint } from "./key-pool"
 import type { FailureClassification } from "./failure"
@@ -78,6 +79,8 @@ const SourceHealthSchema = z
 const KeyUsageSchema = z
   .object({
     callsByDay: z.record(z.string(), z.number().int().min(0)),
+    // Optional so state written before token accounting still loads.
+    tokensByDay: z.record(z.string(), z.number().int().min(0)).optional(),
     cooldownUntil: z.string().nullable(),
     lastError: z.string().nullable(),
     // Optional so state written before key health tracking still loads.
@@ -94,6 +97,7 @@ const KeyUsageSchema = z
 const ProviderUsageSchema = z
   .object({
     callsByDay: z.record(z.string(), z.number().int().min(0)),
+    tokensByDay: z.record(z.string(), z.number().int().min(0)).optional(),
     cooldownUntil: z.string().nullable(),
     lastError: z.string().nullable(),
     keys: z.record(z.string(), KeyUsageSchema).optional(),
@@ -388,6 +392,52 @@ export function recordProviderCall(
         callsByDay: {
           ...usage.callsByDay,
           [day]: (usage.callsByDay[day] ?? 0) + 1,
+        },
+        ...(keys ? { keys } : {}),
+      },
+    },
+  }
+}
+
+export function recordProviderTokens(
+  state: PipelineState,
+  providerId: ProviderId,
+  day: string,
+  keyLabel: string | undefined,
+  usage: TokenUsage,
+): PipelineState {
+  const total = usage.inputTokens + usage.outputTokens
+  if (total <= 0) return state
+
+  const current = providerUsage(state, providerId)
+  let keys = current.keys
+  if (keyLabel) {
+    const keyData = keys?.[keyLabel] ?? {
+      callsByDay: {},
+      cooldownUntil: null,
+      lastError: null,
+    }
+    keys = {
+      ...keys,
+      [keyLabel]: {
+        ...keyData,
+        tokensByDay: {
+          ...keyData.tokensByDay,
+          [day]: (keyData.tokensByDay?.[day] ?? 0) + total,
+        },
+      },
+    }
+  }
+
+  return {
+    ...state,
+    providers: {
+      ...state.providers,
+      [providerId]: {
+        ...current,
+        tokensByDay: {
+          ...current.tokensByDay,
+          [day]: (current.tokensByDay?.[day] ?? 0) + total,
         },
         ...(keys ? { keys } : {}),
       },
@@ -931,11 +981,16 @@ export function pruneState(
   for (const [id, usage] of Object.entries(state.providers)) {
     const keys: Record<string, KeyUsage> = {}
     for (const [label, key] of Object.entries(usage.keys ?? {})) {
-      keys[label] = { ...key, callsByDay: pruneCalls(key.callsByDay, callCutoffDay) }
+      keys[label] = {
+        ...key,
+        callsByDay: pruneCalls(key.callsByDay, callCutoffDay),
+        ...(key.tokensByDay ? { tokensByDay: pruneCalls(key.tokensByDay, callCutoffDay) } : {}),
+      }
     }
     providers[id] = {
       ...usage,
       callsByDay: pruneCalls(usage.callsByDay, callCutoffDay),
+      ...(usage.tokensByDay ? { tokensByDay: pruneCalls(usage.tokensByDay, callCutoffDay) } : {}),
       ...(usage.keys ? { keys } : {}),
     }
   }

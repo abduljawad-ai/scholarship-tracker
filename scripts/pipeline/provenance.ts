@@ -80,7 +80,7 @@ export function linkAppearsInPage(
   page: Pick<PageSnapshot, "text" | "html" | "finalUrl">,
 ): boolean {
   const target = normalizeUrlKey(url)
-  for (const href of extractLinks(page.html, page.finalUrl)) {
+  for (const href of extractLinks(page.html ?? "", page.finalUrl)) {
     if (normalizeUrlKey(href) === target) return true
   }
   return page.text.includes(url)

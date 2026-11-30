@@ -1,7 +1,17 @@
 // Gemini: generateContent with a JSON response MIME type. Free tier is used
 // for long pages and second-model verification.
 import { ProviderRequestError, postJson, type FetchLike } from "../http"
-import type { AiRequest, Provider, ProviderSettings } from "../types"
+import type { AiRequest, Provider, ProviderResult, ProviderSettings, TokenUsage } from "../types"
+
+function usageOf(body: unknown): TokenUsage | undefined {
+  const metadata = (body as { usageMetadata?: { promptTokenCount?: unknown; candidatesTokenCount?: unknown } })
+    .usageMetadata
+  if (!metadata) return undefined
+  const inputTokens = Number(metadata.promptTokenCount ?? 0)
+  const outputTokens = Number(metadata.candidatesTokenCount ?? 0)
+  if (!Number.isFinite(inputTokens) || !Number.isFinite(outputTokens)) return undefined
+  return { inputTokens, outputTokens }
+}
 
 export function createGeminiProvider(
   settings: ProviderSettings,
@@ -10,7 +20,7 @@ export function createGeminiProvider(
   return {
     id: "gemini",
     model: settings.model,
-    async complete(request: AiRequest, signal: AbortSignal): Promise<string> {
+    async complete(request: AiRequest, signal: AbortSignal): Promise<ProviderResult> {
       const url = `https://generativelanguage.googleapis.com/v1beta/models/${settings.model}:generateContent`
 
       // A vision request attaches the image as an inline data part alongside
@@ -40,7 +50,7 @@ export function createGeminiProvider(
       if (typeof text !== "string" || text.length === 0) {
         throw new ProviderRequestError("Gemini returned no candidate text")
       }
-      return text
+      return { text, usage: usageOf(body) }
     },
   }
 }

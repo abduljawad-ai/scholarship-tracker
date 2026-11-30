@@ -1,7 +1,16 @@
 // OpenRouter: optional overflow provider. Attribution headers are required by
 // their terms. No response_format here, because free models vary in support.
 import { ProviderRequestError, postJson, type FetchLike } from "../http"
-import type { AiRequest, Provider, ProviderSettings } from "../types"
+import type { AiRequest, Provider, ProviderResult, ProviderSettings, TokenUsage } from "../types"
+
+function usageOf(body: unknown): TokenUsage | undefined {
+  const usage = (body as { usage?: { prompt_tokens?: unknown; completion_tokens?: unknown } }).usage
+  if (!usage) return undefined
+  const inputTokens = Number(usage.prompt_tokens ?? 0)
+  const outputTokens = Number(usage.completion_tokens ?? 0)
+  if (!Number.isFinite(inputTokens) || !Number.isFinite(outputTokens)) return undefined
+  return { inputTokens, outputTokens }
+}
 
 const REFERER = "https://scholarships-pk.pages.dev"
 const TITLE = "Scholarship Tracker"
@@ -13,7 +22,7 @@ export function createOpenRouterProvider(
   return {
     id: "openrouter",
     model: settings.model,
-    async complete(request: AiRequest, signal: AbortSignal): Promise<string> {
+    async complete(request: AiRequest, signal: AbortSignal): Promise<ProviderResult> {
       const body = (await postJson(
         "https://openrouter.ai/api/v1/chat/completions",
         {
@@ -40,7 +49,7 @@ export function createOpenRouterProvider(
       if (typeof content !== "string" || content.length === 0) {
         throw new ProviderRequestError("OpenRouter returned no message content")
       }
-      return content
+      return { text: content, usage: usageOf(body) }
     },
   }
 }

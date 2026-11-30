@@ -13,6 +13,7 @@ import {
   providerReady,
   pruneState,
   recordProviderCall,
+  recordProviderTokens,
   saveState,
   setKeyCooldown,
   setKeyDisabled,
@@ -257,6 +258,24 @@ test('pruning keeps today and drops old call history', () => {
   expect(pruned.providers.groq?.callsByDay['2026-01-01']).toBeUndefined()
   expect(pruned.providers.groq?.callsByDay['2026-11-27']).toBe(2)
   expect(pruned.providers.groq?.keys?.['groq:1']?.callsByDay['2026-11-27']).toBe(1)
+})
+
+test('pruning keeps today and drops old token history', () => {
+  let state = emptyState()
+  state = recordProviderTokens(state, 'groq', '2026-01-01', 'groq:1', {
+    inputTokens: 100,
+    outputTokens: 50,
+  })
+  state = recordProviderTokens(state, 'groq', '2026-11-27', 'groq:1', {
+    inputTokens: 10,
+    outputTokens: 5,
+  })
+
+  const pruned = pruneState(state, new Date('2026-11-27T06:00:00.000Z'))
+
+  expect(pruned.providers.groq?.tokensByDay?.['2026-01-01']).toBeUndefined()
+  expect(pruned.providers.groq?.tokensByDay?.['2026-11-27']).toBe(15)
+  expect(pruned.providers.groq?.keys?.['groq:1']?.tokensByDay?.['2026-11-27']).toBe(15)
 })
 
 test('pruning keeps recent discovery state and caps old queries', () => {

@@ -109,11 +109,22 @@ export interface AiRequest {
   image?: { mimeType: string; data: string }
 }
 
+export interface TokenUsage {
+  inputTokens: number
+  outputTokens: number
+}
+
+export interface ProviderResult {
+  text: string
+  usage?: TokenUsage
+}
+
 export interface AiResponse {
   text: string
   providerId: ProviderId
   model: string
   keyLabel?: string
+  usage?: TokenUsage
 }
 
 export interface Router {
@@ -124,7 +135,7 @@ export interface Router {
 export interface Provider {
   id: ProviderId
   model: string
-  complete(request: AiRequest, signal: AbortSignal): Promise<string>
+  complete(request: AiRequest, signal: AbortSignal): Promise<ProviderResult>
 }
 
 export interface ProviderKeyConfig {
@@ -269,6 +280,7 @@ export type KeyFailureKind = 'quota' | 'auth-transient' | 'auth-permanent' | 're
 
 export interface KeyUsage {
   callsByDay: Record<string, number>
+  tokensByDay?: Record<string, number>
   cooldownUntil: string | null
   lastError: string | null
   fingerprint?: string | null
@@ -279,6 +291,7 @@ export interface KeyUsage {
 
 export interface ProviderUsage {
   callsByDay: Record<string, number>
+  tokensByDay?: Record<string, number>
   cooldownUntil: string | null
   lastError: string | null
   keys?: Record<string, KeyUsage>

@@ -46,7 +46,7 @@ test('Groq posts JSON mode and parses the first choice', async () => {
     { apiKey: 'groq-key', model: 'openai/gpt-oss-120b' },
     fetchImpl,
   )
-  const text = await provider.complete(REQUEST, SIGNAL)
+  const { text } = await provider.complete(REQUEST, SIGNAL)
 
   expect(text).toBe('{"pageKind":"program"}')
   expect(provider.model).toBe('openai/gpt-oss-120b')
@@ -71,7 +71,7 @@ test('Gemini posts to the model endpoint with a JSON response type', async () =>
     { apiKey: 'gemini-key', model: 'gemini-3.8-flash' },
     fetchImpl,
   )
-  const text = await provider.complete(REQUEST, SIGNAL)
+  const { text } = await provider.complete(REQUEST, SIGNAL)
 
   expect(text).toBe('{"ok":true}')
 
@@ -96,7 +96,7 @@ test('Cloudflare posts to the account AI endpoint and parses result.response', a
     },
     fetchImpl,
   )
-  const text = await provider.complete(REQUEST, SIGNAL)
+  const { text } = await provider.complete(REQUEST, SIGNAL)
 
   expect(text).toBe('{"ok":1}')
 
@@ -117,7 +117,7 @@ test('OpenRouter posts with its required attribution headers', async () => {
     { apiKey: 'or-key', model: 'meta-llama/llama-3.3-70b-instruct:free' },
     fetchImpl,
   )
-  const text = await provider.complete(REQUEST, SIGNAL)
+  const { text } = await provider.complete(REQUEST, SIGNAL)
 
   expect(text).toBe('{"ok":2}')
 
