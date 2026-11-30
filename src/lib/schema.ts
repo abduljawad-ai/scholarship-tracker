@@ -71,6 +71,21 @@ export const DetailBlockSchema = z.discriminatedUnion("type", [
 
 export type DetailBlock = z.infer<typeof DetailBlockSchema>
 
+/**
+ * A page-level provenance record. Every published program lists the pages it
+ * was researched from; the listing shows them behind one disclosure. There is
+ * deliberately no per-fact URL and no trust score.
+ */
+export const ProgramSourceSchema = z
+  .object({
+    url: HttpsUrl,
+    title: z.string().min(1).nullable(),
+    lastVerified: DateStr,
+  })
+  .strict()
+
+export type ProgramSource = z.infer<typeof ProgramSourceSchema>
+
 export const CycleSchema = z
   .object({
     cycleId: z.string().min(1),
@@ -164,6 +179,8 @@ export const ProgramSchema = z
       })
       .strict(),
     cycles: z.array(CycleSchema).min(1),
+    /** Task 1 keeps this optional; Task 3 makes it required. */
+    sources: z.array(ProgramSourceSchema).optional(),
     trust: TrustSchema.optional(),
     details: z.array(DetailBlockSchema).optional(),
     firstSeen: IsoDateTime,
