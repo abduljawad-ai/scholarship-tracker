@@ -13,6 +13,7 @@
     "design:shots": "playwright test tests/e2e/design-review.spec.ts",
     "typecheck": "astro check",
     "pipeline": "tsx scripts/pipeline/main.ts",
+    "pipeline:full": "bash scripts/run-pipeline-full.sh",
     "keys": "tsx --env-file=.env scripts/pipeline/keys.ts",
     "eval": "tsx scripts/pipeline/eval.ts"
   },
