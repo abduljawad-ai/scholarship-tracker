@@ -1,0 +1,171 @@
+import type { FailureClassification } from "../failure"
+import type { HostClass } from "../provenance"
+import type { FetchLike } from "../http"
+import type { StateStore } from "../state"
+import type { RateLimitScheduler } from "../scheduler"
+import type { Program } from "../../../src/lib/schema"
+import type {
+  AiRequest,
+  AiResponse,
+  KeyLease,
+  PipelineConfig,
+  ProviderId,
+  TokenUsage,
+} from "../types"
+
+export type { HostClass }
+
+export interface ResearchSeed {
+  seedId: string
+  programId: string | null
+  title: string
+  provider: string
+  country: string | null
+  officialUrl: string
+  officialHosts: string[]
+  sourceId?: string
+}
+
+export interface SourceNote {
+  url: string
+  title: string | null
+  parentUrl: string | null
+  class: HostClass
+}
+
+export interface SupportFact {
+  field: string
+  value: unknown
+  sourceUrl: string
+  quote: string
+}
+
+export interface ProgramDraft {
+  title: string
+  provider: string
+  providerType: "gov" | "university" | "foundation" | "org"
+  country: string
+  fundedLevels: string[]
+  applicantStages: string[]
+  fields: string[]
+  eligibility: {
+    nationalities: string[]
+    ageMax: number | null
+    minDegree: string | null
+    minMarks: string | null
+    englishTest: string | null
+    experienceYears: number | null
+    other: string[]
+  }
+  funding: {
+    type: "fully-funded" | "partial" | "stipend" | "tuition-only" | "unknown"
+    tuitionCovered: boolean
+    monthlyStipend: number | null
+    currency: string | null
+    otherBenefits: string[]
+  }
+  guide: { steps: string[]; documents: string[]; tips: string[]; timeline: string[] }
+  cycles: Array<{
+    label: string | null
+    status: "open" | "upcoming" | "closed" | null
+    dates: { opens: string | null; deadline: string | null; resultsDate: string | null; studyStart: string | null }
+    apply: { url: string | null; portalName: string | null; fee: string | null }
+  }>
+  details?: unknown[]
+  sources: Array<{ url: string; title: string | null; lastVerified: string }>
+}
+
+export interface Observation {
+  url: string
+  finalUrl: string
+  status: number
+  title: string | null
+  text: string
+  truncated: boolean
+}
+
+export interface SearchObservation {
+  query: string
+  url: string
+  title: string
+  snippet: string
+  provider: string
+  allowed: boolean
+  fetchable: boolean
+}
+
+export type AgentAction =
+  | { action: "fetch"; url: string; from: string; focus?: string }
+  | { action: "search"; query: string }
+  | { action: "finish" }
+
+export interface AgentTurnResponse {
+  notes: string
+  next: AgentAction
+  draft?: ProgramDraft
+  support?: SupportFact[]
+  sectionSources?: Record<string, string[]>
+}
+
+export interface AgentBudget {
+  turns: number
+  fetches: number
+  searches: number
+  images: number
+  inputTokens: number
+  outputTokens: number
+}
+
+export interface SessionCheckpoint {
+  seedId: string
+  notes: string
+  turns: number
+  fetches: number
+  searches: number
+  sources: SourceNote[]
+  updatedAt: string
+}
+
+export interface ResearchResult {
+  status: "finished" | "budget" | "failed"
+  notes: string
+  sources: SourceNote[]
+  draft: ProgramDraft | null
+  support: SupportFact[]
+  sectionSources: Record<string, string[]>
+  turns: number
+  fetches: number
+  searches: number
+  inputTokens: number
+  outputTokens: number
+  warnings: string[]
+  error: string | null
+}
+
+export interface ResearchSessionDeps {
+  config: PipelineConfig
+  store: StateStore
+  scheduler: RateLimitScheduler
+  fetchImpl: FetchLike
+  seed: ResearchSeed
+  existing: Program | null
+  budget: AgentBudget
+  checkpoint?: SessionCheckpoint
+  /** Test hook: one model turn through the session's leased key. */
+  complete?: (request: AiRequest, lease: KeyLease) => Promise<AiResponse>
+  fetchPage?: (url: string, from: string, focus?: string) => Promise<Observation>
+  search?: (query: string) => Promise<SearchObservation[]>
+}
+
+export type ResearchComplete = (
+  request: AiRequest,
+  lease: KeyLease,
+) => Promise<AiResponse>
+
+export type ResearchFailure = {
+  failed?: boolean
+  failure?: FailureClassification
+  usage?: TokenUsage
+}
+
+export type ResearchProviderId = ProviderId
