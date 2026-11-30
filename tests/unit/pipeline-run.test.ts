@@ -251,16 +251,6 @@ function fakeRouter(
         title: url === discoveryPageUrl ? 'Example Scholarship 2027' : null,
         provider: url === discoveryPageUrl ? 'Example Provider' : null,
         country: url === discoveryPageUrl ? 'Pakistan' : null,
-        deadline: url === discoveryPageUrl ? DEADLINE : null,
-        applyUrl: url === discoveryPageUrl ? APPLY_URL : null,
-        evidence:
-          url === discoveryPageUrl
-            ? [
-                { field: 'title', quote: 'Example Scholarship 2027', sourceUrl: url },
-                { field: 'deadline', quote: 'close on 1 December 2027', sourceUrl: url },
-                { field: 'applyUrl', quote: 'Apply at https://example.org/apply/', sourceUrl: url },
-              ]
-            : [],
       }))
 
       return {
@@ -827,7 +817,7 @@ test('discovery queues a candidate without touching published programs', async (
   // example-program file must stay untouched.
   expect(result.report.discovery?.routed).toEqual([
     {
-      candidateId: 'example-scholarship-2027-2027',
+      candidateId: 'example-scholarship-2027-2026',
       destination: 'program',
       programId: 'example-scholarship-2027',
       reason: 'Published from an official page',
@@ -859,15 +849,6 @@ test('a pending candidate is routed even when discovery is switched off', async 
           provider: 'Example Provider',
           country: 'Pakistan',
           officialUrl: PENDING_URL,
-          deadline: DEADLINE,
-          applyUrl: APPLY_URL,
-          evidence: [
-            {
-              field: 'deadline',
-              quote: 'close on 1 December 2027',
-              sourceUrl: PENDING_URL,
-            },
-          ],
           sourceId: 'search',
           discoveredAt: NOW.toISOString(),
           status: 'pending-review',
@@ -876,30 +857,17 @@ test('a pending candidate is routed even when discovery is switched off', async 
     }),
   )
 
-  // Quotes must belong to the page they were extracted from, so the fixture
-  // extraction is retargeted at the pending page.
-  const base = fakeRouter()
-  const extraction = extractionFixture()
-  const pendingExtraction: Extraction = {
-    ...extraction,
-    cycles: extraction.cycles.map((cycle) => ({
-      ...cycle,
-      evidence: cycle.evidence.map((item) => ({ ...item, sourceUrl: PENDING_URL })),
-    })),
-  }
   const router: Router = {
-    available: base.router.available,
-    complete: async (request, options) => {
+    available: () => ['groq'],
+    complete: async (request) => {
       if (request.task === 'extract' || request.task === 'extract-long') {
         return {
-          text: JSON.stringify(
-            request.user.includes(PENDING_URL) ? pendingExtraction : extraction,
-          ),
+          text: JSON.stringify(extractionFixture()),
           providerId: 'groq',
           model: 'test-model',
         }
       }
-      return base.router.complete(request, options)
+      throw new Error(`unexpected task ${request.task}`)
     },
   }
 

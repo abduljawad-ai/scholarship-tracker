@@ -339,9 +339,6 @@ export interface Candidate {
   provider: string
   country: string | null
   officialUrl: string
-  deadline: string | null
-  applyUrl: string | null
-  evidence: EvidenceFact[]
   sourceId: string
   discoveredAt: string
   status: 'pending-review' | 'published' | 'lead' | 'rejected'
@@ -351,10 +348,14 @@ export interface Candidate {
   searchProvider?: SearchProviderId
   firstSeenAt?: string
   discoveryScore?: number
-  /** Why the router chose this destination. Kept as the audit trail. */
+  /** Why the router chose the destination. Kept as the audit trail. */
   routeReason?: string
   programId?: string | null
   leadId?: string | null
+  /** Old queue files still carry these; the loader strips them. */
+  deadline?: string | null
+  applyUrl?: string | null
+  evidence?: EvidenceFact[]
 }
 
 export interface DiscoveryRunReport {

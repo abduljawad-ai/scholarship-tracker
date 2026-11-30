@@ -42,36 +42,20 @@ const EXTRACTION = {
       status: null,
       dates: { opens: null, deadline: '2027-11-03', resultsDate: null, studyStart: null },
       apply: { url: 'https://www.example.edu/apply', portalName: null, fee: null },
-      evidence: [
-        { field: 'deadline', quote: 'Last date to apply: 3 November 2027', sourceUrl: PAGE_URL },
-        { field: 'applyUrl', quote: 'Apply at https://www.example.edu/apply', sourceUrl: PAGE_URL },
-      ],
+      evidence: [],
     },
   ],
   guide: { steps: [], documents: [], tips: [], timeline: [] },
 }
 
-function routerMock(options: { agree?: boolean; verifyImageAvailable?: boolean } = {}): Router {
-  const agree = options.agree ?? true
-  const verifyAvailable = options.verifyImageAvailable ?? true
+function routerMock(extraction: unknown = EXTRACTION): Router {
   return {
-    available: (task) => {
-      if (task === 'verify-image') return verifyAvailable ? ['gemini'] : []
-      return ['gemini']
-    },
+    available: () => ['gemini'],
     complete: async (request) => {
       if (request.task === 'extract-image') {
-        return { text: JSON.stringify(EXTRACTION), providerId: 'gemini', model: 'test' }
+        return { text: JSON.stringify(extraction), providerId: 'gemini', model: 'test' }
       }
-      // verify-image
-      const quote = request.user.includes('Field: applyUrl')
-        ? 'Apply at https://www.example.edu/apply'
-        : 'Last date to apply: 3 November 2027'
-      return {
-        text: JSON.stringify({ agreed: agree, quote: agree ? quote : null, reason: agree ? 'ok' : 'no' }),
-        providerId: 'gemini',
-        model: 'test',
-      }
+      throw new Error(`unexpected task ${request.task}`)
     },
   }
 }
@@ -79,7 +63,7 @@ function routerMock(options: { agree?: boolean; verifyImageAvailable?: boolean }
 const promptsDir = 'pipeline/prompts'
 
 describe('extractImageScholarship', () => {
-  test('reads an image and confirms core fields with a second vision model', async () => {
+  test('reads an image and returns its facts', async () => {
     const result = await extractImageScholarship({
       source: SOURCE,
       snapshot: imageSnapshot(),
@@ -90,22 +74,8 @@ describe('extractImageScholarship', () => {
 
     expect(result.extraction.pageKind).toBe('program')
     expect(result.extraction.cycles[0]!.dates.deadline).toBe('2027-11-03')
-    expect(result.verifiedFields.has('deadline')).toBe(true)
-    expect(result.verifiedFields.has('applyUrl')).toBe(true)
+    expect(result.extraction.cycles[0]!.apply.url).toBe('https://www.example.edu/apply')
     expect(result.warnings).toEqual([])
-  })
-
-  test('a fact the second model will not confirm stays unverified', async () => {
-    const result = await extractImageScholarship({
-      source: SOURCE,
-      snapshot: imageSnapshot(),
-      promptsDir,
-      router: routerMock({ agree: false }),
-      today: TODAY,
-    })
-
-    expect(result.verifiedFields.size).toBe(0)
-    expect(result.warnings.some((w) => w.includes('did not confirm'))).toBe(true)
   })
 
   test('drops an implausible deadline read from the image', async () => {
@@ -118,21 +88,12 @@ describe('extractImageScholarship', () => {
         },
       ],
     }
-    const router: Router = {
-      available: () => ['gemini'],
-      complete: async (request) => {
-        if (request.task === 'extract-image') {
-          return { text: JSON.stringify(implausible), providerId: 'gemini', model: 'test' }
-        }
-        return { text: JSON.stringify({ agreed: true, quote: 'x', reason: 'ok' }), providerId: 'gemini', model: 'test' }
-      },
-    }
 
     const result = await extractImageScholarship({
       source: SOURCE,
       snapshot: imageSnapshot(),
       promptsDir,
-      router,
+      router: routerMock(implausible),
       today: TODAY,
     })
 
@@ -140,36 +101,40 @@ describe('extractImageScholarship', () => {
     expect(result.warnings.some((w) => w.includes('implausible deadline'))).toBe(true)
   })
 
-  test('warns, but does not fail, when no second vision provider is available', async () => {
-    const result = await extractImageScholarship({
-      source: SOURCE,
-      snapshot: imageSnapshot(),
-      promptsDir,
-      router: routerMock({ verifyImageAvailable: false }),
-      today: TODAY,
-    })
-
-    expect(result.extraction.cycles).toHaveLength(1)
-    expect(result.verifiedFields.size).toBe(0)
-    expect(result.warnings.some((w) => w.includes('No second vision provider'))).toBe(true)
-  })
-
-  test('a non-program image returns unknown without throwing', async () => {
-    const unknown = { pageKind: 'unknown', cycles: [], guide: null }
-    const router: Router = {
-      available: () => ['gemini'],
-      complete: async () => ({ text: JSON.stringify(unknown), providerId: 'gemini', model: 'test' }),
+  test('drops a non-HTTPS apply URL read from the image', async () => {
+    const insecure = {
+      ...EXTRACTION,
+      cycles: [
+        {
+          ...EXTRACTION.cycles[0]!,
+          apply: { url: 'http://www.example.edu/apply', portalName: null, fee: null },
+        },
+      ],
     }
 
     const result = await extractImageScholarship({
       source: SOURCE,
       snapshot: imageSnapshot(),
       promptsDir,
-      router,
+      router: routerMock(insecure),
+      today: TODAY,
+    })
+
+    expect(result.extraction.cycles[0]!.apply.url).toBeNull()
+    expect(result.warnings.some((w) => w.includes('non-HTTPS'))).toBe(true)
+  })
+
+  test('a non-program image returns unknown without throwing', async () => {
+    const unknown = { pageKind: 'unknown', cycles: [], guide: null }
+
+    const result = await extractImageScholarship({
+      source: SOURCE,
+      snapshot: imageSnapshot(),
+      promptsDir,
+      router: routerMock(unknown),
       today: TODAY,
     })
 
     expect(result.extraction.pageKind).toBe('unknown')
-    expect(result.verifiedFields.size).toBe(0)
   })
 })

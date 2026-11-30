@@ -191,25 +191,6 @@ function pageDraft(url: string): Record<string, unknown> {
       title: 'Example Scholarship 2027',
       provider: 'Example Foundation',
       country: 'Pakistan',
-      deadline: '2027-12-01',
-      applyUrl: 'https://example.org/apply/',
-      evidence: [
-        { field: 'title', quote: 'Example Scholarship 2027', sourceUrl: url },
-        { field: 'deadline', quote: 'Applications close on 1 December 2027.', sourceUrl: url },
-        { field: 'applyUrl', quote: 'Apply at https://example.org/apply/', sourceUrl: url },
-      ],
-    }
-  }
-  if (url === CHILD_PAGE_URL) {
-    return {
-      url,
-      isScholarship: false,
-      title: null,
-      provider: null,
-      country: null,
-      deadline: null,
-      applyUrl: null,
-      evidence: [],
     }
   }
   return {
@@ -218,9 +199,6 @@ function pageDraft(url: string): Record<string, unknown> {
     title: null,
     provider: null,
     country: null,
-    deadline: null,
-    applyUrl: null,
-    evidence: [],
   }
 }
 
@@ -233,7 +211,11 @@ interface FakeRouter {
 function fakeRouter(options: { pages?: (url: string) => Record<string, unknown> } = {}): FakeRouter {
   const classify = vi.fn(async (request: AiRequest) => {
     const urls = [...request.user.matchAll(/^URL: (.+)$/gm)].map((match) => match[1]!.trim())
-    const pages = urls.map((url) => (options.pages ?? pageDraft)(url))
+    const classifyOne = options.pages ?? pageDraft
+    const pages = urls.map((url) => {
+      const draft = classifyOne(url) as Record<string, unknown>
+      return draft.isScholarship === true ? draft : { ...draft, isScholarship: false }
+    })
     return { text: JSON.stringify({ pages }), providerId: 'groq', model: 'test-model' }
   })
 
@@ -264,15 +246,6 @@ function candidate(overrides: Partial<Candidate> = {}): Candidate {
     provider: 'Example Foundation',
     country: 'Pakistan',
     officialUrl: 'https://example.org/scholarships/example/',
-    deadline: '2027-12-01',
-    applyUrl: null,
-    evidence: [
-      {
-        field: 'title',
-        quote: 'Example Scholarship',
-        sourceUrl: 'https://example.org/scholarships/example/',
-      },
-    ],
     sourceId: 'example',
     discoveredAt: NOW.toISOString(),
     status: 'pending-review',
@@ -442,12 +415,9 @@ test('discovery fetches only official candidates and queues one review item', as
     title: 'Example Scholarship 2027',
     provider: 'Example Foundation',
     officialUrl: PAGE_URL,
-    deadline: '2027-12-01',
-    applyUrl: 'https://example.org/apply/',
     status: 'pending-review',
     discoveredVia: 'sitemap',
   })
-  expect(result.accepted[0]?.evidence.length).toBeGreaterThan(0)
 
   expect(fetched).toContain(PAGE_URL)
   expect(fetched).not.toContain(OFF_HOST_URL)
@@ -458,43 +428,6 @@ test('discovery fetches only official candidates and queues one review item', as
   expect(readdirSync(f.dataDir)).toEqual([])
   expect(store.get().discovery?.seenUrls[normalizeUrl(PAGE_URL)]).toBeTruthy()
   expect(store.get().discovery?.queries.length).toBeGreaterThan(0)
-})
-
-test('an unsupported quote is dropped and an unsafe apply URL becomes null', async () => {
-  const f = fixture()
-  const store = createMemoryStore()
-  const fake = fakeRouter({
-    pages: (url) => ({
-      url,
-      isScholarship: true,
-      title: 'Example Scholarship 2027',
-      provider: 'Example Foundation',
-      country: 'Pakistan',
-      deadline: '2027-12-01',
-      applyUrl: 'https://evil.example/apply/',
-      evidence: [
-        { field: 'title', quote: 'Example Scholarship 2027', sourceUrl: url },
-        { field: 'deadline', quote: 'Applications close on 9 September 2029.', sourceUrl: url },
-        { field: 'applyUrl', quote: 'Apply at https://evil.example/apply/', sourceUrl: url },
-      ],
-    }),
-  })
-
-  const result = await runDiscovery({
-    config: f.config,
-    router: fake.router,
-    store,
-    sources: [source()],
-    fetchImpl: fakeFetch(),
-    now: NOW,
-    budgets: { maxRounds: 1, maxFetchesPerRun: 1, maxFetchesPerRound: 1 },
-    sleep: async () => {},
-  })
-
-  expect(result.accepted).toHaveLength(1)
-  expect(result.accepted[0]?.deadline).toBeNull()
-  expect(result.accepted[0]?.applyUrl).toBeNull()
-  expect(result.accepted[0]?.evidence.map((item) => item.field)).toEqual(['title'])
 })
 
 test('a second run does not refetch pages already seen', async () => {

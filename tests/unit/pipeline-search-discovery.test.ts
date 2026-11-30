@@ -53,20 +53,6 @@ function discoverRouter(): Router {
           title: "HEC Overseas Scholarship 2027",
           provider: "Higher Education Commission",
           country: "Pakistan",
-          deadline: "2027-03-03",
-          applyUrl: "https://www.hec.gov.pk/apply",
-          evidence: [
-            {
-              field: "deadline",
-              quote: "Applications for the 2027 intake close on 3 March 2027.",
-              sourceUrl: OFFICIAL_URL,
-            },
-            {
-              field: "applyUrl",
-              quote: "Apply at https://www.hec.gov.pk/apply before the deadline.",
-              sourceUrl: OFFICIAL_URL,
-            },
-          ],
         },
       ]),
       providerId: "groq",
@@ -152,7 +138,6 @@ test("an official search result is fetched and classified into a candidate", asy
   expect(candidate.provider).toBe("Higher Education Commission")
   expect(candidate.discoveredVia).toBe("search")
   expect(candidate.searchProvider).toBe("brave")
-  expect(candidate.deadline).toBe("2027-03-03")
   expect(result.pages.get(OFFICIAL_URL)?.text).toContain("Overseas Scholarship 2027")
   expect(store.get().discovery.lastSearchAt).toBe(NOW.toISOString())
   expect(store.get().discovery.lastSearchAttemptAt).toBe(NOW.toISOString())

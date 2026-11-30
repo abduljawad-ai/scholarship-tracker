@@ -14,7 +14,7 @@ import { FetchError, fetchText, robotsAllows, type FetchLike } from "../fetch"
 import { extractLinks } from "../html"
 import { type StateStore } from "../state"
 import { normalizeUrl } from "../text"
-import { classifyHost } from "../trust"
+import { classifyHost } from "../host"
 import type {
   Candidate,
   PageSnapshot,
@@ -139,9 +139,6 @@ function directCandidate(
     provider: providerFromTitle(title, host),
     country: null,
     officialUrl: result.url,
-    deadline: null,
-    applyUrl: null,
-    evidence: [{ field: "title", quote: title, sourceUrl: result.url }],
     sourceId: "search",
     discoveredAt: now.toISOString(),
     status: "pending-review",

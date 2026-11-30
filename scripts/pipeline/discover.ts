@@ -39,14 +39,6 @@ export { normalizeUrl }
 const HttpUrl = z.string().regex(/^https?:\/\/\S+$/, "expected an http(s) URL")
 const IsoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "expected YYYY-MM-DD")
 
-const EvidenceSchema = z
-  .object({
-    field: z.string().min(1),
-    quote: z.string().min(1),
-    sourceUrl: z.string().min(1),
-  })
-  .strict()
-
 const DiscoveredViaSchema = z.enum([
   "sitemap",
   "rss",
@@ -63,9 +55,6 @@ export const CandidateSchema = z
     provider: z.string().min(1),
     country: z.string().min(1).nullable(),
     officialUrl: HttpUrl,
-    deadline: IsoDate.nullable(),
-    applyUrl: HttpUrl.nullable(),
-    evidence: z.array(EvidenceSchema).min(1),
     sourceId: z.string().min(1),
     discoveredAt: z.string().min(1),
     status: z.enum(["pending-review", "published", "lead", "rejected"]),
@@ -77,13 +66,6 @@ export const CandidateSchema = z
     routeReason: z.string().optional(),
     programId: z.string().nullable().optional(),
     leadId: z.string().nullable().optional(),
-    trust: z
-      .object({
-        score: z.number().min(0).max(100),
-        band: z.enum(["verified", "provisional", "third-party", "unverified"]),
-      })
-      .strict()
-      .optional(),
   })
   .strict()
 
@@ -433,9 +415,6 @@ const DiscoveredPageSchema = z
     title: z.string().nullable(),
     provider: z.string().nullable(),
     country: z.string().nullable(),
-    deadline: IsoDate.nullable(),
-    applyUrl: HttpUrl.nullable(),
-    evidence: z.array(EvidenceSchema),
   })
   .strict()
 
@@ -451,9 +430,6 @@ export interface DiscoveredPage {
   title: string | null
   provider: string | null
   country: string | null
-  deadline: string | null
-  applyUrl: string | null
-  evidence: EvidenceFact[]
 }
 
 const DISCOVER_SYSTEM =
@@ -984,7 +960,7 @@ interface PageMeta {
 
 export function candidateIdFor(
   title: string,
-  deadline: string | null,
+  _deadline: string | null,
   discoveredAt: string,
   existing: Set<string>,
 ): string {
@@ -995,7 +971,7 @@ export function candidateIdFor(
       .replace(/[^a-z0-9]+/g, "-")
       .replace(/^-+|-+$/g, "")
       .slice(0, 60) || "candidate"
-  const year = deadline?.slice(0, 4) ?? discoveredAt.slice(0, 4)
+  const year = discoveredAt.slice(0, 4)
   let id = `${base}-${year}`
   let suffix = 2
   while (existing.has(id)) {
@@ -1010,7 +986,7 @@ export function candidateFromPage(
   page: PageSnapshot,
   meta: PageMeta,
   existing: Candidate[],
-  today: string,
+  _today: string,
   now: Date,
 ): Candidate | null {
   if (!draft.isScholarship) return null
@@ -1022,42 +998,13 @@ export function candidateFromPage(
   const officialUrl = page.finalUrl
   if (!isAllowedHost(officialUrl, meta.source.officialHosts)) return null
 
-  const evidence: EvidenceFact[] = []
-  for (const item of draft.evidence) {
-    if (!quoteAppearsIn(item.quote, page.text)) continue
-    evidence.push({ field: item.field, quote: item.quote, sourceUrl: officialUrl })
-  }
-  if (evidence.length === 0) return null
-
-  const deadlineSupported =
-    draft.deadline !== null &&
-    evidence.some(
-      (item) =>
-        item.field === "deadline" &&
-        quoteSupportsDate(item.quote, draft.deadline!) &&
-        isPlausibleDeadline(draft.deadline!, today),
-    )
-  const deadline = deadlineSupported ? draft.deadline : null
-
-  const applySupported =
-    draft.applyUrl !== null &&
-    evidence.some(
-      (item) =>
-        item.field === "applyUrl" && quoteAppearsIn(draft.applyUrl!, item.quote),
-    ) &&
-    isAllowedApplyUrl(draft.applyUrl, meta.source.officialHosts)
-  const applyUrl = applySupported ? draft.applyUrl : null
-
   const ids = new Set(existing.map((item) => item.candidateId))
   return {
-    candidateId: candidateIdFor(title, deadline, now.toISOString(), ids),
+    candidateId: candidateIdFor(title, null, now.toISOString(), ids),
     title,
     provider,
     country: draft.country?.trim() || null,
     officialUrl,
-    deadline,
-    applyUrl,
-    evidence,
     sourceId: meta.source.sourceId,
     discoveredAt: now.toISOString(),
     status: "pending-review",

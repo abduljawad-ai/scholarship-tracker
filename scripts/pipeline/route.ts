@@ -1,17 +1,16 @@
 // Route a discovered candidate to exactly one destination: a program, a lead,
-// or the rejected audit trail. The decision is deterministic once the evidence
-// and the trust score are in hand; no human approval step exists.
+// or the rejected audit trail. A candidate publishes only when its final URL
+// is on the source's official hosts; no human approval step exists.
 import type { Lead, Program } from "../../src/lib/schema"
 import { extractScholarship, repairExtraction, validateExtraction } from "./extract"
 import { FetchError, fetchText, robotsAllows, type FetchLike } from "./fetch"
+import { classifyHost, type HostAuthority } from "./host"
 import { leadIdFor, promoteLead, upsertLead, writeLeadFile } from "./leads"
 import { createProgramFromExtraction, writeProgramFile } from "./publish"
 import { writeDiscoveredSource } from "./sources"
 import { normalizeUrl } from "./text"
-import { assessTrust, classifyHost, type HostAuthority } from "./trust"
 import type {
   Candidate,
-  EvidenceFact,
   PageSnapshot,
   PipelineConfig,
   Router,
@@ -31,8 +30,6 @@ export interface RouteOptions {
   /** Pages already fetched during discovery, keyed by normalized URL. */
   pages?: Map<string, PageSnapshot>
   registrySources: SourceConfig[]
-  /** Host -> number of earlier cycles that needed no correction. */
-  priorCycles?: Map<string, number>
   dryRun?: boolean
 }
 
@@ -124,14 +121,14 @@ async function fetchPage(
 
 function leadFromCandidate(
   candidate: Candidate,
-  assessment: ReturnType<typeof assessTrust>,
+  status: Lead["status"],
+  reason: string | null,
   options: RouteOptions,
   existingIds: Set<string>,
   existingByUrl: Map<string, Lead>,
 ): Lead {
   const key = normalizeUrl(candidate.officialUrl)
   const previous = existingByUrl.get(key)
-  const status = assessment.destination === "reject" ? "rejected" : "lead"
   const leadId = previous?.leadId ?? leadIdFor(candidate.title, candidate.provider, existingIds)
 
   return {
@@ -144,8 +141,7 @@ function leadFromCandidate(
     firstSeenAt: previous?.firstSeenAt ?? candidate.firstSeenAt ?? candidate.discoveredAt,
     lastChecked: options.today,
     status,
-    rejectionReason:
-      status === "rejected" ? `Trust route rejected: ${assessment.gates.join("; ")}` : null,
+    rejectionReason: status === "rejected" ? reason : null,
     promotedTo: previous?.promotedTo ?? null,
   }
 }
@@ -164,7 +160,6 @@ export async function routeCandidates(options: RouteOptions): Promise<RouteResul
     fetchImpl,
     programs,
     registrySources,
-    priorCycles,
     dryRun = false,
   } = options
 
@@ -331,131 +326,61 @@ export async function routeCandidates(options: RouteOptions): Promise<RouteResul
           continue
         }
 
-        const applyUrl =
-          extraction.cycles.find((cycle) => cycle.apply.url !== null)?.apply.url ?? null
-        const hasDeadline = extraction.cycles.some(
-          (cycle) => cycle.dates.deadline !== null,
-        )
-        const cycleClosed = extraction.cycles.every(
-          (cycle) => cycle.status === "closed",
-        )
-
-        const assessment = assessTrust({
-          authority: authority.authority,
-          evidence: [
-            {
-              field: "deadline",
-              quote: page.text.split("\n")[0] ?? page.text,
-              sourceUrl: page.finalUrl,
-            },
-          ],
-          pageText: page.text,
-          claims: {
-            deadline: hasDeadline,
-            eligibility: false,
-            applyRoute: applyUrl !== null,
-            documents: (extraction.guide?.documents.length ?? 0) > 0,
-          },
-          confirmed: {
-            deadline: hasDeadline,
-            eligibility: false,
-            applyRoute: applyUrl !== null,
-          },
-          independent: {
-            deadline: hasDeadline,
-            eligibility: false,
-            applyRoute: applyUrl !== null,
-          },
-          corroboratingDomains: 0,
-          lastCheckedAt: today,
+        const programId = slugFor(candidate.title, programIds)
+        const program = createProgramFromExtraction({
+          programId,
+          title: candidate.title,
+          provider: candidate.provider,
+          providerType: providerTypeFor(host, authority),
+          country: candidate.country ?? "Not confirmed",
+          officialUrl: candidate.officialUrl,
+          extraction,
+          source,
           today,
-          priorAccurateCycles: priorCycles?.get(host) ?? 0,
-          officialHost: true,
-          inRegistry: authority.inRegistry,
-          applyUrl,
-          officialHosts: source.officialHosts,
-          cycleClosed,
+          now,
         })
 
-        if (assessment.destination === "program") {
-          const programId = slugFor(candidate.title, programIds)
-          const program = createProgramFromExtraction({
-            programId,
-            title: candidate.title,
+        if (!dryRun) writeProgramFile(program, config.dataDir)
+        // Register the new program for the daily walk. Without this the
+        // program is published once and never re-checked, so its deadline
+        // silently goes stale. The overlay is machine-owned; the curated
+        // registry still wins on any sourceId collision.
+        if (!dryRun) {
+          writeDiscoveredSource(config.discoveredSourcesPath, {
+            // Derive the sourceId from the program, not the candidate: many
+            // search candidates share sourceId "search", which would collide.
+            sourceId: `auto-${program.programId}`,
+            programId: program.programId,
             provider: candidate.provider,
-            providerType: providerTypeFor(host, authority),
-            country: candidate.country ?? "Not confirmed",
-            officialUrl: candidate.officialUrl,
-            extraction,
-            source,
-            today,
-            now,
+            officialHosts: officialHostsFor(host, registrySources),
+            pageUrls: [candidate.officialUrl],
+            indexUrls: [],
+            discovery: false,
+            archived: false,
+            mode: "extract",
           })
-
-          if (!dryRun) writeProgramFile(program, config.dataDir)
-          // Register the new program for the daily walk. Without this the
-          // program is published once and never re-checked, so its deadline
-          // silently goes stale. The overlay is machine-owned; the curated
-          // registry still wins on any sourceId collision.
-          if (!dryRun) {
-            writeDiscoveredSource(config.discoveredSourcesPath, {
-              // Derive the sourceId from the program, not the candidate: many
-              // search candidates share sourceId "search", which would collide.
-              sourceId: `auto-${program.programId}`,
-              programId: program.programId,
-              provider: candidate.provider,
-              officialHosts: officialHostsFor(host, registrySources),
-              pageUrls: [candidate.officialUrl],
-              indexUrls: [],
-              discovery: false,
-              archived: false,
-              mode: "extract",
-            })
-          }
-          programs.set(program.programId, program)
-          programIds.add(program.programId)
-          programUrls.add(key)
-          result.programs.push(program)
-
-          // The same page was previously only a pointer. Now that it is a
-          // program, the lead must leave the public shelf: two listings for
-          // one scholarship is the exact confusion the leads split prevents.
-          promoteForUrl(key, program.programId)
-
-          result.candidates[index] = {
-            ...candidate,
-            status: "published",
-            programId: program.programId,
-            routeReason: "Published from an official page",
-          }
-          result.routed.push({
-            candidateId: candidate.candidateId,
-            destination: "program",
-            programId: program.programId,
-            reason: "Published from an official page",
-          })
-          continue
         }
+        programs.set(program.programId, program)
+        programIds.add(program.programId)
+        programUrls.add(key)
+        result.programs.push(program)
 
-        const lead = leadFromCandidate(candidate, assessment, options, existingIds, existingByUrl)
-        if (!dryRun) writeLeadFile(lead, config.leadsDir)
-        existingIds.add(lead.leadId)
-        existingByUrl.set(key, lead)
-        result.leads = upsertLead(result.leads, lead)
+        // The same page was previously only a pointer. Now that it is a
+        // program, the lead must leave the public shelf: two listings for
+        // one scholarship is the exact confusion the leads split prevents.
+        promoteForUrl(key, program.programId)
+
         result.candidates[index] = {
           ...candidate,
-          status: assessment.destination === "reject" ? "rejected" : "lead",
-          leadId: lead.leadId,
-          routeReason:
-            assessment.destination === "reject"
-              ? `Rejected: ${assessment.gates.join("; ")}`
-              : `Lead only: ${assessment.gates.join("; ")}`,
+          status: "published",
+          programId: program.programId,
+          routeReason: "Published from an official page",
         }
         result.routed.push({
           candidateId: candidate.candidateId,
-          destination: assessment.destination === "reject" ? "reject" : "lead",
-          leadId: lead.leadId,
-          reason: result.candidates[index]!.routeReason!,
+          destination: "program",
+          programId: program.programId,
+          reason: "Published from an official page",
         })
       } catch (err) {
         const message = err instanceof Error ? err.message : String(err)
@@ -465,40 +390,24 @@ export async function routeCandidates(options: RouteOptions): Promise<RouteResul
     }
 
     // A recognised body or publication is a lead, never a program.
-    const assessment = assessTrust({
-      authority: authority.authority,
-      evidence: [],
-      pageText: null,
-      claims: { deadline: false, eligibility: false, applyRoute: false },
-      confirmed: { deadline: false, eligibility: false, applyRoute: false },
-      independent: { deadline: false, eligibility: false, applyRoute: false },
-      corroboratingDomains: 0,
-      lastCheckedAt: today,
-      today,
-      priorAccurateCycles: 0,
-      officialHost: false,
-      inRegistry: false,
-      applyUrl: null,
-      officialHosts: [],
-    })
-
-    const lead = leadFromCandidate(candidate, assessment, options, existingIds, existingByUrl)
+    const leadReason =
+      authority.authority === "recognised-body"
+        ? "Recognised body, not an official host"
+        : "Publication, not an official host"
+    const lead = leadFromCandidate(candidate, "lead", leadReason, options, existingIds, existingByUrl)
     if (!dryRun) writeLeadFile(lead, config.leadsDir)
     existingIds.add(lead.leadId)
     existingByUrl.set(key, lead)
     result.leads = upsertLead(result.leads, lead)
     result.candidates[index] = {
       ...candidate,
-      status: assessment.destination === "reject" ? "rejected" : "lead",
+      status: "lead",
       leadId: lead.leadId,
-      routeReason:
-        assessment.destination === "reject"
-          ? `Rejected: ${assessment.gates.join("; ")}`
-          : `Lead only: ${assessment.gates.join("; ")}`,
+      routeReason: `Lead only: ${leadReason}`,
     }
     result.routed.push({
       candidateId: candidate.candidateId,
-      destination: assessment.destination === "reject" ? "reject" : "lead",
+      destination: "lead",
       leadId: lead.leadId,
       reason: result.candidates[index]!.routeReason!,
     })

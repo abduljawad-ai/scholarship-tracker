@@ -1,21 +1,14 @@
 // Vision extraction: read a scholarship from an image (poster, screenshot,
 // scanned notice, or a scanned PDF page) and return the same Extraction schema
-// the text path produces.
-//
-// The trust model differs from the text path in one documented way: an image
-// has no source text to quote against, so an evidence `quote` is the model's
-// transcription of what the image shows. That transcription is accepted only
-// when (a) it is internally consistent, (b) every date is plausible, and (c) a
-// second vision model reads the same value from the same image. A fact that
-// fails any of these is dropped, never guessed. The published evidence is
-// labelled as a transcription so the site never presents it as a text quote.
+// the text path produces. There is no second-model confirmation and no
+// evidence: an implausible date or a non-HTTPS apply URL is dropped, never
+// guessed.
 import { z } from "zod"
 import { DetailBlockSchema } from "../../src/lib/schema"
 import { isPlausibleDate, isPlausibleDeadline } from "./dates"
 import { loadPrompt, renderPrompt } from "./prompts"
 import type {
   AiRequest,
-  EvidenceFact,
   Extraction,
   PageSnapshot,
   ProviderId,
@@ -24,14 +17,6 @@ import type {
 } from "./types"
 
 const IsoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "expected YYYY-MM-DD")
-
-const EvidenceSchema = z
-  .object({
-    field: z.string().min(1),
-    quote: z.string().min(1),
-    sourceUrl: z.string().min(1),
-  })
-  .strict()
 
 const ExtractedCycleSchema = z
   .object({
@@ -52,7 +37,7 @@ const ExtractedCycleSchema = z
         fee: z.string().nullable(),
       })
       .strict(),
-    evidence: z.array(EvidenceSchema),
+    evidence: z.array(z.unknown()).optional(),
   })
   .strict()
 
@@ -74,18 +59,8 @@ const ExtractionSchema = z
   })
   .strict()
 
-const VerificationSchema = z
-  .object({
-    agreed: z.boolean(),
-    quote: z.string().min(1).nullable(),
-    reason: z.string().min(1),
-  })
-  .strict()
-
 const EXTRACT_IMAGE_SYSTEM =
   "You extract scholarship facts from one image. Return JSON only. Never invent or infer a value."
-const VERIFY_IMAGE_SYSTEM =
-  "You verify one extracted fact against one image. Return JSON only. Never use outside knowledge."
 
 export class ImageExtractionError extends Error {
   constructor(message: string) {
@@ -98,8 +73,6 @@ export interface ImageExtractionResult {
   extraction: Extraction
   providerId: ProviderId
   providerIds: ProviderId[]
-  /** Fields whose transcription a second vision model confirmed. */
-  verifiedFields: Set<string>
   warnings: string[]
 }
 
@@ -126,27 +99,6 @@ function buildImageExtractRequest(
   }
 }
 
-function buildImageVerifyRequest(
-  fact: { field: string; value: string; quote: string; sourceUrl: string },
-  snapshot: PageSnapshot,
-  promptsDir: string,
-): AiRequest {
-  const template = loadPrompt("verify-image", promptsDir)
-  return {
-    task: "verify-image",
-    system: VERIFY_IMAGE_SYSTEM,
-    user: renderPrompt(template, {
-      field: fact.field,
-      value: fact.value,
-      quote: fact.quote,
-      sourceUrl: fact.sourceUrl,
-    }),
-    temperature: 0,
-    maxOutputTokens: 1024,
-    image: imageOf(snapshot),
-  }
-}
-
 function parseExtraction(text: string): Extraction {
   const cleaned = text.replace(/```(?:json)?/gi, "").trim()
   const start = cleaned.indexOf("{")
@@ -165,28 +117,7 @@ function parseExtraction(text: string): Extraction {
   if (!parsed.success) {
     throw new ImageExtractionError(`Extraction schema violation: ${parsed.error.message}`)
   }
-  return parsed.data
-}
-
-function parseVerification(text: string): { agreed: boolean; quote: string | null; reason: string } {
-  const cleaned = text.replace(/```(?:json)?/gi, "").trim()
-  const start = cleaned.indexOf("{")
-  const end = cleaned.lastIndexOf("}")
-  if (start === -1 || end <= start) {
-    throw new ImageExtractionError("No JSON object found in the verifier output")
-  }
-  let raw: unknown
-  try {
-    raw = JSON.parse(cleaned.slice(start, end + 1))
-  } catch (err) {
-    const message = err instanceof Error ? err.message : String(err)
-    throw new ImageExtractionError(`Invalid JSON from the verifier: ${message}`)
-  }
-  const parsed = VerificationSchema.safeParse(raw)
-  if (!parsed.success) {
-    throw new ImageExtractionError(`Verifier schema violation: ${parsed.error.message}`)
-  }
-  return parsed.data
+  return parsed.data as Extraction
 }
 
 const DATE_WINDOWS: Record<"opens" | "resultsDate" | "studyStart", { pastYears: number; futureYears: number }> = {
@@ -195,17 +126,12 @@ const DATE_WINDOWS: Record<"opens" | "resultsDate" | "studyStart", { pastYears: 
   studyStart: { pastYears: 0, futureYears: 4 },
 }
 
-/**
- * Drop any date the image does not plausibly support. Unlike the text path
- * there is no page text to re-find the quote in, so plausibility + a second
- * vision read are the whole gate.
- */
+/** Drop any date the image does not plausibly support. */
 function sanitizeDates(extraction: Extraction, today: string, warnings: Set<string>): void {
   for (const cycle of extraction.cycles) {
     const deadline = cycle.dates.deadline
     if (deadline !== null && !isPlausibleDeadline(deadline, today)) {
       cycle.dates.deadline = null
-      cycle.evidence = cycle.evidence.filter((item) => item.field !== "deadline")
       warnings.add(`Dropped implausible deadline ${deadline} read from the image`)
     }
     for (const field of ["opens", "resultsDate", "studyStart"] as const) {
@@ -213,25 +139,18 @@ function sanitizeDates(extraction: Extraction, today: string, warnings: Set<stri
       if (value === null) continue
       if (!isPlausibleDate(value, today, DATE_WINDOWS[field])) {
         cycle.dates[field] = null
-        cycle.evidence = cycle.evidence.filter((item) => item.field !== field)
         warnings.add(`Dropped implausible ${field} ${value} read from the image`)
       }
     }
-    // An apply URL must be https; the host allow-list is checked by the caller's
-    // merge/verify path, but a non-https URL never survives here.
+    // An apply URL must be https; a non-https URL never survives here.
     if (cycle.apply.url !== null && !cycle.apply.url.startsWith("https://")) {
       cycle.apply.url = null
-      cycle.evidence = cycle.evidence.filter((item) => item.field !== "applyUrl")
       warnings.add("Dropped a non-HTTPS apply URL read from the image")
     }
   }
 }
 
-/**
- * Extract from an image, then confirm each claimed core field with a second
- * vision model. Returns the extraction, the fields a second model agreed on,
- * and any warnings. Never throws on a single failed fact — it stays unverified.
- */
+/** Extract from an image. Never throws on a single implausible fact. */
 export async function extractImageScholarship(options: {
   source: SourceConfig
   snapshot: PageSnapshot
@@ -243,73 +162,13 @@ export async function extractImageScholarship(options: {
   const warnings = new Set<string>()
 
   const first = await router.complete(buildImageExtractRequest(source, snapshot, promptsDir))
-  let extraction = parseExtraction(first.text)
+  const extraction = parseExtraction(first.text)
   sanitizeDates(extraction, today, warnings)
-
-  const verifiedFields = new Set<string>()
-  const extractionProviders = new Set<ProviderId>([first.providerId])
-
-  if (extraction.pageKind !== "program" || extraction.cycles.length === 0) {
-    return {
-      extraction,
-      providerId: first.providerId,
-      providerIds: [first.providerId],
-      verifiedFields,
-      warnings: [...warnings],
-    }
-  }
-
-  // Confirm each distinct claimed core field with a second vision provider.
-  const claimed = new Map<string, { field: string; value: string; quote: string; sourceUrl: string }>()
-  for (const cycle of extraction.cycles) {
-    if (cycle.dates.deadline !== null) {
-      const ev = cycle.evidence.find((item) => item.field === "deadline")
-      if (ev) claimed.set("deadline", { field: "deadline", value: cycle.dates.deadline, quote: ev.quote, sourceUrl: ev.sourceUrl })
-    }
-    if (cycle.apply.url !== null) {
-      const ev = cycle.evidence.find((item) => item.field === "applyUrl")
-      if (ev) claimed.set("applyUrl", { field: "applyUrl", value: cycle.apply.url, quote: ev.quote, sourceUrl: ev.sourceUrl })
-    }
-  }
-
-  const excluded = [...extractionProviders]
-  if (router.available("verify-image", excluded).length === 0) {
-    warnings.add("No second vision provider is available to confirm the image facts")
-  } else {
-    for (const [field, fact] of claimed) {
-      try {
-        const response = await router.complete(buildImageVerifyRequest(fact, snapshot, promptsDir), {
-          exclude: excluded,
-        })
-        extractionProviders.add(response.providerId)
-        const verification = parseVerification(response.text)
-        if (verification.agreed && verification.quote !== null && verification.quote.trim().length > 0) {
-          verifiedFields.add(field)
-        } else {
-          warnings.add(`A second vision model did not confirm the ${field} read from the image`)
-        }
-      } catch (err) {
-        const message = err instanceof Error ? err.message : String(err)
-        warnings.add(`The second vision provider failed to confirm the ${field}: ${message}`)
-      }
-    }
-  }
 
   return {
     extraction,
     providerId: first.providerId,
-    providerIds: [...extractionProviders],
-    verifiedFields,
+    providerIds: [first.providerId],
     warnings: [...warnings],
   }
 }
-
-/**
- * A field is publishable from an image only when a second vision model agreed.
- * Re-exported so the caller does not need to know the internal shape.
- */
-export function imageFieldVerified(result: ImageExtractionResult, field: string): boolean {
-  return result.verifiedFields.has(field)
-}
-
-export type { EvidenceFact }

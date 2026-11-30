@@ -630,18 +630,6 @@ export async function runPipeline(options: RunOptions): Promise<RunResult> {
     if (discoveryAllowed) {
       const candidates = loadCandidates(config.candidatesPath)
       if (candidates.some((item) => item.status === "pending-review")) {
-        const priorCycles = new Map<string, number>()
-        for (const program of programs.values()) {
-          try {
-            const host = new URL(program.officialUrl)
-              .hostname.toLowerCase()
-              .replace(/^www\d*\./, "")
-            priorCycles.set(host, (priorCycles.get(host) ?? 0) + 1)
-          } catch {
-            // A malformed official URL is already a data error; skip the hint.
-          }
-        }
-
         try {
           routingResult = await routeCandidates({
             config,
@@ -657,7 +645,6 @@ export async function runPipeline(options: RunOptions): Promise<RunResult> {
               ...(searchResult?.pages ?? []),
             ]),
             registrySources: activeSources,
-            priorCycles,
             dryRun,
           })
           saveCandidates(
