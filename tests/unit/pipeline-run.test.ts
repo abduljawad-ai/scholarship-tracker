@@ -278,6 +278,24 @@ function fakeRouter(
       }
     }
 
+    if (request.task === 'verify' && request.system.includes('batch')) {
+      const ids = [...request.user.matchAll(/"id":\s*"([^"]+)"/g)].map((match) => match[1]!)
+      return {
+        text: JSON.stringify({
+          results: ids.map((id) => ({
+            id,
+            agreed: options.verify !== 'provisional',
+            quote: id.startsWith('applyUrl')
+              ? 'Apply at https://example.org/apply/'
+              : 'close on 1 December 2027',
+            reason: options.verify === 'provisional' ? 'not supported' : 'supported',
+          })),
+        }),
+        providerId: 'gemini',
+        model: 'test-model',
+      }
+    }
+
     if (options.verify === 'provisional') {
       return {
         text: JSON.stringify({ agreed: false, quote: null, reason: 'not supported' }),

@@ -5,7 +5,8 @@ import { isPlausibleDate, isPlausibleDeadline, quoteSupportsDate } from "./dates
 import type { FetchLike } from "./http"
 import { quoteAppearsIn } from "./text"
 import { isAllowedApplyUrl } from "./urls"
-import { verifyFact, type VerifiableFact } from "./verify"
+import { verifyFacts, type VerifyFactInput } from "./verify-batch"
+import type { VerifiableFact } from "./verify"
 import type {
   Extraction,
   PageSnapshot,
@@ -53,12 +54,12 @@ export async function verifyExtraction(
   const warnings = new Set<string>()
 
   const deadlinePresent = sanitized.cycles.some((cycle) => cycle.dates.deadline !== null)
+  let deadlineAllVerified = true
+  const deadlineFacts: VerifyFactInput[] = []
   if (deadlinePresent) {
-    let allVerified = true
-
-    for (const cycle of sanitized.cycles) {
+    sanitized.cycles.forEach((cycle, index) => {
       const value = cycle.dates.deadline
-      if (value === null) continue
+      if (value === null) return
 
       const evidence = cycle.evidence.find((item) => item.field === "deadline")
       const deterministic =
@@ -71,8 +72,8 @@ export async function verifyExtraction(
       if (!deterministic) {
         cycle.dates.deadline = null
         cycle.evidence = cycle.evidence.filter((item) => item.field !== "deadline")
-        allVerified = false
-        continue
+        deadlineAllVerified = false
+        return
       }
 
       const fact: VerifiableFact = {
@@ -81,30 +82,17 @@ export async function verifyExtraction(
         quote: evidence.quote,
         sourceUrl: evidence.sourceUrl,
       }
-      const result = await verifyFact(
-        router,
-        fact,
-        snapshot,
-        extractorProviders,
-        config.promptsDir,
-        { today },
-      )
-      if (result.status !== "verified") {
-        allVerified = false
-        warnings.add(result.reason)
-      }
-    }
-
-    if (allVerified) verifiedFields.add("deadline")
+      deadlineFacts.push({ id: `deadline-${index}`, fact })
+    })
   }
 
   const applyPresent = sanitized.cycles.some((cycle) => cycle.apply.url !== null)
+  let applyAllVerified = true
+  const applyFacts: VerifyFactInput[] = []
   if (applyPresent) {
-    let allVerified = true
-
-    for (const cycle of sanitized.cycles) {
+    sanitized.cycles.forEach((cycle, index) => {
       const value = cycle.apply.url
-      if (value === null) continue
+      if (value === null) return
 
       const evidence = cycle.evidence.find((item) => item.field === "applyUrl")
       if (
@@ -112,31 +100,52 @@ export async function verifyExtraction(
         !quoteAppearsIn(evidence.quote, snapshot.text) ||
         !isAllowedApplyUrl(value, source.officialHosts)
       ) {
-        allVerified = false
-        continue
+        applyAllVerified = false
+        return
       }
 
-      const result = await verifyFact(
-        router,
-        {
+      applyFacts.push({
+        id: `applyUrl-${index}`,
+        fact: {
           field: "applyUrl",
           value,
           quote: evidence.quote,
           sourceUrl: evidence.sourceUrl,
         },
-        snapshot,
-        extractorProviders,
-        config.promptsDir,
-        { officialHosts: source.officialHosts, fetchImpl },
-      )
-      if (result.status !== "verified") {
-        allVerified = false
-        warnings.add(result.reason)
+      })
+    })
+  }
+
+  // One extraction, one verifier call: deadlines and apply links go together.
+  const collected = [...deadlineFacts, ...applyFacts]
+  if (collected.length > 0) {
+    const results = await verifyFacts(
+      router,
+      collected,
+      snapshot,
+      extractorProviders,
+      config.promptsDir,
+      { today, officialHosts: source.officialHosts, fetchImpl },
+    )
+
+    for (const item of deadlineFacts) {
+      const result = results.get(item.id)
+      if (!result || result.status !== "verified") {
+        deadlineAllVerified = false
+        if (result) warnings.add(result.reason)
       }
     }
-
-    if (allVerified) verifiedFields.add("applyUrl")
+    for (const item of applyFacts) {
+      const result = results.get(item.id)
+      if (!result || result.status !== "verified") {
+        applyAllVerified = false
+        if (result) warnings.add(result.reason)
+      }
+    }
   }
+
+  if (deadlinePresent && deadlineAllVerified) verifiedFields.add("deadline")
+  if (applyPresent && applyAllVerified) verifiedFields.add("applyUrl")
 
   for (const field of ["opens", "resultsDate", "studyStart"] as const) {
     const present = sanitized.cycles.some((cycle) => cycle.dates[field] !== null)
