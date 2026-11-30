@@ -1,6 +1,6 @@
 import path from 'node:path'
 import { expect, test } from 'vitest'
-import { loadConfig } from '../../scripts/pipeline/config'
+import { ConfigError, loadConfig } from '../../scripts/pipeline/config'
 
 test('no keys means no providers', () => {
   const config = loadConfig({}, '/srv/app')
@@ -146,4 +146,50 @@ test('routing prefers the free model order for each task', () => {
   expect(config.routing['extract-long']).toEqual(['gemini', 'cloudflare'])
   expect(config.routing.verify).toEqual(['gemini', 'cloudflare'])
   expect(config.routing.discover).toEqual(['groq', 'gemini'])
+})
+
+
+test('the default profile is the lean steady profile', () => {
+  const config = loadConfig({}, '/srv/app')
+  expect(config.profile).toBe('steady')
+  expect(config.dailyCallLimit).toBe(180)
+  expect(config.discovery.maxRounds).toBe(3)
+  expect(config.discovery.maxQueriesPerRun).toBe(18)
+  expect(config.discovery.maxFetchesPerRun).toBe(40)
+  expect(config.search.budgets.maxQueriesPerRun).toBe(12)
+})
+
+test('boost raises the local budgets without changing vendor quotas', () => {
+  const config = loadConfig({ PIPELINE_PROFILE: 'boost' }, '/srv/app')
+  expect(config.profile).toBe('boost')
+  expect(config.dailyCallLimit).toBe(300)
+  expect(config.discovery.maxRounds).toBe(5)
+  expect(config.discovery.maxQueriesPerRun).toBe(30)
+  expect(config.discovery.maxFetchesPerRun).toBe(60)
+  expect(config.search.budgets.maxQueriesPerRun).toBe(20)
+})
+
+test('environment values override the profile', () => {
+  const config = loadConfig(
+    {
+      PIPELINE_PROFILE: 'boost',
+      PIPELINE_DAILY_CALL_LIMIT: '50',
+      PIPELINE_DISCOVERY_ROUNDS: '1',
+      PIPELINE_SEARCH_FETCHES: '5',
+    },
+    '/srv/app',
+  )
+  expect(config.dailyCallLimit).toBe(50)
+  expect(config.discovery.maxRounds).toBe(1)
+  expect(config.search.budgets.maxFetchesPerRun).toBe(5)
+})
+
+test('an empty profile from a scheduled workflow means steady', () => {
+  expect(loadConfig({ PIPELINE_PROFILE: '' }, '/srv/app').profile).toBe('steady')
+})
+
+test('an unknown profile and a non-positive override fail fast', () => {
+  expect(() => loadConfig({ PIPELINE_PROFILE: 'turbo' }, '/srv/app')).toThrow(ConfigError)
+  expect(() => loadConfig({ PIPELINE_DAILY_CALL_LIMIT: '0' }, '/srv/app')).toThrow(ConfigError)
+  expect(() => loadConfig({ PIPELINE_DISCOVERY_ROUNDS: 'many' }, '/srv/app')).toThrow(ConfigError)
 })

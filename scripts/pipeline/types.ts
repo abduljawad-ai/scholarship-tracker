@@ -155,6 +155,32 @@ export interface SearchBudgets {
   retryBackoffMs: number
 }
 
+/**
+ * Local safety caps for one discovery pass. These are not vendor quotas: the
+ * workflow job still has a 45-minute wall clock.
+ */
+export interface DiscoveryBudgets {
+  maxRounds: number
+  maxQueriesPerRound: number
+  maxQueriesPerRun: number
+  urlsPerQuery: number
+  maxFetchesPerRun: number
+  maxFetchesPerRound: number
+  pagesPerClassifyCall: number
+  maxClassifyCalls: number
+  maxGapCalls: number
+  maxCandidatesPerRun: number
+  maxPendingCandidates: number
+  minTextLength: number
+  fetchTimeoutMs: number
+  fetchAttempts: number
+  softDeadlineMs: number
+  hardDeadlineMs: number
+  maxIndexUrlsPerSource: number
+  maxChildSitemaps: number
+  maxSurfaceUrlsPerSource: number
+}
+
 export interface SearchResult {
   url: string
   title: string
@@ -194,17 +220,21 @@ export interface PipelineConfig {
   runStatusPath: string
   reportsDir: string
   promptsDir: string
+  profile: PipelineProfile
   providers: Partial<Record<ProviderId, ProviderSettings>>
   search: {
     providers: Partial<Record<SearchProviderId, SearchProviderSettings>>
     budgets: SearchBudgets
   }
+  discovery: DiscoveryBudgets
   routing: Record<AiTask, ProviderId[]>
   dailyCallLimit: number
   maxAttempts: number
   requestTimeoutMs: number
   userAgent: string
 }
+
+export type PipelineProfile = "steady" | "boost"
 
 export interface ItemCheckpoint {
   state: ItemState

@@ -15,6 +15,7 @@ import { normalizeUrl, quoteAppearsIn } from "./text"
 import type {
   Candidate,
   DiscoveredVia,
+  DiscoveryBudgets,
   DiscoveryHostHealth,
   DiscoveryQuery,
   DiscoveryState,
@@ -28,6 +29,7 @@ import type {
 } from "./types"
 import { isAllowedApplyUrl, isAllowedHost } from "./urls"
 
+export type { DiscoveryBudgets }
 export { normalizeUrl }
 
 // ---------------------------------------------------------------------------
@@ -590,28 +592,6 @@ export function buildGapRequest(input: GapInput, promptsDir: string): {
 // ---------------------------------------------------------------------------
 // Budgets and the loop
 // ---------------------------------------------------------------------------
-
-export interface DiscoveryBudgets {
-  maxRounds: number
-  maxQueriesPerRound: number
-  maxQueriesPerRun: number
-  urlsPerQuery: number
-  maxFetchesPerRun: number
-  maxFetchesPerRound: number
-  pagesPerClassifyCall: number
-  maxClassifyCalls: number
-  maxGapCalls: number
-  maxCandidatesPerRun: number
-  maxPendingCandidates: number
-  minTextLength: number
-  fetchTimeoutMs: number
-  fetchAttempts: number
-  softDeadlineMs: number
-  hardDeadlineMs: number
-  maxIndexUrlsPerSource: number
-  maxChildSitemaps: number
-  maxSurfaceUrlsPerSource: number
-}
 
 export const DEFAULT_DISCOVERY_BUDGETS: DiscoveryBudgets = {
   maxRounds: 3,

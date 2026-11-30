@@ -1,16 +1,28 @@
 // Pipeline configuration from the environment. Every path resolves against a
 // root so tests and dry runs never touch the real repository.
 import path from "node:path"
+import { DEFAULT_DISCOVERY_BUDGETS } from "./discover"
 import { parseKeyPool } from "./key-pool"
 import type {
   AiTask,
+  DiscoveryBudgets,
   PipelineConfig,
+  PipelineProfile,
   ProviderId,
   ProviderSettings,
   SearchBudgets,
   SearchProviderId,
   SearchProviderSettings,
 } from "./types"
+
+export type { PipelineProfile }
+
+export class ConfigError extends Error {
+  constructor(message: string) {
+    super(message)
+    this.name = "ConfigError"
+  }
+}
 
 export const USER_AGENT =
   "ScholarshipTrackerBot/1.0 (+https://github.com/abduljawad-ai/scholarship-tracker)"
@@ -38,6 +50,56 @@ function singleKey(apiKey: string, label: string) {
     apiKey,
     keys: [{ label, apiKey }],
   }
+}
+
+/**
+ * Local safety caps, not vendor quotas. Boost raises how much a single manual
+ * run may do; it never changes a provider's own rate limit and it never
+ * extends the 45-minute workflow job.
+ */
+const PROFILE_OVERRIDES: Record<
+  PipelineProfile,
+  {
+    dailyCallLimit: number
+    discovery: Partial<DiscoveryBudgets>
+    search: Partial<Pick<SearchBudgets, "maxQueriesPerRun" | "maxFetchesPerRun">>
+  }
+> = {
+  steady: { dailyCallLimit: 180, discovery: {}, search: {} },
+  boost: {
+    dailyCallLimit: 300,
+    discovery: {
+      maxRounds: 5,
+      maxQueriesPerRun: 30,
+      maxFetchesPerRun: 60,
+      maxCandidatesPerRun: 16,
+      maxClassifyCalls: 40,
+    },
+    search: { maxQueriesPerRun: 20, maxFetchesPerRun: 30 },
+  },
+}
+
+function readProfile(value: string | undefined): PipelineProfile {
+  if (value === undefined || value === "") return "steady"
+  if (value === "steady" || value === "boost") return value
+  throw new ConfigError(`PIPELINE_PROFILE must be steady or boost, not "${value}"`)
+}
+
+function readPositiveInt(
+  env: Record<string, string | undefined>,
+  name: string,
+  fallback: number,
+): number {
+  const raw = env[name]
+  if (raw === undefined || raw.trim() === "") return fallback
+  if (!/^\d+$/.test(raw.trim())) {
+    throw new ConfigError(`${name} must be a whole number greater than zero, not "${raw}"`)
+  }
+  const value = Number(raw)
+  if (!Number.isSafeInteger(value) || value <= 0) {
+    throw new ConfigError(`${name} must be a whole number greater than zero, not "${raw}"`)
+  }
+  return value
 }
 
 export function loadConfig(
@@ -120,6 +182,49 @@ export function loadConfig(
   }
 
   const resolve = (relative: string): string => path.resolve(root, relative)
+  const profile = readProfile(env.PIPELINE_PROFILE)
+  const overrides = PROFILE_OVERRIDES[profile]
+
+  const discovery: DiscoveryBudgets = {
+    ...DEFAULT_DISCOVERY_BUDGETS,
+    ...overrides.discovery,
+  }
+  discovery.maxRounds = readPositiveInt(
+    env,
+    "PIPELINE_DISCOVERY_ROUNDS",
+    discovery.maxRounds,
+  )
+  discovery.maxQueriesPerRun = readPositiveInt(
+    env,
+    "PIPELINE_DISCOVERY_QUERIES",
+    discovery.maxQueriesPerRun,
+  )
+  discovery.maxFetchesPerRun = readPositiveInt(
+    env,
+    "PIPELINE_DISCOVERY_FETCHES",
+    discovery.maxFetchesPerRun,
+  )
+  discovery.maxCandidatesPerRun = readPositiveInt(
+    env,
+    "PIPELINE_DISCOVERY_CANDIDATES",
+    discovery.maxCandidatesPerRun,
+  )
+
+  const searchBudgets: SearchBudgets = {
+    ...DEFAULT_SEARCH_BUDGETS,
+    ...overrides.search,
+  }
+  searchBudgets.maxQueriesPerRun = readPositiveInt(
+    env,
+    "PIPELINE_SEARCH_QUERIES",
+    searchBudgets.maxQueriesPerRun,
+  )
+  searchBudgets.maxFetchesPerRun = readPositiveInt(
+    env,
+    "PIPELINE_SEARCH_FETCHES",
+    searchBudgets.maxFetchesPerRun,
+  )
+
   const routing: Record<AiTask, ProviderId[]> = {
     extract: ["groq", "gemini"],
     // Cloudflare is an independent vendor and a safer long-page fallback.
@@ -145,13 +250,19 @@ export function loadConfig(
     runStatusPath: resolve("src/data/run-status.json"),
     reportsDir: resolve("pipeline/runs"),
     promptsDir: resolve("pipeline/prompts"),
+    profile,
     providers,
     search: {
       providers: searchProviders,
-      budgets: DEFAULT_SEARCH_BUDGETS,
+      budgets: searchBudgets,
     },
+    discovery,
     routing,
-    dailyCallLimit: 180,
+    dailyCallLimit: readPositiveInt(
+      env,
+      "PIPELINE_DAILY_CALL_LIMIT",
+      overrides.dailyCallLimit,
+    ),
     maxAttempts: 3,
     requestTimeoutMs: 60_000,
     userAgent: USER_AGENT,

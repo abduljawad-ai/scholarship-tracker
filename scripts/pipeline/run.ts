@@ -605,6 +605,7 @@ export async function runPipeline(options: RunOptions): Promise<RunResult> {
           sources: activeSources,
           now,
           fetchImpl,
+          budgets: config.discovery,
           sleep: options.sleep,
           random: options.random,
         })
