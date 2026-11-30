@@ -55,3 +55,13 @@ test('a block with an unknown type is rejected', () => {
 test('a bullets block requires items', () => {
   expect(() => parseProgram({ ...seed, details: [{ type: 'bullets', heading: 'x' }] })).toThrow()
 })
+
+test('a bullets block can be ordered for numbered steps', () => {
+  const p = parseProgram({
+    ...seed,
+    details: [
+      { type: 'bullets', heading: 'How to apply', items: ['Create an account', 'Upload documents'], ordered: true },
+    ],
+  })
+  expect(p.details![0]).toMatchObject({ type: 'bullets', ordered: true })
+})

@@ -59,7 +59,7 @@ export const DetailBlockSchema = z.discriminatedUnion("type", [
     .object({ type: z.literal("paragraph"), heading: z.string().optional(), text: z.string().min(1), sourceUrl: DetailSourceUrl })
     .strict(),
   z
-    .object({ type: z.literal("bullets"), heading: z.string().optional(), items: z.array(z.string().min(1)).min(1), sourceUrl: DetailSourceUrl })
+    .object({ type: z.literal("bullets"), heading: z.string().optional(), items: z.array(z.string().min(1)).min(1), ordered: z.boolean().optional(), sourceUrl: DetailSourceUrl })
     .strict(),
   z
     .object({ type: z.literal("key-values"), heading: z.string().optional(), rows: z.array(z.tuple([z.string().min(1), z.string().min(1)])).min(1), sourceUrl: DetailSourceUrl })

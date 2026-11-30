@@ -499,9 +499,9 @@ time,
 }
 
 .status-badge--closed {
-  border-color: var(--color-border);
-  background: var(--color-surface-alt);
-  color: var(--color-text-muted);
+  border-color: var(--color-urgent-text);
+  background: var(--color-urgent-surface);
+  color: var(--color-urgent-text);
 }
 
 .chip {
@@ -1530,6 +1530,84 @@ legend.field-label {
   align-content: start;
   gap: var(--space-3);
   min-width: 0;
+}
+
+/* Compact home filters: the four controls a student reaches for are always on
+   top, on every screen size. Sort appears only after a study level is chosen. */
+.compact-filters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2) var(--space-3);
+  margin-top: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-medium);
+  background: var(--color-surface);
+}
+
+.compact-filters .field {
+  min-width: 0;
+}
+
+.compact-filters select {
+  width: 100%;
+  min-height: 44px;
+}
+
+.compact-filters [hidden] {
+  display: none !important;
+}
+
+.compact-filters .field--sort,
+.compact-more {
+  grid-column: 1 / -1;
+}
+
+.compact-more__summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+  color: var(--color-text);
+  font-size: var(--type-sm);
+  font-weight: 600;
+}
+
+.compact-more__body {
+  display: grid;
+  gap: var(--space-3);
+  padding-top: var(--space-2);
+}
+
+@media (min-width: 48rem) {
+  .compact-filters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .compact-filters .field--sort {
+    grid-column: auto;
+  }
+}
+
+@media (min-width: 64rem) {
+  .compact-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    padding: var(--space-4);
+  }
+
+  .compact-filters > .field {
+    flex: 1 1 9.5rem;
+  }
+
+  .compact-filters > .field--sort {
+    flex: 0 1 11rem;
+  }
+
+  .compact-more {
+    flex-basis: 100%;
+  }
 }
 
 .eligible-note {
@@ -3528,10 +3606,16 @@ legend.field-label {
 }
 
 .details-body__heading {
-  margin: var(--space-4) 0 var(--space-2);
-  font-size: var(--type-lg);
+  margin: var(--space-5) 0 var(--space-2);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+  font-size: var(--type-2xl);
   font-weight: 700;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
+}
+
+.details-body__heading:first-of-type {
+  margin-top: var(--space-4);
 }
 
 .details-body__para {
@@ -3539,8 +3623,8 @@ legend.field-label {
 }
 
 .details-body__subhead {
-  margin: 0 0 var(--space-1);
-  font-size: var(--type-sm);
+  margin: 0 0 var(--space-2);
+  font-size: var(--type-base);
   font-weight: 700;
   color: var(--color-text);
 }
@@ -3566,6 +3650,7 @@ legend.field-label {
   margin: 0;
   display: grid;
   gap: var(--space-2);
+  max-width: 68ch;
 }
 
 .details-body__kv-row {

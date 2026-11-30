@@ -88,6 +88,7 @@ ordered array of blocks. Each block has a `type`:
 - `{"type":"heading","heading":"..."}` — a section heading.
 - `{"type":"paragraph","heading":"...","text":"...","sourceUrl":"..."}` — prose.
 - `{"type":"bullets","heading":"...","items":["...","..."],"sourceUrl":"..."}` — a list.
+  Add `"ordered":true` for numbered steps, such as how to apply.
 - `{"type":"key-values","heading":"...","rows":[["Key","Value"]],"sourceUrl":"..."}` — pairs.
 - `{"type":"table","heading":"...","columns":["A","B"],"rows":[["x","y"]],"sourceUrl":"..."}` — a table.
 

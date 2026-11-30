@@ -21,6 +21,13 @@ type Sort = Parameters<typeof sortIndex>[1]
 const FUNDING_VALUES: Funding[] = ['all', 'fully', 'stipend', 'tuition', 'partial']
 const DEADLINE_VALUES: DeadlineWindow[] = ['all', '30', '90']
 const SORT_VALUES: Sort[] = ['newest', 'best-funded', 'deadline']
+type TrustFilter = NonNullable<FilterState['trust']>
+const TRUST_VALUES: TrustFilter[] = ['all', 'verified', 'provisional', 'unverified']
+const TRUST_CHIP_LABELS: Record<Exclude<TrustFilter, 'all'>, string> = {
+  verified: 'Verified only',
+  provisional: 'Provisional only',
+  unverified: 'Unverified only',
+}
 
 const FUNDING_CHIP_LABELS: Record<Exclude<Funding, 'all'>, string> = {
   fully: 'Fully funded',
@@ -97,10 +104,15 @@ function init(): void {
   if (!grid || !form || !count || !empty || !pagination || !pageStatus) return
 
   const search = required<HTMLInputElement>(form, '[data-filter="q"]')
-  const levelGroup = required<HTMLElement>(form, '[data-filter="level"]')
+  // Home uses compact <select>s; the archive keeps its radio groups. Support
+  // both so one script drives both pages.
+  const levelControl = required<HTMLElement>(form, '[data-filter="level"]')
+  const levelSelect = levelControl instanceof HTMLSelectElement ? levelControl : null
   const current = form.querySelector<HTMLSelectElement>('[data-filter="current"]')
   const country = required<HTMLSelectElement>(form, '[data-filter="country"]')
-  const fundingGroup = required<HTMLElement>(form, '[data-filter="funding"]')
+  const fundingControl = required<HTMLElement>(form, '[data-filter="funding"]')
+  const fundingSelect = fundingControl instanceof HTMLSelectElement ? fundingControl : null
+  const trust = form.querySelector<HTMLSelectElement>('[data-filter="trust"]')
   const deadlineGroup = form.querySelector<HTMLElement>('[data-filter="deadline"]')
   const eligible = form.querySelector<HTMLInputElement>('[data-filter="eligible"]')
   const sort = required<HTMLSelectElement>(document, '[data-filter="sort"]')
@@ -115,8 +127,12 @@ function init(): void {
   const ribbon = document.querySelector<HTMLElement>('[data-quick-ribbon]')
   const viewToggle = document.querySelector<HTMLElement>('[data-view-toggle]')
 
-  const levelInputs = [...levelGroup.querySelectorAll<HTMLInputElement>('input[type="radio"]')]
-  const fundingInputs = [...fundingGroup.querySelectorAll<HTMLInputElement>('input[type="radio"]')]
+  const levelInputs = levelSelect
+    ? []
+    : [...levelControl.querySelectorAll<HTMLInputElement>('input[type="radio"]')]
+  const fundingInputs = fundingSelect
+    ? []
+    : [...fundingControl.querySelectorAll<HTMLInputElement>('input[type="radio"]')]
   const deadlineInputs = deadlineGroup
     ? [...deadlineGroup.querySelectorAll<HTMLInputElement>('input[type="radio"]')]
     : []
@@ -186,6 +202,7 @@ function init(): void {
           ? countryParam
           : 'all',
       funding: isOneOf(fundingParam, FUNDING_VALUES) ? fundingParam : 'all',
+      trust: isOneOf(params.get('trust'), TRUST_VALUES) ? (params.get('trust') as TrustFilter) : 'all',
       deadlineWindow:
         listStatus === 'active' && isOneOf(deadlineParam, DEADLINE_VALUES) ? deadlineParam : 'all',
       sort: sortFrom(sortParam),
@@ -201,6 +218,17 @@ function init(): void {
     for (const input of inputs) input.checked = input.value === value
   }
 
+  /** Reads a filter control whether it is a <select> (home) or radios (archive). */
+  function controlValue(
+    select: HTMLSelectElement | null,
+    inputs: HTMLInputElement[],
+    fallback: string,
+  ): string {
+    if (select) return select.value
+    const checked = inputs.find((input) => input.checked)
+    return checked ? checked.value : fallback
+  }
+
   function syncSortRow(): void {
     if (!sortRow) return
     // Reveal the sort control only once a study level is chosen; compact by default.
@@ -209,10 +237,13 @@ function init(): void {
 
   function syncControls(): void {
     search.value = state.query
-    checkRadio(levelInputs, state.level)
+    if (levelSelect) levelSelect.value = state.level
+    else checkRadio(levelInputs, state.level)
     if (current) current.value = state.currentLevel
     country.value = state.country ?? 'all'
-    checkRadio(fundingInputs, state.funding)
+    if (fundingSelect) fundingSelect.value = state.funding
+    else checkRadio(fundingInputs, state.funding)
+    if (trust) trust.value = state.trust ?? 'all'
     checkRadio(deadlineInputs, state.deadlineWindow)
     sort.value = state.sort
     if (eligible) eligible.checked = state.eligibleOnly
@@ -226,6 +257,7 @@ function init(): void {
     if (current && state.currentLevel !== 'none') params.set('current', state.currentLevel)
     if (state.country && state.country !== 'all') params.set('country', state.country)
     if (state.funding !== 'all') params.set('funding', state.funding)
+    if (state.trust && state.trust !== 'all') params.set('trust', state.trust)
     if (deadlineGroup && state.deadlineWindow !== 'all')
       params.set('deadline', state.deadlineWindow)
     if (state.sort !== 'newest') params.set('sort', state.sort)
@@ -271,6 +303,13 @@ function init(): void {
       list.push({
         label: FUNDING_CHIP_LABELS[funding as Exclude<Funding, 'all'>],
         clear: () => { state.funding = 'all' },
+      })
+    }
+    if (state.trust && state.trust !== 'all') {
+      const trustValue = state.trust
+      list.push({
+        label: TRUST_CHIP_LABELS[trustValue as Exclude<TrustFilter, 'all'>],
+        clear: () => { state.trust = 'all' },
       })
     }
     if (deadlineGroup && state.deadlineWindow !== 'all') {
@@ -405,9 +444,9 @@ function init(): void {
     state.query = search.value
     changed()
   })
-  levelGroup.addEventListener('change', () => {
-    const checked = levelInputs.find((input) => input.checked)
-    state.level = checked && isStudyLevel(checked.value) ? checked.value : 'all'
+  levelControl.addEventListener('change', () => {
+    const value = controlValue(levelSelect, levelInputs, 'all')
+    state.level = isStudyLevel(value) ? value : 'all'
     syncSortRow()
     changed()
   })
@@ -432,9 +471,13 @@ function init(): void {
     state.country = country.value === 'all' ? 'all' : country.value
     changed()
   })
-  fundingGroup.addEventListener('change', () => {
-    const checked = fundingInputs.find((input) => input.checked)
-    state.funding = checked && isOneOf(checked.value, FUNDING_VALUES) ? checked.value : 'all'
+  fundingControl.addEventListener('change', () => {
+    const value = controlValue(fundingSelect, fundingInputs, 'all')
+    state.funding = isOneOf(value, FUNDING_VALUES) ? value : 'all'
+    changed()
+  })
+  trust?.addEventListener('change', () => {
+    state.trust = isOneOf(trust.value, TRUST_VALUES) ? trust.value : 'all'
     changed()
   })
   deadlineGroup?.addEventListener('change', () => {
@@ -467,6 +510,7 @@ function init(): void {
       if (current) state.currentLevel = 'none'
       state.country = 'all'
       state.funding = 'all'
+      state.trust = 'all'
       state.deadlineWindow = 'all'
       state.sort = 'newest'
       state.eligibleOnly = false
@@ -489,6 +533,7 @@ function init(): void {
       state.level = 'all'
       state.country = 'all'
       state.funding = 'all'
+      state.trust = 'all'
       state.deadlineWindow = 'all'
       state.eligibleOnly = false
     } else if (preset === 'eligible') {

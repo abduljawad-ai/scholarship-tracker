@@ -4,14 +4,14 @@ test('lists seed programs and filters by study level', async ({ page }) => {
   await page.goto('/')
   await expect(page.getByTestId('listing-card').first()).toBeVisible()
   const before = await page.getByTestId('listing-card').count()
-  await page.getByRole('radio', { name: 'PhD', exact: true }).check()
+  await page.locator('#level-select').selectOption('phd')
   const after = await page.getByTestId('listing-card').count()
   expect(after).toBeLessThanOrEqual(before)
 })
 
 test('eligible toggle shows the honest note and only active items', async ({ page }) => {
   await page.goto('/')
-  await page.getByLabel(/eligible only/i).check()
+  await page.getByRole('button', { name: /likely eligible/i }).click()
   await expect(page.getByTestId('eligible-note')).toBeVisible()
   await expect(page.getByTestId('eligible-note')).toContainText(/Likely eligible/i)
 })
@@ -47,7 +47,7 @@ test('choosing a current stage does not force a study-level filter', async ({ pa
   await page.goto('/')
   await page.getByLabel(/i'm currently in/i).selectOption('matric')
   // The old behaviour auto-checked a study level (the trap). It must not.
-  await expect(page.getByRole('radio', { name: 'All', exact: true })).toBeChecked()
+  await expect(page.locator('#level-select')).toHaveValue('all')
 })
 
 test('an unverified deadline is never rendered as a date', async ({ page }) => {
@@ -60,9 +60,9 @@ test('choosing a study level reveals sort; All collapses it', async ({ page }) =
   await page.goto('/')
   const sort = page.locator('[data-sort-row]')
   await expect(sort).toBeHidden()
-  await page.getByRole('radio', { name: "Master's" }).check()
+  await page.locator('#level-select').selectOption('master')
   await expect(sort).toBeVisible()
-  await page.getByRole('radio', { name: 'All', exact: true }).check()
+  await page.locator('#level-select').selectOption('all')
   await expect(sort).toBeHidden()
 })
 
@@ -112,4 +112,46 @@ test('a filtered feed shows no empty group heading', async ({ page }) => {
   const cards = await page.getByTestId('listing-card').count()
   expect(headings).toBeGreaterThan(0)
   expect(cards).toBeGreaterThan(0)
+})
+
+test('compact filters stay visible and usable on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 })
+  await page.goto('/')
+  await expect(page.locator('#level-select')).toBeVisible()
+  await expect(page.locator('#country')).toBeVisible()
+  await expect(page.locator('#funding')).toBeVisible()
+  await expect(page.locator('#trust')).toBeVisible()
+  await page.locator('#level-select').selectOption('master')
+  await expect(page.locator('[data-sort-row]')).toBeVisible()
+})
+
+test('trust filter keeps only the chosen trust label', async ({ page }) => {
+  await page.goto('/')
+  await page.locator('#trust').selectOption('unverified')
+  const badges = await page.$$eval('[data-testid="listing-card"] .status-badge', (els) =>
+    els.map((el) => el.textContent?.trim() ?? ''),
+  )
+  expect(badges.length).toBeGreaterThan(0)
+  expect(badges.filter((b) => b === 'Unverified').length).toBeGreaterThan(0)
+  // Every card carries an Unverified trust badge; the lifecycle badge may differ.
+  const cards = await page.getByTestId('listing-card').count()
+  expect(badges.filter((b) => b === 'Unverified').length).toBe(cards)
+})
+
+test('the nav no longer lists Archive or Unconfirmed', async ({ page }) => {
+  await page.goto('/')
+  const nav = page.locator('.site-nav')
+  await expect(nav.getByText('Archive', { exact: true })).toHaveCount(0)
+  await expect(nav.getByText('Unconfirmed', { exact: true })).toHaveCount(0)
+})
+
+test('a closed card carries the red closed badge', async ({ page }) => {
+  await page.goto('/')
+  const badge = page.locator('.status-badge--closed').first()
+  await expect(badge).toBeVisible()
+  const colour = await badge.evaluate((el) => getComputedStyle(el).backgroundColor)
+  const [r, g, b] = colour.match(/\d+/g)!.map(Number)
+  // The closed stamp is red: its red channel leads, unlike the grey unverified badge.
+  expect(r).toBeGreaterThan(g)
+  expect(r).toBeGreaterThan(b)
 })

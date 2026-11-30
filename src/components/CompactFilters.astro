@@ -1,0 +1,116 @@
+---
+// Compact filter bar for the home feed. The four controls a student actually
+// reaches for (study level, country, funding, trust) are always visible on top,
+// on every screen size. The sort control stays collapsed until a study level is
+// chosen. Deadline and eligibility live under "More filters".
+import { STUDY_LEVELS } from '../lib/constants'
+import { studyLevelLabel } from '../lib/format'
+
+interface Props {
+  countries: string[]
+}
+
+const { countries } = Astro.props
+---
+
+<div class="compact-filters">
+  <div class="field">
+    <label class="field-label" for="level-select">Study level</label>
+    <select id="level-select" data-filter="level">
+      <option value="all" selected>All levels</option>
+      {STUDY_LEVELS.map((level) => (
+        <option value={level}>{studyLevelLabel(level)}</option>
+      ))}
+    </select>
+  </div>
+
+  <div class="field">
+    <label class="field-label" for="country">Country</label>
+    <select id="country" data-filter="country">
+      <option value="all">All countries</option>
+      {countries.map((country) => (
+        <option value={country}>{country}</option>
+      ))}
+    </select>
+  </div>
+
+  <div class="field">
+    <label class="field-label" for="funding">Funding</label>
+    <select id="funding" data-filter="funding">
+      <option value="all" selected>All funding</option>
+      <option value="fully">Fully funded</option>
+      <option value="tuition">Tuition covered</option>
+      <option value="stipend">Stipend</option>
+      <option value="partial">Partial funding</option>
+    </select>
+  </div>
+
+  <div class="field">
+    <label class="field-label" for="trust">Trust</label>
+    <select id="trust" data-filter="trust">
+      <option value="all" selected>All trust</option>
+      <option value="verified">Verified</option>
+      <option value="provisional">Provisional</option>
+      <option value="unverified">Unverified</option>
+    </select>
+  </div>
+
+  <div class="field">
+    <label class="field-label" for="current-level">I'm currently in</label>
+    <select id="current-level" data-filter="current">
+      <option value="none" selected>None</option>
+      {STUDY_LEVELS.map((level) => (
+        <option value={level}>{studyLevelLabel(level)}</option>
+      ))}
+    </select>
+  </div>
+
+  <div class="field field--sort" data-sort-row hidden>
+    <label class="field-label" for="sort">Sort by</label>
+    <select id="sort" data-filter="sort" name="sort">
+      <option value="newest">Newest first</option>
+      <option value="best-funded">Best funded</option>
+      <option value="deadline">Soonest deadline</option>
+    </select>
+  </div>
+
+  <details class="compact-more">
+    <summary class="compact-more__summary">More filters</summary>
+    <div class="compact-more__body">
+      <fieldset class="filter-group">
+        <legend class="filter-group__title">Deadline horizon</legend>
+        <div class="radio-list" data-filter="deadline">
+          <label class="radio-row">
+            <input type="radio" name="deadline" value="all" checked />
+            <span>Any deadline</span>
+          </label>
+          <label class="radio-row">
+            <input type="radio" name="deadline" value="30" />
+            <span>Next 30 days</span>
+          </label>
+          <label class="radio-row">
+            <input type="radio" name="deadline" value="90" />
+            <span>Next 90 days</span>
+          </label>
+        </div>
+        <p class="filter-panel__note">
+          Only a verified deadline can fall inside a window. Unconfirmed dates are never counted.
+        </p>
+      </fieldset>
+
+      <fieldset class="filter-group">
+        <legend class="filter-group__title">Eligibility</legend>
+        <label class="checkbox-label">
+          <input type="checkbox" data-filter="eligible" />
+          <span>Eligible only</span>
+        </label>
+        <p class="filter-panel__note">
+          Shows only listings marked <strong>Likely eligible</strong> for your current stage.
+          Confirm the details on each official page before applying.
+        </p>
+      </fieldset>
+
+      <button type="button" class="reset-filters" data-clear-filters>Reset filters</button>
+    </div>
+  </details>
+</div>

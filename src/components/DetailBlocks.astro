@@ -38,9 +38,15 @@ const sourceUrl = visible.find(
         {block.type === 'bullets' && (
           <div class="details-body__para">
             {block.heading && <h4 class="details-body__subhead">{block.heading}</h4>}
-            <ul class="details-body__list">
-              {block.items.map((item) => <li>{item}</li>)}
-            </ul>
+            {block.ordered ? (
+              <ol class="details-body__list details-body__list--ordered">
+                {block.items.map((item) => <li>{item}</li>)}
+              </ol>
+            ) : (
+              <ul class="details-body__list">
+                {block.items.map((item) => <li>{item}</li>)}
+              </ul>
+            )}
           </div>
         )}
         {block.type === 'key-values' && (

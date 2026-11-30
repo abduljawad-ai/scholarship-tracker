@@ -45,6 +45,8 @@ export interface FilterState {
   funding: "all" | "fully" | "stipend" | "tuition" | "partial"
   deadlineWindow: "all" | "30" | "90"
   status: "active" | "archived" | "all"
+  /** Trust filter: verified / provisional / unverified. Absent means all. */
+  trust?: "all" | "verified" | "provisional" | "unverified"
 }
 
 const FUNDING_FILTER: Record<Exclude<FilterState["funding"], "all">, FundingType> = {
@@ -216,6 +218,9 @@ export function filterIndex(
       if (!entry.likelyEligibleFor.includes(filters.currentLevel)) continue
     }
     if (filters.funding !== "all" && entry.fundingType !== FUNDING_FILTER[filters.funding]) continue
+    if (filters.trust && filters.trust !== "all") {
+      if (entry.trustLabel.toLowerCase() !== filters.trust) continue
+    }
     if (filters.deadlineWindow !== "all") {
       const n = Number(filters.deadlineWindow)
       if (!(entry.deadlineVerified && entry.nextDeadline !== null)) continue

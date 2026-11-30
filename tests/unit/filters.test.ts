@@ -103,3 +103,14 @@ test('sortGrouped keeps active before leads before closed', () => {
     'program:active', 'lead:unknown', 'program:closed',
   ])
 })
+
+test('trust filter partitions entries and matches the card label', () => {
+  const base = { query: '', level: 'all' as const, currentLevel: 'none' as const, eligibleOnly: false, funding: 'all' as const, deadlineWindow: 'all' as const, status: 'all' as const }
+  const verified = filterIndex(entries, { ...base, trust: 'verified' }, now)
+  const provisional = filterIndex(entries, { ...base, trust: 'provisional' }, now)
+  const unverified = filterIndex(entries, { ...base, trust: 'unverified' }, now)
+  expect(verified.every((e) => e.trustLabel === 'Verified')).toBe(true)
+  expect(provisional.every((e) => e.trustLabel === 'Provisional')).toBe(true)
+  expect(unverified.every((e) => e.trustLabel === 'Unverified')).toBe(true)
+  expect(verified.length + provisional.length + unverified.length).toBe(entries.length)
+})
