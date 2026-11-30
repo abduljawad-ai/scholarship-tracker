@@ -27,3 +27,31 @@ test('null deadline is allowed', () => {
   ok.cycles[0].dates.deadline = null
   expect(parseProgram(ok).cycles[0].dates.deadline).toBeNull()
 })
+
+test('program without details has no details field', () => {
+  const p = parseProgram(seed)
+  expect(p.details ?? []).toEqual([])
+})
+
+test('program accepts typed detail blocks', () => {
+  const p = parseProgram({
+    ...seed,
+    details: [
+      { type: 'heading', heading: 'Seats' },
+      { type: 'bullets', heading: 'Documents', items: ['CNIC', 'Transcript'], sourceUrl: 'https://x.edu/p' },
+      { type: 'key-values', heading: 'Funding', rows: [['Stipend', 'PKR 3,500'], ['Currency', 'PKR']] },
+      { type: 'table', heading: 'Districts', columns: ['District', 'Seats'], rows: [['Karachi', '10']] },
+      { type: 'paragraph', heading: 'Note', text: 'Apply online.' },
+    ],
+  })
+  expect(p.details).toHaveLength(5)
+  expect(p.details![1]!.type).toBe('bullets')
+})
+
+test('a block with an unknown type is rejected', () => {
+  expect(() => parseProgram({ ...seed, details: [{ type: 'chart' }] })).toThrow()
+})
+
+test('a bullets block requires items', () => {
+  expect(() => parseProgram({ ...seed, details: [{ type: 'bullets', heading: 'x' }] })).toThrow()
+})

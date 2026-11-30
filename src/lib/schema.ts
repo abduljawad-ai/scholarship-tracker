@@ -42,6 +42,35 @@ export const TrustSchema = z
 
 export type Trust = z.infer<typeof TrustSchema>
 
+export const DETAIL_BLOCK_TYPES = [
+  "heading",
+  "paragraph",
+  "bullets",
+  "key-values",
+  "table",
+] as const
+export type DetailBlockType = (typeof DETAIL_BLOCK_TYPES)[number]
+
+const DetailSourceUrl = z.string().regex(HTTPS_URL_RE, "expected https URL").optional()
+
+export const DetailBlockSchema = z.discriminatedUnion("type", [
+  z.object({ type: z.literal("heading"), heading: z.string().min(1) }).strict(),
+  z
+    .object({ type: z.literal("paragraph"), heading: z.string().optional(), text: z.string().min(1), sourceUrl: DetailSourceUrl })
+    .strict(),
+  z
+    .object({ type: z.literal("bullets"), heading: z.string().optional(), items: z.array(z.string().min(1)).min(1), sourceUrl: DetailSourceUrl })
+    .strict(),
+  z
+    .object({ type: z.literal("key-values"), heading: z.string().optional(), rows: z.array(z.tuple([z.string().min(1), z.string().min(1)])).min(1), sourceUrl: DetailSourceUrl })
+    .strict(),
+  z
+    .object({ type: z.literal("table"), heading: z.string().optional(), columns: z.array(z.string().min(1)).min(1), rows: z.array(z.array(z.string())), sourceUrl: DetailSourceUrl })
+    .strict(),
+])
+
+export type DetailBlock = z.infer<typeof DetailBlockSchema>
+
 export const CycleSchema = z
   .object({
     cycleId: z.string().min(1),
@@ -136,6 +165,7 @@ export const ProgramSchema = z
       .strict(),
     cycles: z.array(CycleSchema).min(1),
     trust: TrustSchema.optional(),
+    details: z.array(DetailBlockSchema).optional(),
     firstSeen: IsoDateTime,
     lastUpdated: IsoDateTime,
   })

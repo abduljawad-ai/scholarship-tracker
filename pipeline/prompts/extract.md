@@ -77,3 +77,19 @@ URL: {{sourceUrl}}
 Page text:
 
 {{pageText}}
+
+## Details (optional flexible body)
+
+If the page states facts that do not fit the cycles above — seat counts,
+stipend amount and currency, city/district/country lists, required documents or
+certificates, timings, special eligibility — return them as `details`: an
+ordered array of blocks. Each block has a `type`:
+
+- `{"type":"heading","heading":"..."}` — a section heading.
+- `{"type":"paragraph","heading":"...","text":"...","sourceUrl":"..."}` — prose.
+- `{"type":"bullets","heading":"...","items":["...","..."],"sourceUrl":"..."}` — a list.
+- `{"type":"key-values","heading":"...","rows":[["Key","Value"]],"sourceUrl":"..."}` — pairs.
+- `{"type":"table","heading":"...","columns":["A","B"],"rows":[["x","y"]],"sourceUrl":"..."}` — a table.
+
+Rules: copy `text`/`items`/`rows` values from the page (do not invent). Put the
+page URL in `sourceUrl`. Omit `details` entirely if the page has no extra facts.

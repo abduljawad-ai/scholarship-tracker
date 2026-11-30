@@ -1,6 +1,8 @@
 // Shared types for the data pipeline. Browser code must never import this
 // module; it is Node-only and describes the robot's contracts.
 
+import type { DetailBlock } from "../../src/lib/schema"
+
 export type AiTask = 'extract' | 'extract-long' | 'extract-image' | 'verify' | 'verify-image' | 'discover'
 
 export type ProviderId = 'gemini' | 'groq' | 'cloudflare' | 'openrouter'
@@ -89,6 +91,8 @@ export interface Extraction {
   pageKind: 'program' | 'index' | 'unknown'
   cycles: ExtractedCycle[]
   guide: Guide | null
+  /** Optional flexible body blocks; source-gated at merge. */
+  details?: DetailBlock[]
 }
 
 export interface AiRequest {

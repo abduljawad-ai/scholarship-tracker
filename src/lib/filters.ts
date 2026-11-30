@@ -1,6 +1,6 @@
 import type { FundingType } from "./constants"
 import { STUDY_LEVELS, type StudyLevel } from "./constants"
-import type { Program, Trust } from "./schema"
+import type { Program, Lead, Trust } from "./schema"
 import { isActive, latestClosedCycle, nextCycle } from "./selectors"
 import { evaluateEligibility } from "./eligibility"
 
@@ -26,13 +26,21 @@ export interface ProgramIndexEntry {
   sourceCount: number
   /** Deterministic trust stamp, when the robot assessed this program. */
   trust: Trust | null
+  /** "program" for a confirmed listing, "lead" for an unconfirmed pointer. */
+  kind: "program" | "lead"
+  /** Lifecycle for grouping/labels; "unknown" for an unchecked lead. */
+  lifecycle: "active" | "closed" | "unknown"
+  /** Trust label word shown on the card. */
+  trustLabel: "Verified" | "Provisional" | "Unverified"
+  /** Lead source URL, set only for kind === "lead". */
+  sourceUrl?: string
 }
 
 export interface FilterState {
   query: string
   level: StudyLevel | "all"
   country?: string | "all"
-  currentLevel: StudyLevel
+  currentLevel: StudyLevel | "none"
   eligibleOnly: boolean
   funding: "all" | "fully" | "stipend" | "tuition" | "partial"
   deadlineWindow: "all" | "30" | "90"
@@ -124,6 +132,51 @@ export function toIndexEntry(program: Program): ProgramIndexEntry {
     lastChecked,
     sourceCount,
     trust: program.trust ?? null,
+    kind: "program",
+    lifecycle: status === "active" ? "active" : "closed",
+    trustLabel: trustLabelFor(program.trust ?? null, deadlineVerified),
+  }
+}
+
+function trustLabelFor(trust: Trust | null, deadlineVerified: boolean): "Verified" | "Provisional" | "Unverified" {
+  if (trust) {
+    if (trust.band === "verified") return "Verified"
+    if (trust.band === "provisional") return "Provisional"
+    return "Unverified"
+  }
+  return deadlineVerified ? "Verified" : "Provisional"
+}
+
+/**
+ * A lead is a pointer, not a fact: kind "lead", lifecycle "unknown" (we have not
+ * confirmed open/closed), trust "Unverified". It carries no deadline and no
+ * funding. `status` is "archived" so it sorts after active programs but is
+ * grouped separately by `kind` in the home feed.
+ */
+export function toIndexEntryFromLead(lead: Lead): ProgramIndexEntry {
+  return {
+    programId: lead.leadId,
+    slug: lead.leadId,
+    title: lead.title,
+    provider: lead.provider,
+    country: lead.country ?? "Not confirmed",
+    fundedLevels: [],
+    applicantStages: [],
+    nextDeadline: null,
+    deadlineVerified: false,
+    fundingType: "unknown",
+    fundingVerified: false,
+    fundingScore: 0,
+    status: "archived",
+    firstSeen: lead.firstSeenAt,
+    likelyEligibleFor: [],
+    lastChecked: lead.lastChecked,
+    sourceCount: 1,
+    trust: lead.trust,
+    kind: "lead",
+    lifecycle: "unknown",
+    trustLabel: "Unverified",
+    sourceUrl: lead.sourceUrl,
   }
 }
 
@@ -158,7 +211,7 @@ export function filterIndex(
     if (filters.level !== "all" && !entry.fundedLevels.includes(filters.level)) continue
     if (filters.country && filters.country !== "all" && entry.country !== filters.country) continue
     if (filters.status !== "all" && entry.status !== filters.status) continue
-    if (filters.eligibleOnly) {
+    if (filters.eligibleOnly && filters.currentLevel !== "none") {
       if (entry.status !== "active") continue
       if (!entry.likelyEligibleFor.includes(filters.currentLevel)) continue
     }
@@ -202,4 +255,23 @@ export function sortIndex(
     })
   }
   return copy
+}
+
+/** Group order for the unified home feed: active, then leads, then closed. */
+function groupRank(entry: ProgramIndexEntry): number {
+  if (entry.kind === "lead") return 1
+  return entry.lifecycle === "active" ? 0 : 2
+}
+
+/**
+ * Sort within the fixed group order (active → unverified → closed). The chosen
+ * sort applies inside each group, so a client re-sort never mixes the groups.
+ */
+export function sortGrouped(
+  entries: ProgramIndexEntry[],
+  sort: "newest" | "best-funded" | "deadline",
+): ProgramIndexEntry[] {
+  const groups: ProgramIndexEntry[][] = [[], [], []]
+  for (const entry of entries) groups[groupRank(entry)]!.push(entry)
+  return groups.flatMap((group) => sortIndex(group, sort))
 }

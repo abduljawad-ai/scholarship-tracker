@@ -1,6 +1,6 @@
 // tests/unit/filters.test.ts
 import { expect, test } from 'vitest'
-import { filterIndex, sortIndex, toIndexEntry } from '../../src/lib/filters'
+import { filterIndex, sortIndex, sortGrouped, toIndexEntry, toIndexEntryFromLead } from '../../src/lib/filters'
 import { loadPrograms } from '../../src/lib/data'
 
 const entries = loadPrograms().map(toIndexEntry)
@@ -60,4 +60,46 @@ test('country filter matches the exact country', () => {
 test('partial funding matches the HEC need-based program', () => {
   const out = filterIndex(entries, { query: '', level: 'all', currentLevel: 'bachelor', eligibleOnly: false, funding: 'partial', deadlineWindow: 'all', status: 'all' }, now)
   expect(out.map(e => e.programId)).toEqual(['hec-need-based'])
+})
+
+test('a closed program has lifecycle closed', () => {
+  const closed = entries.find((e) => e.status === 'archived')
+  expect(closed?.lifecycle).toBe('closed')
+  expect(entries.find((e) => e.status === 'active')?.lifecycle).toBe('active')
+})
+
+test('a lead entry has kind lead and unknown lifecycle', () => {
+  const lead = toIndexEntryFromLead({
+    leadId: 'x', title: 'Some Scheme', provider: 'A Body', country: null,
+    sourceUrl: 'https://example.org/x', foundVia: 'search',
+    firstSeenAt: '2026-11-01T00:00:00.000Z', lastChecked: '2026-11-29',
+    status: 'lead', rejectionReason: null,
+    trust: { score: 30, band: 'third-party', assessedAt: '2026-11-29T00:00:00.000Z', factors: [] },
+    evidence: [], promotedTo: null,
+  })
+  expect(lead.kind).toBe('lead')
+  expect(lead.lifecycle).toBe('unknown')
+  expect(lead.status).toBe('archived') // leads sort into the "unverified" group, after active
+})
+
+test('none current level + eligibleOnly does not filter out entries', () => {
+  const out = filterIndex(entries, { query: '', level: 'all', currentLevel: 'none', eligibleOnly: true, funding: 'all', deadlineWindow: 'all', status: 'all' }, now)
+  expect(out.length).toBe(entries.length)
+})
+
+test('sortGrouped keeps active before leads before closed', () => {
+  const lead = toIndexEntryFromLead({
+    leadId: 'z-lead', title: 'Z Lead', provider: 'B', country: null,
+    sourceUrl: 'https://example.org/z', foundVia: 'search',
+    firstSeenAt: '2026-11-01T00:00:00.000Z', lastChecked: '2026-11-29',
+    status: 'lead', rejectionReason: null,
+    trust: { score: 30, band: 'third-party', assessedAt: '2026-11-29T00:00:00.000Z', factors: [] },
+    evidence: [], promotedTo: null,
+  })
+  const active = entries.find((e) => e.lifecycle === 'active')!
+  const closed = entries.find((e) => e.lifecycle === 'closed')!
+  const grouped = sortGrouped([closed, lead, active], 'newest')
+  expect(grouped.map((e) => e.kind + ':' + e.lifecycle)).toEqual([
+    'program:active', 'lead:unknown', 'program:closed',
+  ])
 })

@@ -4,7 +4,7 @@
 import { mkdirSync, renameSync, writeFileSync } from "node:fs"
 import path from "node:path"
 import { deriveCycleStatus } from "../../src/lib/cycle-status"
-import { parseProgram, type Cycle, type Program, type Trust } from "../../src/lib/schema"
+import { parseProgram, type Cycle, type DetailBlock, type Program, type Trust } from "../../src/lib/schema"
 import type { ExtractedCycle, Extraction, SourceConfig } from "./types"
 
 export interface MergeOptions {
@@ -42,6 +42,33 @@ function sourceUrlsFor(extraction: Extraction, source: SourceConfig): string[] {
     for (const url of source.pageUrls) urls.add(url)
   }
   return [...urls]
+}
+
+/**
+ * Keep only detail blocks whose sourceUrl is on an official host. A block with
+ * no sourceUrl (a heading) is kept; a block pointing off-host is dropped — the
+ * body is "reported on the official page", so an off-host source is not that.
+ */
+function gateDetails(
+  details: DetailBlock[] | undefined,
+  officialHosts: string[],
+): DetailBlock[] {
+  if (!details || details.length === 0) return []
+  const hostOk = (url: string): boolean => {
+    try {
+      const h = new URL(url).hostname.toLowerCase().replace(/^www\./, "")
+      return officialHosts.some((allowed) => {
+        const a = allowed.toLowerCase().replace(/^www\./, "")
+        return h === a || h.endsWith(`.${a}`)
+      })
+    } catch {
+      return false
+    }
+  }
+  return details.filter((block) => {
+    const url = (block as { sourceUrl?: string }).sourceUrl
+    return url === undefined || hostOk(url)
+  })
 }
 
 function refreshSources(
@@ -240,6 +267,8 @@ export function mergeExtraction(
     }
   }
 
+  const gatedDetails = gateDetails(extraction.details, source.officialHosts)
+
   return {
     ...program,
     guide:
@@ -251,6 +280,7 @@ export function mergeExtraction(
             timeline: [...extraction.guide.timeline],
           }
         : program.guide,
+    details: gatedDetails.length > 0 ? gatedDetails : program.details,
     cycles,
     lastUpdated: options.now.toISOString(),
   }
@@ -342,6 +372,7 @@ export function createProgramFromExtraction(input: NewProgramInput): Program {
       otherBenefits: [],
     },
     guide,
+    details: gateDetails(input.extraction.details, input.source.officialHosts),
     cycles,
     trust: input.trust,
     firstSeen: input.now.toISOString(),

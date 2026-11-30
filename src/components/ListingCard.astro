@@ -13,34 +13,35 @@ const { entry, officialUrl } = Astro.props
 const archived = entry.status === 'archived'
 const verifiedDeadline = entry.deadlineVerified && entry.nextDeadline !== null
 const deadlineMissing = entry.nextDeadline === null
+const isLead = entry.kind === 'lead'
 
-// The robot's trust band decides the stamp; the deadline check is the fallback
-// for seed data that predates the score. A band never lifts a fact: the band
-// is capped by the evidence, not by the number.
-const trust = entry.trust
-const bandLabel = trust
-  ? {
-      verified: 'Verified',
-      provisional: 'Provisional',
-      'third-party': 'Reported elsewhere',
-      unverified: 'Unconfirmed',
-    }[trust.band]
-  : null
-
-const stampLabel = archived ? 'Archived cycle' : (bandLabel ?? (verifiedDeadline ? 'Verified' : 'Provisional'))
-const stampTone = archived
-  ? 'closed'
-  : trust
-    ? trust.band === 'verified'
-      ? 'verified'
-      : trust.band === 'provisional'
-        ? 'provisional'
-        : 'unverified'
-    : verifiedDeadline
-      ? 'verified'
-      : 'provisional'
-const stampIcon =
-  archived ? 'clock' : stampTone === 'verified' ? 'check-circle' : stampTone === 'provisional' ? 'info' : 'shield'
+// Two labels on every card: lifecycle (Active / Closed / Not confirmed) and
+// trust (Verified / Provisional / Unverified). A lead is never Active/Closed
+// (we have not confirmed it), so its lifecycle reads "Not confirmed".
+const lifecycleLabel = isLead
+  ? 'Not confirmed'
+  : entry.lifecycle === 'active'
+    ? 'Active'
+    : 'Closed'
+const lifecycleTone = isLead
+  ? 'unverified'
+  : entry.lifecycle === 'active'
+    ? 'verified'
+    : 'closed'
+const lifecycleIcon = isLead
+  ? 'info'
+  : entry.lifecycle === 'active'
+    ? 'check-circle'
+    : 'clock'
+const trustLabel = entry.trustLabel
+const trustTone =
+  trustLabel === 'Verified'
+    ? 'verified'
+    : trustLabel === 'Provisional'
+      ? 'provisional'
+      : 'unverified'
+const trustIcon =
+  trustLabel === 'Verified' ? 'check-circle' : trustLabel === 'Provisional' ? 'info' : 'shield'
 
 // A countdown is only honest when the date itself is verified. A provisional
 // or missing deadline keeps a word, never a number.
@@ -79,16 +80,22 @@ const checkedLine =
 
 // The score rides the proof line so the card keeps one line for evidence.
 const proofLine =
-  trust && !archived ? `Trust ${trust.score}/100 · ${checkedLine}` : checkedLine
+  entry.trust && !archived && !isLead
+    ? `Trust ${entry.trust.score}/100 · ${checkedLine}`
+    : checkedLine
 ---
 
-<article class="feed-card" data-program-id={entry.programId} data-testid="listing-card">
+<article class:list={['feed-card', isLead && 'feed-card--lead']} data-program-id={entry.programId} data-testid="listing-card" data-kind={entry.kind}>
   <div class="feed-card__inner" data-testid={`card-${entry.programId}`}>
     <div class="feed-card__top">
       <div class="feed-card__flags">
-        <span class={`status-badge status-badge--${stampTone}`}>
-          <Icon name={stampIcon} size={13} />
-          {stampLabel}
+        <span class={`status-badge status-badge--${lifecycleTone}`} data-lifecycle={entry.lifecycle}>
+          <Icon name={lifecycleIcon} size={13} />
+          {lifecycleLabel}
+        </span>
+        <span class={`status-badge status-badge--${trustTone}`}>
+          <Icon name={trustIcon} size={13} />
+          {trustLabel}
         </span>
         <span
           class="chip chip--eligible"
@@ -98,9 +105,6 @@ const proofLine =
           <Icon name="check" size={12} />
           Likely eligible
         </span>
-        {archived && (
-          <span class="chip chip--closed" data-testid="closed-badge">Closed</span>
-        )}
       </div>
 
       {/* A word-only state belongs in the deadline block once, not twice. */}
@@ -161,11 +165,18 @@ const proofLine =
       </div>
 
       <div class="feed-card__actions">
-        <a class="button--soft" href={`/listing/${entry.programId}/`}>
-          View details
-          <Icon name="arrow-right" size={16} />
-        </a>
-        {archived && officialUrl && (
+        {isLead ? (
+          <a class="button--soft" href={entry.sourceUrl} rel="noopener noreferrer">
+            View reported page
+            <Icon name="arrow-right" size={16} />
+          </a>
+        ) : (
+          <a class="button--soft" href={`/listing/${entry.programId}/`}>
+            View details
+            <Icon name="arrow-right" size={16} />
+          </a>
+        )}
+        {!isLead && archived && officialUrl && (
           <a class="feed-card__official" href={officialUrl} rel="noopener noreferrer">
             View official page (closed cycle)
           </a>
