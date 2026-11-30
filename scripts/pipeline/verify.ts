@@ -93,18 +93,14 @@ function provisional(reason: string): VerifyResult {
 }
 
 /**
- * Verify one fact. Returns `verified` only when every deterministic check and
- * the second model agree. Any doubt is `provisional`, never a thrown error.
+ * Deterministic checks that need no model. Returns a provisional result when
+ * the fact is already doubtful, or null when it is ready for the verifier.
  */
-export async function verifyFact(
-  router: Router,
+export async function precheckFact(
   fact: VerifiableFact,
   snapshot: PageSnapshot,
-  extractorProviders: ProviderId | ProviderId[],
-  promptsDir: string,
   options: VerifyOptions = {},
-): Promise<VerifyResult> {
-  const excluded = Array.isArray(extractorProviders) ? extractorProviders : [extractorProviders]
+): Promise<VerifyResult | null> {
   if (!quoteAppearsIn(fact.quote, snapshot.text)) {
     return provisional("The extractor quote is not in the source text")
   }
@@ -134,6 +130,54 @@ export async function verifyFact(
     }
   }
 
+  return null
+}
+
+/**
+ * Apply the post-model checks. Verified needs agreement, a quote that is on
+ * the page, and a quote that supports the exact value.
+ */
+export function finalizeVerification(
+  fact: VerifiableFact,
+  verification: { agreed: boolean; quote: string | null; reason: string },
+  snapshot: PageSnapshot,
+): VerifyResult {
+  if (!verification.agreed) {
+    return provisional(verification.reason)
+  }
+  if (verification.quote === null || !quoteAppearsIn(verification.quote, snapshot.text)) {
+    return provisional("The verifier quote is not in the source text")
+  }
+
+  if (DATE_FIELDS.has(fact.field)) {
+    if (!quoteSupportsDate(verification.quote, fact.value)) {
+      return provisional(`The verifier quote does not support the date ${fact.value}`)
+    }
+  } else if (fact.field === "applyUrl") {
+    if (!quoteAppearsIn(fact.value, verification.quote)) {
+      return provisional("The verifier quote does not contain the apply URL")
+    }
+  }
+
+  return { status: "verified", reason: verification.reason }
+}
+
+/**
+ * Verify one fact. Returns `verified` only when every deterministic check and
+ * the second model agree. Any doubt is `provisional`, never a thrown error.
+ */
+export async function verifyFact(
+  router: Router,
+  fact: VerifiableFact,
+  snapshot: PageSnapshot,
+  extractorProviders: ProviderId | ProviderId[],
+  promptsDir: string,
+  options: VerifyOptions = {},
+): Promise<VerifyResult> {
+  const excluded = Array.isArray(extractorProviders) ? extractorProviders : [extractorProviders]
+  const prechecked = await precheckFact(fact, snapshot, options)
+  if (prechecked) return prechecked
+
   if (router.available("verify", excluded).length === 0) {
     return provisional("No second provider is available to verify this fact")
   }
@@ -156,22 +200,5 @@ export async function verifyFact(
     return provisional(message)
   }
 
-  if (!verification.agreed) {
-    return provisional(verification.reason)
-  }
-  if (verification.quote === null || !quoteAppearsIn(verification.quote, snapshot.text)) {
-    return provisional("The verifier quote is not in the source text")
-  }
-
-  if (DATE_FIELDS.has(fact.field)) {
-    if (!quoteSupportsDate(verification.quote, fact.value)) {
-      return provisional(`The verifier quote does not support the date ${fact.value}`)
-    }
-  } else if (fact.field === "applyUrl") {
-    if (!quoteAppearsIn(fact.value, verification.quote)) {
-      return provisional("The verifier quote does not contain the apply URL")
-    }
-  }
-
-  return { status: "verified", reason: verification.reason }
+  return finalizeVerification(fact, verification, snapshot)
 }
