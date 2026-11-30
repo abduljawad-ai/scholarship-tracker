@@ -144,6 +144,17 @@ function init(): void {
     if (card.dataset.programId) cards.set(card.dataset.programId, card)
   }
 
+  // Fixed group order for the unified feed. The headings are server-rendered
+  // and reused after every filter, so the order stays visible, never a mystery.
+  type GroupKey = 'active' | 'unknown' | 'closed'
+  const groupOf = (entry: ProgramIndexEntry): GroupKey =>
+    entry.kind === 'lead' ? 'unknown' : entry.lifecycle === 'active' ? 'active' : 'closed'
+  const headings = new Map<GroupKey, HTMLElement>()
+  for (const heading of grid.querySelectorAll<HTMLElement>('[data-feed-group]')) {
+    const key = heading.dataset.feedGroup
+    if (key === 'active' || key === 'unknown' || key === 'closed') headings.set(key, heading)
+  }
+
   function readStoredLevel(): string | null {
     try {
       return localStorage.getItem(STORAGE_KEY)
@@ -335,9 +346,27 @@ function init(): void {
     state.page = Math.min(Math.max(state.page, 1), totalPages)
     const visible = filtered.slice((state.page - 1) * PAGE_SIZE, state.page * PAGE_SIZE)
 
-    const nodes = visible
-      .map((entry) => cards.get(entry.programId))
-      .filter((node): node is HTMLElement => node !== undefined)
+    const nodes: HTMLElement[] = []
+    const pageCounts: Record<GroupKey, number> = { active: 0, unknown: 0, closed: 0 }
+    for (const entry of visible) pageCounts[groupOf(entry)] += 1
+
+    // Insert a heading whenever the lifecycle group changes within the page.
+    let currentGroup: GroupKey | null = null
+    for (const entry of visible) {
+      const card = cards.get(entry.programId)
+      if (!card) continue
+      const group = groupOf(entry)
+      if (group !== currentGroup) {
+        const heading = headings.get(group)
+        if (heading) {
+          const count = heading.querySelector<HTMLElement>('[data-group-count]')
+          if (count) count.textContent = String(pageCounts[group])
+          nodes.push(heading)
+        }
+        currentGroup = group
+      }
+      nodes.push(card)
+    }
     grid!.replaceChildren(...nodes)
     updatePills(visible)
 

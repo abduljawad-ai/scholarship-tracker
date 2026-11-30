@@ -5,6 +5,7 @@ import { z } from "zod"
 import { DetailBlockSchema } from "../../src/lib/schema"
 import { loadPrompt, renderPrompt } from "./prompts"
 import { normalizeUrl, quoteAppearsIn } from "./text"
+import type { DetailBlock } from "../../src/lib/schema"
 import type {
   AiRequest,
   ExtractedCycle,
@@ -65,12 +66,28 @@ const GuideSchema = z
   })
   .strict()
 
+// The body is decorative: a block the schema does not know (or a malformed
+// block) is dropped on its own. It must never reject the extraction and take
+// the fixed facts (cycles, evidence, apply) down with it.
+const DetailsSchema = z
+  .unknown()
+  .optional()
+  .transform((value): DetailBlock[] | undefined => {
+    if (!Array.isArray(value)) return undefined
+    const kept: DetailBlock[] = []
+    for (const block of value) {
+      const parsed = DetailBlockSchema.safeParse(block)
+      if (parsed.success) kept.push(parsed.data)
+    }
+    return kept
+  })
+
 export const ExtractionSchema = z
   .object({
     pageKind: z.enum(["program", "index", "unknown"]),
     cycles: z.array(ExtractedCycleSchema),
     guide: GuideSchema.nullable(),
-    details: z.array(DetailBlockSchema).optional(),
+    details: DetailsSchema,
   })
   .strict()
 

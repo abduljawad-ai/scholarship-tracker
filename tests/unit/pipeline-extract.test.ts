@@ -473,3 +473,26 @@ test('extractScholarship runs multi-chunk compaction loop when text is oversized
   expect(extraction.cycles[0]!.dates.deadline).toBe('2027-11-03')
   expect(extraction.cycles[0]!.apply.url).toBe('https://www.chevening.org/scholarships/apply/')
 })
+
+test('an unknown or malformed detail block is dropped, not fatal', () => {
+  const raw = {
+    ...validExtraction(),
+    details: [
+      { type: 'timeline', events: ['a'] },
+      { type: 'bullets', items: ['One', 'Two'] },
+      { type: 'table', columns: ['A'], rows: {} },
+      { type: 'key-values', rows: [['Stipend', 'EUR 1,000']] },
+    ],
+  }
+  const parsed = parseExtraction(JSON.stringify(raw))
+  expect(parsed.details).toEqual([
+    { type: 'bullets', items: ['One', 'Two'] },
+    { type: 'key-values', rows: [['Stipend', 'EUR 1,000']] },
+  ])
+})
+
+test('details that are not an array do not kill the extraction', () => {
+  const raw = { ...validExtraction(), details: { type: 'timeline' } }
+  const parsed = parseExtraction(JSON.stringify(raw))
+  expect(parsed.details).toBeUndefined()
+})

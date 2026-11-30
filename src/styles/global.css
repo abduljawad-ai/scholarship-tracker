@@ -1763,6 +1763,56 @@ legend.field-label {
   grid-template-columns: minmax(0, 1fr);
 }
 
+/* Visible lifecycle groups keep the fixed order (open → unconfirmed → closed)
+   readable: a heading spans the grid, a short note explains what it means. */
+.feed-group {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-2);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.feed-group:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.feed-group__title {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--type-xl);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--color-text);
+}
+
+.feed-group__count {
+  padding: 1px var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-alt);
+  color: var(--color-text-muted);
+  font-family: var(--font-body);
+  font-size: var(--type-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.feed-group__note {
+  flex-basis: 100%;
+  margin: 0;
+  max-width: 60ch;
+  color: var(--color-text-muted);
+  font-size: var(--type-sm);
+  line-height: 1.5;
+}
+
 .feed-card {
   min-width: 0;
   border: 1px solid var(--color-border);

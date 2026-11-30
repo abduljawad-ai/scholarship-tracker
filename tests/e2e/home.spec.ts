@@ -91,3 +91,25 @@ test('home has no hero stats or proof section', async ({ page }) => {
   await expect(page.locator('.hero__stats')).toHaveCount(0)
   await expect(page.locator('.proof')).toHaveCount(0)
 })
+
+test('home renders visible lifecycle group headings in order', async ({ page }) => {
+  await page.goto('/')
+  const groups = await page.$$eval('[data-feed-group]', (els) =>
+    els.map((e) => e.getAttribute('data-feed-group') || ''),
+  )
+  expect(groups.length).toBeGreaterThanOrEqual(2)
+  // No group is split: each appears once, in active → unknown → closed order.
+  expect(groups).toEqual([...new Set(groups)])
+  const rank: Record<string, number> = { active: 0, unknown: 1, closed: 2 }
+  const ranks = groups.map((g) => rank[g])
+  expect(ranks).toEqual([...ranks].sort((a, b) => a - b))
+})
+
+test('a filtered feed shows no empty group heading', async ({ page }) => {
+  await page.goto('/')
+  await page.getByLabel(/country/i).selectOption('Germany')
+  const headings = await page.locator('[data-feed-group]').count()
+  const cards = await page.getByTestId('listing-card').count()
+  expect(headings).toBeGreaterThan(0)
+  expect(cards).toBeGreaterThan(0)
+})

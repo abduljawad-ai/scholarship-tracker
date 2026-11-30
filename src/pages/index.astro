@@ -24,11 +24,30 @@ const closedEntries = programs
 const leadEntries = leads.map(toIndexEntryFromLead)
 
 // Active first (soonest deadline), then leads, then closed (newest first).
-const entries = [
-  ...sortIndex(activeEntries, 'deadline'),
-  ...leadEntries,
-  ...sortIndex(closedEntries, 'newest'),
-]
+// The same three groups render as visible headings, server-side and after
+// every client filter, so the order is never a mystery.
+const groups = [
+  {
+    key: 'active',
+    label: 'Open now',
+    note: 'Applications open or opening soon. Check the deadline on the official page.',
+    items: sortIndex(activeEntries, 'deadline'),
+  },
+  {
+    key: 'unknown',
+    label: 'Not confirmed yet',
+    note: 'Found by the robot. Check the official page before you rely on anything here.',
+    items: leadEntries,
+  },
+  {
+    key: 'closed',
+    label: 'Closed cycles',
+    note: 'Kept for reference. No Apply button.',
+    items: sortIndex(closedEntries, 'newest'),
+  },
+].filter((group) => group.items.length > 0)
+
+const entries = groups.flatMap((group) => group.items)
 
 const countries = [...new Set(entries.map((entry) => entry.country))].sort((a, b) =>
   a.localeCompare(b),
@@ -196,9 +215,20 @@ const json = JSON.stringify(entries).replace(/</g, '\\u003c')
             </p>
           </noscript>
 
-          <!-- No-JS fallback: every active card is rendered on the server. -->
+          <!-- No-JS fallback: every card is rendered on the server, grouped. -->
           <div id="listing-grid" class="feed" data-view="grid" data-list-status="all">
-            {entries.map((entry) => <ListingCard entry={entry} />)}
+            {groups.map((group) => (
+              <>
+                <div class="feed-group" data-feed-group={group.key}>
+                  <h3 class="feed-group__title">
+                    {group.label}
+                    <span class="feed-group__count" data-group-count>{group.items.length}</span>
+                  </h3>
+                  <p class="feed-group__note">{group.note}</p>
+                </div>
+                {group.items.map((entry) => <ListingCard entry={entry} />)}
+              </>
+            ))}
           </div>
 
           <EmptyState />
