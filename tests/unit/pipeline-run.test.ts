@@ -1095,3 +1095,17 @@ test('a run prunes old call history and keeps today', async () => {
   expect(usage.callsByDay['2020-01-01']).toBeUndefined()
   expect(usage.callsByDay['2026-11-27']).toBeGreaterThanOrEqual(1)
 })
+
+test('the report counts the known pages the item cap left behind', async () => {
+  const f = fixture([
+    source({ pageUrls: [PAGE_URL, 'https://example.org/scholarships/second/'] }),
+  ])
+  const store = createMemoryStore()
+
+  const capped = await run(f, { store, maxItems: 1 })
+  expect(capped.report.checked).toBe(1)
+  expect(capped.report.remaining).toBe(1)
+
+  const drained = await run(f, { store, maxItems: 20, now: LATER })
+  expect(drained.report.remaining).toBe(0)
+})

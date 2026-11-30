@@ -21,6 +21,7 @@ export function renderSummary(report: RunReport): string {
     `## Scholarship pipeline — ${report.status}`,
     "",
     `- Checked: ${report.checked}`,
+    `- Remaining: ${report.remaining}`,
     `- Published: ${report.published.length}`,
     `- Unchanged: ${report.unchanged.length}`,
     `- Failed: ${report.failed.length}`,

@@ -125,7 +125,16 @@ jobs:
             else
               status=complete
             fi
-            [ "$status" != "running" ] && break
+            # Paused means out of quota or out of time: stop and resume later.
+            [ "$status" = "paused" ] && break
+            report="$(ls -t pipeline/runs/*.json 2>/dev/null | head -1 || true)"
+            remaining=0
+            if [ -n "$report" ]; then
+              remaining=$(node -e "const fs=require('node:fs'); const r=JSON.parse(fs.readFileSync(process.argv[1],'utf8')); process.stdout.write(String(r.remaining ?? 0))" "$report")
+            fi
+            case "$remaining" in ''|*[!0-9]*) remaining=0 ;; esac
+            # Complete with pages left means the cap cut the queue: run another segment.
+            [ "$remaining" -eq 0 ] && break
           done
       - name: Upload run reports
         if: always()

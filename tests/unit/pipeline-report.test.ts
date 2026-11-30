@@ -30,6 +30,7 @@ function report(): RunReport {
     leads: 1,
     promoted: 0,
     checked: 3,
+    remaining: 0,
     sources: {
       chevening: { fetched: 1, published: 1, failed: 0 },
       fulbright: { fetched: 1, published: 0, failed: 1 },
@@ -72,6 +73,7 @@ test('renderSummary reports counts and lists the outcomes', () => {
 
   expect(markdown).toContain('Scholarship pipeline — complete')
   expect(markdown).toContain('Checked: 3')
+  expect(markdown).toContain('Remaining: 0')
   expect(markdown).toContain('Published: 1')
   expect(markdown).toContain('Unchanged: 1')
   expect(markdown).toContain('Failed: 1')

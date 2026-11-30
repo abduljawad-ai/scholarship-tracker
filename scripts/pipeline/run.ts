@@ -251,6 +251,7 @@ export async function runPipeline(options: RunOptions): Promise<RunResult> {
   const sourceStats: RunReport["sources"] = {}
   let checked = 0
   let processed = 0
+  let remaining = 0
   let status: RunStatus = "running"
   let discoveryResult: DiscoveryResult | null = null
   let searchResult: SearchDiscoveryResult | null = null
@@ -718,6 +719,10 @@ export async function runPipeline(options: RunOptions): Promise<RunResult> {
       status = checked === 0 && failed.length > 0 ? "failed" : "complete"
     }
 
+    // Pages the cap left behind. Unhealthy-source skips are excluded: they are
+    // not work waiting for the next segment.
+    remaining = Math.max(0, queue.length - processed - skipped.length)
+
     state = pruneState(
       {
         ...state,
@@ -812,6 +817,7 @@ export async function runPipeline(options: RunOptions): Promise<RunResult> {
       routingResult?.routed.filter((item) => item.destination === "lead").length ?? 0,
     promoted: routingResult?.promoted.length ?? 0,
     checked,
+    remaining,
     sources: sourceStats,
     providers: providerStats(state, today, now),
     discovery: discoveryReport,

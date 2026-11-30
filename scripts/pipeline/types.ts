@@ -416,6 +416,8 @@ export interface RunReport {
   /** Leads that became programs this run. */
   promoted: number
   checked: number
+  /** Known pages the queue did not reach because the run hit `maxItems`. */
+  remaining: number
   sources: Record<string, { fetched: number; published: number; failed: number }>
   providers: Record<
     string,
