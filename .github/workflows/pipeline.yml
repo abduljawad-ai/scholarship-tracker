@@ -9,6 +9,13 @@ on:
         description: 'Bypass the 20h search frequency guard (manual runs)'
         type: boolean
         default: false
+      profile:
+        description: 'Run profile (steady for cron, boost for a manual full run)'
+        type: choice
+        options:
+          - steady
+          - boost
+        default: steady
 
 permissions:
   contents: write
@@ -33,6 +40,7 @@ jobs:
       - run: npm ci
       - name: Refresh in checkpointed segments
         env:
+          PIPELINE_PROFILE: ${{ inputs.profile || 'steady' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
           GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
