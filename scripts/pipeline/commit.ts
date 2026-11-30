@@ -1,0 +1,133 @@
+// Per-scholarship commit queue. Every operation chains on one promise so two
+// sessions never race git. A failed commit returns an error instead of
+// throwing; the orchestrator reports it. Nothing runs git in a dry run.
+import { execFileSync } from "node:child_process"
+
+export interface CommitResult {
+  sha: string | null
+  error: string | null
+}
+
+export interface CommitRunner {
+  run(args: string[], cwd: string): string
+}
+
+export interface CommitQueue {
+  commitScholarship(input: {
+    programId: string
+    title: string
+    researchPath: string
+    statePath?: string
+  }): Promise<CommitResult>
+  commitRun(input: {
+    runId: string
+    reportPath: string
+    statePath: string
+  }): Promise<CommitResult>
+}
+
+export interface CommitQueueOptions {
+  cwd: string
+  branch: string
+  push: boolean
+  dryRun: boolean
+  runner?: CommitRunner
+  sleep?: (ms: number) => Promise<void>
+}
+
+const PUSH_ATTEMPTS = 3
+const PUSH_BACKOFF_MS = [1_000, 2_000, 4_000]
+
+function defaultRunner(): CommitRunner {
+  return {
+    run(args, cwd) {
+      return execFileSync("git", args, { cwd, encoding: "utf8" }).trim()
+    },
+  }
+}
+
+export function createCommitQueue(options: CommitQueueOptions): CommitQueue {
+  const { cwd, branch, push, dryRun } = options
+  const runner = options.runner ?? defaultRunner()
+  const sleep =
+    options.sleep ?? ((ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms)))
+
+  // One chain: every commit waits for the previous one to finish.
+  let chain: Promise<unknown> = Promise.resolve()
+
+  function run(args: string[]): string {
+    return runner.run(args, cwd)
+  }
+
+  async function commit(
+    message: string,
+    paths: string[],
+    pushBranch: string | null,
+  ): Promise<CommitResult> {
+    if (dryRun) return { sha: null, error: null }
+
+    try {
+      run(["add", "--", ...paths])
+      run(["commit", "-m", message])
+      const sha = run(["rev-parse", "HEAD"]) || null
+
+      if (push && pushBranch) {
+        for (let attempt = 0; attempt < PUSH_ATTEMPTS; attempt += 1) {
+          try {
+            run(["pull", "--rebase", "--autostash", "origin", pushBranch])
+            run(["push", "origin", `HEAD:${pushBranch}`])
+            break
+          } catch (err) {
+            if (attempt === PUSH_ATTEMPTS - 1) {
+              return {
+                sha,
+                error: `push failed: ${err instanceof Error ? err.message : String(err)}`,
+              }
+            }
+            await sleep(PUSH_BACKOFF_MS[attempt]!)
+          }
+        }
+      }
+
+      return { sha, error: null }
+    } catch (err) {
+      return {
+        sha: null,
+        error: err instanceof Error ? err.message : String(err),
+      }
+    }
+  }
+
+  function enqueue(operation: () => Promise<CommitResult>): Promise<CommitResult> {
+    const next = chain.then(operation, operation)
+    // Keep the chain alive even when this operation fails.
+    chain = next.catch(() => undefined)
+    return next
+  }
+
+  return {
+    commitScholarship(input) {
+      return enqueue(() =>
+        commit(
+          `data(${input.programId}): refresh ${input.title}`,
+          [
+            `src/data/programs/${input.programId}.json`,
+            input.researchPath,
+            ...(input.statePath ? [input.statePath] : []),
+          ],
+          branch,
+        ),
+      )
+    },
+
+    commitRun(input) {
+      return enqueue(() =>
+        commit(
+          `data: run ${input.runId}`,
+          [input.reportPath, input.statePath],
+          branch,
+        ),
+      )
+    },
+  }
+}
