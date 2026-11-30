@@ -5,11 +5,13 @@ import { expect, test } from 'vitest'
 import { keyFingerprint } from '../../scripts/pipeline/key-pool'
 import {
   callsOn,
+  emptyDiscovery,
   emptyState,
   itemKey,
   keyReady,
   loadState,
   providerReady,
+  pruneState,
   recordProviderCall,
   saveState,
   setKeyCooldown,
@@ -241,4 +243,58 @@ test('a disabled key is not ready until its secret changes', () => {
     },
   })
   expect(keyReady(state, 'gemini', 'gemini:3', new Date('2027-01-01T00:00:00.000Z'))).toBe(true)
+})
+
+
+test('pruning keeps today and drops old call history', () => {
+  let state = emptyState()
+  state = recordProviderCall(state, 'groq', '2026-01-01')
+  state = recordProviderCall(state, 'groq', '2026-11-27')
+  state = recordProviderCall(state, 'groq', '2026-11-27', 'groq:1')
+
+  const pruned = pruneState(state, new Date('2026-11-27T06:00:00.000Z'))
+
+  expect(pruned.providers.groq?.callsByDay['2026-01-01']).toBeUndefined()
+  expect(pruned.providers.groq?.callsByDay['2026-11-27']).toBe(2)
+  expect(pruned.providers.groq?.keys?.['groq:1']?.callsByDay['2026-11-27']).toBe(1)
+})
+
+test('pruning keeps recent discovery state and caps old queries', () => {
+  let state = emptyState()
+  state = {
+    ...state,
+    discovery: {
+      ...emptyDiscovery(),
+      seenUrls: {
+        old: { firstSeenAt: '2025-01-01T00:00:00.000Z', status: 200 },
+        recent: { firstSeenAt: '2026-11-01T00:00:00.000Z', status: 200 },
+      },
+      queries: [
+        { id: 'a', text: 'a', round: 1, origin: 'seed', createdAt: '2025-01-01T00:00:00.000Z' },
+        { id: 'b', text: 'b', round: 1, origin: 'seed', createdAt: '2026-11-01T00:00:00.000Z' },
+        { id: 'c', text: 'c', round: 1, origin: 'seed', createdAt: '2026-11-02T00:00:00.000Z' },
+      ],
+    },
+  }
+
+  const pruned = pruneState(state, new Date('2026-11-27T06:00:00.000Z'), { maxQueries: 2 })
+
+  expect(pruned.discovery?.seenUrls.old).toBeUndefined()
+  expect(pruned.discovery?.seenUrls.recent).toBeTruthy()
+  expect(pruned.discovery?.queries.map((query) => query.id)).toEqual(['b', 'c'])
+})
+
+test('pruning is idempotent and leaves the current run items alone', () => {
+  let state = emptyState()
+  state = startOrResumeRun(state, 'run-1', '2026-11-27T06:00:00.000Z')
+  state = updateItem(state, 'source|url', {
+    state: 'pending',
+    attempts: 0,
+    hash: null,
+    lastError: null,
+    updatedAt: '2026-11-27T06:00:00.000Z',
+  })
+  const once = pruneState(state, new Date('2026-11-27T06:00:00.000Z'))
+  expect(pruneState(once, new Date('2026-11-27T06:00:00.000Z'))).toEqual(once)
+  expect(once.run?.items['source|url']?.state).toBe('pending')
 })

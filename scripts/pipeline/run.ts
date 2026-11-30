@@ -33,6 +33,7 @@ import {
   createFileStore,
   createMemoryStore,
   itemKey,
+  pruneState,
   startOrResumeRun,
   updateItem,
   type StateStore,
@@ -717,12 +718,15 @@ export async function runPipeline(options: RunOptions): Promise<RunResult> {
       status = checked === 0 && failed.length > 0 ? "failed" : "complete"
     }
 
-    state = {
-      ...state,
-      run: state.run === null ? null : { ...state.run, status },
-      lastSuccessfulRun:
-        status === "complete" && failed.length === 0 ? startedAt : state.lastSuccessfulRun,
-    }
+    state = pruneState(
+      {
+        ...state,
+        run: state.run === null ? null : { ...state.run, status },
+        lastSuccessfulRun:
+          status === "complete" && failed.length === 0 ? startedAt : state.lastSuccessfulRun,
+      },
+      now,
+    )
     store.set(state)
 
     if (

@@ -883,3 +883,110 @@ export function setCachedSearch(
     },
   }
 }
+
+export interface PruneOptions {
+  callHistoryDays?: number
+  seenUrlDays?: number
+  queryDays?: number
+  maxQueries?: number
+  searchCacheDays?: number
+}
+
+const DAY_MS = 24 * 60 * 60_000
+
+function pruneCalls(
+  callsByDay: Record<string, number>,
+  cutoffDay: string,
+): Record<string, number> {
+  const kept: Record<string, number> = {}
+  for (const [day, count] of Object.entries(callsByDay)) {
+    if (day >= cutoffDay) kept[day] = count
+  }
+  return kept
+}
+
+/**
+ * Keep the checkpoint bounded without touching the run in progress. Call
+ * history, discovered URLs, queries, page health, and the search cache are
+ * history; the current run and the source/key health are still live state.
+ */
+export function pruneState(
+  state: PipelineState,
+  now: Date,
+  options: PruneOptions = {},
+): PipelineState {
+  const callHistoryDays = options.callHistoryDays ?? 35
+  const seenUrlDays = options.seenUrlDays ?? 180
+  const queryDays = options.queryDays ?? 365
+  const maxQueries = options.maxQueries ?? 2_000
+  const searchCacheDays = options.searchCacheDays ?? 7
+
+  const cutoffMs = (days: number): number => now.getTime() - days * DAY_MS
+  const callCutoffDay = new Date(cutoffMs(callHistoryDays)).toISOString().slice(0, 10)
+  const seenCutoff = cutoffMs(seenUrlDays)
+  const queryCutoff = cutoffMs(queryDays)
+  const cacheCutoff = cutoffMs(searchCacheDays)
+
+  const providers: Record<string, ProviderUsage> = {}
+  for (const [id, usage] of Object.entries(state.providers)) {
+    const keys: Record<string, KeyUsage> = {}
+    for (const [label, key] of Object.entries(usage.keys ?? {})) {
+      keys[label] = { ...key, callsByDay: pruneCalls(key.callsByDay, callCutoffDay) }
+    }
+    providers[id] = {
+      ...usage,
+      callsByDay: pruneCalls(usage.callsByDay, callCutoffDay),
+      ...(usage.keys ? { keys } : {}),
+    }
+  }
+
+  const seenUrls: PipelineState["discovery"]["seenUrls"] = {}
+  for (const [url, entry] of Object.entries(state.discovery.seenUrls)) {
+    const at = Date.parse(entry.firstSeenAt)
+    if (!Number.isNaN(at) && at >= seenCutoff) seenUrls[url] = entry
+  }
+
+  const recentQueries = state.discovery.queries.filter((query) => {
+    const at = Date.parse(query.createdAt)
+    return !Number.isNaN(at) && at >= queryCutoff
+  })
+  const keepQueryIndexes = new Set<number>()
+  if (recentQueries.length > maxQueries) {
+    recentQueries
+      .map((query, index) => ({ query, index }))
+      .sort((a, b) => {
+        const diff = Date.parse(b.query.createdAt) - Date.parse(a.query.createdAt)
+        return diff !== 0 ? diff : a.index - b.index
+      })
+      .slice(0, maxQueries)
+      .forEach((item) => keepQueryIndexes.add(item.index))
+  }
+  const queries =
+    recentQueries.length > maxQueries
+      ? recentQueries.filter((_, index) => keepQueryIndexes.has(index))
+      : recentQueries
+
+  const pages: PipelineState["pages"] = {}
+  for (const [url, page] of Object.entries(state.pages)) {
+    const at = Date.parse(page.lastFetchedAt)
+    if (!Number.isNaN(at) && at >= seenCutoff) pages[url] = page
+  }
+
+  let search = state.search
+  if (search) {
+    const cache: NonNullable<PipelineState["search"]>["cache"] = {}
+    for (const [key, entry] of Object.entries(search.cache)) {
+      const at = Date.parse(entry.at)
+      if (!Number.isNaN(at) && at >= cacheCutoff) cache[key] = entry
+    }
+    search = { ...search, cache }
+  }
+
+  return {
+    ...state,
+    pages,
+    providers,
+    discovery: { ...state.discovery, seenUrls, queries },
+    search,
+  }
+}

@@ -173,7 +173,7 @@ function fixture(
     writeFileSync(path.join(dataDir, `${program.programId}.json`), JSON.stringify(program, null, 2))
   }
   writeFileSync(path.join(root, 'pipeline/sources.json'), JSON.stringify(sources, null, 2))
-  for (const prompt of ['extract.md', 'repair.md', 'verify.md', 'discover.md', 'discover-gaps.md', 'extract-image.md', 'verify-image.md']) {
+  for (const prompt of ['extract.md', 'repair.md', 'verify.md', 'verify-batch.md', 'discover.md', 'discover-gaps.md', 'extract-image.md', 'verify-image.md']) {
     copyFileSync(path.resolve('pipeline/prompts', prompt), path.join(promptsDir, prompt))
   }
 
@@ -1080,4 +1080,18 @@ test('warns when a discovery monitor source is a bare portal root with no index'
       (w) => w.includes('gated') && w.includes('bare portal root'),
     ),
   ).toBe(true)
+})
+
+test('a run prunes old call history and keeps today', async () => {
+  const f = fixture()
+  let state = emptyState()
+  state = recordProviderCall(state, 'groq', '2020-01-01')
+  state = recordProviderCall(state, 'groq', '2026-11-27')
+  const store = createMemoryStore(state)
+
+  await run(f, { store, router: fakeRouter().router })
+
+  const usage = store.get().providers.groq!
+  expect(usage.callsByDay['2020-01-01']).toBeUndefined()
+  expect(usage.callsByDay['2026-11-27']).toBeGreaterThanOrEqual(1)
 })
