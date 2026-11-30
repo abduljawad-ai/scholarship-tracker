@@ -40,7 +40,7 @@ const tone = closed
 
 <div class="status-panel">
   <div class="status-panel__head">
-    <h2 id={`${panelId}-status-title`}>Verification record</h2>
+    <h2 id={`${panelId}-status-title`}>Before you apply</h2>
     <span class={`status-badge status-badge--${tone}`}>
       <Icon name={closed ? 'clock' : cycle.status === 'open' ? 'check-circle' : 'info'} size={13} />
       {cycle.status.charAt(0).toUpperCase() + cycle.status.slice(1)}
@@ -78,7 +78,7 @@ const tone = closed
   </p>
 
   <div class="status-panel__tracker">
-    <h3>Track this application</h3>
+    <h3>Save this application</h3>
     <p>Keep a note of your progress on this device — no account needed.</p>
     <TrackerControls
       programId={programId}

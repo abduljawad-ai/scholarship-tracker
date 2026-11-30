@@ -17,6 +17,7 @@ import { canApply } from '../../lib/apply'
 import { APP_NAME } from '../../lib/constants'
 import { loadPrograms } from '../../lib/data'
 import {
+  daysUntil,
   formatDate,
   formatDeadline,
   formatMoney,
@@ -168,15 +169,73 @@ const stipend =
     : null
 const description = `${program.title} at ${program.provider} in ${program.country}. Read the application guide, funding, eligibility and official sources.`
 
-const bandLabel = program.trust
-  ? {
-      verified: 'Verified',
-      provisional: 'Provisional',
-      'third-party': 'Reported elsewhere',
-      unverified: 'Unconfirmed',
-    }[program.trust.band]
-  : null
-const headerStamp = bandLabel ?? (needsCheck(defaultCycle) ? 'Provisional' : 'Verified')
+// Answer-first header: the three questions a student asks before reading on.
+const headClosed = isClosed(defaultCycle)
+const headApplicable = canApply(defaultCycle)
+const headDeadlineVerified =
+  defaultCycle.dates.deadline !== null &&
+  defaultCycle.verification.deadline === 'verified'
+const headDeadlineAnswer = headClosed
+  ? 'Closed'
+  : headDeadlineVerified
+    ? formatDate(defaultCycle.dates.deadline!)
+    : defaultCycle.dates.deadline === null
+      ? 'Not listed'
+      : 'Not confirmed'
+const headDays =
+  !headClosed && headDeadlineVerified
+    ? daysUntil(defaultCycle.dates.deadline!, new Date())
+    : null
+const headDeadlineNote = headClosed
+  ? 'This cycle has ended.'
+  : headDays === null
+    ? 'Check the official page'
+    : headDays < 0
+      ? 'Past the deadline'
+      : headDays === 0
+        ? 'Closes today'
+        : headDays === 1
+          ? '1 day left'
+          : `${headDays} days left`
+const headFundingAnswer = headFundingVerified
+  ? fundingLabel(program.funding.type)
+  : 'Not confirmed'
+const headFundingNote = headFundingVerified
+  ? program.funding.otherBenefits[0] ?? 'Check the official page for what is covered'
+  : 'Check the official page'
+const headApplyAnswer = headClosed
+  ? 'Closed'
+  : headApplicable
+    ? 'Open now'
+    : 'Not verified'
+const headApplyNote = headClosed
+  ? 'No applications this cycle'
+  : headApplicable
+    ? 'Apply on the official portal'
+    : 'Official link not checked yet'
+
+// Evidence names are pipeline keys. The page shows a plain label instead.
+const EVIDENCE_LABELS: Record<string, string> = {
+  opens: 'Opens',
+  deadline: 'Deadline',
+  resultsDate: 'Results',
+  studyStart: 'Study start',
+  applyUrl: 'Apply link',
+  status: 'Status',
+  funding: 'Funding',
+  eligibility: 'Eligibility',
+  'guide.steps': 'Application steps',
+  'guide.documents': 'Documents',
+  'guide.tips': 'Good to know',
+  'guide.timeline': 'Timeline',
+}
+function evidenceLabel(field: string): string {
+  if (EVIDENCE_LABELS[field]) return EVIDENCE_LABELS[field]!
+  // A nested key such as funding.stipend is still a funding fact.
+  const root = field.split('.')[0] ?? field
+  return EVIDENCE_LABELS[root] ?? field
+}
+
 ---
 
 <BaseLayout
@@ -200,20 +259,17 @@ const headerStamp = bandLabel ?? (needsCheck(defaultCycle) ? 'Provisional' : 'Ve
       <span
         class:list={[
           'status-badge',
-          isClosed(defaultCycle) ? 'status-badge--closed' : 'status-badge--verified',
+          headClosed ? 'status-badge--closed' : 'status-badge--verified',
         ]}
       >
-        <Icon name={isClosed(defaultCycle) ? 'clock' : 'check'} size={13} />
+        <Icon name={headClosed ? 'clock' : 'check'} size={13} />
         {capitalize(defaultCycle.status)}
       </span>
-      {!isClosed(defaultCycle) && (
+      {!headClosed && (
         <span class={`deadline-pill deadline-pill--${headPill.tone}`}>
           <Icon name="calendar" size={13} />
           {headPill.iso ? <time datetime={headPill.iso}>{headPill.text}</time> : headPill.text}
         </span>
-      )}
-      {needsCheck(defaultCycle) && (
-        <span class="chip">Check official page</span>
       )}
     </div>
 
@@ -239,47 +295,62 @@ const headerStamp = bandLabel ?? (needsCheck(defaultCycle) ? 'Provisional' : 'Ve
       </li>
     </ul>
 
-    <dl class="listing-head__facts">
-      <div>
-        <dt>Last updated</dt>
-        <dd><time datetime={program.lastUpdated.slice(0, 10)}>{updatedDate}</time></dd>
-      </div>
-      <div>
-        <dt>Official page</dt>
+    {/* Answer first: when it closes, what it pays, and whether Apply is safe. */}
+    <dl class="listing-head__answer">
+      <div
+        class:list={[
+          'listing-answer',
+          (headClosed || !headDeadlineVerified) && 'listing-answer--muted',
+        ]}
+      >
+        <dt>Deadline</dt>
         <dd>
-          <a href={program.officialUrl} rel="noopener noreferrer">
-            <Icon name="external" size={14} />
-            Visit official page
-          </a>
+          <span class="listing-answer__value">
+            {headDeadlineVerified && !headClosed ? (
+              <time datetime={defaultCycle.dates.deadline!}>{headDeadlineAnswer}</time>
+            ) : (
+              headDeadlineAnswer
+            )}
+          </span>
+          <span class="listing-answer__note">{headDeadlineNote}</span>
         </dd>
       </div>
-      <div>
-        <dt>Funded levels</dt>
+      <div class:list={['listing-answer', !headFundingVerified && 'listing-answer--muted']}>
+        <dt>Funding</dt>
         <dd>
-          {program.fundedLevels.length > 0
-            ? program.fundedLevels.map((level) => studyLevelLabel(level)).join(', ')
-            : 'Not confirmed'}
+          <span class="listing-answer__value">{headFundingAnswer}</span>
+          <span class="listing-answer__note">{headFundingNote}</span>
         </dd>
       </div>
-      <div>
-        <dt>Applies to</dt>
+      <div class="listing-answer">
+        <dt>Apply</dt>
         <dd>
-          {program.applicantStages.length > 0
-            ? program.applicantStages.map((stage) => studyLevelLabel(stage)).join(', ')
-            : 'Not confirmed'}
+          <span class="listing-answer__value">{headApplyAnswer}</span>
+          <span class="listing-answer__note">{headApplyNote}</span>
         </dd>
       </div>
     </dl>
 
+    <p class="listing-head__meta">
+      <span>
+        Last updated <time datetime={program.lastUpdated.slice(0, 10)}>{updatedDate}</time>
+      </span>
+      <a href={program.officialUrl} rel="noopener noreferrer">
+        <Icon name="external" size={14} />
+        Official page
+      </a>
+    </p>
+
     <p class="trust-label">
-      Summarized from official sources on {updatedDate}; always confirm on the official page.
+      Checked against the official page on {updatedDate}. Confirm anything important before you
+      apply.
     </p>
   </header>
 
   {program.trust && (
     <details class="trust-panel">
       <summary>
-        Trust score {program.trust.score}/100 — {headerStamp}
+        How we checked this ({program.trust.score}/100)
       </summary>
       <p class="trust-panel__intro">
         Scored from the official page, the evidence quotes, and a second check. A high
@@ -339,6 +410,18 @@ const headerStamp = bandLabel ?? (needsCheck(defaultCycle) ? 'Provisional' : 'Ve
     const guideTips = hasEvidence(cycle, 'guide.tips') ? program.guide.tips : []
     const primarySourceUrl = cycle.sources[0]?.url ?? program.officialUrl
 
+    // A section is shown only when it has something to say. Missing facts are
+    // gathered into one short block instead of three empty cards.
+    const showFunding = fundingSourced
+    const showEligibility = eligibilitySourced
+    const showDocuments = guideDocuments.length > 0
+    const showSteps = guideSteps.length > 0 || guideTips.length > 0
+    const missingFacts = [
+      !showEligibility ? 'eligibility' : null,
+      !showFunding ? 'funding' : null,
+      !showDocuments ? 'documents' : null,
+    ].filter((value): value is string => value !== null)
+
     const timeline: TimelineItem[] = [
       {
         label: 'Opens',
@@ -390,21 +473,82 @@ const headerStamp = bandLabel ?? (needsCheck(defaultCycle) ? 'Provisional' : 'Ve
 
         <div class="dossier">
           <div class="dossier__main">
-            <SectionCard id={`${panelId}-dates-title`} title="Key dates" icon="calendar">
-              <TimelineSection timeline={timeline} />
-            </SectionCard>
+            <div class="listing-sheet">
+              <SectionCard id={`${panelId}-dates-title`} title="Key dates" icon="calendar">
+                <TimelineSection timeline={timeline} />
+              </SectionCard>
 
-            <SectionCard
-              id={`${panelId}-eligibility-title`}
-              title="Eligibility"
-              icon="check-circle"
-            >
-              {eligibilitySourced ? (
-                <>
-                  <VerificationBadge
-                    label="Eligibility"
-                    status={cycle.verification.eligibility}
+              {missingFacts.length > 0 && (
+                <section class="listing-empty" aria-labelledby={`${panelId}-empty-title`}>
+                  <h2 class="listing-empty__title" id={`${panelId}-empty-title`}>
+                    Not confirmed yet
+                  </h2>
+                  <ul class="listing-empty__list">
+                    {!showEligibility && (
+                      <li>
+                        Eligibility details for this cycle have not been confirmed from the
+                        official page.{' '}
+                        <a href={primarySourceUrl} rel="noopener noreferrer">
+                          Check the official page
+                        </a>
+                        .
+                      </li>
+                    )}
+                    {!showFunding && (
+                      <li>
+                        Funding details for this cycle have not been confirmed from the official
+                        page.{' '}
+                        <a href={primarySourceUrl} rel="noopener noreferrer">
+                          Check the official page
+                        </a>
+                        .
+                      </li>
+                    )}
+                    {!showDocuments && (
+                      <li>No documents are listed for this cycle — check the official page.</li>
+                    )}
+                  </ul>
+                </section>
+              )}
+
+              {showFunding && (
+                <SectionCard id={`${panelId}-funding-title`} title="Funding" icon="wallet">
+                  <FundingBadge
+                    type={program.funding.type}
+                    status={cycle.verification.funding}
                   />
+                  <dl class="detail-facts">
+                    <div>
+                      <dt>Tuition</dt>
+                      <dd>
+                        {program.funding.tuitionCovered
+                          ? 'Tuition fees covered'
+                          : 'Tuition fees not covered'}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>Monthly stipend</dt>
+                      <dd>{stipend ?? 'Not listed'}</dd>
+                    </div>
+                  </dl>
+                  {program.funding.otherBenefits.length > 0 && (
+                    <>
+                      <h3 class="section-card__subtitle">Other benefits</h3>
+                      <ul class="detail-list">
+                        {program.funding.otherBenefits.map((benefit) => <li>{benefit}</li>)}
+                      </ul>
+                    </>
+                  )}
+                </SectionCard>
+              )}
+
+              {showEligibility && (
+                <SectionCard
+                  id={`${panelId}-eligibility-title`}
+                  title="Eligibility"
+                  icon="check-circle"
+                >
+                  <VerificationBadge label="Eligibility" status={cycle.verification.eligibility} />
                   <dl class="detail-facts">
                     <div>
                       <dt>Nationalities</dt>
@@ -437,106 +581,58 @@ const headerStamp = bandLabel ?? (needsCheck(defaultCycle) ? 'Provisional' : 'Ve
                     </ul>
                   )}
                   <EligibilityNote />
-                </>
-              ) : (
-                <p class="trust-caveat">
-                  Eligibility details for this cycle have not been confirmed from the
-                  official page.{' '}
-                  <a href={primarySourceUrl} rel="noopener noreferrer">
-                    Check the official page
-                  </a>
-                  .
-                </p>
+                </SectionCard>
               )}
-            </SectionCard>
 
-            <SectionCard id={`${panelId}-funding-title`} title="Funding" icon="wallet">
-              {fundingSourced ? (
-                <>
-                  <FundingBadge
-                    type={program.funding.type}
-                    status={cycle.verification.funding}
-                  />
-                  <dl class="detail-facts">
-                    <div>
-                      <dt>Tuition</dt>
-                      <dd>
-                        {program.funding.tuitionCovered
-                          ? 'Tuition fees covered'
-                          : 'Tuition fees not covered'}
-                      </dd>
-                    </div>
-                    <div>
-                      <dt>Monthly stipend</dt>
-                      <dd>{stipend ?? 'Not listed'}</dd>
-                    </div>
-                  </dl>
-                  {program.funding.otherBenefits.length > 0 && (
-                    <>
-                      <h3 class="section-card__subtitle">Other benefits</h3>
-                      <ul class="detail-list">
-                        {program.funding.otherBenefits.map((benefit) => <li>{benefit}</li>)}
-                      </ul>
-                    </>
-                  )}
-                </>
-              ) : (
-                <p class="trust-caveat">
-                  Funding details for this cycle have not been confirmed from the official
-                  page.{' '}
-                  <a href={primarySourceUrl} rel="noopener noreferrer">
-                    Check the official page
-                  </a>
-                  .
-                </p>
+              {showDocuments && (
+                <SectionCard id={`${panelId}-documents-title`} title="Documents" icon="document">
+                  <DocumentsSection documents={guideDocuments} />
+                </SectionCard>
               )}
-            </SectionCard>
 
-            <SectionCard id={`${panelId}-documents-title`} title="Documents" icon="document">
-              <DocumentsSection documents={guideDocuments} />
-            </SectionCard>
+              {showSteps && (
+                <SectionCard id={`${panelId}-steps-title`} title="How to apply" icon="check">
+                  <StepsSection steps={guideSteps} tips={guideTips} />
+                </SectionCard>
+              )}
 
-            <SectionCard id={`${panelId}-steps-title`} title="How to apply" icon="check">
-              <StepsSection steps={guideSteps} tips={guideTips} />
-            </SectionCard>
-
-            <SectionCard id={`${panelId}-sources-title`} title="Official sources" icon="source">
-              <ul class="sources-list">
-                {cycle.sources.map((source) => (
-                  <li>
-                    <a href={source.url} rel="noopener noreferrer">{source.url}</a>
-                    <p class="source-meta">
-                      {source.type} · Last verified:{' '}
-                      <time datetime={source.lastVerified}>{formatDate(source.lastVerified)}</time>
-                    </p>
-                  </li>
-                ))}
-              </ul>
-            </SectionCard>
-
-            <SectionCard
-              id={`${panelId}-evidence-title`}
-              title="Evidence quotes"
-              icon="shield"
-            >
-              {cycle.evidence.length > 0 ? (
-                <ul class="evidence-list">
-                  {cycle.evidence.map((item) => (
+              <SectionCard id={`${panelId}-sources-title`} title="Official sources" icon="source">
+                <ul class="sources-list">
+                  {cycle.sources.map((source) => (
                     <li>
-                      <p class="evidence-field">Field: {item.field}</p>
-                      <blockquote>{item.quote}</blockquote>
-                      <a href={item.sourceUrl} rel="noopener noreferrer">View source</a>
+                      <a href={source.url} rel="noopener noreferrer">{source.url}</a>
+                      <p class="source-meta">
+                        {source.type} · Last verified:{' '}
+                        <time datetime={source.lastVerified}>{formatDate(source.lastVerified)}</time>
+                      </p>
                     </li>
                   ))}
                 </ul>
-              ) : (
-                <p>No evidence quotes are stored for this cycle.</p>
-              )}
-            </SectionCard>
+              </SectionCard>
 
-            <div class="detail-actions">
-              <ShareButton title={program.title} />
-              <ReportIssueLink program={program} cycle={cycle} />
+              {cycle.evidence.length > 0 && (
+                <details class="evidence-fold">
+                  <summary>
+                    <Icon name="shield" size={16} />
+                    Quotes we used
+                    <span class="evidence-fold__count">{cycle.evidence.length}</span>
+                  </summary>
+                  <ul class="evidence-list">
+                    {cycle.evidence.map((item) => (
+                      <li>
+                        <p class="evidence-field">{evidenceLabel(item.field)}</p>
+                        <blockquote>{item.quote}</blockquote>
+                        <a href={item.sourceUrl} rel="noopener noreferrer">View source</a>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              )}
+
+              <div class="detail-actions">
+                <ShareButton title={program.title} />
+                <ReportIssueLink program={program} cycle={cycle} />
+              </div>
             </div>
           </div>
 

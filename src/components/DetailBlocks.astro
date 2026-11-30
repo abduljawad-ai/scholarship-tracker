@@ -1,7 +1,7 @@
 ---
-// Renders the flexible, AI-found body: typed blocks in order, like a blog post.
-// Each block is shown "as reported on the official page"; body facts never carry
-// the Verified badge (only deadline/apply stay strictly verified).
+// Renders the flexible, AI-found body: typed blocks in order, like a short
+// article. Each block comes from the official page; these body facts are
+// reported, not verified like the deadline and apply link above.
 import { renderableBlocks } from '../lib/details'
 import type { DetailBlock } from '../lib/schema'
 
@@ -16,70 +16,125 @@ const sourceUrl = visible.find(
   (b): b is DetailBlock & { sourceUrl: string } =>
     'sourceUrl' in b && typeof b.sourceUrl === 'string',
 )?.sourceUrl
+
+/**
+ * A content block may carry the sentence it was copied from. The field is
+ * optional so older stored data keeps rendering; when it is present we show it
+ * as a one-click source, never as more body copy.
+ */
+function quoteOf(block: DetailBlock): string | null {
+  const value = (block as { quote?: unknown }).quote
+  return typeof value === 'string' && value.trim().length > 0 ? value.trim() : null
+}
 ---
 
 {visible.length > 0 && (
-  <section class="details-body" aria-label="More details">
-    <p class="details-body__caption">
-      Reported on the official page
-      {sourceUrl && (
-        <a href={sourceUrl} rel="noopener noreferrer"> — view source</a>
-      )}
-    </p>
-    {visible.map((block) => (
-      <>
-        {block.type === 'heading' && <h3 class="details-body__heading">{block.heading}</h3>}
-        {block.type === 'paragraph' && (
-          <div class="details-body__para">
-            {block.heading && <h4 class="details-body__subhead">{block.heading}</h4>}
-            <p>{block.text}</p>
-          </div>
+  <section class="details-body" aria-labelledby="details-title">
+    <div class="details-body__head">
+      <p class="details-body__kicker">Found on the official page</p>
+      <h2 class="details-body__title" id="details-title">More from the official page</h2>
+      <p class="details-body__caption">
+        These facts are copied from the provider's page. They are not checked the way the
+        deadline is. Always confirm before you apply.
+        {sourceUrl && (
+          <a href={sourceUrl} rel="noopener noreferrer">Open the official page</a>
         )}
-        {block.type === 'bullets' && (
-          <div class="details-body__para">
-            {block.heading && <h4 class="details-body__subhead">{block.heading}</h4>}
-            {block.ordered ? (
-              <ol class="details-body__list details-body__list--ordered">
-                {block.items.map((item) => <li>{item}</li>)}
-              </ol>
-            ) : (
-              <ul class="details-body__list">
-                {block.items.map((item) => <li>{item}</li>)}
-              </ul>
+      </p>
+    </div>
+
+    <div class="details-body__blocks">
+      {visible.map((block) => {
+        const quote = quoteOf(block)
+        return (
+          <>
+            {block.type === 'heading' && <h3 class="details-body__heading">{block.heading}</h3>}
+
+            {block.type === 'paragraph' && (
+              <div class="details-body__block">
+                {block.heading && <h4 class="details-body__subhead">{block.heading}</h4>}
+                <p>{block.text}</p>
+                {quote && (
+                  <details class="details-body__quote">
+                    <summary>Quote from the page</summary>
+                    <blockquote>{quote}</blockquote>
+                  </details>
+                )}
+              </div>
             )}
-          </div>
-        )}
-        {block.type === 'key-values' && (
-          <div class="details-body__para">
-            {block.heading && <h4 class="details-body__subhead">{block.heading}</h4>}
-            <dl class="details-body__kv">
-              {block.rows.map(([key, value]) => (
-                <div class="details-body__kv-row">
-                  <dt>{key}</dt>
-                  <dd>{value}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        )}
-        {block.type === 'table' && (
-          <div class="details-body__para">
-            {block.heading && <h4 class="details-body__subhead">{block.heading}</h4>}
-            <div class="details-body__table-scroll">
-              <table class="details-body__table">
-                <thead>
-                  <tr>{block.columns.map((c) => <th scope="col">{c}</th>)}</tr>
-                </thead>
-                <tbody>
-                  {block.rows.map((row) => (
-                    <tr>{row.map((cell) => <td>{cell}</td>)}</tr>
+
+            {block.type === 'bullets' && (
+              <div class="details-body__block">
+                {block.heading && <h4 class="details-body__subhead">{block.heading}</h4>}
+                {block.ordered ? (
+                  <ol class="details-body__list details-body__list--ordered">
+                    {block.items.map((item) => <li>{item}</li>)}
+                  </ol>
+                ) : (
+                  <ul class="details-body__list">
+                    {block.items.map((item) => <li>{item}</li>)}
+                  </ul>
+                )}
+                {quote && (
+                  <details class="details-body__quote">
+                    <summary>Quote from the page</summary>
+                    <blockquote>{quote}</blockquote>
+                  </details>
+                )}
+              </div>
+            )}
+
+            {block.type === 'key-values' && (
+              <div class="details-body__block">
+                {block.heading && <h4 class="details-body__subhead">{block.heading}</h4>}
+                <dl class="details-body__kv">
+                  {block.rows.map(([key, value]) => (
+                    <div class="details-body__kv-row">
+                      <dt>{key}</dt>
+                      <dd>{value}</dd>
+                    </div>
                   ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        )}
-      </>
-    ))}
+                </dl>
+                {quote && (
+                  <details class="details-body__quote">
+                    <summary>Quote from the page</summary>
+                    <blockquote>{quote}</blockquote>
+                  </details>
+                )}
+              </div>
+            )}
+
+            {block.type === 'table' && (
+              <div class="details-body__block">
+                {block.heading && <h4 class="details-body__subhead">{block.heading}</h4>}
+                <div
+                  class="details-body__table-scroll"
+                  tabindex="0"
+                  role="region"
+                  aria-label={block.heading ? `${block.heading} table` : 'Table from the official page'}
+                >
+                  <table class="details-body__table">
+                    <thead>
+                      <tr>{block.columns.map((c) => <th scope="col">{c}</th>)}</tr>
+                    </thead>
+                    <tbody>
+                      {block.rows.map((row) => (
+                        <tr>{row.map((cell) => <td>{cell}</td>)}</tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <p class="details-body__hint">Scroll sideways to see every column.</p>
+                {quote && (
+                  <details class="details-body__quote">
+                    <summary>Quote from the page</summary>
+                    <blockquote>{quote}</blockquote>
+                  </details>
+                )}
+              </div>
+            )}
+          </>
+        )
+      })}
+    </div>
   </section>
 )}

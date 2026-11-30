@@ -1912,6 +1912,10 @@ legend.field-label {
   min-width: 0;
 }
 
+.feed-card__heading-text {
+  min-width: 0;
+}
+
 .feed-card__heading > div {
   min-width: 0;
 }
@@ -1973,26 +1977,21 @@ legend.field-label {
   margin: 0;
 }
 
-.feed-card__foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
+.feed-card__facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-3);
-  margin-top: auto;
-  padding-top: var(--space-3);
+  margin: 0;
+  padding: var(--space-3) 0;
   border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
 }
 
-.feed-card__deadline {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
+.feed-card__fact {
   min-width: 0;
 }
 
-.feed-card__deadline-label {
-  margin: 0;
+.feed-card__fact dt {
   color: var(--color-text-muted);
   font-size: var(--type-xs);
   font-weight: 700;
@@ -2000,83 +1999,74 @@ legend.field-label {
   text-transform: uppercase;
 }
 
-.feed-card__deadline-value {
-  margin: 0;
+.feed-card__fact dd {
+  margin: 2px 0 0;
   color: var(--color-text);
-  font-size: var(--type-sm);
+  font-size: var(--type-base);
   font-weight: 700;
+  line-height: 1.3;
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
 }
 
-.feed-card__deadline-value--unconfirmed {
-  color: var(--color-provisional-text);
-}
-
-.feed-card__deadline-note {
-  display: block;
-  margin-top: 2px;
+.feed-card__fact-value--muted {
   color: var(--color-text-muted);
-  font-size: var(--type-xs);
-  font-weight: 500;
+  font-weight: 600;
 }
 
-.feed-card__actions {
+.feed-card__foot {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-2);
-  flex: 1 1 12rem;
-  justify-content: flex-end;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+  margin-top: auto;
 }
 
-.feed-card__actions .button--soft {
-  flex: 1 1 auto;
-  max-width: 16rem;
+/* The card's action is a quiet text link: one saturated button stays the
+   page's search action, not thirty repeated card buttons. */
+.feed-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 2.75rem;
+  color: var(--color-accent);
+  font-size: var(--type-sm);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.feed-card__cta:hover {
+  color: var(--color-accent-strong);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.feed-card__cta svg {
+  transition: transform 120ms ease;
+}
+
+.feed-card__cta:hover svg {
+  transform: translateX(2px);
 }
 
 .feed-card__official {
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
-  color: var(--color-accent);
+  color: var(--color-text-muted);
   font-size: var(--type-sm);
   font-weight: 600;
+  text-align: center;
 }
 
-/* On a phone the two card actions stack, so neither label wraps to a sliver. */
-@media (max-width: 39.99rem) {
-  .feed-card__actions {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .feed-card__actions .button--soft {
-    max-width: none;
-  }
-
-  .feed-card__official {
-    justify-content: center;
-    text-align: center;
-  }
+.feed-card__official:hover {
+  color: var(--color-accent);
 }
 
-/* List view keeps the same card, wider and denser. */
+/* List view keeps the same card, wider and denser: no second grid layout. */
 .feed[data-view="list"] .feed-card__inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-2) var(--space-4);
-}
-
-@media (min-width: 48rem) {
-  .feed[data-view="list"] .feed-card__inner {
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-    align-items: start;
-  }
-
-  .feed[data-view="list"] .feed-card__top,
-  .feed[data-view="list"] .feed-card__foot {
-    grid-column: 1 / -1;
-  }
+  padding: var(--space-3) var(--space-4);
 }
 
 /* --------------------------------------------------------------------------
@@ -2385,20 +2375,31 @@ legend.field-label {
   list-style: none;
 }
 
-.listing-head__facts {
+/* Answer-first strip: deadline, funding and apply state, side by side. */
+.listing-head__answer {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-3);
   margin: 0;
-  padding-top: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-medium);
+  background: var(--color-surface-alt);
+  overflow: hidden;
+}
+
+.listing-answer {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: var(--space-3);
   border-top: 1px solid var(--color-border);
 }
 
-.listing-head__facts > div {
-  min-width: 0;
+.listing-answer:first-child {
+  border-top: 0;
 }
 
-.listing-head__facts dt {
+.listing-answer dt {
   color: var(--color-text-muted);
   font-size: var(--type-xs);
   font-weight: 700;
@@ -2406,30 +2407,70 @@ legend.field-label {
   text-transform: uppercase;
 }
 
-.listing-head__facts dd {
-  margin: 2px 0 0;
+.listing-answer dd {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  margin: 0;
+}
+
+.listing-answer__value {
   color: var(--color-text);
-  font-size: var(--type-sm);
-  font-weight: 600;
+  font-size: var(--type-lg);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
 }
 
-.listing-head__facts dd a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-  color: var(--color-accent);
+.listing-answer__note {
+  color: var(--color-text-muted);
+  font-size: var(--type-xs);
+  font-weight: 400;
+  line-height: 1.4;
 }
 
-.listing-head__actions {
+.listing-answer--muted .listing-answer__value {
+  color: var(--color-provisional-text);
+}
+
+@media (min-width: 40rem) {
+  .listing-head__answer {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .listing-answer {
+    border-top: 0;
+    border-left: 1px solid var(--color-border);
+  }
+
+  .listing-answer:first-child {
+    border-left: 0;
+  }
+}
+
+.listing-head__meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-2);
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+  margin: 0;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: var(--type-sm);
 }
 
-.listing-head__actions .button--primary {
-  flex: 1 1 16rem;
+.listing-head__meta a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 2.75rem;
+  color: var(--color-accent);
+  font-weight: 600;
 }
 
 .trust-label {
@@ -2593,6 +2634,128 @@ legend.field-label {
   display: grid;
   gap: var(--space-4);
   min-width: 0;
+}
+
+/* One surface for the whole dossier body. Sections are separated by a hairline
+   instead of six stacked cards, so the page reads like a short guide. */
+.listing-sheet {
+  min-width: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.listing-sheet > * + * {
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.listing-sheet .section-card {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.listing-sheet .section-card__head {
+  margin-bottom: var(--space-3);
+}
+
+/* Missing facts, grouped once. An empty card per fact shouted over the one
+   card that had something to say. */
+.listing-empty {
+  padding: var(--space-3) var(--space-4);
+  border-left: 3px solid var(--color-provisional-border);
+  border-radius: var(--radius-small);
+  background: var(--color-surface-alt);
+  color: var(--color-text);
+}
+
+.listing-empty__title {
+  margin: 0 0 var(--space-2);
+  color: var(--color-provisional-text);
+  font-size: var(--type-base);
+  letter-spacing: -0.01em;
+}
+
+.listing-empty__list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding-inline-start: var(--space-4);
+  font-size: var(--type-sm);
+  line-height: 1.5;
+}
+
+.listing-empty__list a {
+  color: var(--color-accent);
+  font-weight: 700;
+  text-underline-offset: 2px;
+}
+
+/* Key dates read as a strip: four labelled cells, not four rows. */
+.listing-sheet .timeline-list {
+  grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+  gap: 0;
+}
+
+.listing-sheet .timeline-list > div {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 2px;
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 0;
+  border-left: 1px solid var(--color-border);
+}
+
+.listing-sheet .timeline-list > div:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.listing-sheet .timeline-list dd {
+  font-size: var(--type-base);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+/* Quotes are the proof, kept one click away so they do not outweigh the fact. */
+.evidence-fold {
+  padding: 0;
+}
+
+.evidence-fold summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  color: var(--color-text);
+  font-size: var(--type-sm);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.evidence-fold summary:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 3px;
+}
+
+.evidence-fold__count {
+  padding: 1px var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  color: var(--color-text-muted);
+  font-size: var(--type-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.evidence-fold .evidence-list {
+  margin-top: var(--space-3);
 }
 
 /* --------------------------------------------------------------------------
@@ -3571,59 +3734,91 @@ legend.field-label {
    -------------------------------------------------------------------------- */
 .details-body {
   margin-top: var(--space-5);
-  padding: var(--space-4) var(--space-5);
+  padding: var(--space-4);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-large);
   background: var(--color-surface);
+  box-shadow: var(--shadow-card);
 }
 
-.details-body__caption {
-  margin: 0 0 var(--space-3);
+.details-body__head {
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.details-body__kicker {
+  margin: 0 0 var(--space-1);
   color: var(--color-text-muted);
   font-size: var(--type-xs);
-  letter-spacing: 0.02em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
-.details-body__caption a {
-  color: var(--color-accent-strong);
-  text-underline-offset: 2px;
-}
-
-.details-body__heading {
-  margin: var(--space-5) 0 var(--space-2);
-  padding-bottom: var(--space-2);
-  border-bottom: 1px solid var(--color-border);
+.details-body__title {
+  margin: 0;
   font-size: var(--type-2xl);
   font-weight: 700;
   letter-spacing: -0.02em;
 }
 
-.details-body__heading:first-of-type {
+.details-body__caption {
+  max-width: 65ch;
+  margin: var(--space-2) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--type-sm);
+  line-height: 1.5;
+}
+
+.details-body__caption a {
+  color: var(--color-accent-strong);
+  font-weight: 600;
+  text-underline-offset: 2px;
+}
+
+.details-body__blocks {
+  display: grid;
+  gap: var(--space-4);
   margin-top: var(--space-4);
 }
 
-.details-body__para {
-  margin-top: var(--space-3);
+.details-body__heading {
+  margin: var(--space-2) 0 0;
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+  font-size: var(--type-xl);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.details-body__heading:first-child {
+  margin-top: 0;
+}
+
+.details-body__block {
+  min-width: 0;
 }
 
 .details-body__subhead {
   margin: 0 0 var(--space-2);
+  color: var(--color-text);
   font-size: var(--type-base);
   font-weight: 700;
-  color: var(--color-text);
 }
 
-.details-body__para p {
-  margin: 0;
+.details-body__block p {
   max-width: 68ch;
-  line-height: var(--leading-sm);
+  margin: 0;
+  font-size: var(--type-base);
+  line-height: 1.6;
 }
 
 .details-body__list {
+  max-width: 68ch;
   margin: 0;
   padding-inline-start: var(--space-5);
-  max-width: 68ch;
-  line-height: var(--leading-sm);
+  font-size: var(--type-base);
+  line-height: 1.6;
 }
 
 .details-body__list li {
@@ -3631,10 +3826,10 @@ legend.field-label {
 }
 
 .details-body__kv {
-  margin: 0;
   display: grid;
   gap: var(--space-2);
   max-width: 68ch;
+  margin: 0;
 }
 
 .details-body__kv-row {
@@ -3647,21 +3842,32 @@ legend.field-label {
 
 .details-body__kv-row dt {
   color: var(--color-text-muted);
-  font-weight: 600;
+  font-size: var(--type-sm);
+  font-weight: 700;
 }
 
 .details-body__kv-row dd {
-  margin: 0;
   max-width: 60ch;
+  margin: 0;
+  font-size: var(--type-base);
+  overflow-wrap: anywhere;
 }
 
 .details-body__table-scroll {
   overflow-x: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-small);
   -webkit-overflow-scrolling: touch;
+}
+
+.details-body__table-scroll:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
 }
 
 .details-body__table {
   width: 100%;
+  min-width: 34rem;
   border-collapse: collapse;
   font-size: var(--type-sm);
   font-variant-numeric: tabular-nums;
@@ -3677,6 +3883,47 @@ legend.field-label {
 .details-body__table th {
   color: var(--color-text-muted);
   font-weight: 700;
+}
+
+.details-body__hint {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--type-xs);
+}
+
+.details-body__quote {
+  margin-top: var(--space-2);
+}
+
+.details-body__quote summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--color-text-muted);
+  font-size: var(--type-xs);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+}
+
+.details-body__quote summary:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 3px;
+}
+
+.details-body__quote blockquote {
+  margin: var(--space-1) 0 0;
+  padding-left: var(--space-3);
+  border-left: 3px solid var(--color-verified-border);
+  color: var(--color-text-muted);
+  font-size: var(--type-sm);
+  line-height: 1.5;
+}
+
+@media (min-width: 48rem) {
+  .details-body__hint {
+    display: none;
+  }
 }
 
 @media (max-width: 39.99rem) {

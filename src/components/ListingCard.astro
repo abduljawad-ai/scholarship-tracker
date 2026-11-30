@@ -62,6 +62,12 @@ const countdown =
 const countdownTone =
   days === null ? 'unconfirmed' : days <= 30 ? 'urgent' : 'verified'
 
+const deadlineState = verifiedDeadline
+  ? formatDate(entry.nextDeadline!)
+  : deadlineMissing
+    ? 'Not listed'
+    : 'Not confirmed'
+
 const providerMark = entry.provider
   .split(/\s+/)
   .filter((word) => /[A-Za-z]/.test(word))
@@ -88,26 +94,25 @@ const proofLine =
 <article class:list={['feed-card', isLead && 'feed-card--lead']} data-program-id={entry.programId} data-testid="listing-card" data-kind={entry.kind}>
   <div class="feed-card__inner" data-testid={`card-${entry.programId}`}>
     <div class="feed-card__top">
-      <div class="feed-card__flags">
-        <span class={`status-badge status-badge--${lifecycleTone}`} data-lifecycle={entry.lifecycle}>
-          <Icon name={lifecycleIcon} size={13} />
-          {lifecycleLabel}
-        </span>
-        <span class={`status-badge status-badge--${trustTone}`}>
-          <Icon name={trustIcon} size={13} />
-          {trustLabel}
-        </span>
-        <span
-          class="chip chip--eligible"
-          data-eligible-pill
-          hidden={!entry.likelyEligibleFor.includes(DEFAULT_CURRENT_LEVEL)}
-        >
-          <Icon name="check" size={12} />
-          Likely eligible
-        </span>
-      </div>
+      <span class={`status-badge status-badge--${lifecycleTone}`} data-lifecycle={entry.lifecycle}>
+        <Icon name={lifecycleIcon} size={13} />
+        {lifecycleLabel}
+      </span>
+      <span class={`status-badge status-badge--${trustTone}`} data-trust={trustTone}>
+        <Icon name={trustIcon} size={13} />
+        {trustLabel}
+      </span>
+      <span
+        class="chip chip--eligible"
+        data-eligible-pill
+        hidden={!entry.likelyEligibleFor.includes(DEFAULT_CURRENT_LEVEL)}
+      >
+        <Icon name="check" size={12} />
+        Likely eligible
+      </span>
 
-      {/* A word-only state belongs in the deadline block once, not twice. */}
+      {/* A countdown is a bonus, not the only cue: the deadline fact below
+          always states the date or the missing state in words. */}
       {!archived && days !== null && (
         <span
           class={`deadline-pill deadline-pill--${countdownTone}`}
@@ -123,7 +128,7 @@ const proofLine =
 
     <div class="feed-card__heading">
       <span class="provider-mark" aria-hidden="true">{providerMark}</span>
-      <div>
+      <div class="feed-card__heading-text">
         <p class="feed-card__provider">{entry.provider}</p>
         <h3 class="feed-card__title">
           <a href={`/listing/${entry.programId}/`}>{entry.title}</a>
@@ -131,57 +136,61 @@ const proofLine =
       </div>
     </div>
 
+    {/* The two facts a student compares first: what it pays, and when it
+        closes. A lead is a pointer, so it carries neither. */}
+    {!isLead && (
+      <dl class="feed-card__facts">
+        <div class="feed-card__fact">
+          <dt>Funding</dt>
+          <dd class:list={{ 'feed-card__fact-value--muted': !entry.fundingVerified }}>
+            {entry.fundingVerified ? fundingLabel(entry.fundingType) : 'Funding unconfirmed'}
+          </dd>
+        </div>
+        <div class="feed-card__fact">
+          <dt>Deadline</dt>
+          <dd class:list={{ 'feed-card__fact-value--muted': !verifiedDeadline }}>
+            {verifiedDeadline ? (
+              <time datetime={entry.nextDeadline!}>{deadlineState}</time>
+            ) : (
+              deadlineState
+            )}
+          </dd>
+        </div>
+      </dl>
+    )}
+
     <ul class="feed-card__tags" aria-label="Scholarship details">
-      {entry.fundingVerified ? (
-        <li class="chip chip--funding">{fundingLabel(entry.fundingType)}</li>
-      ) : (
-        <li class="chip">Funding unconfirmed</li>
-      )}
-      {entry.fundedLevels.length > 0 ? (
+      {entry.fundedLevels.length > 0 &&
         entry.fundedLevels.map((level) => (
           <li class="chip chip--level">{studyLevelLabel(level)}</li>
-        ))
-      ) : (
-        <li class="chip">Levels not confirmed</li>
+        ))}
+      {entry.country !== 'Not confirmed' && (
+        <li class="chip">
+          <Icon name="pin" size={12} />
+          {entry.country}
+        </li>
       )}
-      <li class="chip">{entry.country}</li>
     </ul>
 
     <p class="feed-card__note">{proofLine}</p>
 
     <div class="feed-card__foot">
-      <div class="feed-card__deadline">
-        <span class="feed-card__deadline-label">Deadline</span>
-        {verifiedDeadline ? (
-          <span class="feed-card__deadline-value">
-            <time datetime={entry.nextDeadline!}>{formatDate(entry.nextDeadline!)}</time>
-          </span>
-        ) : (
-          <span class="feed-card__deadline-value feed-card__deadline-value--unconfirmed">
-            {deadlineMissing ? 'Not listed' : 'Not confirmed'}
-            <span class="feed-card__deadline-note">Check official page</span>
-          </span>
-        )}
-      </div>
-
-      <div class="feed-card__actions">
-        {isLead ? (
-          <a class="button--soft" href={entry.sourceUrl} rel="noopener noreferrer">
-            View reported page
-            <Icon name="arrow-right" size={16} />
-          </a>
-        ) : (
-          <a class="button--soft" href={`/listing/${entry.programId}/`}>
-            View details
-            <Icon name="arrow-right" size={16} />
-          </a>
-        )}
-        {!isLead && archived && officialUrl && (
-          <a class="feed-card__official" href={officialUrl} rel="noopener noreferrer">
-            View official page (closed cycle)
-          </a>
-        )}
-      </div>
+      {isLead ? (
+        <a class="feed-card__cta" href={entry.sourceUrl} rel="noopener noreferrer">
+          View reported page
+          <Icon name="arrow-right" size={16} />
+        </a>
+      ) : (
+        <a class="feed-card__cta" href={`/listing/${entry.programId}/`}>
+          View details
+          <Icon name="arrow-right" size={16} />
+        </a>
+      )}
+      {!isLead && archived && officialUrl && (
+        <a class="feed-card__official" href={officialUrl} rel="noopener noreferrer">
+          View official page (closed cycle)
+        </a>
+      )}
     </div>
   </div>
 </article>
