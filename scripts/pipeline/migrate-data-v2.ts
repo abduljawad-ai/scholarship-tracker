@@ -1,4 +1,5 @@
-// One-time migration to the program-level source list. Idempotent: running it
+// One-time migration to schema v2: the program-level source list, no trust
+// score, no per-fact evidence, no verification labels. Idempotent: running it
 // twice reports no changes the second time. It never invents a fact, and it
 // refuses to write a program that does not validate against the new schema.
 import { readFileSync, readdirSync, renameSync, writeFileSync } from "node:fs"
@@ -24,6 +25,7 @@ interface RawProgram {
   officialUrl?: unknown
   sources?: unknown
   cycles?: unknown
+  trust?: unknown
   [key: string]: unknown
 }
 
@@ -74,14 +76,57 @@ function mergeSource(
   })
 }
 
+/** Strip the fields v2 removed from a cycle. */
+function stripCycleFields(cycle: Record<string, unknown>): Record<string, unknown> {
+  const { verification: _v, sources: _s, evidence: _e, confidence: _c, ...rest } = cycle
+  return rest
+}
+
+/**
+ * Decide whether a date or apply value survives the migration. A value kept
+ * its old `verification` label of `verified`, or its evidence URLs are on the
+ * source's official hosts; anything else becomes null so the site renders
+ * "Not listed" instead of a date nobody confirmed.
+ */
+function keepValue(
+  value: unknown,
+  verification: unknown,
+  cycleSources: unknown,
+  evidence: unknown,
+  officialHosts: string[],
+): boolean {
+  if (verification === "verified") return true
+  if (officialHosts.length === 0) return false
+  const urls: string[] = []
+  for (const source of asSources(cycleSources)) {
+    if (typeof source.url === "string") urls.push(source.url)
+  }
+  for (const item of Array.isArray(evidence) ? evidence : []) {
+    const url = (item as { sourceUrl?: unknown })?.sourceUrl
+    if (typeof url === "string") urls.push(url)
+  }
+  for (const url of urls) {
+    try {
+      const host = new URL(url).hostname.toLowerCase().replace(/^www\d*\./, "")
+      if (officialHosts.some((entry) => host === entry || host.endsWith(`.${entry}`))) return true
+    } catch {
+      // An invalid URL proves nothing.
+    }
+  }
+  return false
+}
+
 /**
  * Collect every cycle source into one program-level list, deduped by
  * normalized URL and keeping the newest `lastVerified`. When a program has no
- * source at all, its `officialUrl` becomes the single source.
+ * source at all, its `officialUrl` becomes the single source. Dates and apply
+ * URLs that the old model marked provisional without an official-host source
+ * are dropped to null; a cycle's own source list counts as official backing,
+ * because Task 1 only wrote sources copied from official pages.
  */
 export function migrateProgram(
   input: unknown,
-  _officialHosts: string[],
+  officialHosts: string[],
   today: string,
 ): Program {
   const raw = (input ?? {}) as RawProgram
@@ -94,7 +139,8 @@ export function migrateProgram(
     mergeSource(byKey, source.url, title, dateOr(source.lastVerified, today))
   }
 
-  for (const cycle of Array.isArray(raw.cycles) ? (raw.cycles as RawCycle[]) : []) {
+  const rawCycles = Array.isArray(raw.cycles) ? (raw.cycles as RawCycle[]) : []
+  for (const cycle of rawCycles) {
     for (const source of asSources(cycle.sources)) {
       if (typeof source.url !== "string") continue
       mergeSource(byKey, source.url, null, dateOr(source.lastVerified, today))
@@ -106,7 +152,42 @@ export function migrateProgram(
     sources = [{ url: raw.officialUrl, title: null, lastVerified: today }]
   }
 
-  return { ...raw, sources } as Program
+  const cycles = rawCycles.map((cycle) => {
+    const stripped = stripCycleFields(cycle)
+    const verification = (cycle as { verification?: unknown }).verification as
+      | Record<string, unknown>
+      | undefined
+    const evidence = (cycle as { evidence?: unknown }).evidence
+    const cycleSources = cycle.sources
+    const dates = { ...(stripped.dates as Record<string, unknown> | undefined) }
+    if (dates) {
+      for (const field of ["opens", "deadline", "resultsDate", "studyStart"] as const) {
+        if (
+          dates[field] !== null &&
+          dates[field] !== undefined &&
+          !keepValue(dates[field], verification?.[field], cycleSources, evidence, officialHosts)
+        ) {
+          dates[field] = null
+        }
+      }
+      stripped.dates = dates
+    }
+    const apply = { ...(stripped.apply as Record<string, unknown> | undefined) }
+    if (
+      apply.url !== null &&
+      apply.url !== undefined &&
+      !keepValue(apply.url, verification?.applyUrl, cycleSources, evidence, officialHosts)
+    ) {
+      apply.url = null
+      apply.portalName = null
+      apply.fee = null
+    }
+    stripped.apply = apply
+    return stripped
+  })
+
+  const { trust: _trust, ...rest } = raw
+  return { ...rest, cycles, sources } as Program
 }
 
 function readJson(file: string): unknown {
@@ -119,37 +200,37 @@ function writeTextAtomic(file: string, text: string): void {
   renameSync(temp, file)
 }
 
-/**
- * Append the source list to the raw JSON text instead of re-serializing the
- * whole object. Re-serializing would normalize escapes (`\u2014` vs a literal
- * em dash) and turn a one-field change into a noisy diff. Real programs always
- * have at least one property, so the closing brace is never the first character.
- */
-function insertSources(rawText: string, sources: ProgramSource[]): string {
-  const trimmed = rawText.trimEnd()
-  const close = trimmed.lastIndexOf("}")
-  const body = trimmed.slice(0, close).trimEnd()
-  const fragment = JSON.stringify(sources, null, 2).replace(/\n/g, "\n  ")
-  const separator = body.endsWith("{") ? "\n  " : ",\n  "
-  return `${body}${separator}"sources": ${fragment}\n}\n`
-}
-
 function hostsFor(registry: RawRegistryEntry[], program: RawProgram): string[] {
   const programId = typeof program.programId === "string" ? program.programId : null
   const entry = programId
     ? registry.find((source) => source.programId === programId)
     : undefined
   if (entry && Array.isArray(entry.officialHosts)) {
-    return entry.officialHosts.filter((host): host is string => typeof host === "string")
+    return entry.officialHosts
+      .filter((host): host is string => typeof host === "string")
+      .map((host) => host.toLowerCase().replace(/^www\d*\./, ""))
   }
   if (typeof program.officialUrl === "string") {
     try {
-      return [new URL(program.officialUrl).hostname.replace(/^www\./, "")]
+      return [new URL(program.officialUrl).hostname.replace(/^www\./, "").toLowerCase()]
     } catch {
       return []
     }
   }
   return []
+}
+
+/** Remove trust from the machine-owned candidates audit file, if present. */
+function migrateCandidates(raw: unknown): { value: unknown; changed: boolean } {
+  if (!Array.isArray(raw)) return { value: raw, changed: false }
+  let changed = false
+  const value = raw.map((entry) => {
+    if (!entry || typeof entry !== "object" || !("trust" in entry)) return entry
+    const { trust: _trust, ...rest } = entry as Record<string, unknown>
+    changed = true
+    return rest
+  })
+  return { value, changed }
 }
 
 export function migrateData(options: MigrateDataOptions): MigrateDataResult {
@@ -183,11 +264,10 @@ export function migrateData(options: MigrateDataOptions): MigrateDataResult {
       if (JSON.stringify(raw) !== JSON.stringify(migrated)) {
         result.changed.push(path.relative(root, file))
         if (write) {
-          const text =
-            raw.sources === undefined
-              ? insertSources(rawText, migrated.sources ?? [])
-              : `${JSON.stringify(migrated, null, 2)}\n`
-          writeTextAtomic(file, text)
+          // Always re-serialize: v2 strips fields (trust, verification,
+          // evidence) that an additive text insert cannot remove, and a
+          // sources-only program would otherwise gain a duplicate key.
+          writeTextAtomic(file, `${JSON.stringify(migrated, null, 2)}\n`)
         }
       }
     } catch (error) {
@@ -196,15 +276,37 @@ export function migrateData(options: MigrateDataOptions): MigrateDataResult {
   }
 
   const leadsDir = path.join(root, "src/data/leads")
-  try {
-    result.leads = readdirSync(leadsDir).filter((file) => file.endsWith(".json")).length
-  } catch {
-    result.leads = 0
+  const leadFiles = (() => {
+    try {
+      return readdirSync(leadsDir).filter((file) => file.endsWith(".json"))
+    } catch {
+      return []
+    }
+  })()
+  result.leads = leadFiles.length
+  for (const name of leadFiles) {
+    const file = path.join(leadsDir, name)
+    try {
+      const rawText = readFileSync(file, "utf8")
+      const raw = JSON.parse(rawText) as Record<string, unknown>
+      if (!("trust" in raw) && !("evidence" in raw)) continue
+      const { trust: _t, evidence: _e, ...rest } = raw
+      result.changed.push(path.relative(root, file))
+      if (write) writeTextAtomic(file, `${JSON.stringify(rest, null, 2)}\n`)
+    } catch (error) {
+      result.errors.push(`${path.relative(root, file)}: ${(error as Error).message}`)
+    }
   }
 
+  const candidatesPath = path.join(root, "pipeline/candidates.json")
   try {
-    const candidates = readJson(path.join(root, "pipeline/candidates.json"))
-    result.candidates = Array.isArray(candidates) ? candidates.length : 0
+    const raw = readJson(candidatesPath)
+    const { value, changed } = migrateCandidates(raw)
+    result.candidates = Array.isArray(value) ? value.length : 0
+    if (changed) {
+      result.changed.push(path.relative(root, candidatesPath))
+      if (write) writeTextAtomic(candidatesPath, `${JSON.stringify(value, null, 2)}\n`)
+    }
   } catch {
     result.candidates = 0
   }

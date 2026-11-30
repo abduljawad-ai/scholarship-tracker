@@ -119,17 +119,9 @@ function programJson(id: string, pageUrl = PAGE_URL): Program {
         },
         status: 'upcoming',
         apply: { url: null, portalName: null, fee: null },
-        verification: {
-          deadline: 'provisional',
-          applyUrl: 'unverified',
-          funding: 'unverified',
-          eligibility: 'unverified',
-        },
-        sources: [{ url: pageUrl, type: 'official-page', lastVerified: '2026-11-20' }],
-        evidence: [],
-        confidence: 0,
       },
     ],
+    sources: [{ url: pageUrl, title: null, lastVerified: '2026-11-20' }],
     firstSeen: '2026-11-18T00:00:00.000Z',
     lastUpdated: '2026-11-20T00:00:00.000Z',
   }
@@ -373,40 +365,8 @@ test('a successful item publishes the program and goes live', async () => {
 
   const program = readProgram(f)
   expect(program.cycles[0]!.dates.deadline).toBe(DEADLINE)
-  expect(program.cycles[0]!.verification.deadline).toBe('verified')
   expect(program.cycles[0]!.apply.url).toBe(APPLY_URL)
-  expect(program.cycles[0]!.verification.applyUrl).toBe('verified')
   expect(readRunStatus(f).mode).toBe('live')
-})
-
-test('warns when the only configured provider extracted the page', async () => {
-  const f = fixture()
-  const fake = fakeRouter()
-  const router: Router = {
-    ...fake.router,
-    available: (task, exclude = []) =>
-      task === 'verify' && exclude.includes('groq') ? [] : ['groq'],
-  }
-
-  const result = await run(f, { router })
-
-  expect(result.summary.published).toEqual(['example-program'])
-  expect(result.report.warnings).toEqual([
-    'No independent verifier for example-program: the extraction used groq. Deadlines and apply links stay provisional.',
-  ])
-  expect(result.summary.warnings).toEqual(result.report.warnings)
-  expect(readProgram(f).cycles[0]!.verification.deadline).toBe('provisional')
-})
-
-test('reports the verifier reason when a fact stays provisional', async () => {
-  const f = fixture()
-  const fake = fakeRouter({ verify: 'provisional' })
-
-  const result = await run(f, { router: fake.router })
-
-  expect(result.summary.published).toEqual(['example-program'])
-  expect(result.report.warnings).toEqual(['example-program: not supported'])
-  expect(readProgram(f).cycles[0]!.verification.deadline).toBe('provisional')
 })
 
 test('a schema violation is repaired once and then published', async () => {
@@ -432,56 +392,13 @@ test('a schema violation is repaired once and then published', async () => {
   const repairRequest = extractCalls[1]![0] as AiRequest
   expect(repairRequest.user).toContain('unrecognized_keys')
   expect(repairRequest.user).toContain('sourceUrl')
-
-  const verifyCalls = fake.complete.mock.calls.filter(([request]) => request.task === 'verify')
-  expect(verifyCalls.length).toBeGreaterThan(0)
-  expect(verifyCalls[0]![1]).toEqual({ exclude: ['groq', 'gemini'] })
-})
-
-test('a quote that is not verbatim is repaired once and then published', async () => {
-  const f = fixture()
-  const store = createMemoryStore()
-  const bad = extractionFixture()
-  bad.guide = { steps: [], documents: ['Application form'], tips: [], timeline: [] }
-  bad.cycles[0]!.evidence.push({
-    field: 'guide.documents',
-    quote: 'An application package includes: An application form, ...',
-    sourceUrl: PAGE_URL,
-  })
-
-  const good = extractionFixture()
-  good.guide = { steps: [], documents: ['Application form'], tips: [], timeline: [] }
-  good.cycles[0]!.evidence.push({
-    field: 'guide.documents',
-    quote: 'Applications open on 1 August 2027',
-    sourceUrl: PAGE_URL,
-  })
-
-  const fake = fakeRouter({
-    extractResponses: [
-      { text: JSON.stringify(bad), providerId: 'groq' },
-      { text: JSON.stringify(good), providerId: 'groq' },
-    ],
-  })
-
-  const result = await run(f, { store, router: fake.router })
-
-  expect(result.summary.published).toEqual(['example-program'])
-
-  const extractCalls = fake.complete.mock.calls.filter(
-    ([request]) => request.task === 'extract' || request.task === 'extract-long',
-  )
-  expect(extractCalls).toHaveLength(2)
-  const repairRequest = extractCalls[1]![0] as AiRequest
-  expect(repairRequest.user).toContain('not in the page text')
-  expect(repairRequest.user).toContain('...')
 })
 
 test('a failed repair leaves the item failed without looping', async () => {
   const f = fixture()
   const store = createMemoryStore()
-  const bad = extractionFixture()
-  bad.cycles[0]!.evidence = bad.cycles[0]!.evidence.filter((item) => item.field !== 'deadline')
+  const bad = { ...extractionFixture(), status: 'someday' }
+  bad.cycles[0]!.status = 'someday' as never
   const fake = fakeRouter({
     extractResponses: [
       { text: JSON.stringify(bad), providerId: 'groq' },
@@ -521,7 +438,7 @@ test('item checkpoints preserve per-key call records written by the router', asy
 
   await run(f, { store, router })
 
-  expect(calls).toBeGreaterThan(1)
+  expect(calls).toBe(1)
   expect(store.get().providers.groq?.keys?.['groq:1']?.callsByDay['2026-11-27']).toBe(calls)
 })
 
@@ -688,7 +605,7 @@ test('an invalid extraction is retried until the item is dead', async () => {
   const store = createMemoryStore()
 
   const bad = extractionFixture()
-  bad.cycles[0]!.evidence = bad.cycles[0]!.evidence.filter((item) => item.field !== 'deadline')
+  bad.pageKind = 'unknown'
   const fake = fakeRouter({ extraction: bad })
 
   for (let attempt = 0; attempt < 3; attempt += 1) {
@@ -842,13 +759,13 @@ test('the report is written and the summary counts both outcomes', async () => {
   expect(existsSync(reportPath)).toBe(true)
 
   const report = JSON.parse(readFileSync(reportPath, 'utf8'))
-  expect(report.published).toEqual(['example-program'])
-  expect(report.failed).toHaveLength(1)
+  expect(report.published).toEqual(['example-program', 'bad-program'])
+  expect(report.failed).toHaveLength(0)
   expect(report.checked).toBe(2)
 
   const markdown = renderSummary(result.report)
-  expect(markdown).toContain('Published: 1')
-  expect(markdown).toContain('Failed: 1')
+  expect(markdown).toContain('Published: 2')
+  expect(markdown).toContain('Failed: 0')
 })
 
 test('discovery queues a candidate without touching published programs', async () => {
@@ -906,17 +823,24 @@ test('discovery queues a candidate without touching published programs', async (
   expect(result.report.candidates).toBe(1)
   expect(result.report.discovery?.accepted).toBe(1)
   expect(result.report.discovery?.stopReason).toBe('no-signal')
-  // The routing pass runs, cannot publish this fixture (its quotes point at a
-  // different page), and must say so rather than leave the queue silently stuck.
-  expect(result.report.discovery?.routed).toEqual([])
-  expect(result.report.discovery?.errors.length).toBeGreaterThan(0)
+  // The routing pass publishes this fixture as a new program; the original
+  // example-program file must stay untouched.
+  expect(result.report.discovery?.routed).toEqual([
+    {
+      candidateId: 'example-scholarship-2027-2027',
+      destination: 'program',
+      programId: 'example-scholarship-2027',
+      reason: 'Published from an official page',
+    },
+  ])
+  expect(result.report.discovery?.errors).toEqual([])
 
   const queue = JSON.parse(readFileSync(f.config.candidatesPath, 'utf8')) as {
     candidates: Array<{ officialUrl: string; status: string }>
   }
   expect(queue.candidates).toHaveLength(1)
   expect(queue.candidates[0]?.officialUrl).toBe(DISCOVERY_PAGE_URL)
-  expect(queue.candidates[0]?.status).toBe('pending-review')
+  expect(queue.candidates[0]?.status).toBe('published')
   expect(readFileSync(path.join(f.dataDir, 'example-program.json'), 'utf8')).toBe(programBefore)
 })
 
@@ -1058,8 +982,6 @@ test('an image page is read by the vision path and published', async () => {
   expect(result.summary.published).toEqual(['example-program'])
   const program = readProgram(f)
   expect(program.cycles[0]!.dates.deadline).toBe(DEADLINE)
-  // A vision-confirmed deadline is verified; the second model agreed.
-  expect(program.cycles[0]!.verification.deadline).toBe('verified')
 })
 
 test('warns when a discovery monitor source is a bare portal root with no index', async () => {

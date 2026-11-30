@@ -51,7 +51,7 @@ import type {
   SourceConfig,
   SourceHealth,
 } from "./types"
-import { verifyExtraction } from "./verify-extraction"
+
 import { writeReport } from "./report"
 
 export interface RunOptions {
@@ -459,8 +459,6 @@ export async function runPipeline(options: RunOptions): Promise<RunResult> {
           const merged = mergeExtraction(program, vision.extraction, source, {
             today,
             now,
-            verifiedFields: vision.verifiedFields,
-            guideVerified: false,
           })
 
           if (!dryRun) writeProgramFile(merged, config.dataDir)
@@ -482,7 +480,6 @@ export async function runPipeline(options: RunOptions): Promise<RunResult> {
         }
 
         let extraction: Extraction
-        const textProviders = new Set<ProviderId>()
 
         try {
           const extracted = await extractScholarship({
@@ -491,7 +488,6 @@ export async function runPipeline(options: RunOptions): Promise<RunResult> {
             promptsDir: config.promptsDir,
             router,
           })
-          for (const providerId of extracted.providerIds) textProviders.add(providerId)
           extraction = extracted.extraction
 
           const errors = validateExtraction(extraction, snapshot, source)
@@ -504,7 +500,6 @@ export async function runPipeline(options: RunOptions): Promise<RunResult> {
               previous: extraction,
               errors,
             })
-            for (const providerId of repaired.providerIds) textProviders.add(providerId)
             extraction = repaired.extraction
           }
         } catch (err) {
@@ -516,44 +511,9 @@ export async function runPipeline(options: RunOptions): Promise<RunResult> {
           continue
         }
 
-        const needsVerification = extraction.cycles.some(
-          (cycle) => cycle.dates.deadline !== null || cycle.apply.url !== null,
-        )
-        if (
-          needsVerification &&
-          router.available("verify", [...textProviders]).length === 0
-        ) {
-          addWarning(
-            `No independent verifier for ${source.programId}: ` +
-              `the extraction used ${[...textProviders].join(", ")}. ` +
-              "Deadlines and apply links stay provisional.",
-          )
-        }
-
-        const verified = await verifyExtraction(
-          router,
-          source,
-          snapshot,
-          extraction,
-          [...textProviders],
-          config,
-          today,
-          fetchImpl,
-        )
-
-        for (const reason of verified.warnings) {
-          // The pre-check above already covers a missing provider with a more
-          // specific message. Everything else is a verifier failure worth
-          // showing, for example an invalid key or a rejected quote.
-          if (reason === "No second provider is available to verify this fact") continue
-          addWarning(`${source.programId}: ${reason}`)
-        }
-
-        const merged = mergeExtraction(program, verified.extraction, source, {
+        const merged = mergeExtraction(program, extraction, source, {
           today,
           now,
-          verifiedFields: verified.verifiedFields,
-          guideVerified: verified.guideVerified,
         })
 
         if (!dryRun) writeProgramFile(merged, config.dataDir)

@@ -6,6 +6,7 @@ import { parseProgram, type Program } from '../../src/lib/schema'
 import {
   cycleIdFromLabel,
   mergeExtraction,
+  refreshProgramSources,
   setRunStatusLive,
   writeProgramFile,
   type MergeOptions,
@@ -67,21 +68,9 @@ function baseProgram(): Program {
         },
         status: 'upcoming',
         apply: { url: APPLY_URL, portalName: 'Portal', fee: null },
-        verification: {
-          deadline: 'verified',
-          applyUrl: 'verified',
-          funding: 'verified',
-          eligibility: 'verified',
-        },
-        sources: [
-          { url: PAGE_URL, type: 'official-page', lastVerified: '2026-11-20' },
-        ],
-        evidence: [
-          { field: 'deadline', quote: 'old deadline quote', sourceUrl: PAGE_URL },
-        ],
-        confidence: 1,
       },
     ],
+    sources: [{ url: PAGE_URL, title: null, lastVerified: '2026-11-20' }],
     firstSeen: '2026-11-18T00:00:00.000Z',
     lastUpdated: '2026-11-20T00:00:00.000Z',
   }
@@ -98,10 +87,7 @@ function baseExtraction(overrides: Partial<Extraction['cycles'][number]> = {}): 
       studyStart: null,
     },
     apply: { url: 'https://example.org/apply-2027/', portalName: 'Portal 2027', fee: 'Free' },
-    evidence: [
-      { field: 'deadline', quote: 'close on 1 December 2027', sourceUrl: PAGE_URL },
-      { field: 'applyUrl', quote: 'Apply at https://example.org/apply-2027/', sourceUrl: PAGE_URL },
-    ],
+    evidence: [],
     ...overrides,
   }
 
@@ -112,8 +98,6 @@ function options(overrides: Partial<MergeOptions> = {}): MergeOptions {
   return {
     today: '2026-11-27',
     now: new Date('2026-11-27T06:00:00.000Z'),
-    verifiedFields: new Set(['deadline', 'applyUrl']),
-    guideVerified: false,
     ...overrides,
   }
 }
@@ -156,9 +140,6 @@ test('an explicit closed status applies when the page has no dates', () => {
       studyStart: null,
     },
     apply: { url: null, portalName: null, fee: null },
-    evidence: [
-      { field: 'status', quote: 'Applications are now closed.', sourceUrl: PAGE_URL },
-    ],
   })
 
   const merged = mergeExtraction(baseProgram(), extraction, SOURCE, options())
@@ -226,90 +207,31 @@ test('a null extracted date keeps the existing date', () => {
   expect(merged.cycles[0]!.dates.opens).toBe('2027-08-01')
 })
 
-test('a verified deadline updates the date and the verification label', () => {
-  const program = baseProgram()
-  program.cycles[0]!.verification.deadline = 'provisional'
-
-  const merged = mergeExtraction(program, baseExtraction(), SOURCE, options())
+test('an extracted deadline replaces the existing date', () => {
+  const merged = mergeExtraction(baseProgram(), baseExtraction(), SOURCE, options())
 
   expect(merged.cycles[0]!.dates.deadline).toBe('2027-12-01')
-  expect(merged.cycles[0]!.verification.deadline).toBe('verified')
+  expect(merged.cycles[0]!.dates.opens).toBe('2027-08-01')
 })
 
-test('a provisional deadline never replaces an existing verified deadline', () => {
-  const merged = mergeExtraction(
-    baseProgram(),
-    baseExtraction(),
-    SOURCE,
-    options({ verifiedFields: new Set() }),
-  )
-
-  expect(merged.cycles[0]!.dates.deadline).toBe('2027-11-03')
-  expect(merged.cycles[0]!.verification.deadline).toBe('verified')
-})
-
-test('a provisional deadline updates an unverified cycle and stays provisional', () => {
-  const program = baseProgram()
-  program.cycles[0]!.verification.deadline = 'unverified'
-
-  const merged = mergeExtraction(
-    program,
-    baseExtraction(),
-    SOURCE,
-    options({ verifiedFields: new Set() }),
-  )
-
-  expect(merged.cycles[0]!.dates.deadline).toBe('2027-12-01')
-  expect(merged.cycles[0]!.verification.deadline).toBe('provisional')
-})
-
-test('opens updates only when verified', () => {
-  const extraction = baseExtraction({
-    dates: {
-      opens: '2027-07-01',
-      deadline: '2027-12-01',
-      resultsDate: null,
-      studyStart: null,
-    },
-  })
-
-  const unverified = mergeExtraction(
-    baseProgram(),
-    extraction,
-    SOURCE,
-    options({ verifiedFields: new Set() }),
-  )
-  expect(unverified.cycles[0]!.dates.opens).toBe('2027-08-01')
-
-  const verified = mergeExtraction(
-    baseProgram(),
-    extraction,
-    SOURCE,
-    options({ verifiedFields: new Set(['opens']) }),
-  )
-  expect(verified.cycles[0]!.dates.opens).toBe('2027-07-01')
-})
-
-test('a verified apply URL replaces the old one', () => {
+test('an extracted apply URL replaces the old one', () => {
   const merged = mergeExtraction(baseProgram(), baseExtraction(), SOURCE, options())
 
   expect(merged.cycles[0]!.apply.url).toBe('https://example.org/apply-2027/')
-  expect(merged.cycles[0]!.verification.applyUrl).toBe('verified')
+  expect(merged.cycles[0]!.apply.portalName).toBe('Portal 2027')
 })
 
-test('an unverified apply URL never replaces a verified URL', () => {
-  const merged = mergeExtraction(
-    baseProgram(),
-    baseExtraction(),
-    SOURCE,
-    options({ verifiedFields: new Set() }),
-  )
+test('a null apply URL keeps the existing URL', () => {
+  const extraction = baseExtraction({
+    apply: { url: null, portalName: null, fee: null },
+  })
+
+  const merged = mergeExtraction(baseProgram(), extraction, SOURCE, options())
 
   expect(merged.cycles[0]!.apply.url).toBe(APPLY_URL)
-  expect(merged.cycles[0]!.verification.applyUrl).toBe('verified')
 })
 
-test('the guide is replaced only when it was verified', () => {
+test('the guide is replaced when the extraction provides one', () => {
   const extraction = baseExtraction()
   extraction.guide = {
     steps: ['Apply online'],
@@ -318,22 +240,19 @@ test('the guide is replaced only when it was verified', () => {
     timeline: [],
   }
 
-  const kept = mergeExtraction(
-    baseProgram(),
-    extraction,
-    SOURCE,
-    options({ guideVerified: false }),
-  )
-  expect(kept.guide.steps).toEqual([])
+  const merged = mergeExtraction(baseProgram(), extraction, SOURCE, options())
 
-  const replaced = mergeExtraction(
-    baseProgram(),
-    extraction,
-    SOURCE,
-    options({ guideVerified: true }),
-  )
-  expect(replaced.guide.steps).toEqual(['Apply online'])
-  expect(replaced.guide.documents).toEqual(['Passport'])
+  expect(merged.guide.steps).toEqual(['Apply online'])
+  expect(merged.guide.documents).toEqual(['Passport'])
+})
+
+test('a null guide keeps the existing guide', () => {
+  const program = baseProgram()
+  program.guide = { steps: ['Keep'], documents: [], tips: [], timeline: [] }
+
+  const merged = mergeExtraction(program, baseExtraction(), SOURCE, options())
+
+  expect(merged.guide.steps).toEqual(['Keep'])
 })
 
 test('status is derived from the merged dates', () => {
@@ -382,52 +301,30 @@ test('identity fields are unchanged', () => {
   }
 })
 
-test('the source entry is refreshed and evidence is merged by field', () => {
-  const extraction = baseExtraction()
-  extraction.cycles[0]!.evidence.push({
-    field: 'opens',
-    quote: 'applications open on 1 August 2027',
-    sourceUrl: PAGE_URL,
-  })
+test('the page the robot read joins the program source list', () => {
+  const merged = mergeExtraction(baseProgram(), baseExtraction(), SOURCE, options())
+  const source = merged.sources.find((entry) => entry.url === PAGE_URL)!
 
-  const merged = mergeExtraction(baseProgram(), extraction, SOURCE, options())
-  const cycle = merged.cycles[0]!
-
-  expect(cycle.sources).toEqual([
-    { url: PAGE_URL, type: 'official-page', lastVerified: '2026-11-27' },
-  ])
-  expect(cycle.evidence.find((item) => item.field === 'deadline')!.quote).toBe(
-    'close on 1 December 2027',
-  )
-  expect(cycle.evidence.find((item) => item.field === 'opens')!.quote).toBe(
-    'applications open on 1 August 2027',
-  )
-  expect(cycle.confidence).toBe(1)
+  expect(source).toBeDefined()
+  expect(source.lastVerified).toBe('2026-11-27')
+  expect(merged.sources).toHaveLength(1)
 })
 
-test('confidence is the fraction of verified deadline and apply URL fields', () => {
-  const program = baseProgram()
-  program.cycles[0]!.apply.url = null
-  program.cycles[0]!.verification.applyUrl = 'unverified'
+test('refreshProgramSources adds new pages, keeps titles, and bumps lastVerified', () => {
+  const existing = [
+    { url: PAGE_URL, title: 'Official page', lastVerified: '2026-11-20' },
+  ]
 
-  const merged = mergeExtraction(
-    program,
-    baseExtraction(),
-    SOURCE,
-    options({ verifiedFields: new Set(['deadline']) }),
+  const next = refreshProgramSources(
+    existing,
+    [PAGE_URL, 'https://example.org/faq/', 'http://insecure.example/'],
+    '2026-11-27',
   )
 
-  expect(merged.cycles[0]!.confidence).toBe(1)
-
-  const unverifiedDeadline = baseProgram()
-  unverifiedDeadline.cycles[0]!.verification.deadline = 'unverified'
-  const half = mergeExtraction(
-    unverifiedDeadline,
-    baseExtraction(),
-    SOURCE,
-    options({ verifiedFields: new Set() }),
-  )
-  expect(half.cycles[0]!.confidence).toBe(0.5)
+  expect(next).toHaveLength(2)
+  expect(next[0]).toEqual({ url: PAGE_URL, title: 'Official page', lastVerified: '2026-11-27' })
+  expect(next[1]).toEqual({ url: 'https://example.org/faq/', title: null, lastVerified: '2026-11-27' })
+  expect(next.some((entry) => entry.url.startsWith('http://'))).toBe(false)
 })
 
 test('writeProgramFile writes valid JSON atomically and leaves no temp file', () => {
@@ -458,17 +355,13 @@ test('setRunStatusLive writes live mode and an ISO timestamp', () => {
   expect(readdirSync(dir)).toEqual(['run-status.json'])
 })
 
-test('details with an off-host sourceUrl are dropped at merge', () => {
+test('details pass through unchanged when the extraction provides them', () => {
   const extraction = {
     ...baseExtraction(),
-    details: [
-      { type: 'bullets' as const, heading: 'Docs', items: ['CNIC'], sourceUrl: PAGE_URL },
-      { type: 'bullets' as const, heading: 'Bad', items: ['X'], sourceUrl: 'https://evil.example.net/x' },
-    ],
+    details: [{ type: 'bullets' as const, heading: 'Docs', items: ['CNIC'] }],
   } as Extraction
   const merged = mergeExtraction(baseProgram(), extraction, SOURCE, options())
-  expect(merged.details).toHaveLength(1)
-  expect((merged.details![0] as { sourceUrl?: string }).sourceUrl).toBe(PAGE_URL)
+  expect(merged.details).toEqual(extraction.details)
 })
 
 test('empty extraction details keep the existing details', () => {

@@ -222,29 +222,36 @@ test('a valid extraction passes with no errors', () => {
   expect(validateExtraction(validExtraction(), SNAPSHOT, SOURCE)).toEqual([])
 })
 
-test('a deadline without deadline evidence is rejected', () => {
+test('a deadline without deadline evidence is accepted', () => {
   const extraction = validExtraction()
   extraction.cycles[0]!.evidence = extraction.cycles[0]!.evidence.filter(
     (item) => item.field !== 'deadline',
   )
 
-  expect(validateExtraction(extraction, SNAPSHOT, SOURCE).join(' ')).toMatch(/deadline/i)
+  expect(validateExtraction(extraction, SNAPSHOT, SOURCE)).toEqual([])
 })
 
-test('an apply URL without applyUrl evidence is rejected', () => {
+test('an apply URL without applyUrl evidence is accepted', () => {
   const extraction = validExtraction()
   extraction.cycles[0]!.evidence = extraction.cycles[0]!.evidence.filter(
     (item) => item.field !== 'applyUrl',
   )
 
-  expect(validateExtraction(extraction, SNAPSHOT, SOURCE).join(' ')).toMatch(/apply/i)
+  expect(validateExtraction(extraction, SNAPSHOT, SOURCE)).toEqual([])
 })
 
-test('a status without status evidence is rejected', () => {
+test('a status without status evidence is accepted', () => {
   const extraction = validExtraction()
   extraction.cycles[0]!.status = 'closed'
 
-  expect(validateExtraction(extraction, SNAPSHOT, SOURCE).join(' ')).toMatch(/status/i)
+  expect(validateExtraction(extraction, SNAPSHOT, SOURCE)).toEqual([])
+})
+
+test('a quote that is not in the page text is accepted', () => {
+  const extraction = validExtraction()
+  extraction.cycles[0]!.evidence[1]!.quote = 'close on 9 December 2027'
+
+  expect(validateExtraction(extraction, SNAPSHOT, SOURCE)).toEqual([])
 })
 
 test('a status with a quoted page sentence passes', () => {
@@ -259,18 +266,11 @@ test('a status with a quoted page sentence passes', () => {
   expect(validateExtraction(extraction, SNAPSHOT, SOURCE)).toEqual([])
 })
 
-test('a quote that is not in the page text is rejected', () => {
-  const extraction = validExtraction()
-  extraction.cycles[0]!.evidence[1]!.quote = 'close on 9 December 2027'
-
-  expect(validateExtraction(extraction, SNAPSHOT, SOURCE).join(' ')).toMatch(/quote/i)
-})
-
-test('an evidence source URL that is not the page URL is rejected', () => {
+test('an evidence source URL that is not the page URL is accepted', () => {
   const extraction = validExtraction()
   extraction.cycles[0]!.evidence[0]!.sourceUrl = 'https://evil.example/page'
 
-  expect(validateExtraction(extraction, SNAPSHOT, SOURCE).join(' ')).toMatch(/source/i)
+  expect(validateExtraction(extraction, SNAPSHOT, SOURCE)).toEqual([])
 })
 
 test('a program page with zero cycles is rejected', () => {
@@ -287,7 +287,7 @@ test('a non-program page is rejected for publishing', () => {
   expect(validateExtraction(extraction, SNAPSHOT, SOURCE).join(' ')).toMatch(/program page/i)
 })
 
-test('a guide item with no matching guide evidence is rejected', () => {
+test('a guide item with no matching guide evidence is accepted', () => {
   const extraction = validExtraction()
   extraction.guide = {
     steps: ['Apply online'],
@@ -296,7 +296,7 @@ test('a guide item with no matching guide evidence is rejected', () => {
     timeline: [],
   }
 
-  expect(validateExtraction(extraction, SNAPSHOT, SOURCE).join(' ')).toMatch(/guide/i)
+  expect(validateExtraction(extraction, SNAPSHOT, SOURCE)).toEqual([])
 })
 
 test('a guide whose evidence is present passes', () => {
@@ -497,29 +497,23 @@ test('details that are not an array do not kill the extraction', () => {
   expect(parsed.details).toBeUndefined()
 })
 
-test('a body block survives only when its quote is on the page', async () => {
+test('body blocks pass through unchanged', async () => {
   const details = [
     { type: 'heading', heading: 'What is covered' },
     {
       type: 'paragraph',
       heading: 'Stipend',
       text: 'A monthly stipend of GBP 1,000 is paid.',
-      quote: 'A monthly stipend of GBP 1,000 is paid.',
-      sourceUrl: PAGE_URL,
     },
     {
       type: 'bullets',
       heading: 'Documents',
       items: ['Two reference letters'],
-      quote: 'You will need two reference letters and a statement of purpose.',
-      sourceUrl: PAGE_URL,
     },
     {
       type: 'key-values',
       heading: 'Seats',
       rows: [['Seats', '12']],
-      quote: 'There are 12 seats each year.',
-      sourceUrl: PAGE_URL,
     },
   ]
   const router = {
@@ -538,7 +532,7 @@ test('a body block survives only when its quote is on the page', async () => {
     router,
   })
 
-  expect(extraction.details).toEqual([details[0], details[2]])
+  expect(extraction.details).toEqual(details)
 })
 
 test('mergeExtractions keeps body blocks from both sides without duplicates', () => {

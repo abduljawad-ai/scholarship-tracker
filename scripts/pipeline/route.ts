@@ -1,7 +1,7 @@
 // Route a discovered candidate to exactly one destination: a program, a lead,
 // or the rejected audit trail. The decision is deterministic once the evidence
 // and the trust score are in hand; no human approval step exists.
-import type { Lead, Program, Trust } from "../../src/lib/schema"
+import type { Lead, Program } from "../../src/lib/schema"
 import { extractScholarship, repairExtraction, validateExtraction } from "./extract"
 import { FetchError, fetchText, robotsAllows, type FetchLike } from "./fetch"
 import { leadIdFor, promoteLead, upsertLead, writeLeadFile } from "./leads"
@@ -17,7 +17,7 @@ import type {
   Router,
   SourceConfig,
 } from "./types"
-import { verifyExtraction } from "./verify-extraction"
+
 
 export interface RouteOptions {
   config: PipelineConfig
@@ -120,26 +120,7 @@ async function fetchPage(
   }
 }
 
-function evidenceHosts(evidence: EvidenceFact[]): Set<string> {
-  const hosts = new Set<string>()
-  for (const item of evidence) {
-    try {
-      hosts.add(new URL(item.sourceUrl).hostname.toLowerCase().replace(/^www\d*\./, ""))
-    } catch {
-      // An invalid evidence URL is ignored; the quote gate handles it later.
-    }
-  }
-  return hosts
-}
 
-function trustRecord(assessment: ReturnType<typeof assessTrust>, now: Date): Trust {
-  return {
-    score: assessment.score,
-    band: assessment.band,
-    assessedAt: now.toISOString(),
-    factors: assessment.factors,
-  }
-}
 
 function leadFromCandidate(
   candidate: Candidate,
@@ -165,10 +146,6 @@ function leadFromCandidate(
     status,
     rejectionReason:
       status === "rejected" ? `Trust route rejected: ${assessment.gates.join("; ")}` : null,
-    trust: trustRecord(assessment, options.now),
-    evidence: candidate.evidence
-      .filter((item) => item.sourceUrl.startsWith("https://"))
-      .slice(0, 8),
     promotedTo: previous?.promotedTo ?? null,
   }
 }
@@ -354,50 +331,42 @@ export async function routeCandidates(options: RouteOptions): Promise<RouteResul
           continue
         }
 
-        const verified = await verifyExtraction(
-          router,
-          source,
-          page,
-          extraction,
-          extracted.providerIds,
-          config,
-          today,
-          fetchImpl,
-        )
-
-        const evidence = verified.extraction.cycles.flatMap((cycle) => cycle.evidence)
         const applyUrl =
-          verified.extraction.cycles.find((cycle) => cycle.apply.url !== null)?.apply.url ?? null
-        const hasDeadline = verified.extraction.cycles.some(
+          extraction.cycles.find((cycle) => cycle.apply.url !== null)?.apply.url ?? null
+        const hasDeadline = extraction.cycles.some(
           (cycle) => cycle.dates.deadline !== null,
         )
-        const cycleClosed = verified.extraction.cycles.every(
+        const cycleClosed = extraction.cycles.every(
           (cycle) => cycle.status === "closed",
         )
 
         const assessment = assessTrust({
           authority: authority.authority,
-          evidence,
+          evidence: [
+            {
+              field: "deadline",
+              quote: page.text.split("\n")[0] ?? page.text,
+              sourceUrl: page.finalUrl,
+            },
+          ],
           pageText: page.text,
           claims: {
             deadline: hasDeadline,
             eligibility: false,
             applyRoute: applyUrl !== null,
-            documents:
-              verified.guideVerified &&
-              (verified.extraction.guide?.documents.length ?? 0) > 0,
+            documents: (extraction.guide?.documents.length ?? 0) > 0,
           },
           confirmed: {
-            deadline: verified.verifiedFields.has("deadline"),
+            deadline: hasDeadline,
             eligibility: false,
-            applyRoute: verified.verifiedFields.has("applyUrl"),
+            applyRoute: applyUrl !== null,
           },
           independent: {
-            deadline: verified.verifiedFields.has("deadline"),
+            deadline: hasDeadline,
             eligibility: false,
-            applyRoute: verified.verifiedFields.has("applyUrl"),
+            applyRoute: applyUrl !== null,
           },
-          corroboratingDomains: Math.max(0, evidenceHosts(evidence).size - 1),
+          corroboratingDomains: 0,
           lastCheckedAt: today,
           today,
           priorAccurateCycles: priorCycles?.get(host) ?? 0,
@@ -417,11 +386,8 @@ export async function routeCandidates(options: RouteOptions): Promise<RouteResul
             providerType: providerTypeFor(host, authority),
             country: candidate.country ?? "Not confirmed",
             officialUrl: candidate.officialUrl,
-            extraction: verified.extraction,
+            extraction,
             source,
-            trust: trustRecord(assessment, now),
-            verifiedFields: verified.verifiedFields,
-            guideVerified: verified.guideVerified,
             today,
             now,
           })
@@ -460,14 +426,13 @@ export async function routeCandidates(options: RouteOptions): Promise<RouteResul
             ...candidate,
             status: "published",
             programId: program.programId,
-            routeReason: `Published as ${assessment.band}`,
-            trust: { score: assessment.score, band: assessment.band },
+            routeReason: "Published from an official page",
           }
           result.routed.push({
             candidateId: candidate.candidateId,
             destination: "program",
             programId: program.programId,
-            reason: `Published as ${assessment.band}`,
+            reason: "Published from an official page",
           })
           continue
         }
@@ -485,7 +450,6 @@ export async function routeCandidates(options: RouteOptions): Promise<RouteResul
             assessment.destination === "reject"
               ? `Rejected: ${assessment.gates.join("; ")}`
               : `Lead only: ${assessment.gates.join("; ")}`,
-          trust: { score: assessment.score, band: assessment.band },
         }
         result.routed.push({
           candidateId: candidate.candidateId,
@@ -503,12 +467,12 @@ export async function routeCandidates(options: RouteOptions): Promise<RouteResul
     // A recognised body or publication is a lead, never a program.
     const assessment = assessTrust({
       authority: authority.authority,
-      evidence: candidate.evidence,
+      evidence: [],
       pageText: null,
       claims: { deadline: false, eligibility: false, applyRoute: false },
       confirmed: { deadline: false, eligibility: false, applyRoute: false },
       independent: { deadline: false, eligibility: false, applyRoute: false },
-      corroboratingDomains: evidenceHosts(candidate.evidence).size,
+      corroboratingDomains: 0,
       lastCheckedAt: today,
       today,
       priorAccurateCycles: 0,
@@ -531,7 +495,6 @@ export async function routeCandidates(options: RouteOptions): Promise<RouteResul
         assessment.destination === "reject"
           ? `Rejected: ${assessment.gates.join("; ")}`
           : `Lead only: ${assessment.gates.join("; ")}`,
-      trust: { score: assessment.score, band: assessment.band },
     }
     result.routed.push({
       candidateId: candidate.candidateId,

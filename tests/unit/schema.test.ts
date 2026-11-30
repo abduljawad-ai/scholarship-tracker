@@ -16,10 +16,19 @@ test('a program needs at least one cycle', () => {
   expect(() => parseProgram({ ...seed, cycles: [] })).toThrow()
 })
 
-test('unknown verification status is rejected', () => {
+test('a program without sources is rejected', () => {
   const bad = structuredClone(seed)
-  bad.cycles[0].verification.deadline = 'maybe'
+  delete bad.sources
   expect(() => parseProgram(bad)).toThrow()
+})
+
+test('a detail block with a sourceUrl is rejected', () => {
+  expect(() =>
+    parseProgram({
+      ...seed,
+      details: [{ type: 'paragraph', text: 'Apply online.', sourceUrl: 'https://x.edu/p' }],
+    }),
+  ).toThrow()
 })
 
 test('null deadline is allowed', () => {
@@ -38,7 +47,7 @@ test('program accepts typed detail blocks', () => {
     ...seed,
     details: [
       { type: 'heading', heading: 'Seats' },
-      { type: 'bullets', heading: 'Documents', items: ['CNIC', 'Transcript'], sourceUrl: 'https://x.edu/p' },
+      { type: 'bullets', heading: 'Documents', items: ['CNIC', 'Transcript'] },
       { type: 'key-values', heading: 'Funding', rows: [['Stipend', 'PKR 3,500'], ['Currency', 'PKR']] },
       { type: 'table', heading: 'Districts', columns: ['District', 'Seats'], rows: [['Karachi', '10']] },
       { type: 'paragraph', heading: 'Note', text: 'Apply online.' },

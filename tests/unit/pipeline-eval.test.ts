@@ -24,13 +24,13 @@ test('the committed fixtures all pass', () => {
   expect(result.passed).toBe(4)
 })
 
-test('a quote that is not in the HTML fails the case', () => {
+test('a malformed date fails the case', () => {
   const root = copyRepo()
   const file = fixture(root, 'chevening.extraction.json')
   const raw = JSON.parse(readFileSync(file, 'utf8')) as {
-    cycles: Array<{ evidence: Array<{ field: string; quote: string }> }>
+    cycles: Array<{ dates: { deadline: string } }>
   }
-  raw.cycles[0]!.evidence[0]!.quote = 'Applications open on 9 August 2027.'
+  raw.cycles[0]!.dates.deadline = '03/11/2027'
   writeFileSync(file, `${JSON.stringify(raw, null, 2)}\n`)
 
   const result = runEval(root)

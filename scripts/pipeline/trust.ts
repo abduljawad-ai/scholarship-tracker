@@ -47,6 +47,7 @@ export interface TrustClaims {
 
 export interface TrustInput {
   authority: SourceAuthority
+  /** Always empty in the no-evidence model; kept so trust.ts still compiles until Task 4. */
   evidence: EvidenceFact[]
   /** The page text the quotes claim to come from, when the robot has it. */
   pageText: string | null

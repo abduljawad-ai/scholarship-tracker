@@ -97,8 +97,6 @@ test('a lead entry has kind lead and unknown lifecycle', () => {
     lastChecked: '2026-11-29',
     status: 'lead',
     rejectionReason: null,
-    trust: { score: 30, band: 'third-party', assessedAt: '2026-11-29T00:00:00.000Z', factors: [] },
-    evidence: [],
     promotedTo: null,
   })
   expect(lead.kind).toBe('lead')
@@ -123,8 +121,6 @@ test('sortGrouped keeps active before leads before closed', () => {
     lastChecked: '2026-11-29',
     status: 'lead',
     rejectionReason: null,
-    trust: { score: 30, band: 'third-party', assessedAt: '2026-11-29T00:00:00.000Z', factors: [] },
-    evidence: [],
     promotedTo: null,
   })
   const active = entries.find((e) => e.lifecycle === 'active')!

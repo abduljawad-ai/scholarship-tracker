@@ -46,23 +46,7 @@ const EXTRACTION = {
       status: null,
       dates: { opens: null, deadline: "2027-11-03", resultsDate: null, studyStart: null },
       apply: { url: "https://www.example.edu/apply", portalName: null, fee: null },
-      evidence: [
-        {
-          field: "deadline",
-          quote: "Applications for the 2027 intake close on 3 November 2027.",
-          sourceUrl: PAGE_URL,
-        },
-        {
-          field: "applyUrl",
-          quote: "Apply at https://www.example.edu/apply before the deadline.",
-          sourceUrl: PAGE_URL,
-        },
-        {
-          field: "guide.documents",
-          quote: "Documents: two reference letters and a transcript.",
-          sourceUrl: PAGE_URL,
-        },
-      ],
+      evidence: [],
     },
   ],
   guide: {
@@ -73,35 +57,14 @@ const EXTRACTION = {
   },
 }
 
-function routerMock(
-  extraction: unknown = EXTRACTION,
-  options: { disagreeOn?: string } = {},
-): Router {
+function routerMock(extraction: unknown = EXTRACTION): Router {
   return {
-    available: (task) => (task === "verify" ? ["gemini"] : ["groq"]),
+    available: () => ["groq"],
     complete: async (request) => {
       if (request.task === "extract" || request.task === "extract-long") {
         return { text: JSON.stringify(extraction), providerId: "groq", model: "test" }
       }
-      // A verifier can refuse one field. The program must then publish as
-      // provisional rather than borrowing trust it has not earned.
-      if (options.disagreeOn && request.user.includes(`Field: ${options.disagreeOn}`)) {
-        return {
-          text: JSON.stringify({ agreed: false, quote: null, reason: "The page does not say" }),
-          providerId: "gemini",
-          model: "test",
-        }
-      }
-      // The verifier must return an exact sentence from the page. Pick the one
-      // that supports the field under review.
-      const quote = request.user.includes("Field: applyUrl")
-        ? "Apply at https://www.example.edu/apply before the deadline."
-        : "Applications for the 2027 intake close on 3 November 2027."
-      return {
-        text: JSON.stringify({ agreed: true, quote, reason: "The page agrees" }),
-        providerId: "gemini",
-        model: "test",
-      }
+      throw new Error(`unexpected task ${request.task}`)
     },
   }
 }
@@ -131,9 +94,7 @@ function candidate(overrides: Partial<Candidate> = {}): Candidate {
     officialUrl: PAGE_URL,
     deadline: "2027-11-03",
     applyUrl: "https://www.example.edu/apply",
-    evidence: [
-      { field: "deadline", quote: "Applications for the 2027 intake close on 3 November 2027.", sourceUrl: PAGE_URL },
-    ],
+    evidence: [],
     sourceId: "search",
     discoveredAt: NOW.toISOString(),
     status: "pending-review",
@@ -143,7 +104,7 @@ function candidate(overrides: Partial<Candidate> = {}): Candidate {
   }
 }
 
-test("an official page with quotes and a second verifier publishes a program", async () => {
+test("an official page the robot read publishes a program", async () => {
   const { config } = workspace()
   const result = await routeCandidates({
     config,
@@ -161,44 +122,15 @@ test("an official page with quotes and a second verifier publishes a program", a
   expect(result.errors).toEqual([])
   expect(result.programs).toHaveLength(1)
   const program = result.programs[0]!
-  expect(program.trust?.band).toBe("verified")
-  expect(program.trust?.score).toBe(80)
+  expect(program.sources).toEqual([{ url: PAGE_URL, title: null, lastVerified: TODAY }])
   expect(program.fundedLevels).toEqual([])
   expect(program.funding.type).toBe("unknown")
   expect(result.candidates[0]?.status).toBe("published")
   expect(existsSync(path.join(config.dataDir, `${program.programId}.json`))).toBe(true)
 
   const saved = JSON.parse(readFileSync(path.join(config.dataDir, `${program.programId}.json`), "utf8"))
-  expect(saved.trust.band).toBe("verified")
-})
-
-test("an unconfirmed core fact publishes a provisional program, never verified", async () => {
-  const { config } = workspace()
-  const result = await routeCandidates({
-    config,
-    router: routerMock(EXTRACTION, { disagreeOn: "applyUrl" }),
-    now: NOW,
-    today: TODAY,
-    fetchImpl: fetchMock(),
-    programs: new Map(),
-    leads: [],
-    candidates: [candidate()],
-    pages: new Map([[PAGE_URL, PAGE]]),
-    registrySources: [SOURCE],
-  })
-
-  expect(result.errors).toEqual([])
-  expect(result.programs).toHaveLength(1)
-  const program = result.programs[0]!
-  expect(program.trust?.band).toBe("provisional")
-  expect(program.trust?.score).toBeLessThan(80)
-  expect(result.routed[0]?.destination).toBe("program")
-  expect(result.candidates[0]?.status).toBe("published")
-  expect(
-    program.trust?.factors.some(
-      (factor) => factor.id === "independent-verification" && factor.value < factor.max,
-    ),
-  ).toBe(true)
+  expect(saved.sources[0].url).toBe(PAGE_URL)
+  expect(saved.cycles[0].dates.deadline).toBe("2027-11-03")
 })
 
 test("a lead becomes promoted once the same page is published as a program", async () => {
@@ -214,13 +146,6 @@ test("a lead becomes promoted once the same page is published as a program", asy
     lastChecked: "2026-11-20",
     status: "lead" as const,
     rejectionReason: null,
-    trust: {
-      score: 55,
-      band: "third-party" as const,
-      assessedAt: "2026-11-20T00:00:00.000Z",
-      factors: [{ id: "source-authority", value: 10, max: 30, note: "Recognised body" }],
-    },
-    evidence: [],
     promotedTo: null,
   }
 
@@ -281,6 +206,7 @@ test("a lead for an already-published program is promoted without republishing",
     },
     guide: { steps: [], documents: [], tips: [], timeline: [] },
     cycles: [],
+    sources: [{ url: PAGE_URL, title: null, lastVerified: TODAY }],
     firstSeen: NOW.toISOString(),
     lastUpdated: NOW.toISOString(),
   }
@@ -295,13 +221,6 @@ test("a lead for an already-published program is promoted without republishing",
     lastChecked: "2026-11-20",
     status: "lead" as const,
     rejectionReason: null,
-    trust: {
-      score: 55,
-      band: "third-party" as const,
-      assessedAt: "2026-11-20T00:00:00.000Z",
-      factors: [],
-    },
-    evidence: [],
     promotedTo: null,
   }
 
@@ -343,9 +262,7 @@ test("a third-party report becomes a lead and never a program", async () => {
         officialUrl: "https://www.dawn.com/news/scholarship",
         deadline: null,
         applyUrl: null,
-        evidence: [
-          { field: "title", quote: "New scholarship announced", sourceUrl: "https://www.dawn.com/news/scholarship" },
-        ],
+        evidence: [],
       }),
     ],
     pages: new Map(),
@@ -355,7 +272,6 @@ test("a third-party report becomes a lead and never a program", async () => {
   expect(result.programs).toEqual([])
   expect(result.leads).toHaveLength(1)
   expect(result.leads[0]?.status).toBe("lead")
-  expect(result.leads[0]?.trust.band).toBe("unverified")
   expect(result.candidates[0]?.status).toBe("lead")
   expect(existsSync(path.join(config.leadsDir, `${result.leads[0]!.leadId}.json`))).toBe(true)
   expect(
@@ -424,6 +340,7 @@ test("an existing program URL is not published twice", async () => {
     },
     guide: { steps: [], documents: [], tips: [], timeline: [] },
     cycles: [],
+    sources: [{ url: PAGE_URL, title: null, lastVerified: TODAY }],
     firstSeen: NOW.toISOString(),
     lastUpdated: NOW.toISOString(),
   }

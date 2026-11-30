@@ -23,7 +23,6 @@ const ExpectSchema = z
     cycleId: z.string().min(1).optional(),
     status: z.enum(["open", "upcoming", "closed", "archived"]).optional(),
     deadline: IsoDate.nullable().optional(),
-    deadlineVerification: z.enum(["verified", "provisional", "unverified"]).optional(),
     applyUrl: z.string().nullable().optional(),
     pages: z.number().int().min(0).optional(),
     scholarships: z.number().int().min(0).optional(),
@@ -43,7 +42,6 @@ const CaseSchema = z
     url: z.string().min(1).optional(),
     programId: z.string().min(1).optional(),
     today: IsoDate.optional(),
-    verifiedFields: z.array(z.string()).optional(),
     expect: ExpectSchema,
   })
   .strict()
@@ -82,8 +80,8 @@ function sourceFor(sources: SourceConfig[], sourceId: string): SourceConfig {
 
 function checkExtract(entry: EvalCase, root: string, sources: SourceConfig[]): string[] {
   const problems: string[] = []
-  if (!entry.today || !entry.verifiedFields) {
-    return ["extract case is missing today or verifiedFields"]
+  if (!entry.today) {
+    return ["extract case is missing today"]
   }
   const source = sourceFor(sources, entry.sourceId)
   const url = entry.url ?? source.pageUrls[0]!
@@ -126,8 +124,6 @@ function checkExtract(entry: EvalCase, root: string, sources: SourceConfig[]): s
     {
       today: entry.today,
       now: new Date(`${entry.today}T00:00:00.000Z`),
-      verifiedFields: new Set(entry.verifiedFields),
-      guideVerified: false,
     },
   )
 
@@ -151,14 +147,6 @@ function checkExtract(entry: EvalCase, root: string, sources: SourceConfig[]): s
   }
   if (expect.deadline !== undefined && cycle.dates.deadline !== expect.deadline) {
     problems.push(`expected deadline ${expect.deadline ?? "null"}, got ${cycle.dates.deadline ?? "null"}`)
-  }
-  if (
-    expect.deadlineVerification !== undefined &&
-    cycle.verification.deadline !== expect.deadlineVerification
-  ) {
-    problems.push(
-      `expected deadline verification ${expect.deadlineVerification}, got ${cycle.verification.deadline}`,
-    )
   }
   if (expect.applyUrl !== undefined && cycle.apply.url !== expect.applyUrl) {
     problems.push(`expected apply URL ${expect.applyUrl ?? "null"}, got ${cycle.apply.url ?? "null"}`)

@@ -355,10 +355,6 @@ export interface Candidate {
   routeReason?: string
   programId?: string | null
   leadId?: string | null
-  trust?: {
-    score: number
-    band: 'verified' | 'provisional' | 'third-party' | 'unverified'
-  }
 }
 
 export interface DiscoveryRunReport {

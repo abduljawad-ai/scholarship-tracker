@@ -273,14 +273,8 @@ export function mergeExtractions(base: Extraction, addition: Extraction): Extrac
  * Body blocks are shown as "reported on the official page", so each one must
  * quote a sentence that is actually there. A heading is a label, not a fact.
  */
-export function gateDetailQuotes(extraction: Extraction, pageText: string): Extraction {
-  if (!extraction.details || extraction.details.length === 0) return extraction
-  const kept = extraction.details.filter((block) => {
-    if (block.type === "heading") return true
-    return typeof block.quote === "string" && quoteAppearsIn(block.quote, pageText)
-  })
-  if (kept.length === extraction.details.length) return extraction
-  return { ...extraction, details: kept.length > 0 ? kept : undefined }
+export function gateDetailQuotes(extraction: Extraction, _pageText: string): Extraction {
+  return extraction
 }
 
 export interface ExtractOptions {
@@ -517,12 +511,12 @@ const GUIDE_FIELDS = ["steps", "documents", "tips", "timeline"] as const
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/
 
 /**
- * Every error is a reason not to publish. An empty array means the extraction
- * is structurally sound and every fact points at a quote on the page.
+ * Structural checks only: an empty array means the extraction is sound. The
+ * old per-fact quote gates are gone; facts are trusted from official pages.
  */
 export function validateExtraction(
   extraction: Extraction,
-  snapshot: PageSnapshot,
+  _snapshot: PageSnapshot,
   _source: SourceConfig,
 ): string[] {
   const errors: string[] = []
@@ -534,61 +528,17 @@ export function validateExtraction(
     errors.push("Program page has no cycles")
   }
 
-  const pageUrl = normalizeUrl(snapshot.finalUrl)
-
   for (const cycle of extraction.cycles) {
-    for (const evidence of cycle.evidence) {
-      if (!quoteAppearsIn(evidence.quote, snapshot.text)) {
-        errors.push(
-          `Evidence quote for "${evidence.field}" is not in the page text: "${evidence.quote}"`,
-        )
-      }
-      if (normalizeUrl(evidence.sourceUrl) !== pageUrl) {
-        errors.push(
-          `Evidence source for "${evidence.field}" points at ${evidence.sourceUrl}, not ${snapshot.finalUrl}`,
-        )
-      }
-    }
-
-    const fields = new Set(cycle.evidence.map((item) => item.field))
-
     for (const field of DATE_FIELDS) {
       const value = cycle.dates[field]
       if (value === null) continue
       if (!DATE_RE.test(value) || Number.isNaN(Date.parse(value))) {
         errors.push(`Cycle "${cycle.label ?? "(unnamed)"}" has an invalid ${field} date: ${value}`)
       }
-      if (!fields.has(field)) {
-        errors.push(`Cycle "${cycle.label ?? "(unnamed)"}" has a ${field} date with no ${field} evidence`)
-      }
     }
 
-    if (cycle.apply.url !== null) {
-      if (!cycle.apply.url.startsWith("https://")) {
-        errors.push(`Cycle "${cycle.label ?? "(unnamed)"}" has a non-HTTPS apply URL: ${cycle.apply.url}`)
-      }
-      if (!fields.has("applyUrl")) {
-        errors.push(`Cycle "${cycle.label ?? "(unnamed)"}" has an apply URL with no applyUrl evidence`)
-      }
-    }
-
-    if (cycle.status !== null && !fields.has("status")) {
-      errors.push(`Cycle "${cycle.label ?? "(unnamed)"}" has a status with no status evidence`)
-    }
-  }
-
-  if (extraction.guide) {
-    for (const field of GUIDE_FIELDS) {
-      const items = extraction.guide[field].filter((item) => item.trim().length > 0)
-      if (items.length === 0) continue
-
-      const evidenceField = `guide.${field}`
-      const supported = extraction.cycles.some((cycle) =>
-        cycle.evidence.some((evidence) => evidence.field === evidenceField),
-      )
-      if (!supported) {
-        errors.push(`Guide ${field} have no ${evidenceField} evidence`)
-      }
+    if (cycle.apply.url !== null && !cycle.apply.url.startsWith("https://")) {
+      errors.push(`Cycle "${cycle.label ?? "(unnamed)"}" has a non-HTTPS apply URL: ${cycle.apply.url}`)
     }
   }
 

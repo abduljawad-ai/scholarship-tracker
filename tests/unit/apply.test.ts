@@ -9,17 +9,6 @@ function cycle(overrides: Partial<Cycle> = {}): Cycle {
     dates: { opens: null, deadline: null, resultsDate: null, studyStart: null },
     status: 'open',
     apply: { url: 'https://example.org/apply/', portalName: null, fee: null },
-    verification: {
-      deadline: 'unverified',
-      applyUrl: 'verified',
-      funding: 'unverified',
-      eligibility: 'unverified',
-    },
-    sources: [
-      { url: 'https://example.org/scholarships/', type: 'official-page', lastVerified: '2026-11-28' },
-    ],
-    evidence: [],
-    confidence: 1,
     ...overrides,
   }
 }
@@ -38,14 +27,6 @@ test('a missing apply URL cannot apply', () => {
   expect(
     canApply(cycle({ apply: { url: null, portalName: null, fee: null } })),
   ).toBe(false)
-})
-
-test('the old verification label no longer gates Apply', () => {
-  for (const status of ['provisional', 'unverified'] as const) {
-    expect(
-      canApply(cycle({ verification: { ...cycle().verification, applyUrl: status } })),
-    ).toBe(true)
-  }
 })
 
 test('applyReason explains a closed cycle and a missing URL', () => {

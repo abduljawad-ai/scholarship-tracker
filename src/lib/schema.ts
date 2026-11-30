@@ -3,9 +3,7 @@ import {
   CYCLE_STATUSES,
   FUNDING_TYPES,
   PROVIDER_TYPES,
-  SOURCE_TYPES,
   STUDY_LEVELS,
-  VERIFICATION_STATUSES,
 } from "./constants"
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/
@@ -19,29 +17,6 @@ const IsoDateTime = z.string().regex(ISO_DATETIME_RE, "expected ISO datetime")
 const HttpsUrl = z.string().regex(HTTPS_URL_RE, "expected https URL")
 const AnyUrl = z.string().regex(ANY_URL_RE, "expected http(s) URL")
 
-export const TRUST_BANDS = ["verified", "provisional", "third-party", "unverified"] as const
-export type TrustBand = (typeof TRUST_BANDS)[number]
-
-export const TrustFactorSchema = z
-  .object({
-    id: z.string().min(1),
-    value: z.number(),
-    max: z.number().min(0),
-    note: z.string().min(1),
-  })
-  .strict()
-
-export const TrustSchema = z
-  .object({
-    score: z.number().min(0).max(100),
-    band: z.enum(TRUST_BANDS),
-    assessedAt: IsoDateTime,
-    factors: z.array(TrustFactorSchema),
-  })
-  .strict()
-
-export type Trust = z.infer<typeof TrustSchema>
-
 export const DETAIL_BLOCK_TYPES = [
   "heading",
   "paragraph",
@@ -51,21 +26,19 @@ export const DETAIL_BLOCK_TYPES = [
 ] as const
 export type DetailBlockType = (typeof DETAIL_BLOCK_TYPES)[number]
 
-const DetailSourceUrl = z.string().regex(HTTPS_URL_RE, "expected https URL").optional()
-
 export const DetailBlockSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("heading"), heading: z.string().min(1) }).strict(),
   z
-    .object({ type: z.literal("paragraph"), heading: z.string().optional(), text: z.string().min(1), quote: z.string().min(1).optional(), sourceUrl: DetailSourceUrl })
+    .object({ type: z.literal("paragraph"), heading: z.string().optional(), text: z.string().min(1) })
     .strict(),
   z
-    .object({ type: z.literal("bullets"), heading: z.string().optional(), items: z.array(z.string().min(1)).min(1), ordered: z.boolean().optional(), quote: z.string().min(1).optional(), sourceUrl: DetailSourceUrl })
+    .object({ type: z.literal("bullets"), heading: z.string().optional(), items: z.array(z.string().min(1)).min(1), ordered: z.boolean().optional() })
     .strict(),
   z
-    .object({ type: z.literal("key-values"), heading: z.string().optional(), rows: z.array(z.tuple([z.string().min(1), z.string().min(1)])).min(1), quote: z.string().min(1).optional(), sourceUrl: DetailSourceUrl })
+    .object({ type: z.literal("key-values"), heading: z.string().optional(), rows: z.array(z.tuple([z.string().min(1), z.string().min(1)])).min(1) })
     .strict(),
   z
-    .object({ type: z.literal("table"), heading: z.string().optional(), columns: z.array(z.string().min(1)).min(1), rows: z.array(z.array(z.string())), quote: z.string().min(1).optional(), sourceUrl: DetailSourceUrl })
+    .object({ type: z.literal("table"), heading: z.string().optional(), columns: z.array(z.string().min(1)).min(1), rows: z.array(z.array(z.string())) })
     .strict(),
 ])
 
@@ -106,36 +79,6 @@ export const CycleSchema = z
         fee: z.string().nullable(),
       })
       .strict(),
-    verification: z
-      .object({
-        deadline: z.enum(VERIFICATION_STATUSES),
-        applyUrl: z.enum(VERIFICATION_STATUSES),
-        funding: z.enum(VERIFICATION_STATUSES),
-        eligibility: z.enum(VERIFICATION_STATUSES),
-      })
-      .strict(),
-    sources: z
-      .array(
-        z
-          .object({
-            url: HttpsUrl,
-            type: z.enum(SOURCE_TYPES),
-            lastVerified: DateStr,
-          })
-          .strict(),
-      )
-      .min(1),
-    evidence: z
-      .array(
-        z
-          .object({
-            field: z.string().min(1),
-            quote: z.string().min(1),
-            sourceUrl: HttpsUrl,
-          })
-          .strict(),
-      ),
-    confidence: z.number().min(0).max(1),
   })
   .strict()
 
@@ -179,9 +122,7 @@ export const ProgramSchema = z
       })
       .strict(),
     cycles: z.array(CycleSchema).min(1),
-    /** Task 1 keeps this optional; Task 3 makes it required. */
-    sources: z.array(ProgramSourceSchema).optional(),
-    trust: TrustSchema.optional(),
+    sources: z.array(ProgramSourceSchema).min(1),
     details: z.array(DetailBlockSchema).optional(),
     firstSeen: IsoDateTime,
     lastUpdated: IsoDateTime,
@@ -210,16 +151,6 @@ export const LeadSchema = z
     lastChecked: DateStr,
     status: z.enum(["lead", "promoted", "rejected"]),
     rejectionReason: z.string().nullable(),
-    trust: TrustSchema,
-    evidence: z.array(
-      z
-        .object({
-          field: z.string().min(1),
-          quote: z.string().min(1),
-          sourceUrl: HttpsUrl,
-        })
-        .strict(),
-    ),
     promotedTo: z.string().regex(/^[a-z0-9-]+$/).nullable().optional(),
   })
   .strict()

@@ -18,13 +18,6 @@ function lead(overrides: Partial<Lead> = {}): Lead {
     lastChecked: "2026-11-29",
     status: "lead",
     rejectionReason: null,
-    trust: {
-      score: 42,
-      band: "third-party",
-      assessedAt: "2026-11-29T08:00:00.000Z",
-      factors: [],
-    },
-    evidence: [],
     promotedTo: null,
     ...overrides,
   }
@@ -37,7 +30,6 @@ test("a lead round-trips through its own directory", () => {
   const loaded = loadLeadsFrom(dir)
   expect(loaded).toHaveLength(1)
   expect(loaded[0]?.leadId).toBe("example-scholarship-example-university")
-  expect(loaded[0]?.trust.band).toBe("third-party")
 
   const raw = JSON.parse(
     readFileSync(path.join(dir, "example-scholarship-example-university.json"), "utf8"),
