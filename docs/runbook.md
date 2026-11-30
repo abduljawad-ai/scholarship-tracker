@@ -461,60 +461,139 @@ The listing card and detail page show the stamp and, on the detail page, the
 factor breakdown. Keep the explanation visible: the score exists to be checked,
 not to be taken on faith.
 
-### Groq multi-key pool rotation
+### Groq key policy and rotation
 
-The pipeline dynamically adapts to any number of Groq keys. It supports both a
-single multi-key secret (`GROQ_API_KEYS`) and individual numbered secrets
-(`GROQ_API_KEY_1`, `GROQ_API_KEY_2`, etc., alongside legacy `GROQ_API_KEY`).
+Groq limits apply at the organization level: keys in one organization share
+30 RPM, 1,000 requests per day, 8,000 tokens per minute, and 200,000 tokens per
+day for `openai/gpt-oss-120b`. The vendor page also calls these Developer-plan
+base limits, so treat them as observed, not guaranteed.
 
-- **Per-request rotation**: Calls cycle round-robin across ready keys in the pool,
-  spreading TPM and RPM limits evenly across all your keys.
-- **Failover & skip-and-continue**: If a key hits a rate limit (429) or auth error
-  (401/403), that key is cooled down in `pipeline/state.json` and the router immediately
-  rotates to the next ready key in the pool without pausing the run.
-- **Cooldown recovery**: When keys are cooling, their reset window is respected; as soon
-  as a key's reset timestamp passes, it re-enters the active rotation.
-- **Inline short wait**: If all keys in the pool are temporarily cooling with short
-  resets (<=30s), the router waits out the shortest cooldown and retries.
-- **Large-input compaction**: Pages longer than 20,000 characters are automatically
-  chunked at paragraph boundaries. Facts and extracted state are compacted and passed
-  sequentially across chunks, ensuring complete facts and exact verbatim evidence quotes.
+Groq's acceptable-use policy forbids "beyond published parameters, rate limits,
+or use limitations, including by registering multiple accounts or orchestrating usage between multiple organizations"
+(<https://console.groq.com/docs/legal/ai-policy>).
 
-#### How to configure your keys
+- **One organization only.** Multiple keys in it are for revocation resilience,
+  not throughput. Before a full run, remove every other organization's key from
+  the repository secrets and from `.env`, so the router cannot rotate across
+  organizations. Do not create accounts or organizations for quota. For
+  capacity, use the Groq Developer plan or Cloudflare Workers AI.
+- **Verification never uses Groq.** It stays a second-provider task.
 
-You can provide your keys in either of two ways:
+How to rotate a key:
 
-**Method 1: Single multi-key secret `GROQ_API_KEYS` (Recommended)**
-Store all your keys (comma-separated or newline-separated) in one secret. You can
-have 8, 15, 50, or 100 keys; the pipeline automatically detects them and scales the pool:
+1. Create the replacement key in the same organization/project. For Gemini, use
+   an **active** project; a new key in a suspended project will not help.
+2. Put it in `.env` and run `npm run keys -- check --live`.
+3. Update the GitHub secret without shell history:
+
+   ```bash
+   read -rsp "New key: " NEW_KEY; echo
+   printf '%s' "$NEW_KEY" | gh secret set GEMINI_API_KEY_2
+   unset NEW_KEY
+   ```
+
+4. Run `npm run keys -- status`. A changed secret resets the stored cooldown or
+   disabled state automatically.
+5. Revoke the old key at the vendor only after the replacement passes a check
+   and a run. Gemini's docs say not to delete the old key until the new one is
+   active.
+6. Do not rotate while a workflow is queued or running; GitHub reads secrets at
+   queue time.
+
+How to retire a label: `gh secret delete GEMINI_API_KEY_3`, remove it from
+`.env`, and run `npm run keys -- status`. The state keeps its history; the key
+shows as not configured.
+
+Search-provider keys rotate the same way but have no `keys` CLI row: replace
+`BRAVE_API_KEY`, `TAVILY_API_KEY`, or `EXA_API_KEY_<n>` in `.env` and in the
+repository secret, then run one search-enabled segment to confirm. Brave and
+Tavily are single-account; Exa is one key per consenting account. Exa's limits
+are account-wide ($10/month credits, 10 QPS team-wide), Tavily's free plan is
+1,000 credits/month, and Brave publishes no free query count. Do not create
+accounts to add quota; `DEFAULT_SEARCH_BUDGETS` holds local safety caps, not
+vendor quotas.
+
+### Key inventory (recorded 2026-12-01)
+
+This is a snapshot, not live truth. `npm run keys -- status` is the live source.
+
+| Provider | Label | Health |
+| --- | --- | --- |
+| Gemini | `gemini:2` | working |
+| Gemini | `gemini:3`, `gemini:5`, `gemini:7` | suspended projects |
+| Gemini | `gemini:4` | deleted service account |
+| Gemini | `gemini:6` | free tier unavailable |
+| Gemini | `gemini:1`, `gemini:8` | untested |
+| Groq | `groq:1`, `groq:2`, `groq:5`, `groq:6`, `groq:7`, `groq:8` | organization visible |
+| Groq | `groq:3`, `groq:4` | unknown until checked |
+
+Secrets present at that time: `GEMINI_API_KEY_1..8`, `GROQ_API_KEY_1..8`,
+`EXA_API_KEY_1..4`, `TAVILY_API_KEY`. Add Cloudflare before relying on
+verification.
+
+### Run the full pipeline manually
+
+Preflight:
 
 ```bash
-# In your terminal (any directory where gh is authenticated):
-gh secret set GROQ_API_KEYS --body "gsk_key1,gsk_key2,gsk_key3,gsk_key4,gsk_key5,gsk_key6,gsk_key7,gsk_key8"
+npm run check
+npm run keys -- status
 ```
 
-Or multiline from a file or stdin:
+Dry run (writes nothing, spends a small number of calls):
+
 ```bash
-gh secret set GROQ_API_KEYS < /path/to/my-groq-keys.txt
+./scripts/run-pipeline-full.sh --dry-run --no-checks --max-items 2
 ```
 
-**Method 2: Separate numbered secrets**
+Live full run:
+
 ```bash
-gh secret set GROQ_API_KEY_1 --body "gsk_..."
-gh secret set GROQ_API_KEY_2 --body "gsk_..."
-# ... repeat for as many keys as you have
+./scripts/run-pipeline-full.sh --profile boost
 ```
 
-**Method 3: Via GitHub Web UI**
-1. Open the repository on GitHub: `https://github.com/abduljawad-ai/scholarship-tracker`
-2. Go to **Settings** → **Secrets and variables** → **Actions**.
-3. Under **Repository secrets**, click **New repository secret**.
-4. Name: `GROQ_API_KEYS`, Secret: paste your keys (comma-separated or one per line), then click **Add secret**.
+Review `pipeline/runs/<runId>.json`, `pipeline/state.json`, and
+`git diff src/data`. The report must show `remaining: 0`. If it does not, rerun
+the same command; the state resumes at the pages left behind.
 
-Verify the secrets with:
+Commit only a complete, failure-free run:
+
 ```bash
-gh secret list
+git add src/data pipeline && git commit -m "data: manual full refresh 2026-12-01"
 ```
+
+`src/data/run-status.json` flips only through `setRunStatusLive`; never edit it.
+
+Rollback: `git revert <sha>`. If one key is the cause,
+`npm run keys -- reset <label>`.
+
+### Profiles, parallel checks, and steady state
+
+| Budget | steady | boost |
+| --- | --- | --- |
+| Local AI calls | 180 | 300 |
+| Discovery | 3 rounds, 18 queries, 40 fetches, 10 candidates | 5 rounds, 30 queries, 60 fetches, 16 candidates |
+| Search | 12 queries, 20 fetches | 20 queries, 30 fetches |
+
+`steady` is the cron default; `boost` is for a manual full run. These are local
+safety caps, not vendor quotas.
+
+- `npm run check` runs typecheck, unit tests, and eval in parallel; CI runs
+  `checks` and `e2e` as parallel jobs.
+- Checks never write `pipeline/state.json` or `src/data`, so they are safe to run
+  beside a live pipeline. The full-run wrapper still gates first: a broken build
+  should not spend API calls. The pipeline itself is one writer; its speed comes
+  from batched verification, the evidence excerpt, and the profile budgets, not
+  from running two pipeline processes.
+- The scheduled workflow checks 20 pages per segment and continues while the
+  newest run report shows `remaining` above zero, up to 10 segments. A paused
+  run stops the loop and resumes next time.
+- Body blocks survive only when their `quote` is on the page; a block without
+  one is dropped before publish, so a body fact is always something the official
+  page actually says.
+- Never run two pipeline processes against the same state file.
+- After the manual run, leave `PIPELINE_PROFILE` unset (or `steady`) so the cron
+  returns to the lean profile.
 
 ### Annual source URL curation
 
