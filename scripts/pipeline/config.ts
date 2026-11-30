@@ -61,13 +61,15 @@ const PROFILE_OVERRIDES: Record<
   PipelineProfile,
   {
     dailyCallLimit: number
+    leaseWaitMs: number
     discovery: Partial<DiscoveryBudgets>
     search: Partial<Pick<SearchBudgets, "maxQueriesPerRun" | "maxFetchesPerRun">>
   }
 > = {
-  steady: { dailyCallLimit: 180, discovery: {}, search: {} },
+  steady: { dailyCallLimit: 180, leaseWaitMs: 15 * 60_000, discovery: {}, search: {} },
   boost: {
     dailyCallLimit: 300,
+    leaseWaitMs: 30 * 60_000,
     discovery: {
       maxRounds: 5,
       maxQueriesPerRun: 30,
@@ -263,6 +265,7 @@ export function loadConfig(
       "PIPELINE_DAILY_CALL_LIMIT",
       overrides.dailyCallLimit,
     ),
+    leaseWaitMs: readPositiveInt(env, "PIPELINE_LEASE_WAIT_MS", overrides.leaseWaitMs),
     maxAttempts: 3,
     requestTimeoutMs: 60_000,
     userAgent: USER_AGENT,

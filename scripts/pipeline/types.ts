@@ -2,8 +2,46 @@
 // module; it is Node-only and describes the robot's contracts.
 
 import type { DetailBlock } from "../../src/lib/schema"
+import type { FailureClassification } from "./failure"
 
 export type AiTask = 'extract' | 'extract-long' | 'extract-image' | 'verify' | 'verify-image' | 'discover'
+
+export interface ModelLimits {
+  rpm: number
+  rpd: number
+  tpm: number
+  tpd: number
+}
+
+export interface LimitEntry {
+  providerId: ProviderId
+  model: string
+  limits: ModelLimits
+  scope: 'org' | 'project' | 'account' | 'key'
+}
+
+export interface LeaseRequest {
+  task: AiTask
+  providerId?: ProviderId
+  estimatedInputTokens: number
+  maxOutputTokens: number
+  excludeKeys?: string[]
+  excludeProviders?: ProviderId[]
+}
+
+export interface KeyLease {
+  providerId: ProviderId
+  label: string
+  model: string
+  group: string
+  reserve(tokens: number): boolean
+  reconcile(usage: TokenUsage): void
+  release(result?: {
+    failed?: boolean
+    failure?: FailureClassification
+    usage?: TokenUsage
+  }): void
+}
 
 export type ProviderId = 'gemini' | 'groq' | 'cloudflare' | 'openrouter'
 
@@ -240,6 +278,10 @@ export interface PipelineConfig {
   discovery: DiscoveryBudgets
   routing: Record<AiTask, ProviderId[]>
   dailyCallLimit: number
+  /** Per-provider limit overrides; defaults come from limits.ts. */
+  limits?: Partial<Record<ProviderId, LimitEntry>>
+  /** How long a session waits for key capacity before giving up. */
+  leaseWaitMs: number
   maxAttempts: number
   requestTimeoutMs: number
   userAgent: string
