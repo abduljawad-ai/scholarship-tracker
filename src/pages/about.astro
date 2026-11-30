@@ -6,15 +6,12 @@ import { loadPrograms } from '../lib/data'
 
 const reportHref = `${PUBLIC_REPO_URL}/issues/new?title=${encodeURIComponent('Correction or problem')}`
 
-// A real quote from the published data, so the method page shows the same
-// evidence standard the listings use.
-const proof = loadPrograms()
-  .flatMap((program) =>
-    program.cycles.flatMap((cycle) =>
-      cycle.evidence.map((evidence) => ({ program, cycle, evidence })),
-    ),
-  )
-  .find((item) => item.evidence.quote.trim() !== '')
+// One real listing, so the method page shows the same source list a student
+// finds behind "Where this comes from".
+const example = loadPrograms()
+  .filter((program) => (program.sources?.length ?? 0) > 0)
+  .sort((a, b) => (b.sources?.length ?? 0) - (a.sources?.length ?? 0))[0]
+const exampleSources = example?.sources ?? []
 ---
 
 <BaseLayout
@@ -32,8 +29,8 @@ const proof = loadPrograms()
         <h1 id="about-title">How Scholarship Tracker works</h1>
         <p class="lede">
           A free, independent directory of scholarships for Pakistani students. Every listing is
-          built from official pages and documents, with the evidence and the date it was last
-          checked.
+          built from official pages and documents, and shows the pages it came from and the date
+          it was last checked.
         </p>
       </div>
 
@@ -74,27 +71,37 @@ const proof = loadPrograms()
       <div class="method__step">
         <p class="method__number">02</p>
         <div class="method__body">
-          <h2>Keep the quote behind the fact</h2>
+          <h2>Keep the source list, not just a summary</h2>
           <p>
-            We store the exact quote behind each important detail, so you can check it yourself
-            instead of trusting a summary. Here is a real one from the published data:
+            Every listing carries one compact list of the pages it was read from. Tap “Where this
+            comes from” and you can open each page yourself. Here is a real list from the published
+            data:
           </p>
-          {proof ? (
+          {example ? (
             <figure class="method-specimen">
               <div class="figure-meta">
-                <span class="mono-label">Evidence quote</span>
-                <span class="status-badge status-badge--verified">Source quote</span>
+                <span class="mono-label">Where this comes from</span>
+                <span class="status-badge status-badge--verified">
+                  {exampleSources.length} {exampleSources.length === 1 ? 'page' : 'pages'}
+                </span>
               </div>
-              <blockquote>{proof.evidence.quote}</blockquote>
+              <ul class="detail-list">
+                {exampleSources.map((source) => (
+                  <li>
+                    <a href={source.url} rel="noopener noreferrer">
+                      {source.title ?? source.url}
+                    </a>
+                  </li>
+                ))}
+              </ul>
               <figcaption>
-                <span>Field: {proof.evidence.field}</span>
-                <a href={proof.evidence.sourceUrl} rel="noopener noreferrer">
-                  {proof.program.title} — view source
+                <a href={`/listing/${example.programId}/`}>
+                  See the list on {example.title}
                 </a>
               </figcaption>
             </figure>
           ) : (
-            <p>No evidence quote is published yet.</p>
+            <p>Each scholarship page lists the official pages it was built from.</p>
           )}
         </div>
       </div>
@@ -102,48 +109,18 @@ const proof = loadPrograms()
       <div class="method__step">
         <p class="method__number">03</p>
         <div class="method__body">
-          <h2>Label how far the check got</h2>
+          <h2>One list per scholarship, no score</h2>
           <p>
-            A daily automated check revisits each source, records what it finds, and updates the
-            last-verified date. When a source cannot be read, the listing is marked provisional
-            instead of guessed.
+            We do not score listings and we do not label individual facts as verified or
+            provisional. A listing either has an official page behind each detail, or it says
+            plainly that a detail is missing. You see the same source list we worked from, so you
+            can judge it yourself.
           </p>
-          <dl class="detail-facts">
-            <div>
-              <dt>
-                <span class="status-badge status-badge--verified">Verified</span>
-              </dt>
-              <dd>
-                The detail was read on an official page or document, and the supporting quote is
-                kept with the listing.
-              </dd>
-            </div>
-            <div>
-              <dt>
-                <span class="status-badge status-badge--provisional">Provisional</span>
-              </dt>
-              <dd>
-                An official source exists but could not be fully checked — for example, the page
-                blocks automated access, or the deadline appears only in an image or a Facebook
-                post. Treat it as a lead, not a fact.
-              </dd>
-            </div>
-            <div>
-              <dt>
-                <span class="status-badge status-badge--unverified">Unverified</span>
-              </dt>
-              <dd>
-                We could not confirm the detail. An unverified deadline is never shown as a date,
-                and an Apply button appears only for a verified, open cycle.
-              </dd>
-            </div>
-          </dl>
-          <p>
-            A published listing carries a trust score from 0 to 100 and the factors behind it:
-            the source's authority, whether each core fact has a quote, a second provider's
-            check, freshness, and history. The score explains the stamp; it never upgrades a
-            fact that lacks a quote.
-          </p>
+          <ul class="detail-list">
+            <li>A missing deadline is written as “Not listed”, never as a guessed date.</li>
+            <li>A missing funding amount is written as “Not confirmed”, never as a number.</li>
+            <li>An Apply button appears only when the provider's application link is listed.</li>
+          </ul>
           <p>
             Items reported only by a newspaper, a blog, or an aggregator are not published as
             listings. They sit on the <a href="/leads/">Unconfirmed</a> shelf as pointers — a
@@ -157,10 +134,10 @@ const proof = loadPrograms()
         <div class="method__body">
           <h2>Send you to the official application</h2>
           <p>
-            We do not process applications and we do not charge for listings. When a cycle is
-            verified and open, the listing shows one Apply button that goes straight to the
-            provider's portal. When it is not safe to apply, the page explains why instead of
-            showing a dead button.
+            We do not process applications and we do not charge for listings. When a cycle is open
+            and the provider's application URL is listed, the listing shows one Apply button that
+            goes straight to the provider's portal. When it is not safe to apply, the page explains
+            why instead of showing a dead button.
           </p>
           <p>
             “Likely eligible” is a conservative guide based on the study levels a scholarship
@@ -194,8 +171,8 @@ const proof = loadPrograms()
       </p>
       <p>
         This is an early public build. The listings currently shown are a small seed set used to
-        test the system; coverage and verification will grow as the daily checker runs. If
-        something looks wrong or out of date, please tell us.
+        test the system; coverage will grow as the research robot runs. If something looks wrong or
+        out of date, please tell us.
       </p>
       <p>
         <a class="report-link" href={reportHref} target="_blank" rel="noopener noreferrer">

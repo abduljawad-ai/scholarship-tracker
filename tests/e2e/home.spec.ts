@@ -33,13 +33,11 @@ test('filters by country', async ({ page }) => {
   expect(countries.every((c) => c.includes('Germany'))).toBe(true)
 })
 
-test('a card never states unconfirmed funding as a fact', async ({ page }) => {
+test('a card states the program funding type when it is known', async ({ page }) => {
   await page.goto('/')
+  await expect(page.getByTestId('card-daad-epos').getByText(/^Stipend$/)).toBeVisible()
   await expect(
     page.getByTestId('card-daad-epos').getByText('Funding unconfirmed'),
-  ).toBeVisible()
-  await expect(
-    page.getByTestId('card-daad-epos').getByText(/^Stipend$/),
   ).toHaveCount(0)
 })
 
@@ -50,10 +48,10 @@ test('choosing a current stage does not force a study-level filter', async ({ pa
   await expect(page.locator('#level-select')).toHaveValue('all')
 })
 
-test('an unverified deadline is never rendered as a date', async ({ page }) => {
+test('a listed deadline is rendered as a date', async ({ page }) => {
   await page.goto('/listing/fulbright-pakistan/')
-  await expect(page.getByText(/Deadline not confirmed/i)).toBeVisible()
-  await expect(page.locator('time[datetime="2026-04-01"]')).toHaveCount(0)
+  await expect(page.getByText(/01 Apr 2026/).first()).toBeVisible()
+  await expect(page.getByText(/Deadline not confirmed/i)).toHaveCount(0)
 })
 
 test('choosing a study level reveals sort; All collapses it', async ({ page }) => {
@@ -135,22 +133,21 @@ test('compact filters stay visible and usable on a phone', async ({ page }) => {
   await expect(page.locator('#level-select')).toBeVisible()
   await expect(page.locator('#country')).toBeVisible()
   await expect(page.locator('#funding')).toBeVisible()
-  await expect(page.locator('#trust')).toBeVisible()
   await page.locator('#level-select').selectOption('master')
   await expect(page.locator('[data-sort-row]')).toBeVisible()
 })
 
-test('trust filter keeps only the chosen trust label', async ({ page }) => {
+test('there is no trust filter control', async ({ page }) => {
   await page.goto('/')
-  await page.locator('#trust').selectOption('unverified')
-  const badges = await page.$$eval('[data-testid="listing-card"] .status-badge', (els) =>
-    els.map((el) => el.textContent?.trim() ?? ''),
-  )
-  expect(badges.length).toBeGreaterThan(0)
-  expect(badges.filter((b) => b === 'Unverified').length).toBeGreaterThan(0)
-  // Every card carries an Unverified trust badge; the lifecycle badge may differ.
-  const cards = await page.getByTestId('listing-card').count()
-  expect(badges.filter((b) => b === 'Unverified').length).toBe(cards)
+  await expect(page.locator('#trust')).toHaveCount(0)
+  await expect(page.getByLabel(/^trust$/i)).toHaveCount(0)
+})
+
+test('a card carries one source line, not a trust score', async ({ page }) => {
+  await page.goto('/')
+  const card = page.getByTestId('card-daad-epos')
+  await expect(card.getByText(/Sources \d+ · Checked/)).toBeVisible()
+  await expect(card.getByText(/Trust \d+\/100/)).toHaveCount(0)
 })
 
 test('the nav no longer lists Archive or Unconfirmed', async ({ page }) => {

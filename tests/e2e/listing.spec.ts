@@ -1,9 +1,9 @@
 import { expect, test } from '@playwright/test'
 
-test('unverified apply link means no Apply button', async ({ page }) => {
-  await page.goto('/listing/sindh-endowment-fund/')
+test('a listing with no application link shows no Apply button', async ({ page }) => {
+  await page.goto('/listing/commonwealth-shared-scholarships/')
   await expect(page.getByRole('link', { name: /^Apply/i })).toHaveCount(0)
-  await expect(page.getByText(/check official page/i).first()).toBeVisible()
+  await expect(page.getByText(/No application link listed/i).first()).toBeVisible()
 })
 
 test('a closed cycle shows no Apply button', async ({ page }) => {
@@ -15,25 +15,46 @@ test('a closed cycle shows no Apply button', async ({ page }) => {
 test('a listing never claims the reader is likely eligible', async ({ page }) => {
   await page.goto('/listing/chevening-pakistan/')
   await expect(page.getByText(/likely eligible/i)).toHaveCount(0)
-  await expect(
-    page.getByText(/Eligibility details for this cycle have not been confirmed/i),
-  ).toBeVisible()
+  await expect(page.getByText(/Eligibility is decided by the provider/i)).toBeVisible()
 })
 
-test('unconfirmed funding is not rendered as an amount', async ({ page }) => {
+test('funding renders from the program record', async ({ page }) => {
   await page.goto('/listing/chevening-pakistan/')
-  await expect(
-    page.getByText(/Funding details for this cycle have not been confirmed/i),
-  ).toBeVisible()
-  await expect(page.getByText(/£1,800/)).toHaveCount(0)
-  await expect(page.getByText(/Thesis grant/)).toHaveCount(0)
+  await expect(page.getByRole('heading', { name: /^Funding$/ })).toBeVisible()
+  await expect(page.getByText(/^Fully funded$/).first()).toBeVisible()
+  await expect(page.getByText(/£1,800/)).toBeVisible()
+  await expect(page.getByText(/Thesis grant/)).toBeVisible()
+})
+
+test('a missing deadline says Not listed, never a guessed date', async ({ page }) => {
+  await page.goto('/listing/daad-epos/')
+  await expect(page.getByText('Not listed').first()).toBeVisible()
+})
+
+test('one source panel replaces the per-fact trust UI', async ({ page }) => {
+  await page.goto('/listing/chevening-pakistan/')
+  const panel = page.locator('.sources-panel')
+  await expect(panel.getByText(/Where this comes from \(\d+\)/)).toBeVisible()
+
+  await panel.locator('summary').click()
+  const links = panel.locator('.sources-panel__link')
+  await expect(links.first()).toBeVisible()
+  expect(await links.count()).toBeGreaterThan(0)
+  for (const href of await links.evaluateAll((els) =>
+    els.map((e) => (e as HTMLAnchorElement).getAttribute('href') ?? ''),
+  )) {
+    expect(href).toMatch(/^https:\/\//)
+  }
+
+  await expect(page.getByText(/How we checked/i)).toHaveCount(0)
+  await expect(page.getByText(/Trust \d+\/100/)).toHaveCount(0)
 })
 
 test('guide, documents, and sources render', async ({ page }) => {
-  await page.goto('/listing/chevening-pakistan/')
+  await page.goto('/listing/daad-epos/')
   await expect(page.getByRole('heading', { name: /how to apply/i })).toBeVisible()
-  await expect(page.getByText(/documents/i).first()).toBeVisible()
-  await expect(page.getByText(/last verified/i).first()).toBeVisible()
+  await expect(page.getByRole('heading', { name: /^documents$/i })).toBeVisible()
+  await expect(page.getByText(/Where this comes from/i).first()).toBeVisible()
 })
 
 test('tracker save persists across reload', async ({ page }) => {

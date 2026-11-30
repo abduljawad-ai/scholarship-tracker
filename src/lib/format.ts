@@ -1,4 +1,4 @@
-import type { FundingType, StudyLevel, VerificationStatus } from "./constants"
+import type { FundingType, StudyLevel } from "./constants"
 
 const DATE_FORMATTER = new Intl.DateTimeFormat("en-GB", {
   day: "2-digit",
@@ -12,13 +12,12 @@ export function formatDate(iso: string): string {
   return DATE_FORMATTER.format(d)
 }
 
-export function formatDeadline(
-  deadline: string | null,
-  status: VerificationStatus,
-): string {
-  if (deadline === null) return "No deadline listed"
-  if (status === "verified") return formatDate(deadline)
-  return "Deadline not confirmed — check official page"
+/**
+ * A cycle either lists a deadline or it does not. There is no per-fact
+ * verification label any more, so a missing date is the only missing state.
+ */
+export function formatDeadline(deadline: string | null): string {
+  return deadline === null ? "Not listed" : formatDate(deadline)
 }
 
 export function daysUntil(iso: string, now: Date): number {

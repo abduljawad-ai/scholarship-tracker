@@ -11,13 +11,11 @@ interface Props {
 
 const { entry, officialUrl } = Astro.props
 const archived = entry.status === 'archived'
-const verifiedDeadline = entry.deadlineVerified && entry.nextDeadline !== null
-const deadlineMissing = entry.nextDeadline === null
+const hasDeadline = entry.nextDeadline !== null
 const isLead = entry.kind === 'lead'
 
-// Two labels on every card: lifecycle (Active / Closed / Not confirmed) and
-// trust (Verified / Provisional / Unverified). A lead is never Active/Closed
-// (we have not confirmed it), so its lifecycle reads "Not confirmed".
+// Lifecycle (Active / Closed / Not confirmed) is a fact about the cycle, not a
+// trust claim. A lead is never Active/Closed because we have not confirmed it.
 const lifecycleLabel = isLead
   ? 'Not confirmed'
   : entry.lifecycle === 'active'
@@ -33,24 +31,11 @@ const lifecycleIcon = isLead
   : entry.lifecycle === 'active'
     ? 'check-circle'
     : 'clock'
-const trustLabel = entry.trustLabel
-const trustTone =
-  trustLabel === 'Verified'
-    ? 'verified'
-    : trustLabel === 'Provisional'
-      ? 'provisional'
-      : 'unverified'
-const trustIcon =
-  trustLabel === 'Verified' ? 'check-circle' : trustLabel === 'Provisional' ? 'info' : 'shield'
 
-// A countdown is only honest when the date itself is verified. A provisional
-// or missing deadline keeps a word, never a number.
-const days = verifiedDeadline ? daysUntil(entry.nextDeadline!, new Date()) : null
+const days = hasDeadline ? daysUntil(entry.nextDeadline!, new Date()) : null
 const countdown =
   days === null
-    ? deadlineMissing
-      ? 'Not listed'
-      : 'Not confirmed'
+    ? 'Not listed'
     : days < 0
       ? 'Closed'
       : days === 0
@@ -59,14 +44,9 @@ const countdown =
           ? '1 day left'
           : `${days} days left`
 
-const countdownTone =
-  days === null ? 'unconfirmed' : days <= 30 ? 'urgent' : 'verified'
+const countdownTone = days === null ? 'unconfirmed' : days <= 30 ? 'urgent' : 'verified'
 
-const deadlineState = verifiedDeadline
-  ? formatDate(entry.nextDeadline!)
-  : deadlineMissing
-    ? 'Not listed'
-    : 'Not confirmed'
+const deadlineState = hasDeadline ? formatDate(entry.nextDeadline!) : 'Not listed'
 
 const providerMark = entry.provider
   .split(/\s+/)
@@ -75,20 +55,14 @@ const providerMark = entry.provider
   .map((word) => word[0]!.toUpperCase())
   .join('')
 
-const checkedLine =
-  entry.lastChecked !== null
-    ? `Checked ${formatDate(entry.lastChecked)} · ${entry.sourceCount} official ${
-        entry.sourceCount === 1 ? 'source' : 'sources'
-      }`
+const sourceWord = entry.sourceCount === 1 ? 'source' : 'sources'
+const proofLine = isLead
+  ? 'Reported elsewhere — not yet confirmed on an official page'
+  : entry.lastChecked !== null
+    ? `Sources ${entry.sourceCount} · Checked ${formatDate(entry.lastChecked)}`
     : entry.sourceCount > 0
-      ? `${entry.sourceCount} official ${entry.sourceCount === 1 ? 'source' : 'sources'}`
-      : 'No official source recorded'
-
-// The score rides the proof line so the card keeps one line for evidence.
-const proofLine =
-  entry.trust && !archived && !isLead
-    ? `Trust ${entry.trust.score}/100 · ${checkedLine}`
-    : checkedLine
+      ? `${entry.sourceCount} ${sourceWord}`
+      : 'No source recorded'
 ---
 
 <article class:list={['feed-card', isLead && 'feed-card--lead']} data-program-id={entry.programId} data-testid="listing-card" data-kind={entry.kind}>
@@ -97,10 +71,6 @@ const proofLine =
       <span class={`status-badge status-badge--${lifecycleTone}`} data-lifecycle={entry.lifecycle}>
         <Icon name={lifecycleIcon} size={13} />
         {lifecycleLabel}
-      </span>
-      <span class={`status-badge status-badge--${trustTone}`} data-trust={trustTone}>
-        <Icon name={trustIcon} size={13} />
-        {trustLabel}
       </span>
       <span
         class="chip chip--eligible"
@@ -112,13 +82,13 @@ const proofLine =
       </span>
 
       {/* A countdown is a bonus, not the only cue: the deadline fact below
-          always states the date or the missing state in words. */}
+          always states the date or "Not listed" in words. */}
       {!archived && days !== null && (
         <span
           class={`deadline-pill deadline-pill--${countdownTone}`}
           data-countdown
-          data-deadline={verifiedDeadline ? entry.nextDeadline : undefined}
-          data-countdown-state={days === null ? 'unconfirmed' : days < 0 ? 'closed' : 'open'}
+          data-deadline={entry.nextDeadline ?? undefined}
+          data-countdown-state={days < 0 ? 'closed' : 'open'}
         >
           <Icon name="clock" size={13} />
           <span data-countdown-text>{countdown}</span>
@@ -143,13 +113,13 @@ const proofLine =
         <div class="feed-card__fact">
           <dt>Funding</dt>
           <dd class:list={{ 'feed-card__fact-value--muted': !entry.fundingVerified }}>
-            {entry.fundingVerified ? fundingLabel(entry.fundingType) : 'Funding unconfirmed'}
+            {entry.fundingVerified ? fundingLabel(entry.fundingType) : 'Not confirmed'}
           </dd>
         </div>
         <div class="feed-card__fact">
           <dt>Deadline</dt>
-          <dd class:list={{ 'feed-card__fact-value--muted': !verifiedDeadline }}>
-            {verifiedDeadline ? (
+          <dd class:list={{ 'feed-card__fact-value--muted': !hasDeadline }}>
+            {hasDeadline ? (
               <time datetime={entry.nextDeadline!}>{deadlineState}</time>
             ) : (
               deadlineState

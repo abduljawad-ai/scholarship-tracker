@@ -6,17 +6,12 @@ test('formats ISO dates in UTC', () => {
   expect(formatDate('2027-01-15')).toBe('15 Jan 2027')
 })
 
-test('unverified deadlines never render a date', () => {
-  expect(formatDeadline('2027-01-15', 'provisional')).not.toContain('2027')
-  expect(formatDeadline('2027-01-15', 'unverified')).toContain('not confirmed')
+test('a present deadline renders the date', () => {
+  expect(formatDeadline('2027-01-15')).toBe('15 Jan 2027')
 })
 
-test('verified deadlines render the date', () => {
-  expect(formatDeadline('2027-01-15', 'verified')).toContain('15 Jan 2027')
-})
-
-test('null deadline has its own copy', () => {
-  expect(formatDeadline(null, 'unverified')).toBe('No deadline listed')
+test('a missing deadline says Not listed', () => {
+  expect(formatDeadline(null)).toBe('Not listed')
 })
 
 test('daysUntil is timezone-safe', () => {

@@ -21,13 +21,6 @@ type Sort = Parameters<typeof sortIndex>[1]
 const FUNDING_VALUES: Funding[] = ['all', 'fully', 'stipend', 'tuition', 'partial']
 const DEADLINE_VALUES: DeadlineWindow[] = ['all', '30', '90']
 const SORT_VALUES: Sort[] = ['newest', 'best-funded', 'deadline']
-type TrustFilter = NonNullable<FilterState['trust']>
-const TRUST_VALUES: TrustFilter[] = ['all', 'verified', 'provisional', 'unverified']
-const TRUST_CHIP_LABELS: Record<Exclude<TrustFilter, 'all'>, string> = {
-  verified: 'Verified only',
-  provisional: 'Provisional only',
-  unverified: 'Unverified only',
-}
 
 const FUNDING_CHIP_LABELS: Record<Exclude<Funding, 'all'>, string> = {
   fully: 'Fully funded',
@@ -71,7 +64,7 @@ function readEntries(): ProgramIndexEntry[] {
   }
 }
 
-/** A countdown is only ever drawn from a verified date. */
+/** A countdown is only ever drawn from a listed date. */
 function countdownLabel(days: number): string {
   if (days < 0) return 'Closed'
   if (days === 0) return 'Closes today'
@@ -112,7 +105,6 @@ function init(): void {
   const country = required<HTMLSelectElement>(form, '[data-filter="country"]')
   const fundingControl = required<HTMLElement>(form, '[data-filter="funding"]')
   const fundingSelect = fundingControl instanceof HTMLSelectElement ? fundingControl : null
-  const trust = form.querySelector<HTMLSelectElement>('[data-filter="trust"]')
   const deadlineGroup = form.querySelector<HTMLElement>('[data-filter="deadline"]')
   const eligible = form.querySelector<HTMLInputElement>('[data-filter="eligible"]')
   const sort = required<HTMLSelectElement>(document, '[data-filter="sort"]')
@@ -202,7 +194,6 @@ function init(): void {
           ? countryParam
           : 'all',
       funding: isOneOf(fundingParam, FUNDING_VALUES) ? fundingParam : 'all',
-      trust: isOneOf(params.get('trust'), TRUST_VALUES) ? (params.get('trust') as TrustFilter) : 'all',
       deadlineWindow:
         listStatus === 'active' && isOneOf(deadlineParam, DEADLINE_VALUES) ? deadlineParam : 'all',
       sort: sortFrom(sortParam),
@@ -243,7 +234,6 @@ function init(): void {
     country.value = state.country ?? 'all'
     if (fundingSelect) fundingSelect.value = state.funding
     else checkRadio(fundingInputs, state.funding)
-    if (trust) trust.value = state.trust ?? 'all'
     checkRadio(deadlineInputs, state.deadlineWindow)
     sort.value = state.sort
     if (eligible) eligible.checked = state.eligibleOnly
@@ -257,7 +247,6 @@ function init(): void {
     if (current && state.currentLevel !== 'none') params.set('current', state.currentLevel)
     if (state.country && state.country !== 'all') params.set('country', state.country)
     if (state.funding !== 'all') params.set('funding', state.funding)
-    if (state.trust && state.trust !== 'all') params.set('trust', state.trust)
     if (deadlineGroup && state.deadlineWindow !== 'all')
       params.set('deadline', state.deadlineWindow)
     if (state.sort !== 'newest') params.set('sort', state.sort)
@@ -303,13 +292,6 @@ function init(): void {
       list.push({
         label: FUNDING_CHIP_LABELS[funding as Exclude<Funding, 'all'>],
         clear: () => { state.funding = 'all' },
-      })
-    }
-    if (state.trust && state.trust !== 'all') {
-      const trustValue = state.trust
-      list.push({
-        label: TRUST_CHIP_LABELS[trustValue as Exclude<TrustFilter, 'all'>],
-        clear: () => { state.trust = 'all' },
       })
     }
     if (deadlineGroup && state.deadlineWindow !== 'all') {
@@ -483,10 +465,6 @@ function init(): void {
     state.funding = isOneOf(value, FUNDING_VALUES) ? value : 'all'
     changed()
   })
-  trust?.addEventListener('change', () => {
-    state.trust = isOneOf(trust.value, TRUST_VALUES) ? trust.value : 'all'
-    changed()
-  })
   deadlineGroup?.addEventListener('change', () => {
     const checked = deadlineInputs.find((input) => input.checked)
     state.deadlineWindow =
@@ -522,7 +500,6 @@ function init(): void {
       }
       state.country = 'all'
       state.funding = 'all'
-      state.trust = 'all'
       state.deadlineWindow = 'all'
       state.sort = 'newest'
       state.eligibleOnly = false
@@ -545,7 +522,6 @@ function init(): void {
       state.level = 'all'
       state.country = 'all'
       state.funding = 'all'
-      state.trust = 'all'
       state.deadlineWindow = 'all'
       state.eligibleOnly = false
     } else if (preset === 'eligible') {

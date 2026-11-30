@@ -11,7 +11,8 @@ const { applyUrl, label, officialUrl } = Astro.props
 ---
 
 {/* Sticky inside the cycle panel, so the button always belongs to the cycle
-    the reader is looking at. Only ever rendered when the link is verified. */}
+    the reader is looking at. Only ever rendered when the provider lists an
+    application URL. */}
 <div class="apply-bar">
   <div class="apply-bar__inner">
     <a class="button--primary" href={applyUrl} rel="noopener noreferrer">

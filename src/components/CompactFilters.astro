@@ -1,7 +1,7 @@
 ---
-// Compact filter bar for the home feed. The four controls a student actually
-// reaches for (study level, country, funding, trust) are always visible on top,
-// on every screen size. The sort control stays collapsed until a study level is
+// Compact filter bar for the home feed. The three controls a student actually
+// reaches for (study level, country, funding) are always visible on top, on
+// every screen size. The sort control stays collapsed until a study level is
 // chosen. Deadline and eligibility live under "More filters".
 import { STUDY_LEVELS } from '../lib/constants'
 import { studyLevelLabel } from '../lib/format'
@@ -46,16 +46,6 @@ const { countries } = Astro.props
   </div>
 
   <div class="field">
-    <label class="field-label" for="trust">Trust</label>
-    <select id="trust" data-filter="trust">
-      <option value="all" selected>All trust</option>
-      <option value="verified">Verified</option>
-      <option value="provisional">Provisional</option>
-      <option value="unverified">Unverified</option>
-    </select>
-  </div>
-
-  <div class="field">
     <label class="field-label" for="current-level">I'm currently in</label>
     <select id="current-level" data-filter="current">
       <option value="none" selected>None</option>
@@ -94,7 +84,8 @@ const { countries } = Astro.props
           </label>
         </div>
         <p class="filter-panel__note">
-          Only a verified deadline can fall inside a window. Unconfirmed dates are never counted.
+          Only a listed deadline can fall inside a window. A scholarship with no date is never
+          counted.
         </p>
       </fieldset>
 

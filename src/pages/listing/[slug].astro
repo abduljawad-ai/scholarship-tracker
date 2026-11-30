@@ -8,12 +8,12 @@ import Icon from '../../components/Icon.astro'
 import ReportIssueLink from '../../components/ReportIssueLink.astro'
 import SectionCard from '../../components/SectionCard.astro'
 import ShareButton from '../../components/ShareButton.astro'
+import SourcesPanel from '../../components/SourcesPanel.astro'
 import StatusPanel from '../../components/StatusPanel.astro'
 import StepsSection from '../../components/StepsSection.astro'
 import TimelineSection from '../../components/TimelineSection.astro'
-import VerificationBadge from '../../components/VerificationBadge.astro'
 import BaseLayout from '../../layouts/BaseLayout.astro'
-import { canApply } from '../../lib/apply'
+import { applyReason, canApply } from '../../lib/apply'
 import { APP_NAME } from '../../lib/constants'
 import { loadPrograms } from '../../lib/data'
 import {
@@ -24,7 +24,7 @@ import {
   fundingLabel,
   studyLevelLabel,
 } from '../../lib/format'
-import type { Cycle, Program } from '../../lib/schema'
+import type { Cycle, Program, ProgramSource } from '../../lib/schema'
 import { nextCycle } from '../../lib/selectors'
 
 interface TimelineItem {
@@ -48,6 +48,7 @@ export function getStaticPaths() {
 const { program } = Astro.props
 const defaultCycle = nextCycle(program) ?? program.cycles[0]
 const updatedDate = formatDate(program.lastUpdated.slice(0, 10))
+const sources: ProgramSource[] = program.sources ?? []
 
 function capitalize(value: string): string {
   return value.charAt(0).toUpperCase() + value.slice(1)
@@ -57,95 +58,36 @@ function isClosed(cycle: Cycle): boolean {
   return cycle.status === 'closed' || cycle.status === 'archived'
 }
 
-// Trust threshold: show "Check official page" unless confidence >= 0.8 AND
-// every per-fact verification is "verified". Below either bar the summary is
-// not presented as confirmed, and an unverified deadline never shows a date.
-function needsCheck(cycle: Cycle): boolean {
-  return (
-    cycle.confidence < 0.8 ||
-    Object.values(cycle.verification).some((status) => status !== 'verified')
-  )
+function dateOrListed(cycle: Cycle, field: 'opens' | 'resultsDate' | 'studyStart'): string {
+  return formatDeadline(cycle.dates[field])
 }
 
-/**
- * A section is published only when the cycle carries a quote for it. The
- * pipeline adds evidence for the facts it extracts; program-level funding and
- * eligibility stay hidden until a human curates a quote.
- */
-function hasEvidence(cycle: Cycle, field: string): boolean {
-  return cycle.evidence.some(
-    (item) => item.field === field || item.field.startsWith(`${field}.`),
-  )
-}
-
-function dateOrUnconfirmed(
-  cycle: Cycle,
-  field: 'opens' | 'resultsDate' | 'studyStart',
-): string {
-  const value = cycle.dates[field]
-  if (value === null) return 'Not listed'
-  return hasEvidence(cycle, field) ? formatDate(value) : 'Not confirmed'
-}
-
-function evidencedDateTime(
+function listedDateTime(
   cycle: Cycle,
   field: 'opens' | 'resultsDate' | 'studyStart',
 ): string | undefined {
-  const value = cycle.dates[field]
-  return value !== null && hasEvidence(cycle, field) ? value : undefined
+  return cycle.dates[field] ?? undefined
 }
 
-function lastCheckedIso(cycle: Cycle): string {
-  const dates = cycle.sources.map((source) => source.lastVerified).sort()
+function lastCheckedIso(): string {
+  const dates = sources.map((source) => source.lastVerified).sort()
   return dates[dates.length - 1] ?? program.lastUpdated.slice(0, 10)
 }
 
-/** The header pill is a word, never a day count, unless the date is verified. */
+/** The header pill names the date when it exists, and says "Not listed" when it does not. */
 function deadlinePill(cycle: Cycle): { tone: string; text: string; iso: string | null } {
   if (isClosed(cycle)) return { tone: 'unconfirmed', text: 'Closed', iso: null }
-  const verified =
-    cycle.dates.deadline !== null && cycle.verification.deadline === 'verified'
-  if (verified) {
-    return {
-      tone: 'verified',
-      text: `Closes ${formatDate(cycle.dates.deadline!)}`,
-      iso: cycle.dates.deadline,
-    }
+  if (cycle.dates.deadline === null) {
+    return { tone: 'unconfirmed', text: 'Not listed', iso: null }
   }
   return {
-    tone: 'unconfirmed',
-    text: cycle.dates.deadline === null ? 'Not listed' : 'Not confirmed',
-    iso: null,
+    tone: 'verified',
+    text: `Closes ${formatDate(cycle.dates.deadline)}`,
+    iso: cycle.dates.deadline,
   }
 }
 
 const headPill = deadlinePill(defaultCycle)
-// The robot's trust band is the stamp; the deadline check is the fallback for
-// seed data that predates the score.
-const headBand = program.trust?.band ?? null
-const headBandLabel = headBand
-  ? {
-      verified: 'Verified',
-      provisional: 'Provisional',
-      'third-party': 'Reported elsewhere',
-      unverified: 'Unconfirmed',
-    }[headBand]
-  : needsCheck(defaultCycle)
-    ? 'Provisional'
-    : 'Verified'
-const headBandTone = headBand
-  ? headBand === 'verified'
-    ? 'verified'
-    : headBand === 'provisional'
-      ? 'provisional'
-      : 'unverified'
-  : needsCheck(defaultCycle)
-    ? 'provisional'
-    : 'verified'
-const headBandIcon =
-  headBandTone === 'verified' ? 'check-circle' : headBandTone === 'provisional' ? 'info' : 'shield'
-const headFundingVerified =
-  hasEvidence(defaultCycle, 'funding') && defaultCycle.verification.funding === 'verified'
 
 const nationalities =
   program.eligibility.nationalities.length === 0
@@ -172,19 +114,15 @@ const description = `${program.title} at ${program.provider} in ${program.countr
 // Answer-first header: the three questions a student asks before reading on.
 const headClosed = isClosed(defaultCycle)
 const headApplicable = canApply(defaultCycle)
-const headDeadlineVerified =
-  defaultCycle.dates.deadline !== null &&
-  defaultCycle.verification.deadline === 'verified'
-const headDeadlineAnswer = headClosed
-  ? 'Closed'
-  : headDeadlineVerified
-    ? formatDate(defaultCycle.dates.deadline!)
+const headDeadlineAnswer =
+  headClosed
+    ? 'Closed'
     : defaultCycle.dates.deadline === null
       ? 'Not listed'
-      : 'Not confirmed'
+      : formatDate(defaultCycle.dates.deadline)
 const headDays =
-  !headClosed && headDeadlineVerified
-    ? daysUntil(defaultCycle.dates.deadline!, new Date())
+  !headClosed && defaultCycle.dates.deadline !== null
+    ? daysUntil(defaultCycle.dates.deadline, new Date())
     : null
 const headDeadlineNote = headClosed
   ? 'This cycle has ended.'
@@ -197,45 +135,17 @@ const headDeadlineNote = headClosed
         : headDays === 1
           ? '1 day left'
           : `${headDays} days left`
-const headFundingAnswer = headFundingVerified
-  ? fundingLabel(program.funding.type)
-  : 'Not confirmed'
-const headFundingNote = headFundingVerified
+const fundingKnown = program.funding.type !== 'unknown'
+const headFundingAnswer = fundingKnown ? fundingLabel(program.funding.type) : 'Not confirmed'
+const headFundingNote = fundingKnown
   ? program.funding.otherBenefits[0] ?? 'Check the official page for what is covered'
   : 'Check the official page'
-const headApplyAnswer = headClosed
-  ? 'Closed'
-  : headApplicable
-    ? 'Open now'
-    : 'Not verified'
+const headApplyAnswer = headClosed ? 'Closed' : headApplicable ? 'Open now' : 'Not open'
 const headApplyNote = headClosed
   ? 'No applications this cycle'
   : headApplicable
     ? 'Apply on the official portal'
-    : 'Official link not checked yet'
-
-// Evidence names are pipeline keys. The page shows a plain label instead.
-const EVIDENCE_LABELS: Record<string, string> = {
-  opens: 'Opens',
-  deadline: 'Deadline',
-  resultsDate: 'Results',
-  studyStart: 'Study start',
-  applyUrl: 'Apply link',
-  status: 'Status',
-  funding: 'Funding',
-  eligibility: 'Eligibility',
-  'guide.steps': 'Application steps',
-  'guide.documents': 'Documents',
-  'guide.tips': 'Good to know',
-  'guide.timeline': 'Timeline',
-}
-function evidenceLabel(field: string): string {
-  if (EVIDENCE_LABELS[field]) return EVIDENCE_LABELS[field]!
-  // A nested key such as funding.stipend is still a funding fact.
-  const root = field.split('.')[0] ?? field
-  return EVIDENCE_LABELS[root] ?? field
-}
-
+    : applyReason(defaultCycle)
 ---
 
 <BaseLayout
@@ -252,10 +162,6 @@ function evidenceLabel(field: string): string {
 
   <header class="listing-head">
     <div class="listing-head__badges">
-      <span class={`status-badge status-badge--${headBandTone}`}>
-        <Icon name={headBandIcon} size={13} />
-        {headBandLabel}
-      </span>
       <span
         class:list={[
           'status-badge',
@@ -278,7 +184,7 @@ function evidenceLabel(field: string): string {
     <p class="listing-head__provider">{program.provider}</p>
 
     <ul class="listing-head__chips" aria-label="Scholarship details">
-      {headFundingVerified ? (
+      {fundingKnown ? (
         <li class="chip chip--funding">
           <Icon name="wallet" size={12} />
           {fundingLabel(program.funding.type)}
@@ -297,17 +203,12 @@ function evidenceLabel(field: string): string {
 
     {/* Answer first: when it closes, what it pays, and whether Apply is safe. */}
     <dl class="listing-head__answer">
-      <div
-        class:list={[
-          'listing-answer',
-          (headClosed || !headDeadlineVerified) && 'listing-answer--muted',
-        ]}
-      >
+      <div class:list={['listing-answer', (headClosed || headDays === null) && 'listing-answer--muted']}>
         <dt>Deadline</dt>
         <dd>
           <span class="listing-answer__value">
-            {headDeadlineVerified && !headClosed ? (
-              <time datetime={defaultCycle.dates.deadline!}>{headDeadlineAnswer}</time>
+            {!headClosed && defaultCycle.dates.deadline !== null ? (
+              <time datetime={defaultCycle.dates.deadline}>{headDeadlineAnswer}</time>
             ) : (
               headDeadlineAnswer
             )}
@@ -315,7 +216,7 @@ function evidenceLabel(field: string): string {
           <span class="listing-answer__note">{headDeadlineNote}</span>
         </dd>
       </div>
-      <div class:list={['listing-answer', !headFundingVerified && 'listing-answer--muted']}>
+      <div class:list={['listing-answer', !fundingKnown && 'listing-answer--muted']}>
         <dt>Funding</dt>
         <dd>
           <span class="listing-answer__value">{headFundingAnswer}</span>
@@ -340,32 +241,9 @@ function evidenceLabel(field: string): string {
         Official page
       </a>
     </p>
-
-    <p class="trust-label">
-      Checked against the official page on {updatedDate}. Confirm anything important before you
-      apply.
-    </p>
   </header>
 
-  {program.trust && (
-    <details class="trust-panel">
-      <summary>
-        How we checked this ({program.trust.score}/100)
-      </summary>
-      <p class="trust-panel__intro">
-        Scored from the official page, the evidence quotes, and a second check. A high
-        score never upgrades a fact that lacks a quote.
-      </p>
-      <ul class="trust-factors">
-        {program.trust.factors.map((factor) => (
-          <li class="trust-factor">
-            <span class="trust-factor__note">{factor.note}</span>
-            <span class="trust-factor__value">{factor.value} / {factor.max}</span>
-          </li>
-        ))}
-      </ul>
-    </details>
-  )}
+  <SourcesPanel sources={sources} checkedAt={lastCheckedIso()} />
 
   {program.cycles.length > 1 && (
     <div class="cycle-tabs" role="tablist" aria-label="Application cycles">
@@ -393,55 +271,41 @@ function evidenceLabel(field: string): string {
     const isDefault = cycle.cycleId === defaultCycle.cycleId
     const hasTabs = program.cycles.length > 1
     const closed = isClosed(cycle)
-    const deadlineVerified =
-      cycle.dates.deadline !== null && cycle.verification.deadline === 'verified'
-    const deadlineValue = formatDeadline(cycle.dates.deadline, cycle.verification.deadline)
+    const deadlineValue = formatDeadline(cycle.dates.deadline)
     // A closed cycle with no recorded date is a status, not a missing fact.
     const timelineDeadline =
       closed && cycle.dates.deadline === null ? 'Applications closed' : deadlineValue
     const applyUrl = canApply(cycle) ? cycle.apply.url : null
 
-    const fundingSourced = hasEvidence(cycle, 'funding')
-    const eligibilitySourced = hasEvidence(cycle, 'eligibility')
-    const guideSteps = hasEvidence(cycle, 'guide.steps') ? program.guide.steps : []
-    const guideDocuments = hasEvidence(cycle, 'guide.documents')
-      ? program.guide.documents
-      : []
-    const guideTips = hasEvidence(cycle, 'guide.tips') ? program.guide.tips : []
-    const primarySourceUrl = cycle.sources[0]?.url ?? program.officialUrl
+    const guideSteps = program.guide.steps
+    const guideDocuments = program.guide.documents
+    const guideTips = program.guide.tips
 
-    // A section is shown only when it has something to say. Missing facts are
-    // gathered into one short block instead of three empty cards.
-    const showFunding = fundingSourced
-    const showEligibility = eligibilitySourced
+    // A section is shown only when it has something to say.
+    const showFunding = program.funding.type !== 'unknown' || program.funding.otherBenefits.length > 0
     const showDocuments = guideDocuments.length > 0
     const showSteps = guideSteps.length > 0 || guideTips.length > 0
-    const missingFacts = [
-      !showEligibility ? 'eligibility' : null,
-      !showFunding ? 'funding' : null,
-      !showDocuments ? 'documents' : null,
-    ].filter((value): value is string => value !== null)
 
     const timeline: TimelineItem[] = [
       {
         label: 'Opens',
-        value: dateOrUnconfirmed(cycle, 'opens'),
-        dateTime: evidencedDateTime(cycle, 'opens'),
+        value: dateOrListed(cycle, 'opens'),
+        dateTime: listedDateTime(cycle, 'opens'),
       },
       {
         label: 'Deadline',
         value: timelineDeadline,
-        dateTime: deadlineVerified ? (cycle.dates.deadline ?? undefined) : undefined,
+        dateTime: closed ? undefined : (cycle.dates.deadline ?? undefined),
       },
       {
         label: 'Results',
-        value: dateOrUnconfirmed(cycle, 'resultsDate'),
-        dateTime: evidencedDateTime(cycle, 'resultsDate'),
+        value: dateOrListed(cycle, 'resultsDate'),
+        dateTime: listedDateTime(cycle, 'resultsDate'),
       },
       {
         label: 'Study start',
-        value: dateOrUnconfirmed(cycle, 'studyStart'),
-        dateTime: evidencedDateTime(cycle, 'studyStart'),
+        value: dateOrListed(cycle, 'studyStart'),
+        dateTime: listedDateTime(cycle, 'studyStart'),
       },
     ]
 
@@ -457,7 +321,7 @@ function evidenceLabel(field: string): string {
       >
         <div class="cycle-panel__head">
           <h2>{cycle.label}</h2>
-          <ul class="listing-head__badges" aria-label="Cycle verification">
+          <ul class="listing-head__badges" aria-label="Cycle status">
             <li
               class:list={[
                 'status-badge',
@@ -467,7 +331,6 @@ function evidenceLabel(field: string): string {
               <Icon name={closed ? 'clock' : 'check'} size={13} />
               {capitalize(cycle.status)}
             </li>
-            {needsCheck(cycle) && <li class="chip">Check official page</li>}
           </ul>
         </div>
 
@@ -478,45 +341,9 @@ function evidenceLabel(field: string): string {
                 <TimelineSection timeline={timeline} />
               </SectionCard>
 
-              {missingFacts.length > 0 && (
-                <section class="listing-empty" aria-labelledby={`${panelId}-empty-title`}>
-                  <h2 class="listing-empty__title" id={`${panelId}-empty-title`}>
-                    Not confirmed yet
-                  </h2>
-                  <ul class="listing-empty__list">
-                    {!showEligibility && (
-                      <li>
-                        Eligibility details for this cycle have not been confirmed from the
-                        official page.{' '}
-                        <a href={primarySourceUrl} rel="noopener noreferrer">
-                          Check the official page
-                        </a>
-                        .
-                      </li>
-                    )}
-                    {!showFunding && (
-                      <li>
-                        Funding details for this cycle have not been confirmed from the official
-                        page.{' '}
-                        <a href={primarySourceUrl} rel="noopener noreferrer">
-                          Check the official page
-                        </a>
-                        .
-                      </li>
-                    )}
-                    {!showDocuments && (
-                      <li>No documents are listed for this cycle — check the official page.</li>
-                    )}
-                  </ul>
-                </section>
-              )}
-
               {showFunding && (
                 <SectionCard id={`${panelId}-funding-title`} title="Funding" icon="wallet">
-                  <FundingBadge
-                    type={program.funding.type}
-                    status={cycle.verification.funding}
-                  />
+                  <FundingBadge type={program.funding.type} />
                   <dl class="detail-facts">
                     <div>
                       <dt>Tuition</dt>
@@ -542,47 +369,44 @@ function evidenceLabel(field: string): string {
                 </SectionCard>
               )}
 
-              {showEligibility && (
-                <SectionCard
-                  id={`${panelId}-eligibility-title`}
-                  title="Eligibility"
-                  icon="check-circle"
-                >
-                  <VerificationBadge label="Eligibility" status={cycle.verification.eligibility} />
-                  <dl class="detail-facts">
-                    <div>
-                      <dt>Nationalities</dt>
-                      <dd>{nationalities}</dd>
-                    </div>
-                    <div>
-                      <dt>Maximum age</dt>
-                      <dd>{maxAge}</dd>
-                    </div>
-                    <div>
-                      <dt>Minimum degree</dt>
-                      <dd>{minDegree}</dd>
-                    </div>
-                    <div>
-                      <dt>Minimum marks</dt>
-                      <dd>{program.eligibility.minMarks ?? 'Not listed'}</dd>
-                    </div>
-                    <div>
-                      <dt>English test</dt>
-                      <dd>{program.eligibility.englishTest ?? 'Not listed'}</dd>
-                    </div>
-                    <div>
-                      <dt>Experience</dt>
-                      <dd>{experience}</dd>
-                    </div>
-                  </dl>
-                  {program.eligibility.other.length > 0 && (
-                    <ul class="detail-list">
-                      {program.eligibility.other.map((rule) => <li>{rule}</li>)}
-                    </ul>
-                  )}
-                  <EligibilityNote />
-                </SectionCard>
-              )}
+              <SectionCard
+                id={`${panelId}-eligibility-title`}
+                title="Eligibility"
+                icon="check-circle"
+              >
+                <dl class="detail-facts">
+                  <div>
+                    <dt>Nationalities</dt>
+                    <dd>{nationalities}</dd>
+                  </div>
+                  <div>
+                    <dt>Maximum age</dt>
+                    <dd>{maxAge}</dd>
+                  </div>
+                  <div>
+                    <dt>Minimum degree</dt>
+                    <dd>{minDegree}</dd>
+                  </div>
+                  <div>
+                    <dt>Minimum marks</dt>
+                    <dd>{program.eligibility.minMarks ?? 'Not listed'}</dd>
+                  </div>
+                  <div>
+                    <dt>English test</dt>
+                    <dd>{program.eligibility.englishTest ?? 'Not listed'}</dd>
+                  </div>
+                  <div>
+                    <dt>Experience</dt>
+                    <dd>{experience}</dd>
+                  </div>
+                </dl>
+                {program.eligibility.other.length > 0 && (
+                  <ul class="detail-list">
+                    {program.eligibility.other.map((rule) => <li>{rule}</li>)}
+                  </ul>
+                )}
+                <EligibilityNote />
+              </SectionCard>
 
               {showDocuments && (
                 <SectionCard id={`${panelId}-documents-title`} title="Documents" icon="document">
@@ -594,39 +418,6 @@ function evidenceLabel(field: string): string {
                 <SectionCard id={`${panelId}-steps-title`} title="How to apply" icon="check">
                   <StepsSection steps={guideSteps} tips={guideTips} />
                 </SectionCard>
-              )}
-
-              <SectionCard id={`${panelId}-sources-title`} title="Official sources" icon="source">
-                <ul class="sources-list">
-                  {cycle.sources.map((source) => (
-                    <li>
-                      <a href={source.url} rel="noopener noreferrer">{source.url}</a>
-                      <p class="source-meta">
-                        {source.type} · Last verified:{' '}
-                        <time datetime={source.lastVerified}>{formatDate(source.lastVerified)}</time>
-                      </p>
-                    </li>
-                  ))}
-                </ul>
-              </SectionCard>
-
-              {cycle.evidence.length > 0 && (
-                <details class="evidence-fold">
-                  <summary>
-                    <Icon name="shield" size={16} />
-                    Quotes we used
-                    <span class="evidence-fold__count">{cycle.evidence.length}</span>
-                  </summary>
-                  <ul class="evidence-list">
-                    {cycle.evidence.map((item) => (
-                      <li>
-                        <p class="evidence-field">{evidenceLabel(item.field)}</p>
-                        <blockquote>{item.quote}</blockquote>
-                        <a href={item.sourceUrl} rel="noopener noreferrer">View source</a>
-                      </li>
-                    ))}
-                  </ul>
-                </details>
               )}
 
               <div class="detail-actions">
@@ -642,7 +433,8 @@ function evidenceLabel(field: string): string {
               cycle={cycle}
               programId={program.programId}
               officialUrl={program.officialUrl}
-              lastChecked={lastCheckedIso(cycle)}
+              lastChecked={lastCheckedIso()}
+              sourceCount={sources.length}
             />
           </aside>
         </div>

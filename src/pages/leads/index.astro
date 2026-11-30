@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro'
 import EmptyState from '../../components/EmptyState.astro'
 import { APP_NAME } from '../../lib/constants'
-import { loadLeads, trustBandLabel } from '../../lib/leads'
+import { loadLeads } from '../../lib/leads'
 
 const leads = loadLeads()
 const foundViaLabel: Record<string, string> = {
@@ -15,10 +15,6 @@ const foundViaLabel: Record<string, string> = {
   'wayback-cdx': 'Web archive',
   'commoncrawl-cdx': 'Common Crawl',
   search: 'Web search',
-}
-
-function factorValue(value: number): string {
-  return value > 0 ? `+${value}` : String(value)
 }
 ---
 
@@ -45,7 +41,7 @@ function factorValue(value: number): string {
         is later confirmed on an official page, it moves to the main listing and disappears from
         here.
       </p>
-      <a class="button--primary" href="/">Browse verified scholarships</a>
+      <a class="button--primary" href="/">Browse scholarships</a>
     </aside>
   </section>
 
@@ -70,17 +66,7 @@ function factorValue(value: number): string {
         {leads.map((lead) => (
           <li class="lead-card" data-testid="lead-card">
             <div class="lead-card__top">
-              <span
-                class:list={[
-                  'stamp',
-                  lead.trust.band === 'unverified' ? 'lead-stamp--unverified' : 'lead-stamp--third-party',
-                ]}
-              >
-                {trustBandLabel(lead.trust.band)}
-              </span>
-              <span class="lead-card__score" aria-label={`Trust score ${lead.trust.score} out of 100`}>
-                Trust score {lead.trust.score}/100
-              </span>
+              <span class="stamp lead-stamp--third-party">Unconfirmed pointer</span>
             </div>
 
             <h3 class="lead-card__title">
@@ -97,18 +83,6 @@ function factorValue(value: number): string {
               This lead has not been confirmed on an official page. Check the provider's own
               website before you rely on anything you read.
             </p>
-
-            <details class="lead-card__breakdown">
-              <summary>Trust breakdown</summary>
-              <ul>
-                {lead.trust.factors.map((factor) => (
-                  <li>
-                    <span>{factor.note}</span>
-                    <span class="lead-card__points">{factorValue(factor.value)}</span>
-                  </li>
-                ))}
-              </ul>
-            </details>
           </li>
         ))}
       </ul>

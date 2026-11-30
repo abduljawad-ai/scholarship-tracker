@@ -28,7 +28,6 @@ export interface TrackerCycle {
   label: string
   status: CycleStatus
   deadline: string | null
-  deadlineVerified: boolean
 }
 
 export interface TrackerData {
@@ -96,10 +95,7 @@ function countdownFor(cycle: TrackerCycle | undefined): Countdown {
     return { text: 'Cycle closed — for reference', date: null, tone: 'muted' }
   }
   if (cycle.deadline === null) {
-    return { text: 'No deadline listed', date: null, tone: 'muted' }
-  }
-  if (!cycle.deadlineVerified) {
-    return { text: 'Deadline not confirmed — check official page', date: null, tone: 'muted' }
+    return { text: 'Not listed', date: null, tone: 'muted' }
   }
   const days = daysUntil(cycle.deadline, new Date())
   if (days < 0) return { text: 'Deadline passed', date: cycle.deadline, tone: 'urgent' }

@@ -1,13 +1,12 @@
 import type { Cycle } from "./schema"
 
 /**
- * Apply is shown only for a live cycle whose apply URL was verified. A closed
- * cycle, a provisional apply link, or a missing URL never gets the button.
+ * Apply is shown only for a live cycle with a real application URL. A closed
+ * cycle or a missing URL never gets the button.
  */
 export function canApply(cycle: Cycle): boolean {
   return (
     (cycle.status === "open" || cycle.status === "upcoming") &&
-    cycle.verification.applyUrl === "verified" &&
     cycle.apply.url !== null
   )
 }
@@ -19,9 +18,6 @@ export function canApply(cycle: Cycle): boolean {
 export function applyReason(cycle: Cycle): string {
   if (cycle.status === "closed" || cycle.status === "archived") {
     return "Applications are closed for this cycle."
-  }
-  if (cycle.verification.applyUrl !== "verified") {
-    return "Apply link not verified — check official page."
   }
   if (cycle.apply.url === null) {
     return "No application link listed — check official page."

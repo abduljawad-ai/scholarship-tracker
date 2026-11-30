@@ -1,6 +1,6 @@
 import type { FundingType } from "./constants"
 import { STUDY_LEVELS, type StudyLevel } from "./constants"
-import type { Program, Lead, Trust } from "./schema"
+import type { Program, Lead } from "./schema"
 import { isActive, latestClosedCycle, nextCycle } from "./selectors"
 import { evaluateEligibility } from "./eligibility"
 
@@ -13,25 +13,20 @@ export interface ProgramIndexEntry {
   fundedLevels: StudyLevel[]
   applicantStages: StudyLevel[]
   nextDeadline: string | null
-  deadlineVerified: boolean
   fundingType: FundingType
   fundingVerified: boolean
   fundingScore: number
   status: "active" | "archived"
   firstSeen: string
   likelyEligibleFor: StudyLevel[]
-  /** Latest `lastVerified` across the relevant cycle's official sources, or null. */
+  /** Latest `lastVerified` across the program's sources, or null. */
   lastChecked: string | null
-  /** How many official sources the relevant cycle cites. */
+  /** How many pages the program cites. */
   sourceCount: number
-  /** Deterministic trust stamp, when the robot assessed this program. */
-  trust: Trust | null
-  /** "program" for a confirmed listing, "lead" for an unconfirmed pointer. */
+  /** "program" for a researched listing, "lead" for an unconfirmed pointer. */
   kind: "program" | "lead"
   /** Lifecycle for grouping/labels; "unknown" for an unchecked lead. */
   lifecycle: "active" | "closed" | "unknown"
-  /** Trust label word shown on the card. */
-  trustLabel: "Verified" | "Provisional" | "Unverified"
   /** Lead source URL, set only for kind === "lead". */
   sourceUrl?: string
 }
@@ -45,8 +40,6 @@ export interface FilterState {
   funding: "all" | "fully" | "stipend" | "tuition" | "partial"
   deadlineWindow: "all" | "30" | "90"
   status: "active" | "archived" | "all"
-  /** Trust filter: verified / provisional / unverified. Absent means all. */
-  trust?: "all" | "verified" | "provisional" | "unverified"
 }
 
 const FUNDING_FILTER: Record<Exclude<FilterState["funding"], "all">, FundingType> = {
@@ -66,29 +59,16 @@ const FUNDING_SCORE: Record<FundingType, number> = {
 
 export function toIndexEntry(program: Program): ProgramIndexEntry {
   const liveCycle = nextCycle(program)
-  // An archived program still has a real cycle, with real sources and a real
-  // deadline. Reading only the live cycle made every archive card claim it had
-  // no official source at all.
+  // An archived program still has a real cycle. Reading only the live cycle
+  // made every archive card claim it had no source and no deadline.
   const cycle = liveCycle ?? latestClosedCycle(program)
 
-  let nextDeadline: string | null = null
-  let deadlineVerified = false
-  if (cycle) {
-    const d = cycle.dates.deadline
-    if (d !== null) {
-      nextDeadline = d
-      if (cycle.verification.deadline === "verified") {
-        deadlineVerified = true
-      }
-    }
-  }
+  const nextDeadline = cycle ? cycle.dates.deadline : null
 
+  // The new model has no per-fact evidence, so the programme-level funding
+  // type is what we know. "unknown" is the only not-confirmed state.
   const fundingType = program.funding.type
-  const fundingVerified = cycle
-    ? cycle.evidence.some(
-        (item) => item.field === "funding" || item.field.startsWith("funding."),
-      )
-    : false
+  const fundingVerified = fundingType !== "unknown"
   const status: "active" | "archived" = isActive(program) ? "active" : "archived"
 
   // Eligibility is only a claim about a cycle someone can still apply for.
@@ -105,15 +85,11 @@ export function toIndexEntry(program: Program): ProgramIndexEntry {
     likelyEligibleFor = levels
   }
 
-  // The card's "Checked <date> · N official sources" line reads straight from
-  // the relevant cycle's sources. No source dates means no date is shown.
-  const lastChecked = cycle
-    ? cycle.sources
-        .map((source) => source.lastVerified)
-        .sort()
-        .at(-1) ?? null
-    : null
-  const sourceCount = cycle ? cycle.sources.length : 0
+  const sources = program.sources ?? []
+  const lastChecked = sources
+    .map((source) => source.lastVerified)
+    .sort()
+    .at(-1) ?? null
 
   return {
     programId: program.programId,
@@ -124,7 +100,6 @@ export function toIndexEntry(program: Program): ProgramIndexEntry {
     fundedLevels: program.fundedLevels,
     applicantStages: program.applicantStages,
     nextDeadline,
-    deadlineVerified,
     fundingType,
     fundingVerified,
     fundingScore: FUNDING_SCORE[fundingType],
@@ -132,28 +107,17 @@ export function toIndexEntry(program: Program): ProgramIndexEntry {
     firstSeen: program.firstSeen,
     likelyEligibleFor,
     lastChecked,
-    sourceCount,
-    trust: program.trust ?? null,
+    sourceCount: sources.length,
     kind: "program",
     lifecycle: status === "active" ? "active" : "closed",
-    trustLabel: trustLabelFor(program.trust ?? null, deadlineVerified),
   }
-}
-
-function trustLabelFor(trust: Trust | null, deadlineVerified: boolean): "Verified" | "Provisional" | "Unverified" {
-  if (trust) {
-    if (trust.band === "verified") return "Verified"
-    if (trust.band === "provisional") return "Provisional"
-    return "Unverified"
-  }
-  return deadlineVerified ? "Verified" : "Provisional"
 }
 
 /**
  * A lead is a pointer, not a fact: kind "lead", lifecycle "unknown" (we have not
- * confirmed open/closed), trust "Unverified". It carries no deadline and no
- * funding. `status` is "archived" so it sorts after active programs but is
- * grouped separately by `kind` in the home feed.
+ * confirmed open/closed). It carries no deadline and no funding. `status` is
+ * "archived" so it sorts after active programs but is grouped separately by
+ * `kind` in the home feed.
  */
 export function toIndexEntryFromLead(lead: Lead): ProgramIndexEntry {
   return {
@@ -165,7 +129,6 @@ export function toIndexEntryFromLead(lead: Lead): ProgramIndexEntry {
     fundedLevels: [],
     applicantStages: [],
     nextDeadline: null,
-    deadlineVerified: false,
     fundingType: "unknown",
     fundingVerified: false,
     fundingScore: 0,
@@ -174,10 +137,8 @@ export function toIndexEntryFromLead(lead: Lead): ProgramIndexEntry {
     likelyEligibleFor: [],
     lastChecked: lead.lastChecked,
     sourceCount: 1,
-    trust: lead.trust,
     kind: "lead",
     lifecycle: "unknown",
-    trustLabel: "Unverified",
     sourceUrl: lead.sourceUrl,
   }
 }
@@ -218,12 +179,9 @@ export function filterIndex(
       if (!entry.likelyEligibleFor.includes(filters.currentLevel)) continue
     }
     if (filters.funding !== "all" && entry.fundingType !== FUNDING_FILTER[filters.funding]) continue
-    if (filters.trust && filters.trust !== "all") {
-      if (entry.trustLabel.toLowerCase() !== filters.trust) continue
-    }
     if (filters.deadlineWindow !== "all") {
       const n = Number(filters.deadlineWindow)
-      if (!(entry.deadlineVerified && entry.nextDeadline !== null)) continue
+      if (entry.nextDeadline === null) continue
       const deadline = entry.nextDeadline
       if (deadline < today) continue
       const end = addDays(today, n)
@@ -269,7 +227,7 @@ function groupRank(entry: ProgramIndexEntry): number {
 }
 
 /**
- * Sort within the fixed group order (active → unverified → closed). The chosen
+ * Sort within the fixed group order (active → unconfirmed → closed). The chosen
  * sort applies inside each group, so a client re-sort never mixes the groups.
  */
 export function sortGrouped(

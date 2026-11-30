@@ -1,7 +1,6 @@
 ---
 import Icon from './Icon.astro'
 import TrackerControls from './TrackerControls.astro'
-import VerificationBadge from './VerificationBadge.astro'
 import { applyReason, canApply } from '../lib/apply'
 import { formatDate } from '../lib/format'
 import type { Cycle } from '../lib/schema'
@@ -12,24 +11,20 @@ interface Props {
   programId: string
   officialUrl: string
   lastChecked: string
+  sourceCount: number
 }
 
-const { panelId, cycle, programId, officialUrl, lastChecked } = Astro.props
+const { panelId, cycle, programId, officialUrl, lastChecked, sourceCount } = Astro.props
 
 const closed = cycle.status === 'closed' || cycle.status === 'archived'
 const applicable = canApply(cycle)
 const reason = applicable ? '' : applyReason(cycle)
-const deadlineVerified =
-  cycle.dates.deadline !== null && cycle.verification.deadline === 'verified'
 
 const deadlineValue = closed
   ? 'Applications closed'
-  : deadlineVerified
-    ? formatDate(cycle.dates.deadline!)
-    : cycle.dates.deadline === null
-      ? 'Not listed'
-      : 'Not confirmed'
-const deadlineNote = !closed && !deadlineVerified ? 'Check official page' : null
+  : cycle.dates.deadline === null
+    ? 'Not listed'
+    : formatDate(cycle.dates.deadline)
 
 const tone = closed
   ? 'closed'
@@ -50,20 +45,12 @@ const tone = closed
   <div class="status-panel__deadline">
     <span class="status-panel__deadline-label">{closed ? 'Status' : 'Deadline'}</span>
     <span class="status-panel__deadline-value">
-      {deadlineVerified && !closed ? (
-        <time datetime={cycle.dates.deadline ?? undefined}>{deadlineValue}</time>
+      {!closed && cycle.dates.deadline !== null ? (
+        <time datetime={cycle.dates.deadline}>{deadlineValue}</time>
       ) : (
         deadlineValue
       )}
     </span>
-    {deadlineNote && <span class="status-panel__deadline-note">{deadlineNote}</span>}
-  </div>
-
-  <div class="status-panel__checks">
-    <VerificationBadge label="Deadline" status={cycle.verification.deadline} />
-    <VerificationBadge label="Apply link" status={cycle.verification.applyUrl} />
-    <VerificationBadge label="Funding" status={cycle.verification.funding} />
-    <VerificationBadge label="Eligibility" status={cycle.verification.eligibility} />
   </div>
 
   {/* The Apply button lives in the sticky bar, never here: one saturated
@@ -92,7 +79,7 @@ const tone = closed
       Last checked: <time datetime={lastChecked}>{formatDate(lastChecked)}</time>
     </span>
     <span>
-      {cycle.sources.length} official {cycle.sources.length === 1 ? 'source' : 'sources'}
+      {sourceCount} {sourceCount === 1 ? 'source' : 'sources'}
     </span>
   </p>
 </div>

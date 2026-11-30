@@ -13,17 +13,6 @@ const SOURCE_LEADS_DIR = path.join(
 const ROOT_LEADS_DIR = path.resolve(process.cwd(), "src/data/leads")
 const LEADS_DIR = existsSync(ROOT_LEADS_DIR) ? ROOT_LEADS_DIR : SOURCE_LEADS_DIR
 
-const BAND_LABELS: Record<Lead["trust"]["band"], string> = {
-  verified: "Verified",
-  provisional: "Provisional",
-  "third-party": "Reported elsewhere",
-  unverified: "Unconfirmed",
-}
-
-export function trustBandLabel(band: Lead["trust"]["band"]): string {
-  return BAND_LABELS[band]
-}
-
 export function loadLeadsFrom(dir: string): Lead[] {
   if (!existsSync(dir)) return []
   const leads: Lead[] = []

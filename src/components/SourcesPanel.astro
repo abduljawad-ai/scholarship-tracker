@@ -1,0 +1,160 @@
+---
+// One compact, tap-to-expand source panel per scholarship. There are no
+// per-fact URLs and no trust score: the reader sees every page the listing was
+// researched from, in one place.
+import Icon from './Icon.astro'
+import { formatDate } from '../lib/format'
+import type { ProgramSource } from '../lib/schema'
+
+interface Props {
+  sources: ProgramSource[]
+  checkedAt: string | null
+}
+
+const { sources, checkedAt } = Astro.props
+
+function hostOf(url: string): string {
+  try {
+    return new URL(url).hostname.replace(/^www\./, '')
+  } catch {
+    return url
+  }
+}
+---
+
+<details class="sources-panel">
+  <summary class="sources-panel__summary">
+    <span class="sources-panel__label">
+      <Icon name="source" size={15} />
+      Where this comes from ({sources.length})
+    </span>
+    <Icon name="chevron-right" size={16} class="sources-panel__chevron" />
+  </summary>
+
+  <ul class="sources-panel__list" role="list">
+    {sources.map((source) => {
+      const host = hostOf(source.url)
+      return (
+        <li class="sources-panel__item">
+          <a
+            class="sources-panel__link"
+            href={source.url}
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            <span class="sources-panel__title">{source.title ?? host}</span>
+            <span class="sources-panel__host">{host}</span>
+            <Icon name="external" size={14} class="sources-panel__external" />
+          </a>
+        </li>
+      )
+    })}
+  </ul>
+
+  {checkedAt !== null && (
+    <p class="sources-panel__meta">
+      Last checked <time datetime={checkedAt}>{formatDate(checkedAt)}</time>. Confirm anything
+      important on the official page before you apply.
+    </p>
+  )}
+</details>
+
+<style>
+  .sources-panel {
+    margin-block: var(--space-5);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+    background: var(--color-surface);
+  }
+
+  .sources-panel__summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    min-height: 44px;
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-medium);
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--color-text);
+    list-style: none;
+  }
+
+  .sources-panel__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .sources-panel__summary:hover {
+    color: var(--color-accent);
+  }
+
+  .sources-panel__label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .sources-panel__chevron {
+    flex: none;
+    transition: transform 150ms ease;
+  }
+
+  .sources-panel[open] .sources-panel__chevron {
+    transform: rotate(90deg);
+  }
+
+  .sources-panel__list {
+    display: grid;
+    gap: var(--space-2);
+    margin: 0;
+    padding: var(--space-2) var(--space-3) var(--space-3);
+    border-block-start: 1px solid var(--color-border);
+    list-style: none;
+  }
+
+  .sources-panel__link {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 2px var(--space-2);
+    min-height: 44px;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-small);
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .sources-panel__link:hover {
+    background: var(--color-surface-alt);
+  }
+
+  .sources-panel__title {
+    font-weight: 600;
+  }
+
+  .sources-panel__host {
+    grid-column: 1 / 2;
+    color: var(--color-text-muted);
+    font-size: var(--type-sm);
+  }
+
+  .sources-panel__external {
+    grid-row: 1 / span 2;
+    grid-column: 2 / 3;
+    color: var(--color-text-muted);
+  }
+
+  .sources-panel__meta {
+    margin: 0;
+    padding: 0 var(--space-4) var(--space-4);
+    color: var(--color-text-muted);
+    font-size: var(--type-sm);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sources-panel__chevron {
+      transition: none;
+    }
+  }
+</style>
