@@ -7,6 +7,7 @@ import { classifyFailure, type FailureClassification } from "./failure"
 import { defaultLimits } from "./limits"
 import {
   applyKeyFailure,
+  callsOn,
   coolKeyGroup,
   keyReady,
   recordProviderCall,
@@ -141,6 +142,7 @@ export class RateLimitScheduler {
       if (request.excludeKeys?.includes(key.label)) continue
       if (this.leased.has(key.label)) continue
       if (!keyReady(state, key.providerId, key.label, date, true)) continue
+      if (callsOn(state, todayInPakistan(date)) >= this.config.dailyCallLimit) continue
       seen.add(key.providerId)
     }
     return this.config.routing[request.task].filter(
@@ -172,6 +174,7 @@ export class RateLimitScheduler {
           if (request.excludeKeys?.includes(key.label)) continue
           if (this.leased.has(key.label)) continue
           if (!keyReady(state, key.providerId, key.label, at, true)) continue
+          if (callsOn(state, day) >= this.config.dailyCallLimit) continue
 
           const limits = this.limitsFor(key)
           const estimate = request.estimatedInputTokens + request.maxOutputTokens

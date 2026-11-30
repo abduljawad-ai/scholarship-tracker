@@ -6,6 +6,7 @@ import { parseArgs as nodeParseArgs } from "node:util"
 import { loadConfig } from "./config"
 import { renderSummary } from "./report"
 import { createRouter } from "./router"
+import { RateLimitScheduler } from "./scheduler"
 import { runPipeline } from "./run"
 import { createFileStore, createMemoryStore } from "./state"
 
@@ -63,7 +64,8 @@ export async function main(
 
   const baseStore = createFileStore(config.statePath)
   const store = options.dryRun ? createMemoryStore(baseStore.get()) : baseStore
-  const router = createRouter({ config, store })
+  const scheduler = new RateLimitScheduler({ config, store })
+  const router = createRouter({ config, store, scheduler })
 
   const result = await runPipeline({
     config,
