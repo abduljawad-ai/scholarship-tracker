@@ -21,6 +21,7 @@ import type {
   SearchState,
 } from "./types"
 import { keyFingerprint } from "./key-pool"
+import type { FailureClassification } from "./failure"
 
 export class StateError extends Error {
   constructor(message: string) {
@@ -563,6 +564,94 @@ export function syncKeyFingerprints(
   }
 
   return changed ? next : state
+}
+
+/**
+ * Record one classified key failure. A permanent auth failure retires the key;
+ * any failure with a cooldown cools just that key. The organization is stored
+ * on the key so a later quota error can cool its siblings.
+ */
+export function applyKeyFailure(
+  state: PipelineState,
+  providerId: ProviderId,
+  keyLabel: string,
+  failure: FailureClassification,
+  at: Date,
+  lastError: string,
+): PipelineState {
+  if (failure.kind === "auth-permanent") {
+    return setKeyDisabled(state, providerId, keyLabel, at.toISOString(), lastError)
+  }
+
+  const usage = providerUsage(state, providerId)
+  const existingKey = usage.keys?.[keyLabel] ?? {
+    callsByDay: {},
+    cooldownUntil: null,
+    lastError: null,
+  }
+  const cooldownUntil =
+    failure.cooldownMs === null
+      ? existingKey.cooldownUntil
+      : new Date(at.getTime() + failure.cooldownMs).toISOString()
+
+  return {
+    ...state,
+    providers: {
+      ...state.providers,
+      [providerId]: {
+        ...usage,
+        keys: {
+          ...usage.keys,
+          [keyLabel]: {
+            ...existingKey,
+            cooldownUntil,
+            lastFailureKind: failure.kind,
+            lastError,
+            ...(failure.orgId === null ? {} : { orgId: failure.orgId }),
+          },
+        },
+      },
+    },
+  }
+}
+
+/**
+ * A quota limit belongs to the organization, not the key. Cool every key that
+ * shares it so the router does not rotate straight into the same limit, but
+ * never disable a key for a limit that will reset.
+ */
+export function coolKeyGroup(
+  state: PipelineState,
+  providerId: ProviderId,
+  orgId: string,
+  until: string,
+  lastError: string,
+): PipelineState {
+  const usage = providerUsage(state, providerId)
+  if (!usage.keys) return state
+
+  let changed = false
+  const keys: Record<string, KeyUsage> = { ...usage.keys }
+  for (const [label, key] of Object.entries(usage.keys)) {
+    if (key.orgId !== orgId) continue
+    keys[label] = {
+      ...key,
+      cooldownUntil: until,
+      lastFailureKind: "quota",
+      lastError,
+    }
+    changed = true
+  }
+
+  if (!changed) return state
+
+  return {
+    ...state,
+    providers: {
+      ...state.providers,
+      [providerId]: { ...usage, keys },
+    },
+  }
 }
 
 export function keyReady(

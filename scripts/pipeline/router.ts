@@ -3,13 +3,15 @@
 // cools a provider down after a quota or auth failure. A paused run is the
 // normal outcome when every provider is exhausted, not a crash.
 import { todayInPakistan } from "../../src/lib/cycle-status"
-import { ProviderAuthError, ProviderQuotaError, type FetchLike } from "./http"
+import { classifyFailure } from "./failure"
+import type { FetchLike } from "./http"
 import { createProvider } from "./providers"
 import {
+  applyKeyFailure,
   callsOn,
+  coolKeyGroup,
   keyReady,
   recordProviderCall,
-  setKeyCooldown,
   setProviderCooldown,
   syncKeyFingerprints,
   type StateStore,
@@ -38,13 +40,12 @@ export interface RouterDeps {
   sleep?: (ms: number) => Promise<void>
 }
 
-const DEFAULT_QUOTA_COOLDOWN_MS = 15 * 60_000
-const AUTH_COOLDOWN_MS = 24 * 60 * 60_000
-// A per-minute token limit clears quickly. Wait it out in place instead of
-// cooling the provider down for fifteen minutes and pausing the whole run.
 const INLINE_RETRY_MAX_MS = 30_000
 const INLINE_RETRY_ATTEMPTS = 2
 
+function failureMessage(err: unknown): string {
+  return err instanceof Error ? err.message : String(err)
+}
 interface ProviderKeyInstance {
   label: string
   provider: Provider
@@ -144,28 +145,35 @@ export function createRouter(deps: RouterDeps): Router {
                 succeeded = true
               } catch (err) {
                 lastError = err instanceof Error ? err : new Error(String(err))
-                const wait = err instanceof ProviderQuotaError ? err.retryAfterMs : null
+                const failure = classifyFailure(err)
+                const until =
+                  failure.cooldownMs === null
+                    ? null
+                    : new Date(date.getTime() + failure.cooldownMs).toISOString()
 
                 if (
-                  wait !== null &&
-                  wait <= INLINE_RETRY_MAX_MS &&
+                  failure.retryAfterMs !== null &&
+                  failure.retryAfterMs <= INLINE_RETRY_MAX_MS &&
                   singleKeyRetries < INLINE_RETRY_ATTEMPTS
                 ) {
                   singleKeyRetries += 1
-                  await sleep(wait + 250)
-                  timeShift += wait + 250
+                  await sleep(failure.retryAfterMs + 250)
+                  timeShift += failure.retryAfterMs + 250
                   continue
                 }
 
-                if (err instanceof ProviderQuotaError) {
-                  const cooldownWait = wait ?? DEFAULT_QUOTA_COOLDOWN_MS
-                  const until = new Date(date.getTime() + cooldownWait).toISOString()
-                  store.set(setProviderCooldown(store.get(), id, until, err.message))
-                  store.set(setKeyCooldown(store.get(), id, keyInst.label, until, err.message))
-                } else if (err instanceof ProviderAuthError) {
-                  const until = new Date(date.getTime() + AUTH_COOLDOWN_MS).toISOString()
-                  store.set(setProviderCooldown(store.get(), id, until, err.message))
-                  store.set(setKeyCooldown(store.get(), id, keyInst.label, until, err.message))
+                store.set(
+                  applyKeyFailure(store.get(), id, keyInst.label, failure, date, failureMessage(err)),
+                )
+                // A single key is the whole provider, so its failure still
+                // pauses the provider. A pool never promotes one key.
+                if (until !== null) {
+                  store.set(setProviderCooldown(store.get(), id, until, failureMessage(err)))
+                }
+                if (failure.kind === "quota" && failure.orgId !== null && until !== null) {
+                  store.set(
+                    coolKeyGroup(store.get(), id, failure.orgId, until, failureMessage(err)),
+                  )
                 }
                 break
               }
@@ -224,27 +232,26 @@ export function createRouter(deps: RouterDeps): Router {
               }
             } catch (err) {
               lastError = err instanceof Error ? err : new Error(String(err))
+              const failure = classifyFailure(err)
+              const until =
+                failure.cooldownMs === null
+                  ? null
+                  : new Date(date.getTime() + failure.cooldownMs).toISOString()
 
-              if (err instanceof ProviderQuotaError) {
-                const wait = err.retryAfterMs ?? DEFAULT_QUOTA_COOLDOWN_MS
-                const until = new Date(date.getTime() + wait).toISOString()
-                store.set(
-                  setKeyCooldown(store.get(), id, keyInst.label, until, err.message),
-                )
-                if (earliestCooldownMs === null || wait < earliestCooldownMs) {
-                  earliestCooldownMs = wait
-                }
-                continue
+              // The failing key records its own cooldown and any organization
+              // id first, so group cooling includes it.
+              store.set(
+                applyKeyFailure(store.get(), id, keyInst.label, failure, date, failureMessage(err)),
+              )
+              if (failure.kind === "quota" && failure.orgId !== null && until !== null) {
+                store.set(coolKeyGroup(store.get(), id, failure.orgId, until, failureMessage(err)))
               }
-
-              if (err instanceof ProviderAuthError) {
-                const until = new Date(date.getTime() + AUTH_COOLDOWN_MS).toISOString()
-                store.set(
-                  setKeyCooldown(store.get(), id, keyInst.label, until, err.message),
-                )
-                continue
+              if (
+                failure.cooldownMs !== null &&
+                (earliestCooldownMs === null || failure.cooldownMs < earliestCooldownMs)
+              ) {
+                earliestCooldownMs = failure.cooldownMs
               }
-
               continue
             }
           }

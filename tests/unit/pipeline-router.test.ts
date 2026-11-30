@@ -276,7 +276,7 @@ test('multi-key failover: when one key hits 429, the next key takes over immedia
   expect(store.get().providers.groq?.keys?.['groq:2']?.callsByDay[DAY]).toBe(1)
 })
 
-test('multi-key failover: invalid auth on one key cools it for 24h and moves to next key', async () => {
+test('multi-key failover: invalid auth on one key disables it and moves to next key', async () => {
   const config = loadConfig(
     {
       GROQ_API_KEY_1: 'bad-key',
@@ -298,7 +298,8 @@ test('multi-key failover: invalid auth on one key cools it for 24h and moves to 
   const response = await router.complete(REQUEST)
 
   expect(response.keyLabel).toBe('groq:2')
-  expect(store.get().providers.groq?.keys?.['groq:1']?.cooldownUntil).toBe('2026-11-28T06:00:00.000Z')
+  expect(store.get().providers.groq?.keys?.['groq:1']?.disabledAt).toBe(NOW.toISOString())
+  expect(store.get().providers.groq?.keys?.['groq:1']?.cooldownUntil).toBeNull()
 })
 
 test('a stale provider cooldown does not block a ready key in a multi-key pool', async () => {
@@ -359,4 +360,126 @@ test('one bad key does not cool the whole pool after a transient generation fail
 
   expect(response.keyLabel).toBe('groq:2')
   expect(response.text).toBe('answer')
+})
+
+function withOrgIds(state: PipelineState): PipelineState {
+  const empty = { callsByDay: {}, cooldownUntil: null, lastError: null }
+  return {
+    ...state,
+    providers: {
+      ...state.providers,
+      groq: {
+        ...(state.providers.groq ?? empty),
+        keys: {
+          'groq:1': { ...empty, orgId: 'org_a' },
+          'groq:2': { ...empty, orgId: 'org_a' },
+          'groq:3': { ...empty, orgId: 'org_b' },
+        },
+      },
+    },
+  }
+}
+
+test('a quota error cools the whole organization but not another organization', async () => {
+  const config = loadConfig(
+    { GROQ_API_KEY_1: 'a', GROQ_API_KEY_2: 'b', GROQ_API_KEY_3: 'c' },
+    '/srv/app',
+  )
+  const base = createMemoryStore(withOrgIds(emptyState()))
+  let calls = 0
+  const fetchImpl = vi.fn<FetchLike>(async () => {
+    calls += 1
+    if (calls === 1) {
+      return jsonResponse(
+        {
+          error: {
+            message:
+              'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_a`. ' +
+              'Please try again in 60s.',
+          },
+        },
+        429,
+      )
+    }
+    return groqAnswer('from groq')
+  })
+  const router = createRouter({
+    config,
+    store: base,
+    fetchImpl,
+    now: () => NOW,
+    sleep: async () => {},
+  })
+
+  const response = await router.complete(REQUEST)
+  const keys = base.get().providers.groq!.keys!
+
+  expect(response.keyLabel).toBe('groq:3')
+  expect(keys['groq:1']!.cooldownUntil).toBe('2026-11-27T06:01:00.000Z')
+  expect(keys['groq:2']!.cooldownUntil).toBe('2026-11-27T06:01:00.000Z')
+  expect(keys['groq:3']!.cooldownUntil).toBeNull()
+})
+
+test('a suspended project disables only its key', async () => {
+  const config = loadConfig(
+    { GEMINI_API_KEY_1: 'one', GEMINI_API_KEY_2: 'two' },
+    '/srv/app',
+  )
+  const base = createMemoryStore(emptyState())
+  let calls = 0
+  const fetchImpl = vi.fn<FetchLike>(async () => {
+    calls += 1
+    if (calls === 1) {
+      return jsonResponse(
+        {
+          error: {
+            message: "Permission denied: Consumer 'projects/955054200288' has been suspended.",
+          },
+        },
+        403,
+      )
+    }
+    return geminiAnswer('from gemini')
+  })
+  const router = createRouter({
+    config,
+    store: base,
+    fetchImpl,
+    now: () => NOW,
+    sleep: async () => {},
+  })
+
+  const response = await router.complete({ ...REQUEST, task: 'verify' })
+  const keys = base.get().providers.gemini!.keys!
+
+  expect(response.keyLabel).toBe('gemini:2')
+  expect(keys['gemini:1']!.disabledAt).toBe(NOW.toISOString())
+  expect(keys['gemini:2']!.disabledAt ?? null).toBeNull()
+})
+
+test('a generic 403 cools a key for 24 hours without disabling it', async () => {
+  const config = loadConfig(
+    { GEMINI_API_KEY_1: 'one', GEMINI_API_KEY_2: 'two' },
+    '/srv/app',
+  )
+  const base = createMemoryStore(emptyState())
+  let calls = 0
+  const fetchImpl = vi.fn<FetchLike>(async () => {
+    calls += 1
+    if (calls === 1) return jsonResponse({ error: { message: 'Forbidden' } }, 403)
+    return geminiAnswer('from gemini')
+  })
+  const router = createRouter({
+    config,
+    store: base,
+    fetchImpl,
+    now: () => NOW,
+    sleep: async () => {},
+  })
+
+  await router.complete({ ...REQUEST, task: 'verify' })
+  const key = base.get().providers.gemini!.keys!['gemini:1']!
+
+  expect(key.cooldownUntil).toBe('2026-11-28T06:00:00.000Z')
+  expect(key.disabledAt ?? null).toBeNull()
 })
