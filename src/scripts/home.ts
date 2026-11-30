@@ -453,6 +453,13 @@ function init(): void {
   current?.addEventListener('change', () => {
     if (current.value === 'none') {
       state.currentLevel = 'none'
+      // Forgetting the stage must also forget it for the next visit, or the
+      // old level silently returns and traps the student again.
+      try {
+        localStorage.removeItem(STORAGE_KEY)
+      } catch {
+        // Storage can be blocked; the selection still applies for this visit.
+      }
       changed()
       return
     }
@@ -508,6 +515,11 @@ function init(): void {
       state.query = ''
       state.level = 'all'
       if (current) state.currentLevel = 'none'
+      try {
+        localStorage.removeItem(STORAGE_KEY)
+      } catch {
+        // Storage can be blocked; the reset still applies for this visit.
+      }
       state.country = 'all'
       state.funding = 'all'
       state.trust = 'all'

@@ -74,6 +74,21 @@ test('current stage defaults to None and does not empty the list', async ({ page
   expect(count).toMatch(/Showing \d+ of \d+/)
 })
 
+test('choosing None forgets the saved stage for the next visit', async ({ page }) => {
+  await page.goto('/')
+  const current = page.locator('[data-filter="current"]')
+  await current.selectOption('bachelor')
+  await page.reload()
+  // A chosen stage is remembered, but it still must not filter the list.
+  await expect(current).toHaveValue('bachelor')
+  await expect(page.locator('#level-select')).toHaveValue('all')
+
+  await current.selectOption('none')
+  await page.reload()
+  await expect(current).toHaveValue('none')
+  await expect(page.locator('#level-select')).toHaveValue('all')
+})
+
 test('home groups cards active → unknown → closed', async ({ page }) => {
   await page.goto('/')
   const order = await page.$$eval('[data-lifecycle]', (els) =>
