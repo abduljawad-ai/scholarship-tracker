@@ -41,6 +41,55 @@ export function quoteAppearsIn(quote: string, sourceText: string): boolean {
   return normalizeText(sourceText).includes(needle)
 }
 
+/**
+ * The verifier only needs the evidence, not the first forty thousand
+ * characters of a long page. Keep a window around each quote and concatenate
+ * the windows, falling back to the page head when nothing is found. The
+ * verifier still checks every quote against the full snapshot.
+ */
+export function buildVerifierExcerpt(
+  text: string,
+  quotes: string[],
+  maxChars = 40_000,
+  contextChars = 2_000,
+): string {
+  if (text.length <= maxChars) return text
+
+  const haystack = foldAscii(text).toLowerCase()
+  const intervals: Array<[number, number]> = []
+
+  for (const quote of quotes) {
+    const needle = foldAscii(quote).toLowerCase()
+    if (!needle) continue
+    const at = haystack.indexOf(needle)
+    if (at === -1) continue
+    intervals.push([
+      Math.max(0, at - contextChars),
+      Math.min(text.length, at + needle.length + contextChars),
+    ])
+  }
+
+  if (intervals.length === 0) return text.slice(0, maxChars)
+
+  intervals.sort((a, b) => a[0] - b[0])
+  const merged: Array<[number, number]> = []
+  for (const [start, end] of intervals) {
+    const last = merged[merged.length - 1]
+    if (last && start <= last[1]) last[1] = Math.max(last[1], end)
+    else merged.push([start, end])
+  }
+
+  let excerpt = ""
+  for (const [start, end] of merged) {
+    if (excerpt.length >= maxChars) break
+    const remaining = maxChars - excerpt.length
+    const slice = text.slice(start, end)
+    excerpt += slice.length <= remaining ? slice : slice.slice(0, remaining)
+  }
+
+  return excerpt
+}
+
 /** Canonical URL for equality checks: lowercase host, no fragment, no trailing slash. */
 export function normalizeUrl(value: string): string {
   try {

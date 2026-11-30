@@ -5,7 +5,7 @@ import { z } from "zod"
 import { isPlausibleDeadline, quoteSupportsDate } from "./dates"
 import type { FetchLike } from "./http"
 import { loadPrompt, renderPrompt } from "./prompts"
-import { quoteAppearsIn } from "./text"
+import { buildVerifierExcerpt, quoteAppearsIn } from "./text"
 import { checkApplyUrl, isAllowedApplyUrl } from "./urls"
 import type { AiRequest, EvidenceFact, PageSnapshot, ProviderId, Router } from "./types"
 
@@ -44,8 +44,6 @@ const DATE_FIELDS = new Set(["opens", "deadline", "resultsDate", "studyStart"])
 const VERIFY_SYSTEM =
   "You verify one extracted fact against one official page. Return JSON only. Never use outside knowledge."
 
-const PAGE_LIMIT = 40_000
-
 export function buildVerifyRequest(
   fact: VerifiableFact,
   snapshot: PageSnapshot,
@@ -57,7 +55,7 @@ export function buildVerifyRequest(
     value: fact.value,
     quote: fact.quote,
     sourceUrl: fact.sourceUrl,
-    pageText: snapshot.text.slice(0, PAGE_LIMIT),
+    pageText: buildVerifierExcerpt(snapshot.text, [fact.quote]),
   })
 
   return { task: "verify", system: VERIFY_SYSTEM, user, temperature: 0, maxOutputTokens: 1024 }
