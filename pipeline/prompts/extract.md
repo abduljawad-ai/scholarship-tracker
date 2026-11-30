@@ -27,10 +27,9 @@ Do not use outside knowledge. Never guess or infer a value.
   paraphrase, shorten, join separate list items, or use an ellipsis (`...`).
 - `sourceUrl` is the page URL exactly as given below.
 - Do not invent eligibility, funding, or provider names. This task extracts
-  cycles, dates, the apply link, and guide items only.
-- The top-level object has exactly three keys: `pageKind`, `cycles`, `guide`.
-  Put `evidence` inside each cycle. Never add `sourceUrl`, `evidence`, or any
-  other key at the top level.
+  cycles, dates, the apply link, guide items, and any extra body facts the page
+  states.
+- The top-level object has exactly these keys: `pageKind`, `cycles`, `guide`, and optionally `details`. Put `evidence` inside each cycle. Never add `sourceUrl`, `evidence`, or any other key at the top level.
 - Return no markdown fences, no commentary, and no extra keys.
 
 ## JSON shape
@@ -86,11 +85,14 @@ certificates, timings, special eligibility — return them as `details`: an
 ordered array of blocks. Each block has a `type`:
 
 - `{"type":"heading","heading":"..."}` — a section heading.
-- `{"type":"paragraph","heading":"...","text":"...","sourceUrl":"..."}` — prose.
-- `{"type":"bullets","heading":"...","items":["...","..."],"sourceUrl":"..."}` — a list.
+- `{"type":"paragraph","heading":"...","text":"...","quote":"...","sourceUrl":"..."}` — prose.
+- `{"type":"bullets","heading":"...","items":["...","..."],"quote":"...","sourceUrl":"..."}` — a list.
   Add `"ordered":true` for numbered steps, such as how to apply.
-- `{"type":"key-values","heading":"...","rows":[["Key","Value"]],"sourceUrl":"..."}` — pairs.
-- `{"type":"table","heading":"...","columns":["A","B"],"rows":[["x","y"]],"sourceUrl":"..."}` — a table.
+- `{"type":"key-values","heading":"...","rows":[["Key","Value"]],"quote":"...","sourceUrl":"..."}` — pairs.
+- `{"type":"table","heading":"...","columns":["A","B"],"rows":[["x","y"]],"quote":"...","sourceUrl":"..."}` — a table.
 
 Rules: copy `text`/`items`/`rows` values from the page (do not invent). Put the
-page URL in `sourceUrl`. Omit `details` entirely if the page has no extra facts.
+page URL in `sourceUrl`. Every paragraph, list, key-value block, and table needs
+`quote`: one sentence copied character for character from the page that states
+what the block says. A block whose `quote` is not on the page is thrown away. A
+`heading` needs no quote. Omit `details` entirely if the page has no extra facts.

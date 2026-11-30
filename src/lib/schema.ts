@@ -56,16 +56,16 @@ const DetailSourceUrl = z.string().regex(HTTPS_URL_RE, "expected https URL").opt
 export const DetailBlockSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("heading"), heading: z.string().min(1) }).strict(),
   z
-    .object({ type: z.literal("paragraph"), heading: z.string().optional(), text: z.string().min(1), sourceUrl: DetailSourceUrl })
+    .object({ type: z.literal("paragraph"), heading: z.string().optional(), text: z.string().min(1), quote: z.string().min(1).optional(), sourceUrl: DetailSourceUrl })
     .strict(),
   z
-    .object({ type: z.literal("bullets"), heading: z.string().optional(), items: z.array(z.string().min(1)).min(1), ordered: z.boolean().optional(), sourceUrl: DetailSourceUrl })
+    .object({ type: z.literal("bullets"), heading: z.string().optional(), items: z.array(z.string().min(1)).min(1), ordered: z.boolean().optional(), quote: z.string().min(1).optional(), sourceUrl: DetailSourceUrl })
     .strict(),
   z
-    .object({ type: z.literal("key-values"), heading: z.string().optional(), rows: z.array(z.tuple([z.string().min(1), z.string().min(1)])).min(1), sourceUrl: DetailSourceUrl })
+    .object({ type: z.literal("key-values"), heading: z.string().optional(), rows: z.array(z.tuple([z.string().min(1), z.string().min(1)])).min(1), quote: z.string().min(1).optional(), sourceUrl: DetailSourceUrl })
     .strict(),
   z
-    .object({ type: z.literal("table"), heading: z.string().optional(), columns: z.array(z.string().min(1)).min(1), rows: z.array(z.array(z.string())), sourceUrl: DetailSourceUrl })
+    .object({ type: z.literal("table"), heading: z.string().optional(), columns: z.array(z.string().min(1)).min(1), rows: z.array(z.array(z.string())), quote: z.string().min(1).optional(), sourceUrl: DetailSourceUrl })
     .strict(),
 ])
 

@@ -251,11 +251,36 @@ export function mergeExtractions(base: Extraction, addition: Extraction): Extrac
     }
   }
 
+  const seenDetails = new Set<string>()
+  const details = [...(base.details ?? []), ...(addition.details ?? [])].filter(
+    (block) => {
+      const key = JSON.stringify(block)
+      if (seenDetails.has(key)) return false
+      seenDetails.add(key)
+      return true
+    },
+  )
+
   return {
     pageKind,
     cycles: mergedCycles,
     guide,
+    ...(details.length > 0 ? { details } : {}),
   }
+}
+
+/**
+ * Body blocks are shown as "reported on the official page", so each one must
+ * quote a sentence that is actually there. A heading is a label, not a fact.
+ */
+export function gateDetailQuotes(extraction: Extraction, pageText: string): Extraction {
+  if (!extraction.details || extraction.details.length === 0) return extraction
+  const kept = extraction.details.filter((block) => {
+    if (block.type === "heading") return true
+    return typeof block.quote === "string" && quoteAppearsIn(block.quote, pageText)
+  })
+  if (kept.length === extraction.details.length) return extraction
+  return { ...extraction, details: kept.length > 0 ? kept : undefined }
 }
 
 export interface ExtractOptions {
@@ -280,7 +305,15 @@ export async function extractScholarship(options: ExtractOptions): Promise<Extra
   const chunks = splitTextIntoChunks(snapshot.text, chunkSize)
 
   if (chunks.length <= 1) {
-    return completeExtraction(router, buildExtractRequest(source, snapshot, promptsDir), promptsDir)
+    const result = await completeExtraction(
+      router,
+      buildExtractRequest(source, snapshot, promptsDir),
+      promptsDir,
+    )
+    return {
+      ...result,
+      extraction: gateDetailQuotes(result.extraction, snapshot.text),
+    }
   }
 
   let currentExtraction: Extraction | null = null
@@ -310,7 +343,7 @@ export async function extractScholarship(options: ExtractOptions): Promise<Extra
   }
 
   return {
-    extraction: currentExtraction!,
+    extraction: gateDetailQuotes(currentExtraction!, snapshot.text),
     providerId: lastProviderId,
     providerIds: [...usedProviders],
     keyLabel: lastKeyLabel,

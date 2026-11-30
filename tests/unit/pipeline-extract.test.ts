@@ -496,3 +496,65 @@ test('details that are not an array do not kill the extraction', () => {
   const parsed = parseExtraction(JSON.stringify(raw))
   expect(parsed.details).toBeUndefined()
 })
+
+test('a body block survives only when its quote is on the page', async () => {
+  const details = [
+    { type: 'heading', heading: 'What is covered' },
+    {
+      type: 'paragraph',
+      heading: 'Stipend',
+      text: 'A monthly stipend of GBP 1,000 is paid.',
+      quote: 'A monthly stipend of GBP 1,000 is paid.',
+      sourceUrl: PAGE_URL,
+    },
+    {
+      type: 'bullets',
+      heading: 'Documents',
+      items: ['Two reference letters'],
+      quote: 'You will need two reference letters and a statement of purpose.',
+      sourceUrl: PAGE_URL,
+    },
+    {
+      type: 'key-values',
+      heading: 'Seats',
+      rows: [['Seats', '12']],
+      quote: 'There are 12 seats each year.',
+      sourceUrl: PAGE_URL,
+    },
+  ]
+  const router = {
+    available: () => ['groq' as const],
+    complete: async () => ({
+      providerId: 'groq' as const,
+      model: 'test-model',
+      text: JSON.stringify({ ...validExtraction(), details }),
+    }),
+  }
+
+  const { extraction } = await extractScholarship({
+    source: SOURCE,
+    snapshot: SNAPSHOT,
+    promptsDir: PROMPTS_DIR,
+    router,
+  })
+
+  expect(extraction.details).toEqual([details[0], details[2]])
+})
+
+test('mergeExtractions keeps body blocks from both sides without duplicates', () => {
+  const paragraph = {
+    type: 'paragraph' as const,
+    text: 'A monthly stipend is paid.',
+    quote: 'You will need two reference letters',
+    sourceUrl: PAGE_URL,
+  }
+  const merged = mergeExtractions(
+    { ...validExtraction(), details: [paragraph] },
+    {
+      ...validExtraction(),
+      details: [paragraph, { type: 'heading' as const, heading: 'Extra' }],
+    },
+  )
+
+  expect(merged.details).toEqual([paragraph, { type: 'heading', heading: 'Extra' }])
+})
