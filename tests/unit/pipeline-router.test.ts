@@ -111,6 +111,8 @@ test('all providers cooling down throws ProvidersExhaustedError', async () => {
 
 test('a successful call increments the day count and persists once', async () => {
   const { router, persist, getState } = fixture()
+  expect(persist).toHaveBeenCalledTimes(1) // the constructor records key identities
+  persist.mockClear()
 
   await router.complete(REQUEST)
 

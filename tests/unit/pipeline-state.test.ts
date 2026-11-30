@@ -2,6 +2,7 @@ import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { expect, test } from 'vitest'
+import { keyFingerprint } from '../../scripts/pipeline/key-pool'
 import {
   callsOn,
   emptyState,
@@ -12,10 +13,23 @@ import {
   recordProviderCall,
   saveState,
   setKeyCooldown,
+  setKeyDisabled,
   setProviderCooldown,
   startOrResumeRun,
+  syncKeyFingerprints,
   updateItem,
 } from '../../scripts/pipeline/state'
+import type { ProviderSettings } from '../../scripts/pipeline/types'
+
+const DAY = '2026-11-27'
+
+function groqSettings(secret: string): ProviderSettings {
+  return {
+    apiKey: secret,
+    model: 'test-model',
+    keys: [{ label: 'groq:1', apiKey: secret }],
+  }
+}
 
 function stateFile(content?: unknown): string {
   const dir = mkdtempSync(path.join(tmpdir(), 'state-'))
@@ -170,4 +184,61 @@ test('legacy state without keys parses cleanly and round-trips', () => {
   expect(loaded.providers.groq.callsByDay['2026-11-28']).toBe(5)
   expect(loaded.providers.groq.keys).toBeUndefined()
   expect(providerReady(loaded, 'groq', new Date())).toBe(true)
+})
+
+test('a changed secret clears the key cooldown but keeps its call history', () => {
+  let state = emptyState()
+  state = recordProviderCall(state, 'groq', DAY, 'groq:1')
+  state = syncKeyFingerprints(state, { groq: groqSettings('old-secret') })
+  state = setKeyCooldown(state, 'groq', 'groq:1', '2026-11-28T00:00:00.000Z', 'old key')
+
+  state = syncKeyFingerprints(state, { groq: groqSettings('new-secret') })
+
+  const key = state.providers.groq!.keys!['groq:1']!
+  expect(key.callsByDay[DAY]).toBe(1)
+  expect(key.cooldownUntil).toBeNull()
+  expect(key.lastError).toBeNull()
+  expect(key.fingerprint).toBe(keyFingerprint('new-secret'))
+})
+
+test('the first fingerprint is recorded without clearing an existing cooldown', () => {
+  let state = emptyState()
+  state = recordProviderCall(state, 'groq', DAY, 'groq:1')
+  state = setKeyCooldown(state, 'groq', 'groq:1', '2026-11-28T00:00:00.000Z', 'quota')
+
+  state = syncKeyFingerprints(state, { groq: groqSettings('old-secret') })
+
+  const key = state.providers.groq!.keys!['groq:1']!
+  expect(key.cooldownUntil).toBe('2026-11-28T00:00:00.000Z')
+  expect(key.fingerprint).toBe(keyFingerprint('old-secret'))
+})
+
+test('a disabled key is not ready until its secret changes', () => {
+  let state = emptyState()
+  state = syncKeyFingerprints(state, {
+    gemini: {
+      apiKey: 'old-secret',
+      model: 'test-model',
+      keys: [{ label: 'gemini:3', apiKey: 'old-secret' }],
+    },
+  })
+  state = setKeyDisabled(
+    state,
+    'gemini',
+    'gemini:3',
+    '2026-11-27T06:00:00.000Z',
+    'project suspended',
+  )
+
+  expect(keyReady(state, 'gemini', 'gemini:3', new Date('2027-01-01T00:00:00.000Z'))).toBe(false)
+  expect(providerReady(state, 'gemini', new Date('2027-01-01T00:00:00.000Z'))).toBe(false)
+
+  state = syncKeyFingerprints(state, {
+    gemini: {
+      apiKey: 'replacement',
+      model: 'test-model',
+      keys: [{ label: 'gemini:3', apiKey: 'replacement' }],
+    },
+  })
+  expect(keyReady(state, 'gemini', 'gemini:3', new Date('2027-01-01T00:00:00.000Z'))).toBe(true)
 })

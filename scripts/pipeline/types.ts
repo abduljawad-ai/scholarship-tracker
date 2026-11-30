@@ -235,10 +235,16 @@ export interface SourceHealth {
   nextEligibleAt: string | null
 }
 
+export type KeyFailureKind = 'quota' | 'auth-transient' | 'auth-permanent' | 'request' | 'network'
+
 export interface KeyUsage {
   callsByDay: Record<string, number>
   cooldownUntil: string | null
   lastError: string | null
+  fingerprint?: string | null
+  orgId?: string | null
+  disabledAt?: string | null
+  lastFailureKind?: KeyFailureKind | null
 }
 
 export interface ProviderUsage {

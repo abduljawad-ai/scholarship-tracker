@@ -2,7 +2,13 @@
 // delimited list, numbered variables, or a legacy single key; keeping the
 // labelling rules in one place stops the three copies from drifting.
 
+import { createHash } from "node:crypto"
 import type { ProviderKeyConfig } from "./types"
+
+/** A stable, non-reversible identity for a key. Never store the key itself. */
+export function keyFingerprint(apiKey: string): string {
+  return createHash("sha256").update(apiKey).digest("hex").slice(0, 16)
+}
 
 export interface KeyPoolOptions {
   /** Delimited list variable, e.g. `GEMINI_API_KEYS`. */

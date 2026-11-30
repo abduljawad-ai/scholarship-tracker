@@ -11,6 +11,7 @@ import {
   recordProviderCall,
   setKeyCooldown,
   setProviderCooldown,
+  syncKeyFingerprints,
   type StateStore,
 } from "./state"
 import type {
@@ -60,6 +61,12 @@ export function createRouter(deps: RouterDeps): Router {
 
   const keyPools: Partial<Record<ProviderId, ProviderKeyInstance[]>> = {}
   const rotationIndex: Partial<Record<ProviderId, number>> = {}
+
+  // Record key identities once per router so a rotated secret starts healthy.
+  // A dry run uses a memory store, so this never touches the real state file.
+  const current = store.get()
+  const synced = syncKeyFingerprints(current, config.providers)
+  if (synced !== current) store.set(synced)
 
   for (const id of Object.keys(config.providers) as ProviderId[]) {
     const settings = config.providers[id]

@@ -9,15 +9,18 @@ import { z } from "zod"
 import type {
   DiscoveryState,
   ItemCheckpoint,
+  KeyFailureKind,
   KeyUsage,
   PipelineState,
   ProviderId,
+  ProviderSettings,
   ProviderUsage,
   SearchProviderId,
   SearchProviderUsage,
   SearchResult,
   SearchState,
 } from "./types"
+import { keyFingerprint } from "./key-pool"
 
 export class StateError extends Error {
   constructor(message: string) {
@@ -76,6 +79,14 @@ const KeyUsageSchema = z
     callsByDay: z.record(z.string(), z.number().int().min(0)),
     cooldownUntil: z.string().nullable(),
     lastError: z.string().nullable(),
+    // Optional so state written before key health tracking still loads.
+    fingerprint: z.string().nullable().optional(),
+    orgId: z.string().nullable().optional(),
+    disabledAt: z.string().nullable().optional(),
+    lastFailureKind: z
+      .enum(["quota", "auth-transient", "auth-permanent", "request", "network"])
+      .nullable()
+      .optional(),
   })
   .strict()
 
@@ -441,6 +452,119 @@ export function setKeyCooldown(
   }
 }
 
+/** Permanently retire one key until its secret changes. */
+export function setKeyDisabled(
+  state: PipelineState,
+  providerId: ProviderId,
+  keyLabel: string,
+  at: string,
+  lastError: string,
+): PipelineState {
+  const usage = providerUsage(state, providerId)
+  const existingKey = usage.keys?.[keyLabel] ?? {
+    callsByDay: {},
+    cooldownUntil: null,
+    lastError: null,
+  }
+
+  return {
+    ...state,
+    providers: {
+      ...state.providers,
+      [providerId]: {
+        ...usage,
+        keys: {
+          ...usage.keys,
+          [keyLabel]: {
+            ...existingKey,
+            disabledAt: at,
+            cooldownUntil: null,
+            lastFailureKind: "auth-permanent" as KeyFailureKind,
+            lastError,
+          },
+        },
+      },
+    },
+  }
+}
+
+/**
+ * Record the identity of every configured key. A changed secret is a new key
+ * for health purposes, so its cooldown and disable state reset, but its call
+ * history stays: rotating a key must not silently reopen today's budget.
+ */
+export function syncKeyFingerprints(
+  state: PipelineState,
+  providers: Partial<Record<ProviderId, ProviderSettings>>,
+): PipelineState {
+  let next = state
+  let changed = false
+
+  for (const id of Object.keys(providers) as ProviderId[]) {
+    const settings = providers[id]
+    if (!settings) continue
+
+    const configured =
+      settings.keys && settings.keys.length > 0
+        ? settings.keys
+        : [{ label: `${id}:1`, apiKey: settings.apiKey }]
+
+    const usage = providerUsage(next, id)
+    let keys = usage.keys ?? {}
+    let providerChanged = false
+
+    for (const key of configured) {
+      const fingerprint = keyFingerprint(key.apiKey)
+      const existing = keys[key.label]
+
+      if (!existing) {
+        keys = {
+          ...keys,
+          [key.label]: {
+            callsByDay: {},
+            cooldownUntil: null,
+            lastError: null,
+            fingerprint,
+          },
+        }
+        providerChanged = true
+        continue
+      }
+
+      if (existing.fingerprint === fingerprint) continue
+
+      const firstSeen = existing.fingerprint === null || existing.fingerprint === undefined
+      keys = {
+        ...keys,
+        [key.label]: firstSeen
+          ? { ...existing, fingerprint }
+          : {
+              ...existing,
+              fingerprint,
+              cooldownUntil: null,
+              disabledAt: null,
+              lastError: null,
+              lastFailureKind: null,
+            },
+      }
+      providerChanged = true
+    }
+
+    if (providerChanged) {
+      next = {
+        ...next,
+        providers: {
+          ...next.providers,
+          [id]: { ...usage, keys },
+        },
+      }
+      changed = true
+    }
+  }
+
+  return changed ? next : state
+}
+
 export function keyReady(
   state: PipelineState,
   providerId: ProviderId,
@@ -451,6 +575,9 @@ export function keyReady(
   ignoreProviderCooldown = false,
 ): boolean {
   const keyUsage = state.providers[providerId]?.keys?.[keyLabel]
+  // A dead project or deleted service account stays disabled until the key
+  // itself changes; a cooldown can never expire it back into service.
+  if (keyUsage?.disabledAt) return false
   if (keyUsage && keyUsage.cooldownUntil !== null) {
     const untilMs = Date.parse(keyUsage.cooldownUntil)
     if (!Number.isNaN(untilMs) && untilMs > now.getTime()) {
@@ -480,10 +607,9 @@ export function providerReady(
   if (!usage) return true
 
   if (usage.keys && Object.keys(usage.keys).length > 0) {
-    const hasReadyKey = Object.keys(usage.keys).some((label) =>
-      keyReady(state, providerId, label, now),
-    )
-    if (hasReadyKey) return true
+    // A pool is ready only when at least one of its keys is ready. Falling
+    // through to the provider cooldown would keep a fully disabled pool open.
+    return Object.keys(usage.keys).some((label) => keyReady(state, providerId, label, now))
   }
 
   const until = usage.cooldownUntil
