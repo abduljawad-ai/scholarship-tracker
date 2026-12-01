@@ -258,10 +258,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 188
+        "2026-12-01": 194
       },
       "tokensByDay": {
-        "2026-12-01": 316699
+        "2026-12-01": 332619
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -309,10 +309,10 @@
         "gemini:2": {
           "callsByDay": {
             "2026-11-29": 1,
-            "2026-12-01": 57
+            "2026-12-01": 59
           },
           "tokensByDay": {
-            "2026-12-01": 94317
+            "2026-12-01": 98570
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -334,10 +334,10 @@
         },
         "gemini:8": {
           "callsByDay": {
-            "2026-12-01": 71
+            "2026-12-01": 75
           },
           "tokensByDay": {
-            "2026-12-01": 126083
+            "2026-12-01": 137750
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -16179,7 +16179,7 @@
     "european-education-and-culture-executive-agency-eacea": {
       "seedId": "erasmus-mundus-catalogue",
       "programId": "european-education-and-culture-executive-agency-eacea",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -16193,7 +16193,7 @@
         "cycles[0].label",
         "funding.type"
       ],
-      "attempts": 5,
+      "attempts": 6,
       "notes": "The Erasmus Mundus Joint Masters (EMJM) is a fully-funded scholarship scheme for international students, including Pakistanis. I have analyzed the 'InterMaths' programme as a representative example. It provides tuition waivers, insurance, and contributions to travel/installation costs. The 2025 application deadline was March 5, 2025.",
       "sources": [
         "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
@@ -16210,7 +16210,7 @@
       "inputTokens": 30554,
       "outputTokens": 4627,
       "lastError": null,
-      "updatedAt": "2026-12-01T10:45:11.635Z"
+      "updatedAt": "2026-12-01T17:27:35.781Z"
     },
     "swedish-institute-si-government-of-sweden": {
       "seedId": "swedish-institute-scholarships-global-professionals",
@@ -16249,7 +16249,7 @@
     "tempus-public-foundation-ministry-of-foreign-affairs-and-tra": {
       "seedId": "stipendium-hungaricum-programme",
       "programId": "tempus-public-foundation-ministry-of-foreign-affairs-and-tra",
-      "status": "researching",
+      "status": "verifying",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -16264,7 +16264,7 @@
         "cycles[0].apply.url"
       ],
       "attempts": 6,
-      "notes": "The Stipendium Hungaricum Scholarship Programme is a government-funded scholarship for international students, including Pakistanis. The official application portal is https://apply.stipendiumhungaricum.hu/. The current cycle deadline is 2026-01-15.",
+      "notes": "The Stipendium Hungaricum Scholarship Programme is a government-funded scholarship for international students, including Pakistanis. The official application page provides a timeline for the 2026 cycle, with a submission deadline of 2026-01-15. The application portal is the online system of the Tempus Public Foundation.",
       "sources": [
         "https://stipendiumhungaricum.hu/apply/"
       ],
@@ -16275,11 +16275,11 @@
         "https://apply.stipendiumhungaricum.hu/": "0faa0dfaf5a9bd83dfa59de74ae97308334cee452ba5828d6770a8c8bc4ba557"
       },
       "lastResearchedAt": "2026-12-01T10:45:11.635Z",
-      "turns": 14,
-      "fetches": 7,
+      "turns": 16,
+      "fetches": 8,
       "searches": 3,
-      "inputTokens": 41458,
-      "outputTokens": 8978,
+      "inputTokens": 46591,
+      "outputTokens": 10350,
       "lastError": null,
       "updatedAt": "2026-12-01T17:27:35.781Z"
     },
@@ -16940,32 +16940,31 @@
         "fields",
         "eligibility.ageMax",
         "eligibility.nationalities",
-        "eligibility.other",
         "funding.type",
-        "funding.currency",
         "funding.otherBenefits",
         "cycles[0].dates.opens",
         "cycles[0].dates.deadline",
         "cycles[0].dates.resultsDate",
         "cycles[0].label",
-        "applicantStages"
+        "applicantStages",
+        "eligibility.other"
       ],
-      "attempts": 5,
-      "notes": "The France Excellence Eiffel Scholarship is a government-funded program for international students at Master's and PhD levels. It is open to Pakistani students. Applications are submitted by French higher education institutions, not directly by students. The 2027 campaign deadline is January 6, 2027.",
+      "attempts": 6,
+      "notes": "The France Excellence Eiffel Scholarship is a government-funded program for international students at Master's and PhD levels. It is open to Pakistani students. The application process is handled by French higher education institutions, not directly by the students. The 2027 campaign is currently open, with a deadline of January 6, 2027.",
       "sources": [
         "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program"
       ],
       "sourceHashes": {
-        "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program": "14b8f27fedf56ef3b768577d9ce492207d2c1c282e3b795cd1072895f9f33f66"
+        "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program": "6f9b48da1131f718f4250b38cc20341ca6cf0544a4c2492f45fac33d78fea2af"
       },
-      "lastResearchedAt": "2026-12-01T10:45:11.635Z",
-      "turns": 14,
-      "fetches": 5,
+      "lastResearchedAt": "2026-12-01T17:27:35.781Z",
+      "turns": 16,
+      "fetches": 6,
       "searches": 5,
-      "inputTokens": 35532,
-      "outputTokens": 7461,
+      "inputTokens": 40330,
+      "outputTokens": 9256,
       "lastError": null,
-      "updatedAt": "2026-12-01T10:45:11.635Z"
+      "updatedAt": "2026-12-01T17:27:35.781Z"
     },
     "ned-university-of-engineering-technology-neduet-karachi": {
       "seedId": "neduet-scholarships",

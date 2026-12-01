@@ -1,8 +1,8 @@
 {
   "programId": "ministry-for-europe-and-foreign-affairs-campus-france",
   "seedId": "france-excellence-eiffel-scholarship",
-  "researchedAt": "2026-12-01T10:45:11.635Z",
-  "notes": "The France Excellence Eiffel Scholarship is a government-funded program for international students at Master's and PhD levels. It is open to Pakistani students. Applications are submitted by French higher education institutions, not directly by students. The 2027 campaign deadline is January 6, 2027.",
+  "researchedAt": "2026-12-01T17:27:35.781Z",
+  "notes": "The France Excellence Eiffel Scholarship is a government-funded program for international students at Master's and PhD levels. It is open to Pakistani students. The application process is handled by French higher education institutions, not directly by the students. The 2027 campaign is currently open, with a deadline of January 6, 2027.",
   "sources": [
     {
       "url": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
@@ -41,38 +41,49 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'master' as an applicant stage for a PhD scholarship, but the applicant must hold a master's degree to apply for a PhD, not be currently in a master's program."
+        "problem": "The draft lists 'master' as an applicant stage for a program that funds master's degrees, which is redundant/incorrect; applicants for a master's degree should be at the bachelor's level."
+      },
+      {
+        "field": "eligibility.other",
+        "problem": "The draft states applicants must be up to 29 years old at master's level, but the provided page excerpt does not contain this specific age information."
+      },
+      {
+        "field": "cycles[0].status",
+        "problem": "The status 'open' is an assumption; the page excerpt does not confirm the current status of the 2027-2028 cycle."
       }
     ],
     "fixes": {
       "applicantStages": [
         "bachelor"
-      ]
+      ],
+      "eligibility.other": [
+        "Applications must be submitted by French higher education institutions."
+      ],
+      "cycles[0].status": null
     },
     "passedFields": [
       "fundedLevels",
       "fields",
       "eligibility.ageMax",
       "eligibility.nationalities",
-      "eligibility.other",
       "funding.type",
-      "funding.currency",
       "funding.otherBenefits",
       "cycles[0].dates.opens",
       "cycles[0].dates.deadline",
       "cycles[0].dates.resultsDate",
       "cycles[0].label",
-      "applicantStages"
+      "applicantStages",
+      "eligibility.other"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key"
   },
   "usage": {
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 4861,
+    "inputTokens": 4798,
     "outputTokens": 1795
   }
 }
