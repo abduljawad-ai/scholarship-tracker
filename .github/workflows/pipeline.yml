@@ -63,9 +63,12 @@ jobs:
         env:
           PIPELINE_PROFILE: boost
           PIPELINE_PUSH: '1'
-          # The scheduler enforces each provider's real quota. This is only the
+          # The scheduler enforces each provider's real RPM/RPD/TPM/TPD. This is only the
           # operator's own ceiling, so it must not bind before the vendors do.
           PIPELINE_DAILY_CALL_LIMIT: '2000'
+          # Gemini's free RPD is per project; 1000 lets the 3 working keys carry research
+          # overflow instead of capping at the 250 self-imposed default and stalling the run.
+          GEMINI_RPD: '1000'
           PIPELINE_RUN_BUDGET_MS: '2100000'
           PIPELINE_CONCURRENCY: '4'
           PIPELINE_SEED_SCOPE: ${{ inputs.seed_scope || 'all' }}
