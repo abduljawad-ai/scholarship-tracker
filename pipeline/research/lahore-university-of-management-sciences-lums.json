@@ -1,45 +1,49 @@
 {
   "programId": "lahore-university-of-management-sciences-lums",
-  "seedId": "lums-national-outreach-programme",
+  "seedId": "lums-financial-aid-program",
   "researchedAt": "2026-12-01T07:35:37.946Z",
-  "notes": "The LUMS National Outreach Programme (NOP) is a fully funded scholarship for undergraduate studies at LUMS. The official page provides the application timeline for the 2027-28 cycle, including the opening date, application deadline, and financial aid deadline.",
+  "notes": "LUMS offers need-based financial aid for undergraduate and graduate students. The application is integrated into the main admission portal. Financial aid is awarded for one academic year and requires annual reapplication. Specific deadlines are not listed on the FAQ page, but the portal is accessible after submitting the admission application and fee.",
   "sources": [
     {
-      "url": "https://nop.lums.edu.pk/",
+      "url": "https://lums.edu.pk/financial-aid",
       "title": null,
       "parentUrl": null,
       "class": "edu"
-    }
-  ],
-  "support": [
-    {
-      "field": "cycles[0].dates.opens",
-      "value": "2026-11-15",
-      "sourceUrl": "https://nop.lums.edu.pk/",
-      "quote": "Nov. 15th, 2026\nNOP Online Application Opens"
     },
     {
-      "field": "cycles[0].dates.deadline",
-      "value": "2027-02-23",
-      "sourceUrl": "https://nop.lums.edu.pk/",
-      "quote": "Feb. 23rd, 2027\nDeadline to Submit NOP Online Application"
-    },
-    {
-      "field": "cycles[0].apply.url",
-      "value": "https://nop.lums.edu.pk/",
-      "sourceUrl": "https://nop.lums.edu.pk/",
-      "quote": "Website: https://nop.lums.edu.pk"
+      "url": "https://financial-aid.lums.edu.pk/financial-aid-faqs",
+      "title": null,
+      "parentUrl": "https://lums.edu.pk/financial-aid",
+      "class": "edu"
     }
   ],
+  "support": [],
   "sectionSources": {
     "cycles": [
-      "https://nop.lums.edu.pk/"
+      "https://financial-aid.lums.edu.pk/financial-aid-faqs"
     ]
   },
   "verifier": {
-    "ok": true,
-    "problems": [],
-    "fixes": {},
+    "ok": false,
+    "problems": [
+      {
+        "field": "funding.otherBenefits",
+        "problem": "The provided excerpts do not list 'Semester Registration Fees' or 'Lab charges' as specific benefits."
+      },
+      {
+        "field": "guide.documents",
+        "problem": "The provided excerpts do not list 'Income Affidavit', 'Income Tax Returns', 'Statement of Assets and Liabilities', or 'Bank account dormancy letter' as required documents."
+      },
+      {
+        "field": "guide.tips",
+        "problem": "The provided excerpts do not mention that aid is awarded for one academic year or the specific timeline for decision announcements."
+      }
+    ],
+    "fixes": {
+      "funding.otherBenefits": null,
+      "guide.documents": null,
+      "guide.tips": null
+    },
     "passedFields": [
       "fundedLevels",
       "applicantStages",
@@ -47,21 +51,20 @@
       "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
+      "cycles[0].label",
       "funding.otherBenefits",
-      "cycles[0].dates.opens",
-      "cycles[0].dates.deadline",
-      "cycles[0].apply.url",
-      "cycles[0].label"
+      "guide.documents",
+      "guide.tips"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key"
   },
   "usage": {
-    "turns": 2,
-    "fetches": 1,
-    "searches": 0,
-    "inputTokens": 4093,
-    "outputTokens": 1217
+    "turns": 4,
+    "fetches": 2,
+    "searches": 1,
+    "inputTokens": 8030,
+    "outputTokens": 1617
   }
 }
