@@ -258,10 +258,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 266
+        "2026-12-01": 267
       },
       "tokensByDay": {
-        "2026-12-01": 449770
+        "2026-12-01": 451820
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -334,10 +334,10 @@
         },
         "gemini:8": {
           "callsByDay": {
-            "2026-12-01": 102
+            "2026-12-01": 103
           },
           "tokensByDay": {
-            "2026-12-01": 174672
+            "2026-12-01": 176722
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -16101,9 +16101,22 @@
     "banting-postdoctoral-fellowships-canada": {
       "seedId": "banting-postdoctoral-fellowships-canada",
       "programId": "banting-postdoctoral-fellowships-canada",
-      "status": "verifying",
-      "verification": "failed",
-      "passedFields": [],
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fundedLevels",
+        "fields",
+        "eligibility.minDegree",
+        "eligibility.nationalities",
+        "eligibility.other",
+        "funding.type",
+        "funding.currency",
+        "funding.otherBenefits",
+        "cycles[0].label",
+        "applicantStages",
+        "cycles[0].dates.deadline",
+        "cycles[0].dates.resultsDate"
+      ],
       "attempts": 6,
       "notes": "The Banting Postdoctoral Fellowships program is a government-funded initiative for postdoctoral researchers. It offers $70,000 per year for 2 years. The 2024 cycle deadline was September 17, 2024. The program is open to international applicants, including those from Pakistan. I have sufficient information to draft the entry.",
       "sources": [
@@ -16115,7 +16128,7 @@
         "https://banting.fellowships-bourses.gc.ca/en/home-accueil.html": "99b80eabecc5be4b0e3bd02eee13a872bf3510febebf613bf8c4a2e190cb8ef4",
         "https://nserc-crsng.canada.ca/en/funding-opportunity/canada-postdoctoral-research-award-program": "0f8161d35825532de7f4d87b909f4e4eb65a20b0d917b4ee1ee8ee020ffd41c0"
       },
-      "lastResearchedAt": null,
+      "lastResearchedAt": "2026-12-01T17:27:35.781Z",
       "turns": 22,
       "fetches": 4,
       "searches": 6,

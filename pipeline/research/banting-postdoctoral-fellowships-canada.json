@@ -1,0 +1,74 @@
+{
+  "programId": "banting-postdoctoral-fellowships-canada",
+  "seedId": "banting-postdoctoral-fellowships-canada",
+  "researchedAt": "2026-12-01T17:27:35.781Z",
+  "notes": "The Banting Postdoctoral Fellowships program is a government-funded initiative for postdoctoral researchers. It offers $70,000 per year for 2 years. The 2024 cycle deadline was September 17, 2024. The program is open to international applicants, including those from Pakistan. I have sufficient information to draft the entry.",
+  "sources": [
+    {
+      "url": "https://banting.fellowships-bourses.gc.ca/en/home-accueil.html",
+      "title": null,
+      "parentUrl": null,
+      "class": "official-provider"
+    },
+    {
+      "url": "https://banting.fellowships-bourses.gc.ca/en/app-dem_overview-apercu.html",
+      "title": null,
+      "parentUrl": "https://banting.fellowships-bourses.gc.ca/en/home-accueil.html",
+      "class": "official-provider"
+    }
+  ],
+  "support": [],
+  "sectionSources": {
+    "cycles": [
+      "https://banting.fellowships-bourses.gc.ca/en/app-dem_overview-apercu.html"
+    ]
+  },
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "applicantStages",
+        "problem": "The applicant must be a postdoctoral researcher, not a PhD student. The current stage should be 'phd' (as they must hold a PhD) but the funded level is 'postdoc' (which is not in the allowed list, so it should be mapped to the highest available level or corrected)."
+      },
+      {
+        "field": "cycles[0].dates.deadline",
+        "problem": "The deadline is explicitly stated as 2024-09-17 in the source."
+      },
+      {
+        "field": "cycles[0].dates.resultsDate",
+        "problem": "The source provides an anticipated notification date of mid-February 2025."
+      }
+    ],
+    "fixes": {
+      "applicantStages": [
+        "phd"
+      ],
+      "cycles[0].dates.deadline": "2024-09-17",
+      "cycles[0].dates.resultsDate": "2025-02-15"
+    },
+    "passedFields": [
+      "fundedLevels",
+      "fields",
+      "eligibility.minDegree",
+      "eligibility.nationalities",
+      "eligibility.other",
+      "funding.type",
+      "funding.currency",
+      "funding.otherBenefits",
+      "cycles[0].label",
+      "applicantStages",
+      "cycles[0].dates.deadline",
+      "cycles[0].dates.resultsDate"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:8",
+    "warning": "same-provider-key"
+  },
+  "usage": {
+    "turns": 11,
+    "fetches": 1,
+    "searches": 1,
+    "inputTokens": 17585,
+    "outputTokens": 2897
+  }
+}
