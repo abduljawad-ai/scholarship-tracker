@@ -1,8 +1,8 @@
 {
   "programId": "habib-university-karachi",
   "seedId": "habib-university-scholarships-aid",
-  "researchedAt": "2026-12-01T07:35:37.946Z",
-  "notes": "Habib University offers various merit and need-based scholarships for undergraduate students, including the YOHSIN Scholarship (100%), Habib Excellence Scholarship (60-80%), Habib Merit Scholarship (up to 50%), HUTOPS (100%), and HUEOPS (up to 80%). Eligibility is based on academic grades, entrance exams, interviews, and meta-curricular scores. Scholarships are renewable based on CGPA maintenance.",
+  "researchedAt": "2026-12-01T09:36:19.559Z",
+  "notes": "Habib University offers various undergraduate scholarships (YOHSIN, Excellence, Merit, HUTOPS, HUEOPS) for Pakistani students. The scholarships are awarded at the time of admission based on merit and need. No specific deadline is mentioned on the official page.",
   "sources": [
     {
       "url": "https://habib.edu.pk/admissions/student-finance/",
@@ -21,49 +21,44 @@
     "ok": false,
     "problems": [
       {
-        "field": "eligibility.other",
-        "problem": "The provided excerpt does not contain information regarding specific eligibility criteria such as CGPA maintenance or the specific components of the admission score (entrance exam, interview, etc.)."
+        "field": "applicantStages",
+        "problem": "The draft lists 'intermediate' as the applicant stage, but the provided text does not specify the required educational background for applicants."
+      },
+      {
+        "field": "funding.type",
+        "problem": "The text describes the program as offering 'scholarships and financial aid' based on merit and need, but does not explicitly define it as 'partial' or 'full'."
       },
       {
         "field": "funding.otherBenefits",
-        "problem": "The provided excerpt does not mention coverage for laboratory or studio fees."
+        "problem": "The draft claims coverage ranging from 20% to 100%, but this specific range is not mentioned in the provided text."
       },
       {
-        "field": "guide.steps",
-        "problem": "The provided excerpt does not outline the application steps for scholarships."
-      },
-      {
-        "field": "guide.tips",
-        "problem": "The provided excerpt does not state that scholarships are awarded at the time of admission only."
+        "field": "eligibility.other",
+        "problem": "The requirement to maintain a CGPA for renewal is not mentioned in the provided text."
       }
     ],
     "fixes": {
-      "eligibility.other": null,
-      "funding.otherBenefits": null,
-      "guide.steps": null,
-      "guide.tips": null
+      "applicantStages": null,
+      "funding.type": null,
+      "funding.otherBenefits": [],
+      "eligibility.other": []
     },
     "passedFields": [
       "fundedLevels",
-      "applicantStages",
       "fields",
       "eligibility.nationalities",
-      "funding.type",
       "cycles[0].label",
-      "eligibility.other",
-      "funding.otherBenefits",
-      "guide.steps",
-      "guide.tips"
+      "funding.type"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:1",
     "warning": "same-provider-key"
   },
   "usage": {
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 4071,
-    "outputTokens": 1266
+    "inputTokens": 4481,
+    "outputTokens": 1254
   }
 }
