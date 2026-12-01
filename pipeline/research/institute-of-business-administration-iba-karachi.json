@@ -1,0 +1,64 @@
+{
+  "programId": "institute-of-business-administration-iba-karachi",
+  "seedId": "iba-karachi-financial-assistance",
+  "researchedAt": "2026-12-01T07:35:37.946Z",
+  "notes": "IBA Karachi offers need-based financial assistance, Qarz-e-Hasna, and fee installments. The 2027-28 cycle dates are available on the official website for various programs and rounds. I have sufficient information to draft the scholarship entry.",
+  "sources": [
+    {
+      "url": "https://www.iba.edu.pk/financialassistance/",
+      "title": null,
+      "parentUrl": null,
+      "class": "edu"
+    },
+    {
+      "url": "https://www.iba.edu.pk/financialassistance/important-dates.php",
+      "title": null,
+      "parentUrl": "https://www.iba.edu.pk/financialassistance/",
+      "class": "edu"
+    }
+  ],
+  "support": [],
+  "sectionSources": {
+    "cycles": [
+      "https://www.iba.edu.pk/financialassistance/important-dates.php"
+    ]
+  },
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "cycles[0].label",
+        "problem": "The label 2027-2028 is inconsistent with the source which specifies 'Important Dates 2027-28' but lists admission rounds for the 2027 academic year."
+      },
+      {
+        "field": "cycles[0].dates.deadline",
+        "problem": "The deadline is null, but the source provides specific admission deadlines for 2027."
+      }
+    ],
+    "fixes": {
+      "cycles[0].label": "2027",
+      "cycles[0].dates.deadline": "2027-03-01"
+    },
+    "passedFields": [
+      "fundedLevels",
+      "applicantStages",
+      "fields",
+      "eligibility.nationalities",
+      "eligibility.other",
+      "funding.type",
+      "funding.otherBenefits",
+      "cycles[0].label",
+      "cycles[0].dates.deadline"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:2",
+    "warning": "same-provider-key"
+  },
+  "usage": {
+    "turns": 7,
+    "fetches": 4,
+    "searches": 2,
+    "inputTokens": 17126,
+    "outputTokens": 2817
+  }
+}

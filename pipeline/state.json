@@ -119,10 +119,10 @@
       "callsByDay": {
         "2026-11-28": 9,
         "2026-11-29": 91,
-        "2026-12-01": 82
+        "2026-12-01": 85
       },
       "tokensByDay": {
-        "2026-12-01": 122241
+        "2026-12-01": 126986
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -185,38 +185,38 @@
           "callsByDay": {
             "2026-11-28": 1,
             "2026-11-29": 12,
-            "2026-12-01": 7
+            "2026-12-01": 8
           },
           "cooldownUntil": "2026-11-29T11:30:23.485Z",
           "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzmvk4rve6rv6zskt8w5830q` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 3258, Requested 6782. Please try again in 15.3s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
           "fingerprint": "89896ae0d45f11f3",
           "tokensByDay": {
-            "2026-12-01": 9903
+            "2026-12-01": 11426
           }
         },
         "groq:6": {
           "callsByDay": {
             "2026-11-28": 1,
             "2026-11-29": 9,
-            "2026-12-01": 7
+            "2026-12-01": 8
           },
           "cooldownUntil": "2026-11-29T11:42:15.863Z",
           "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m0exe380ebgvx271presdf44` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 3733, Requested 4337. Please try again in 525ms. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
           "fingerprint": "aab2ab5759636a8c",
           "tokensByDay": {
-            "2026-12-01": 10570
+            "2026-12-01": 11945
           }
         },
         "groq:7": {
           "callsByDay": {
             "2026-11-29": 8,
-            "2026-12-01": 7
+            "2026-12-01": 8
           },
           "cooldownUntil": "2026-11-29T11:42:22.863Z",
           "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
           "fingerprint": "79e544a4a997457e",
           "tokensByDay": {
-            "2026-12-01": 11986
+            "2026-12-01": 13833
           }
         },
         "groq:8": {
@@ -236,10 +236,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 195
+        "2026-12-01": 205
       },
       "tokensByDay": {
-        "2026-12-01": 336272
+        "2026-12-01": 356918
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -287,10 +287,10 @@
         "gemini:2": {
           "callsByDay": {
             "2026-11-29": 1,
-            "2026-12-01": 17
+            "2026-12-01": 22
           },
           "tokensByDay": {
-            "2026-12-01": 28520
+            "2026-12-01": 43451
           },
           "cooldownUntil": "2026-12-01T07:59:59.620Z",
           "lastError": "lease failed",
@@ -299,10 +299,10 @@
         },
         "gemini:1": {
           "callsByDay": {
-            "2026-12-01": 26
+            "2026-12-01": 31
           },
           "tokensByDay": {
-            "2026-12-01": 44621
+            "2026-12-01": 50336
           },
           "cooldownUntil": "2026-12-01T07:59:59.421Z",
           "lastError": "lease failed",
@@ -5417,25 +5417,6 @@
       "lastError": "no passed fields",
       "updatedAt": "2026-12-01T07:35:37.946Z"
     },
-    "iba-karachi-financial-assistance": {
-      "seedId": "iba-karachi-financial-assistance",
-      "programId": null,
-      "status": "researching",
-      "verification": null,
-      "passedFields": [],
-      "attempts": 2,
-      "notes": null,
-      "sources": [],
-      "sourceHashes": {},
-      "lastResearchedAt": null,
-      "turns": 0,
-      "fetches": 0,
-      "searches": 0,
-      "inputTokens": 0,
-      "outputTokens": 0,
-      "lastError": null,
-      "updatedAt": "2026-12-01T07:35:37.946Z"
-    },
     "neduet-scholarships": {
       "seedId": "neduet-scholarships",
       "programId": null,
@@ -6108,20 +6089,22 @@
     "peef-master-level-scholarships": {
       "seedId": "peef-master-level-scholarships",
       "programId": null,
-      "status": "researching",
+      "status": "paused",
       "verification": null,
       "passedFields": [],
       "attempts": 1,
-      "notes": null,
-      "sources": [],
+      "notes": "PEEF is a government-funded scholarship for students in Punjab, Pakistan. It covers various levels including Matric, Intermediate, Graduate, and PhD. Applications are processed through partner institutions, and there is no unified deadline. I have sufficient information to conclude that a specific deadline cannot be provided as it varies by institution.",
+      "sources": [
+        "https://www.peef.org.pk/peef-scholarships"
+      ],
       "sourceHashes": {},
       "lastResearchedAt": null,
-      "turns": 0,
+      "turns": 11,
       "fetches": 0,
       "searches": 0,
-      "inputTokens": 0,
-      "outputTokens": 0,
-      "lastError": null,
+      "inputTokens": 13865,
+      "outputTokens": 5606,
+      "lastError": "budget",
       "updatedAt": "2026-12-01T07:35:37.946Z"
     },
     "peef-chief-minister-merit-scholarship": {
@@ -6291,6 +6274,60 @@
       "searches": 0,
       "inputTokens": 4245,
       "outputTokens": 1545,
+      "lastError": null,
+      "updatedAt": "2026-12-01T07:35:37.946Z"
+    },
+    "usefp-hubert-humphrey-fellowship": {
+      "seedId": "usefp-hubert-humphrey-fellowship",
+      "programId": null,
+      "status": "researching",
+      "verification": null,
+      "passedFields": [],
+      "attempts": 1,
+      "notes": null,
+      "sources": [],
+      "sourceHashes": {},
+      "lastResearchedAt": null,
+      "turns": 0,
+      "fetches": 0,
+      "searches": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "lastError": null,
+      "updatedAt": "2026-12-01T07:35:37.946Z"
+    },
+    "institute-of-business-administration-iba-karachi": {
+      "seedId": "iba-karachi-financial-assistance",
+      "programId": "institute-of-business-administration-iba-karachi",
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fundedLevels",
+        "applicantStages",
+        "fields",
+        "eligibility.nationalities",
+        "eligibility.other",
+        "funding.type",
+        "funding.otherBenefits",
+        "cycles[0].label",
+        "cycles[0].dates.deadline"
+      ],
+      "attempts": 2,
+      "notes": "IBA Karachi offers need-based financial assistance, Qarz-e-Hasna, and fee installments. The 2027-28 cycle dates are available on the official website for various programs and rounds. I have sufficient information to draft the scholarship entry.",
+      "sources": [
+        "https://www.iba.edu.pk/financialassistance/",
+        "https://www.iba.edu.pk/financialassistance/important-dates.php"
+      ],
+      "sourceHashes": {
+        "https://www.iba.edu.pk/financialassistance/": "23e6221b8deeef72dcd8209488be9d11a79c26bf9a2521833dd851492918f50f",
+        "https://www.iba.edu.pk/financialassistance/important-dates.php": "4226dcb9b9039a233487bf631dd17f29df2238699e4a3da2cb75b8f1792ae1e5"
+      },
+      "lastResearchedAt": "2026-12-01T07:35:37.946Z",
+      "turns": 7,
+      "fetches": 4,
+      "searches": 2,
+      "inputTokens": 17126,
+      "outputTokens": 2817,
       "lastError": null,
       "updatedAt": "2026-12-01T07:35:37.946Z"
     }
