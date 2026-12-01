@@ -1,0 +1,65 @@
+{
+  "programId": "poland-nawa-banach-scholarship",
+  "seedId": "poland-nawa-banach-scholarship",
+  "researchedAt": "2026-12-01T17:27:35.781Z",
+  "notes": "The Stefan Banach Scholarship Programme is a fully funded program for Master's studies in Poland. Pakistan is an eligible country. The program is currently closed for the 2024/2025 cycle, and no new deadline or application link for the next cycle is currently provided on the official NAWA page.",
+  "sources": [
+    {
+      "url": "https://nawa.gov.pl/en/students/foreign-students/the-banach-scholarship-programme",
+      "title": null,
+      "parentUrl": null,
+      "class": "gov"
+    }
+  ],
+  "support": [],
+  "sectionSources": {
+    "cycles": [
+      "https://nawa.gov.pl/en/students/foreign-students/the-banach-scholarship-programme"
+    ]
+  },
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "eligibility.nationalities",
+        "problem": "The provided source page does not list eligible countries or confirm Pakistan is eligible."
+      },
+      {
+        "field": "fields",
+        "problem": "The provided source page does not list specific eligible fields of study."
+      },
+      {
+        "field": "eligibility.other",
+        "problem": "The provided source page does not contain the specific eligibility criteria regarding degree completion dates."
+      },
+      {
+        "field": "funding.otherBenefits",
+        "problem": "The provided source page does not confirm the specific benefits like tuition exemption or monthly stipends."
+      }
+    ],
+    "fixes": {
+      "eligibility.nationalities": null,
+      "fields": null,
+      "eligibility.other": null,
+      "funding.otherBenefits": null
+    },
+    "passedFields": [
+      "fundedLevels",
+      "applicantStages",
+      "eligibility.minDegree",
+      "funding.type",
+      "funding.currency",
+      "cycles[0].label"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:2",
+    "warning": "same-provider-key"
+  },
+  "usage": {
+    "turns": 2,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 5163,
+    "outputTokens": 1233
+  }
+}
