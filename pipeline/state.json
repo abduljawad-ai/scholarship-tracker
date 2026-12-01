@@ -119,10 +119,10 @@
       "callsByDay": {
         "2026-11-28": 9,
         "2026-11-29": 91,
-        "2026-12-01": 280
+        "2026-12-01": 281
       },
       "tokensByDay": {
-        "2026-12-01": 487079
+        "2026-12-01": 488638
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -203,10 +203,10 @@
           "callsByDay": {
             "2026-11-28": 1,
             "2026-11-29": 9,
-            "2026-12-01": 33
+            "2026-12-01": 34
           },
           "tokensByDay": {
-            "2026-12-01": 61735
+            "2026-12-01": 63294
           },
           "cooldownUntil": "2026-11-29T11:42:15.863Z",
           "lastError": "lease failed",
@@ -244,10 +244,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 416
+        "2026-12-01": 418
       },
       "tokensByDay": {
-        "2026-12-01": 737210
+        "2026-12-01": 743168
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -320,10 +320,10 @@
         },
         "gemini:8": {
           "callsByDay": {
-            "2026-12-01": 218
+            "2026-12-01": 220
           },
           "tokensByDay": {
-            "2026-12-01": 386027
+            "2026-12-01": 391985
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -8612,27 +8612,6 @@
       "lastError": null,
       "updatedAt": "2026-12-01T09:00:34.141Z"
     },
-    "romanian-government-scholarships": {
-      "seedId": "romanian-government-scholarships",
-      "programId": null,
-      "status": "researching",
-      "verification": null,
-      "passedFields": [],
-      "attempts": 2,
-      "notes": null,
-      "sources": [
-        "https://scholarships.studyinromania.gov.ro/"
-      ],
-      "sourceHashes": {},
-      "lastResearchedAt": null,
-      "turns": 0,
-      "fetches": 0,
-      "searches": 0,
-      "inputTokens": 0,
-      "outputTokens": 0,
-      "lastError": null,
-      "updatedAt": "2026-12-01T09:00:34.141Z"
-    },
     "gates-cambridge-scholarship": {
       "seedId": "gates-cambridge-scholarship",
       "programId": null,
@@ -8701,10 +8680,10 @@
     "isdb-scholarship-programmes": {
       "seedId": "isdb-scholarship-programmes",
       "programId": null,
-      "status": "paused",
+      "status": "researching",
       "verification": null,
       "passedFields": [],
-      "attempts": 1,
+      "attempts": 2,
       "notes": null,
       "sources": [
         "https://www.isdb.org/scholarships"
@@ -8716,8 +8695,8 @@
       "searches": 0,
       "inputTokens": 0,
       "outputTokens": 0,
-      "lastError": "no-capacity",
-      "updatedAt": "2026-12-01T07:35:37.946Z"
+      "lastError": null,
+      "updatedAt": "2026-12-01T09:00:34.141Z"
     },
     "schwarzman-scholars-program": {
       "seedId": "schwarzman-scholars-program",
@@ -9608,6 +9587,42 @@
       "searches": 0,
       "inputTokens": 3895,
       "outputTokens": 1597,
+      "lastError": null,
+      "updatedAt": "2026-12-01T09:00:34.141Z"
+    },
+    "ministry-of-foreign-affairs-mae-romania": {
+      "seedId": "romanian-government-scholarships",
+      "programId": "ministry-of-foreign-affairs-mae-romania",
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fundedLevels",
+        "applicantStages",
+        "fields",
+        "eligibility.nationalities",
+        "eligibility.other",
+        "funding.type",
+        "cycles[0].dates.deadline",
+        "cycles[0].dates.resultsDate",
+        "cycles[0].label",
+        "cycles[0].status"
+      ],
+      "attempts": 2,
+      "notes": "The Ministry of Foreign Affairs (MAE) Romania scholarship for 2026-2027 is open to non-EU citizens, including Pakistanis. It covers Bachelor, Master, and PhD levels. Medicine, Dental Medicine, and Pharmacy are excluded. The deadline is 31 March 2026. Application is via the dedicated portal.",
+      "sources": [
+        "https://scholarships.studyinromania.gov.ro/",
+        "https://studyinromania.gov.ro/mfa_2026-2027"
+      ],
+      "sourceHashes": {
+        "https://scholarships.studyinromania.gov.ro/": "bcd9227df32e47e8563e7247aff8f95041d16f48fa3f213716df04d3ce92b885",
+        "https://studyinromania.gov.ro/mfa_2026-2027": "73b3e129607275e25b74a39a781ae18f672e359308f43fe52233ec108f5c1aed"
+      },
+      "lastResearchedAt": "2026-12-01T09:00:34.141Z",
+      "turns": 5,
+      "fetches": 3,
+      "searches": 1,
+      "inputTokens": 9088,
+      "outputTokens": 2128,
       "lastError": null,
       "updatedAt": "2026-12-01T09:00:34.141Z"
     }
