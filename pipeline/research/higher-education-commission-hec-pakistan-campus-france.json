@@ -1,0 +1,49 @@
+{
+  "programId": "higher-education-commission-hec-pakistan-campus-france",
+  "seedId": "hec-pak-france-peridot-research-program",
+  "researchedAt": "2026-12-01T07:35:37.946Z",
+  "notes": "The PERIDOT program is a bilateral research collaboration between Pakistan and France, managed by HEC and Campus France. It is a research grant program for faculty and researchers, not a degree-seeking scholarship for students. The official page confirms it is a research proposal call, not a student scholarship.",
+  "sources": [
+    {
+      "url": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/PERIDOT.aspx",
+      "title": null,
+      "parentUrl": null,
+      "class": "gov"
+    }
+  ],
+  "support": [],
+  "sectionSources": {
+    "cycles": [
+      "https://www.hec.gov.pk/english/HECAnnouncements/Pages/PERIDOT.aspx"
+    ]
+  },
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "sources[0].lastVerified",
+        "problem": "The date 2026-12-01 is in the future and cannot be a valid verification date."
+      }
+    ],
+    "fixes": {
+      "sources[0].lastVerified": null
+    },
+    "passedFields": [
+      "fields",
+      "eligibility.nationalities",
+      "eligibility.other",
+      "cycles[0].label",
+      "sources[0].lastVerified"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:8",
+    "warning": "same-provider-key"
+  },
+  "usage": {
+    "turns": 2,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 2662,
+    "outputTokens": 1140
+  }
+}

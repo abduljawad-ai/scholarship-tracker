@@ -236,10 +236,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 114
+        "2026-12-01": 117
       },
       "tokensByDay": {
-        "2026-12-01": 208474
+        "2026-12-01": 213209
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -312,10 +312,10 @@
         },
         "gemini:8": {
           "callsByDay": {
-            "2026-12-01": 88
+            "2026-12-01": 91
           },
           "tokensByDay": {
-            "2026-12-01": 162043
+            "2026-12-01": 166778
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -5410,6 +5410,35 @@
       "searches": 0,
       "inputTokens": 3378,
       "outputTokens": 1418,
+      "lastError": null,
+      "updatedAt": "2026-12-01T07:35:37.946Z"
+    },
+    "higher-education-commission-hec-pakistan-campus-france": {
+      "seedId": "hec-pak-france-peridot-research-program",
+      "programId": "higher-education-commission-hec-pakistan-campus-france",
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fields",
+        "eligibility.nationalities",
+        "eligibility.other",
+        "cycles[0].label",
+        "sources[0].lastVerified"
+      ],
+      "attempts": 1,
+      "notes": "The PERIDOT program is a bilateral research collaboration between Pakistan and France, managed by HEC and Campus France. It is a research grant program for faculty and researchers, not a degree-seeking scholarship for students. The official page confirms it is a research proposal call, not a student scholarship.",
+      "sources": [
+        "https://www.hec.gov.pk/english/HECAnnouncements/Pages/PERIDOT.aspx"
+      ],
+      "sourceHashes": {
+        "https://www.hec.gov.pk/english/HECAnnouncements/Pages/PERIDOT.aspx": "a38698b179061d263f12a65af167f306f7499a2c6a1e765baa84b62add299ab3"
+      },
+      "lastResearchedAt": "2026-12-01T07:35:37.946Z",
+      "turns": 2,
+      "fetches": 1,
+      "searches": 0,
+      "inputTokens": 2662,
+      "outputTokens": 1140,
       "lastError": null,
       "updatedAt": "2026-12-01T07:35:37.946Z"
     }
