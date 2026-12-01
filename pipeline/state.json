@@ -258,10 +258,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 320
+        "2026-12-01": 326
       },
       "tokensByDay": {
-        "2026-12-01": 528945
+        "2026-12-01": 539787
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -321,10 +321,10 @@
         },
         "gemini:1": {
           "callsByDay": {
-            "2026-12-01": 108
+            "2026-12-01": 111
           },
           "tokensByDay": {
-            "2026-12-01": 173908
+            "2026-12-01": 180240
           },
           "cooldownUntil": "2026-12-01T17:52:00.006Z",
           "lastError": "lease failed",
@@ -334,10 +334,10 @@
         },
         "gemini:8": {
           "callsByDay": {
-            "2026-12-01": 123
+            "2026-12-01": 126
           },
           "tokensByDay": {
-            "2026-12-01": 208321
+            "2026-12-01": 212831
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -16554,24 +16554,34 @@
     "unsw-international-scholarships": {
       "seedId": "unsw-international-scholarships",
       "programId": "unsw-international-scholarships",
-      "status": "researching",
-      "verification": null,
-      "passedFields": [],
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fundedLevels",
+        "eligibility.nationalities",
+        "eligibility.other",
+        "funding.type",
+        "funding.otherBenefits",
+        "cycles[0].label",
+        "applicantStages",
+        "funding.tuitionCovered"
+      ],
       "attempts": 6,
-      "notes": "The UNSW scholarship pages reviewed contain no specific details about eligibility, funding, deadlines, or application procedures for Pakistani students or any other group. Consequently, the draft includes only the known provider information and leaves all scholarship-specific fields empty or null.",
+      "notes": "I have identified the 'International Student Award' at UNSW, which provides a 20% tuition fee contribution for international students starting in 2026 or 2027. The award requires a personal statement and is open to undergraduate and postgraduate coursework students. I have sufficient information to draft the scholarship entry.",
       "sources": [
-        "https://www.scholarships.unsw.edu.au/"
+        "https://www.scholarships.unsw.edu.au/",
+        "https://www.scholarships.unsw.edu.au/international-student-award"
       ],
       "sourceHashes": {
         "https://www.scholarships.unsw.edu.au/international-student-award": "666c4edcc198b67943b32bd21892a8d29d428de2a3349be1d0e5307e5f475322",
         "https://www.scholarships.unsw.edu.au/scholarships/id/1957": "a8e731d7b1c76e5d6972839da3382d45f713a669e6f33298d6286d943573bcac"
       },
-      "lastResearchedAt": null,
-      "turns": 10,
-      "fetches": 3,
-      "searches": 5,
-      "inputTokens": 26296,
-      "outputTokens": 3848,
+      "lastResearchedAt": "2026-12-01T17:27:35.781Z",
+      "turns": 13,
+      "fetches": 4,
+      "searches": 6,
+      "inputTokens": 32515,
+      "outputTokens": 4977,
       "lastError": null,
       "updatedAt": "2026-12-01T17:27:35.781Z"
     },
@@ -17283,7 +17293,7 @@
     "university-of-british-columbia-ubc": {
       "seedId": "ubc-international-scholars-program",
       "programId": "university-of-british-columbia-ubc",
-      "status": "researching",
+      "status": "verifying",
       "verification": "passed",
       "passedFields": [
         "fundedLevels",
@@ -17298,7 +17308,7 @@
         "cycles[0].label"
       ],
       "attempts": 6,
-      "notes": "The UBC International Scholars Program is confirmed for international students, including Pakistanis. The application portal is hosted on SurveyMonkey Apply. The deadline for the 2027 cycle is December 2, 2026. All necessary information for the draft has been gathered.",
+      "notes": "The UBC International Scholars Program is for international students with financial need and leadership qualities. The deadline for the 2027 cycle is December 2nd, 2026. The application is managed via SurveyMonkey Apply.",
       "sources": [
         "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/"
       ],
@@ -17307,11 +17317,11 @@
         "https://undergraduatescholarships.ubc.ca/prog/2027_international_scholars_program_application/": "968f410b3e708c634d5dfdd18bd5ee2f52899abcee4a9b6aeabd3252f6a17b44"
       },
       "lastResearchedAt": "2026-12-01T09:00:34.141Z",
-      "turns": 7,
-      "fetches": 5,
-      "searches": 1,
-      "inputTokens": 15918,
-      "outputTokens": 3061,
+      "turns": 10,
+      "fetches": 6,
+      "searches": 2,
+      "inputTokens": 23878,
+      "outputTokens": 4814,
       "lastError": null,
       "updatedAt": "2026-12-01T17:27:35.781Z"
     },
@@ -17450,10 +17460,10 @@
     "ytb-islamic-development-bank-isdb-joint-scholarship-program-": {
       "seedId": "program:ytb-islamic-development-bank-isdb-joint-scholarship-program-",
       "programId": "ytb-islamic-development-bank-isdb-joint-scholarship-program-",
-      "status": "paused",
+      "status": "researching",
       "verification": null,
       "passedFields": [],
-      "attempts": 1,
+      "attempts": 2,
       "notes": null,
       "sources": [
         "https://www.turkiyeburslari.gov.tr/announcements/ytb-islamic-development-bank-isdb-joint-scholarship-program-2026-applicaiton-period-122"
@@ -17465,8 +17475,8 @@
       "searches": 0,
       "inputTokens": 0,
       "outputTokens": 0,
-      "lastError": "no-capacity",
-      "updatedAt": "2026-12-01T10:31:41.547Z"
+      "lastError": null,
+      "updatedAt": "2026-12-01T17:27:35.781Z"
     },
     "islamic-development-bank-isdb": {
       "seedId": "isdb-scholarship-programmes",
