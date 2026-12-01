@@ -244,10 +244,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 986
+        "2026-12-01": 988
       },
       "tokensByDay": {
-        "2026-12-01": 1882236
+        "2026-12-01": 1889502
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -320,10 +320,10 @@
         },
         "gemini:8": {
           "callsByDay": {
-            "2026-12-01": 328
+            "2026-12-01": 330
           },
           "tokensByDay": {
-            "2026-12-01": 606765
+            "2026-12-01": 614031
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -15266,40 +15266,40 @@
       "updatedAt": "2026-12-01T10:45:11.635Z"
     },
     "commonwealth-scholarship-commission-in-the-uk-csc-uk": {
-      "seedId": "commonwealth-masters-scholarships-uk",
+      "seedId": "commonwealth-phd-scholarships-uk",
       "programId": "commonwealth-scholarship-commission-in-the-uk-csc-uk",
       "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
-        "applicantStages",
         "fields",
-        "eligibility.minDegree",
         "eligibility.nationalities",
-        "eligibility.other",
         "funding.type",
-        "funding.currency",
-        "funding.otherBenefits",
-        "cycles[0].label"
+        "cycles[0].dates.opens",
+        "cycles[0].dates.deadline",
+        "cycles[0].dates.resultsDate",
+        "cycles[0].dates.studyStart",
+        "cycles[0].label",
+        "applicantStages",
+        "eligibility.minMarks"
       ],
-      "attempts": 3,
-      "notes": "The Commonwealth Master’s Scholarship is a UK government-funded program for citizens of eligible Commonwealth countries, including Pakistan. It covers full-time Master's study. Applications for 2027/28 are closed; the deadline was October 20, 2026. The application portal is 'CSC Central'.",
+      "attempts": 2,
+      "notes": "The Commonwealth Scholarship Commission (CSC) offers Master's and PhD scholarships for Pakistani students, managed in collaboration with the Higher Education Commission (HEC) of Pakistan. Applicants must apply through both the CSC and HEC portals. The 2027-28 cycle deadline is October 20, 2026.",
       "sources": [
-        "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/",
-        "https://cscuk.fcdo.gov.uk/apply/"
+        "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-phd-scholarships-for-least-developed-countries-and-vulnerable-states/",
+        "https://www.hec.gov.pk/english/HECAnnouncements/Pages/CW-Scholarship.aspx"
       ],
       "sourceHashes": {
-        "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/": "e928828c2cbcdd380a5fd432420d0466db8652263efe06929a4c9da87878a560",
-        "https://cscuk.fcdo.gov.uk/apply/": "f4e25790ee3db4ddacd10fa18d99e4fe7c6e7b621de819ab33a8682e0e27a547"
+        "https://www.hec.gov.pk/english/HECAnnouncements/Pages/CW-Scholarship.aspx": "02b83981883c24f444e54a1f25e200169e2f511723b1eb3d57ebeb5bc9bede23"
       },
-      "lastResearchedAt": "2026-12-01T09:36:19.559Z",
-      "turns": 10,
-      "fetches": 6,
-      "searches": 1,
-      "inputTokens": 23979,
-      "outputTokens": 5131,
+      "lastResearchedAt": "2026-12-01T10:45:11.635Z",
+      "turns": 4,
+      "fetches": 1,
+      "searches": 2,
+      "inputTokens": 8879,
+      "outputTokens": 1553,
       "lastError": null,
-      "updatedAt": "2026-12-01T09:36:19.559Z"
+      "updatedAt": "2026-12-01T10:45:11.635Z"
     },
     "commonwealth-shared-scholarships": {
       "seedId": "commonwealth-shared-scholarships-uk",
@@ -15364,10 +15364,10 @@
     "knight-hennessy-scholars-stanford": {
       "seedId": "knight-hennessy-scholars-stanford",
       "programId": null,
-      "status": "paused",
+      "status": "researching",
       "verification": null,
       "passedFields": [],
-      "attempts": 4,
+      "attempts": 5,
       "notes": "Identified Knight‑Hennessy Scholars (KHS) as a Stanford scholarship open to Pakistani students for graduate study. Need official application deadline and application URL, likely on the news article announcing the 2026 cohort application. No deadline or apply URL extracted yet.",
       "sources": [
         "https://knight-hennessy.stanford.edu/"
@@ -15379,8 +15379,8 @@
       "searches": 3,
       "inputTokens": 41668,
       "outputTokens": 8702,
-      "lastError": "no-capacity",
-      "updatedAt": "2026-12-01T10:31:41.547Z"
+      "lastError": null,
+      "updatedAt": "2026-12-01T10:45:11.635Z"
     },
     "government-of-ireland-postgraduate-scholarship": {
       "seedId": "government-of-ireland-postgraduate-scholarship",
@@ -16615,27 +16615,6 @@
       "outputTokens": 6071,
       "lastError": null,
       "updatedAt": "2026-12-01T10:31:41.547Z"
-    },
-    "commonwealth-phd-scholarships-uk": {
-      "seedId": "commonwealth-phd-scholarships-uk",
-      "programId": null,
-      "status": "researching",
-      "verification": null,
-      "passedFields": [],
-      "attempts": 2,
-      "notes": null,
-      "sources": [
-        "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-phd-scholarships-for-least-developed-countries-and-vulnerable-states/"
-      ],
-      "sourceHashes": {},
-      "lastResearchedAt": null,
-      "turns": 0,
-      "fetches": 0,
-      "searches": 0,
-      "inputTokens": 0,
-      "outputTokens": 0,
-      "lastError": null,
-      "updatedAt": "2026-12-01T10:45:11.635Z"
     },
     "scholarships-for-saarc-students-at-bangladesh-university-of-": {
       "seedId": "auto-scholarships-for-saarc-students-at-bangladesh-university-of-",

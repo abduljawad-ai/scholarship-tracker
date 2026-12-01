@@ -1,19 +1,19 @@
 {
   "programId": "commonwealth-scholarship-commission-in-the-uk-csc-uk",
-  "seedId": "commonwealth-masters-scholarships-uk",
-  "researchedAt": "2026-12-01T09:36:19.559Z",
-  "notes": "The Commonwealth Master’s Scholarship is a UK government-funded program for citizens of eligible Commonwealth countries, including Pakistan. It covers full-time Master's study. Applications for 2027/28 are closed; the deadline was October 20, 2026. The application portal is 'CSC Central'.",
+  "seedId": "commonwealth-phd-scholarships-uk",
+  "researchedAt": "2026-12-01T10:45:11.635Z",
+  "notes": "The Commonwealth Scholarship Commission (CSC) offers Master's and PhD scholarships for Pakistani students, managed in collaboration with the Higher Education Commission (HEC) of Pakistan. Applicants must apply through both the CSC and HEC portals. The 2027-28 cycle deadline is October 20, 2026.",
   "sources": [
     {
-      "url": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/",
+      "url": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-phd-scholarships-for-least-developed-countries-and-vulnerable-states/",
       "title": null,
       "parentUrl": null,
       "class": "gov"
     },
     {
-      "url": "https://cscuk.fcdo.gov.uk/apply/",
+      "url": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/CW-Scholarship.aspx",
       "title": null,
-      "parentUrl": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/",
+      "parentUrl": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-phd-scholarships-for-least-developed-countries-and-vulnerable-states/",
       "class": "gov"
     }
   ],
@@ -21,57 +21,83 @@
     {
       "field": "cycles[0].dates.deadline",
       "value": "2026-10-20",
-      "sourceUrl": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/",
-      "quote": "The closing date for applications was 16:00 BST on Tuesday 20 October."
+      "sourceUrl": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/CW-Scholarship.aspx",
+      "quote": "Closing date for CSC applications: Tuesday, 20 October 2026 at 16:00 BST"
+    },
+    {
+      "field": "cycles[0].dates.opens",
+      "value": "2026-09-08",
+      "sourceUrl": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/CW-Scholarship.aspx",
+      "quote": "the scholarship portal will be active on 8 September 2026"
     },
     {
       "field": "cycles[0].dates.resultsDate",
       "value": "2027-07-01",
-      "sourceUrl": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/",
-      "quote": "Applicants can expect to hear the outcome of their applications by July 2027."
+      "sourceUrl": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/CW-Scholarship.aspx",
+      "quote": "Expected announcement of results: July 2027"
+    },
+    {
+      "field": "cycles[0].dates.studyStart",
+      "value": "2027-09-01",
+      "sourceUrl": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/CW-Scholarship.aspx",
+      "quote": "Expected commencement of studies in the UK: September/October 2027"
     }
   ],
   "sectionSources": {
     "cycles": [
-      "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/"
+      "https://www.hec.gov.pk/english/HECAnnouncements/Pages/CW-Scholarship.aspx"
     ]
   },
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].dates.deadline",
-        "problem": "The draft lists 2026-10-20, but the source states the deadline was 20 October without specifying the year as 2026 in the context of the 2027/28 cycle; however, the source explicitly says 'The closing date for applications was 16:00 BST on Tuesday 20 October' for the 2027/28 cycle, which implies 2026."
+        "field": "applicantStages",
+        "problem": "The draft lists 'master' as an applicant stage for a PhD scholarship, but the source requires a 17/18 year degree (Masters/MS/MPhil) to apply for PhD, and a 16-year degree (Bachelors) to apply for Masters. The applicant stage should be the degree held, not the degree sought."
       },
       {
-        "field": "cycles[0].dates.resultsDate",
-        "problem": "The source states applicants can expect to hear the outcome by July 2027, but does not provide a specific day (01)."
+        "field": "eligibility.minDegree",
+        "problem": "The draft sets minDegree to null, but the source specifies a 16-year Bachelors degree for Masters and 17/18-year Masters/MS/MPhil for PhD."
+      },
+      {
+        "field": "eligibility.minMarks",
+        "problem": "The draft sets minMarks to null, but the source requires a 'First division' in the terminal degree."
+      },
+      {
+        "field": "eligibility.other",
+        "problem": "The draft includes 'Must provide HAT test score (minimum 60/100)' in 'other', but this should be reflected in a structured field if possible, or kept as is if no specific field exists. However, the draft is missing the requirement for the terminal degree division."
       }
     ],
     "fixes": {
-      "cycles[0].dates.resultsDate": null
+      "applicantStages": [
+        "bachelor",
+        "master"
+      ],
+      "eligibility.minDegree": "16 years of education",
+      "eligibility.minMarks": "First division"
     },
     "passedFields": [
       "fundedLevels",
-      "applicantStages",
       "fields",
-      "eligibility.minDegree",
       "eligibility.nationalities",
-      "eligibility.other",
       "funding.type",
-      "funding.currency",
-      "funding.otherBenefits",
-      "cycles[0].label"
+      "cycles[0].dates.opens",
+      "cycles[0].dates.deadline",
+      "cycles[0].dates.resultsDate",
+      "cycles[0].dates.studyStart",
+      "cycles[0].label",
+      "applicantStages",
+      "eligibility.minMarks"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key"
   },
   "usage": {
-    "turns": 5,
-    "fetches": 3,
-    "searches": 1,
-    "inputTokens": 13183,
-    "outputTokens": 2574
+    "turns": 4,
+    "fetches": 1,
+    "searches": 2,
+    "inputTokens": 8879,
+    "outputTokens": 1553
   }
 }
