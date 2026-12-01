@@ -235,10 +235,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 42
+        "2026-12-01": 48
       },
       "tokensByDay": {
-        "2026-12-01": 58744
+        "2026-12-01": 71638
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -286,10 +286,10 @@
         "gemini:2": {
           "callsByDay": {
             "2026-11-29": 1,
-            "2026-12-01": 13
+            "2026-12-01": 14
           },
           "tokensByDay": {
-            "2026-12-01": 16817
+            "2026-12-01": 18914
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -298,10 +298,10 @@
         },
         "gemini:1": {
           "callsByDay": {
-            "2026-12-01": 14
+            "2026-12-01": 17
           },
           "tokensByDay": {
-            "2026-12-01": 20146
+            "2026-12-01": 26040
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -311,10 +311,10 @@
         },
         "gemini:8": {
           "callsByDay": {
-            "2026-12-01": 15
+            "2026-12-01": 17
           },
           "tokensByDay": {
-            "2026-12-01": 21781
+            "2026-12-01": 26684
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -16537,11 +16537,11 @@
     },
     "hec-law-graduates-scholarship-program": {
       "seedId": "hec-law-graduates-scholarship-program",
-      "programId": null,
+      "programId": "hec-law-graduates-scholarship-program",
       "status": "failed",
       "verification": "failed",
       "passedFields": [],
-      "attempts": 3,
+      "attempts": 4,
       "notes": "The Law Graduates Scholarship Program for Balochistan for Study Abroad is a government-funded initiative by the HEC to support law students from Balochistan in pursuing higher education. The program was approved in 2018 for 100 scholarships over five years. The official page provides general information but does not currently list an active application cycle, deadline, or specific eligibility criteria beyond being a law graduate from Balochistan.",
       "sources": [
         "https://www.hec.gov.pk/english/scholarshipsgrants/LGSP/Pages/default.aspx"
@@ -16550,13 +16550,13 @@
         "https://www.hec.gov.pk/english/scholarshipsgrants/LGSP/Pages/default.aspx": "3ebc178102539b31c9305d7866abf8b240bdc50300d21040d7c70204a4c0a9f6"
       },
       "lastResearchedAt": null,
-      "turns": 6,
-      "fetches": 3,
+      "turns": 8,
+      "fetches": 4,
       "searches": 0,
-      "inputTokens": 9659,
-      "outputTokens": 3073,
+      "inputTokens": 12903,
+      "outputTokens": 4178,
       "lastError": "empty draft",
-      "updatedAt": "2026-12-01T10:45:11.635Z"
+      "updatedAt": "2026-12-01T17:27:35.781Z"
     },
     "ihsan-trust-pakistan": {
       "seedId": "ihsan-trust-student-financial-assistance",
@@ -17250,6 +17250,57 @@
       "searches": 0,
       "inputTokens": 3587,
       "outputTokens": 1175,
+      "lastError": null,
+      "updatedAt": "2026-12-01T17:27:35.781Z"
+    },
+    "hec-post-doctoral-fellowship-programme": {
+      "seedId": "hec-post-doctoral-fellowship-programme",
+      "programId": "hec-post-doctoral-fellowship-programme",
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fields",
+        "eligibility.minDegree",
+        "eligibility.experienceYears",
+        "eligibility.nationalities",
+        "eligibility.other",
+        "funding.type",
+        "cycles[0].label",
+        "applicantStages"
+      ],
+      "attempts": 1,
+      "notes": "The HEC Postdoctoral Fellowship Program Phase-III is a national-level program for faculty and researchers. The official page provides eligibility and documentation requirements but currently lists no active call or specific deadline. The application portal is pdfp.hec.gov.pk.",
+      "sources": [
+        "https://www.hec.gov.pk/english/scholarshipsgrants/postdoc/Pages/default.aspx"
+      ],
+      "sourceHashes": {
+        "https://www.hec.gov.pk/english/scholarshipsgrants/postdoc/Pages/default.aspx": "e50a29da50bc0518890adcc4c40bbb0abf251bed99871cc7c06d2a80e7cf2df3"
+      },
+      "lastResearchedAt": "2026-12-01T17:27:35.781Z",
+      "turns": 2,
+      "fetches": 1,
+      "searches": 0,
+      "inputTokens": 3525,
+      "outputTokens": 1402,
+      "lastError": null,
+      "updatedAt": "2026-12-01T17:27:35.781Z"
+    },
+    "hec-interim-placement-fresh-phds": {
+      "seedId": "hec-interim-placement-fresh-phds",
+      "programId": "hec-interim-placement-fresh-phds",
+      "status": "researching",
+      "verification": null,
+      "passedFields": [],
+      "attempts": 1,
+      "notes": null,
+      "sources": [],
+      "sourceHashes": {},
+      "lastResearchedAt": null,
+      "turns": 0,
+      "fetches": 0,
+      "searches": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
       "lastError": null,
       "updatedAt": "2026-12-01T17:27:35.781Z"
     }
