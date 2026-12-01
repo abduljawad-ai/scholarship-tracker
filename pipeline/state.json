@@ -119,10 +119,10 @@
       "callsByDay": {
         "2026-11-28": 9,
         "2026-11-29": 91,
-        "2026-12-01": 183
+        "2026-12-01": 185
       },
       "tokensByDay": {
-        "2026-12-01": 274085
+        "2026-12-01": 277276
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -189,10 +189,10 @@
           "callsByDay": {
             "2026-11-28": 1,
             "2026-11-29": 12,
-            "2026-12-01": 20
+            "2026-12-01": 21
           },
           "tokensByDay": {
-            "2026-12-01": 29369
+            "2026-12-01": 30783
           },
           "cooldownUntil": "2026-11-29T11:30:23.485Z",
           "lastError": "lease failed",
@@ -203,10 +203,10 @@
           "callsByDay": {
             "2026-11-28": 1,
             "2026-11-29": 9,
-            "2026-12-01": 20
+            "2026-12-01": 21
           },
           "tokensByDay": {
-            "2026-12-01": 30531
+            "2026-12-01": 32308
           },
           "cooldownUntil": "2026-11-29T11:42:15.863Z",
           "lastError": "lease failed",
@@ -244,10 +244,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 303
+        "2026-12-01": 306
       },
       "tokensByDay": {
-        "2026-12-01": 528119
+        "2026-12-01": 536506
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -295,10 +295,10 @@
         "gemini:2": {
           "callsByDay": {
             "2026-11-29": 1,
-            "2026-12-01": 53
+            "2026-12-01": 55
           },
           "tokensByDay": {
-            "2026-12-01": 90168
+            "2026-12-01": 95306
           },
           "cooldownUntil": "2026-12-01T07:59:59.620Z",
           "lastError": "lease failed",
@@ -320,10 +320,10 @@
         },
         "gemini:8": {
           "callsByDay": {
-            "2026-12-01": 186
+            "2026-12-01": 187
           },
           "tokensByDay": {
-            "2026-12-01": 324268
+            "2026-12-01": 327517
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -6969,7 +6969,7 @@
     "saarc-higher-education-commission-hec-pakistan": {
       "seedId": "hec-saarc-chair-fellowship-scholarship",
       "programId": "saarc-higher-education-commission-hec-pakistan",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -6986,19 +6986,19 @@
         "cycles[0].dates.studyStart"
       ],
       "attempts": 2,
-      "notes": "Extracted details for the Bangladesh University of Professionals (BUP) scholarship for SAARC students from the HEC announcement page. The scholarship offers an 80% tuition fee waiver for various undergraduate and graduate programs.",
+      "notes": "Extracted scholarship details for SAARC students at BUP from the official HEC announcement. The scholarship offers an 80% tuition fee waiver for Pakistani students. Application is direct to BUP.",
       "sources": [
         "https://www.hec.gov.pk/english/HECAnnouncements/Pages/SAARC-Scholarship.aspx"
       ],
       "sourceHashes": {
         "https://www.hec.gov.pk/english/HECAnnouncements/Pages/SAARC-Scholarship.aspx": "0ca6f529b9a9b76912d53b83987de310c2d71b33cbd7c706d5c8dbe23fc81780"
       },
-      "lastResearchedAt": "2026-12-01T07:35:37.946Z",
-      "turns": 2,
-      "fetches": 1,
+      "lastResearchedAt": "2026-12-01T09:00:34.141Z",
+      "turns": 4,
+      "fetches": 2,
       "searches": 0,
-      "inputTokens": 3378,
-      "outputTokens": 1418,
+      "inputTokens": 6816,
+      "outputTokens": 2923,
       "lastError": null,
       "updatedAt": "2026-12-01T09:00:34.141Z"
     },
@@ -7098,11 +7098,11 @@
     "fauji-foundation-educational-stipends": {
       "seedId": "fauji-foundation-educational-stipends",
       "programId": null,
-      "status": "failed",
+      "status": "verifying",
       "verification": "failed",
       "passedFields": [],
-      "attempts": 1,
-      "notes": "The Fauji Foundation provides educational stipends for children of ex-servicemen. The application process is entirely online via https://stipend.fauji.org.pk. The application window for the 2026-27 session opens on October 1, 2026, and closes on May 31, 2027.",
+      "attempts": 2,
+      "notes": "Fauji Foundation provides educational stipends for beneficiaries. The 2026-27 application cycle is open from 1 October 2026 to 31 May 2027 for all groups. Applications are strictly online via https://stipend.fauji.org.pk.",
       "sources": [
         "https://www.fauji.org.pk/stipend.php"
       ],
@@ -7110,13 +7110,13 @@
         "https://www.fauji.org.pk/stipend.php": "fa0bf611c6510e36647f1147f057c0fe941db74e93835a475ff3d8986787553a"
       },
       "lastResearchedAt": null,
-      "turns": 2,
-      "fetches": 1,
+      "turns": 4,
+      "fetches": 2,
       "searches": 0,
-      "inputTokens": 3433,
-      "outputTokens": 1584,
-      "lastError": "no passed fields",
-      "updatedAt": "2026-12-01T07:35:37.946Z"
+      "inputTokens": 6843,
+      "outputTokens": 2837,
+      "lastError": null,
+      "updatedAt": "2026-12-01T09:00:34.141Z"
     },
     "dalda-foundation-scholarships": {
       "seedId": "dalda-foundation-scholarships",
