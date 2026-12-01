@@ -1,58 +1,43 @@
 {
   "programId": "higher-education-commission-hec-pakistan",
-  "seedId": "hec-us-pakistan-knowledge-corridor",
+  "seedId": "hec-post-doctoral-fellowship-programme",
   "researchedAt": "2026-12-01T07:35:37.946Z",
-  "notes": "The HEC US-Pakistan Knowledge Corridor PhD Scholarship program is a government-funded initiative for Pakistani students to pursue PhDs in top-ranked US universities. The program requires admission to top 100 QS-ranked US universities and specific test scores (GRE/HAT). The page indicates scholarships are currently open, but no specific deadline is provided on the main page.",
+  "notes": "The HEC Postdoctoral Fellowship Program Phase-III is a government-funded program for Pakistani faculty and researchers. The official page provides eligibility and application requirements but currently lists no active call or specific deadline.",
   "sources": [
     {
-      "url": "https://www.hec.gov.pk/english/scholarshipsgrants/US-Pakcorridor/Pages/default.aspx",
+      "url": "https://www.hec.gov.pk/english/scholarshipsgrants/postdoc/Pages/default.aspx",
       "title": null,
       "parentUrl": null,
       "class": "gov"
     }
   ],
-  "support": [
-    {
-      "field": "eligibility.englishTest",
-      "value": "Valid GRE – General Score (Minimum 300 in total) OR HAT Score (Minimum 60% Score)",
-      "sourceUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/US-Pakcorridor/Pages/default.aspx",
-      "quote": "Valid GRE – General Score (Minimum 300 in total) OR HAT Score (Minimum 60% Score)"
-    },
-    {
-      "field": "eligibility.other",
-      "value": "Secured admission in top 50 or 51-100 QS World Ranked US University",
-      "sourceUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/US-Pakcorridor/Pages/default.aspx",
-      "quote": "Secured admission in top 50 QS World Ranked US University."
-    }
-  ],
+  "support": [],
   "sectionSources": {
     "cycles": [
-      "https://www.hec.gov.pk/english/scholarshipsgrants/US-Pakcorridor/Pages/default.aspx"
+      "https://www.hec.gov.pk/english/scholarshipsgrants/postdoc/Pages/default.aspx"
     ]
   },
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "eligibility.other",
-        "problem": "The draft includes '51-100' in the eligibility criteria, but the provided quote only supports 'top 50'. While the page text does mention both categories, the specific support fact provided for this field is incomplete."
-      },
-      {
-        "field": "cycles[0].status",
-        "problem": "The draft marks the status as 'open', but the page excerpt does not provide specific dates or a current application deadline to confirm it is currently open."
+        "field": "cycles[0].apply.url",
+        "problem": "The URL pdfp.hec.gov.pk is mentioned in the text and should be included in the apply object."
       }
     ],
     "fixes": {
-      "cycles[0].status": null
+      "cycles[0].apply.url": "https://pdfp.hec.gov.pk"
     },
     "passedFields": [
       "fundedLevels",
       "applicantStages",
-      "eligibility.englishTest",
+      "eligibility.minDegree",
+      "eligibility.experienceYears",
       "eligibility.nationalities",
+      "eligibility.other",
       "funding.type",
       "cycles[0].label",
-      "cycles[0].status"
+      "cycles[0].apply.url"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:8",
@@ -62,7 +47,7 @@
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 3162,
-    "outputTokens": 981
+    "inputTokens": 3114,
+    "outputTokens": 1365
   }
 }
