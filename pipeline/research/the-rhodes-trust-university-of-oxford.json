@@ -1,8 +1,8 @@
 {
   "programId": "the-rhodes-trust-university-of-oxford",
   "seedId": "rhodes-scholarship-for-pakistan",
-  "researchedAt": "2026-12-01T09:00:34.141Z",
-  "notes": "The Rhodes Scholarship for Pakistan is a fully-funded postgraduate program at the University of Oxford. The official page provides the 2026 cycle dates and contact information for the National Secretary.",
+  "researchedAt": "2026-12-01T10:45:11.635Z",
+  "notes": "The Rhodes Scholarship for Pakistan is a fully funded postgraduate opportunity at the University of Oxford. The official page confirms two scholarships are available annually. The 2026 cycle deadline is August 5, 2026.",
   "sources": [
     {
       "url": "https://www.rhodeshouse.ox.ac.uk/scholarships/applications/pakistan/",
@@ -31,12 +31,18 @@
     ]
   },
   "verifier": {
-    "ok": true,
-    "problems": [],
-    "fixes": {},
+    "ok": false,
+    "problems": [
+      {
+        "field": "applicantStages",
+        "problem": "The draft lists 'bachelor' as the applicant stage for a postgraduate scholarship. Applicants for the Rhodes Scholarship must typically hold or be in the final year of a bachelor's degree, meaning they are at the end of their undergraduate studies, not currently in the bachelor stage."
+      }
+    ],
+    "fixes": {
+      "applicantStages": null
+    },
     "passedFields": [
       "fundedLevels",
-      "applicantStages",
       "fields",
       "eligibility.nationalities",
       "eligibility.other",
@@ -47,14 +53,14 @@
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key"
   },
   "usage": {
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 3895,
-    "outputTokens": 1597
+    "inputTokens": 4338,
+    "outputTokens": 1613
   }
 }
