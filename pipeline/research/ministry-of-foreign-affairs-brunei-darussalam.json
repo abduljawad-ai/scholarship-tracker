@@ -1,0 +1,78 @@
+{
+  "programId": "ministry-of-foreign-affairs-brunei-darussalam",
+  "seedId": "brunei-darussalam-government-scholarship",
+  "researchedAt": "2026-12-01T09:00:34.141Z",
+  "notes": "The Government of Brunei Darussalam Scholarship (BDGS) for the 2026/2027 academic session is open to international students, including those from Pakistan. It covers Diploma, Undergraduate, and Master's degrees. The deadline is 15 February 2026.",
+  "sources": [
+    {
+      "url": "https://www.mfa.gov.bn/pages/online-bdgs.aspx",
+      "title": null,
+      "parentUrl": null,
+      "class": "gov"
+    }
+  ],
+  "support": [
+    {
+      "field": "cycles[0].dates.deadline",
+      "value": "2026-02-15",
+      "sourceUrl": "https://www.mfa.gov.bn/pages/online-bdgs.aspx",
+      "quote": "The closing date for application of the Scholarship is 15 February 2026."
+    }
+  ],
+  "sectionSources": {
+    "cycles": [
+      "https://www.mfa.gov.bn/pages/online-bdgs.aspx"
+    ]
+  },
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "cycles[0].dates.deadline",
+        "problem": "The provided source does not contain the deadline date of 2026-02-15. The excerpt provided in the prompt's 'Support facts' section does not exist in the provided page text."
+      },
+      {
+        "field": "eligibility.ageMax",
+        "problem": "The draft lists 35 as the max age, but the source specifies 25 for Undergraduate/Diploma and 35 for Postgraduate Master's."
+      },
+      {
+        "field": "fundedLevels",
+        "problem": "The draft omits 'Diploma' which is explicitly listed in the source."
+      }
+    ],
+    "fixes": {
+      "cycles[0].dates.deadline": null,
+      "eligibility.ageMax": null,
+      "fundedLevels": [
+        "diploma",
+        "bachelor",
+        "master"
+      ]
+    },
+    "passedFields": [
+      "applicantStages",
+      "fields",
+      "eligibility.englishTest",
+      "eligibility.nationalities",
+      "eligibility.other",
+      "funding.type",
+      "funding.monthlyStipend",
+      "funding.currency",
+      "funding.otherBenefits",
+      "cycles[0].label",
+      "cycles[0].dates.deadline",
+      "eligibility.ageMax",
+      "fundedLevels"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:1",
+    "warning": "same-provider-key"
+  },
+  "usage": {
+    "turns": 2,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 4375,
+    "outputTokens": 1149
+  }
+}
