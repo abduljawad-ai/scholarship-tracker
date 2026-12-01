@@ -1,0 +1,106 @@
+{
+  "programId": "higher-education-commission-hec-pakistan-csc-uk",
+  "seedId": "hec-commonwealth-scholarships-nomination",
+  "researchedAt": "2026-12-01T09:00:34.141Z",
+  "notes": "Extracted details for the Commonwealth Scholarship 2027/28 from the official HEC announcement page. The program covers Master's and PhD levels for Pakistani nationals. Deadlines and application procedures are clearly defined.",
+  "sources": [
+    {
+      "url": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/CW-Scholarship.aspx",
+      "title": null,
+      "parentUrl": null,
+      "class": "gov"
+    }
+  ],
+  "support": [
+    {
+      "field": "cycles[0].dates.deadline",
+      "value": "2026-10-20",
+      "sourceUrl": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/CW-Scholarship.aspx",
+      "quote": "HEC application deadline: 20 October 2026 at 4:00 PM (PST)"
+    },
+    {
+      "field": "cycles[0].dates.opens",
+      "value": "2026-09-08",
+      "sourceUrl": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/CW-Scholarship.aspx",
+      "quote": "the scholarship portal will be active on 8 September 2026"
+    },
+    {
+      "field": "cycles[0].dates.resultsDate",
+      "value": "2027-07-01",
+      "sourceUrl": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/CW-Scholarship.aspx",
+      "quote": "Expected announcement of results: July 2027"
+    },
+    {
+      "field": "cycles[0].dates.studyStart",
+      "value": "2027-09-01",
+      "sourceUrl": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/CW-Scholarship.aspx",
+      "quote": "Expected commencement of studies in the UK: September/October 2027"
+    },
+    {
+      "field": "cycles[0].apply.url",
+      "value": "https://scholarship.hec.gov.pk/",
+      "sourceUrl": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/CW-Scholarship.aspx",
+      "quote": "Apply online at HEC website: https://scholarship.hec.gov.pk/"
+    }
+  ],
+  "sectionSources": {
+    "cycles": [
+      "https://www.hec.gov.pk/english/HECAnnouncements/Pages/CW-Scholarship.aspx"
+    ]
+  },
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "fields",
+        "problem": "The list of fields is incomplete and contains a truncated string 'Promoting innovation and'."
+      },
+      {
+        "field": "cycles[0].dates.resultsDate",
+        "problem": "The draft specifies a single date (2027-07-01), but the source only provides a month (July 2027)."
+      },
+      {
+        "field": "cycles[0].dates.studyStart",
+        "problem": "The draft specifies a single date (2027-09-01), but the source indicates a range (September/October 2027)."
+      }
+    ],
+    "fixes": {
+      "fields": [
+        "Science and technology for development",
+        "Strengthening health systems and capacity",
+        "Promoting global prosperity",
+        "Strengthening global peace, security and governance",
+        "Strengthening resilience and response to crises",
+        "Access, inclusion and opportunity"
+      ],
+      "cycles[0].dates.resultsDate": null,
+      "cycles[0].dates.studyStart": null
+    },
+    "passedFields": [
+      "fundedLevels",
+      "applicantStages",
+      "eligibility.minDegree",
+      "eligibility.minMarks",
+      "eligibility.nationalities",
+      "eligibility.other",
+      "funding.type",
+      "cycles[0].dates.opens",
+      "cycles[0].dates.deadline",
+      "cycles[0].apply.url",
+      "cycles[0].label",
+      "fields",
+      "cycles[0].dates.resultsDate",
+      "cycles[0].dates.studyStart"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:8",
+    "warning": "same-provider-key"
+  },
+  "usage": {
+    "turns": 3,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 7379,
+    "outputTokens": 2856
+  }
+}
