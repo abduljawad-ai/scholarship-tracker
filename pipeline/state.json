@@ -236,10 +236,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 120
+        "2026-12-01": 123
       },
       "tokensByDay": {
-        "2026-12-01": 218070
+        "2026-12-01": 225579
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -312,10 +312,10 @@
         },
         "gemini:8": {
           "callsByDay": {
-            "2026-12-01": 94
+            "2026-12-01": 97
           },
           "tokensByDay": {
-            "2026-12-01": 171639
+            "2026-12-01": 179148
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -5470,6 +5470,39 @@
       "searches": 0,
       "inputTokens": 2652,
       "outputTokens": 1213,
+      "lastError": null,
+      "updatedAt": "2026-12-01T07:35:37.946Z"
+    },
+    "pakistan-bait-ul-mal-pbm-government-of-pakistan": {
+      "seedId": "pbm-individual-financial-assistance-education",
+      "programId": "pakistan-bait-ul-mal-pbm-government-of-pakistan",
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fields",
+        "eligibility.nationalities",
+        "eligibility.other",
+        "funding.type",
+        "funding.currency",
+        "funding.otherBenefits",
+        "cycles[0].label",
+        "fundedLevels",
+        "applicantStages"
+      ],
+      "attempts": 1,
+      "notes": "Pakistan Bait-ul-Mal (PBM) provides Individual Financial Assistance (IFA) for Education to deserving students in public-sector institutions. The program covers university fees and boarding charges. Applications are submitted via local PBM offices with required documentation. No specific deadline is listed as it operates on a first-come, first-served basis.",
+      "sources": [
+        "https://pbm.gov.pk/projects.html"
+      ],
+      "sourceHashes": {
+        "https://pbm.gov.pk/projects.html": "6f5b31f8e776d100be735d02a8dd50a2f30a58dbda2434afdd5ff027f1fc736e"
+      },
+      "lastResearchedAt": "2026-12-01T07:35:37.946Z",
+      "turns": 2,
+      "fetches": 1,
+      "searches": 0,
+      "inputTokens": 4228,
+      "outputTokens": 1381,
       "lastError": null,
       "updatedAt": "2026-12-01T07:35:37.946Z"
     }

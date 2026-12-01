@@ -1,0 +1,58 @@
+{
+  "programId": "pakistan-bait-ul-mal-pbm-government-of-pakistan",
+  "seedId": "pbm-individual-financial-assistance-education",
+  "researchedAt": "2026-12-01T07:35:37.946Z",
+  "notes": "Pakistan Bait-ul-Mal (PBM) provides Individual Financial Assistance (IFA) for Education to deserving students in public-sector institutions. The program covers university fees and boarding charges. Applications are submitted via local PBM offices with required documentation. No specific deadline is listed as it operates on a first-come, first-served basis.",
+  "sources": [
+    {
+      "url": "https://pbm.gov.pk/projects.html",
+      "title": null,
+      "parentUrl": null,
+      "class": "gov"
+    }
+  ],
+  "support": [],
+  "sectionSources": {
+    "cycles": [
+      "https://pbm.gov.pk/projects.html"
+    ]
+  },
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "fundedLevels",
+        "problem": "The source does not specify 'bachelor' or 'master' levels; it only mentions 'students enrolled in public-sector educational and technical institutions'."
+      },
+      {
+        "field": "applicantStages",
+        "problem": "The source does not specify 'bachelor' or 'master' stages; it only mentions 'students enrolled in public-sector educational and technical institutions'."
+      }
+    ],
+    "fixes": {
+      "fundedLevels": null,
+      "applicantStages": null
+    },
+    "passedFields": [
+      "fields",
+      "eligibility.nationalities",
+      "eligibility.other",
+      "funding.type",
+      "funding.currency",
+      "funding.otherBenefits",
+      "cycles[0].label",
+      "fundedLevels",
+      "applicantStages"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:8",
+    "warning": "same-provider-key"
+  },
+  "usage": {
+    "turns": 2,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 4228,
+    "outputTokens": 1381
+  }
+}
