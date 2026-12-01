@@ -119,10 +119,10 @@
       "callsByDay": {
         "2026-11-28": 9,
         "2026-11-29": 91,
-        "2026-12-01": 3
+        "2026-12-01": 7
       },
       "tokensByDay": {
-        "2026-12-01": 4981
+        "2026-12-01": 11801
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -185,9 +185,12 @@
         "groq:5": {
           "callsByDay": {
             "2026-11-28": 1,
-            "2026-11-29": 12
+            "2026-11-29": 12,
+            "2026-12-01": 1
           },
-          "tokensByDay": {},
+          "tokensByDay": {
+            "2026-12-01": 1719
+          },
           "cooldownUntil": null,
           "lastError": "lease failed",
           "fingerprint": "89896ae0d45f11f3",
@@ -196,9 +199,12 @@
         "groq:6": {
           "callsByDay": {
             "2026-11-28": 1,
-            "2026-11-29": 9
+            "2026-11-29": 9,
+            "2026-12-01": 1
           },
-          "tokensByDay": {},
+          "tokensByDay": {
+            "2026-12-01": 1744
+          },
           "cooldownUntil": null,
           "lastError": "lease failed",
           "fingerprint": "aab2ab5759636a8c",
@@ -206,9 +212,12 @@
         },
         "groq:7": {
           "callsByDay": {
-            "2026-11-29": 8
+            "2026-11-29": 8,
+            "2026-12-01": 1
           },
-          "tokensByDay": {},
+          "tokensByDay": {
+            "2026-12-01": 1748
+          },
           "cooldownUntil": null,
           "lastError": "lease failed",
           "fingerprint": "79e544a4a997457e",
@@ -216,9 +225,12 @@
         },
         "groq:8": {
           "callsByDay": {
-            "2026-11-29": 8
+            "2026-11-29": 8,
+            "2026-12-01": 1
           },
-          "tokensByDay": {},
+          "tokensByDay": {
+            "2026-12-01": 1609
+          },
           "cooldownUntil": null,
           "lastError": "lease failed",
           "fingerprint": "0b71627b10527f0c",
@@ -235,10 +247,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 48
+        "2026-12-01": 55
       },
       "tokensByDay": {
-        "2026-12-01": 71638
+        "2026-12-01": 81383
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -286,10 +298,10 @@
         "gemini:2": {
           "callsByDay": {
             "2026-11-29": 1,
-            "2026-12-01": 14
+            "2026-12-01": 17
           },
           "tokensByDay": {
-            "2026-12-01": 18914
+            "2026-12-01": 24193
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -298,7 +310,7 @@
         },
         "gemini:1": {
           "callsByDay": {
-            "2026-12-01": 17
+            "2026-12-01": 18
           },
           "tokensByDay": {
             "2026-12-01": 26040
@@ -307,14 +319,14 @@
           "lastError": "lease failed",
           "fingerprint": "63c436fd852eb9ba",
           "disabledAt": null,
-          "lastFailureKind": "request"
+          "lastFailureKind": "network"
         },
         "gemini:8": {
           "callsByDay": {
-            "2026-12-01": 17
+            "2026-12-01": 20
           },
           "tokensByDay": {
-            "2026-12-01": 26684
+            "2026-12-01": 31150
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -15274,7 +15286,7 @@
     "provision-of-higher-education-opportunities-for-the-students": {
       "seedId": "hec-balochistan-fata-opportunities",
       "programId": "provision-of-higher-education-opportunities-for-the-students",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -15287,7 +15299,7 @@
         "cycles[0].label",
         "cycles[0].apply.url"
       ],
-      "attempts": 5,
+      "attempts": 6,
       "notes": "The HEC Balochistan & Erstwhile FATA (Phase-III) scholarship program is active for Batch-V. The official page provides the deadline and application instructions.",
       "sources": [
         "https://www.hec.gov.pk/english/scholarshipsgrants/BF-III/Pages/default.aspx"
@@ -15302,7 +15314,7 @@
       "inputTokens": 16727,
       "outputTokens": 6393,
       "lastError": null,
-      "updatedAt": "2026-12-01T10:45:11.635Z"
+      "updatedAt": "2026-12-01T17:27:35.781Z"
     },
     "saarc-higher-education-commission-hec-pakistan": {
       "seedId": "hec-saarc-chair-fellowship-scholarship",
@@ -17288,19 +17300,35 @@
     "hec-interim-placement-fresh-phds": {
       "seedId": "hec-interim-placement-fresh-phds",
       "programId": "hec-interim-placement-fresh-phds",
-      "status": "researching",
-      "verification": null,
-      "passedFields": [],
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fields",
+        "eligibility.minDegree",
+        "eligibility.nationalities",
+        "eligibility.other",
+        "funding.type",
+        "funding.monthlyStipend",
+        "funding.currency",
+        "funding.otherBenefits",
+        "cycles[0].dates.deadline",
+        "cycles[0].label",
+        "cycles[0].status"
+      ],
       "attempts": 1,
-      "notes": null,
-      "sources": [],
-      "sourceHashes": {},
-      "lastResearchedAt": null,
-      "turns": 0,
-      "fetches": 0,
+      "notes": "The HEC IPFP is a post-doctoral placement program for fresh PhD graduates in Pakistan, providing a 12-month fellowship with a monthly stipend of PKR 150,000. It is not a traditional student scholarship but a professional development and placement initiative. The program includes the National Faculty Development Program (NFDP) and placement at Higher Education Institutions.",
+      "sources": [
+        "https://www.hec.gov.pk/english/scholarshipsgrants/IPFP/Pages/default.aspx"
+      ],
+      "sourceHashes": {
+        "https://www.hec.gov.pk/english/scholarshipsgrants/IPFP/Pages/default.aspx": "3c5440544c865828a640a5d510ae046af190cfce9d4b6d0bd1ea173b65a31322"
+      },
+      "lastResearchedAt": "2026-12-01T17:27:35.781Z",
+      "turns": 2,
+      "fetches": 1,
       "searches": 0,
-      "inputTokens": 0,
-      "outputTokens": 0,
+      "inputTokens": 3797,
+      "outputTokens": 1482,
       "lastError": null,
       "updatedAt": "2026-12-01T17:27:35.781Z"
     }
