@@ -244,10 +244,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 994
+        "2026-12-01": 1001
       },
       "tokensByDay": {
-        "2026-12-01": 1904740
+        "2026-12-01": 1921103
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -295,10 +295,10 @@
         "gemini:2": {
           "callsByDay": {
             "2026-11-29": 1,
-            "2026-12-01": 331
+            "2026-12-01": 335
           },
           "tokensByDay": {
-            "2026-12-01": 649639
+            "2026-12-01": 658244
           },
           "cooldownUntil": "2026-12-01T07:59:59.620Z",
           "lastError": "lease failed",
@@ -320,10 +320,10 @@
         },
         "gemini:8": {
           "callsByDay": {
-            "2026-12-01": 335
+            "2026-12-01": 338
           },
           "tokensByDay": {
-            "2026-12-01": 626676
+            "2026-12-01": 634434
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -15314,13 +15314,14 @@
     "gates-cambridge-scholarship": {
       "seedId": "gates-cambridge-scholarship",
       "programId": null,
-      "status": "researching",
+      "status": "verifying",
       "verification": null,
       "passedFields": [],
       "attempts": 5,
-      "notes": "Fetched How to Apply page; it describes combined application via University Graduate Application Portal but does not list eligibility specifics for Pakistani nationals nor deadline dates. Need to fetch the Timeline page to capture selection round deadlines and the official application portal URL (University Graduate Application Portal).",
+      "notes": "Confirmed Gates Cambridge is open to Pakistani students for postgraduate study (Master's and PhD). The 2027/8 cycle is open. Deadlines for non-US citizens are dependent on the course, typically December 2026 or January 2027.",
       "sources": [
-        "https://www.gatescambridge.org/"
+        "https://www.gatescambridge.org/",
+        "https://www.gatescambridge.org/apply/timeline/"
       ],
       "sourceHashes": {
         "https://www.gatescambridge.org/apply/timeline/": "1c3c27db28054783ef3ac64cbe5d80444546ef5a0278387608e50d0173e257ef",
@@ -15329,11 +15330,11 @@
         "https://www.gatescambridge.org/apply/how-to-apply/": "2d3901c97b1c0b4315b7e2037abaec28d95e02f1ff6de51107e27853247e2128"
       },
       "lastResearchedAt": null,
-      "turns": 23,
-      "fetches": 17,
+      "turns": 25,
+      "fetches": 18,
       "searches": 1,
-      "inputTokens": 43814,
-      "outputTokens": 10114,
+      "inputTokens": 47685,
+      "outputTokens": 11118,
       "lastError": null,
       "updatedAt": "2026-12-01T10:45:11.635Z"
     },
@@ -16555,7 +16556,7 @@
     "international-cooperation-and-development-fund-taiwanicdf": {
       "seedId": "taiwan-icdf-higher-education-scholarship",
       "programId": "international-cooperation-and-development-fund-taiwanicdf",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -16569,7 +16570,7 @@
         "cycles[0].label",
         "applicantStages"
       ],
-      "attempts": 4,
+      "attempts": 5,
       "notes": "The TaiwanICDF scholarship is a government-funded program for international students. I have confirmed the 2025 application cycle (Jan 2 to March 15, 2025) via a university-hosted guide, as the main ICDF site is currently experiencing technical issues. The program covers various levels including Bachelor's, Master's, and PhD. Applicants must apply through the ICDF portal and the specific university portal.",
       "sources": [
         "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2",
@@ -16591,7 +16592,7 @@
       "inputTokens": 36618,
       "outputTokens": 6071,
       "lastError": null,
-      "updatedAt": "2026-12-01T10:31:41.547Z"
+      "updatedAt": "2026-12-01T10:45:11.635Z"
     },
     "scholarships-for-saarc-students-at-bangladesh-university-of-": {
       "seedId": "auto-scholarships-for-saarc-students-at-bangladesh-university-of-",
@@ -16680,26 +16681,20 @@
     "islamic-development-bank-isdb": {
       "seedId": "isdb-scholarship-programmes",
       "programId": "islamic-development-bank-isdb",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
-        "fields",
         "eligibility.nationalities",
         "eligibility.other",
-        "funding.type",
-        "funding.otherBenefits",
-        "cycles[0].apply.url",
         "cycles[0].label",
-        "eligibility.ageMax",
-        "applicantStages",
-        "eligibility.experienceYears"
+        "funding.type",
+        "funding.tuitionCovered"
       ],
       "attempts": 5,
-      "notes": "The Islamic Development Bank (IsDB) Merit Scholarship Program (MSP) is available for Pakistani students at the PhD and post-doctoral levels in applied sciences and high technology. The program requires institutional nomination and is not for individual applicants. It covers tuition, a monthly stipend, medical insurance, and travel. The application portal is https://isdbscholarships.smartsimple.com.",
+      "notes": "The IsDB scholarship page lists multiple programs (SPMC, MSP, M.Sc., and ICF Undergraduate). Pakistan is a member country, making it eligible for the Merit Scholarship Program (MSP) and M.Sc. program, but not the SPMC (which is for non-member countries). The website currently displays 'Scholarship Programs 2027-2028' but does not provide specific application deadlines or active portal links.",
       "sources": [
-        "https://www.isdb.org/scholarships",
-        "https://www.isdb.org/sites/default/files/media/documents/2025-01/Booklet%20-%20MERIT%20SCHOLARSHIP%20PROGRAM%20FOR%20HIGH%20TECHNOLOGY%20%28MSP%29%20FOR%20IsDB%20MEMBER%20COUNTRIES.pdf"
+        "https://www.isdb.org/scholarships"
       ],
       "sourceHashes": {
         "https://www.isdb.org/scholarships": "4b554637eaabb51f5e5b764775e5cb344fb308ba9f608fe2c1043dae78ff41ab",
@@ -16708,12 +16703,12 @@
         "https://www.isdb.org/scholarships/scholarship-programs": "4e093667ff50182cf9d30b1f1e77ba903868cd9eb0948ed7fbb22fe5a4059ae1",
         "https://www.isdb.org/sites/default/files/media/documents/2026-11/Booklet-%20MSP-PhD.pdf": "301b77c19986c7a77b5ed57b3d60c2f1576d8f4b96b39d7c09be5d15a5b7ea18"
       },
-      "lastResearchedAt": "2026-12-01T10:31:41.547Z",
-      "turns": 23,
-      "fetches": 8,
+      "lastResearchedAt": "2026-12-01T10:45:11.635Z",
+      "turns": 25,
+      "fetches": 9,
       "searches": 11,
-      "inputTokens": 54496,
-      "outputTokens": 8396,
+      "inputTokens": 58245,
+      "outputTokens": 9596,
       "lastError": null,
       "updatedAt": "2026-12-01T10:45:11.635Z"
     },

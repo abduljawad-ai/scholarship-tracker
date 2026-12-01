@@ -1,86 +1,65 @@
 {
   "programId": "islamic-development-bank-isdb",
   "seedId": "isdb-scholarship-programmes",
-  "researchedAt": "2026-12-01T10:31:41.547Z",
-  "notes": "The Islamic Development Bank (IsDB) Merit Scholarship Program (MSP) is available for Pakistani students at the PhD and post-doctoral levels in applied sciences and high technology. The program requires institutional nomination and is not for individual applicants. It covers tuition, a monthly stipend, medical insurance, and travel. The application portal is https://isdbscholarships.smartsimple.com.",
+  "researchedAt": "2026-12-01T10:45:11.635Z",
+  "notes": "The IsDB scholarship page lists multiple programs (SPMC, MSP, M.Sc., and ICF Undergraduate). Pakistan is a member country, making it eligible for the Merit Scholarship Program (MSP) and M.Sc. program, but not the SPMC (which is for non-member countries). The website currently displays 'Scholarship Programs 2027-2028' but does not provide specific application deadlines or active portal links.",
   "sources": [
     {
       "url": "https://www.isdb.org/scholarships",
       "title": null,
       "parentUrl": null,
       "class": "official-provider"
-    },
-    {
-      "url": "https://www.isdb.org/sites/default/files/media/documents/2025-01/Booklet%20-%20MERIT%20SCHOLARSHIP%20PROGRAM%20FOR%20HIGH%20TECHNOLOGY%20%28MSP%29%20FOR%20IsDB%20MEMBER%20COUNTRIES.pdf",
-      "title": null,
-      "parentUrl": "https://www.isdb.org/scholarships",
-      "class": "official-provider"
     }
   ],
-  "support": [
-    {
-      "field": "eligibility.nationalities",
-      "value": "PK",
-      "sourceUrl": "https://www.isdb.org/sites/default/files/media/documents/2025-01/Booklet%20-%20MERIT%20SCHOLARSHIP%20PROGRAM%20FOR%20HIGH%20TECHNOLOGY%20%28MSP%29%20FOR%20IsDB%20MEMBER%20COUNTRIES.pdf",
-      "quote": "39. Pakistan"
-    },
-    {
-      "field": "cycles[0].apply.url",
-      "value": "https://isdbscholarships.smartsimple.com",
-      "sourceUrl": "https://www.isdb.org/sites/default/files/media/documents/2025-01/Booklet%20-%20MERIT%20SCHOLARSHIP%20PROGRAM%20FOR%20HIGH%20TECHNOLOGY%20%28MSP%29%20FOR%20IsDB%20MEMBER%20COUNTRIES.pdf",
-      "quote": "https://isdbscholarships.smartsimple.com"
-    }
-  ],
+  "support": [],
   "sectionSources": {
     "cycles": [
-      "https://www.isdb.org/sites/default/files/media/documents/2025-01/Booklet%20-%20MERIT%20SCHOLARSHIP%20PROGRAM%20FOR%20HIGH%20TECHNOLOGY%20%28MSP%29%20FOR%20IsDB%20MEMBER%20COUNTRIES.pdf"
+      "https://www.isdb.org/scholarships"
     ]
   },
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "eligibility.ageMax",
-        "problem": "The draft states 40, but the source specifies 35 for PhD study, which is the primary focus of the MSP."
-      },
-      {
         "field": "applicantStages",
-        "problem": "The draft lists 'master' and 'phd' as applicant stages, but the program requires an M.Sc. for PhD study and a Ph.D. for post-doctoral research."
+        "problem": "The draft lists 'intermediate', 'bachelor', and 'master' as applicant stages, but the provided text does not specify eligibility criteria for applicant stages, only mentioning program types (Undergraduate, M.Sc., Ph.D.)."
       },
       {
-        "field": "eligibility.experienceYears",
-        "problem": "The draft states 2 years, but the source specifies 2 years for PhD and 5 years for post-doctoral research."
+        "field": "fields",
+        "problem": "The draft lists 'Applied Sciences' and 'High Technology' as fields, but the text only links these specifically to the Merit Scholarship Program (MSP), not the entire IsDB scholarship portfolio."
+      },
+      {
+        "field": "funding.type",
+        "problem": "The text does not explicitly state the scholarship is 'fully-funded'."
+      },
+      {
+        "field": "funding.tuitionCovered",
+        "problem": "The text does not explicitly confirm tuition is covered."
       }
     ],
     "fixes": {
-      "eligibility.ageMax": 35,
-      "applicantStages": [
-        "master"
-      ],
-      "eligibility.experienceYears": 2
+      "applicantStages": null,
+      "fields": null,
+      "funding.type": null,
+      "funding.tuitionCovered": null
     },
     "passedFields": [
       "fundedLevels",
-      "fields",
       "eligibility.nationalities",
       "eligibility.other",
-      "funding.type",
-      "funding.otherBenefits",
-      "cycles[0].apply.url",
       "cycles[0].label",
-      "eligibility.ageMax",
-      "applicantStages",
-      "eligibility.experienceYears"
+      "funding.type",
+      "funding.tuitionCovered"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key"
   },
   "usage": {
-    "turns": 5,
-    "fetches": 2,
-    "searches": 1,
-    "inputTokens": 11121,
-    "outputTokens": 2312
+    "turns": 2,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 3749,
+    "outputTokens": 1200
   }
 }
