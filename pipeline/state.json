@@ -244,10 +244,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 622
+        "2026-12-01": 623
       },
       "tokensByDay": {
-        "2026-12-01": 1086662
+        "2026-12-01": 1088792
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -295,10 +295,10 @@
         "gemini:2": {
           "callsByDay": {
             "2026-11-29": 1,
-            "2026-12-01": 173
+            "2026-12-01": 174
           },
           "tokensByDay": {
-            "2026-12-01": 299591
+            "2026-12-01": 301721
           },
           "cooldownUntil": "2026-12-01T07:59:59.620Z",
           "lastError": "lease failed",
@@ -11828,7 +11828,7 @@
     "saarc-higher-education-commission-hec-pakistan": {
       "seedId": "hec-saarc-chair-fellowship-scholarship",
       "programId": "saarc-higher-education-commission-hec-pakistan",
-      "status": "verifying",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -11839,10 +11839,10 @@
         "funding.type",
         "funding.currency",
         "funding.otherBenefits",
-        "cycles[0].apply.url",
         "cycles[0].label",
         "cycles[0].dates.deadline",
-        "cycles[0].dates.studyStart"
+        "cycles[0].dates.studyStart",
+        "cycles[0].apply.url"
       ],
       "attempts": 3,
       "notes": "Extracted details for the SAARC scholarship at Bangladesh University of Professionals (BUP) for 2026-27. The scholarship offers an 80% tuition fee waiver for Pakistani students. Application is direct to the university.",
@@ -11852,7 +11852,7 @@
       "sourceHashes": {
         "https://www.hec.gov.pk/english/HECAnnouncements/Pages/SAARC-Scholarship.aspx": "0ca6f529b9a9b76912d53b83987de310c2d71b33cbd7c706d5c8dbe23fc81780"
       },
-      "lastResearchedAt": "2026-12-01T09:00:34.141Z",
+      "lastResearchedAt": "2026-12-01T09:36:19.559Z",
       "turns": 6,
       "fetches": 3,
       "searches": 0,
@@ -11893,7 +11893,7 @@
     "higher-education-commission-hec-pakistan-pm-youth-programme": {
       "seedId": "hec-pmnls-laptop-scheme",
       "programId": "higher-education-commission-hec-pakistan-pm-youth-programme",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -11904,7 +11904,7 @@
         "cycles[0].label",
         "eligibility.other"
       ],
-      "attempts": 1,
+      "attempts": 2,
       "notes": "The Prime Minister's National Laptop Scheme (PMNLS) is a government initiative for students in Pakistan. The official HEC page confirms the scheme exists but does not currently provide an active application window or deadline, indicating it is closed.",
       "sources": [
         "https://www.hec.gov.pk/english/services/students/pmnls/Pages/default.aspx"
@@ -11919,7 +11919,7 @@
       "inputTokens": 2652,
       "outputTokens": 1213,
       "lastError": null,
-      "updatedAt": "2026-12-01T07:35:37.946Z"
+      "updatedAt": "2026-12-01T09:36:19.559Z"
     },
     "pakistan-bait-ul-mal-pbm-government-of-pakistan": {
       "seedId": "pbm-individual-financial-assistance-education",

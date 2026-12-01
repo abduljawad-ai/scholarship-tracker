@@ -1,8 +1,8 @@
 {
   "programId": "saarc-higher-education-commission-hec-pakistan",
   "seedId": "hec-saarc-chair-fellowship-scholarship",
-  "researchedAt": "2026-12-01T09:00:34.141Z",
-  "notes": "Extracted scholarship details for SAARC students at BUP from the official HEC announcement. The scholarship offers an 80% tuition fee waiver for Pakistani students. Application is direct to BUP.",
+  "researchedAt": "2026-12-01T09:36:19.559Z",
+  "notes": "Extracted details for the SAARC scholarship at Bangladesh University of Professionals (BUP) for 2026-27. The scholarship offers an 80% tuition fee waiver for Pakistani students. Application is direct to the university.",
   "sources": [
     {
       "url": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/SAARC-Scholarship.aspx",
@@ -11,14 +11,7 @@
       "class": "gov"
     }
   ],
-  "support": [
-    {
-      "field": "cycles[0].apply.url",
-      "value": "https://internationalstudents.bup.edu.bd/",
-      "sourceUrl": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/SAARC-Scholarship.aspx",
-      "quote": "https://internationalstudents.bup.edu.bd/"
-    }
-  ],
+  "support": [],
   "sectionSources": {
     "cycles": [
       "https://www.hec.gov.pk/english/HECAnnouncements/Pages/SAARC-Scholarship.aspx"
@@ -29,16 +22,21 @@
     "problems": [
       {
         "field": "cycles[0].dates.deadline",
-        "problem": "The deadline is missing in the draft but provided in the source as 31 December 2026."
+        "problem": "The deadline is explicitly stated as 31 December 2026 in the source, but it is null in the draft."
       },
       {
         "field": "cycles[0].dates.studyStart",
-        "problem": "The study start date is missing in the draft but provided in the source as 31 January 2027."
+        "problem": "The study start date (classes commence) is stated as 31 January 2027 in the source, but it is null in the draft."
+      },
+      {
+        "field": "cycles[0].apply.url",
+        "problem": "The source provides a specific URL for international students (https://internationalstudents.bup.edu.bd/), but it is null in the draft."
       }
     ],
     "fixes": {
       "cycles[0].dates.deadline": "2026-12-31",
-      "cycles[0].dates.studyStart": "2027-01-31"
+      "cycles[0].dates.studyStart": "2027-01-31",
+      "cycles[0].apply.url": "https://internationalstudents.bup.edu.bd/"
     },
     "passedFields": [
       "fundedLevels",
@@ -49,10 +47,10 @@
       "funding.type",
       "funding.currency",
       "funding.otherBenefits",
-      "cycles[0].apply.url",
       "cycles[0].label",
       "cycles[0].dates.deadline",
-      "cycles[0].dates.studyStart"
+      "cycles[0].dates.studyStart",
+      "cycles[0].apply.url"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:2",
@@ -62,7 +60,7 @@
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 3438,
-    "outputTokens": 1505
+    "inputTokens": 3772,
+    "outputTokens": 1349
   }
 }
