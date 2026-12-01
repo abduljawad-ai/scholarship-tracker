@@ -1,11 +1,11 @@
 {
   "programId": "united-states-educational-foundation-in-pakistan-usefp-us-de",
-  "seedId": "usefp-fulbright-scholar-program",
+  "seedId": "usefp-tea-program",
   "researchedAt": "2026-12-01T09:00:34.141Z",
-  "notes": "Extracted details for the Fulbright Scholar Program from the official USEFP page. The program is for post-doctoral research or lectureships. Deadline is October 28, 2026. Application is online, though no specific portal URL is provided beyond the general site.",
+  "notes": "The Fulbright Teaching Excellence and Achievement (TEA) Program is a 6-week professional development program for government school teachers in Pakistan, funded by the U.S. Department of State and administered by USEFP. The program is currently closed, with a deadline of February 26, 2026.",
   "sources": [
     {
-      "url": "https://www.usefp.org/scholarships/fulbright-scholar.cfm",
+      "url": "https://www.usefp.org/scholarships/tea.cfm",
       "title": null,
       "parentUrl": null,
       "class": "official-provider"
@@ -14,64 +14,52 @@
   "support": [
     {
       "field": "cycles[0].dates.deadline",
-      "value": "2026-10-28",
-      "sourceUrl": "https://www.usefp.org/scholarships/fulbright-scholar.cfm",
-      "quote": "Deadline\nOctober 28, 2026"
+      "value": "2026-02-26",
+      "sourceUrl": "https://www.usefp.org/scholarships/tea.cfm",
+      "quote": "Deadline\nFebruary 26, 2026"
+    },
+    {
+      "field": "eligibility.minDegree",
+      "value": "Bachelor's degree",
+      "sourceUrl": "https://www.usefp.org/scholarships/tea.cfm",
+      "quote": "Hold at least a Bachelor's degree or have 16 years of formal education completed."
+    },
+    {
+      "field": "eligibility.experienceYears",
+      "value": 5,
+      "sourceUrl": "https://www.usefp.org/scholarships/tea.cfm",
+      "quote": "Minimum of five years classroom teaching experience in Maths and Sciences."
     }
   ],
   "sectionSources": {
     "cycles": [
-      "https://www.usefp.org/scholarships/fulbright-scholar.cfm"
+      "https://www.usefp.org/scholarships/tea.cfm"
     ]
   },
   "verifier": {
-    "ok": false,
-    "problems": [
-      {
-        "field": "fundedLevels",
-        "problem": "The program is for post-doctoral research or lectureship, not PhD study."
-      },
-      {
-        "field": "applicantStages",
-        "problem": "The program is for scholars and professionals, not PhD students."
-      },
-      {
-        "field": "funding.tuitionCovered",
-        "problem": "The draft incorrectly states tuition is not covered; the program is fully funded."
-      }
-    ],
-    "fixes": {
-      "fundedLevels": [
-        "post-doctoral"
-      ],
-      "applicantStages": [
-        "post-doctoral",
-        "professional"
-      ],
-      "funding.tuitionCovered": true
-    },
+    "ok": true,
+    "problems": [],
+    "fixes": {},
     "passedFields": [
       "fields",
       "eligibility.minDegree",
+      "eligibility.experienceYears",
       "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
       "funding.otherBenefits",
       "cycles[0].dates.deadline",
-      "cycles[0].label",
-      "fundedLevels",
-      "applicantStages",
-      "funding.tuitionCovered"
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:1",
     "warning": "same-provider-key"
   },
   "usage": {
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 3924,
-    "outputTokens": 1116
+    "inputTokens": 4109,
+    "outputTokens": 1579
   }
 }

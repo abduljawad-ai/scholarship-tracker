@@ -244,10 +244,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 364
+        "2026-12-01": 370
       },
       "tokensByDay": {
-        "2026-12-01": 634170
+        "2026-12-01": 643631
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -295,10 +295,10 @@
         "gemini:2": {
           "callsByDay": {
             "2026-11-29": 1,
-            "2026-12-01": 74
+            "2026-12-01": 77
           },
           "tokensByDay": {
-            "2026-12-01": 122119
+            "2026-12-01": 125859
           },
           "cooldownUntil": "2026-12-01T07:59:59.620Z",
           "lastError": "lease failed",
@@ -307,10 +307,10 @@
         },
         "gemini:1": {
           "callsByDay": {
-            "2026-12-01": 86
+            "2026-12-01": 89
           },
           "tokensByDay": {
-            "2026-12-01": 160331
+            "2026-12-01": 166052
           },
           "cooldownUntil": "2026-12-01T07:59:59.421Z",
           "lastError": "lease failed",
@@ -7559,37 +7559,35 @@
       "updatedAt": "2026-12-01T09:00:34.141Z"
     },
     "united-states-educational-foundation-in-pakistan-usefp-us-de": {
-      "seedId": "usefp-fulbright-scholar-program",
+      "seedId": "usefp-tea-program",
       "programId": "united-states-educational-foundation-in-pakistan-usefp-us-de",
       "status": "published",
-      "verification": "partial",
+      "verification": "passed",
       "passedFields": [
         "fields",
         "eligibility.minDegree",
+        "eligibility.experienceYears",
         "eligibility.nationalities",
         "eligibility.other",
         "funding.type",
         "funding.otherBenefits",
         "cycles[0].dates.deadline",
-        "cycles[0].label",
-        "fundedLevels",
-        "applicantStages",
-        "funding.tuitionCovered"
+        "cycles[0].label"
       ],
       "attempts": 2,
-      "notes": "Extracted details for the Fulbright Scholar Program from the official USEFP page. The program is for post-doctoral research or lectureships. Deadline is October 28, 2026. Application is online, though no specific portal URL is provided beyond the general site.",
+      "notes": "The Fulbright Teaching Excellence and Achievement (TEA) Program is a 6-week professional development program for government school teachers in Pakistan, funded by the U.S. Department of State and administered by USEFP. The program is currently closed, with a deadline of February 26, 2026.",
       "sources": [
-        "https://www.usefp.org/scholarships/fulbright-scholar.cfm"
+        "https://www.usefp.org/scholarships/tea.cfm"
       ],
       "sourceHashes": {
-        "https://www.usefp.org/scholarships/fulbright-scholar.cfm": "dff09471f99d62560de1431214d19cbc4bae9b9ae17bbe581343595ffcf43e15"
+        "https://www.usefp.org/scholarships/tea.cfm": "e34b6c46efb8395e2ed86410c9bf753ba98dcd34ab4e0065204d156b28a0684f"
       },
       "lastResearchedAt": "2026-12-01T09:00:34.141Z",
-      "turns": 3,
+      "turns": 4,
       "fetches": 2,
       "searches": 0,
-      "inputTokens": 5139,
-      "outputTokens": 1449,
+      "inputTokens": 8154,
+      "outputTokens": 2897,
       "lastError": null,
       "updatedAt": "2026-12-01T09:00:34.141Z"
     },
@@ -7697,36 +7695,13 @@
       "lastError": null,
       "updatedAt": "2026-12-01T09:00:34.141Z"
     },
-    "usefp-tea-program": {
-      "seedId": "usefp-tea-program",
-      "programId": null,
-      "status": "researching",
-      "verification": null,
-      "passedFields": [],
-      "attempts": 2,
-      "notes": "The Fulbright Teaching Excellence and Achievement (TEA) Program is a 6-week professional development program for government school teachers in Pakistan. It is funded by the U.S. Department of State and administered by USEFP. The program is currently closed, with a deadline of February 26, 2026.",
-      "sources": [
-        "https://www.usefp.org/scholarships/tea.cfm"
-      ],
-      "sourceHashes": {
-        "https://www.usefp.org/scholarships/tea.cfm": "e34b6c46efb8395e2ed86410c9bf753ba98dcd34ab4e0065204d156b28a0684f"
-      },
-      "lastResearchedAt": null,
-      "turns": 2,
-      "fetches": 1,
-      "searches": 0,
-      "inputTokens": 4045,
-      "outputTokens": 1318,
-      "lastError": null,
-      "updatedAt": "2026-12-01T09:00:34.141Z"
-    },
     "uk-chevening-scholarships": {
       "seedId": "uk-chevening-scholarships",
       "programId": null,
-      "status": "failed",
+      "status": "researching",
       "verification": "failed",
       "passedFields": [],
-      "attempts": 1,
+      "attempts": 2,
       "notes": "I have confirmed that Chevening is a fully-funded UK government scholarship for master's degrees, open to Pakistani citizens. The official page provides general information but does not currently list a specific deadline for the next cycle, as the application window is not currently open.",
       "sources": [
         "https://www.chevening.org/scholarships/"
@@ -7740,8 +7715,8 @@
       "searches": 0,
       "inputTokens": 4189,
       "outputTokens": 1252,
-      "lastError": "no passed fields",
-      "updatedAt": "2026-12-01T07:35:37.946Z"
+      "lastError": null,
+      "updatedAt": "2026-12-01T09:00:34.141Z"
     },
     "commonwealth-masters-scholarships-uk": {
       "seedId": "commonwealth-masters-scholarships-uk",
