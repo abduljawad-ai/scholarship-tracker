@@ -149,3 +149,13 @@ test('the index entry has no trust label or deadline verification flag', () => {
   expect('deadlineVerified' in entry).toBe(false)
   expect(entry.sourceCount).toBeGreaterThan(0)
 })
+
+test('toIndexEntry carries the verification flag', () => {
+  const entry = toIndexEntry({ ...loadPrograms()[0]!, verification: 'unverified' })
+  expect(entry.verification).toBe('unverified')
+})
+
+test('an unverified card is not excluded from the eligible filter', () => {
+  const list = [toIndexEntry({ ...loadPrograms()[0]!, verification: 'unverified' })]
+  expect(filterIndex(list, { ...baseFilters, eligibleOnly: true }, now).length).toBe(1)
+})

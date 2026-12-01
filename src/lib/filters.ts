@@ -25,6 +25,8 @@ export interface ProgramIndexEntry {
   sourceCount: number
   /** "program" for a researched listing, "lead" for an unconfirmed pointer. */
   kind: "program" | "lead"
+  /** "verified" for an official-source listing, "unverified" for a reported one. */
+  verification: "verified" | "unverified"
   /** Lifecycle for grouping/labels; "unknown" for an unchecked lead. */
   lifecycle: "active" | "closed" | "unknown"
   /** Lead source URL, set only for kind === "lead". */
@@ -109,6 +111,7 @@ export function toIndexEntry(program: Program): ProgramIndexEntry {
     lastChecked,
     sourceCount: sources.length,
     kind: "program",
+    verification: program.verification,
     lifecycle: status === "active" ? "active" : "closed",
   }
 }
@@ -138,6 +141,7 @@ export function toIndexEntryFromLead(lead: Lead): ProgramIndexEntry {
     lastChecked: lead.lastChecked,
     sourceCount: 1,
     kind: "lead",
+    verification: "unverified",
     lifecycle: "unknown",
     sourceUrl: lead.sourceUrl,
   }

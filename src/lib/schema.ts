@@ -123,6 +123,11 @@ export const ProgramSchema = z
       .strict(),
     cycles: z.array(CycleSchema).min(1),
     sources: z.array(ProgramSourceSchema).min(1),
+    // "verified" is the default so every existing program file stays valid;
+    // "unverified" marks a researched listing with no official source.
+    verification: z.enum(["verified", "unverified"]).default("verified"),
+    // School-level awards (Grade 1 upward) that do not map to a degree level.
+    grades: z.array(z.string()).default([]),
     details: z.array(DetailBlockSchema).optional(),
     firstSeen: IsoDateTime,
     lastUpdated: IsoDateTime,

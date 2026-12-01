@@ -74,3 +74,15 @@ test('a bullets block can be ordered for numbered steps', () => {
   })
   expect(p.details![0]).toMatchObject({ type: 'bullets', ordered: true })
 })
+
+test('a program with no verification field parses as verified', () => {
+  const p = parseProgram(seed)
+  expect(p.verification).toBe('verified')
+  expect(p.grades).toEqual([])
+})
+
+test('an unverified school-grade program parses', () => {
+  const p = parseProgram({ ...seed, verification: 'unverified', grades: ['Grade 3', 'Grade 5'] })
+  expect(p.verification).toBe('unverified')
+  expect(p.grades).toEqual(['Grade 3', 'Grade 5'])
+})
