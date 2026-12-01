@@ -1,0 +1,58 @@
+{
+  "programId": "sukkur-iba-university",
+  "seedId": "sukkur-iba-nthp",
+  "researchedAt": "2026-12-01T09:00:34.141Z",
+  "notes": "The OGDC National Talent Hunt Program (NTHP) at Sukkur IBA University is a fully funded scholarship program for undergraduate studies. It involves a six-month foundation semester, after which the top 200 performers are admitted to regular degree programs. The official page confirms the program is open for 2027, but no specific deadline or direct application URL was found on the main page.",
+  "sources": [
+    {
+      "url": "https://nthp.iba-suk.edu.pk/",
+      "title": null,
+      "parentUrl": null,
+      "class": "edu"
+    }
+  ],
+  "support": [],
+  "sectionSources": {
+    "cycles": [
+      "https://nthp.iba-suk.edu.pk/"
+    ]
+  },
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "fields",
+        "problem": "The provided fields (Business Administration, Mathematics, Engineering, Education) are not explicitly listed in the provided text as the only available programs."
+      },
+      {
+        "field": "cycles[0].status",
+        "problem": "The status is set to 'open' based on the text 'ADMISSION OPEN NOW!', but no specific deadline or start date is provided to confirm the cycle status."
+      }
+    ],
+    "fixes": {
+      "fields": null,
+      "cycles[0].status": "open"
+    },
+    "passedFields": [
+      "fundedLevels",
+      "applicantStages",
+      "eligibility.nationalities",
+      "eligibility.other",
+      "funding.type",
+      "funding.otherBenefits",
+      "cycles[0].label",
+      "fields",
+      "cycles[0].status"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:1",
+    "warning": "same-provider-key"
+  },
+  "usage": {
+    "turns": 3,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 7011,
+    "outputTokens": 1387
+  }
+}
