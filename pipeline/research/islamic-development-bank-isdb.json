@@ -1,0 +1,86 @@
+{
+  "programId": "islamic-development-bank-isdb",
+  "seedId": "isdb-scholarship-programmes",
+  "researchedAt": "2026-12-01T10:31:41.547Z",
+  "notes": "The Islamic Development Bank (IsDB) Merit Scholarship Program (MSP) is available for Pakistani students at the PhD and post-doctoral levels in applied sciences and high technology. The program requires institutional nomination and is not for individual applicants. It covers tuition, a monthly stipend, medical insurance, and travel. The application portal is https://isdbscholarships.smartsimple.com.",
+  "sources": [
+    {
+      "url": "https://www.isdb.org/scholarships",
+      "title": null,
+      "parentUrl": null,
+      "class": "official-provider"
+    },
+    {
+      "url": "https://www.isdb.org/sites/default/files/media/documents/2025-01/Booklet%20-%20MERIT%20SCHOLARSHIP%20PROGRAM%20FOR%20HIGH%20TECHNOLOGY%20%28MSP%29%20FOR%20IsDB%20MEMBER%20COUNTRIES.pdf",
+      "title": null,
+      "parentUrl": "https://www.isdb.org/scholarships",
+      "class": "official-provider"
+    }
+  ],
+  "support": [
+    {
+      "field": "eligibility.nationalities",
+      "value": "PK",
+      "sourceUrl": "https://www.isdb.org/sites/default/files/media/documents/2025-01/Booklet%20-%20MERIT%20SCHOLARSHIP%20PROGRAM%20FOR%20HIGH%20TECHNOLOGY%20%28MSP%29%20FOR%20IsDB%20MEMBER%20COUNTRIES.pdf",
+      "quote": "39. Pakistan"
+    },
+    {
+      "field": "cycles[0].apply.url",
+      "value": "https://isdbscholarships.smartsimple.com",
+      "sourceUrl": "https://www.isdb.org/sites/default/files/media/documents/2025-01/Booklet%20-%20MERIT%20SCHOLARSHIP%20PROGRAM%20FOR%20HIGH%20TECHNOLOGY%20%28MSP%29%20FOR%20IsDB%20MEMBER%20COUNTRIES.pdf",
+      "quote": "https://isdbscholarships.smartsimple.com"
+    }
+  ],
+  "sectionSources": {
+    "cycles": [
+      "https://www.isdb.org/sites/default/files/media/documents/2025-01/Booklet%20-%20MERIT%20SCHOLARSHIP%20PROGRAM%20FOR%20HIGH%20TECHNOLOGY%20%28MSP%29%20FOR%20IsDB%20MEMBER%20COUNTRIES.pdf"
+    ]
+  },
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "eligibility.ageMax",
+        "problem": "The draft states 40, but the source specifies 35 for PhD study, which is the primary focus of the MSP."
+      },
+      {
+        "field": "applicantStages",
+        "problem": "The draft lists 'master' and 'phd' as applicant stages, but the program requires an M.Sc. for PhD study and a Ph.D. for post-doctoral research."
+      },
+      {
+        "field": "eligibility.experienceYears",
+        "problem": "The draft states 2 years, but the source specifies 2 years for PhD and 5 years for post-doctoral research."
+      }
+    ],
+    "fixes": {
+      "eligibility.ageMax": 35,
+      "applicantStages": [
+        "master"
+      ],
+      "eligibility.experienceYears": 2
+    },
+    "passedFields": [
+      "fundedLevels",
+      "fields",
+      "eligibility.nationalities",
+      "eligibility.other",
+      "funding.type",
+      "funding.otherBenefits",
+      "cycles[0].apply.url",
+      "cycles[0].label",
+      "eligibility.ageMax",
+      "applicantStages",
+      "eligibility.experienceYears"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:8",
+    "warning": "same-provider-key"
+  },
+  "usage": {
+    "turns": 5,
+    "fetches": 2,
+    "searches": 1,
+    "inputTokens": 11121,
+    "outputTokens": 2312
+  }
+}
