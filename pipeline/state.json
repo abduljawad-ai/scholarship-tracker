@@ -119,10 +119,10 @@
       "callsByDay": {
         "2026-11-28": 9,
         "2026-11-29": 91,
-        "2026-12-01": 7
+        "2026-12-01": 8
       },
       "tokensByDay": {
-        "2026-12-01": 11801
+        "2026-12-01": 13414
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -237,20 +237,25 @@
           "lastFailureKind": "network"
         },
         "groq:9": {
-          "callsByDay": {},
+          "callsByDay": {
+            "2026-12-01": 1
+          },
           "cooldownUntil": null,
           "lastError": null,
-          "fingerprint": "6733730d99e06d1d"
+          "fingerprint": "6733730d99e06d1d",
+          "tokensByDay": {
+            "2026-12-01": 1613
+          }
         }
       }
     },
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 57
+        "2026-12-01": 64
       },
       "tokensByDay": {
-        "2026-12-01": 86199
+        "2026-12-01": 102413
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -298,10 +303,10 @@
         "gemini:2": {
           "callsByDay": {
             "2026-11-29": 1,
-            "2026-12-01": 17
+            "2026-12-01": 19
           },
           "tokensByDay": {
-            "2026-12-01": 24193
+            "2026-12-01": 28711
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -310,10 +315,10 @@
         },
         "gemini:1": {
           "callsByDay": {
-            "2026-12-01": 19
+            "2026-12-01": 20
           },
           "tokensByDay": {
-            "2026-12-01": 28969
+            "2026-12-01": 31007
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -323,10 +328,10 @@
         },
         "gemini:8": {
           "callsByDay": {
-            "2026-12-01": 21
+            "2026-12-01": 25
           },
           "tokensByDay": {
-            "2026-12-01": 33037
+            "2026-12-01": 42695
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -15322,33 +15327,34 @@
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
-        "applicantStages",
         "fields",
         "eligibility.nationalities",
         "eligibility.other",
         "funding.type",
+        "funding.currency",
         "funding.otherBenefits",
         "cycles[0].label",
+        "applicantStages",
         "cycles[0].dates.deadline",
         "cycles[0].dates.studyStart",
         "cycles[0].apply.url"
       ],
-      "attempts": 5,
-      "notes": "The HEC page provides details for the SAARC scholarship at Bangladesh University of Professionals (BUP) for the 2026-27 session. It offers an 80% tuition fee waiver for Pakistani students. The application process is direct to BUP.",
+      "attempts": 6,
+      "notes": "The HEC page provides details for the 2026-27 SAARC scholarship at BUP, Bangladesh. It offers an 80% tuition waiver for Pakistani students. The deadline is 31 December 2026, and classes start 31 January 2027. Applicants must apply directly to BUP.",
       "sources": [
         "https://www.hec.gov.pk/english/HECAnnouncements/Pages/SAARC-Scholarship.aspx"
       ],
       "sourceHashes": {
         "https://www.hec.gov.pk/english/HECAnnouncements/Pages/SAARC-Scholarship.aspx": "0ca6f529b9a9b76912d53b83987de310c2d71b33cbd7c706d5c8dbe23fc81780"
       },
-      "lastResearchedAt": "2026-12-01T10:45:11.635Z",
-      "turns": 9,
-      "fetches": 5,
+      "lastResearchedAt": "2026-12-01T17:27:35.781Z",
+      "turns": 11,
+      "fetches": 6,
       "searches": 0,
-      "inputTokens": 15909,
-      "outputTokens": 6247,
+      "inputTokens": 19754,
+      "outputTokens": 7822,
       "lastError": null,
-      "updatedAt": "2026-12-01T10:45:11.635Z"
+      "updatedAt": "2026-12-01T17:27:35.781Z"
     },
     "higher-education-commission-hec-pakistan-campus-france": {
       "seedId": "hec-pak-france-peridot-research-program",
@@ -17334,20 +17340,47 @@
     "hec-gwadar-undergraduate-scholarships": {
       "seedId": "hec-gwadar-undergraduate-scholarships",
       "programId": "hec-gwadar-undergraduate-scholarships",
-      "status": "researching",
+      "status": "verifying",
       "verification": null,
       "passedFields": [],
       "attempts": 1,
-      "notes": null,
-      "sources": [],
-      "sourceHashes": {},
+      "notes": "The HEC page for the 'Award of scholarships to students from Gwadar' was fetched. The program is specifically for students from Gwadar pursuing undergraduate studies. The page does not provide a current deadline or active cycle information, as it references past sessions (Fall-2022, Spring-2023, Fall-2023).",
+      "sources": [
+        "https://www.hec.gov.pk/english/scholarshipsgrants/GUSP/Pages/default.aspx"
+      ],
+      "sourceHashes": {
+        "https://www.hec.gov.pk/english/scholarshipsgrants/GUSP/Pages/default.aspx": "d7e3ee67ef9454d1ec7d6c6d4a067045421067beb342605c7d9c16b34707ec41"
+      },
       "lastResearchedAt": null,
-      "turns": 0,
-      "fetches": 0,
+      "turns": 2,
+      "fetches": 1,
       "searches": 0,
-      "inputTokens": 0,
-      "outputTokens": 0,
+      "inputTokens": 3163,
+      "outputTokens": 1355,
       "lastError": null,
+      "updatedAt": "2026-12-01T17:27:35.781Z"
+    },
+    "hec-allama-iqbal-afghan-scholarships": {
+      "seedId": "hec-allama-iqbal-afghan-scholarships",
+      "programId": "hec-allama-iqbal-afghan-scholarships",
+      "status": "failed",
+      "verification": null,
+      "passedFields": [],
+      "attempts": 1,
+      "notes": "The Allama Muhammad Iqbal Scholarships for Afghan Students (Phase-III) is exclusively for Afghan nationals, not Pakistani students. No other scholarship programs for Pakistani students were found on this specific HEC page.",
+      "sources": [
+        "https://www.hec.gov.pk/english/scholarshipsgrants/amisp/Pages/default.aspx"
+      ],
+      "sourceHashes": {
+        "https://www.hec.gov.pk/english/scholarshipsgrants/amisp/Pages/default.aspx": "e797d1ec3463f2175ae34bfa9c8be19db82e08a848cd08bebb16ff70ffe04f10"
+      },
+      "lastResearchedAt": null,
+      "turns": 2,
+      "fetches": 1,
+      "searches": 0,
+      "inputTokens": 3263,
+      "outputTokens": 704,
+      "lastError": "empty draft",
       "updatedAt": "2026-12-01T17:27:35.781Z"
     }
   },

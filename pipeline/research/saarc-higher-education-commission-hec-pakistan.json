@@ -1,8 +1,8 @@
 {
   "programId": "saarc-higher-education-commission-hec-pakistan",
   "seedId": "hec-saarc-chair-fellowship-scholarship",
-  "researchedAt": "2026-12-01T10:45:11.635Z",
-  "notes": "The HEC page provides details for the SAARC scholarship at Bangladesh University of Professionals (BUP) for the 2026-27 session. It offers an 80% tuition fee waiver for Pakistani students. The application process is direct to BUP.",
+  "researchedAt": "2026-12-01T17:27:35.781Z",
+  "notes": "The HEC page provides details for the 2026-27 SAARC scholarship at BUP, Bangladesh. It offers an 80% tuition waiver for Pakistani students. The deadline is 31 December 2026, and classes start 31 January 2027. Applicants must apply directly to BUP.",
   "sources": [
     {
       "url": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/SAARC-Scholarship.aspx",
@@ -21,45 +21,53 @@
     "ok": false,
     "problems": [
       {
+        "field": "applicantStages",
+        "problem": "The draft lists 'bachelor' as an applicant stage for a scholarship that funds bachelor degrees, which is inconsistent with the requirement that applicants must be at the stage below the funded level."
+      },
+      {
         "field": "cycles[0].dates.deadline",
-        "problem": "The deadline is explicitly stated as 31 December 2026 in the source, but it is null in the draft."
+        "problem": "The deadline is missing in the draft but provided in the source as 31 December 2026."
       },
       {
         "field": "cycles[0].dates.studyStart",
-        "problem": "The study start date (classes commence) is stated as 31 January 2027 in the source, but it is null in the draft."
+        "problem": "The study start date is missing in the draft but provided in the source as 31 January 2027."
       },
       {
         "field": "cycles[0].apply.url",
-        "problem": "The source provides a specific URL for international students (https://internationalstudents.bup.edu.bd/), but it is null in the draft."
+        "problem": "The apply URL is missing in the draft but provided in the source as https://internationalstudents.bup.edu.bd/."
       }
     ],
     "fixes": {
+      "applicantStages": [
+        "intermediate"
+      ],
       "cycles[0].dates.deadline": "2026-12-31",
       "cycles[0].dates.studyStart": "2027-01-31",
       "cycles[0].apply.url": "https://internationalstudents.bup.edu.bd/"
     },
     "passedFields": [
       "fundedLevels",
-      "applicantStages",
       "fields",
       "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
+      "funding.currency",
       "funding.otherBenefits",
       "cycles[0].label",
+      "applicantStages",
       "cycles[0].dates.deadline",
       "cycles[0].dates.studyStart",
       "cycles[0].apply.url"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key"
   },
   "usage": {
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 3880,
-    "outputTokens": 1497
+    "inputTokens": 3845,
+    "outputTokens": 1575
   }
 }
