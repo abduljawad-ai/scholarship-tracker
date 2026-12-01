@@ -1,19 +1,13 @@
 {
   "programId": "commonwealth-shared-scholarships",
   "seedId": "commonwealth-shared-scholarships-uk",
-  "researchedAt": "2026-12-01T09:00:34.141Z",
-  "notes": "The Commonwealth Shared Scholarship is a fully funded Master's program for students from eligible Commonwealth countries, including Pakistan. Applications for the 2027/28 cycle are open via the CSC Central portal. The deadline is 8 December 2026.",
+  "researchedAt": "2026-12-01T09:36:19.559Z",
+  "notes": "Read the official Commonwealth Shared Scholarships page. Confirmed eligibility for Pakistan, master's level study, and that it is fully funded. The application deadline for the 2027/28 cycle is December 8, 2026.",
   "sources": [
     {
       "url": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/",
       "title": null,
       "parentUrl": null,
-      "class": "gov"
-    },
-    {
-      "url": "https://cscuk.fcdo.gov.uk/apply/",
-      "title": null,
-      "parentUrl": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/",
       "class": "gov"
     }
   ],
@@ -41,11 +35,16 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' as an applicant stage, but the source explicitly states these scholarships are for Master’s courses only and not for undergraduate study."
+        "problem": "The draft lists 'bachelor' as the applicant stage, but the source does not explicitly state the applicant must be a bachelor student; it only specifies the scholarship is for Master's study."
+      },
+      {
+        "field": "cycles[0].apply.url",
+        "problem": "The draft has a null URL, but the source mentions 'CSC Central' as the application system."
       }
     ],
     "fixes": {
-      "applicantStages": []
+      "applicantStages": [],
+      "cycles[0].apply.portalName": "CSC Central"
     },
     "passedFields": [
       "fundedLevels",
@@ -56,17 +55,17 @@
       "cycles[0].dates.deadline",
       "cycles[0].dates.studyStart",
       "cycles[0].label",
-      "applicantStages"
+      "cycles[0].apply.portalName"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key"
   },
   "usage": {
-    "turns": 6,
-    "fetches": 3,
-    "searches": 2,
-    "inputTokens": 15626,
-    "outputTokens": 2708
+    "turns": 2,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 4456,
+    "outputTokens": 1536
   }
 }
