@@ -1,76 +1,61 @@
 {
   "programId": "institute-of-business-administration-iba-karachi",
-  "seedId": "iba-karachi-nthp",
+  "seedId": "iba-karachi-financial-assistance",
   "researchedAt": "2026-12-01T10:45:11.635Z",
-  "notes": "I have identified the IBA National Talent Hunt Program (NTHP). It is an orientation and aptitude test preparation program for students who have completed their intermediate education. The program is currently accepting applications for the 2028 cycle. I have the application portal URL and the deadline for the 2028 cycle.",
+  "notes": "I have reviewed the official IBA Karachi financial assistance page. The institution offers need-based scholarships, Qarz-e-Hasna, and fee installment plans for enrolled and prospective students. The application process is ongoing and managed through an online portal, with specific dates tied to admission cycles rather than a single annual deadline. No specific deadline is listed on the main page.",
   "sources": [
     {
-      "url": "https://nthp.iba.edu.pk/",
+      "url": "https://www.iba.edu.pk/financialassistance/",
       "title": null,
       "parentUrl": null,
       "class": "edu"
     }
   ],
-  "support": [
-    {
-      "field": "cycles[0].dates.opens",
-      "value": "2026-10-07",
-      "sourceUrl": "https://nthp.iba.edu.pk/",
-      "quote": "The Stage 1 One-page Pre-Application Form will be open from 7 October 2026 to 1 February 2027."
-    },
-    {
-      "field": "cycles[0].dates.deadline",
-      "value": "2027-02-01",
-      "sourceUrl": "https://nthp.iba.edu.pk/",
-      "quote": "The Stage 1 One-page Pre-Application Form will be open from 7 October 2026 to 1 February 2027."
-    }
-  ],
+  "support": [],
   "sectionSources": {
     "cycles": [
-      "https://nthp.iba.edu.pk/"
+      "https://www.iba.edu.pk/financialassistance/"
     ]
   },
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].status",
-        "problem": "The cycle 2028 dates (Oct 2026 to Feb 2027) have passed relative to the current date (Dec 2026), but the status is marked as 'open' without verification of current availability."
+        "field": "applicantStages",
+        "problem": "The draft includes 'intermediate', 'bachelor', and 'master' as applicant stages, but the source does not explicitly define these as the required applicant stages for all financial assistance programs."
       },
       {
-        "field": "cycles[0].apply.url",
-        "problem": "The apply URL is null, but the source provides a specific URL: https://talenthunt.iba.edu.pk/"
+        "field": "fields",
+        "problem": "The draft lists specific fields of study, but the source does not restrict financial assistance to these specific disciplines."
+      },
+      {
+        "field": "funding.tuitionCovered",
+        "problem": "The source does not state that tuition is not covered; it mentions need-based scholarships and installment plans which may cover tuition."
       }
     ],
     "fixes": {
-      "cycles[0].status": "closed",
-      "cycles[0].apply.url": "https://talenthunt.iba.edu.pk/"
+      "applicantStages": null,
+      "fields": null,
+      "funding.tuitionCovered": null
     },
     "passedFields": [
       "fundedLevels",
-      "applicantStages",
-      "fields",
-      "eligibility.minDegree",
-      "eligibility.minMarks",
       "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
       "funding.otherBenefits",
-      "cycles[0].dates.opens",
-      "cycles[0].dates.deadline",
       "cycles[0].label",
-      "cycles[0].status",
-      "cycles[0].apply.url"
+      "funding.tuitionCovered"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key"
   },
   "usage": {
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 3864,
-    "outputTokens": 1088
+    "inputTokens": 4025,
+    "outputTokens": 1338
   }
 }

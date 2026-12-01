@@ -244,10 +244,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 833
+        "2026-12-01": 838
       },
       "tokensByDay": {
-        "2026-12-01": 1543956
+        "2026-12-01": 1555623
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -295,10 +295,10 @@
         "gemini:2": {
           "callsByDay": {
             "2026-11-29": 1,
-            "2026-12-01": 278
+            "2026-12-01": 281
           },
           "tokensByDay": {
-            "2026-12-01": 532880
+            "2026-12-01": 540339
           },
           "cooldownUntil": "2026-12-01T07:59:59.620Z",
           "lastError": "lease failed",
@@ -307,10 +307,10 @@
         },
         "gemini:1": {
           "callsByDay": {
-            "2026-12-01": 277
+            "2026-12-01": 278
           },
           "tokensByDay": {
-            "2026-12-01": 517757
+            "2026-12-01": 519747
           },
           "cooldownUntil": "2026-12-01T07:59:59.421Z",
           "lastError": "lease failed",
@@ -320,10 +320,10 @@
         },
         "gemini:8": {
           "callsByDay": {
-            "2026-12-01": 278
+            "2026-12-01": 279
           },
           "tokensByDay": {
-            "2026-12-01": 493319
+            "2026-12-01": 495537
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -14793,42 +14793,33 @@
       "updatedAt": "2026-12-01T10:31:41.547Z"
     },
     "institute-of-business-administration-iba-karachi": {
-      "seedId": "iba-karachi-nthp",
+      "seedId": "iba-karachi-financial-assistance",
       "programId": "institute-of-business-administration-iba-karachi",
       "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
-        "applicantStages",
-        "fields",
-        "eligibility.minDegree",
-        "eligibility.minMarks",
         "eligibility.nationalities",
         "eligibility.other",
         "funding.type",
         "funding.otherBenefits",
-        "cycles[0].dates.opens",
-        "cycles[0].dates.deadline",
         "cycles[0].label",
-        "cycles[0].status",
-        "cycles[0].apply.url"
+        "funding.tuitionCovered"
       ],
-      "attempts": 5,
-      "notes": "I have identified the IBA National Talent Hunt Program (NTHP). It is an orientation and aptitude test preparation program for students who have completed their intermediate education. The program is currently accepting applications for the 2028 cycle. I have the application portal URL and the deadline for the 2028 cycle.",
+      "attempts": 1,
+      "notes": "I have reviewed the official IBA Karachi financial assistance page. The institution offers need-based scholarships, Qarz-e-Hasna, and fee installment plans for enrolled and prospective students. The application process is ongoing and managed through an online portal, with specific dates tied to admission cycles rather than a single annual deadline. No specific deadline is listed on the main page.",
       "sources": [
-        "https://nthp.iba.edu.pk/"
+        "https://www.iba.edu.pk/financialassistance/"
       ],
       "sourceHashes": {
-        "https://www.iba.edu.pk/financialassistance/": "23e6221b8deeef72dcd8209488be9d11a79c26bf9a2521833dd851492918f50f",
-        "https://www.iba.edu.pk/financialassistance/important-dates.php": "4226dcb9b9039a233487bf631dd17f29df2238699e4a3da2cb75b8f1792ae1e5",
-        "https://nthp.iba.edu.pk/": "7a4e2a22fef3f2ba029c78acfb459acd114ded71d56ed736815eb2081e995aa1"
+        "https://www.iba.edu.pk/financialassistance/": "23e6221b8deeef72dcd8209488be9d11a79c26bf9a2521833dd851492918f50f"
       },
       "lastResearchedAt": "2026-12-01T10:45:11.635Z",
-      "turns": 12,
-      "fetches": 7,
-      "searches": 2,
-      "inputTokens": 26393,
-      "outputTokens": 5586,
+      "turns": 2,
+      "fetches": 1,
+      "searches": 0,
+      "inputTokens": 4025,
+      "outputTokens": 1338,
       "lastError": null,
       "updatedAt": "2026-12-01T10:45:11.635Z"
     },
@@ -16286,10 +16277,10 @@
     "hec-gwadar-undergraduate-scholarships": {
       "seedId": "hec-gwadar-undergraduate-scholarships",
       "programId": null,
-      "status": "paused",
+      "status": "researching",
       "verification": null,
       "passedFields": [],
-      "attempts": 1,
+      "attempts": 2,
       "notes": "The HEC page for the Global Undergraduate Scholarship Program (GUSP) has been accessed. It provides information on the program, but the current status is not explicitly stated as open or closed with a specific deadline for the current cycle.",
       "sources": [
         "https://www.hec.gov.pk/english/scholarshipsgrants/GUSP/Pages/default.aspx"
@@ -16303,8 +16294,8 @@
       "searches": 0,
       "inputTokens": 1420,
       "outputTokens": 705,
-      "lastError": "no-capacity",
-      "updatedAt": "2026-12-01T10:31:41.547Z"
+      "lastError": null,
+      "updatedAt": "2026-12-01T10:45:11.635Z"
     },
     "hec-learning-opportunities-abroad": {
       "seedId": "hec-learning-opportunities-abroad",
@@ -16534,25 +16525,6 @@
       "outputTokens": 8396,
       "lastError": null,
       "updatedAt": "2026-12-01T10:31:41.547Z"
-    },
-    "iba-karachi-financial-assistance": {
-      "seedId": "iba-karachi-financial-assistance",
-      "programId": null,
-      "status": "researching",
-      "verification": null,
-      "passedFields": [],
-      "attempts": 1,
-      "notes": null,
-      "sources": [],
-      "sourceHashes": {},
-      "lastResearchedAt": null,
-      "turns": 0,
-      "fetches": 0,
-      "searches": 0,
-      "inputTokens": 0,
-      "outputTokens": 0,
-      "lastError": null,
-      "updatedAt": "2026-12-01T10:45:11.635Z"
     },
     "hec-post-doctoral-fellowship-programme": {
       "seedId": "hec-post-doctoral-fellowship-programme",
