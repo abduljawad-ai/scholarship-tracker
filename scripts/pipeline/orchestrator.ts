@@ -565,6 +565,11 @@ export async function runPipeline(options: OrchestratorOptions): Promise<Orchest
         keyLabel: verification.keyLabel,
         warning: verification.warning,
       }
+      if (process.env.PIPELINE_DEBUG) {
+        console.error(
+          `[verify ${seed.seedId}] ok=${verification.ok} passed=${verification.passedFields.join(",") || "(none)"} warning=${verification.warning ?? "-"} problems=${JSON.stringify(verification.problems)}`,
+        )
+      }
       if (verification.passedFields.length === 0) {
         session.verification = "failed"
         session.status = "failed"
