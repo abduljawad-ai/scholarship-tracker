@@ -244,10 +244,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 843
+        "2026-12-01": 845
       },
       "tokensByDay": {
-        "2026-12-01": 1566257
+        "2026-12-01": 1571824
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -307,10 +307,10 @@
         },
         "gemini:1": {
           "callsByDay": {
-            "2026-12-01": 279
+            "2026-12-01": 281
           },
           "tokensByDay": {
-            "2026-12-01": 521820
+            "2026-12-01": 527387
           },
           "cooldownUntil": "2026-12-01T07:59:59.421Z",
           "lastError": "lease failed",
@@ -14266,36 +14266,36 @@
       "updatedAt": "2026-12-01T09:36:19.559Z"
     },
     "higher-education-commission-hec-pakistan": {
-      "seedId": "hec-indigenous-phd-5000-fellowships",
+      "seedId": "hec-interim-placement-fresh-phds",
       "programId": "higher-education-commission-hec-pakistan",
       "status": "published",
       "verification": "partial",
       "passedFields": [
-        "fundedLevels",
         "fields",
+        "eligibility.minDegree",
         "eligibility.nationalities",
         "eligibility.other",
         "funding.type",
+        "funding.monthlyStipend",
+        "funding.currency",
         "funding.otherBenefits",
+        "cycles[0].dates.deadline",
         "cycles[0].label"
       ],
-      "attempts": 4,
-      "notes": "The HEC Indigenous Ph.D. Fellowship Program Phase-II is a government-funded program for Pakistani students. The official page confirms the program exists but does not currently list an active application cycle, deadline, or specific portal link for a new intake. The page focuses on Phase-I scholars and general objectives.",
+      "attempts": 1,
+      "notes": "The HEC IPFP is a post-doctoral placement program for fresh PhD graduates in Pakistan, providing a 12-month fellowship with a monthly stipend of PKR 150,000. It is not a traditional student scholarship but a professional development and placement initiative. The program includes the National Faculty Development Program (NFDP) and placement at Higher Education Institutions.",
       "sources": [
-        "https://www.hec.gov.pk/english/scholarshipsgrants/IPHDFP5000F/Pages/default.aspx"
+        "https://www.hec.gov.pk/english/scholarshipsgrants/IPFP/Pages/default.aspx"
       ],
       "sourceHashes": {
-        "https://www.hec.gov.pk/english/scholarshipsgrants/IPHDFP5000F/Pages/default.aspx": "bc1fdc98a9450037cbc228dee7dc484126f7dd6b31c2c24df3f960a206135ce9",
-        "https://www.hec.gov.pk/english/scholarshipsgrants/IPHDFP5000F/Pages/How-to-Apply.aspx": "564dcc9b0195bf5c4af94bbb10985896137b84d31dd68244c3127a96b97c088e",
-        "https://www.hec.gov.pk/english/scholarshipsgrants/IPHDFP5000F/Pages/Eligibility-Criteria.aspx": "6f3d0089e346152e097cc91704f9282bfc44ea0d68c8d27b094a396f866d8231",
-        "https://www.hec.gov.pk/english/scholarshipsgrants/IPHDFP5000F/Pages/Current-Status.aspx": "d696e61b16796004bc4cf915ed5660c0c21ff57ae5bd79a7affc6fc91d4d3fed"
+        "https://www.hec.gov.pk/english/scholarshipsgrants/IPFP/Pages/default.aspx": "3c5440544c865828a640a5d510ae046af190cfce9d4b6d0bd1ea173b65a31322"
       },
       "lastResearchedAt": "2026-12-01T10:45:11.635Z",
-      "turns": 32,
-      "fetches": 19,
-      "searches": 9,
-      "inputTokens": 58383,
-      "outputTokens": 13476,
+      "turns": 2,
+      "fetches": 1,
+      "searches": 0,
+      "inputTokens": 3797,
+      "outputTokens": 1482,
       "lastError": null,
       "updatedAt": "2026-12-01T10:45:11.635Z"
     },
@@ -14395,10 +14395,10 @@
     "hec-chinese-government-scholarship-bilateral": {
       "seedId": "hec-chinese-government-scholarship-bilateral",
       "programId": null,
-      "status": "paused",
+      "status": "researching",
       "verification": "failed",
       "passedFields": [],
-      "attempts": 4,
+      "attempts": 5,
       "notes": "The Chinese Government Scholarship Program 2027-28, administered by HEC Pakistan as the nominating agency, offers 61 seats (25 Bachelor, 21 Master, 15 PhD) for Pakistani students to study in China. The HEC scholarship portal deadline is 5 January 2027. The program supports undergraduate, master’s and doctoral degrees, including a preparatory Chinese language year where required.",
       "sources": [
         "https://www.hec.gov.pk/english/HECAnnouncements/Pages/CGS.aspx"
@@ -14415,8 +14415,8 @@
       "searches": 7,
       "inputTokens": 49667,
       "outputTokens": 13105,
-      "lastError": "no-capacity",
-      "updatedAt": "2026-12-01T10:31:41.547Z"
+      "lastError": null,
+      "updatedAt": "2026-12-01T10:45:11.635Z"
     },
     "hec-kuwait-government-scholarship": {
       "seedId": "hec-kuwait-government-scholarship",
@@ -16504,25 +16504,6 @@
     },
     "hec-post-doctoral-fellowship-programme": {
       "seedId": "hec-post-doctoral-fellowship-programme",
-      "programId": null,
-      "status": "researching",
-      "verification": null,
-      "passedFields": [],
-      "attempts": 1,
-      "notes": null,
-      "sources": [],
-      "sourceHashes": {},
-      "lastResearchedAt": null,
-      "turns": 0,
-      "fetches": 0,
-      "searches": 0,
-      "inputTokens": 0,
-      "outputTokens": 0,
-      "lastError": null,
-      "updatedAt": "2026-12-01T10:45:11.635Z"
-    },
-    "hec-interim-placement-fresh-phds": {
-      "seedId": "hec-interim-placement-fresh-phds",
       "programId": null,
       "status": "researching",
       "verification": null,
