@@ -1,0 +1,83 @@
+{
+  "programId": "ytb-islamic-development-bank-isdb-joint-scholarship-program-",
+  "seedId": "program:ytb-islamic-development-bank-isdb-joint-scholarship-program-",
+  "researchedAt": "2026-12-01T17:27:35.781Z",
+  "notes": "The YTB-IsDB Joint Scholarship Program 2026 is open for applications from January 10, 2026, to February 20, 2026. It covers Associate, Bachelor, Master’s, and PhD levels for students from IsDB member countries (including Pakistan) and Muslim communities. The scholarship is fully funded.",
+  "sources": [
+    {
+      "url": "https://www.turkiyeburslari.gov.tr/announcements/ytb-islamic-development-bank-isdb-joint-scholarship-program-2026-applicaiton-period-122",
+      "title": null,
+      "parentUrl": null,
+      "class": "gov"
+    }
+  ],
+  "support": [
+    {
+      "field": "cycles[0].dates.opens",
+      "value": "2026-01-10",
+      "sourceUrl": "https://www.turkiyeburslari.gov.tr/announcements/ytb-islamic-development-bank-isdb-joint-scholarship-program-2026-applicaiton-period-122",
+      "quote": "Application Dates: 10 January – 20 February 2026"
+    },
+    {
+      "field": "cycles[0].dates.deadline",
+      "value": "2026-02-20",
+      "sourceUrl": "https://www.turkiyeburslari.gov.tr/announcements/ytb-islamic-development-bank-isdb-joint-scholarship-program-2026-applicaiton-period-122",
+      "quote": "Application Dates: 10 January – 20 February 2026"
+    },
+    {
+      "field": "cycles[0].apply.url",
+      "value": "https://www.turkiyeburslari.gov.tr/",
+      "sourceUrl": "https://www.turkiyeburslari.gov.tr/announcements/ytb-islamic-development-bank-isdb-joint-scholarship-program-2026-applicaiton-period-122",
+      "quote": "Applications to the joint scholarship program are accepted only through the Türkiye Scholarships official website."
+    }
+  ],
+  "sectionSources": {
+    "cycles": [
+      "https://www.turkiyeburslari.gov.tr/announcements/ytb-islamic-development-bank-isdb-joint-scholarship-program-2026-applicaiton-period-122"
+    ]
+  },
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "fundedLevels",
+        "problem": "The draft omitted 'associate' level which is explicitly mentioned in the source."
+      },
+      {
+        "field": "applicantStages",
+        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the source does not specify applicant stages, and the draft incorrectly maps funded levels to applicant stages."
+      }
+    ],
+    "fixes": {
+      "fundedLevels": [
+        "associate",
+        "bachelor",
+        "master",
+        "phd"
+      ],
+      "applicantStages": null
+    },
+    "passedFields": [
+      "fields",
+      "eligibility.nationalities",
+      "eligibility.other",
+      "funding.type",
+      "funding.otherBenefits",
+      "cycles[0].dates.opens",
+      "cycles[0].dates.deadline",
+      "cycles[0].apply.url",
+      "cycles[0].label",
+      "fundedLevels"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:2",
+    "warning": "same-provider-key"
+  },
+  "usage": {
+    "turns": 2,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 3951,
+    "outputTokens": 2318
+  }
+}

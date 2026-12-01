@@ -119,7 +119,7 @@
       "callsByDay": {
         "2026-11-28": 9,
         "2026-11-29": 91,
-        "2026-12-01": 73
+        "2026-12-01": 74
       },
       "tokensByDay": {
         "2026-12-01": 113911
@@ -244,24 +244,26 @@
         },
         "groq:9": {
           "callsByDay": {
-            "2026-12-01": 26
+            "2026-12-01": 27
           },
-          "cooldownUntil": null,
-          "lastError": null,
+          "cooldownUntil": "2026-12-01T18:02:37.848Z",
+          "lastError": "lease failed",
           "fingerprint": "6733730d99e06d1d",
           "tokensByDay": {
             "2026-12-01": 52119
-          }
+          },
+          "lastFailureKind": "quota",
+          "orgId": "org_01m8s56ygqepesxebm9dsemyqk"
         }
       }
     },
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 327
+        "2026-12-01": 333
       },
       "tokensByDay": {
-        "2026-12-01": 542151
+        "2026-12-01": 551015
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -309,22 +311,22 @@
         "gemini:2": {
           "callsByDay": {
             "2026-11-29": 1,
-            "2026-12-01": 89
+            "2026-12-01": 92
           },
           "tokensByDay": {
-            "2026-12-01": 146716
+            "2026-12-01": 151993
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
           "fingerprint": "0a8b332a259b8aa9",
-          "lastFailureKind": "request"
+          "lastFailureKind": "network"
         },
         "gemini:1": {
           "callsByDay": {
-            "2026-12-01": 111
+            "2026-12-01": 113
           },
           "tokensByDay": {
-            "2026-12-01": 180240
+            "2026-12-01": 183827
           },
           "cooldownUntil": "2026-12-01T17:52:00.006Z",
           "lastError": "lease failed",
@@ -334,7 +336,7 @@
         },
         "gemini:8": {
           "callsByDay": {
-            "2026-12-01": 127
+            "2026-12-01": 128
           },
           "tokensByDay": {
             "2026-12-01": 215195
@@ -17459,21 +17461,34 @@
     "ytb-islamic-development-bank-isdb-joint-scholarship-program-": {
       "seedId": "program:ytb-islamic-development-bank-isdb-joint-scholarship-program-",
       "programId": "ytb-islamic-development-bank-isdb-joint-scholarship-program-",
-      "status": "researching",
-      "verification": null,
-      "passedFields": [],
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fields",
+        "eligibility.nationalities",
+        "eligibility.other",
+        "funding.type",
+        "funding.otherBenefits",
+        "cycles[0].dates.opens",
+        "cycles[0].dates.deadline",
+        "cycles[0].apply.url",
+        "cycles[0].label",
+        "fundedLevels"
+      ],
       "attempts": 2,
-      "notes": null,
+      "notes": "The YTB-IsDB Joint Scholarship Program 2026 is open for applications from January 10, 2026, to February 20, 2026. It covers Associate, Bachelor, Master’s, and PhD levels for students from IsDB member countries (including Pakistan) and Muslim communities. The scholarship is fully funded.",
       "sources": [
         "https://www.turkiyeburslari.gov.tr/announcements/ytb-islamic-development-bank-isdb-joint-scholarship-program-2026-applicaiton-period-122"
       ],
-      "sourceHashes": {},
-      "lastResearchedAt": null,
-      "turns": 0,
-      "fetches": 0,
+      "sourceHashes": {
+        "https://www.turkiyeburslari.gov.tr/announcements/ytb-islamic-development-bank-isdb-joint-scholarship-program-2026-applicaiton-period-122": "4a3a8d2d38c0fba627d7724d72e8a0dc20879934f3c3148c409b25d81433ece7"
+      },
+      "lastResearchedAt": "2026-12-01T17:27:35.781Z",
+      "turns": 2,
+      "fetches": 1,
       "searches": 0,
-      "inputTokens": 0,
-      "outputTokens": 0,
+      "inputTokens": 3951,
+      "outputTokens": 2318,
       "lastError": null,
       "updatedAt": "2026-12-01T17:27:35.781Z"
     },
@@ -17815,7 +17830,7 @@
     "university-of-melbourne": {
       "seedId": "unimelb-graduate-research-scholarships",
       "programId": "university-of-melbourne",
-      "status": "researching",
+      "status": "paused",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -17829,7 +17844,7 @@
         "applicantStages"
       ],
       "attempts": 6,
-      "notes": "The University of Melbourne Graduate Research Scholarships are open to international students, including those from Pakistan. The scholarship provides 100% fee remission, a stipend of $41,100 per year (2027 rate), a relocation grant, and OSHC. There is no specific deadline as consideration is automatic upon course application.",
+      "notes": "Confirmed University of Melbourne Graduate Research Scholarships for international students. Provides full fee offset and living allowance. Application is integrated with the course application. No specific deadline found as it is a rolling/integrated process.",
       "sources": [
         "https://scholarships.unimelb.edu.au/awards/graduate-research-scholarships"
       ],
@@ -17837,12 +17852,12 @@
         "https://scholarships.unimelb.edu.au/awards/graduate-research-scholarships": "559e55c582eee9f7fc37d7b6037651e9c00f2489a40272473e0078b64f26b978"
       },
       "lastResearchedAt": "2026-12-01T10:45:11.635Z",
-      "turns": 4,
+      "turns": 11,
       "fetches": 2,
       "searches": 0,
-      "inputTokens": 7942,
-      "outputTokens": 4307,
-      "lastError": null,
+      "inputTokens": 17998,
+      "outputTokens": 8798,
+      "lastError": "no-capacity",
       "updatedAt": "2026-12-01T17:27:35.781Z"
     },
     "university-of-toronto": {
