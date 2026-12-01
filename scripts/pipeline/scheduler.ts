@@ -82,6 +82,8 @@ export class RateLimitScheduler {
   private readonly sleep: (ms: number) => Promise<void>
   private readonly keys: KeyInstance[] = []
   private readonly leased = new Set<string>()
+  /** key label -> epoch ms of its last lease, for least-recently-used rotation */
+  private readonly lastLeasedAt = new Map<string, number>()
   /** group -> sliding 60s window */
   private readonly windows = new Map<string, Window>()
 
@@ -169,6 +171,11 @@ export class RateLimitScheduler {
 
       for (const id of order) {
         if (request.excludeProviders?.includes(id)) continue
+        // With several keys on one provider, spread the load: every call
+        // takes the least recently used key, so parallel sessions do not all
+        // queue behind the first key in the pool.
+        let best: KeyInstance | null = null
+        let bestAt = Number.POSITIVE_INFINITY
         for (const key of this.keys) {
           if (key.providerId !== id) continue
           if (request.excludeKeys?.includes(key.label)) continue
@@ -208,8 +215,13 @@ export class RateLimitScheduler {
             continue
           }
 
-          return this.makeLease(key, request)
+          const lastAt = this.lastLeasedAt.get(key.label) ?? 0
+          if (best === null || lastAt < bestAt) {
+            best = key
+            bestAt = lastAt
+          }
         }
+        if (best !== null) return this.makeLease(best, request)
       }
 
       if (earliestWait !== null && this.now().getTime() + earliestWait <= deadline) {
@@ -226,6 +238,7 @@ export class RateLimitScheduler {
 
   private makeLease(key: KeyInstance, request: LeaseRequest): KeyLease {
     this.leased.add(key.label)
+    this.lastLeasedAt.set(key.label, this.now().getTime())
     const estimate = request.estimatedInputTokens + request.maxOutputTokens
     let reserved = estimate
     const window = this.windowFor(key.group, this.now().getTime())

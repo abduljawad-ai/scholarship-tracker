@@ -59,6 +59,25 @@ describe('RateLimitScheduler', () => {
     expect(a.label).not.toBe(b.label)
   })
 
+  test('rotates to the least recently used key after a release', async () => {
+    const scheduler = new RateLimitScheduler({
+      config: configWithKeys('gemini', ['gemini:1', 'gemini:2', 'gemini:3']),
+      store: createMemoryStore(),
+      now: () => new Date('2026-12-01T10:00:00Z'),
+    })
+
+    const labels: string[] = []
+    for (let i = 0; i < 4; i += 1) {
+      const lease = await scheduler.lease({ task: 'extract', estimatedInputTokens: 10, maxOutputTokens: 10 })
+      labels.push(lease.label)
+      lease.release({ usage: { inputTokens: 10, outputTokens: 5 } })
+    }
+
+    // The first three calls use three different keys, then the rotation wraps.
+    expect(new Set(labels.slice(0, 3)).size).toBe(3)
+    expect(labels[3]).toBe(labels[0])
+  })
+
   test('waits for the minute window instead of overshooting RPM', async () => {
     let now = new Date('2026-12-01T10:00:00Z')
     const config = configWithKeys('gemini', ['gemini:1'])
