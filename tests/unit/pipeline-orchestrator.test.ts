@@ -318,4 +318,134 @@ describe('runPipeline', () => {
     expect(result.summary.paused).toHaveLength(1)
     expect(calls).toBe(2)
   })
+
+  test('skips a fresh, unchanged scholarship on the next run', async () => {
+    const base = deps({ dryRun: false })
+    const fetchImpl = vi.fn(async (input: string | URL | Request) => {
+      const url = String(input)
+      if (url.endsWith('/robots.txt')) {
+        return new Response('User-agent: *\nAllow: /\n', {
+          status: 200,
+          headers: { 'content-type': 'text/plain' },
+        })
+      }
+      return new Response(
+        '<html><body>Applications close on 15 January 2027.</body></html>',
+        { status: 200, headers: { 'content-type': 'text/html' } },
+      )
+    })
+
+    let turn = 0
+    const complete = vi.fn(async (): Promise<AiResponse> => {
+      turn += 1
+      const body: AgentTurnResponse =
+        turn === 1
+          ? { notes: 'reading the official page', next: { action: 'fetch', url: URL_A, from: URL_A } }
+          : {
+              notes: 'deadline 2027-01-15',
+              next: { action: 'finish' },
+              draft: DRAFT,
+              support: SUPPORT,
+              sectionSources: {},
+            }
+      return {
+        text: JSON.stringify(body),
+        providerId: 'gemini',
+        model: 'test',
+        keyLabel: 'gemini:1',
+        usage: { inputTokens: 5, outputTokens: 2 },
+      }
+    })
+
+    const first = await runPipeline({
+      ...base,
+      seeds: [seed()],
+      complete,
+      fetchImpl: fetchImpl as never,
+    } as never)
+
+    expect(first.summary.published).toHaveLength(1)
+    expect(first.report.sessions[0]?.status).toBe('published')
+    expect(first.report.sessions[0]?.keys.length).toBeGreaterThan(0)
+    expect(first.report.sessions[0]?.verifier?.provider).toBe('gemini')
+    expect(first.report.sessions[0]?.verification).toBe('passed')
+    const stored = base.store.get().sessions['chevening-pakistan']
+    expect(stored?.status).toBe('published')
+    expect(Object.keys(stored?.sourceHashes ?? {})).toContain(URL_A)
+
+    const secondComplete = vi.fn(async (): Promise<AiResponse> => {
+      throw new Error('a fresh scholarship must not be researched again')
+    })
+    const second = await runPipeline({
+      ...base,
+      seeds: [seed()],
+      complete: secondComplete,
+      fetchImpl: fetchImpl as never,
+    } as never)
+
+    expect(secondComplete).not.toHaveBeenCalled()
+    expect(second.summary.published).toHaveLength(0)
+    expect(second.summary.skipped).toContain('fresh')
+    expect(second.report.sessions[0]?.status).toBe('skipped')
+    expect(second.report.sessions[0]?.error).toBe('fresh')
+  })
+
+  test('a paused session resumes from its notes on the next run', async () => {
+    const base = deps({
+      budget: { turns: 1, fetches: 1, searches: 0, images: 0, inputTokens: 1000, outputTokens: 100 },
+    })
+    const stop = vi.fn(async (): Promise<AiResponse> => {
+      const body: AgentTurnResponse = {
+        notes: 'the deadline is on the apply page',
+        next: { action: 'fetch', url: URL_A, from: URL_A },
+      }
+      return { text: JSON.stringify(body), providerId: 'gemini', model: 'test', keyLabel: 'gemini:1' }
+    })
+
+    const first = await runPipeline({
+      ...base,
+      seeds: [seed()],
+      complete: stop,
+      fetchPage: async () => PAGE,
+    } as never)
+
+    expect(first.summary.paused).toHaveLength(1)
+    expect(base.store.get().sessions['chevening-pakistan']?.status).toBe('paused')
+    expect(base.store.get().sessions['chevening-pakistan']?.notes).toContain('deadline is on the apply page')
+
+    let calls = 0
+    let firstPrompt = ''
+    const finish = vi.fn(async (request: AiRequest): Promise<AiResponse> => {
+      calls += 1
+      if (calls === 1) firstPrompt = request.user
+      const body: AgentTurnResponse =
+        calls === 1
+          ? { notes: 'resumed, reading the page', next: { action: 'fetch', url: URL_A, from: URL_A } }
+          : {
+              notes: 'done',
+              next: { action: 'finish' },
+              draft: DRAFT,
+              support: SUPPORT,
+              sectionSources: {},
+            }
+      return {
+        text: JSON.stringify(body),
+        providerId: 'gemini',
+        model: 'test',
+        keyLabel: 'gemini:1',
+        usage: { inputTokens: 5, outputTokens: 2 },
+      }
+    })
+
+    const second = await runPipeline({
+      ...base,
+      budget: undefined,
+      seeds: [seed()],
+      complete: finish,
+      fetchPage: async () => PAGE,
+    } as never)
+
+    expect(second.summary.published).toHaveLength(1)
+    expect(firstPrompt).toContain('deadline is on the apply page')
+  })
 })

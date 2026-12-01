@@ -15,6 +15,11 @@ export function writeReport(config: PipelineConfig, report: RunReport): string {
   return filePath
 }
 
+/** Keep a Markdown table cell on one line and never break the columns. */
+function cell(value: string): string {
+  return value.replace(/\|/g, "\\|").replace(/\s+/g, " ").trim() || "-"
+}
+
 /** Markdown for `$GITHUB_STEP_SUMMARY`; short enough to read in one screen. */
 export function renderSummary(report: RunReport): string {
   const lines = [
@@ -78,6 +83,36 @@ export function renderSummary(report: RunReport): string {
   }
   if (report.warnings.length > 0) {
     lines.push("", "### Warnings", ...report.warnings.map((item) => `- ${item}`))
+  }
+
+  if (report.sessions.length > 0) {
+    lines.push(
+      "",
+      "### Sessions",
+      "| Scholarship | Status | Verification | Turns | Fetches | Searches | Tokens | Keys | Verifier | Commit | Error |",
+      "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
+      ...report.sessions.map((session) => {
+        const verifier = session.verifier
+          ? `${session.verifier.provider}/${session.verifier.keyLabel ?? "?"}`
+          : "-"
+        const commit = session.commit
+          ? session.commit.sha?.slice(0, 7) ?? session.commit.error ?? "none"
+          : "-"
+        return `| ${[
+          cell(session.programId ?? session.seedId),
+          session.status,
+          session.verification ?? "-",
+          String(session.turns),
+          String(session.fetches),
+          String(session.searches),
+          String(session.inputTokens + session.outputTokens),
+          cell(session.keys.join(", ")),
+          cell(verifier),
+          cell(commit),
+          cell(session.error ?? ""),
+        ].join(" | ")} |`
+      }),
+    )
   }
   if (report.unhealthy.length > 0) {
     lines.push(

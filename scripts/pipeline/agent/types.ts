@@ -83,6 +83,8 @@ export interface Observation {
   title: string | null
   text: string
   truncated: boolean
+  /** Content hash of the page as fetched; absent for test-hook observations. */
+  hash?: string
 }
 
 export interface SearchObservation {
@@ -117,7 +119,7 @@ export interface AgentBudget {
   outputTokens: number
 }
 
-export interface SessionCheckpoint {
+export interface ResearchCheckpoint {
   seedId: string
   notes: string
   turns: number
@@ -131,6 +133,8 @@ export interface ResearchResult {
   status: "finished" | "budget" | "failed"
   notes: string
   sources: SourceNote[]
+  /** Hashes of the pages this session read, keyed by URL, for the re-check. */
+  sourceHashes: Record<string, string>
   draft: ProgramDraft | null
   support: SupportFact[]
   sectionSources: Record<string, string[]>
@@ -155,7 +159,7 @@ export interface ResearchSessionDeps {
   seed: ResearchSeed
   existing: Program | null
   budget: AgentBudget
-  checkpoint?: SessionCheckpoint
+  checkpoint?: ResearchCheckpoint
   /** Shared with the agent tools so an image page can be read. */
   router?: Router
   /** Test hook: one model turn through the session's leased key. */

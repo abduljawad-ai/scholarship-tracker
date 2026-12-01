@@ -17,6 +17,8 @@ export interface AgentTools {
   fetch(url: string, from: string, focus?: string): Promise<Observation>
   search(query: string): Promise<SearchObservation[]>
   sources(): SourceNote[]
+  /** Hashes of the pages fetched so far, keyed by the requested URL. */
+  hashes(): Record<string, string>
   tracker: ProvenanceTracker
   /** Warnings from image reads; the session copies these into its result. */
   warnings: string[]
@@ -50,6 +52,7 @@ export function createAgentTools(options: AgentToolsOptions): AgentTools {
   const { config, store, fetchImpl, seed, now } = options
   const tracker = new ProvenanceTracker(seed.officialUrl, seed.officialHosts)
   const cache = new Map<string, Observation>()
+  const pageHashes = new Map<string, string>()
   const warnings: string[] = []
 
   async function fetch(url: string, from: string, focus?: string): Promise<Observation> {
@@ -125,8 +128,10 @@ export function createAgentTools(options: AgentToolsOptions): AgentTools {
       title: null,
       text,
       truncated,
+      hash: snapshot.hash,
     }
     cache.set(key, observation)
+    pageHashes.set(url, snapshot.hash)
     void provenance
     return observation
   }
@@ -159,5 +164,5 @@ export function createAgentTools(options: AgentToolsOptions): AgentTools {
     }))
   }
 
-  return { fetch, search, sources, tracker, warnings }
+  return { fetch, search, sources, hashes: () => Object.fromEntries(pageHashes), tracker, warnings }
 }

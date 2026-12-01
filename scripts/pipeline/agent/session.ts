@@ -24,6 +24,7 @@ function emptyResult(deps: ResearchSessionDeps): ResearchResult {
     status: "failed",
     notes: deps.checkpoint?.notes ?? "",
     sources: deps.checkpoint?.sources ?? [],
+    sourceHashes: {},
     draft: null,
     support: [],
     sectionSources: {},
@@ -225,6 +226,7 @@ export async function runResearchSession(deps: ResearchSessionDeps): Promise<Res
       result.support = support
       result.sectionSources = parsed.sectionSources ?? {}
       result.sources = tools.sources()
+      result.sourceHashes = tools.hashes()
       result.warnings.push(...tools.warnings)
       const draft = parsed.draft ? stripUnsupported(parsed.draft, support) : null
       // An unreadable image or a model that gave up must not publish a husk.
@@ -250,12 +252,14 @@ export async function runResearchSession(deps: ResearchSessionDeps): Promise<Res
       result.status = "budget"
     }
     result.sources = tools.sources()
+    result.sourceHashes = tools.hashes()
     result.warnings.push(...tools.warnings)
     return result
   } catch (err) {
     result.status = "failed"
     result.error = err instanceof Error ? err.message : String(err)
     result.sources = tools.sources()
+    result.sourceHashes = tools.hashes()
     result.warnings.push(...tools.warnings)
     return result
   }

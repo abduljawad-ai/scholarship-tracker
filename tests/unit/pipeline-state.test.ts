@@ -7,6 +7,7 @@ import {
   callsOn,
   emptyDiscovery,
   emptyState,
+  findSession,
   itemKey,
   keyReady,
   loadState,
@@ -14,7 +15,9 @@ import {
   pruneState,
   recordProviderCall,
   recordProviderTokens,
+  saveSession,
   saveState,
+  sessionKey,
   setKeyCooldown,
   setKeyDisabled,
   setProviderCooldown,
@@ -22,7 +25,7 @@ import {
   syncKeyFingerprints,
   updateItem,
 } from '../../scripts/pipeline/state'
-import type { ProviderSettings } from '../../scripts/pipeline/types'
+import type { ProviderSettings, SessionCheckpoint } from '../../scripts/pipeline/types'
 
 const DAY = '2026-11-27'
 
@@ -316,4 +319,69 @@ test('pruning is idempotent and leaves the current run items alone', () => {
   const once = pruneState(state, new Date('2026-11-27T06:00:00.000Z'))
   expect(pruneState(once, new Date('2026-11-27T06:00:00.000Z'))).toEqual(once)
   expect(once.run?.items['source|url']?.state).toBe('pending')
+})
+
+function checkpoint(overrides: Partial<SessionCheckpoint> = {}): SessionCheckpoint {
+  return {
+    seedId: 'seed-1',
+    programId: null,
+    status: 'researching',
+    verification: null,
+    passedFields: [],
+    attempts: 1,
+    notes: 'read the page',
+    sources: ['https://www.example.edu/'],
+    sourceHashes: { 'https://www.example.edu/': 'hash-a' },
+    lastResearchedAt: null,
+    turns: 2,
+    fetches: 1,
+    searches: 0,
+    inputTokens: 50,
+    outputTokens: 10,
+    lastError: null,
+    updatedAt: '2026-11-27T06:00:00.000Z',
+    ...overrides,
+  }
+}
+
+test('state written before sessions existed loads with an empty session map', () => {
+  const legacy = { ...emptyState() } as unknown as Record<string, unknown>
+  delete legacy.sessions
+  const state = loadState(stateFile(legacy))
+  expect(state.sessions).toEqual({})
+})
+
+test('saveSession keys by programId and moves a seed entry forward', () => {
+  let state = saveSession(emptyState(), checkpoint())
+  expect(sessionKey(state.sessions['seed-1']!)).toBe('seed-1')
+
+  state = saveSession(
+    state,
+    checkpoint({ programId: 'example', status: 'published', lastResearchedAt: '2026-11-27T06:00:00.000Z' }),
+  )
+
+  expect(state.sessions.example?.status).toBe('published')
+  expect(state.sessions['seed-1']).toBeUndefined()
+  expect(findSession(state, 'example', 'seed-1')?.programId).toBe('example')
+  expect(findSession(state, 'missing', 'seed-1')).toBeNull()
+})
+
+test('sessions round-trip through the state file', () => {
+  const file = stateFile()
+  const state = saveSession(emptyState(), checkpoint({ programId: 'example', notes: 'resume me' }))
+  saveState(file, state)
+  expect(loadState(file).sessions.example?.notes).toBe('resume me')
+})
+
+test('pruning drops old finished sessions but keeps unfinished ones', () => {
+  let state = emptyState()
+  state = saveSession(state, checkpoint({ seedId: 'old-published', programId: 'old-published', status: 'published', updatedAt: '2026-10-01T00:00:00.000Z' }))
+  state = saveSession(state, checkpoint({ seedId: 'old-paused', programId: 'old-paused', status: 'paused', updatedAt: '2026-10-01T00:00:00.000Z' }))
+  state = saveSession(state, checkpoint({ seedId: 'recent-published', programId: 'recent-published', status: 'published', updatedAt: '2026-11-20T00:00:00.000Z' }))
+
+  const pruned = pruneState(state, new Date('2026-11-27T06:00:00.000Z'))
+
+  expect(pruned.sessions['old-published']).toBeUndefined()
+  expect(pruned.sessions['old-paused']).toBeDefined()
+  expect(pruned.sessions['recent-published']).toBeDefined()
 })

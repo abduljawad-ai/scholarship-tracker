@@ -53,7 +53,38 @@ function report(): RunReport {
       stopReason: 'round-cap',
       errors: ['https://example.org/sitemap.xml: HTTP 404'],
     },
-    sessions: [],
+    sessions: [
+      {
+        seedId: 'chevening',
+        programId: 'chevening-pakistan',
+        status: 'published',
+        verification: 'passed',
+        turns: 5,
+        fetches: 3,
+        searches: 1,
+        inputTokens: 1200,
+        outputTokens: 300,
+        keys: ['gemini:1', 'gemini:2'],
+        verifier: { provider: 'gemini', keyLabel: 'gemini:2', warning: null },
+        commit: { sha: 'abcdef1234567', error: null },
+        error: null,
+      },
+      {
+        seedId: 'fulbright',
+        programId: null,
+        status: 'skipped',
+        verification: null,
+        turns: 0,
+        fetches: 0,
+        searches: 0,
+        inputTokens: 0,
+        outputTokens: 0,
+        keys: [],
+        verifier: null,
+        commit: null,
+        error: 'fresh',
+      },
+    ],
   }
 }
 
@@ -91,4 +122,7 @@ test('renderSummary reports counts and lists the outcomes', () => {
   expect(markdown).toContain('Discovery: 2 fetched, 1 accepted (round-cap)')
   expect(markdown).toContain('### Discovery errors')
   expect(markdown).toContain('- https://example.org/sitemap.xml: HTTP 404')
+  expect(markdown).toContain('### Sessions')
+  expect(markdown).toContain('| chevening-pakistan | published | passed | 5 | 3 | 1 | 1500 | gemini:1, gemini:2 | gemini/gemini:2 | abcdef1 | - |')
+  expect(markdown).toContain('| fulbright | skipped | - | 0 | 0 | 0 | 0 | - | - | - | fresh |')
 })

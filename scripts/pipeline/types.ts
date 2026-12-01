@@ -282,6 +282,12 @@ export interface PipelineConfig {
   limits?: Partial<Record<ProviderId, LimitEntry>>
   /** How long a session waits for key capacity before giving up. */
   leaseWaitMs: number
+  /** Re-research a published scholarship after this many days (open/upcoming). */
+  recheckDays: number
+  /** The same window for a program whose cycles are all closed or archived. */
+  recheckClosedDays: number
+  /** Always re-research when the nearest deadline is within this many days. */
+  recheckNearDays: number
   maxAttempts: number
   requestTimeoutMs: number
   userAgent: string
@@ -377,6 +383,32 @@ export interface DiscoveryState {
   lastSearchAttemptAt?: string | null
 }
 
+/**
+ * The durable record of one scholarship's research across runs. A `paused`
+ * session keeps its notes, so the next run resumes instead of starting over.
+ */
+export interface SessionCheckpoint {
+  seedId: string
+  programId: string | null
+  status: "pending" | "researching" | "verifying" | "published" | "failed" | "paused"
+  verification: "passed" | "partial" | "failed" | null
+  passedFields: string[]
+  /** Research attempts across runs, not turns. */
+  attempts: number
+  notes: string | null
+  sources: string[]
+  /** Hash of every page the session read, keyed by URL. */
+  sourceHashes: Record<string, string>
+  lastResearchedAt: string | null
+  turns: number
+  fetches: number
+  searches: number
+  inputTokens: number
+  outputTokens: number
+  lastError: string | null
+  updatedAt: string
+}
+
 export interface PipelineState {
   version: 1
   run: RunCheckpoint | null
@@ -385,6 +417,8 @@ export interface PipelineState {
   providers: Record<string, ProviderUsage>
   discovery: DiscoveryState
   search?: SearchState
+  /** Durable per-scholarship sessions, keyed by `programId` or `seedId`. */
+  sessions: Record<string, SessionCheckpoint>
   lastSuccessfulRun: string | null
 }
 
@@ -475,11 +509,16 @@ export interface RunReport {
     seedId: string
     programId: string | null
     status: "published" | "unchanged" | "failed" | "paused" | "skipped"
+    verification: "passed" | "partial" | "failed" | null
     turns: number
     fetches: number
     searches: number
     inputTokens: number
     outputTokens: number
+    /** Key labels that served this scholarship, research and verification. */
+    keys: string[]
+    verifier: { provider: string; keyLabel: string | null; warning: string | null } | null
+    commit: { sha: string | null; error: string | null } | null
     error: string | null
   }>
   sources: Record<string, { fetched: number; published: number; failed: number }>

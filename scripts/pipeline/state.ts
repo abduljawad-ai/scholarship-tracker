@@ -19,6 +19,7 @@ import type {
   SearchProviderUsage,
   SearchResult,
   SearchState,
+  SessionCheckpoint,
   TokenUsage,
 } from "./types"
 import { keyFingerprint } from "./key-pool"
@@ -178,6 +179,28 @@ const SearchStateSchema = z
   })
   .strict()
 
+const SessionCheckpointSchema = z
+  .object({
+    seedId: z.string().min(1),
+    programId: z.string().min(1).nullable(),
+    status: z.enum(["pending", "researching", "verifying", "published", "failed", "paused"]),
+    verification: z.enum(["passed", "partial", "failed"]).nullable(),
+    passedFields: z.array(z.string()),
+    attempts: z.number().int().min(0),
+    notes: z.string().nullable(),
+    sources: z.array(z.string()),
+    sourceHashes: z.record(z.string(), z.string()),
+    lastResearchedAt: z.string().nullable(),
+    turns: z.number().int().min(0),
+    fetches: z.number().int().min(0),
+    searches: z.number().int().min(0),
+    inputTokens: z.number().int().min(0),
+    outputTokens: z.number().int().min(0),
+    lastError: z.string().nullable(),
+    updatedAt: z.string(),
+  })
+  .strict()
+
 const PipelineStateSchema = z
   .object({
     version: z.literal(1),
@@ -188,6 +211,8 @@ const PipelineStateSchema = z
     // Optional so state written before discovery existed still loads.
     discovery: DiscoveryStateSchema.optional(),
     search: SearchStateSchema.optional(),
+    // Optional so state written before session resume existed still loads.
+    sessions: z.record(z.string(), SessionCheckpointSchema).optional(),
     lastSuccessfulRun: z.string().nullable(),
   })
   .strict()
@@ -215,6 +240,7 @@ export function emptyState(): PipelineState {
     providers: {},
     discovery: emptyDiscovery(),
     search: emptySearch(),
+    sessions: {},
     lastSuccessfulRun: null,
   }
 }
@@ -273,6 +299,7 @@ export function loadState(file: string): PipelineState {
     ...parsed.data,
     discovery: parsed.data.discovery ?? emptyDiscovery(),
     search: parsed.data.search ?? emptySearch(),
+    sessions: parsed.data.sessions ?? {},
   }
 }
 
@@ -345,6 +372,40 @@ export function updateItem(
       },
     },
   }
+}
+
+/** Sessions are stored under the stable programId once a program exists. */
+export function sessionKey(checkpoint: SessionCheckpoint): string {
+  return checkpoint.programId ?? checkpoint.seedId
+}
+
+/**
+ * Upsert one scholarship's session. When a seed matched a program, the entry
+ * moves from the seed key to the program key so a renamed seed cannot orphan it.
+ */
+export function saveSession(
+  state: PipelineState,
+  checkpoint: SessionCheckpoint,
+): PipelineState {
+  const sessions = { ...state.sessions }
+  if (checkpoint.programId !== null && checkpoint.programId !== checkpoint.seedId) {
+    delete sessions[checkpoint.seedId]
+  }
+  sessions[sessionKey(checkpoint)] = checkpoint
+  return { ...state, sessions }
+}
+
+/** Find a session by program first, then by the seed that produced it. */
+export function findSession(
+  state: PipelineState,
+  programId: string | null,
+  seedId: string,
+): SessionCheckpoint | null {
+  if (programId !== null) {
+    const found = state.sessions[programId]
+    if (found) return found
+  }
+  return state.sessions[seedId] ?? null
 }
 
 function providerUsage(state: PipelineState, providerId: ProviderId): ProviderUsage {
@@ -940,6 +1001,8 @@ export interface PruneOptions {
   queryDays?: number
   maxQueries?: number
   searchCacheDays?: number
+  /** Finished sessions older than this are dropped; unfinished ones stay. */
+  sessionDays?: number
 }
 
 const DAY_MS = 24 * 60 * 60_000
@@ -970,12 +1033,14 @@ export function pruneState(
   const queryDays = options.queryDays ?? 365
   const maxQueries = options.maxQueries ?? 2_000
   const searchCacheDays = options.searchCacheDays ?? 7
+  const sessionDays = options.sessionDays ?? 35
 
   const cutoffMs = (days: number): number => now.getTime() - days * DAY_MS
   const callCutoffDay = new Date(cutoffMs(callHistoryDays)).toISOString().slice(0, 10)
   const seenCutoff = cutoffMs(seenUrlDays)
   const queryCutoff = cutoffMs(queryDays)
   const cacheCutoff = cutoffMs(searchCacheDays)
+  const sessionCutoff = cutoffMs(sessionDays)
 
   const providers: Record<string, ProviderUsage> = {}
   for (const [id, usage] of Object.entries(state.providers)) {
@@ -1037,11 +1102,21 @@ export function pruneState(
     search = { ...search, cache }
   }
 
+  // A finished session is history after the window; a paused or failed one
+  // still carries the notes the next run needs, so it is never expired here.
+  const sessions: PipelineState["sessions"] = {}
+  for (const [key, session] of Object.entries(state.sessions)) {
+    const finished = session.status === "published" || session.status === "failed"
+    const at = Date.parse(session.updatedAt)
+    if (!finished || Number.isNaN(at) || at >= sessionCutoff) sessions[key] = session
+  }
+
   return {
     ...state,
     pages,
     providers,
     discovery: { ...state.discovery, seenUrls, queries },
     search,
+    sessions,
   }
 }

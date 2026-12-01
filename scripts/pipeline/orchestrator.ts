@@ -12,18 +12,28 @@ import type {
   AgentBudget,
   Observation,
   ProgramDraft,
+  ResearchCheckpoint,
   ResearchResult,
   ResearchSeed,
-  SessionCheckpoint,
   SourceNote,
 } from "./agent/types"
 import { createCommitQueue } from "./commit"
 import { loadCandidates } from "./discover"
 import type { FetchLike } from "./http"
 import { publishDraft, writeProgramFile } from "./publish"
+import { classifyHost } from "./provenance"
+import { recheckProgram } from "./recheck"
 import { RateLimitScheduler } from "./scheduler"
 import { loadSourcesWithDiscovered } from "./sources"
-import { createFileStore, createMemoryStore, startOrResumeRun, type StateStore } from "./state"
+import {
+  createFileStore,
+  createMemoryStore,
+  findSession,
+  pruneState,
+  saveSession,
+  startOrResumeRun,
+  type StateStore,
+} from "./state"
 import type {
   Candidate,
   PipelineConfig,
@@ -32,6 +42,7 @@ import type {
   RunReport,
   RunStatus,
   RunSummary,
+  SessionCheckpoint,
 } from "./types"
 import { applyVerifierFixes, verifyProgram } from "./verifier"
 
@@ -52,6 +63,8 @@ export interface OrchestratorOptions {
   allowLive: boolean
   discovery?: boolean
   forceSearch?: boolean
+  /** Re-research even a fresh, unchanged published scholarship. */
+  forceResearch?: boolean
   commit: boolean
   push: boolean
   concurrency: number
@@ -226,11 +239,26 @@ function writeResearchFile(
   return path.relative(process.cwd(), file)
 }
 
+/** Rebuild the agent's source notes from a resumed session's URL list. */
+function sourceNotesFrom(urls: string[], seed: ResearchSeed): SourceNote[] {
+  return urls.map((url) => ({
+    url,
+    title: null,
+    parentUrl: null,
+    class: classifyHost(url, seed.officialHosts),
+  }))
+}
+
 interface SessionOutcome {
   seed: ResearchSeed
+  /** The matched or newly created program, known once the session resolves it. */
+  programId: string | null
   status: "published" | "unchanged" | "failed" | "paused" | "skipped"
   result: ResearchResult | null
   error: string | null
+  verification: SessionCheckpoint["verification"]
+  verifier: { provider: string; keyLabel: string | null; warning: string | null } | null
+  commit: { sha: string | null; error: string | null } | null
 }
 
 export async function runPipeline(options: OrchestratorOptions): Promise<OrchestratorResult> {
@@ -244,7 +272,7 @@ export async function runPipeline(options: OrchestratorOptions): Promise<Orchest
   const store =
     dryRun && baseStore.kind === "file" ? createMemoryStore(baseStore.get()) : baseStore
 
-  let state = startOrResumeRun(store.get(), runId, startedAt)
+  const state = startOrResumeRun(store.get(), runId, startedAt)
   store.set(state)
 
   const programs = new Map<string, Program>()
@@ -270,16 +298,120 @@ export async function runPipeline(options: OrchestratorOptions): Promise<Orchest
 
   const outcomes: SessionOutcome[] = []
   const publishedIds: string[] = []
+  const warnings: string[] = []
   const queue = [...seeds]
   const deadline = Date.now() + options.runBudgetMs
   const locks = new Set<string>()
   let cursor = 0
 
+  /** Merge a finished attempt into the durable session record. */
+  function addUsage(base: SessionCheckpoint, result: ResearchResult): SessionCheckpoint {
+    return {
+      ...base,
+      notes: result.notes.length > 0 ? result.notes : base.notes,
+      sources: result.sources.length > 0 ? result.sources.map((note) => note.url) : base.sources,
+      sourceHashes: { ...base.sourceHashes, ...result.sourceHashes },
+      turns: base.turns + result.turns,
+      fetches: base.fetches + result.fetches,
+      searches: base.searches + result.searches,
+      inputTokens: base.inputTokens + result.inputTokens,
+      outputTokens: base.outputTokens + result.outputTokens,
+      updatedAt: now.toISOString(),
+    }
+  }
+
+  /** State writes are synchronous, so two workers can never lose an update. */
+  function persistSession(session: SessionCheckpoint): SessionCheckpoint {
+    const next = saveSession(store.get(), session)
+    store.set(next)
+    return session
+  }
+
   async function runSeed(seed: ResearchSeed): Promise<SessionOutcome> {
     const existing = matchProgram(seed, programs)
-    let checkpoint: SessionCheckpoint | undefined
+    const programId = existing?.programId ?? seed.programId
+    const stored = findSession(store.get(), programId, seed.seedId)
+
+    // A fresh, unchanged published scholarship costs four fetches, no tokens.
+    if (existing !== null && !options.forceResearch && stored?.status === "published") {
+      const recheck = await recheckProgram({
+        program: existing,
+        checkpoint: stored,
+        now,
+        recheckDays: config.recheckDays,
+        recheckClosedDays: config.recheckClosedDays,
+        recheckNearDays: config.recheckNearDays,
+        force: false,
+        fetchImpl,
+        userAgent: config.userAgent,
+      })
+      warnings.push(...recheck.warnings)
+      if (!recheck.research) {
+        return {
+          seed,
+          programId,
+          status: "skipped",
+          result: null,
+          error: "fresh",
+          verification: stored.verification,
+          verifier: null,
+          commit: null,
+        }
+      }
+    }
+
+    let session: SessionCheckpoint = {
+      seedId: seed.seedId,
+      programId,
+      status: "researching",
+      verification: stored?.verification ?? null,
+      passedFields: stored?.passedFields ?? [],
+      attempts: (stored?.attempts ?? 0) + 1,
+      notes: stored?.notes ?? null,
+      sources: stored?.sources ?? [],
+      sourceHashes: stored?.sourceHashes ?? {},
+      lastResearchedAt: stored?.lastResearchedAt ?? null,
+      turns: stored?.turns ?? 0,
+      fetches: stored?.fetches ?? 0,
+      searches: stored?.searches ?? 0,
+      inputTokens: stored?.inputTokens ?? 0,
+      outputTokens: stored?.outputTokens ?? 0,
+      lastError: null,
+      updatedAt: now.toISOString(),
+    }
+    persistSession(session)
+
+    // A paused session resumes from its notes with a fresh bounded budget.
+    let checkpoint: ResearchCheckpoint | undefined
+    if (
+      stored !== null &&
+      (stored.status === "paused" ||
+        stored.status === "researching" ||
+        stored.status === "verifying") &&
+      (stored.notes ?? "") !== ""
+    ) {
+      checkpoint = {
+        seedId: seed.seedId,
+        notes: stored.notes ?? "",
+        turns: 0,
+        fetches: 0,
+        searches: 0,
+        sources: sourceNotesFrom(stored.sources, seed),
+        updatedAt: stored.updatedAt,
+      }
+    }
+
     let attempt = 0
-    let outcome: SessionOutcome = { seed, status: "failed", result: null, error: "unknown" }
+    let outcome: SessionOutcome = {
+      seed,
+      programId,
+      status: "failed",
+      result: null,
+      error: "unknown",
+      verification: null,
+      verifier: null,
+      commit: null,
+    }
     const spent = { turns: 0, fetches: 0, searches: 0, inputTokens: 0, outputTokens: 0 }
     // Pages this session read, so its verifier can check facts against the text.
     const excerpts: Observation[] = []
@@ -310,56 +442,107 @@ export async function runPipeline(options: OrchestratorOptions): Promise<Orchest
           search: options.search,
         })
       } catch (err) {
+        session = {
+          ...session,
+          status: "failed",
+          lastError: err instanceof Error ? err.message : String(err),
+          updatedAt: now.toISOString(),
+        }
+        persistSession(session)
         outcome = {
           seed,
+          programId,
           status: "failed",
           result: null,
-          error: err instanceof Error ? err.message : String(err),
+          error: session.lastError,
+          verification: session.verification,
+          verifier: null,
+          commit: null,
         }
         break
       }
 
+      spent.turns += result.turns
+      spent.fetches += result.fetches
+      spent.searches += result.searches
+      spent.inputTokens += result.inputTokens
+      spent.outputTokens += result.outputTokens
+      const withSpent: ResearchResult = { ...result, ...spent }
+
       if (result.status === "budget") {
-        checkpoint = {
-          seedId: seed.seedId,
-          notes: result.notes,
-          turns: result.turns,
-          fetches: result.fetches,
-          searches: result.searches,
-          sources: result.sources,
-          updatedAt: now.toISOString(),
-        }
-        spent.turns += result.turns
-        spent.fetches += result.fetches
-        spent.searches += result.searches
-        spent.inputTokens += result.inputTokens
-        spent.outputTokens += result.outputTokens
+        session = addUsage(session, result)
+        session.status = "paused"
+        session.lastError = result.error ?? "budget"
+        session.updatedAt = now.toISOString()
+        persistSession(session)
         // One retry within the run; a second stop leaves the session paused.
-        if (attempt < 2) continue
+        if (attempt < 2) {
+          checkpoint = {
+            seedId: seed.seedId,
+            notes: session.notes ?? "",
+            turns: 0,
+            fetches: 0,
+            searches: 0,
+            sources: sourceNotesFrom(session.sources, seed),
+            updatedAt: session.updatedAt,
+          }
+          continue
+        }
         outcome = {
           seed,
+          programId,
           status: "paused",
-          result: { ...result, ...spent },
+          result: withSpent,
           error: result.error ?? "budget",
+          verification: session.verification,
+          verifier: null,
+          commit: null,
         }
         break
       }
 
       if (result.status === "failed") {
+        session = addUsage(session, result)
+        session.status = "failed"
+        session.lastError = result.error
+        session.updatedAt = now.toISOString()
+        persistSession(session)
         outcome = {
           seed,
+          programId,
           status: "failed",
-          result: { ...result, ...spent },
+          result: withSpent,
           error: result.error,
+          verification: session.verification,
+          verifier: null,
+          commit: null,
         }
         break
       }
 
       // finished: verify, publish, commit.
       if (!result.draft) {
-        outcome = { seed, status: "failed", result: { ...result, ...spent }, error: "no draft" }
+        session = addUsage(session, result)
+        session.status = "failed"
+        session.lastError = "no draft"
+        persistSession(session)
+        outcome = {
+          seed,
+          programId,
+          status: "failed",
+          result: withSpent,
+          error: "no draft",
+          verification: session.verification,
+          verifier: null,
+          commit: null,
+        }
         break
       }
+
+      session = addUsage(session, result)
+      session.status = "verifying"
+      persistSession(session)
+
       const verification = await verifyProgram({
         router,
         draft: result.draft,
@@ -370,8 +553,27 @@ export async function runPipeline(options: OrchestratorOptions): Promise<Orchest
         promptsDir: config.promptsDir,
         today,
       })
+      const verifier = {
+        provider: verification.provider,
+        keyLabel: verification.keyLabel,
+        warning: verification.warning,
+      }
       if (verification.passedFields.length === 0) {
-        outcome = { seed, status: "failed", result, error: "no passed fields" }
+        session.verification = "failed"
+        session.status = "failed"
+        session.lastError = "no passed fields"
+        session.updatedAt = now.toISOString()
+        persistSession(session)
+        outcome = {
+          seed,
+          programId,
+          status: "failed",
+          result: withSpent,
+          error: "no passed fields",
+          verification: "failed",
+          verifier,
+          commit: null,
+        }
         break
       }
 
@@ -389,6 +591,7 @@ export async function runPipeline(options: OrchestratorOptions): Promise<Orchest
         now,
       })
       publishedIds.push(program.programId)
+      let commit: { sha: string | null; error: string | null } | null = null
       if (!dryRun) {
         // The audit trail first, so the per-scholarship commit stages both.
         const researchPath = writeResearchFile(config, program.programId, {
@@ -418,16 +621,40 @@ export async function runPipeline(options: OrchestratorOptions): Promise<Orchest
         })
         writeProgramFile(program, config.dataDir)
         programs.set(program.programId, program)
+        session.programId = program.programId
+        session.status = "published"
+        session.verification = verification.ok ? "passed" : "partial"
+        session.passedFields = verification.passedFields
+        session.lastResearchedAt = now.toISOString()
+        session.lastError = null
+        session.updatedAt = now.toISOString()
+        persistSession(session)
         if (options.commit) {
-          await commitQueue.commitScholarship({
+          commit = await commitQueue.commitScholarship({
             programId: program.programId,
             title: program.title,
             researchPath,
             statePath: config.statePath,
           })
         }
+      } else {
+        session.status = "published"
+        session.verification = verification.ok ? "passed" : "partial"
+        session.passedFields = verification.passedFields
+        session.lastResearchedAt = now.toISOString()
+        session.updatedAt = now.toISOString()
+        persistSession(session)
       }
-      outcome = { seed, status: "published", result, error: null }
+      outcome = {
+        seed,
+        programId: program.programId,
+        status: "published",
+        result: withSpent,
+        error: null,
+        verification: session.verification,
+        verifier,
+        commit,
+      }
       break
     }
 
@@ -446,7 +673,16 @@ export async function runPipeline(options: OrchestratorOptions): Promise<Orchest
     const lockKey = seed.programId ?? normalizeUrlKey(seed.officialUrl)
     if (locks.has(lockKey)) {
       claims.push("duplicate")
-      outcomes.push({ seed, status: "skipped", result: null, error: "duplicate-program" })
+      outcomes.push({
+        seed,
+        programId: seed.programId,
+        status: "skipped",
+        result: null,
+        error: "duplicate-program",
+        verification: null,
+        verifier: null,
+        commit: null,
+      })
       continue
     }
     locks.add(lockKey)
@@ -459,7 +695,16 @@ export async function runPipeline(options: OrchestratorOptions): Promise<Orchest
       if (claim === undefined) return
       if (claim === "duplicate") continue
       if (Date.now() >= deadline) {
-        outcomes.push({ seed: claim, status: "paused", result: null, error: "run-budget" })
+        outcomes.push({
+          seed: claim,
+          programId: claim.programId,
+          status: "paused",
+          result: null,
+          error: "run-budget",
+          verification: null,
+          verifier: null,
+          commit: null,
+        })
         continue
       }
       const outcome = await runSeed(claim)
@@ -473,6 +718,9 @@ export async function runPipeline(options: OrchestratorOptions): Promise<Orchest
   }
   await Promise.all(workers)
 
+  // Keep state.json bounded: old page/provider history and finished sessions.
+  store.set(pruneState(store.get(), now))
+
   const published = publishedIds
   const failed = outcomes
     .filter((entry) => entry.status === "failed")
@@ -484,17 +732,26 @@ export async function runPipeline(options: OrchestratorOptions): Promise<Orchest
     .filter((entry) => entry.status === "skipped")
     .map((entry) => entry.error ?? "skipped")
 
-  const sessions: RunReport["sessions"] = outcomes.map((entry) => ({
-    seedId: entry.seed.seedId,
-    programId: entry.seed.programId,
-    status: entry.status,
-    turns: entry.result?.turns ?? 0,
-    fetches: entry.result?.fetches ?? 0,
-    searches: entry.result?.searches ?? 0,
-    inputTokens: entry.result?.inputTokens ?? 0,
-    outputTokens: entry.result?.outputTokens ?? 0,
-    error: entry.error,
-  }))
+  const sessions: RunReport["sessions"] = outcomes.map((entry) => {
+    const keys = [entry.result?.keyLabel, entry.verifier?.keyLabel].filter(
+      (label): label is string => typeof label === "string" && label.length > 0,
+    )
+    return {
+      seedId: entry.seed.seedId,
+      programId: entry.programId,
+      status: entry.status,
+      verification: entry.verification,
+      turns: entry.result?.turns ?? 0,
+      fetches: entry.result?.fetches ?? 0,
+      searches: entry.result?.searches ?? 0,
+      inputTokens: entry.result?.inputTokens ?? 0,
+      outputTokens: entry.result?.outputTokens ?? 0,
+      keys: [...new Set(keys)],
+      verifier: entry.verifier,
+      commit: entry.commit,
+      error: entry.error,
+    }
+  })
 
   const status: RunStatus = failed.length > 0 && published.length === 0
     ? "failed"
@@ -514,7 +771,7 @@ export async function runPipeline(options: OrchestratorOptions): Promise<Orchest
     paused,
     unhealthy: [],
     review: [],
-    warnings: [],
+    warnings,
     candidates: 0,
     leads: 0,
     promoted: 0,
@@ -536,7 +793,7 @@ export async function runPipeline(options: OrchestratorOptions): Promise<Orchest
       paused,
       unhealthy: [],
       review: [],
-      warnings: [],
+      warnings,
       candidates: 0,
       leads: 0,
       promoted: 0,
