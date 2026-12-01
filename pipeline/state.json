@@ -252,10 +252,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 64
+        "2026-12-01": 65
       },
       "tokensByDay": {
-        "2026-12-01": 102413
+        "2026-12-01": 103878
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -303,10 +303,10 @@
         "gemini:2": {
           "callsByDay": {
             "2026-11-29": 1,
-            "2026-12-01": 19
+            "2026-12-01": 20
           },
           "tokensByDay": {
-            "2026-12-01": 28711
+            "2026-12-01": 30176
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -17340,9 +17340,18 @@
     "hec-gwadar-undergraduate-scholarships": {
       "seedId": "hec-gwadar-undergraduate-scholarships",
       "programId": "hec-gwadar-undergraduate-scholarships",
-      "status": "verifying",
-      "verification": null,
-      "passedFields": [],
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fundedLevels",
+        "applicantStages",
+        "fields",
+        "eligibility.nationalities",
+        "eligibility.other",
+        "cycles[0].label",
+        "funding.type",
+        "funding.tuitionCovered"
+      ],
       "attempts": 1,
       "notes": "The HEC page for the 'Award of scholarships to students from Gwadar' was fetched. The program is specifically for students from Gwadar pursuing undergraduate studies. The page does not provide a current deadline or active cycle information, as it references past sessions (Fall-2022, Spring-2023, Fall-2023).",
       "sources": [
@@ -17351,7 +17360,7 @@
       "sourceHashes": {
         "https://www.hec.gov.pk/english/scholarshipsgrants/GUSP/Pages/default.aspx": "d7e3ee67ef9454d1ec7d6c6d4a067045421067beb342605c7d9c16b34707ec41"
       },
-      "lastResearchedAt": null,
+      "lastResearchedAt": "2026-12-01T17:27:35.781Z",
       "turns": 2,
       "fetches": 1,
       "searches": 0,

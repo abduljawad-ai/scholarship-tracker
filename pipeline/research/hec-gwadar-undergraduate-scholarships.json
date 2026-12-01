@@ -1,0 +1,57 @@
+{
+  "programId": "hec-gwadar-undergraduate-scholarships",
+  "seedId": "hec-gwadar-undergraduate-scholarships",
+  "researchedAt": "2026-12-01T17:27:35.781Z",
+  "notes": "The HEC page for the 'Award of scholarships to students from Gwadar' was fetched. The program is specifically for students from Gwadar pursuing undergraduate studies. The page does not provide a current deadline or active cycle information, as it references past sessions (Fall-2022, Spring-2023, Fall-2023).",
+  "sources": [
+    {
+      "url": "https://www.hec.gov.pk/english/scholarshipsgrants/GUSP/Pages/default.aspx",
+      "title": null,
+      "parentUrl": null,
+      "class": "gov"
+    }
+  ],
+  "support": [],
+  "sectionSources": {
+    "cycles": [
+      "https://www.hec.gov.pk/english/scholarshipsgrants/GUSP/Pages/default.aspx"
+    ]
+  },
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "funding.type",
+        "problem": "The page mentions 'Scholarships covers', implying financial support, but the draft lists it as 'unknown'."
+      },
+      {
+        "field": "funding.tuitionCovered",
+        "problem": "The page title 'Undergraduate Scholarships' and the section 'Scholarships covers' suggest tuition is likely covered, but the draft sets this to false without evidence."
+      }
+    ],
+    "fixes": {
+      "funding.type": null,
+      "funding.tuitionCovered": null
+    },
+    "passedFields": [
+      "fundedLevels",
+      "applicantStages",
+      "fields",
+      "eligibility.nationalities",
+      "eligibility.other",
+      "cycles[0].label",
+      "funding.type",
+      "funding.tuitionCovered"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:2",
+    "warning": "same-provider-key"
+  },
+  "usage": {
+    "turns": 2,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 3163,
+    "outputTokens": 1355
+  }
+}
