@@ -119,10 +119,10 @@
       "callsByDay": {
         "2026-11-28": 9,
         "2026-11-29": 91,
-        "2026-12-01": 77
+        "2026-12-01": 78
       },
       "tokensByDay": {
-        "2026-12-01": 113211
+        "2026-12-01": 114779
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -222,13 +222,13 @@
         "groq:8": {
           "callsByDay": {
             "2026-11-29": 8,
-            "2026-12-01": 6
+            "2026-12-01": 7
           },
           "cooldownUntil": "2026-11-29T11:30:30.069Z",
           "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m0exe43se6t88aqg41cr7myr` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5374, Requested 5307. Please try again in 20.1075s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
           "fingerprint": "0b71627b10527f0c",
           "tokensByDay": {
-            "2026-12-01": 10478
+            "2026-12-01": 12046
           }
         }
       }
@@ -236,10 +236,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 168
+        "2026-12-01": 170
       },
       "tokensByDay": {
-        "2026-12-01": 288409
+        "2026-12-01": 294013
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -299,10 +299,10 @@
         },
         "gemini:1": {
           "callsByDay": {
-            "2026-12-01": 18
+            "2026-12-01": 19
           },
           "tokensByDay": {
-            "2026-12-01": 32411
+            "2026-12-01": 34273
           },
           "cooldownUntil": "2026-12-01T07:59:59.421Z",
           "lastError": "lease failed",
@@ -312,10 +312,10 @@
         },
         "gemini:8": {
           "callsByDay": {
-            "2026-12-01": 140
+            "2026-12-01": 141
           },
           "tokensByDay": {
-            "2026-12-01": 239740
+            "2026-12-01": 243482
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -6088,6 +6088,41 @@
       "searches": 0,
       "inputTokens": 0,
       "outputTokens": 0,
+      "lastError": null,
+      "updatedAt": "2026-12-01T07:35:37.946Z"
+    },
+    "lahore-university-of-management-sciences-lums": {
+      "seedId": "lums-national-outreach-programme",
+      "programId": "lahore-university-of-management-sciences-lums",
+      "status": "published",
+      "verification": "passed",
+      "passedFields": [
+        "fundedLevels",
+        "applicantStages",
+        "fields",
+        "eligibility.nationalities",
+        "eligibility.other",
+        "funding.type",
+        "funding.otherBenefits",
+        "cycles[0].dates.opens",
+        "cycles[0].dates.deadline",
+        "cycles[0].apply.url",
+        "cycles[0].label"
+      ],
+      "attempts": 1,
+      "notes": "The LUMS National Outreach Programme (NOP) is a fully funded scholarship for undergraduate studies at LUMS. The official page provides the application timeline for the 2027-28 cycle, including the opening date, application deadline, and financial aid deadline.",
+      "sources": [
+        "https://nop.lums.edu.pk/"
+      ],
+      "sourceHashes": {
+        "https://nop.lums.edu.pk/": "0437a65ebcda5cedcf22605c7c3725e5021365aa982597dda07001d941d93b0b"
+      },
+      "lastResearchedAt": "2026-12-01T07:35:37.946Z",
+      "turns": 2,
+      "fetches": 1,
+      "searches": 0,
+      "inputTokens": 4093,
+      "outputTokens": 1217,
       "lastError": null,
       "updatedAt": "2026-12-01T07:35:37.946Z"
     }
