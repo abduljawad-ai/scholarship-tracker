@@ -13,8 +13,14 @@ Budget: {{budget}}
 Notes so far:
 {{notes}}
 
+Previous reply rejected:
+{{lastError}}
+
 Last observation:
 {{observation}}
+
+Search results:
+{{searchResults}}
 
 Sources read so far:
 {{sources}}
@@ -23,7 +29,7 @@ Decide the next step. Reply with JSON only, matching this shape:
 
 {
   "notes": "compact summary of everything learned so far, updated",
-  "next": { "action": "fetch", "url": "https://...", "from": "https://parent-page", "focus": "optional search phrase inside the page" }
+  "next": { "action": "fetch", "url": "https://...", "from": "https://parent-page", "focus": "optional phrase" }
         | { "action": "search", "query": "short query" }
         | { "action": "finish" },
   "draft": { ...program draft, required when action is finish... },
@@ -31,7 +37,68 @@ Decide the next step. Reply with JSON only, matching this shape:
   "sectionSources": { "cycles": ["https://..."] }
 }
 
+On a fetch you may omit "from": the harness then uses the page you just read.
+Omit "focus" unless you want a window around a phrase. Send "draft": null and
+"support": [] on every turn that does not finish.
+
+The draft has exactly this shape. No extra keys, no markdown.
+
+{
+  "title": "string",
+  "provider": "string",
+  "providerType": "gov" | "university" | "foundation" | "org",
+  "country": "string",
+  "fundedLevels": ["matric" | "intermediate" | "bachelor" | "master" | "phd"],
+  "applicantStages": ["matric" | "intermediate" | "bachelor" | "master" | "phd"],
+  "fields": ["string"],
+  "eligibility": {
+    "nationalities": ["PK"],
+    "ageMax": null,
+    "minDegree": null,
+    "minMarks": null,
+    "englishTest": null,
+    "experienceYears": null,
+    "other": []
+  },
+  "funding": {
+    "type": "fully-funded" | "stipend" | "tuition" | "partial" | "unknown",
+    "tuitionCovered": false,
+    "monthlyStipend": null,
+    "currency": null,
+    "otherBenefits": []
+  },
+  "guide": { "steps": [], "documents": [], "tips": [], "timeline": [] },
+  "cycles": [
+    {
+      "label": "2027-2028",
+      "status": "open" | "upcoming" | "closed",
+      "dates": { "opens": null, "deadline": null, "resultsDate": null, "studyStart": null },
+      "apply": { "url": null, "portalName": null, "fee": null }
+    }
+  ],
+  "sources": []
+}
+
+A "field" in support is a dotted path into that draft, using exactly one of:
+- fundedLevels, applicantStages, fields
+- eligibility.nationalities, eligibility.other, eligibility.ageMax,
+  eligibility.minDegree, eligibility.minMarks, eligibility.englishTest,
+  eligibility.experienceYears
+- funding.type, funding.monthlyStipend, funding.currency, funding.otherBenefits
+- cycles[N].label, cycles[N].apply.url, cycles[N].dates.opens,
+  cycles[N].dates.deadline, cycles[N].dates.resultsDate, cycles[N].dates.studyStart
+
 Rules:
 - Prefer fetching official pages. Search only to find a page you cannot guess.
-- A fact with no support entry is dropped. Never guess a deadline; use null.
+- After a search, fetch one of the results. Never repeat a search you already ran.
+- Do not spend more than 2 searches in a row without fetching a page.
+- When the budget line says LAST TURN, reply with action "finish" and the best
+  draft you can build from the pages already read. Do not fetch or search again.
+- Finish as soon as you have read the official page and know the deadline and the
+  apply page. Unknown facts are fine: leave them null. Do not search for values you
+  cannot verify.
+- Every non-null date and every apply URL needs a support fact with a quote
+  copied exactly from that page. A date without support is dropped.
+- Never guess a deadline. If the page does not state one, use null.
+- A fact with no support entry is dropped; the verifier also reads these facts.
 - Finish only when the official page has been read or the budget is spent.

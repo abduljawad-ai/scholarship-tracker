@@ -136,6 +136,10 @@ describe('runResearchSession', () => {
     const result = await runResearchSession({
       ...deps(),
       complete: scripted([
+      {
+        notes: 'read the page',
+        next: { action: 'fetch', url: SEED.officialUrl, from: 'https://www.chevening.org/' },
+      },
         { notes: 'x', next: { action: 'finish' }, draft: DRAFT, support: [], sectionSources: {} },
       ]),
       fetchPage: async () => PAGE,
@@ -146,10 +150,29 @@ describe('runResearchSession', () => {
     expect(result.draft?.cycles[0]!.apply.url).toBeNull()
   })
 
+  test('reads the official page when the model tries to finish first', async () => {
+    const result = await runResearchSession({
+      ...deps(),
+      complete: scripted([
+        { notes: 'guess', next: { action: 'finish' }, draft: DRAFT, support: SUPPORT, sectionSources: {} },
+        { notes: 'deadline 2027-01-15', next: { action: 'finish' }, draft: DRAFT, support: SUPPORT, sectionSources: {} },
+      ]),
+      fetchPage: async () => PAGE,
+    } as never)
+
+    expect(result.status).toBe('finished')
+    expect(result.fetches).toBe(1)
+    expect(result.draft?.cycles[0]!.dates.deadline).toBe('2027-01-15')
+  })
+
   test('drops a fact whose quote is not on the cited page', async () => {
     const result = await runResearchSession({
       ...deps(),
       complete: scripted([
+      {
+        notes: 'read the page',
+        next: { action: 'fetch', url: SEED.officialUrl, from: 'https://www.chevening.org/' },
+      },
         {
           notes: 'x',
           next: { action: 'finish' },
@@ -188,13 +211,17 @@ describe('runResearchSession', () => {
     const result = await runResearchSession({
       ...deps(),
       complete: scripted([
+      {
+        notes: 'read the page',
+        next: { action: 'fetch', url: SEED.officialUrl, from: 'https://www.chevening.org/' },
+      },
         { notes: 'a', next: { action: 'finish' }, draft: DRAFT, support: SUPPORT, sectionSources: {} },
       ]),
       fetchPage: async () => PAGE,
     } as never)
 
-    expect(result.inputTokens).toBe(10)
-    expect(result.outputTokens).toBe(5)
+    expect(result.inputTokens).toBe(20)
+    expect(result.outputTokens).toBe(10)
   })
 
   test('a search with no fetchable official page warns', async () => {
@@ -225,6 +252,10 @@ describe('runResearchSession', () => {
     const result = await runResearchSession({
       ...deps(),
       complete: scripted([
+      {
+        notes: 'read the page',
+        next: { action: 'fetch', url: SEED.officialUrl, from: 'https://www.chevening.org/' },
+      },
         { notes: '', next: { action: 'finish' }, draft: emptyDraft, support: [], sectionSources: {} },
       ]),
       fetchPage: async () => ({ ...PAGE, text: '' }),

@@ -197,6 +197,20 @@ export async function verifyProgram(deps: VerifyDeps): Promise<VerifyResult> {
   let provider: ProviderId | null = order.find((id) => available.includes(id)) ?? null
   let warning: string | null = null
 
+  // Verification is a check against page text. With no page read there is
+  // nothing to check, so no field can pass.
+  if (deps.excerpts.length === 0) {
+    return {
+      ok: false,
+      problems: [],
+      fixes: {},
+      passedFields: [],
+      provider: provider ?? deps.researchProvider,
+      keyLabel: null,
+      warning: "no excerpts",
+    }
+  }
+
   if (provider === null) {
     // No independent verifier: use a different key on the research provider.
     const fallback = deps.router.available("verify", [])
@@ -209,7 +223,9 @@ export async function verifyProgram(deps: VerifyDeps): Promise<VerifyResult> {
       ok: false,
       problems: [],
       fixes: {},
-      passedFields: structuredFields(deps.draft),
+      // No verifier means no field is verified: fail closed, never publish on
+      // the strength of the research model alone.
+      passedFields: [],
       provider: deps.researchProvider,
       keyLabel: null,
       warning: "no-verifier",
@@ -225,7 +241,7 @@ export async function verifyProgram(deps: VerifyDeps): Promise<VerifyResult> {
       ok: false,
       problems: [],
       fixes: {},
-      passedFields: structuredFields(draft),
+      passedFields: [],
       provider,
       keyLabel: null,
       warning: err instanceof Error ? err.message : String(err),
@@ -240,7 +256,7 @@ export async function verifyProgram(deps: VerifyDeps): Promise<VerifyResult> {
       ok: false,
       problems: [],
       fixes: {},
-      passedFields: structuredFields(draft),
+      passedFields: [],
       provider,
       keyLabel: response.keyLabel ?? null,
       warning: err instanceof Error ? err.message : String(err),

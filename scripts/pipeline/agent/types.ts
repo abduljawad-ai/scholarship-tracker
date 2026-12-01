@@ -59,7 +59,7 @@ export interface ProgramDraft {
     other: string[]
   }
   funding: {
-    type: "fully-funded" | "partial" | "stipend" | "tuition-only" | "unknown"
+    type: "fully-funded" | "stipend" | "tuition" | "partial" | "unknown"
     tuitionCovered: boolean
     monthlyStipend: number | null
     currency: string | null
@@ -98,7 +98,7 @@ export interface SearchObservation {
 }
 
 export type AgentAction =
-  | { action: "fetch"; url: string; from: string; focus?: string }
+  | { action: "fetch"; url: string; from?: string; focus?: string }
   | { action: "search"; query: string }
   | { action: "finish" }
 
@@ -133,6 +133,8 @@ export interface ResearchResult {
   status: "finished" | "budget" | "failed"
   notes: string
   sources: SourceNote[]
+  /** The pages this session read, for the verifier's excerpt window. */
+  pages: Observation[]
   /** Hashes of the pages this session read, keyed by URL, for the re-check. */
   sourceHashes: Record<string, string>
   draft: ProgramDraft | null

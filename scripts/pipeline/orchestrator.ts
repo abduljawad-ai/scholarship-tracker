@@ -223,6 +223,12 @@ const DEFAULT_BUDGET: AgentBudget = {
   outputTokens: 40_000,
 }
 
+/** The spec's per-profile budgets: 8/5/2 steady, 14/10/5 boost. */
+const AGENT_BUDGETS: Record<PipelineConfig["profile"], AgentBudget> = {
+  steady: { ...DEFAULT_BUDGET, turns: 8, fetches: 5, searches: 2 },
+  boost: { ...DEFAULT_BUDGET, turns: 14, fetches: 10, searches: 5 },
+}
+
 /** The audit trail lives beside the registry, never inside `src/data`. */
 function researchPathFor(config: PipelineConfig, programId: string): string {
   return path.join(path.dirname(config.registryPath), "research", `${programId}.json`)
@@ -413,19 +419,10 @@ export async function runPipeline(options: OrchestratorOptions): Promise<Orchest
       commit: null,
     }
     const spent = { turns: 0, fetches: 0, searches: 0, inputTokens: 0, outputTokens: 0 }
-    // Pages this session read, so its verifier can check facts against the text.
-    const excerpts: Observation[] = []
 
     while (attempt < 2) {
       attempt += 1
       let result: ResearchResult
-      const fetchPage = options.fetchPage
-        ? async (url: string, from: string, focus?: string): Promise<Observation> => {
-            const observation = await options.fetchPage!(url, from, focus)
-            excerpts.push(observation)
-            return observation
-          }
-        : undefined
       try {
         result = await runResearchSession({
           config,
@@ -435,10 +432,20 @@ export async function runPipeline(options: OrchestratorOptions): Promise<Orchest
           seed,
           existing,
           router,
-          budget: attempt === 1 ? (options.budget ?? DEFAULT_BUDGET) : { ...(options.budget ?? DEFAULT_BUDGET), turns: 1 },
+          budget:
+            attempt === 1
+              ? (options.budget ?? AGENT_BUDGETS[config.profile])
+              : {
+                  ...(options.budget ?? AGENT_BUDGETS[config.profile]),
+                  // A resumed session must re-read at least one page before it
+                  // can quote anything; one turn alone could only finish blind.
+                  turns: 3,
+                  fetches: 2,
+                  searches: 0,
+                },
           checkpoint,
           complete: options.complete,
-          fetchPage,
+          fetchPage: options.fetchPage,
           search: options.search,
         })
       } catch (err) {
@@ -548,7 +555,7 @@ export async function runPipeline(options: OrchestratorOptions): Promise<Orchest
         draft: result.draft,
         support: result.support,
         sources: result.sources,
-        excerpts,
+        excerpts: result.pages,
         researchProvider: result.provider ?? "gemini",
         promptsDir: config.promptsDir,
         today,

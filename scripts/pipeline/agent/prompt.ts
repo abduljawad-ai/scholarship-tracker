@@ -1,6 +1,13 @@
 import { z } from "zod"
 import { loadPrompt, renderPrompt } from "../prompts"
-import type { AgentTurnResponse, Observation, ResearchSeed, SourceNote } from "./types"
+import type {
+  AgentTurnResponse,
+  Observation,
+  ProgramDraft,
+  ResearchSeed,
+  SearchObservation,
+  SourceNote,
+} from "./types"
 
 export const RESEARCH_SYSTEM =
   "You research one scholarship for a free tracker for Pakistani students. Return JSON only. Never invent a value; leave it null when the page does not say."
@@ -31,7 +38,7 @@ const DraftSchema = z
       .strict(),
     funding: z
       .object({
-        type: z.enum(["fully-funded", "partial", "stipend", "tuition-only", "unknown"]),
+        type: z.enum(["fully-funded", "stipend", "tuition", "partial", "unknown"]),
         tuitionCovered: z.boolean(),
         monthlyStipend: z.number().nullable(),
         currency: z.string().nullable(),
@@ -71,15 +78,9 @@ const DraftSchema = z
           .strict(),
       ),
     details: z.array(z.unknown()).optional(),
-    sources: z.array(
-      z
-        .object({
-          url: z.string().min(1),
-          title: z.string().nullable(),
-          lastVerified: DateStr,
-        })
-        .strict(),
-    ),
+    // The session rebuilds `sources` from the pages it actually read, so the
+    // model may send strings, objects, or nothing here.
+    sources: z.array(z.unknown()).nullable().optional(),
   })
   .strict()
 
@@ -88,12 +89,18 @@ const TurnSchema = z
     notes: z.string(),
     next: z.discriminatedUnion("action", [
       z
-        .object({ action: z.literal("fetch"), url: z.string().min(1), from: z.string().min(1), focus: z.string().optional() })
+        .object({
+          action: z.literal("fetch"),
+          url: z.string().min(1),
+          from: z.string().min(1).nullable().optional(),
+          focus: z.string().nullable().optional(),
+        })
         .strict(),
       z.object({ action: z.literal("search"), query: z.string().min(1) }).strict(),
       z.object({ action: z.literal("finish") }).strict(),
     ]),
-    draft: DraftSchema.optional(),
+    // Models commonly send null for "not applicable". Accept it and normalise.
+    draft: DraftSchema.nullable().optional(),
     support: z
       .array(
         z
@@ -105,8 +112,9 @@ const TurnSchema = z
           })
           .strict(),
       )
+      .nullable()
       .optional(),
-    sectionSources: z.record(z.string(), z.array(z.string())).optional(),
+    sectionSources: z.record(z.string(), z.array(z.string())).nullable().optional(),
   })
   .strict()
 
@@ -127,7 +135,23 @@ export function parseAgentTurn(text: string): AgentTurnResponse {
   if (!parsed.success) {
     throw new Error(`Agent schema violation: ${parsed.error.message}`)
   }
-  return parsed.data
+  const data = parsed.data
+  return {
+    notes: data.notes,
+    next:
+      data.next.action === "fetch"
+        ? {
+            action: "fetch",
+            url: data.next.url,
+            from: data.next.from ?? undefined,
+            focus: data.next.focus ?? undefined,
+          }
+        : data.next,
+    // The session replaces `sources` with the pages it actually read.
+    draft: data.draft ? ({ ...data.draft, sources: [] } as ProgramDraft) : undefined,
+    support: data.support ?? undefined,
+    sectionSources: data.sectionSources ?? undefined,
+  }
 }
 
 export interface ResearchRequestInput {
@@ -135,9 +159,14 @@ export interface ResearchRequestInput {
   existingTitle: string | null
   notes: string
   lastObservation: Observation | null
+  lastSearch: { query: string; hits: SearchObservation[] } | null
   sources: SourceNote[]
   budget: { turns: number; fetches: number; searches: number }
   spent: { turns: number; fetches: number; searches: number }
+  /** True on the harness's last useful turn: the model must return finish. */
+  mustFinish?: boolean
+  /** Why the previous reply was rejected, so the model can correct it. */
+  lastError?: string | null
   promptsDir: string
 }
 
@@ -157,6 +186,7 @@ export function buildResearchRequest(input: ResearchRequestInput): {
       officialHosts: input.seed.officialHosts.join(", "),
       existingTitle: input.existingTitle ?? "none",
       notes: input.notes || "(none yet)",
+      lastError: input.lastError ?? "(none)",
       observation: input.lastObservation
         ? [
             `URL: ${input.lastObservation.finalUrl}`,
@@ -170,6 +200,59 @@ export function buildResearchRequest(input: ResearchRequestInput): {
       sources: input.sources.length
         ? input.sources.map((note) => `- ${note.url} (${note.class})`).join("\n")
         : "(none yet)",
+      searchResults: input.lastSearch
+        ? input.lastSearch.hits.length
+          ? input.lastSearch.hits
+              .map(
+                (hit) =>
+                  `- ${hit.url} (${hit.allowed ? "official host" : "external"}, ${hit.fetchable ? "fetchable" : "not fetchable"})\n  ${hit.title}: ${hit.snippet}`,
+              )
+              .join("\n")
+          : `(no results for "${input.lastSearch.query}")`
+        : "(no search yet)",
+      budget: `turns ${input.spent.turns}/${input.budget.turns}, fetches ${input.spent.fetches}/${input.budget.fetches}, searches ${input.spent.searches}/${input.budget.searches}${
+        input.mustFinish
+          ? " — LAST TURN: reply with action finish and the best draft you can from the pages already read"
+          : ""
+      }`,
+    }),
+  }
+}
+
+export interface FinalizeRequestInput {
+  seed: ResearchSeed
+  existingTitle: string | null
+  notes: string
+  /** Compact excerpts from the pages this session read. */
+  evidence: string
+  budget: { turns: number; fetches: number; searches: number }
+  spent: { turns: number; fetches: number; searches: number }
+  /** Why the previous reply was rejected, so the model can correct it. */
+  lastError?: string | null
+  promptsDir: string
+}
+
+export const FINALIZE_SYSTEM =
+  "You turn research notes into one scholarship draft. Return JSON only. Quote only from the page excerpts; never invent a value."
+
+/** The finalize turn: no tools, only the draft and its support. */
+export function buildFinalizeRequest(input: FinalizeRequestInput): {
+  system: string
+  user: string
+} {
+  const template = loadPrompt("agent-finalize", input.promptsDir)
+  return {
+    system: FINALIZE_SYSTEM,
+    user: renderPrompt(template, {
+      title: input.seed.title,
+      provider: input.seed.provider,
+      country: input.seed.country ?? "Not confirmed",
+      officialUrl: input.seed.officialUrl,
+      officialHosts: input.seed.officialHosts.join(", "),
+      existingTitle: input.existingTitle ?? "none",
+      notes: input.notes || "(none yet)",
+      evidence: input.evidence || "(no page was read; return an empty draft with one upcoming cycle)",
+      lastError: input.lastError ?? "(none)",
       budget: `turns ${input.spent.turns}/${input.budget.turns}, fetches ${input.spent.fetches}/${input.budget.fetches}, searches ${input.spent.searches}/${input.budget.searches}`,
     }),
   }

@@ -84,17 +84,22 @@ function scriptedPerSeed(): (request: AiRequest, lease: KeyLease) => Promise<AiR
   return vi.fn(async (request: AiRequest, _lease: KeyLease): Promise<AiResponse> => {
     // Cite whichever official page this request is about.
     const cited = request.user.includes('fulbright.org') ? URL_B : URL_A
-    const turn: AgentTurnResponse = {
-      notes: 'read the page',
-      next: { action: 'finish' },
-      draft: {
-        ...DRAFT,
-        title: cited === URL_B ? 'Fulbright Pakistan' : DRAFT.title,
-        sources: [{ url: cited, title: null, lastVerified: '2026-12-01' }],
-      },
-      support: SUPPORT.map((fact) => ({ ...fact, sourceUrl: cited })),
-      sectionSources: {},
-    }
+    // A session must read a page before it can finish: verification checks the
+    // draft against the pages the session actually fetched.
+    const sawPage = !request.user.includes('(no page read yet)')
+    const turn: AgentTurnResponse = sawPage
+      ? {
+          notes: 'read the page',
+          next: { action: 'finish' },
+          draft: {
+            ...DRAFT,
+            title: cited === URL_B ? 'Fulbright Pakistan' : DRAFT.title,
+            sources: [{ url: cited, title: null, lastVerified: '2026-12-01' }],
+          },
+          support: SUPPORT.map((fact) => ({ ...fact, sourceUrl: cited })),
+          sectionSources: {},
+        }
+      : { notes: 'starting', next: { action: 'fetch', url: cited, from: cited } }
     return {
       text: JSON.stringify(turn),
       providerId: 'gemini',
@@ -316,7 +321,9 @@ describe('runPipeline', () => {
     } as never)
 
     expect(result.summary.paused).toHaveLength(1)
-    expect(calls).toBe(2)
+    // Attempt 1 spends its one turn; the resumed attempt gets three turns
+    // (re-read a page, then finish), and this mock never finishes.
+    expect(calls).toBe(4)
   })
 
   test('skips a fresh, unchanged scholarship on the next run', async () => {

@@ -355,7 +355,6 @@ export function publishDraft(input: PublishDraftInput): Program {
     funding: {
       ...base.funding,
       ...draft.funding,
-      type: draft.funding.type === "tuition-only" ? "tuition" : draft.funding.type,
     },
     guide: draft.guide ?? base.guide,
     details: draft.details as Program["details"],

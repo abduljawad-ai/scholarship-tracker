@@ -256,7 +256,7 @@ const PROBE: AiRequest = {
   system: "You are a JSON API. Reply with a single JSON object and no other text.",
   user: 'Return this object: {"ok": true}',
   temperature: 0,
-  maxOutputTokens: 64,
+  maxOutputTokens: 256,
 }
 
 export async function runKeysCli(

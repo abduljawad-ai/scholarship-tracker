@@ -1,0 +1,90 @@
+---
+name: agent-finalize
+description: Build the final scholarship draft from the pages already read
+---
+
+Research is over for this scholarship. Do not fetch or search. Build the best
+draft you can from the notes and page excerpts below, and cite the exact
+sentences you use.
+
+Seed scholarship: {{title}} ({{provider}}, {{country}})
+Official page: {{officialUrl}}
+Official hosts: {{officialHosts}}
+Already published as: {{existingTitle}}
+
+Budget was: {{budget}}
+
+Notes so far:
+{{notes}}
+
+Previous reply rejected:
+{{lastError}}
+
+Page excerpts (quote only from these):
+{{evidence}}
+
+Reply with JSON only, in exactly this shape:
+
+{
+  "notes": "one-paragraph summary, keep it",
+  "next": { "action": "finish" },
+  "draft": { ...program draft... },
+  "support": [ { "field": "cycles[0].dates.deadline", "value": "2027-01-15", "sourceUrl": "https://...", "quote": "exact sentence from that page" } ],
+  "sectionSources": { "cycles": ["https://..."] }
+}
+
+The draft has exactly this shape. No extra keys, no markdown.
+
+{
+  "title": "string",
+  "provider": "string",
+  "providerType": "gov" | "university" | "foundation" | "org",
+  "country": "string",
+  "fundedLevels": ["matric" | "intermediate" | "bachelor" | "master" | "phd"],
+  "applicantStages": ["matric" | "intermediate" | "bachelor" | "master" | "phd"],
+  "fields": ["string"],
+  "eligibility": {
+    "nationalities": ["PK"],
+    "ageMax": null,
+    "minDegree": null,
+    "minMarks": null,
+    "englishTest": null,
+    "experienceYears": null,
+    "other": []
+  },
+  "funding": {
+    "type": "fully-funded" | "partial" | "stipend" | "tuition" | "unknown",
+    "tuitionCovered": false,
+    "monthlyStipend": null,
+    "currency": null,
+    "otherBenefits": []
+  },
+  "guide": { "steps": [], "documents": [], "tips": [], "timeline": [] },
+  "cycles": [
+    {
+      "label": "2027-2028",
+      "status": "open" | "upcoming" | "closed",
+      "dates": { "opens": null, "deadline": null, "resultsDate": null, "studyStart": null },
+      "apply": { "url": null, "portalName": null, "fee": null }
+    }
+  ],
+  "sources": []
+}
+
+A "field" in support is a dotted path into that draft, using exactly one of:
+- fundedLevels, applicantStages, fields
+- eligibility.nationalities, eligibility.other, eligibility.ageMax,
+  eligibility.minDegree, eligibility.minMarks, eligibility.englishTest,
+  eligibility.experienceYears
+- funding.type, funding.monthlyStipend, funding.currency, funding.otherBenefits
+- cycles[N].label, cycles[N].apply.url, cycles[N].dates.opens,
+  cycles[N].dates.deadline, cycles[N].dates.resultsDate, cycles[N].dates.studyStart
+
+Rules:
+- Never invent a value. If a page does not state it, use null or an empty list.
+- Every non-null date and every apply URL needs a support fact whose quote is
+  copied exactly, character for character, from the page excerpts above.
+- `sourceUrl` must be one of the excerpt URLs.
+- `cycles` needs at least one entry. If the cycle is unknown, use status
+  "upcoming" with null dates. Never guess a deadline.
+- Return JSON only. No markdown fences, no commentary.

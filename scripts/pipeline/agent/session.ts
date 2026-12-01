@@ -2,10 +2,11 @@
 // and keeps it for every turn; on failure it releases, cools the key, and
 // leases the next one. It never publishes — it returns a draft and support.
 import { todayInPakistan } from "../../../src/lib/cycle-status"
+import { classifyFailure } from "../failure"
 import { NoCapacityError } from "../scheduler"
 import type { AiRequest } from "../types"
 import type { KeyLease } from "../types"
-import { buildResearchRequest, parseAgentTurn } from "./prompt"
+import { buildFinalizeRequest, buildResearchRequest, parseAgentTurn } from "./prompt"
 import { createAgentTools } from "./tools"
 import type {
   AgentBudget,
@@ -13,6 +14,7 @@ import type {
   ProgramDraft,
   ResearchResult,
   ResearchSessionDeps,
+  SearchObservation,
   SourceNote,
   SupportFact,
 } from "./types"
@@ -24,6 +26,7 @@ function emptyResult(deps: ResearchSessionDeps): ResearchResult {
     status: "failed",
     notes: deps.checkpoint?.notes ?? "",
     sources: deps.checkpoint?.sources ?? [],
+    pages: [],
     sourceHashes: {},
     draft: null,
     support: [],
@@ -39,6 +42,32 @@ function emptyResult(deps: ResearchSessionDeps): ResearchResult {
     provider: null,
     keyLabel: null,
   }
+}
+
+const EVIDENCE_PACK_LIMIT = 6_000
+const EVIDENCE_PAGE_LIMIT = 1_200
+
+/**
+ * A compact evidence pack for the finalize turn. The page that mentions a
+ * deadline or an apply link is more useful than the first page fetched, so
+ * order by keyword coverage before truncating.
+ */
+function evidencePack(pages: Map<string, Observation>): string {
+  const keywords = ["deadline", "apply", "closing", "eligib", "scholarship", "funding"]
+  const score = (observation: Observation): number => {
+    const text = observation.text.toLowerCase()
+    return keywords.reduce((total, word) => total + (text.includes(word) ? 1 : 0), 0)
+  }
+  const ordered = [...pages.values()].sort((a, b) => score(b) - score(a))
+  const parts: string[] = []
+  let used = 0
+  for (const page of ordered) {
+    const block = `--- ${page.finalUrl} ---\n${page.text.slice(0, EVIDENCE_PAGE_LIMIT)}`
+    if (parts.length > 0 && used + block.length > EVIDENCE_PACK_LIMIT) continue
+    parts.push(block)
+    used += block.length
+  }
+  return parts.join("\n\n")
 }
 
 /** Keep only facts whose quote appears on the cited page. */
@@ -86,6 +115,7 @@ export async function runResearchSession(deps: ResearchSessionDeps): Promise<Res
   })
   const pages = new Map<string, Observation>()
   const excludeKeys: string[] = []
+  const keyFailures = new Map<string, number>()
   const today = todayInPakistan(new Date())
 
   const complete = deps.complete
@@ -114,31 +144,60 @@ export async function runResearchSession(deps: ResearchSessionDeps): Promise<Res
       }
 
   let lastObservation: Observation | null = null
+  let lastSearch: { query: string; hits: SearchObservation[] } | null = null
+  let lastError: string | null = null
+  // Once a tool budget is spent the harness asks for one forced finish turn
+  // instead of breaking: a draft built from the pages already read is worth
+  // more than a silent budget pause.
+  let forceFinish = false
 
   try {
-    for (let turn = 0; turn < deps.budget.turns; turn += 1) {
-      if (result.fetches >= deps.budget.fetches && result.searches >= deps.budget.searches) {
+    let forcedTurn = false
+    // Spend is counted in `result.turns`; `attempt` also counts retries after a
+    // provider failure, which must not consume the last turn.
+    const maxAttempts = deps.budget.turns + 3
+    for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
+      if (result.turns >= deps.budget.turns) {
         result.status = "budget"
         break
       }
+      const outOfTools =
+        result.fetches >= deps.budget.fetches && result.searches >= deps.budget.searches
+      const mustFinish =
+        forceFinish || outOfTools || result.turns >= deps.budget.turns - 1
 
-      const request = buildResearchRequest({
-        seed: deps.seed,
-        existingTitle: deps.existing?.title ?? null,
-        notes: result.notes,
-        lastObservation,
-        sources: tools.sources(),
-        budget: deps.budget,
-        spent: { turns: result.turns, fetches: result.fetches, searches: result.searches },
-        promptsDir: deps.config.promptsDir,
-      })
+      const request = mustFinish
+        ? buildFinalizeRequest({
+            seed: deps.seed,
+            existingTitle: deps.existing?.title ?? null,
+            notes: result.notes,
+            evidence: evidencePack(pages),
+            budget: deps.budget,
+            spent: { turns: result.turns, fetches: result.fetches, searches: result.searches },
+            lastError,
+            promptsDir: deps.config.promptsDir,
+          })
+        : buildResearchRequest({
+            seed: deps.seed,
+            existingTitle: deps.existing?.title ?? null,
+            notes: result.notes,
+            lastObservation,
+            lastSearch,
+            sources: tools.sources(),
+            budget: deps.budget,
+            spent: { turns: result.turns, fetches: result.fetches, searches: result.searches },
+            mustFinish,
+            lastError,
+            promptsDir: deps.config.promptsDir,
+          })
+      const maxOutputTokens = mustFinish ? 2_048 : 4_096
 
       let lease: KeyLease
       try {
         lease = await deps.scheduler.lease({
           task: "extract",
           estimatedInputTokens: Math.ceil((request.system.length + request.user.length) / 4),
-          maxOutputTokens: 4096,
+          maxOutputTokens,
           excludeKeys,
         })
       } catch (err) {
@@ -155,13 +214,28 @@ export async function runResearchSession(deps: ResearchSessionDeps): Promise<Res
 
       let response
       try {
-        response = await complete({ task: "extract", ...request, temperature: 0, maxOutputTokens: 4096 }, lease)
+        response = await complete({ task: "extract", ...request, temperature: 0, maxOutputTokens }, lease)
         lease.reconcile(response.usage ?? { inputTokens: 0, outputTokens: 0 })
         lease.release({ usage: response.usage })
       } catch (err) {
-        lease.release({ failed: true })
-        excludeKeys.push(lease.label)
-        turn -= 1 // retry this turn on the next key without spending budget
+        const failure = classifyFailure(err)
+        const failures = (keyFailures.get(lease.label) ?? 0) + 1
+        keyFailures.set(lease.label, failures)
+        // Quota and auth errors always rotate the key. A transient network or
+        // request error gets one retry on the same key before rotating, so a
+        // single blip cannot end a session that has only one healthy key.
+        const rotate =
+          failure.kind === "quota" ||
+          failure.kind === "auth-permanent" ||
+          failure.kind === "auth-transient" ||
+          failures >= 2
+        if (process.env.PIPELINE_DEBUG) {
+          console.error(
+            `[session ${deps.seed.seedId}] turn ${result.turns + 1} key ${lease.label} failed (${failure.kind}): ${err instanceof Error ? err.message : String(err)}`,
+          )
+        }
+        if (rotate) excludeKeys.push(lease.label)
+        lease.release({ failed: true, failure })
         continue
       }
 
@@ -175,22 +249,50 @@ export async function runResearchSession(deps: ResearchSessionDeps): Promise<Res
       try {
         parsed = parseAgentTurn(response.text)
       } catch (err) {
-        result.warnings.push(err instanceof Error ? err.message : String(err))
+        const message = err instanceof Error ? err.message : String(err)
+        result.warnings.push(message)
+        lastError = message
+        if (process.env.PIPELINE_DEBUG) {
+          console.error(
+            `[session ${deps.seed.seedId}] turn ${result.turns + 1} unparsed: ${message}\n--- raw ---\n${response.text.slice(0, 3000)}\n---`,
+          )
+        }
         continue
       }
       result.notes = parsed.notes
+      lastError = null
+      if (process.env.PIPELINE_DEBUG) {
+        console.error(
+          `[session ${deps.seed.seedId}] turn ${result.turns + 1} key ${lease.label} action ${parsed.next.action}${mustFinish ? " (finalize)" : ""} tokens ${response.usage?.inputTokens ?? 0}/${response.usage?.outputTokens ?? 0}`,
+        )
+      }
 
       const action = parsed.next
-      if (action.action === "fetch") {
-        if (result.fetches >= deps.budget.fetches) {
+      if (mustFinish && action.action !== "finish") {
+        // One forced turn already happened; do not spin on the same ceiling.
+        if (forcedTurn) {
           result.status = "budget"
           break
         }
+        forcedTurn = true
+        forceFinish = true
+        continue
+      }
+      if (action.action === "fetch") {
+        if (result.fetches >= deps.budget.fetches) {
+          forceFinish = true
+          result.warnings.push("fetch budget exhausted; asking the model to finish")
+          continue
+        }
+        // A model that omits the parent is almost always fetching a link from
+        // the page it just read. Default to that page, then the seed.
+        const from: string = action.from ?? lastObservation?.finalUrl ?? deps.seed.officialUrl
         try {
-          const observation = deps.fetchPage
-            ? await deps.fetchPage(action.url, action.from, action.focus)
-            : await tools.fetch(action.url, action.from, action.focus)
+          const observation: Observation = deps.fetchPage
+            ? await deps.fetchPage(action.url, from, action.focus)
+            : await tools.fetch(action.url, from, action.focus)
           lastObservation = observation
+          lastSearch = null
           pages.set(observation.finalUrl, observation)
           result.fetches += 1
         } catch (err) {
@@ -203,12 +305,14 @@ export async function runResearchSession(deps: ResearchSessionDeps): Promise<Res
 
       if (action.action === "search") {
         if (result.searches >= deps.budget.searches) {
-          result.status = "budget"
-          break
+          forceFinish = true
+          result.warnings.push("search budget exhausted; asking the model to finish")
+          continue
         }
         try {
           const hits = deps.search ? await deps.search(action.query) : await tools.search(action.query)
           result.searches += 1
+          lastSearch = { query: action.query, hits }
           const fetchable = hits.filter((hit) => hit.fetchable)
           if (fetchable.length === 0) {
             result.warnings.push(`search "${action.query}" found no fetchable official page`)
@@ -222,10 +326,35 @@ export async function runResearchSession(deps: ResearchSessionDeps): Promise<Res
       }
 
       // finish
+      if (result.fetches === 0) {
+        // A draft with no page read cannot be verified, and the prompt's
+        // "never guess" rule means a seed-only draft is mostly guesses. The
+        // seed URL is the one page this session exists to read, so read it
+        // instead of asking the model again.
+        const seedUrl = deps.seed.officialUrl
+        try {
+          const observation = deps.fetchPage
+            ? await deps.fetchPage(seedUrl, seedUrl)
+            : await tools.fetch(seedUrl, seedUrl)
+          lastObservation = observation
+          lastSearch = null
+          pages.set(observation.finalUrl, observation)
+          result.fetches += 1
+          lastError = "The official page is above. Read it, then finish with the draft."
+          result.warnings.push("finish rejected: fetched the official page first")
+        } catch (err) {
+          lastError = "You must fetch the official page before finishing. Reply with action fetch."
+          result.warnings.push(
+            `finish rejected: ${err instanceof Error ? err.message : String(err)}`,
+          )
+        }
+        continue
+      }
       const support = supportedFacts(parsed.support ?? [], pages)
       result.support = support
       result.sectionSources = parsed.sectionSources ?? {}
       result.sources = tools.sources()
+      result.pages = [...pages.values()]
       result.sourceHashes = tools.hashes()
       result.warnings.push(...tools.warnings)
       const draft = parsed.draft ? stripUnsupported(parsed.draft, support) : null
@@ -252,6 +381,7 @@ export async function runResearchSession(deps: ResearchSessionDeps): Promise<Res
       result.status = "budget"
     }
     result.sources = tools.sources()
+    result.pages = [...pages.values()]
     result.sourceHashes = tools.hashes()
     result.warnings.push(...tools.warnings)
     return result
@@ -259,6 +389,7 @@ export async function runResearchSession(deps: ResearchSessionDeps): Promise<Res
     result.status = "failed"
     result.error = err instanceof Error ? err.message : String(err)
     result.sources = tools.sources()
+    result.pages = [...pages.values()]
     result.sourceHashes = tools.hashes()
     result.warnings.push(...tools.warnings)
     return result
