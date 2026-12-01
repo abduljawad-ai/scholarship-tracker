@@ -235,10 +235,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 41
+        "2026-12-01": 42
       },
       "tokensByDay": {
-        "2026-12-01": 56841
+        "2026-12-01": 58744
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -311,10 +311,10 @@
         },
         "gemini:8": {
           "callsByDay": {
-            "2026-12-01": 14
+            "2026-12-01": 15
           },
           "tokensByDay": {
-            "2026-12-01": 19878
+            "2026-12-01": 21781
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -17225,9 +17225,17 @@
     "hec-us-pakistan-knowledge-corridor": {
       "seedId": "hec-us-pakistan-knowledge-corridor",
       "programId": "hec-us-pakistan-knowledge-corridor",
-      "status": "verifying",
-      "verification": null,
-      "passedFields": [],
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fundedLevels",
+        "fields",
+        "eligibility.englishTest",
+        "eligibility.nationalities",
+        "funding.type",
+        "cycles[0].label",
+        "eligibility.other"
+      ],
       "attempts": 1,
       "notes": "The HEC US-Pakistan Knowledge Corridor PhD Scholarship Program page has been read. It confirms the program exists for PhD studies in US universities. The page mentions 'Scholarships are Open' but does not provide a specific deadline or application portal link on the main page. I have sufficient information to conclude the research based on the provided content.",
       "sources": [
@@ -17236,7 +17244,7 @@
       "sourceHashes": {
         "https://www.hec.gov.pk/english/scholarshipsgrants/US-Pakcorridor/Pages/default.aspx": "41e0917c1f4801074b98e48856586df4978008e0318bb36c2552f3e06cbd2bfc"
       },
-      "lastResearchedAt": null,
+      "lastResearchedAt": "2026-12-01T17:27:35.781Z",
       "turns": 2,
       "fetches": 1,
       "searches": 0,
