@@ -1,77 +1,67 @@
 {
   "programId": "tempus-public-foundation-ministry-of-foreign-affairs-and-tra",
   "seedId": "stipendium-hungaricum-programme",
-  "researchedAt": "2026-12-01T09:00:34.141Z",
-  "notes": "Confirmed the Stipendium Hungaricum scholarship for 2026/2027 cycle. The official application deadline is 2026-01-15. The programme is fully funded and open to Pakistani students.",
+  "researchedAt": "2026-12-01T10:45:11.635Z",
+  "notes": "The Stipendium Hungaricum Scholarship Programme is a government-funded scholarship for international students, including Pakistanis. The official application portal is https://apply.stipendiumhungaricum.hu/. The current cycle deadline is 2026-01-15.",
   "sources": [
     {
       "url": "https://stipendiumhungaricum.hu/apply/",
       "title": null,
       "parentUrl": null,
       "class": "official-provider"
-    },
-    {
-      "url": "https://apply.stipendiumhungaricum.hu",
-      "title": null,
-      "parentUrl": "https://stipendiumhungaricum.hu/apply/",
-      "class": "official-provider"
     }
   ],
   "support": [],
   "sectionSources": {
     "cycles": [
-      "https://apply.stipendiumhungaricum.hu/"
+      "https://stipendiumhungaricum.hu/apply/"
     ]
   },
   "verifier": {
     "ok": false,
     "problems": [
       {
+        "field": "applicantStages",
+        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, which implies they are already enrolled in these levels. The program is for students applying to these levels, so the applicant stages should be 'intermediate' (for bachelor applicants) and 'bachelor' (for master applicants)."
+      },
+      {
         "field": "cycles[0].dates.deadline",
-        "problem": "The deadline is not provided in the draft, but the excerpt indicates the application period for 2026/2027 is active as of January 2026."
+        "problem": "The draft has a null deadline in the cycles object, but the source provides a specific date of 2026-01-15."
       },
       {
-        "field": "cycles[0].status",
-        "problem": "The status is marked as 'open', but the excerpt from Jan 8, 2026, says 'One week left to apply', implying the cycle is nearing closure or closed."
-      },
-      {
-        "field": "sources[0].lastVerified",
-        "problem": "The date 2026-12-01 is in the future relative to the provided excerpts."
-      },
-      {
-        "field": "sources[1].lastVerified",
-        "problem": "The date 2026-12-01 is in the future relative to the provided excerpts."
+        "field": "cycles[0].apply.url",
+        "problem": "The draft has a null apply URL, but the source provides a clear path to the online registration interface."
       }
     ],
     "fixes": {
-      "cycles[0].dates.deadline": null,
-      "cycles[0].status": "closed",
-      "sources[0].lastVerified": "2026-02-25",
-      "sources[1].lastVerified": "2026-02-25"
+      "applicantStages": [
+        "intermediate",
+        "bachelor"
+      ],
+      "cycles[0].dates.deadline": "2026-01-15",
+      "cycles[0].apply.url": "https://apply.stipendiumhungaricum.hu/"
     },
     "passedFields": [
       "fundedLevels",
-      "applicantStages",
       "fields",
       "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
       "funding.otherBenefits",
       "cycles[0].label",
+      "applicantStages",
       "cycles[0].dates.deadline",
-      "cycles[0].status",
-      "sources[0].lastVerified",
-      "sources[1].lastVerified"
+      "cycles[0].apply.url"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key"
   },
   "usage": {
-    "turns": 4,
+    "turns": 2,
     "fetches": 1,
-    "searches": 1,
-    "inputTokens": 12645,
-    "outputTokens": 2476
+    "searches": 0,
+    "inputTokens": 5161,
+    "outputTokens": 1907
   }
 }
