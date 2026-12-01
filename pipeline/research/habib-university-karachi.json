@@ -1,0 +1,69 @@
+{
+  "programId": "habib-university-karachi",
+  "seedId": "habib-university-scholarships-aid",
+  "researchedAt": "2026-12-01T07:35:37.946Z",
+  "notes": "Habib University offers various merit and need-based scholarships for undergraduate students, including the YOHSIN Scholarship (100%), Habib Excellence Scholarship (60-80%), Habib Merit Scholarship (up to 50%), HUTOPS (100%), and HUEOPS (up to 80%). Eligibility is based on academic grades, entrance exams, interviews, and meta-curricular scores. Scholarships are renewable based on CGPA maintenance.",
+  "sources": [
+    {
+      "url": "https://habib.edu.pk/admissions/student-finance/",
+      "title": null,
+      "parentUrl": null,
+      "class": "edu"
+    }
+  ],
+  "support": [],
+  "sectionSources": {
+    "cycles": [
+      "https://habib.edu.pk/admissions/student-finance/"
+    ]
+  },
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "eligibility.other",
+        "problem": "The provided excerpt does not contain information regarding specific eligibility criteria such as CGPA maintenance or the specific components of the admission score (entrance exam, interview, etc.)."
+      },
+      {
+        "field": "funding.otherBenefits",
+        "problem": "The provided excerpt does not mention coverage for laboratory or studio fees."
+      },
+      {
+        "field": "guide.steps",
+        "problem": "The provided excerpt does not outline the application steps for scholarships."
+      },
+      {
+        "field": "guide.tips",
+        "problem": "The provided excerpt does not state that scholarships are awarded at the time of admission only."
+      }
+    ],
+    "fixes": {
+      "eligibility.other": null,
+      "funding.otherBenefits": null,
+      "guide.steps": null,
+      "guide.tips": null
+    },
+    "passedFields": [
+      "fundedLevels",
+      "applicantStages",
+      "fields",
+      "eligibility.nationalities",
+      "funding.type",
+      "cycles[0].label",
+      "eligibility.other",
+      "funding.otherBenefits",
+      "guide.steps",
+      "guide.tips"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:8",
+    "warning": "same-provider-key"
+  },
+  "usage": {
+    "turns": 2,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 4071,
+    "outputTokens": 1266
+  }
+}
