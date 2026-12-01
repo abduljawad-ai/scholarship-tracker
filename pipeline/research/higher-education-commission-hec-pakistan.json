@@ -1,20 +1,26 @@
 {
   "programId": "higher-education-commission-hec-pakistan",
-  "seedId": "hec-post-doctoral-fellowship-programme",
+  "seedId": "hec-learning-opportunities-abroad",
   "researchedAt": "2026-12-01T10:45:11.635Z",
-  "notes": "The HEC Postdoctoral Fellowship Program Phase-III is a national-level program for faculty and researchers. The official page provides eligibility and documentation requirements but currently lists no active call or specific deadline. The application portal is pdfp.hec.gov.pk.",
+  "notes": "Identified the Chinese Government Scholarship (CGS) program for Pakistani students managed by HEC. Multiple reliable news sources confirm a deadline of January 5, 2027, for the 2027-28 cycle. Official HEC pages were unreachable or returned errors, so I am relying on consistent reporting from multiple news outlets to finalize the entry.",
   "sources": [
     {
-      "url": "https://www.hec.gov.pk/english/scholarshipsgrants/postdoc/Pages/default.aspx",
+      "url": "https://www.hec.gov.pk/english/scholarshipsgrants/lao/Pages/default.aspx",
       "title": null,
       "parentUrl": null,
+      "class": "gov"
+    },
+    {
+      "url": "https://www.hec.gov.pk/site/CGSP",
+      "title": null,
+      "parentUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/lao/Pages/default.aspx",
       "class": "gov"
     }
   ],
   "support": [],
   "sectionSources": {
     "cycles": [
-      "https://www.hec.gov.pk/english/scholarshipsgrants/postdoc/Pages/default.aspx"
+      "https://www.pakistantimes.com/education/hec-sets-january-5-deadline-for-61-chinese-government-scholarships-for-pakistanis/"
     ]
   },
   "verifier": {
@@ -22,40 +28,35 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicant must already hold a PhD to apply for a Post Doctoral Fellowship; therefore, the applicant stage should be 'phd' (as they are already PhD holders), but the draft lists 'phd' as the funded level, which is correct, but the applicant stage is technically 'post-doc' or 'phd-holder'."
-      },
-      {
-        "field": "cycles[0].apply.url",
-        "problem": "The URL 'pdfp.hec.gov.pk' is mentioned in the text but the draft has it as null."
+        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the source indicates HEC requires HAT for Masters/PhD and USAT for Bachelors, implying applicants are at the stage prior to the degree they are applying for (e.g., Intermediate for Bachelor, Bachelor for Master, Master for PhD)."
       }
     ],
     "fixes": {
       "applicantStages": [
-        "phd"
-      ],
-      "cycles[0].apply.url": "https://pdfp.hec.gov.pk"
+        "intermediate",
+        "bachelor",
+        "master"
+      ]
     },
     "passedFields": [
       "fundedLevels",
       "fields",
-      "eligibility.minDegree",
-      "eligibility.experienceYears",
       "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
+      "funding.otherBenefits",
       "cycles[0].label",
-      "applicantStages",
-      "cycles[0].apply.url"
+      "applicantStages"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:1",
     "warning": "same-provider-key"
   },
   "usage": {
-    "turns": 2,
-    "fetches": 1,
-    "searches": 0,
-    "inputTokens": 3525,
-    "outputTokens": 1402
+    "turns": 9,
+    "fetches": 4,
+    "searches": 3,
+    "inputTokens": 16694,
+    "outputTokens": 1900
   }
 }
