@@ -244,10 +244,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 904
+        "2026-12-01": 913
       },
       "tokensByDay": {
-        "2026-12-01": 1694643
+        "2026-12-01": 1717450
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -295,10 +295,10 @@
         "gemini:2": {
           "callsByDay": {
             "2026-11-29": 1,
-            "2026-12-01": 303
+            "2026-12-01": 305
           },
           "tokensByDay": {
-            "2026-12-01": 583089
+            "2026-12-01": 589216
           },
           "cooldownUntil": "2026-12-01T07:59:59.620Z",
           "lastError": "lease failed",
@@ -307,10 +307,10 @@
         },
         "gemini:1": {
           "callsByDay": {
-            "2026-12-01": 300
+            "2026-12-01": 302
           },
           "tokensByDay": {
-            "2026-12-01": 565558
+            "2026-12-01": 569659
           },
           "cooldownUntil": "2026-12-01T07:59:59.421Z",
           "lastError": "lease failed",
@@ -320,10 +320,10 @@
         },
         "gemini:8": {
           "callsByDay": {
-            "2026-12-01": 301
+            "2026-12-01": 306
           },
           "tokensByDay": {
-            "2026-12-01": 545996
+            "2026-12-01": 558575
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -14771,35 +14771,37 @@
       "updatedAt": "2026-12-01T10:45:11.635Z"
     },
     "united-states-educational-foundation-in-pakistan-usefp-us-de": {
-      "seedId": "usefp-tea-program",
+      "seedId": "usefp-fulbright-scholar-program",
       "programId": "united-states-educational-foundation-in-pakistan-usefp-us-de",
       "status": "published",
       "verification": "partial",
       "passedFields": [
         "fields",
+        "eligibility.minDegree",
         "eligibility.nationalities",
-        "funding.type",
-        "cycles[0].dates.deadline",
-        "cycles[0].label",
         "eligibility.other",
-        "funding.otherBenefits"
+        "funding.type",
+        "funding.otherBenefits",
+        "cycles[0].dates.deadline",
+        "cycles[0].label"
       ],
-      "attempts": 1,
-      "notes": "The Fulbright Teaching Excellence and Achievement (TEA) Program is a 6-week professional development program for Pakistani government school teachers of Science, Math, and Computer Science. It is funded by the U.S. Department of State and managed by USEFP. The program is currently closed with a deadline of February 26, 2026.",
+      "attempts": 3,
+      "notes": "The Fulbright Scholar Program for Pakistani citizens is managed by USEFP. It supports post-doctoral research and lectureships. The program is currently closed, with a listed deadline of October 28, 2026, for the previous cycle. The program is fully funded, covering airfare, stipend, and health insurance.",
       "sources": [
-        "https://www.usefp.org/scholarships/tea.cfm"
+        "https://www.usefp.org/scholarships/fulbright-scholar.cfm"
       ],
       "sourceHashes": {
-        "https://www.usefp.org/scholarships/tea.cfm": "e34b6c46efb8395e2ed86410c9bf753ba98dcd34ab4e0065204d156b28a0684f"
+        "https://www.usefp.org/scholarships/fulbright-scholar.cfm": "dff09471f99d62560de1431214d19cbc4bae9b9ae17bbe581343595ffcf43e15",
+        "https://applications.usefp.org/programs/fulbrightscholar/app/": "2135a124ce9db5e9cfa7155276cbcce1e4b85e4b71041724478f8568d48cfde4"
       },
-      "lastResearchedAt": "2026-12-01T09:36:19.559Z",
-      "turns": 2,
-      "fetches": 1,
-      "searches": 0,
-      "inputTokens": 4375,
-      "outputTokens": 1026,
+      "lastResearchedAt": "2026-12-01T10:45:11.635Z",
+      "turns": 12,
+      "fetches": 9,
+      "searches": 1,
+      "inputTokens": 27498,
+      "outputTokens": 6452,
       "lastError": null,
-      "updatedAt": "2026-12-01T09:36:19.559Z"
+      "updatedAt": "2026-12-01T10:45:11.635Z"
     },
     "usefp-hubert-humphrey-fellowship": {
       "seedId": "usefp-hubert-humphrey-fellowship",
@@ -16126,30 +16128,6 @@
       "outputTokens": 3518,
       "lastError": null,
       "updatedAt": "2026-12-01T09:36:19.559Z"
-    },
-    "usefp-fulbright-scholar-program": {
-      "seedId": "usefp-fulbright-scholar-program",
-      "programId": null,
-      "status": "paused",
-      "verification": "failed",
-      "passedFields": [],
-      "attempts": 2,
-      "notes": "The USEFP Fulbright Scholar page is closed; deadline listed as Oct 28, 2026. The application portal (https://applications.usefp.org/programs/fulbrightscholar/app/) states that applications for the 2027 edition are now closed. No specific deadline for the upcoming 2027‑2028 cycle is provided.",
-      "sources": [
-        "https://www.usefp.org/scholarships/fulbright-scholar.cfm"
-      ],
-      "sourceHashes": {
-        "https://www.usefp.org/scholarships/fulbright-scholar.cfm": "dff09471f99d62560de1431214d19cbc4bae9b9ae17bbe581343595ffcf43e15",
-        "https://applications.usefp.org/programs/fulbrightscholar/app/": "2135a124ce9db5e9cfa7155276cbcce1e4b85e4b71041724478f8568d48cfde4"
-      },
-      "lastResearchedAt": null,
-      "turns": 10,
-      "fetches": 8,
-      "searches": 1,
-      "inputTokens": 22950,
-      "outputTokens": 4801,
-      "lastError": "no-capacity",
-      "updatedAt": "2026-12-01T10:31:41.547Z"
     },
     "usefp-community-college-initiative": {
       "seedId": "usefp-community-college-initiative",

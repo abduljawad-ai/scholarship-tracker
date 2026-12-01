@@ -1,11 +1,11 @@
 {
   "programId": "united-states-educational-foundation-in-pakistan-usefp-us-de",
-  "seedId": "usefp-tea-program",
-  "researchedAt": "2026-12-01T09:36:19.559Z",
-  "notes": "The Fulbright Teaching Excellence and Achievement (TEA) Program is a 6-week professional development program for Pakistani government school teachers of Science, Math, and Computer Science. It is funded by the U.S. Department of State and managed by USEFP. The program is currently closed with a deadline of February 26, 2026.",
+  "seedId": "usefp-fulbright-scholar-program",
+  "researchedAt": "2026-12-01T10:45:11.635Z",
+  "notes": "The Fulbright Scholar Program for Pakistani citizens is managed by USEFP. It supports post-doctoral research and lectureships. The program is currently closed, with a listed deadline of October 28, 2026, for the previous cycle. The program is fully funded, covering airfare, stipend, and health insurance.",
   "sources": [
     {
-      "url": "https://www.usefp.org/scholarships/tea.cfm",
+      "url": "https://www.usefp.org/scholarships/fulbright-scholar.cfm",
       "title": null,
       "parentUrl": null,
       "class": "official-provider"
@@ -14,70 +14,55 @@
   "support": [
     {
       "field": "cycles[0].dates.deadline",
-      "value": "2026-02-26",
-      "sourceUrl": "https://www.usefp.org/scholarships/tea.cfm",
-      "quote": "Deadline\nFebruary 26, 2026"
+      "value": "2026-10-28",
+      "sourceUrl": "https://www.usefp.org/scholarships/fulbright-scholar.cfm",
+      "quote": "Deadline\nOctober 28, 2026"
     }
   ],
   "sectionSources": {
     "cycles": [
-      "https://www.usefp.org/scholarships/tea.cfm"
+      "https://www.usefp.org/scholarships/fulbright-scholar.cfm"
     ]
   },
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "eligibility.minDegree",
-        "problem": "The page does not specify a minimum degree requirement."
+        "field": "fundedLevels",
+        "problem": "The program is for post-doctoral research or lectureship, not PhD study."
       },
       {
-        "field": "eligibility.experienceYears",
-        "problem": "The page does not specify a minimum of 5 years of experience."
-      },
-      {
-        "field": "eligibility.other",
-        "problem": "The requirement to continue teaching for five years is not mentioned in the provided excerpt."
-      },
-      {
-        "field": "funding.otherBenefits",
-        "problem": "The excerpt mentions 'maintenance allowance' and 'small grants', but does not explicitly list 'professional development allowance' as a separate item."
+        "field": "applicantStages",
+        "problem": "The program is for professionals/scholars who already hold a PhD or terminal degree, not for PhD students."
       }
     ],
     "fixes": {
-      "eligibility.minDegree": null,
-      "eligibility.experienceYears": null,
-      "eligibility.other": [
-        "Government school teachers",
-        "Teaching Sciences, Mathematics, or Computer Science in classes 8 to 10"
+      "fundedLevels": [
+        "post-doctoral"
       ],
-      "funding.otherBenefits": [
-        "Round trip travel",
-        "Academic fees",
-        "Housing",
-        "Meals",
-        "Accident and sickness coverage",
-        "Maintenance allowance"
+      "applicantStages": [
+        "post-doctoral"
       ]
     },
     "passedFields": [
       "fields",
+      "eligibility.minDegree",
       "eligibility.nationalities",
-      "funding.type",
-      "cycles[0].dates.deadline",
-      "cycles[0].label",
       "eligibility.other",
-      "funding.otherBenefits"
+      "funding.type",
+      "funding.otherBenefits",
+      "cycles[0].dates.deadline",
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key"
   },
   "usage": {
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 4375,
-    "outputTokens": 1026
+    "inputTokens": 4548,
+    "outputTokens": 1651
   }
 }
