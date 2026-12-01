@@ -1,0 +1,89 @@
+{
+  "programId": "ghulam-ishaq-khan-institute-of-engineering-sciences-and-tech",
+  "seedId": "giki-undergraduate-scholarships",
+  "researchedAt": "2026-12-01T09:00:34.141Z",
+  "notes": "Identified GIKI's undergraduate scholarship page. It lists 16 different scholarship programs with varying eligibility criteria (domicile, income, merit). Most applications occur after admission, though some (like GIK Merit Scholarship) are at the time of admission. No specific deadlines are listed on the page, as they are subject to annual announcements.",
+  "sources": [
+    {
+      "url": "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/",
+      "title": null,
+      "parentUrl": null,
+      "class": "edu"
+    }
+  ],
+  "support": [
+    {
+      "field": "cycles[0].apply.url",
+      "value": "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/",
+      "sourceUrl": "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/",
+      "quote": "Following full or partial Scholarships and Financial Assistance are likely to be available for those to be admitted in the academic year 2025-26."
+    }
+  ],
+  "sectionSources": {
+    "cycles": [
+      "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/"
+    ]
+  },
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "fields",
+        "problem": "The provided fields list is not explicitly supported by the provided page excerpt."
+      },
+      {
+        "field": "eligibility.other",
+        "problem": "The specific domicile and income threshold details are not present in the provided page excerpt."
+      },
+      {
+        "field": "funding.otherBenefits",
+        "problem": "The specific mention of interest-free loans is not present in the provided page excerpt."
+      },
+      {
+        "field": "guide.steps",
+        "problem": "The specific application steps are not detailed in the provided page excerpt."
+      },
+      {
+        "field": "guide.documents",
+        "problem": "The requirement for a financial assistance form is not mentioned in the provided page excerpt."
+      },
+      {
+        "field": "guide.tips",
+        "problem": "The tips provided are not explicitly stated in the provided page excerpt."
+      }
+    ],
+    "fixes": {
+      "fields": null,
+      "eligibility.other": null,
+      "funding.otherBenefits": null,
+      "guide.steps": null,
+      "guide.documents": null,
+      "guide.tips": null
+    },
+    "passedFields": [
+      "fundedLevels",
+      "applicantStages",
+      "eligibility.nationalities",
+      "funding.type",
+      "funding.currency",
+      "cycles[0].apply.url",
+      "cycles[0].label",
+      "fields",
+      "eligibility.other",
+      "funding.otherBenefits",
+      "guide.steps",
+      "guide.documents",
+      "guide.tips"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:2",
+    "warning": "same-provider-key"
+  },
+  "usage": {
+    "turns": 2,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 4668,
+    "outputTokens": 1100
+  }
+}
