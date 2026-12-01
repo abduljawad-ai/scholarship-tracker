@@ -244,10 +244,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 781
+        "2026-12-01": 783
       },
       "tokensByDay": {
-        "2026-12-01": 1422816
+        "2026-12-01": 1427625
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -307,10 +307,10 @@
         },
         "gemini:1": {
           "callsByDay": {
-            "2026-12-01": 259
+            "2026-12-01": 261
           },
           "tokensByDay": {
-            "2026-12-01": 473578
+            "2026-12-01": 478387
           },
           "cooldownUntil": "2026-12-01T07:59:59.421Z",
           "lastError": "lease failed",
@@ -14146,8 +14146,8 @@
     "provision-of-higher-education-opportunities-for-the-students": {
       "seedId": "hec-balochistan-fata-opportunities",
       "programId": "provision-of-higher-education-opportunities-for-the-students",
-      "status": "researching",
-      "verification": "failed",
+      "status": "published",
+      "verification": "partial",
       "passedFields": [
         "fundedLevels",
         "applicantStages",
@@ -14156,22 +14156,23 @@
         "eligibility.other",
         "funding.type",
         "cycles[0].dates.deadline",
-        "cycles[0].label"
+        "cycles[0].label",
+        "cycles[0].apply.url"
       ],
       "attempts": 4,
-      "notes": "Read the official HEC page for the Balochistan & Erstwhile FATA (Phase-III) scholarship. Identified the deadline as December 14, 2026. The page specifies it is for undergraduate scholarships.",
+      "notes": "The HEC Balochistan & Erstwhile FATA (Phase-III) scholarship program is active for Batch-V. The official page provides the deadline and application instructions.",
       "sources": [
         "https://www.hec.gov.pk/english/scholarshipsgrants/BF-III/Pages/default.aspx"
       ],
       "sourceHashes": {
         "https://www.hec.gov.pk/english/scholarshipsgrants/BF-III/Pages/default.aspx": "d1d3e2054daa07ae12cb3162297a1ac20d86147c971ac24b5e2d8747ef81d2da"
       },
-      "lastResearchedAt": "2026-12-01T09:00:34.141Z",
-      "turns": 6,
-      "fetches": 3,
+      "lastResearchedAt": "2026-12-01T10:31:41.547Z",
+      "turns": 8,
+      "fetches": 4,
       "searches": 0,
-      "inputTokens": 9483,
-      "outputTokens": 3645,
+      "inputTokens": 13105,
+      "outputTokens": 5019,
       "lastError": null,
       "updatedAt": "2026-12-01T10:31:41.547Z"
     },
@@ -16154,6 +16155,25 @@
     },
     "hec-interim-placement-fresh-phds": {
       "seedId": "hec-interim-placement-fresh-phds",
+      "programId": null,
+      "status": "researching",
+      "verification": null,
+      "passedFields": [],
+      "attempts": 1,
+      "notes": null,
+      "sources": [],
+      "sourceHashes": {},
+      "lastResearchedAt": null,
+      "turns": 0,
+      "fetches": 0,
+      "searches": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "lastError": null,
+      "updatedAt": "2026-12-01T10:31:41.547Z"
+    },
+    "hec-gwadar-undergraduate-scholarships": {
+      "seedId": "hec-gwadar-undergraduate-scholarships",
       "programId": null,
       "status": "researching",
       "verification": null,
