@@ -1,0 +1,84 @@
+{
+  "programId": "national-university-of-singapore-nus",
+  "seedId": "nus-singapore-scholarships",
+  "researchedAt": "2026-12-01T09:00:34.141Z",
+  "notes": "The research identified the NUS International Undergraduate Scholarship page but no eligibility criteria or deadline were extracted from the provided excerpts. The only concrete information available is the scholarship name and that it is offered by the National University of Singapore. No specific dates, eligibility details, or application URLs are present in the excerpts.",
+  "sources": [
+    {
+      "url": "https://nus.edu.sg/oam/scholarships",
+      "title": null,
+      "parentUrl": null,
+      "class": "edu"
+    },
+    {
+      "url": "https://nus.edu.sg/oam/docs/default-source/nus-publications/scholarshipfinancialaid.pdf",
+      "title": null,
+      "parentUrl": "https://nus.edu.sg/oam/scholarships",
+      "class": "edu"
+    },
+    {
+      "url": "https://nus.edu.sg/oam/scholarships/freshmen-international-qualifications",
+      "title": null,
+      "parentUrl": "https://nus.edu.sg/oam/scholarships",
+      "class": "edu"
+    },
+    {
+      "url": "https://nus.edu.sg/oam/scholarships/scholarships-for-freshmen-singapore-permanent-residents/nus-international-undergraduate-scholarship",
+      "title": null,
+      "parentUrl": "https://nus.edu.sg/oam/scholarships/freshmen-international-qualifications",
+      "class": "edu"
+    }
+  ],
+  "support": [],
+  "sectionSources": {
+    "cycles": [
+      "https://nus.edu.sg/oam/docs/default-source/nus-publications/scholarshipfinancialaid.pdf"
+    ]
+  },
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "funding.type",
+        "problem": "The scholarship provides tuition coverage and allowances, which is a known funding type, not unknown."
+      },
+      {
+        "field": "funding.tuitionCovered",
+        "problem": "The source document confirms full coverage of subsidised tuition fees."
+      },
+      {
+        "field": "funding.monthlyStipend",
+        "problem": "The source document lists an annual living allowance of S$6,000."
+      },
+      {
+        "field": "funding.currency",
+        "problem": "The source document uses Singapore Dollars (S$)."
+      }
+    ],
+    "fixes": {
+      "funding.type": "full-tuition-plus",
+      "funding.tuitionCovered": true,
+      "funding.monthlyStipend": "500",
+      "funding.currency": "SGD"
+    },
+    "passedFields": [
+      "fundedLevels",
+      "applicantStages",
+      "cycles[0].label",
+      "funding.type",
+      "funding.tuitionCovered",
+      "funding.monthlyStipend",
+      "funding.currency"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:2",
+    "warning": null
+  },
+  "usage": {
+    "turns": 14,
+    "fetches": 10,
+    "searches": 2,
+    "inputTokens": 21541,
+    "outputTokens": 4547
+  }
+}

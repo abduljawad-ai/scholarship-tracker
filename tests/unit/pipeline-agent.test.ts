@@ -1,5 +1,6 @@
 import { describe, expect, test, vi } from 'vitest'
 import { createAgentTools } from '../../scripts/pipeline/agent/tools'
+import { parseAgentTurn } from '../../scripts/pipeline/agent/prompt'
 import { runResearchSession } from '../../scripts/pipeline/agent/session'
 import type { AgentTurnResponse, Observation, ResearchSeed } from '../../scripts/pipeline/agent/types'
 import { loadConfig } from '../../scripts/pipeline/config'
@@ -325,5 +326,28 @@ describe('createAgentTools', () => {
 
     expect(observation.text).toContain('Deadline: 15 January 2027')
     expect(observation.text).toContain('deadline: 2027-01-15')
+  })
+})
+
+describe('parseAgentTurn', () => {
+  test('accepts null for a fact the page does not state', () => {
+    // The system prompt says to leave an unknown fact null. A live model sent
+    // exactly this shape for providerType, funding.type and tuitionCovered,
+    // and a strict parser threw the whole draft away.
+    const turn = parseAgentTurn(
+      JSON.stringify({
+        notes: 'page read',
+        next: { action: 'finish' },
+        draft: {
+          ...DRAFT,
+          providerType: null,
+          funding: { ...DRAFT.funding, type: null, tuitionCovered: null },
+        },
+      }),
+    )
+
+    expect(turn.draft?.providerType).toBeNull()
+    expect(turn.draft?.funding.type).toBeNull()
+    expect(turn.draft?.funding.tuitionCovered).toBeNull()
   })
 })

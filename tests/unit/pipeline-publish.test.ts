@@ -158,13 +158,14 @@ test('an explicit closed status applies when the page has no dates', () => {
   expect(created!.apply.url).toBeNull()
 })
 
-test('dates win over an explicit status when both are present', () => {
+test('an explicit closed status wins over future dates', () => {
   const extraction = baseExtraction({ status: 'closed' })
 
   const merged = mergeExtraction(baseProgram(), extraction, SOURCE, options())
   const cycle = merged.cycles.find((entry) => entry.cycleId === '2027')
 
-  expect(cycle!.status).toBe('upcoming')
+  // The provider said closed; a stored future deadline must not reopen it.
+  expect(cycle!.status).toBe('closed')
 })
 
 test('a new cycle is appended and existing cycles are untouched', () => {
@@ -454,6 +455,64 @@ test('publishDraft only publishes fields the verifier passed', () => {
   expect(program.cycles[0]!.dates.deadline).toBeNull()
   expect(program.cycles[0]!.apply.url).toBeNull()
   expect(parseProgram(program).programId).toBe('test-scholarship')
+})
+
+test('publishDraft closes a cycle whose kept dates have passed', () => {
+  const config = loadConfig({ GEMINI_API_KEY: 'g' }, '/srv/app')
+  const seed: ResearchSeed = {
+    seedId: 'test-seed',
+    programId: 'test-program',
+    title: 'Test Scholarship',
+    provider: 'Test Provider',
+    country: 'Pakistan',
+    officialUrl: 'https://example.org/',
+    officialHosts: ['example.org'],
+  }
+  const existing = baseProgram()
+  existing.cycles[0]!.dates = {
+    opens: '2026-02-01',
+    deadline: '2026-04-30',
+    resultsDate: null,
+    studyStart: null,
+  }
+  existing.cycles[0]!.status = 'closed'
+  const draft: ProgramDraft = {
+    title: 'Test Scholarship',
+    provider: 'Test Provider',
+    providerType: 'gov',
+    country: 'Pakistan',
+    fundedLevels: ['master'],
+    applicantStages: ['bachelor'],
+    fields: ['All subjects'],
+    eligibility: existing.eligibility,
+    funding: existing.funding,
+    guide: existing.guide,
+    cycles: [
+      {
+        label: '2027/28 intake',
+        status: 'upcoming',
+        // The page only announces a future opening; it names no dates, so the
+        // stored 2026 dates survive the merge and must decide the status.
+        dates: { opens: null, deadline: null, resultsDate: null, studyStart: null },
+        apply: { url: null, portalName: null, fee: null },
+      },
+    ],
+    sources: [{ url: 'https://example.org/', title: null, lastVerified: '2026-12-01' }],
+  }
+
+  const program = publishDraft({
+    seed,
+    draft,
+    passedFields: ['cycles[0].label'],
+    sources: [{ url: 'https://example.org/', title: null, parentUrl: null, class: 'official-provider' }],
+    existing,
+    config,
+    today: '2026-12-01',
+    now: new Date('2026-12-01T00:00:00Z'),
+  })
+
+  expect(program.cycles[0]!.dates.deadline).toBe('2026-04-30')
+  expect(program.cycles[0]!.status).toBe('closed')
 })
 
 test('unambiguous dates normalise to ISO and ambiguous ones are dropped', () => {

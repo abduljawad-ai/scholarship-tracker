@@ -95,6 +95,10 @@ export function normalizeUrl(value: string): string {
   try {
     const url = new URL(value)
     url.hash = ""
+    // Discovery sometimes reads a URL with a doubled slash in the path
+    // (`gov.pk//english/...`). Browsers treat it as one slash, so the same
+    // page must not become two sources or two programs.
+    url.pathname = url.pathname.replace(/\/{2,}/g, "/")
     const out = url.toString()
     return out.endsWith("/") ? out.slice(0, -1) : out
   } catch {

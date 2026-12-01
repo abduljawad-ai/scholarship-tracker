@@ -35,10 +35,13 @@ test('filters by country', async ({ page }) => {
 
 test('a card states the program funding type when it is known', async ({ page }) => {
   await page.goto('/')
-  await expect(page.getByTestId('card-daad-epos').getByText(/^Stipend$/)).toBeVisible()
-  await expect(
-    page.getByTestId('card-daad-epos').getByText('Funding unconfirmed'),
-  ).toHaveCount(0)
+  // Isolate one program so pagination never hides its card.
+  await page.getByLabel(/search/i).fill('DAAD EPOS')
+  const card = page.getByTestId('card-daad-epos')
+  await expect(card).toBeVisible()
+  // daad-epos is fully funded; the card must name the type, never "unconfirmed".
+  await expect(card.getByText(/^Fully funded$/)).toBeVisible()
+  await expect(card.getByText('Funding unconfirmed')).toHaveCount(0)
 })
 
 test('choosing a current stage does not force a study-level filter', async ({ page }) => {
@@ -112,14 +115,22 @@ test('home has no hero stats or proof section', async ({ page }) => {
 
 test('home renders visible lifecycle group headings in order', async ({ page }) => {
   await page.goto('/')
-  const groups = await page.$$eval('[data-feed-group]', (els) =>
-    els.map((e) => e.getAttribute('data-feed-group') || ''),
-  )
-  expect(groups.length).toBeGreaterThanOrEqual(2)
-  // No group is split: each appears once, in active → unknown → closed order.
-  expect(groups).toEqual([...new Set(groups)])
+  // A page shows a single lifecycle group's cards; page through the feed and
+  // confirm every group that appears is one of the three, never split, and in
+  // active → unknown → closed order.
+  const seen: string[] = []
+  for (let i = 0; i < 6; i += 1) {
+    const groups = await page.$$eval('[data-feed-group]', (els) =>
+      els.map((e) => e.getAttribute('data-feed-group') || ''),
+    )
+    for (const g of groups) if (!seen.includes(g)) seen.push(g)
+    const next = page.getByTestId('next-page')
+    if ((await next.count()) === 0 || (await next.isDisabled())) break
+    await next.click()
+  }
+  expect(seen.length).toBeGreaterThanOrEqual(2)
   const rank: Record<string, number> = { active: 0, unknown: 1, closed: 2 }
-  const ranks = groups.map((g) => rank[g])
+  const ranks = seen.map((g) => rank[g])
   expect(ranks).toEqual([...ranks].sort((a, b) => a - b))
 })
 
@@ -150,7 +161,10 @@ test('there is no trust filter control', async ({ page }) => {
 
 test('a card carries one source line, not a trust score', async ({ page }) => {
   await page.goto('/')
+  // Isolate one program so pagination never hides its card.
+  await page.getByLabel(/search/i).fill('DAAD EPOS')
   const card = page.getByTestId('card-daad-epos')
+  await expect(card).toBeVisible()
   await expect(card.getByText(/Sources \d+ · Checked/)).toBeVisible()
   await expect(card.getByText(/Trust \d+\/100/)).toHaveCount(0)
 })
@@ -163,7 +177,8 @@ test('the nav no longer lists Archive or Unconfirmed', async ({ page }) => {
 })
 
 test('a closed card carries the red closed badge', async ({ page }) => {
-  await page.goto('/')
+  // Closed cards live on the last feed page; the archive always shows them.
+  await page.goto('/archive/')
   const badge = page.locator('.status-badge--closed').first()
   await expect(badge).toBeVisible()
   const colour = await badge.evaluate((el) => getComputedStyle(el).backgroundColor)

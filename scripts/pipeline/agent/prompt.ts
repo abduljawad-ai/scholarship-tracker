@@ -20,7 +20,10 @@ const DraftSchema = z
     // an unreadable page fails cleanly instead of burning the whole budget.
     title: z.string(),
     provider: z.string().min(1),
-    providerType: z.enum(["gov", "university", "foundation", "org"]),
+    // The system prompt tells the model to leave a fact null when the page
+    // does not state it. A null enum or boolean is therefore valid output and
+    // must not throw away an otherwise good draft.
+    providerType: z.enum(["gov", "university", "foundation", "org"]).nullable(),
     country: z.string().min(1),
     fundedLevels: z.array(z.string()),
     applicantStages: z.array(z.string()),
@@ -38,8 +41,8 @@ const DraftSchema = z
       .strict(),
     funding: z
       .object({
-        type: z.enum(["fully-funded", "stipend", "tuition", "partial", "unknown"]),
-        tuitionCovered: z.boolean(),
+        type: z.enum(["fully-funded", "stipend", "tuition", "partial", "unknown"]).nullable(),
+        tuitionCovered: z.boolean().nullable(),
         monthlyStipend: z.number().nullable(),
         currency: z.string().nullable(),
         otherBenefits: z.array(z.string()),

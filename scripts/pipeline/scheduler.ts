@@ -58,6 +58,8 @@ interface Window {
 
 const WINDOW_MS = 60_000
 const DAY_MS = 24 * 60 * 60_000
+/** How long to wait when every usable key is held by another session. */
+const LEASE_POLL_MS = 250
 
 function groupFor(providerId: ProviderId, label: string, state: ReturnType<StateStore["get"]>): string {
   if (providerId === "groq") {
@@ -173,6 +175,10 @@ export class RateLimitScheduler {
       const state = this.store.get()
       const day = todayInPakistan(at)
       let earliestWait: number | null = null
+      // A key held by another session is not exhausted: it frees when that
+      // call returns. With a small pool and several workers, treating it as
+      // no-capacity pauses sessions that only needed to wait a moment.
+      let waitingOnLease = false
 
       for (const id of order) {
         if (request.excludeProviders?.includes(id)) continue
@@ -184,7 +190,6 @@ export class RateLimitScheduler {
         for (const key of this.keys) {
           if (key.providerId !== id) continue
           if (request.excludeKeys?.includes(key.label)) continue
-          if (this.leased.has(key.label)) continue
           if (!keyReady(state, key.providerId, key.label, at, true)) continue
           if (callsOn(state, day) >= this.config.dailyCallLimit) continue
 
@@ -195,6 +200,13 @@ export class RateLimitScheduler {
               key.providerId,
               `${key.label}: ${estimate} tokens exceeds the ${limits.tpm} TPM group limit`,
             )
+          }
+
+          // Checked after the hard limits so a too-large request fails fast
+          // even while its key is busy, but a merely busy key makes us poll.
+          if (this.leased.has(key.label)) {
+            waitingOnLease = true
+            continue
           }
 
           const window = this.windowFor(key.group, at.getTime())
@@ -237,6 +249,11 @@ export class RateLimitScheduler {
           }
         }
         if (best !== null) return this.makeLease(best, request)
+      }
+
+      if (waitingOnLease) {
+        earliestWait =
+          earliestWait === null ? LEASE_POLL_MS : Math.min(earliestWait, LEASE_POLL_MS)
       }
 
       if (earliestWait !== null && this.now().getTime() + earliestWait <= deadline) {

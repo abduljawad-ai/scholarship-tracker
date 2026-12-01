@@ -1,0 +1,72 @@
+{
+  "programId": "university-of-new-south-wales-unsw-sydney",
+  "seedId": "unsw-international-scholarships",
+  "researchedAt": "2026-12-01T09:00:34.141Z",
+  "notes": "The UNSW scholarship pages reviewed contain no specific details about eligibility, funding, deadlines, or application procedures for Pakistani students or any other group. Consequently, the draft includes only the known provider information and leaves all scholarship-specific fields empty or null.",
+  "sources": [
+    {
+      "url": "https://www.scholarships.unsw.edu.au/",
+      "title": null,
+      "parentUrl": null,
+      "class": "edu"
+    },
+    {
+      "url": "https://www.scholarships.unsw.edu.au/international-student-award",
+      "title": null,
+      "parentUrl": "https://www.scholarships.unsw.edu.au/",
+      "class": "edu"
+    },
+    {
+      "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1957",
+      "title": null,
+      "parentUrl": "https://www.scholarships.unsw.edu.au/international-student-award",
+      "class": "edu"
+    }
+  ],
+  "support": [],
+  "sectionSources": {
+    "cycles": []
+  },
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "fundedLevels",
+        "problem": "The draft lists funded levels as empty, but the source confirms it covers Diploma, Undergraduate, and Postgraduate coursework programs."
+      },
+      {
+        "field": "funding.type",
+        "problem": "The draft lists funding type as unknown, but the source specifies it as a 20% tuition fee contribution."
+      },
+      {
+        "field": "funding.tuitionCovered",
+        "problem": "The draft lists tuitionCovered as false, but the source confirms it provides a 20% contribution towards tuition fees."
+      }
+    ],
+    "fixes": {
+      "fundedLevels": [
+        "Diploma",
+        "Undergraduate",
+        "Postgraduate"
+      ],
+      "funding.type": "tuition waiver",
+      "funding.tuitionCovered": true
+    },
+    "passedFields": [
+      "cycles[0].label",
+      "fundedLevels",
+      "funding.type",
+      "funding.tuitionCovered"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:2",
+    "warning": null
+  },
+  "usage": {
+    "turns": 10,
+    "fetches": 3,
+    "searches": 5,
+    "inputTokens": 26296,
+    "outputTokens": 3848
+  }
+}

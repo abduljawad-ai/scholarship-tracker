@@ -2,7 +2,7 @@ import { describe, expect, test } from 'vitest'
 import { loadConfig } from '../../scripts/pipeline/config'
 import { RateLimitScheduler, RequestTooLargeError } from '../../scripts/pipeline/scheduler'
 import { createMemoryStore, emptyState, recordProviderCall, setKeyCooldown } from '../../scripts/pipeline/state'
-import type { AiRequest, PipelineConfig, ProviderId } from '../../scripts/pipeline/types'
+import type { AiRequest, KeyLease, PipelineConfig, ProviderId } from '../../scripts/pipeline/types'
 
 const REQUEST: AiRequest = {
   task: 'extract',
@@ -133,6 +133,30 @@ describe('RateLimitScheduler', () => {
     const next = await scheduler.lease({ task: 'extract', estimatedInputTokens: 10, maxOutputTokens: 10 })
     expect(now.getTime()).toBeGreaterThanOrEqual(Date.parse('2026-12-01T10:01:00Z'))
     expect(next.label).toBe('gemini:1')
+  })
+
+  test('waits for a busy key instead of reporting no capacity', async () => {
+    let now = new Date('2026-12-01T10:00:00Z')
+    const config = configWithKeys('gemini', ['gemini:1'])
+    config.leaseWaitMs = 5_000
+    let held: KeyLease | null = null
+    const scheduler = new RateLimitScheduler({
+      config,
+      store: createMemoryStore(),
+      now: () => now,
+      sleep: async (ms) => {
+        now = new Date(now.getTime() + ms)
+        // The other session's call returns while we are waiting.
+        held?.release({ usage: { inputTokens: 1, outputTokens: 1 } })
+        held = null
+      },
+    })
+
+    held = await scheduler.lease({ task: 'extract', estimatedInputTokens: 10, maxOutputTokens: 10 })
+    const second = await scheduler.lease({ task: 'extract', estimatedInputTokens: 10, maxOutputTokens: 10 })
+
+    expect(second.label).toBe('gemini:1')
+    second.release()
   })
 
   test('rejects a call larger than the group TPM', async () => {

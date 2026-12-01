@@ -168,7 +168,11 @@ describe('buildSeeds', () => {
     const backlog = buildSeeds(config, { scope: 'backlog', max: 100 })
 
     expect(known.every((entry) => entry.programId !== null)).toBe(true)
-    expect(backlog.every((entry) => entry.programId === null)).toBe(true)
+    // A source with no registry program id still gets a stable identity: its
+    // source id, never a slug of the provider name.
+    expect(backlog.every((entry) => entry.programId !== null)).toBe(true)
+    const knownIds = new Set(known.map((entry) => entry.programId))
+    expect(backlog.some((entry) => knownIds.has(entry.programId))).toBe(false)
     const knownUrls = new Set(known.map((entry) => entry.officialUrl))
     expect(backlog.some((entry) => knownUrls.has(entry.officialUrl))).toBe(false)
   })
@@ -196,6 +200,17 @@ describe('buildSeeds', () => {
 
     expect(withDiscovery.some((entry) => entry.officialUrl === candidate.officialUrl)).toBe(true)
     expect(withoutDiscovery.some((entry) => entry.officialUrl === candidate.officialUrl)).toBe(false)
+  })
+
+  test('unknown sources sharing one provider get distinct program ids', () => {
+    const { config } = workspace()
+    const seeds = buildSeeds(config, { scope: 'backlog', max: 1000 })
+    const ids = seeds.map((entry) => entry.programId)
+
+    expect(new Set(ids).size).toBe(ids.length)
+    expect(
+      seeds.find((entry) => entry.seedId === 'hec-post-doctoral-fellowship-programme')?.programId,
+    ).toBe('hec-post-doctoral-fellowship-programme')
   })
 })
 

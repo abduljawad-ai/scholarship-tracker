@@ -59,6 +59,9 @@ function statusFor(
   fallback: Cycle["status"],
 ): Cycle["status"] {
   if (fallback === "archived") return "archived"
+  // An explicit closure is final until the page reopens it; dates alone must
+  // never reopen a cycle the provider has closed.
+  if (fallback === "closed") return "closed"
   return deriveCycleStatus({ opens: dates.opens, deadline: dates.deadline }, today) ?? fallback
 }
 
@@ -343,7 +346,8 @@ export function normalizeLevel(value: string | null): StudyLevel | null {
   return LEVEL_ALIASES[levelKey(value)] ?? null
 }
 
-export function normalizeFundingType(value: string): FundingType {
+export function normalizeFundingType(value: string | null): FundingType {
+  if (value === null) return "unknown"
   return FUNDING_ALIASES[levelKey(value)] ?? "unknown"
 }
 
@@ -490,10 +494,14 @@ export function publishDraft(input: PublishDraftInput): Program {
   }
 
   const base: Program = existing ?? {
-    programId: input.seed.programId ?? slugFor(input.seed.title),
+    programId:
+      input.seed.programId ??
+      (input.seed.sourceId ? slugFor(input.seed.sourceId) : slugFor(input.seed.title)),
     title: draft.title,
     provider: draft.provider,
-    providerType: draft.providerType,
+    // A new program with no stated provider type is classified as a generic
+    // organisation rather than guessing "government" or "university".
+    providerType: draft.providerType ?? "org",
     country: draft.country || "Not confirmed",
     officialUrl: input.seed.officialUrl,
     fundedLevels: [],
@@ -524,7 +532,7 @@ export function publishDraft(input: PublishDraftInput): Program {
   }
 
   const mergedCycles = existing
-    ? mergeCycles(existing.cycles, cycles)
+    ? mergeCycles(existing.cycles, cycles, today)
     : dedupeCycles(cycles)
 
   // Only the fields the verifier passed may replace published values. A
@@ -586,7 +594,7 @@ export function publishDraft(input: PublishDraftInput): Program {
   }
 }
 
-function mergeCycles(existing: Cycle[], incoming: Cycle[]): Cycle[] {
+function mergeCycles(existing: Cycle[], incoming: Cycle[], today: string): Cycle[] {
   const cycles = existing.map((cycle) => ({ ...cycle }))
   for (const cycle of incoming) {
     const index = cycles.findIndex((entry) => entry.cycleId === cycle.cycleId)
@@ -607,7 +615,9 @@ function mergeCycles(existing: Cycle[], incoming: Cycle[]): Cycle[] {
         label: cycle.label ?? current.label,
         dates,
         apply,
-        status: cycle.status ?? current.status,
+        // Re-derive after the merge: the incoming cycle may only name dates
+        // that were already stored, and status must match the dates kept.
+        status: statusFor(dates, today, cycle.status ?? current.status),
       }
     } else {
       cycles.push(cycle)

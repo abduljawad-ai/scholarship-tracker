@@ -44,7 +44,8 @@ export interface SupportFact {
 export interface ProgramDraft {
   title: string
   provider: string
-  providerType: "gov" | "university" | "foundation" | "org"
+  /** Null when the page does not say; the publisher keeps the stored value. */
+  providerType: "gov" | "university" | "foundation" | "org" | null
   country: string
   fundedLevels: string[]
   applicantStages: string[]
@@ -59,8 +60,9 @@ export interface ProgramDraft {
     other: string[]
   }
   funding: {
-    type: "fully-funded" | "stipend" | "tuition" | "partial" | "unknown"
-    tuitionCovered: boolean
+    type: "fully-funded" | "stipend" | "tuition" | "partial" | "unknown" | null
+    /** Null when the page does not say; never guessed. */
+    tuitionCovered: boolean | null
     monthlyStipend: number | null
     currency: string | null
     otherBenefits: string[]

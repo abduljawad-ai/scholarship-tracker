@@ -11,6 +11,7 @@
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs"
 import path from "node:path"
 import { z } from "zod"
+import { normalizeUrl } from "./text"
 import type { SourceConfig } from "./types"
 
 const HttpsUrl = z.string().regex(/^https:\/\/\S+$/, "expected an https URL")
@@ -87,10 +88,18 @@ export function loadSourcesWithDiscovered(
 
   const discovered = readSourceList(discoveredPath)
   const curatedIds = new Set(curated.map((source) => source.sourceId))
+  // The same page must not enter the walk twice. Discovery used to record a
+  // URL with a doubled path slash and promote it to a second program beside
+  // the curated source, producing an empty duplicate.
+  const curatedUrls = new Set(
+    curated.map((source) => normalizeUrl(source.pageUrls[0] ?? source.indexUrls[0] ?? "")),
+  )
   const merged = [...curated]
   const seen = new Set(curatedIds)
   for (const source of discovered) {
     if (seen.has(source.sourceId)) continue
+    const url = normalizeUrl(source.pageUrls[0] ?? source.indexUrls[0] ?? "")
+    if (url !== "" && curatedUrls.has(url)) continue
     seen.add(source.sourceId)
     merged.push(source)
   }

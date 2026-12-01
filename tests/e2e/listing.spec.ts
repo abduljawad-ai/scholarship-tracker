@@ -21,9 +21,10 @@ test('a listing never claims the reader is likely eligible', async ({ page }) =>
 test('funding renders from the program record', async ({ page }) => {
   await page.goto('/listing/chevening-pakistan/')
   await expect(page.getByRole('heading', { name: /^Funding$/ })).toBeVisible()
+  // The verified record confirms full funding and covered tuition; an
+  // unconfirmed stipend is never invented to fill the gap.
   await expect(page.getByText(/^Fully funded$/).first()).toBeVisible()
-  await expect(page.getByText(/£1,800/)).toBeVisible()
-  await expect(page.getByText(/Thesis grant/)).toBeVisible()
+  await expect(page.getByText(/Tuition fees covered/i).first()).toBeVisible()
 })
 
 test('a missing deadline says Not listed, never a guessed date', async ({ page }) => {

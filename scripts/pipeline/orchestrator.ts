@@ -21,7 +21,7 @@ import { createCommitQueue } from "./commit"
 import { loadCandidates } from "./discover"
 import type { FetchLike } from "./http"
 import { publishDraft, writeProgramFile } from "./publish"
-import { classifyHost } from "./provenance"
+import { classifyHost, normalizeUrlKey } from "./provenance"
 import { recheckProgram } from "./recheck"
 import { RateLimitScheduler } from "./scheduler"
 import { loadSourcesWithDiscovered } from "./sources"
@@ -84,14 +84,13 @@ export interface OrchestratorResult {
   report: RunReport
 }
 
-function normalizeUrlKey(url: string): string {
-  try {
-    const parsed = new URL(url)
-    parsed.hash = ""
-    return parsed.toString().replace(/\/$/, "")
-  } catch {
-    return url
-  }
+/** A registry source id is already unique; keep it URL-safe as a program id. */
+function programIdForSource(sourceId: string): string {
+  const slug = sourceId
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+  return slug || "program"
 }
 
 /** Build the research seed queue from the registry and published programs. */
@@ -109,6 +108,7 @@ export function buildSeeds(
   const sources = loadSourcesWithDiscovered(config.registryPath, config.discoveredSourcesPath)
   const programs = existsSync(config.dataDir) ? loadProgramsFrom(config.dataDir) : []
   const byUrl = new Map(programs.map((program) => [normalizeUrlKey(program.officialUrl), program]))
+  const byId = new Map(programs.map((program) => [program.programId, program]))
 
   const seeds: ResearchSeed[] = []
   const seenUrls = new Set<string>()
@@ -131,14 +131,25 @@ export function buildSeeds(
     if (options.scope === "backlog" && known) continue
     if (!known && source.mode !== "extract") continue
 
-    const program = known ? byUrl.get(normalizeUrlKey(source.pageUrls[0] ?? "")) ?? null : null
+    const officialUrl = source.pageUrls[0] ?? source.indexUrls[0] ?? ""
+    // A registry source is one scholarship. Its id must never come from the
+    // provider name: several HEC scholarships share that name and used to
+    // overwrite one program file. A published program at the same URL keeps
+    // its existing id (the tracker stores it); otherwise the source id is the
+    // stable identity.
+    const urlProgram = byUrl.get(normalizeUrlKey(officialUrl)) ?? null
+    const existing = source.programId
+      ? byId.get(source.programId) ?? urlProgram
+      : urlProgram
+    const programId = source.programId ?? existing?.programId ?? programIdForSource(source.sourceId)
+
     push({
       seedId: source.sourceId,
-      programId: source.programId,
-      title: program?.title ?? source.provider,
+      programId,
+      title: existing?.title ?? source.provider,
       provider: source.provider,
-      country: program?.country ?? null,
-      officialUrl: source.pageUrls[0] ?? source.indexUrls[0] ?? "",
+      country: existing?.country ?? null,
+      officialUrl,
       officialHosts: source.officialHosts,
       sourceId: source.sourceId,
     })
