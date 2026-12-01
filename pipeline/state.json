@@ -244,10 +244,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 981
+        "2026-12-01": 986
       },
       "tokensByDay": {
-        "2026-12-01": 1869434
+        "2026-12-01": 1882236
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -307,10 +307,10 @@
         },
         "gemini:1": {
           "callsByDay": {
-            "2026-12-01": 324
+            "2026-12-01": 328
           },
           "tokensByDay": {
-            "2026-12-01": 617874
+            "2026-12-01": 628425
           },
           "cooldownUntil": "2026-12-01T07:59:59.421Z",
           "lastError": "lease failed",
@@ -320,10 +320,10 @@
         },
         "gemini:8": {
           "callsByDay": {
-            "2026-12-01": 327
+            "2026-12-01": 328
           },
           "tokensByDay": {
-            "2026-12-01": 604514
+            "2026-12-01": 606765
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -16013,7 +16013,7 @@
     "the-rhodes-trust-university-of-oxford": {
       "seedId": "rhodes-scholarship-for-pakistan",
       "programId": "the-rhodes-trust-university-of-oxford",
-      "status": "paused",
+      "status": "researching",
       "verification": "failed",
       "passedFields": [
         "fundedLevels",
@@ -16027,7 +16027,7 @@
         "cycles[0].dates.deadline",
         "cycles[0].label"
       ],
-      "attempts": 4,
+      "attempts": 5,
       "notes": "The Rhodes Scholarship for Pakistan is a fully funded postgraduate opportunity at the University of Oxford. The official page confirms two scholarships are available annually. The 2026 cycle dates are provided.",
       "sources": [
         "https://www.rhodeshouse.ox.ac.uk/scholarships/applications/pakistan/"
@@ -16041,43 +16041,42 @@
       "searches": 0,
       "inputTokens": 8212,
       "outputTokens": 3113,
-      "lastError": "no-capacity",
-      "updatedAt": "2026-12-01T10:31:41.547Z"
+      "lastError": null,
+      "updatedAt": "2026-12-01T10:45:11.635Z"
     },
     "ministry-of-foreign-affairs-mae-romania": {
       "seedId": "romanian-government-scholarships",
       "programId": "ministry-of-foreign-affairs-mae-romania",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
-        "applicantStages",
         "fields",
+        "eligibility.minMarks",
         "eligibility.nationalities",
         "eligibility.other",
         "funding.type",
-        "cycles[0].dates.deadline",
-        "cycles[0].dates.resultsDate",
+        "funding.otherBenefits",
         "cycles[0].label",
-        "cycles[0].status"
+        "applicantStages"
       ],
       "attempts": 5,
-      "notes": "The MFA Romania scholarship for non‑EU citizens (including Pakistan) is confirmed. It covers bachelor, master and PhD levels (excluding Medicine/Dental/Pharmacy). Romanian language is required for bachelor/master studies. A deadline of 31 March 2026 is mentioned on the program description page, but the exact page and application URL have not been fetched.",
+      "notes": "The Ministry of Foreign Affairs (MAE) Romania scholarship is confirmed for non-EU citizens, including Pakistan. It covers bachelor, master, and PhD levels (excluding medical fields). Official sources indicate a recurring deadline of March 31st for recent cycles. I have sufficient information to draft the scholarship entry.",
       "sources": [
         "https://scholarships.studyinromania.gov.ro/"
       ],
       "sourceHashes": {
-        "https://scholarships.studyinromania.gov.ro/": "ee389b20b9d27747bd848b8e1cbc5277c8cd5237ee613be98d37ee317bd092fb",
+        "https://scholarships.studyinromania.gov.ro/": "9a9da46e286efdd24dfda59976fd88c2dc4fc228a60d2ce9dce8356ae9825774",
         "https://studyinromania.gov.ro/mfa_2026-2027": "368e94e5b8210eea43b551afbd76607489c110cf993f04e732b03b460db917ad",
         "https://scholarships.studyinromania.gov.ro/?page=about-the-programme": "bc34cafd4f444dfa8724656af2e06786f35a2f19849a67425fb9ef9670115f89",
         "https://scholarships.studyinromania.gov.ro/scholarship-auth": "a7c66b913f2a868630c096ef737e8bfe82eb0f410aaf98929f9ca92f86b9563b"
       },
-      "lastResearchedAt": "2026-12-01T09:00:34.141Z",
-      "turns": 22,
-      "fetches": 11,
-      "searches": 3,
-      "inputTokens": 42087,
-      "outputTokens": 9463,
+      "lastResearchedAt": "2026-12-01T10:45:11.635Z",
+      "turns": 26,
+      "fetches": 12,
+      "searches": 4,
+      "inputTokens": 50531,
+      "outputTokens": 11419,
       "lastError": null,
       "updatedAt": "2026-12-01T10:45:11.635Z"
     },
