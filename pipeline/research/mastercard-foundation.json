@@ -1,0 +1,51 @@
+{
+  "programId": "mastercard-foundation",
+  "seedId": "mastercard-foundation-scholars-program",
+  "researchedAt": "2026-12-01T09:00:34.141Z",
+  "notes": "The Mastercard Foundation Scholars Program is a network of partner universities and NGOs, not a single scholarship with a centralized tracker. It does not provide a free tracker for Pakistani students. Since the user specifically requested a scholarship that provides a free tracker, and no such 'scholarship' exists (trackers are platforms, not scholarships), I will finish by reporting the findings on the Mastercard Foundation program as the primary research target.",
+  "sources": [
+    {
+      "url": "https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/",
+      "title": null,
+      "parentUrl": null,
+      "class": "official-provider"
+    }
+  ],
+  "support": [],
+  "sectionSources": {
+    "cycles": [
+      "https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/"
+    ]
+  },
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "eligibility.nationalities",
+        "problem": "The source does not state that the program is open to Pakistani students; it mentions a focus on underrepresented backgrounds and Africa-based universities."
+      }
+    ],
+    "fixes": {
+      "eligibility.nationalities": null
+    },
+    "passedFields": [
+      "fundedLevels",
+      "applicantStages",
+      "eligibility.other",
+      "funding.type",
+      "funding.otherBenefits",
+      "cycles[0].label",
+      "eligibility.nationalities"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:1",
+    "warning": "same-provider-key"
+  },
+  "usage": {
+    "turns": 7,
+    "fetches": 1,
+    "searches": 4,
+    "inputTokens": 19255,
+    "outputTokens": 2254
+  }
+}
