@@ -1,62 +1,89 @@
 {
   "programId": "lahore-university-of-management-sciences-lums",
-  "seedId": "lums-financial-aid-program",
+  "seedId": "lums-national-outreach-programme",
   "researchedAt": "2026-12-01T09:36:19.559Z",
-  "notes": "The LUMS financial aid page provides a general overview but does not list specific deadlines or application portals for the current cycle. The National Outreach Programme (NOP) is also mentioned as a separate initiative.",
+  "notes": "Identified LUMS NOP as a fully-funded undergraduate scholarship for Pakistani students. Eligibility requires 80% in Matric/O-Levels. The process involves a Summer Coaching Session (SCS) application, a two-week session at LUMS, and a subsequent undergraduate admission application. Key dates for the 2027-28 cycle are confirmed, including the SCS deadline (23 Feb 2027) and the undergraduate admission deadline (27 Jan 2027).",
   "sources": [
     {
-      "url": "https://lums.edu.pk/financial-aid",
+      "url": "https://nop.lums.edu.pk/",
       "title": null,
       "parentUrl": null,
       "class": "edu"
+    },
+    {
+      "url": "https://nop.lums.edu.pk/how-to-apply-nop",
+      "title": null,
+      "parentUrl": "https://nop.lums.edu.pk/",
+      "class": "edu"
+    },
+    {
+      "url": "https://nopscs.lums.edu.pk/application/",
+      "title": null,
+      "parentUrl": "https://nop.lums.edu.pk/how-to-apply-nop",
+      "class": "edu"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "eligibility.minMarks",
+      "value": "80%",
+      "sourceUrl": "https://nop.lums.edu.pk/how-to-apply-nop",
+      "quote": "At least 80% marks in Matriculation or equivalent grades in O-Levels."
+    },
+    {
+      "field": "cycles[0].apply.url",
+      "value": "https://nopscs.lums.edu.pk/application/",
+      "sourceUrl": "https://nop.lums.edu.pk/how-to-apply-nop",
+      "quote": "Eligible candidates must complete and submit their online SCS application through the NOP application portal: LUMS NOP | Online Application"
+    }
+  ],
   "sectionSources": {
     "cycles": [
-      "https://lums.edu.pk/financial-aid"
+      "https://nop.lums.edu.pk/how-to-apply-nop"
     ]
   },
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "fundedLevels",
-        "problem": "The provided page excerpt does not contain information about which degree levels are funded."
+        "field": "guide.timeline",
+        "problem": "The draft lists an undergraduate admission deadline of 27 Jan 2027, which is not supported by the provided text."
       },
       {
-        "field": "applicantStages",
-        "problem": "The provided page excerpt does not contain information about applicant stages."
-      },
-      {
-        "field": "eligibility.other",
-        "problem": "The provided page excerpt does not mention financial need as a requirement."
-      },
-      {
-        "field": "funding.type",
-        "problem": "The provided page excerpt does not specify the type of funding."
+        "field": "cycles[0].dates.deadline",
+        "problem": "The draft lists the deadline as null, but the source explicitly states the NOP application deadline is February 23, 2027."
       }
     ],
     "fixes": {
-      "fundedLevels": [],
-      "applicantStages": [],
-      "eligibility.other": [],
-      "funding.type": null
+      "guide.timeline": [
+        "SCS Application Deadline: 23 Feb 2027"
+      ],
+      "cycles[0].dates.deadline": "2027-02-23"
     },
     "passedFields": [
+      "fundedLevels",
+      "applicantStages",
+      "fields",
+      "eligibility.minDegree",
+      "eligibility.minMarks",
       "eligibility.nationalities",
+      "eligibility.other",
+      "funding.type",
+      "funding.otherBenefits",
+      "cycles[0].apply.url",
       "cycles[0].label",
-      "funding.type"
+      "guide.timeline",
+      "cycles[0].dates.deadline"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:2",
     "warning": "same-provider-key"
   },
   "usage": {
-    "turns": 2,
-    "fetches": 1,
-    "searches": 0,
-    "inputTokens": 3349,
-    "outputTokens": 1121
+    "turns": 8,
+    "fetches": 4,
+    "searches": 2,
+    "inputTokens": 22390,
+    "outputTokens": 4500
   }
 }
