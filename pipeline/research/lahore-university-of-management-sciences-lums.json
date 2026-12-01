@@ -1,70 +1,62 @@
 {
   "programId": "lahore-university-of-management-sciences-lums",
   "seedId": "lums-financial-aid-program",
-  "researchedAt": "2026-12-01T09:00:34.141Z",
-  "notes": "LUMS offers need-based financial aid for undergraduate and graduate students. The application is integrated into the main admission portal. Financial aid is awarded for one academic year and requires annual reapplication. Specific deadlines are not listed on the FAQ page, but the portal is accessible after submitting the admission application and fee.",
+  "researchedAt": "2026-12-01T09:36:19.559Z",
+  "notes": "The LUMS financial aid page provides a general overview but does not list specific deadlines or application portals for the current cycle. The National Outreach Programme (NOP) is also mentioned as a separate initiative.",
   "sources": [
     {
       "url": "https://lums.edu.pk/financial-aid",
       "title": null,
       "parentUrl": null,
       "class": "edu"
-    },
-    {
-      "url": "https://financial-aid.lums.edu.pk/financial-aid-faqs",
-      "title": null,
-      "parentUrl": "https://lums.edu.pk/financial-aid",
-      "class": "edu"
     }
   ],
   "support": [],
   "sectionSources": {
     "cycles": [
-      "https://financial-aid.lums.edu.pk/financial-aid-faqs"
+      "https://lums.edu.pk/financial-aid"
     ]
   },
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "funding.otherBenefits",
-        "problem": "The provided excerpts do not list 'Semester Registration Fees' or 'Lab charges' as specific benefits."
+        "field": "fundedLevels",
+        "problem": "The provided page excerpt does not contain information about which degree levels are funded."
       },
       {
-        "field": "guide.documents",
-        "problem": "The provided excerpts do not list 'Income Affidavit', 'Income Tax Returns', 'Statement of Assets and Liabilities', or 'Bank account dormancy letter' as required documents."
+        "field": "applicantStages",
+        "problem": "The provided page excerpt does not contain information about applicant stages."
       },
       {
-        "field": "guide.tips",
-        "problem": "The provided excerpts do not mention that aid is awarded for one academic year or the specific timeline for decision announcements."
+        "field": "eligibility.other",
+        "problem": "The provided page excerpt does not mention financial need as a requirement."
+      },
+      {
+        "field": "funding.type",
+        "problem": "The provided page excerpt does not specify the type of funding."
       }
     ],
     "fixes": {
-      "funding.otherBenefits": null,
-      "guide.documents": null,
-      "guide.tips": null
+      "fundedLevels": [],
+      "applicantStages": [],
+      "eligibility.other": [],
+      "funding.type": null
     },
     "passedFields": [
-      "fundedLevels",
-      "applicantStages",
-      "fields",
       "eligibility.nationalities",
-      "eligibility.other",
-      "funding.type",
       "cycles[0].label",
-      "funding.otherBenefits",
-      "guide.documents",
-      "guide.tips"
+      "funding.type"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:2",
     "warning": "same-provider-key"
   },
   "usage": {
-    "turns": 4,
-    "fetches": 2,
-    "searches": 1,
-    "inputTokens": 8030,
-    "outputTokens": 1617
+    "turns": 2,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 3349,
+    "outputTokens": 1121
   }
 }
