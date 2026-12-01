@@ -13,7 +13,6 @@ interface Props {
 const { entry, officialUrl } = Astro.props
 const archived = entry.status === 'archived'
 const hasDeadline = entry.nextDeadline !== null
-const isLead = entry.kind === 'lead'
 
 // Lifecycle (Active / Closed / Not confirmed / Unverified) is a fact about the
 // cycle and its source, not a trust score. A lead is never Active/Closed, and an

@@ -283,7 +283,7 @@ describe('runPipeline', () => {
     expect(result.summary.skipped).toContain('duplicate-program')
   })
 
-  test('does not publish when the verifier returns no passed fields', async () => {
+  test('publishes as unverified when the verifier passes nothing but a source exists', async () => {
     const base = deps({
       budget: { turns: 1, fetches: 1, searches: 0, images: 0, inputTokens: 1000, outputTokens: 100 },
       router: {
@@ -309,7 +309,43 @@ describe('runPipeline', () => {
       fetchPage: async () => PAGE,
     } as never)
 
-    // The only structured field is flagged, so nothing passes and nothing publishes.
+    // No field passed, but the session read a real source — show it, badged unverified.
+    expect(result.summary.published).toHaveLength(1)
+    expect(result.summary.failed).toEqual([])
+    expect(result.report.sessions[0]!.verification).toBe('partial')
+  })
+
+  test('does not publish an unverified draft with no title identity', async () => {
+    const base = deps({
+      budget: { turns: 1, fetches: 1, searches: 0, images: 0, inputTokens: 1000, outputTokens: 100 },
+      router: {
+        available: () => ['gemini'],
+        complete: async (): Promise<AiResponse> => ({
+          text: JSON.stringify({ ok: false, problems: [{ field: 'x', problem: 'x' }], fixes: {} }),
+          providerId: 'gemini',
+          model: 'test',
+        }),
+      },
+    })
+    // Agent finishes with an empty-title draft: an empty card must not publish.
+    const noIdentity = vi.fn(async (): Promise<AiResponse> => ({
+      text: JSON.stringify({
+        notes: 'done',
+        next: { action: 'finish' },
+        draft: { ...DRAFT, title: '', sources: [{ url: URL_A, title: null, lastVerified: '2026-12-01' }] },
+      }),
+      providerId: 'gemini',
+      model: 'test',
+      keyLabel: 'gemini:1',
+      usage: { inputTokens: 5, outputTokens: 2 },
+    }))
+    const result = await runPipeline({
+      ...base,
+      seeds: [seed()],
+      complete: noIdentity,
+      fetchPage: async () => PAGE,
+    } as never)
+
     expect(result.summary.published).toHaveLength(0)
     expect(result.summary.failed).toHaveLength(1)
   })

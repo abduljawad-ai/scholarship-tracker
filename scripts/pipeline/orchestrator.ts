@@ -596,23 +596,44 @@ export async function runPipeline(options: OrchestratorOptions): Promise<Orchest
           `[verify ${seed.seedId}] ok=${verification.ok} passed=${verification.passedFields.join(",") || "(none)"} warning=${verification.warning ?? "-"} problems=${JSON.stringify(verification.problems)}`,
         )
       }
+      // Set when a no-passed-fields draft is published to the unverified tier.
+      let unverified = false
       if (verification.passedFields.length === 0) {
-        session.verification = "failed"
-        session.status = "failed"
-        session.lastError = "no passed fields"
-        session.updatedAt = now.toISOString()
-        persistSession(session)
-        outcome = {
-          seed,
-          programId,
-          status: "failed",
-          result: withSpent,
-          error: "no passed fields",
-          verification: "failed",
-          verifier,
-          commit: null,
+        // Fail-closed for verified facts, but a draft the verifier actually ran
+        // against a real source is still worth showing — as an unverified
+        // listing, clearly badged, never as confirmed fact. A verifier crash
+        // (warning set) means it never looked, so that still fails; a draft with
+        // no title/provider identity is an empty card and does not publish.
+        const hasSource = result.sources.some((note) => note.url.startsWith("https://"))
+        const draft0 = verification.fixes
+          ? applyVerifierFixes(result.draft, verification.fixes)
+          : result.draft
+        const hasIdentity = draft0.title.trim().length > 0 && draft0.provider.trim().length > 0
+        // A "same-provider-key" warning still means the verifier ran; only a
+        // crash / no-verifier / no-excerpt warning means it never looked.
+        const w = verification.warning
+        const ran = w === undefined || w === null || w === "same-provider-key"
+        if (!ran || !hasSource || !hasIdentity) {
+          session.verification = "failed"
+          session.status = "failed"
+          session.lastError = "no passed fields"
+          session.updatedAt = now.toISOString()
+          persistSession(session)
+          outcome = {
+            seed,
+            programId,
+            status: "failed",
+            result: withSpent,
+            error: "no passed fields",
+            verification: "failed",
+            verifier,
+            commit: null,
+          }
+          break
         }
-        break
+        // Fall through to publish as unverified below.
+        verification = { ...verification, passedFields: [], fixes: undefined }
+        unverified = true
       }
 
       const draft: ProgramDraft = verification.fixes
@@ -627,6 +648,7 @@ export async function runPipeline(options: OrchestratorOptions): Promise<Orchest
         config,
         today,
         now,
+        verification: unverified ? "unverified" : undefined,
       })
       publishedIds.push(program.programId)
       let commit: { sha: string | null; error: string | null } | null = null

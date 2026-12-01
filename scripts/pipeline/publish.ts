@@ -449,6 +449,8 @@ export interface PublishDraftInput {
   config: PipelineConfig
   today: string
   now: Date
+  /** "verified" (default) or "unverified" for a source-backed reported listing. */
+  verification?: Program["verification"]
 }
 
 /**
@@ -527,6 +529,8 @@ export function publishDraft(input: PublishDraftInput): Program {
     details: undefined,
     cycles: [],
     sources: [],
+    verification: input.verification ?? "verified",
+    grades: [],
     firstSeen: now.toISOString(),
     lastUpdated: now.toISOString(),
   }
@@ -590,6 +594,7 @@ export function publishDraft(input: PublishDraftInput): Program {
     details: draft.details as Program["details"],
     cycles: mergedCycles,
     sources: refreshProgramSources(base.sources, sourceUrls, today),
+    verification: input.verification ?? base.verification,
     lastUpdated: now.toISOString(),
   }
 }
