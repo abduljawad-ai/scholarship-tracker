@@ -244,10 +244,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 838
+        "2026-12-01": 843
       },
       "tokensByDay": {
-        "2026-12-01": 1555623
+        "2026-12-01": 1566257
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -295,10 +295,10 @@
         "gemini:2": {
           "callsByDay": {
             "2026-11-29": 1,
-            "2026-12-01": 281
+            "2026-12-01": 282
           },
           "tokensByDay": {
-            "2026-12-01": 540339
+            "2026-12-01": 542623
           },
           "cooldownUntil": "2026-12-01T07:59:59.620Z",
           "lastError": "lease failed",
@@ -307,10 +307,10 @@
         },
         "gemini:1": {
           "callsByDay": {
-            "2026-12-01": 278
+            "2026-12-01": 279
           },
           "tokensByDay": {
-            "2026-12-01": 519747
+            "2026-12-01": 521820
           },
           "cooldownUntil": "2026-12-01T07:59:59.421Z",
           "lastError": "lease failed",
@@ -320,10 +320,10 @@
         },
         "gemini:8": {
           "callsByDay": {
-            "2026-12-01": 279
+            "2026-12-01": 282
           },
           "tokensByDay": {
-            "2026-12-01": 495537
+            "2026-12-01": 501814
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -14266,7 +14266,7 @@
       "updatedAt": "2026-12-01T09:36:19.559Z"
     },
     "higher-education-commission-hec-pakistan": {
-      "seedId": "hec-overseas-scholarships-ms-phd",
+      "seedId": "hec-indigenous-phd-5000-fellowships",
       "programId": "higher-education-commission-hec-pakistan",
       "status": "published",
       "verification": "partial",
@@ -14276,24 +14276,26 @@
         "eligibility.nationalities",
         "eligibility.other",
         "funding.type",
+        "funding.otherBenefits",
         "cycles[0].label"
       ],
-      "attempts": 3,
-      "notes": "The HEC Overseas Scholarship for MS/MPhil leading to PhD (Phase-II) is currently closed for new applications. The official page confirms the program is for MS/MPhil leading to PhD and covers all disciplines.",
+      "attempts": 4,
+      "notes": "The HEC Indigenous Ph.D. Fellowship Program Phase-II is a government-funded program for Pakistani students. The official page confirms the program exists but does not currently list an active application cycle, deadline, or specific portal link for a new intake. The page focuses on Phase-I scholars and general objectives.",
       "sources": [
-        "https://www.hec.gov.pk/english/scholarshipsgrants/OSSP/Pages/default.aspx"
+        "https://www.hec.gov.pk/english/scholarshipsgrants/IPHDFP5000F/Pages/default.aspx"
       ],
       "sourceHashes": {
-        "https://www.hec.gov.pk/english/scholarshipsgrants/OSSP/Pages/default.aspx": "74aab36775eb5360f700da1bf18e151b171bd6a62672cb3ee8798ec9cef7e00c",
-        "https://www.hec.gov.pk/english/scholarshipsgrants/OSSPhase-III/Pages/default.aspx": "0c4ac110144c9a4cb68f0400c21e3c3b66f6b14490cb464e1e6f2721564942ab",
-        "https://www.hec.gov.pk/english/scholarshipsgrants/OSSPhase-III/Pages/Batch-4.aspx": "b32f7d467c7882f192b9a7b7a77beeabbc97d9fb1c2a490206f2b8a1d2257bfa"
+        "https://www.hec.gov.pk/english/scholarshipsgrants/IPHDFP5000F/Pages/default.aspx": "bc1fdc98a9450037cbc228dee7dc484126f7dd6b31c2c24df3f960a206135ce9",
+        "https://www.hec.gov.pk/english/scholarshipsgrants/IPHDFP5000F/Pages/How-to-Apply.aspx": "564dcc9b0195bf5c4af94bbb10985896137b84d31dd68244c3127a96b97c088e",
+        "https://www.hec.gov.pk/english/scholarshipsgrants/IPHDFP5000F/Pages/Eligibility-Criteria.aspx": "6f3d0089e346152e097cc91704f9282bfc44ea0d68c8d27b094a396f866d8231",
+        "https://www.hec.gov.pk/english/scholarshipsgrants/IPHDFP5000F/Pages/Current-Status.aspx": "d696e61b16796004bc4cf915ed5660c0c21ff57ae5bd79a7affc6fc91d4d3fed"
       },
       "lastResearchedAt": "2026-12-01T10:45:11.635Z",
-      "turns": 16,
-      "fetches": 11,
-      "searches": 2,
-      "inputTokens": 32058,
-      "outputTokens": 6954,
+      "turns": 32,
+      "fetches": 19,
+      "searches": 9,
+      "inputTokens": 58383,
+      "outputTokens": 13476,
       "lastError": null,
       "updatedAt": "2026-12-01T10:45:11.635Z"
     },
@@ -14369,10 +14371,10 @@
     "hec-allama-iqbal-afghan-scholarships": {
       "seedId": "hec-allama-iqbal-afghan-scholarships",
       "programId": null,
-      "status": "paused",
+      "status": "researching",
       "verification": "failed",
       "passedFields": [],
-      "attempts": 4,
+      "attempts": 5,
       "notes": "Fetched HEC How‑to‑Apply page. It states the online application URL (http://pakafghan.hec.gov.pk) and the deadline: 30th September 2025. No other details on funded levels, eligibility beyond Afghan nationality, or funding type were found.",
       "sources": [
         "https://www.hec.gov.pk/english/scholarshipsgrants/amisp/Pages/default.aspx"
@@ -14387,8 +14389,8 @@
       "searches": 1,
       "inputTokens": 14695,
       "outputTokens": 3933,
-      "lastError": "no-capacity",
-      "updatedAt": "2026-12-01T10:31:41.547Z"
+      "lastError": null,
+      "updatedAt": "2026-12-01T10:45:11.635Z"
     },
     "hec-chinese-government-scholarship-bilateral": {
       "seedId": "hec-chinese-government-scholarship-bilateral",
@@ -15223,32 +15225,6 @@
       "outputTokens": 3848,
       "lastError": "no-capacity",
       "updatedAt": "2026-12-01T10:31:41.547Z"
-    },
-    "hec-indigenous-phd-5000-fellowships": {
-      "seedId": "hec-indigenous-phd-5000-fellowships",
-      "programId": null,
-      "status": "researching",
-      "verification": "failed",
-      "passedFields": [],
-      "attempts": 4,
-      "notes": "The HEC Indigenous Ph.D. Fellowship Program Phase-II is a government-funded scholarship for Pakistani nationals. The official page confirms the program exists but does not currently list an active application cycle, deadline, or specific portal link for a new intake.",
-      "sources": [
-        "https://www.hec.gov.pk/english/scholarshipsgrants/IPHDFP5000F/Pages/default.aspx"
-      ],
-      "sourceHashes": {
-        "https://www.hec.gov.pk/english/scholarshipsgrants/IPHDFP5000F/Pages/default.aspx": "bc1fdc98a9450037cbc228dee7dc484126f7dd6b31c2c24df3f960a206135ce9",
-        "https://www.hec.gov.pk/english/scholarshipsgrants/IPHDFP5000F/Pages/How-to-Apply.aspx": "564dcc9b0195bf5c4af94bbb10985896137b84d31dd68244c3127a96b97c088e",
-        "https://www.hec.gov.pk/english/scholarshipsgrants/IPHDFP5000F/Pages/Eligibility-Criteria.aspx": "6f3d0089e346152e097cc91704f9282bfc44ea0d68c8d27b094a396f866d8231",
-        "https://www.hec.gov.pk/english/scholarshipsgrants/IPHDFP5000F/Pages/Current-Status.aspx": "d696e61b16796004bc4cf915ed5660c0c21ff57ae5bd79a7affc6fc91d4d3fed"
-      },
-      "lastResearchedAt": null,
-      "turns": 30,
-      "fetches": 18,
-      "searches": 9,
-      "inputTokens": 54915,
-      "outputTokens": 12275,
-      "lastError": null,
-      "updatedAt": "2026-12-01T10:45:11.635Z"
     },
     "sukkur-iba-university": {
       "seedId": "sukkur-iba-nthp",
