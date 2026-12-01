@@ -1,8 +1,8 @@
 {
   "programId": "international-cooperation-and-development-fund-taiwanicdf",
   "seedId": "taiwan-icdf-higher-education-scholarship",
-  "researchedAt": "2026-12-01T09:36:19.559Z",
-  "notes": "Identified the TaiwanICDF Scholarship Program as a fully-funded opportunity for international students, including those from Pakistan. The 2027 application cycle is confirmed to be open from December 1, 2026, to March 15, 2027. The program covers tuition, airfare, housing, and a monthly stipend.",
+  "researchedAt": "2026-12-01T10:31:41.547Z",
+  "notes": "The TaiwanICDF scholarship is a government-funded program for international students. I have confirmed the 2025 application cycle (Jan 2 to March 15, 2025) via a university-hosted guide, as the main ICDF site is currently experiencing technical issues. The program covers various levels including Bachelor's, Master's, and PhD. Applicants must apply through the ICDF portal and the specific university portal.",
   "sources": [
     {
       "url": "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2",
@@ -17,16 +17,29 @@
       "class": "official-provider"
     },
     {
-      "url": "https://www.icdf.org.tw/wSite/ct?ctNode=31562&mp=2&xItem=12505",
+      "url": "https://www.csie.ndhu.edu.tw/en/resources-en/icdf-scholarship-en/icdf-scholarship-admission-procedure/",
       "title": null,
       "parentUrl": "https://www.icdf.org.tw/wSite/ct?xItem=12505&ctNode=31561&mp=2",
-      "class": "official-provider"
+      "class": "edu"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "cycles[0].dates.opens",
+      "value": "2025-01-02",
+      "sourceUrl": "https://www.csie.ndhu.edu.tw/en/resources-en/icdf-scholarship-en/icdf-scholarship-admission-procedure/",
+      "quote": "For the 2025 Scholarship program, the application period runs from January 2 to March 15, 2025."
+    },
+    {
+      "field": "cycles[0].dates.deadline",
+      "value": "2025-03-15",
+      "sourceUrl": "https://www.csie.ndhu.edu.tw/en/resources-en/icdf-scholarship-en/icdf-scholarship-admission-procedure/",
+      "quote": "TaiwanICDF Scholarship Application Deadline： 2025/3/15"
+    }
+  ],
   "sectionSources": {
     "cycles": [
-      "https://www.icdf.org.tw/wSite/ct?ctNode=31562&mp=2&xItem=12505"
+      "https://www.csie.ndhu.edu.tw/en/resources-en/icdf-scholarship-en/icdf-scholarship-admission-procedure/"
     ]
   },
   "verifier": {
@@ -34,52 +47,40 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, which implies students are already in those programs, but the scholarship is for pursuing higher degrees (bachelor, master, PhD). The applicant stages should reflect the prerequisite level (e.g., high school for bachelor, bachelor for master, master for PhD)."
+        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, which implies the applicant is currently at those levels. However, the scholarship is for pursuing those degrees, meaning the applicant should be at the preceding level (e.g., intermediate for bachelor, bachelor for master)."
       },
       {
-        "field": "eligibility.nationalities",
-        "problem": "The draft lists 'PK' (Pakistan) as an eligible nationality, but the provided source text does not list Pakistan among the partner countries."
-      },
-      {
-        "field": "cycles[0].dates.opens",
-        "problem": "The draft lists the opening date as null, but the source states it opens on December 1, 2026."
-      },
-      {
-        "field": "cycles[0].dates.deadline",
-        "problem": "The draft lists the deadline as null, but the source states it is March 15, 2027."
+        "field": "sources[1].url",
+        "problem": "The provided URL returns a 404 error (page not found)."
       }
     ],
     "fixes": {
       "applicantStages": [
-        "high-school",
-        "bachelor",
-        "master"
-      ],
-      "eligibility.nationalities": [],
-      "cycles[0].dates.opens": "2026-12-01",
-      "cycles[0].dates.deadline": "2027-03-15"
+        "intermediate",
+        "bachelor"
+      ]
     },
     "passedFields": [
       "fundedLevels",
       "fields",
+      "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
-      "funding.currency",
       "funding.otherBenefits",
-      "cycles[0].label",
-      "applicantStages",
       "cycles[0].dates.opens",
-      "cycles[0].dates.deadline"
+      "cycles[0].dates.deadline",
+      "cycles[0].label",
+      "applicantStages"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:2",
     "warning": "same-provider-key"
   },
   "usage": {
-    "turns": 5,
-    "fetches": 3,
+    "turns": 4,
+    "fetches": 2,
     "searches": 1,
-    "inputTokens": 10141,
-    "outputTokens": 1837
+    "inputTokens": 8332,
+    "outputTokens": 1631
   }
 }
