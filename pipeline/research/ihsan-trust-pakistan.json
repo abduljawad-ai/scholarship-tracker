@@ -1,0 +1,59 @@
+{
+  "programId": "ihsan-trust-pakistan",
+  "seedId": "ihsan-trust-student-financial-assistance",
+  "researchedAt": "2026-12-01T09:36:19.559Z",
+  "notes": "Ihsan Trust provides interest-free loans (Qarz-e-Hasna) for higher education in Pakistan. It is a rolling, ongoing program without a fixed annual deadline. The organization partners with various universities and professional bodies to support needy students.",
+  "sources": [
+    {
+      "url": "https://ihsantrust.org/",
+      "title": null,
+      "parentUrl": null,
+      "class": "official-provider"
+    }
+  ],
+  "support": [],
+  "sectionSources": {
+    "cycles": [
+      "https://ihsantrust.org/"
+    ]
+  },
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "applicantStages",
+        "problem": "The draft lists bachelor, master, and phd as applicant stages, but the source does not specify the entry requirements for these levels, and the draft incorrectly mirrors fundedLevels."
+      },
+      {
+        "field": "guide.steps",
+        "problem": "The source does not explicitly state that students must undergo an interview process at Meezan House as a mandatory step for all applicants, nor does it provide a direct application URL."
+      }
+    ],
+    "fixes": {
+      "applicantStages": null,
+      "guide.steps": [
+        "Identify if your university is an Ihsan Trust partner",
+        "Apply through the university's financial aid office"
+      ]
+    },
+    "passedFields": [
+      "fundedLevels",
+      "fields",
+      "eligibility.nationalities",
+      "eligibility.other",
+      "funding.type",
+      "cycles[0].label",
+      "guide.steps"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:2",
+    "warning": "same-provider-key"
+  },
+  "usage": {
+    "turns": 2,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 4612,
+    "outputTokens": 1224
+  }
+}

@@ -244,10 +244,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 654
+        "2026-12-01": 659
       },
       "tokensByDay": {
-        "2026-12-01": 1142802
+        "2026-12-01": 1157065
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -295,10 +295,10 @@
         "gemini:2": {
           "callsByDay": {
             "2026-11-29": 1,
-            "2026-12-01": 194
+            "2026-12-01": 197
           },
           "tokensByDay": {
-            "2026-12-01": 338782
+            "2026-12-01": 346645
           },
           "cooldownUntil": "2026-12-01T07:59:59.620Z",
           "lastError": "lease failed",
@@ -307,10 +307,10 @@
         },
         "gemini:1": {
           "callsByDay": {
-            "2026-12-01": 210
+            "2026-12-01": 212
           },
           "tokensByDay": {
-            "2026-12-01": 370004
+            "2026-12-01": 376404
           },
           "cooldownUntil": "2026-12-01T07:59:59.421Z",
           "lastError": "lease failed",
@@ -12835,30 +12835,6 @@
       "lastError": "no passed fields",
       "updatedAt": "2026-12-01T09:36:19.559Z"
     },
-    "ihsan-trust-student-financial-assistance": {
-      "seedId": "ihsan-trust-student-financial-assistance",
-      "programId": null,
-      "status": "researching",
-      "verification": "failed",
-      "passedFields": [],
-      "attempts": 3,
-      "notes": "Ihsan Trust provides interest-free loans (Qarz-e-Hasna) for higher education in Pakistan. The program is need-cum-merit based, open to Pakistani citizens, and requires students to apply through their university's financial aid office. No specific deadline is mentioned as it is an ongoing facility managed through university partnerships.",
-      "sources": [
-        "https://ihsantrust.org/",
-        "https://ihsantrust.org/how-we-work/"
-      ],
-      "sourceHashes": {
-        "https://ihsantrust.org/how-we-work/": "d608ea9b1a1ba1fd544dd37ffff3d2924c3b5694784eebab3245d9375bbe6b8e"
-      },
-      "lastResearchedAt": null,
-      "turns": 8,
-      "fetches": 2,
-      "searches": 2,
-      "inputTokens": 13594,
-      "outputTokens": 2294,
-      "lastError": null,
-      "updatedAt": "2026-12-01T09:36:19.559Z"
-    },
     "peef-master-level-scholarships": {
       "seedId": "peef-master-level-scholarships",
       "programId": null,
@@ -13776,7 +13752,7 @@
     "ghulam-ishaq-khan-institute-of-engineering-sciences-and-tech": {
       "seedId": "giki-undergraduate-scholarships",
       "programId": "ghulam-ishaq-khan-institute-of-engineering-sciences-and-tech",
-      "status": "published",
+      "status": "verifying",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -13793,8 +13769,8 @@
         "guide.documents",
         "guide.tips"
       ],
-      "attempts": 2,
-      "notes": "Identified GIKI's undergraduate scholarship page. It lists 16 different scholarship programs with varying eligibility criteria (domicile, income, merit). Most applications occur after admission, though some (like GIK Merit Scholarship) are at the time of admission. No specific deadlines are listed on the page, as they are subject to annual announcements.",
+      "attempts": 3,
+      "notes": "GIKI offers a wide range of undergraduate scholarships and financial aid, including merit-based, need-based, and regional/provincial scholarships. Most scholarships are applied for after admission, though some (like GIK Merit Scholarship and PEEF) are applied for at the time of admission. No specific upcoming deadlines are listed for the 2025-26 cycle.",
       "sources": [
         "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/"
       ],
@@ -13802,13 +13778,13 @@
         "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/": "bb4347c238818134ad7d2ea96ba1f1e0f47539a3b01d4be99c37fd915cdccc03"
       },
       "lastResearchedAt": "2026-12-01T09:00:34.141Z",
-      "turns": 4,
-      "fetches": 2,
+      "turns": 6,
+      "fetches": 3,
       "searches": 0,
-      "inputTokens": 9860,
-      "outputTokens": 2074,
+      "inputTokens": 14911,
+      "outputTokens": 3423,
       "lastError": null,
-      "updatedAt": "2026-12-01T09:00:34.141Z"
+      "updatedAt": "2026-12-01T09:36:19.559Z"
     },
     "national-university-of-computer-and-emerging-sciences-fast-n": {
       "seedId": "fast-nuces-financial-aid-study-loans",
@@ -14535,6 +14511,38 @@
       "searches": 0,
       "inputTokens": 0,
       "outputTokens": 0,
+      "lastError": null,
+      "updatedAt": "2026-12-01T09:36:19.559Z"
+    },
+    "ihsan-trust-pakistan": {
+      "seedId": "ihsan-trust-student-financial-assistance",
+      "programId": "ihsan-trust-pakistan",
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fundedLevels",
+        "fields",
+        "eligibility.nationalities",
+        "eligibility.other",
+        "funding.type",
+        "cycles[0].label",
+        "guide.steps"
+      ],
+      "attempts": 3,
+      "notes": "Ihsan Trust provides interest-free loans (Qarz-e-Hasna) for higher education in Pakistan. It is a rolling, ongoing program without a fixed annual deadline. The organization partners with various universities and professional bodies to support needy students.",
+      "sources": [
+        "https://ihsantrust.org/"
+      ],
+      "sourceHashes": {
+        "https://ihsantrust.org/how-we-work/": "d608ea9b1a1ba1fd544dd37ffff3d2924c3b5694784eebab3245d9375bbe6b8e",
+        "https://ihsantrust.org/": "cccc66c512c5044d42ca24c2406e4e7f9c70c66e8d161e1de9b76e87c42bad9f"
+      },
+      "lastResearchedAt": "2026-12-01T09:36:19.559Z",
+      "turns": 10,
+      "fetches": 3,
+      "searches": 2,
+      "inputTokens": 18206,
+      "outputTokens": 3518,
       "lastError": null,
       "updatedAt": "2026-12-01T09:36:19.559Z"
     }
