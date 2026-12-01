@@ -1,70 +1,58 @@
 {
   "programId": "australian-government-department-of-foreign-affairs-and-trad",
   "seedId": "australia-awards-pakistan-intake",
-  "researchedAt": "2026-12-01T09:00:34.141Z",
-  "notes": "The Australia Awards Pakistan program for 2027 intake is closed. The official PDF confirms the 2026 application cycle for 2027 study. No information is available for the next cycle (2028 or beyond) other than a general mention on the website that applications will reopen in early 2027.",
+  "researchedAt": "2026-12-01T09:36:19.559Z",
+  "notes": "Accessed the official Australia Awards Pakistan website. The program is currently closed, with the next cycle scheduled to reopen in early 2027. No specific deadline or application portal link is currently available.",
   "sources": [
     {
       "url": "https://australiaawardspakistan.org/",
       "title": null,
       "parentUrl": null,
       "class": "official-provider"
-    },
-    {
-      "url": "https://australiaawardspakistan.org/wp-content/uploads/sites/7/2026/01/Country-Profile-Intake-2027.pdf",
-      "title": null,
-      "parentUrl": "https://australiaawardspakistan.org/",
-      "class": "official-provider"
     }
   ],
   "support": [
     {
-      "field": "cycles[0].dates.opens",
-      "value": "2026-02-01",
-      "sourceUrl": "https://australiaawardspakistan.org/wp-content/uploads/sites/7/2026/01/Country-Profile-Intake-2027.pdf",
-      "quote": "Opening date: 1 February 2026 (09:00 AEDT)"
-    },
-    {
-      "field": "cycles[0].dates.deadline",
-      "value": "2026-04-30",
-      "sourceUrl": "https://australiaawardspakistan.org/wp-content/uploads/sites/7/2026/01/Country-Profile-Intake-2027.pdf",
-      "quote": "Closing date: 30 April 2026 (14:00 AEST)"
+      "field": "cycles[0].status",
+      "value": "upcoming",
+      "sourceUrl": "https://australiaawardspakistan.org/",
+      "quote": "Applications for Australia Awards Scholarships will reopen in early 2027"
     }
   ],
   "sectionSources": {
     "cycles": [
-      "https://australiaawardspakistan.org/wp-content/uploads/sites/7/2026/01/Country-Profile-Intake-2027.pdf"
+      "https://australiaawardspakistan.org/"
     ]
   },
   "verifier": {
-    "ok": true,
-    "problems": [],
-    "fixes": {},
+    "ok": false,
+    "problems": [
+      {
+        "field": "applicantStages",
+        "problem": "The draft lists 'master' as an applicant stage for a scholarship that funds master's degrees, which is incorrect. Applicants for a master's degree must hold a bachelor's degree."
+      }
+    ],
+    "fixes": {
+      "applicantStages": [
+        "bachelor"
+      ]
+    },
     "passedFields": [
       "fundedLevels",
-      "applicantStages",
-      "fields",
-      "eligibility.ageMax",
-      "eligibility.minDegree",
-      "eligibility.englishTest",
-      "eligibility.experienceYears",
       "eligibility.nationalities",
-      "eligibility.other",
       "funding.type",
-      "funding.otherBenefits",
-      "cycles[0].dates.opens",
-      "cycles[0].dates.deadline",
-      "cycles[0].label"
+      "cycles[0].label",
+      "applicantStages"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:2",
     "warning": "same-provider-key"
   },
   "usage": {
-    "turns": 4,
+    "turns": 2,
     "fetches": 1,
-    "searches": 1,
-    "inputTokens": 8701,
-    "outputTokens": 2880
+    "searches": 0,
+    "inputTokens": 3439,
+    "outputTokens": 1142
   }
 }

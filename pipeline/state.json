@@ -244,10 +244,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 695
+        "2026-12-01": 700
       },
       "tokensByDay": {
-        "2026-12-01": 1228593
+        "2026-12-01": 1239380
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -295,10 +295,10 @@
         "gemini:2": {
           "callsByDay": {
             "2026-11-29": 1,
-            "2026-12-01": 211
+            "2026-12-01": 213
           },
           "tokensByDay": {
-            "2026-12-01": 372091
+            "2026-12-01": 376283
           },
           "cooldownUntil": "2026-12-01T07:59:59.620Z",
           "lastError": "lease failed",
@@ -307,16 +307,16 @@
         },
         "gemini:1": {
           "callsByDay": {
-            "2026-12-01": 234
+            "2026-12-01": 237
           },
           "tokensByDay": {
-            "2026-12-01": 422486
+            "2026-12-01": 429081
           },
           "cooldownUntil": "2026-12-01T07:59:59.421Z",
           "lastError": "lease failed",
           "fingerprint": "63c436fd852eb9ba",
           "disabledAt": null,
-          "lastFailureKind": "network"
+          "lastFailureKind": "request"
         },
         "gemini:8": {
           "callsByDay": {
@@ -13655,25 +13655,25 @@
     "france-excellence-eiffel-scholarship": {
       "seedId": "france-excellence-eiffel-scholarship",
       "programId": null,
-      "status": "failed",
+      "status": "verifying",
       "verification": "failed",
       "passedFields": [],
-      "attempts": 2,
-      "notes": "The Campus France page for the France Excellence Eiffel scholarship program presents general information about studying in France but does not specify eligibility criteria, funding details, application dates, or URLs for the application portal.",
+      "attempts": 3,
+      "notes": "The France Excellence Eiffel Scholarship is a government-funded program for international students at Master's and PhD levels. It is open to Pakistani students. Applications are submitted by French higher education institutions, not directly by students. The 2027 campaign is currently open, with a deadline of January 6, 2027.",
       "sources": [
         "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program"
       ],
       "sourceHashes": {
-        "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program": "3eefcfc1b57b05a0c473b0be8de646978cf7d13cdcbd59bce7cb8ca20097b1a1"
+        "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program": "de6909d16226735e8cf59dab2db98a699f03ad97a517d05847d50dfcbd5b8ea9"
       },
       "lastResearchedAt": null,
-      "turns": 10,
-      "fetches": 3,
+      "turns": 12,
+      "fetches": 4,
       "searches": 5,
-      "inputTokens": 25886,
-      "outputTokens": 3856,
-      "lastError": "no passed fields",
-      "updatedAt": "2026-12-01T09:00:34.141Z"
+      "inputTokens": 30671,
+      "outputTokens": 5666,
+      "lastError": null,
+      "updatedAt": "2026-12-01T09:36:19.559Z"
     },
     "gates-cambridge-scholarship": {
       "seedId": "gates-cambridge-scholarship",
@@ -14330,41 +14330,31 @@
     "australian-government-department-of-foreign-affairs-and-trad": {
       "seedId": "australia-awards-pakistan-intake",
       "programId": "australian-government-department-of-foreign-affairs-and-trad",
-      "status": "researching",
-      "verification": "passed",
+      "status": "published",
+      "verification": "partial",
       "passedFields": [
         "fundedLevels",
-        "applicantStages",
-        "fields",
-        "eligibility.ageMax",
-        "eligibility.minDegree",
-        "eligibility.englishTest",
-        "eligibility.experienceYears",
         "eligibility.nationalities",
-        "eligibility.other",
         "funding.type",
-        "funding.otherBenefits",
-        "cycles[0].dates.opens",
-        "cycles[0].dates.deadline",
-        "cycles[0].label"
+        "cycles[0].label",
+        "applicantStages"
       ],
       "attempts": 3,
-      "notes": "The Australia Awards Pakistan program for 2027 intake is closed. The official PDF confirms the 2026 application cycle for 2027 study. No information is available for the next cycle (2028 or beyond) other than a general mention on the website that applications will reopen in early 2027.",
+      "notes": "Accessed the official Australia Awards Pakistan website. The program is currently closed, with the next cycle scheduled to reopen in early 2027. No specific deadline or application portal link is currently available.",
       "sources": [
-        "https://australiaawardspakistan.org/",
-        "https://australiaawardspakistan.org/wp-content/uploads/sites/7/2026/01/Country-Profile-Intake-2027.pdf"
+        "https://australiaawardspakistan.org/"
       ],
       "sourceHashes": {
         "https://australiaawardspakistan.org/": "c5bc98a4ae44ca7706b9a04d92d70e6bf214748fb01fe42649a8f77f683d55b5",
         "https://australiaawardspakistan.org/application-documentation-for-intake-2027/": "1a1ca38f4685b76c60f108c36f2b6681736aae4b1d5fe108b4fa5dfb9ec5b1b0",
         "https://australiaawardspakistan.org/wp-content/uploads/sites/7/2026/01/Country-Profile-Intake-2027.pdf": "a9b2319d0a90a899f8cac78e15cd033df939a69c345cf0a16ee1e1ae733533de"
       },
-      "lastResearchedAt": "2026-12-01T09:00:34.141Z",
-      "turns": 9,
-      "fetches": 3,
+      "lastResearchedAt": "2026-12-01T09:36:19.559Z",
+      "turns": 11,
+      "fetches": 4,
       "searches": 4,
-      "inputTokens": 17605,
-      "outputTokens": 4594,
+      "inputTokens": 21044,
+      "outputTokens": 5736,
       "lastError": null,
       "updatedAt": "2026-12-01T09:36:19.559Z"
     },
