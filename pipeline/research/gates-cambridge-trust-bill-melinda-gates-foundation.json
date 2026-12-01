@@ -1,13 +1,19 @@
 {
   "programId": "gates-cambridge-trust-bill-melinda-gates-foundation",
   "seedId": "gates-cambridge-scholarship",
-  "researchedAt": "2026-12-01T10:45:11.635Z",
-  "notes": "Confirmed Gates Cambridge is open to Pakistani students for postgraduate study (Master's and PhD). The 2027/8 cycle is open. Deadlines for non-US citizens are dependent on the course, typically December 2026 or January 2027.",
+  "researchedAt": "2026-12-01T17:27:35.781Z",
+  "notes": "The Gates Cambridge Scholarship is a fully-funded postgraduate program for international students, including Pakistanis, to study at the University of Cambridge. It covers PhD, MSc/MLitt, and one-year postgraduate courses. I have confirmed the application timeline for the 2027/8 academic year, which includes two rounds (US citizens and all other eligible applicants).",
   "sources": [
     {
       "url": "https://www.gatescambridge.org/",
       "title": null,
       "parentUrl": null,
+      "class": "official-provider"
+    },
+    {
+      "url": "https://www.gatescambridge.org/apply/",
+      "title": null,
+      "parentUrl": "https://www.gatescambridge.org/",
       "class": "official-provider"
     },
     {
@@ -28,23 +34,19 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'master' as an applicant stage for a PhD, but the scholarship is for postgraduate study; applicants typically hold a bachelor's degree."
+        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the scholarship is for postgraduate study. Applicants for a master's degree must hold a bachelor's, and applicants for a PhD must hold a master's or equivalent. The draft incorrectly includes the funded levels as applicant stages."
       },
       {
-        "field": "cycles[0].dates.opens",
-        "problem": "The draft lists null, but the source confirms applications opened on 2026-09-11."
-      },
-      {
-        "field": "cycles[0].dates.deadline",
-        "problem": "The draft lists null, but the source provides specific deadlines (2026-12-08 or 2027-01-06 depending on the course)."
+        "field": "cycles[0].status",
+        "problem": "The page states applications for 2027/8 are open, but the specific deadlines for the current cycle have passed (December 2026/January 2027)."
       }
     ],
     "fixes": {
       "applicantStages": [
-        "bachelor"
+        "bachelor",
+        "master"
       ],
-      "cycles[0].dates.opens": "2026-09-11",
-      "cycles[0].dates.deadline": null
+      "cycles[0].status": "closed"
     },
     "passedFields": [
       "fundedLevels",
@@ -55,17 +57,17 @@
       "funding.otherBenefits",
       "cycles[0].label",
       "applicantStages",
-      "cycles[0].dates.opens"
+      "cycles[0].status"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:1",
     "warning": "same-provider-key"
   },
   "usage": {
-    "turns": 2,
-    "fetches": 1,
+    "turns": 4,
+    "fetches": 2,
     "searches": 0,
-    "inputTokens": 3871,
-    "outputTokens": 1004
+    "inputTokens": 7488,
+    "outputTokens": 1401
   }
 }

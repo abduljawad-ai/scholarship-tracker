@@ -258,10 +258,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 208
+        "2026-12-01": 213
       },
       "tokensByDay": {
-        "2026-12-01": 357080
+        "2026-12-01": 369055
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -321,10 +321,10 @@
         },
         "gemini:1": {
           "callsByDay": {
-            "2026-12-01": 69
+            "2026-12-01": 72
           },
           "tokensByDay": {
-            "2026-12-01": 116893
+            "2026-12-01": 125766
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -334,10 +334,10 @@
         },
         "gemini:8": {
           "callsByDay": {
-            "2026-12-01": 79
+            "2026-12-01": 81
           },
           "tokensByDay": {
-            "2026-12-01": 141617
+            "2026-12-01": 144719
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -15877,11 +15877,11 @@
     },
     "knight-hennessy-scholars-stanford": {
       "seedId": "knight-hennessy-scholars-stanford",
-      "programId": null,
+      "programId": "knight-hennessy-scholars-stanford",
       "status": "researching",
       "verification": null,
       "passedFields": [],
-      "attempts": 5,
+      "attempts": 6,
       "notes": "Identified Knight‑Hennessy Scholars (KHS) as a Stanford scholarship open to Pakistani students for graduate study. Need official application deadline and application URL, likely on the news article announcing the 2026 cohort application. No deadline or apply URL extracted yet.",
       "sources": [
         "https://knight-hennessy.stanford.edu/"
@@ -15894,7 +15894,7 @@
       "inputTokens": 41668,
       "outputTokens": 8702,
       "lastError": null,
-      "updatedAt": "2026-12-01T10:45:11.635Z"
+      "updatedAt": "2026-12-01T17:27:35.781Z"
     },
     "banting-postdoctoral-fellowships-canada": {
       "seedId": "banting-postdoctoral-fellowships-canada",
@@ -17059,7 +17059,7 @@
     "gates-cambridge-trust-bill-melinda-gates-foundation": {
       "seedId": "gates-cambridge-scholarship",
       "programId": "gates-cambridge-trust-bill-melinda-gates-foundation",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -17070,26 +17070,27 @@
         "funding.otherBenefits",
         "cycles[0].label",
         "applicantStages",
-        "cycles[0].dates.opens"
+        "cycles[0].status"
       ],
       "attempts": 6,
-      "notes": "Confirmed Gates Cambridge is open to Pakistani students for postgraduate study (Master's and PhD). The 2027/8 cycle is open. Deadlines for non-US citizens are dependent on the course, typically December 2026 or January 2027.",
+      "notes": "The Gates Cambridge Scholarship is a fully-funded postgraduate program for international students, including Pakistanis, to study at the University of Cambridge. It covers PhD, MSc/MLitt, and one-year postgraduate courses. I have confirmed the application timeline for the 2027/8 academic year, which includes two rounds (US citizens and all other eligible applicants).",
       "sources": [
         "https://www.gatescambridge.org/",
+        "https://www.gatescambridge.org/apply/",
         "https://www.gatescambridge.org/apply/timeline/"
       ],
       "sourceHashes": {
         "https://www.gatescambridge.org/apply/timeline/": "1c3c27db28054783ef3ac64cbe5d80444546ef5a0278387608e50d0173e257ef",
-        "https://www.gatescambridge.org/apply/": "ec627822c294af1b879bd99b5074420bc2b044e6eb785bf7e93110dd1ff3150f",
+        "https://www.gatescambridge.org/apply/": "7393e8a2822bfc516795f3584dd321cce950640b24c7d0de703f8680823a95ca",
         "https://www.gatescambridge.org/": "a7f6aed45e4077430ac2c54b79c3590060018fad05c5def656069ecb452ff3c0",
         "https://www.gatescambridge.org/apply/how-to-apply/": "2d3901c97b1c0b4315b7e2037abaec28d95e02f1ff6de51107e27853247e2128"
       },
-      "lastResearchedAt": "2026-12-01T10:45:11.635Z",
-      "turns": 25,
-      "fetches": 18,
+      "lastResearchedAt": "2026-12-01T17:27:35.781Z",
+      "turns": 29,
+      "fetches": 20,
       "searches": 1,
-      "inputTokens": 47685,
-      "outputTokens": 11118,
+      "inputTokens": 55173,
+      "outputTokens": 12519,
       "lastError": null,
       "updatedAt": "2026-12-01T17:27:35.781Z"
     },
