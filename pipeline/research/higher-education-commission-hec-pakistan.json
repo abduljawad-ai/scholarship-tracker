@@ -1,63 +1,53 @@
 {
   "programId": "higher-education-commission-hec-pakistan",
-  "seedId": "hec-interim-placement-fresh-phds",
-  "researchedAt": "2026-12-01T09:00:34.141Z",
-  "notes": "The HEC IPFP program is a government-funded fellowship for fresh PhD graduates in Pakistan. It provides a monthly stipend of 150,000 PKR and a one-year placement. The program is currently in Phase II, with Batch VI results announced in 2025. No specific upcoming application deadline is currently listed on the official page.",
+  "seedId": "hec-gwadar-undergraduate-scholarships",
+  "researchedAt": "2026-12-01T09:36:19.559Z",
+  "notes": "The HEC Gwadar Undergraduate Scholarship page has been accessed. It confirms the program is for students from Gwadar pursuing BS-4 year programs. The page mentions sessions Fall-2022, Spring-2023, and Fall-2023, but does not provide a current active deadline or application portal link for a future cycle. I have sufficient information to conclude the research as no current cycle is active.",
   "sources": [
     {
-      "url": "https://www.hec.gov.pk/english/scholarshipsgrants/IPFP/Pages/default.aspx",
+      "url": "https://www.hec.gov.pk/english/scholarshipsgrants/GUSP/Pages/default.aspx",
       "title": null,
       "parentUrl": null,
       "class": "gov"
     }
   ],
-  "support": [
-    {
-      "field": "funding.monthlyStipend",
-      "value": 150000,
-      "sourceUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/IPFP/Pages/default.aspx",
-      "quote": "HEC will pay a fixed Salary/Remuneration, currently fixed at PKR 150,000/- per month"
-    }
-  ],
+  "support": [],
   "sectionSources": {
     "cycles": [
-      "https://www.hec.gov.pk/english/scholarshipsgrants/IPFP/Pages/default.aspx"
+      "https://www.hec.gov.pk/english/scholarshipsgrants/GUSP/Pages/default.aspx"
     ]
   },
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].dates.deadline",
-        "problem": "The draft leaves the deadline as null, but the source explicitly states the date was extended to 22-April-2025."
+        "field": "applicantStages",
+        "problem": "The draft lists 'intermediate' as the applicant stage, but the source does not specify the required prior education level for applicants, only that they must be 'outstanding students of Gwadar'."
+      },
+      {
+        "field": "funding.type",
+        "problem": "The draft lists funding type as 'unknown', but the source implies a scholarship program which typically covers costs; however, the specific coverage details are not explicitly defined in the provided text."
       }
     ],
     "fixes": {
-      "cycles[0].dates.deadline": "2025-04-22"
+      "applicantStages": null
     },
     "passedFields": [
       "fundedLevels",
-      "applicantStages",
       "fields",
-      "eligibility.minDegree",
       "eligibility.nationalities",
       "eligibility.other",
-      "funding.type",
-      "funding.monthlyStipend",
-      "funding.currency",
-      "funding.otherBenefits",
-      "cycles[0].label",
-      "cycles[0].dates.deadline"
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key"
   },
   "usage": {
-    "turns": 4,
-    "fetches": 2,
+    "turns": 2,
+    "fetches": 1,
     "searches": 0,
-    "inputTokens": 7809,
-    "outputTokens": 2721
+    "inputTokens": 3102,
+    "outputTokens": 1068
   }
 }
