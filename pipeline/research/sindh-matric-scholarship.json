@@ -1,8 +1,8 @@
 {
   "programId": "sindh-matric-scholarship",
   "seedId": "sindh-matric",
-  "researchedAt": "2026-12-01T10:45:11.635Z",
-  "notes": "The Sindh School Education Scholarship Program (SSESP) is a fully funded government initiative for students in Sindh. The official page confirms a deadline of 25 February 2026 for Class VIII students. The application is managed via the SSESP portal.",
+  "researchedAt": "2026-12-01T17:27:35.781Z",
+  "notes": "The Sindh School Education Scholarship Program (SSESP) is a government-funded initiative by the Sindh Education Foundation (SEF) for students in Sindh. The official page confirms the program supports post-primary education up to higher secondary level. A recent announcement mentions a deadline of 25 February 2026 for Class VIII students.",
   "sources": [
     {
       "url": "https://www.sef.org.pk/scholarship",
@@ -29,33 +29,37 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'matric' as the applicant stage, but the source states the scholarship is for 'Class VIII' students to pursue post-primary education."
+        "problem": "The scholarship is for Class VIII students to pursue post-primary education. The applicant stage should be 'primary' (or equivalent) and the funded level should be 'matric' or 'intermediate' depending on the specific post-primary path. The draft incorrectly lists 'intermediate' as the applicant stage."
       },
       {
         "field": "fundedLevels",
-        "problem": "The draft lists 'intermediate' as the funded level, but the source states the program supports education 'up-to higher secondary level', which includes secondary/high school levels."
+        "problem": "The program supports post-primary education up to higher secondary level. 'Intermediate' is correct for the higher secondary portion, but the program also covers the post-primary (middle/matric) phase."
+      },
+      {
+        "field": "cycles[0].status",
+        "problem": "The page excerpt states 'Scholarship Application AY 2026-27 Result Announced', implying the 2026 cycle is closed, but the deadline provided (2026-02-25) is in the past relative to the current date, and the status 'closed' is accurate, but the draft lacks a clear cycle label for the current AY."
       }
     ],
     "fixes": {
       "applicantStages": [
-        "8th grade"
+        "primary"
       ],
       "fundedLevels": [
-        "secondary",
-        "higher secondary"
+        "matric",
+        "intermediate"
       ]
     },
     "passedFields": [
-      "fields",
       "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
       "cycles[0].dates.deadline",
       "cycles[0].label",
+      "applicantStages",
       "fundedLevels"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key"
   },
   "usage": {
@@ -63,6 +67,6 @@
     "fetches": 1,
     "searches": 0,
     "inputTokens": 3785,
-    "outputTokens": 1202
+    "outputTokens": 1191
   }
 }

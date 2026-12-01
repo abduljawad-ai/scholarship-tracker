@@ -118,18 +118,24 @@
     "groq": {
       "callsByDay": {
         "2026-11-28": 9,
-        "2026-11-29": 91
+        "2026-11-29": 91,
+        "2026-12-01": 1
       },
-      "tokensByDay": {},
+      "tokensByDay": {
+        "2026-12-01": 1672
+      },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
       "keys": {
         "groq:1": {
           "callsByDay": {
             "2026-11-28": 2,
-            "2026-11-29": 17
+            "2026-11-29": 17,
+            "2026-12-01": 1
           },
-          "tokensByDay": {},
+          "tokensByDay": {
+            "2026-12-01": 1672
+          },
           "cooldownUntil": null,
           "lastError": "lease failed",
           "fingerprint": "a81dd4922871c964",
@@ -211,14 +217,23 @@
           "lastError": "lease failed",
           "fingerprint": "0b71627b10527f0c",
           "lastFailureKind": "network"
+        },
+        "groq:9": {
+          "callsByDay": {},
+          "cooldownUntil": null,
+          "lastError": null,
+          "fingerprint": "6733730d99e06d1d"
         }
       }
     },
     "gemini": {
       "callsByDay": {
-        "2026-11-29": 1
+        "2026-11-29": 1,
+        "2026-12-01": 14
       },
-      "tokensByDay": {},
+      "tokensByDay": {
+        "2026-12-01": 20410
+      },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
       "keys": {
@@ -264,30 +279,41 @@
         },
         "gemini:2": {
           "callsByDay": {
-            "2026-11-29": 1
+            "2026-11-29": 1,
+            "2026-12-01": 5
           },
-          "tokensByDay": {},
+          "tokensByDay": {
+            "2026-12-01": 7526
+          },
           "cooldownUntil": null,
-          "lastError": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+          "lastError": "lease failed",
           "fingerprint": "0a8b332a259b8aa9",
           "lastFailureKind": "request"
         },
         "gemini:1": {
-          "callsByDay": {},
-          "tokensByDay": {},
+          "callsByDay": {
+            "2026-12-01": 5
+          },
+          "tokensByDay": {
+            "2026-12-01": 4399
+          },
           "cooldownUntil": null,
           "lastError": "lease failed",
           "fingerprint": "63c436fd852eb9ba",
           "disabledAt": null,
-          "lastFailureKind": "request"
+          "lastFailureKind": "network"
         },
         "gemini:8": {
-          "callsByDay": {},
-          "tokensByDay": {},
+          "callsByDay": {
+            "2026-12-01": 4
+          },
+          "tokensByDay": {
+            "2026-12-01": 8485
+          },
           "cooldownUntil": null,
-          "lastError": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+          "lastError": "lease failed",
           "fingerprint": "705c0dfddf89c450",
-          "lastFailureKind": "request"
+          "lastFailureKind": "network"
         }
       }
     }
@@ -14915,7 +14941,7 @@
     "daad-epos": {
       "seedId": "daad",
       "programId": "daad-epos",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -14930,7 +14956,7 @@
         "cycles[0].label",
         "applicantStages"
       ],
-      "attempts": 4,
+      "attempts": 5,
       "notes": "I have read the official DAAD EPOS page. The scholarship is for postgraduate studies (Master's/PhD) for graduates from developing countries (including Pakistan) with at least two years of professional experience. The application process is decentralized; applicants must apply directly to the chosen study programs, which have varying deadlines. No single application URL exists.",
       "sources": [
         "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=50076777"
@@ -14946,7 +14972,7 @@
       "inputTokens": 28890,
       "outputTokens": 6859,
       "lastError": null,
-      "updatedAt": "2026-12-01T10:45:11.635Z"
+      "updatedAt": "2026-12-01T17:27:35.781Z"
     },
     "erasmus-mundus-joint-masters": {
       "seedId": "erasmus",
@@ -15047,31 +15073,31 @@
       "status": "published",
       "verification": "partial",
       "passedFields": [
-        "fields",
         "eligibility.nationalities",
         "eligibility.other",
         "funding.type",
         "cycles[0].dates.deadline",
         "cycles[0].label",
+        "applicantStages",
         "fundedLevels"
       ],
-      "attempts": 7,
-      "notes": "The Sindh School Education Scholarship Program (SSESP) is a fully funded government initiative for students in Sindh. The official page confirms a deadline of 25 February 2026 for Class VIII students. The application is managed via the SSESP portal.",
+      "attempts": 8,
+      "notes": "The Sindh School Education Scholarship Program (SSESP) is a government-funded initiative by the Sindh Education Foundation (SEF) for students in Sindh. The official page confirms the program supports post-primary education up to higher secondary level. A recent announcement mentions a deadline of 25 February 2026 for Class VIII students.",
       "sources": [
         "https://www.sef.org.pk/scholarship"
       ],
       "sourceHashes": {
-        "https://www.sef.org.pk/scholarship": "a102eb62e91361cf932dceb729f703f14adde34a2b52c8f28cb1e7bc974e4371",
+        "https://www.sef.org.pk/scholarship": "5e4ae68d675c4aff87ff897629f1c442981285cbb15b3e4dab49cbf772f98e6f",
         "https://sef.org.pk/ssesp/apply": "16be4378975976dbeb73edb018940d71694f203d5bf36b8f1efed3703c7a3c0b"
       },
-      "lastResearchedAt": "2026-12-01T10:45:11.635Z",
-      "turns": 23,
-      "fetches": 7,
+      "lastResearchedAt": "2026-12-01T17:27:35.781Z",
+      "turns": 25,
+      "fetches": 8,
       "searches": 8,
-      "inputTokens": 43628,
-      "outputTokens": 10328,
+      "inputTokens": 47413,
+      "outputTokens": 11519,
       "lastError": null,
-      "updatedAt": "2026-12-01T10:45:11.635Z"
+      "updatedAt": "2026-12-01T17:27:35.781Z"
     },
     "turkiye-burslari": {
       "seedId": "turkiye",
@@ -15775,7 +15801,7 @@
     "sukkur-iba-university": {
       "seedId": "sukkur-iba-nthp",
       "programId": "sukkur-iba-university",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -15787,7 +15813,7 @@
         "cycles[0].label",
         "funding.otherBenefits"
       ],
-      "attempts": 4,
+      "attempts": 5,
       "notes": "The OGDC National Talent Hunt Program (NTHP) at Sukkur IBA University is a fully funded scholarship for students who have completed their Intermediate (HSSC). It involves a 6-month foundation semester for 340 selected candidates, with the top 200 performers receiving full funding for their undergraduate degree. The program is open to students from specific districts across Pakistan.",
       "sources": [
         "https://nthp.iba-suk.edu.pk/"
@@ -15804,7 +15830,7 @@
       "inputTokens": 25628,
       "outputTokens": 4920,
       "lastError": null,
-      "updatedAt": "2026-12-01T09:36:19.559Z"
+      "updatedAt": "2026-12-01T17:27:35.781Z"
     },
     "fauji-foundation-pakistan": {
       "seedId": "fauji-foundation-educational-stipends",
@@ -17091,6 +17117,25 @@
       "outputTokens": 14712,
       "lastError": null,
       "updatedAt": "2026-12-01T10:45:11.635Z"
+    },
+    "iba-karachi-nthp": {
+      "seedId": "iba-karachi-nthp",
+      "programId": "iba-karachi-nthp",
+      "status": "researching",
+      "verification": null,
+      "passedFields": [],
+      "attempts": 1,
+      "notes": null,
+      "sources": [],
+      "sourceHashes": {},
+      "lastResearchedAt": null,
+      "turns": 0,
+      "fetches": 0,
+      "searches": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "lastError": null,
+      "updatedAt": "2026-12-01T17:27:35.781Z"
     }
   },
   "lastSuccessfulRun": "2026-11-29T15:19:40.113Z"
