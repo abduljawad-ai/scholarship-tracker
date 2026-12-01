@@ -244,10 +244,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 1049
+        "2026-12-01": 1053
       },
       "tokensByDay": {
-        "2026-12-01": 2027528
+        "2026-12-01": 2035283
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -295,10 +295,10 @@
         "gemini:2": {
           "callsByDay": {
             "2026-11-29": 1,
-            "2026-12-01": 353
+            "2026-12-01": 355
           },
           "tokensByDay": {
-            "2026-12-01": 698833
+            "2026-12-01": 702123
           },
           "cooldownUntil": "2026-12-01T07:59:59.620Z",
           "lastError": "lease failed",
@@ -307,10 +307,10 @@
         },
         "gemini:1": {
           "callsByDay": {
-            "2026-12-01": 344
+            "2026-12-01": 346
           },
           "tokensByDay": {
-            "2026-12-01": 663052
+            "2026-12-01": 667517
           },
           "cooldownUntil": "2026-12-01T07:59:59.421Z",
           "lastError": "lease failed",
@@ -15688,10 +15688,10 @@
     "nus-singapore-scholarships": {
       "seedId": "nus-singapore-scholarships",
       "programId": null,
-      "status": "paused",
+      "status": "researching",
       "verification": null,
       "passedFields": [],
-      "attempts": 4,
+      "attempts": 5,
       "notes": "The research identified the NUS International Undergraduate Scholarship page but no eligibility criteria or deadline were extracted from the provided excerpts. The only concrete information available is the scholarship name and that it is offered by the National University of Singapore. No specific dates, eligibility details, or application URLs are present in the excerpts.",
       "sources": [
         "https://nus.edu.sg/oam/scholarships"
@@ -15708,8 +15708,8 @@
       "searches": 2,
       "inputTokens": 21541,
       "outputTokens": 4547,
-      "lastError": "no-capacity",
-      "updatedAt": "2026-12-01T10:31:41.547Z"
+      "lastError": null,
+      "updatedAt": "2026-12-01T10:45:11.635Z"
     },
     "utoronto-lester-b-pearson-scholarship": {
       "seedId": "utoronto-lester-b-pearson-scholarship",
@@ -16461,23 +16461,21 @@
     "research-grants-council-rgc-of-hong-kong": {
       "seedId": "hong-kong-phd-fellowship-scheme",
       "programId": "research-grants-council-rgc-of-hong-kong",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
-        "applicantStages",
+        "fields",
         "eligibility.nationalities",
+        "eligibility.other",
         "funding.type",
         "funding.currency",
         "funding.otherBenefits",
-        "cycles[0].dates.opens",
         "cycles[0].label",
-        "funding.monthlyStipend",
-        "cycles[0].dates.deadline",
-        "cycles[0].status"
+        "funding.tuitionCovered"
       ],
       "attempts": 5,
-      "notes": "HKPFS is a fully‑funded PhD fellowship by Hong Kong RGC, open to all nationalities including Pakistan. Provides annual stipend HK$344,400 and travel allowance HK$14,400 for up to 3 years. Initial application opens 1 Sept 2026; university full‑application deadlines 1 Dec 2026. No explicit overall deadline found.",
+      "notes": "The Hong Kong PhD Fellowship Scheme (HKPFS) is a fully-funded program for international students, including Pakistanis, to pursue PhD studies at eight designated Hong Kong universities. It provides an annual stipend of HK$344,400 and a travel allowance of HK$14,400 for up to 3 years. The official page does not specify a 2027/28 deadline, so it is left as null.",
       "sources": [
         "https://cerg1.ugc.edu.hk/hkpfs/index.html"
       ],
@@ -16485,12 +16483,12 @@
         "https://cerg1.ugc.edu.hk/hkpfs/index.html": "28b678c638383749f4d9d0763514a7077547f315df4ea113ffa529544e21960a",
         "https://cerg1.ugc.edu.hk/hkpfs/apply.html": "2a94e8c65fedd0de8cceae6c39f1a471722d696f81853da852775cc13a2c4f7b"
       },
-      "lastResearchedAt": "2026-12-01T09:00:34.141Z",
-      "turns": 5,
-      "fetches": 2,
+      "lastResearchedAt": "2026-12-01T10:45:11.635Z",
+      "turns": 7,
+      "fetches": 3,
       "searches": 1,
-      "inputTokens": 8252,
-      "outputTokens": 3277,
+      "inputTokens": 11816,
+      "outputTokens": 4973,
       "lastError": null,
       "updatedAt": "2026-12-01T10:45:11.635Z"
     },

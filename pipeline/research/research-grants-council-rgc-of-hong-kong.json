@@ -1,78 +1,63 @@
 {
   "programId": "research-grants-council-rgc-of-hong-kong",
   "seedId": "hong-kong-phd-fellowship-scheme",
-  "researchedAt": "2026-12-01T09:00:34.141Z",
-  "notes": "HKPFS is a fully‑funded PhD fellowship by Hong Kong RGC, open to all nationalities including Pakistan. Provides annual stipend HK$344,400 and travel allowance HK$14,400 for up to 3 years. Initial application opens 1 Sept 2026; university full‑application deadlines 1 Dec 2026. No explicit overall deadline found.",
+  "researchedAt": "2026-12-01T10:45:11.635Z",
+  "notes": "The Hong Kong PhD Fellowship Scheme (HKPFS) is a fully-funded program for international students, including Pakistanis, to pursue PhD studies at eight designated Hong Kong universities. It provides an annual stipend of HK$344,400 and a travel allowance of HK$14,400 for up to 3 years. The official page does not specify a 2027/28 deadline, so it is left as null.",
   "sources": [
     {
       "url": "https://cerg1.ugc.edu.hk/hkpfs/index.html",
       "title": null,
       "parentUrl": null,
       "class": "edu"
-    },
-    {
-      "url": "https://cerg1.ugc.edu.hk/hkpfs/apply.html",
-      "title": null,
-      "parentUrl": "https://cerg1.ugc.edu.hk/hkpfs/index.html",
-      "class": "edu"
     }
   ],
-  "support": [
-    {
-      "field": "cycles[0].dates.opens",
-      "value": "2026-09-01",
-      "sourceUrl": "https://cerg1.ugc.edu.hk/hkpfs/apply.html",
-      "quote": "Open for applications: 1 September 2026 at 12:00 noon Hong Kong Time"
-    }
-  ],
+  "support": [],
   "sectionSources": {
     "cycles": [
-      "https://cerg1.ugc.edu.hk/hkpfs/apply.html"
+      "https://cerg1.ugc.edu.hk/hkpfs/index.html"
     ]
   },
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "funding.monthlyStipend",
-        "problem": "The stipend is provided annually (HK$344,400), not monthly. The monthly amount is approximately HK$28,700, but the draft lists it as a fixed value without clarifying it is an annual total."
+        "field": "applicantStages",
+        "problem": "The draft lists 'master' and 'bachelor' as applicant stages, but the source does not specify the required prior degree level, only that they must be new full-time PhD students."
+      },
+      {
+        "field": "funding.tuitionCovered",
+        "problem": "The source does not explicitly state that tuition is covered, only that a stipend and travel allowance are provided."
       },
       {
         "field": "cycles[0].dates.deadline",
-        "problem": "The deadline for the Initial Application is 1 December 2026, which is missing from the draft."
-      },
-      {
-        "field": "cycles[0].status",
-        "problem": "The status is currently 'open' based on the verification date, but the deadline has passed according to the source."
+        "problem": "The deadline is not provided in the source text."
       }
     ],
     "fixes": {
-      "funding.monthlyStipend": null,
-      "cycles[0].dates.deadline": "2026-12-01",
-      "cycles[0].status": "closed"
+      "applicantStages": [],
+      "funding.tuitionCovered": null,
+      "cycles[0].dates.deadline": null
     },
     "passedFields": [
       "fundedLevels",
-      "applicantStages",
+      "fields",
       "eligibility.nationalities",
+      "eligibility.other",
       "funding.type",
       "funding.currency",
       "funding.otherBenefits",
-      "cycles[0].dates.opens",
       "cycles[0].label",
-      "funding.monthlyStipend",
-      "cycles[0].dates.deadline",
-      "cycles[0].status"
+      "funding.tuitionCovered"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
-    "warning": null
+    "keyLabel": "gemini:2",
+    "warning": "same-provider-key"
   },
   "usage": {
-    "turns": 5,
-    "fetches": 2,
-    "searches": 1,
-    "inputTokens": 8252,
-    "outputTokens": 3277
+    "turns": 2,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 3564,
+    "outputTokens": 1696
   }
 }
