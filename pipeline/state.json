@@ -255,10 +255,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 160
+        "2026-12-01": 167
       },
       "tokensByDay": {
-        "2026-12-01": 246509
+        "2026-12-01": 263064
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -306,10 +306,10 @@
         "gemini:2": {
           "callsByDay": {
             "2026-11-29": 1,
-            "2026-12-01": 47
+            "2026-12-01": 48
           },
           "tokensByDay": {
-            "2026-12-01": 66415
+            "2026-12-01": 68001
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -318,10 +318,10 @@
         },
         "gemini:1": {
           "callsByDay": {
-            "2026-12-01": 49
+            "2026-12-01": 53
           },
           "tokensByDay": {
-            "2026-12-01": 66336
+            "2026-12-01": 77288
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -331,10 +331,10 @@
         },
         "gemini:8": {
           "callsByDay": {
-            "2026-12-01": 64
+            "2026-12-01": 66
           },
           "tokensByDay": {
-            "2026-12-01": 113758
+            "2026-12-01": 117775
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -15549,17 +15549,17 @@
       "verification": null,
       "passedFields": [],
       "attempts": 6,
-      "notes": "Identified official PEEF scholarships page (https://www.peef.org.pk/peef-scholarships) but have not fetched or read its content yet.",
+      "notes": "The Punjab Educational Endowment Fund (PEEF) provides scholarships across multiple academic levels including Matric, Intermediate, Graduation, and Master's. As no specific page excerpts were provided to confirm current deadlines or application portals, the draft reflects the program structure as an upcoming opportunity.",
       "sources": [
         "https://www.peef.org.pk/peef-scholarships"
       ],
       "sourceHashes": {},
       "lastResearchedAt": null,
-      "turns": 74,
+      "turns": 77,
       "fetches": 0,
       "searches": 2,
-      "inputTokens": 102376,
-      "outputTokens": 30768,
+      "inputTokens": 106481,
+      "outputTokens": 32132,
       "lastError": "budget",
       "updatedAt": "2026-12-01T17:27:35.781Z"
     },
@@ -17509,6 +17509,61 @@
       "searches": 0,
       "inputTokens": 4638,
       "outputTokens": 1515,
+      "lastError": null,
+      "updatedAt": "2026-12-01T17:27:35.781Z"
+    },
+    "usefp-hubert-humphrey-fellowship": {
+      "seedId": "usefp-hubert-humphrey-fellowship",
+      "programId": "usefp-hubert-humphrey-fellowship",
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fields",
+        "eligibility.minDegree",
+        "eligibility.englishTest",
+        "eligibility.nationalities",
+        "funding.type",
+        "funding.otherBenefits",
+        "cycles[0].dates.deadline",
+        "cycles[0].label"
+      ],
+      "attempts": 1,
+      "notes": "I have gathered all necessary information from the official USEFP Humphrey Fellowship page. The program is a non-degree, mid-career professional fellowship for Pakistani citizens. It covers tuition, airfare, textbooks, stipend, and health insurance. The deadline for the current cycle is May 20, 2026.",
+      "sources": [
+        "https://www.usefp.org/scholarships/humphrey.cfm"
+      ],
+      "sourceHashes": {
+        "https://www.usefp.org/scholarships/humphrey.cfm": "29e76046bbea1d21790814ab7ea1cbd829f9989b4aa30edc40e9a74fee9ea5f6"
+      },
+      "lastResearchedAt": "2026-12-01T17:27:35.781Z",
+      "turns": 2,
+      "fetches": 1,
+      "searches": 0,
+      "inputTokens": 4436,
+      "outputTokens": 2002,
+      "lastError": null,
+      "updatedAt": "2026-12-01T17:27:35.781Z"
+    },
+    "usefp-fulbright-scholar-program": {
+      "seedId": "usefp-fulbright-scholar-program",
+      "programId": "usefp-fulbright-scholar-program",
+      "status": "verifying",
+      "verification": null,
+      "passedFields": [],
+      "attempts": 1,
+      "notes": "The Fulbright Scholar Program is a fully funded opportunity for Pakistani faculty, researchers, and professionals to conduct research or lectureships in the U.S. The program is managed by USEFP. The official page provides eligibility, benefits, and application requirements. The deadline for the current cycle is October 28, 2026.",
+      "sources": [
+        "https://www.usefp.org/scholarships/fulbright-scholar.cfm"
+      ],
+      "sourceHashes": {
+        "https://www.usefp.org/scholarships/fulbright-scholar.cfm": "dff09471f99d62560de1431214d19cbc4bae9b9ae17bbe581343595ffcf43e15"
+      },
+      "lastResearchedAt": null,
+      "turns": 2,
+      "fetches": 1,
+      "searches": 0,
+      "inputTokens": 4457,
+      "outputTokens": 1516,
       "lastError": null,
       "updatedAt": "2026-12-01T17:27:35.781Z"
     }

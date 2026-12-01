@@ -1,0 +1,81 @@
+{
+  "programId": "usefp-hubert-humphrey-fellowship",
+  "seedId": "usefp-hubert-humphrey-fellowship",
+  "researchedAt": "2026-12-01T17:27:35.781Z",
+  "notes": "I have gathered all necessary information from the official USEFP Humphrey Fellowship page. The program is a non-degree, mid-career professional fellowship for Pakistani citizens. It covers tuition, airfare, textbooks, stipend, and health insurance. The deadline for the current cycle is May 20, 2026.",
+  "sources": [
+    {
+      "url": "https://www.usefp.org/scholarships/humphrey.cfm",
+      "title": null,
+      "parentUrl": null,
+      "class": "official-provider"
+    }
+  ],
+  "support": [
+    {
+      "field": "cycles[0].dates.deadline",
+      "value": "2026-05-20",
+      "sourceUrl": "https://www.usefp.org/scholarships/humphrey.cfm",
+      "quote": "Deadline\nMay 20, 2026"
+    },
+    {
+      "field": "eligibility.nationalities",
+      "value": "PK",
+      "sourceUrl": "https://www.usefp.org/scholarships/humphrey.cfm",
+      "quote": "They must be Pakistani citizens"
+    },
+    {
+      "field": "funding.type",
+      "value": "fully-funded",
+      "sourceUrl": "https://www.usefp.org/scholarships/humphrey.cfm",
+      "quote": "The grant funds tuition, airfare, textbooks, a living stipend, and health insurance."
+    }
+  ],
+  "sectionSources": {
+    "cycles": [
+      "https://www.usefp.org/scholarships/humphrey.cfm"
+    ]
+  },
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "applicantStages",
+        "problem": "The draft lists 'master' as the applicant stage, but the program is for mid-career professionals, not specifically for those currently pursuing a master's degree."
+      },
+      {
+        "field": "eligibility.experienceYears",
+        "problem": "The draft lists null, but the source specifies '8-18 years of progressively responsible professional/work experience'."
+      },
+      {
+        "field": "eligibility.other",
+        "problem": "The draft includes '16 years of education' in 'other', but this is a minimum degree requirement that should be reflected in 'minDegree' or 'eligibility'."
+      }
+    ],
+    "fixes": {
+      "applicantStages": [],
+      "eligibility.experienceYears": null,
+      "eligibility.minDegree": "16 years of education (4 year Bachelor's or 2 year Bachelor's and a Master's degree)"
+    },
+    "passedFields": [
+      "fields",
+      "eligibility.minDegree",
+      "eligibility.englishTest",
+      "eligibility.nationalities",
+      "funding.type",
+      "funding.otherBenefits",
+      "cycles[0].dates.deadline",
+      "cycles[0].label"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:1",
+    "warning": "same-provider-key"
+  },
+  "usage": {
+    "turns": 2,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 4436,
+    "outputTokens": 2002
+  }
+}
