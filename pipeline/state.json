@@ -119,7 +119,7 @@
       "callsByDay": {
         "2026-11-28": 9,
         "2026-11-29": 91,
-        "2026-12-01": 702
+        "2026-12-01": 703
       },
       "tokensByDay": {
         "2026-12-01": 1437727
@@ -131,12 +131,12 @@
           "callsByDay": {
             "2026-11-28": 2,
             "2026-11-29": 17,
-            "2026-12-01": 54
+            "2026-12-01": 55
           },
           "tokensByDay": {
             "2026-12-01": 62339
           },
-          "cooldownUntil": "2026-12-01T10:08:53.233Z",
+          "cooldownUntil": "2026-12-01T10:39:23.667Z",
           "lastError": "lease failed",
           "fingerprint": "a81dd4922871c964",
           "orgId": "org_01kzrxd3g7ek1a1x7g0gzc3f2n",
@@ -244,10 +244,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 783
+        "2026-12-01": 786
       },
       "tokensByDay": {
-        "2026-12-01": 1427625
+        "2026-12-01": 1435209
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -295,10 +295,10 @@
         "gemini:2": {
           "callsByDay": {
             "2026-11-29": 1,
-            "2026-12-01": 261
+            "2026-12-01": 263
           },
           "tokensByDay": {
-            "2026-12-01": 492144
+            "2026-12-01": 496439
           },
           "cooldownUntil": "2026-12-01T07:59:59.620Z",
           "lastError": "lease failed",
@@ -320,10 +320,10 @@
         },
         "gemini:8": {
           "callsByDay": {
-            "2026-12-01": 261
+            "2026-12-01": 262
           },
           "tokensByDay": {
-            "2026-12-01": 457094
+            "2026-12-01": 460383
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -13991,11 +13991,11 @@
     "neduet-scholarships": {
       "seedId": "neduet-scholarships",
       "programId": null,
-      "status": "researching",
+      "status": "paused",
       "verification": "failed",
       "passedFields": [],
       "attempts": 5,
-      "notes": "The NED University scholarships page only provides a link to the Ma'Jee Scholarship Endowment Fund without any details on eligibility, deadlines, or application procedures, so no specific scholarship information could be extracted.",
+      "notes": "Accessed the NED University scholarship page. It lists various external and internal scholarship programs (e.g., HEC, Need-based, Merit-based). Since it is a hub page for multiple programs rather than a single specific scholarship, I will focus on the 'Need-Based Scholarship' as a representative example often available to students.",
       "sources": [
         "https://www.neduet.edu.pk/scholarships-NED"
       ],
@@ -14004,12 +14004,12 @@
         "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/List%20of%20Scholarship.pdf": "1433feba604324c8649d1e6426400a74838cef2aad11ea41169760772be35c31"
       },
       "lastResearchedAt": null,
-      "turns": 38,
-      "fetches": 7,
+      "turns": 39,
+      "fetches": 8,
       "searches": 8,
-      "inputTokens": 91327,
-      "outputTokens": 11474,
-      "lastError": null,
+      "inputTokens": 92736,
+      "outputTokens": 11621,
+      "lastError": "no-capacity",
       "updatedAt": "2026-12-01T10:31:41.547Z"
     },
     "habib-university-karachi": {
@@ -14075,35 +14075,36 @@
       "updatedAt": "2026-12-01T09:36:19.559Z"
     },
     "higher-education-commission-hec-pakistan": {
-      "seedId": "hec-post-doctoral-fellowship-programme",
+      "seedId": "hec-interim-placement-fresh-phds",
       "programId": "higher-education-commission-hec-pakistan",
       "status": "published",
       "verification": "partial",
       "passedFields": [
-        "fundedLevels",
         "fields",
         "eligibility.minDegree",
-        "eligibility.experienceYears",
         "eligibility.nationalities",
         "eligibility.other",
         "funding.type",
+        "funding.monthlyStipend",
+        "funding.currency",
+        "funding.otherBenefits",
+        "cycles[0].dates.deadline",
         "cycles[0].label"
       ],
-      "attempts": 2,
-      "notes": "The HEC Post Doctoral Fellowship Program Phase-III is currently closed. The official page provides eligibility criteria and documentation requirements but does not list an active application cycle or deadline. No further information is available on the page.",
+      "attempts": 1,
+      "notes": "The HEC IPFP is a post-doctoral placement program for fresh PhD graduates in Pakistan, providing a 12-month fellowship with a monthly stipend of PKR 150,000. It is not a traditional student scholarship but a professional development and placement initiative. The program includes the National Faculty Development Program (NFDP) and placement at Higher Education Institutions.",
       "sources": [
-        "https://www.hec.gov.pk/english/scholarshipsgrants/postdoc/Pages/default.aspx"
+        "https://www.hec.gov.pk/english/scholarshipsgrants/IPFP/Pages/default.aspx"
       ],
       "sourceHashes": {
-        "https://www.hec.gov.pk/english/scholarshipsgrants/postdoc/Pages/default.aspx": "e50a29da50bc0518890adcc4c40bbb0abf251bed99871cc7c06d2a80e7cf2df3",
-        "https://www.hec.gov.pk/english/scholarshipsgrants/postdoc/Pages/How-to-Apply.aspx": "fd437f0bf94e2b1c3779dbafc88a17153a13382b86123c081ee3cd2a63b1263b"
+        "https://www.hec.gov.pk/english/scholarshipsgrants/IPFP/Pages/default.aspx": "3c5440544c865828a640a5d510ae046af190cfce9d4b6d0bd1ea173b65a31322"
       },
       "lastResearchedAt": "2026-12-01T10:31:41.547Z",
-      "turns": 12,
-      "fetches": 7,
-      "searches": 3,
-      "inputTokens": 26459,
-      "outputTokens": 5122,
+      "turns": 2,
+      "fetches": 1,
+      "searches": 0,
+      "inputTokens": 3797,
+      "outputTokens": 1482,
       "lastError": null,
       "updatedAt": "2026-12-01T10:31:41.547Z"
     },
@@ -14179,14 +14180,13 @@
     "hec-allama-iqbal-afghan-scholarships": {
       "seedId": "hec-allama-iqbal-afghan-scholarships",
       "programId": null,
-      "status": "failed",
+      "status": "paused",
       "verification": "failed",
       "passedFields": [],
-      "attempts": 3,
+      "attempts": 4,
       "notes": "Fetched HEC How‑to‑Apply page. It states the online application URL (http://pakafghan.hec.gov.pk) and the deadline: 30th September 2025. No other details on funded levels, eligibility beyond Afghan nationality, or funding type were found.",
       "sources": [
-        "https://www.hec.gov.pk/english/scholarshipsgrants/amisp/Pages/default.aspx",
-        "https://www.hec.gov.pk/english/scholarshipsgrants/amisp/Pages/How-to-Apply.aspx"
+        "https://www.hec.gov.pk/english/scholarshipsgrants/amisp/Pages/default.aspx"
       ],
       "sourceHashes": {
         "https://www.hec.gov.pk/english/scholarshipsgrants/amisp/Pages/default.aspx": "e797d1ec3463f2175ae34bfa9c8be19db82e08a848cd08bebb16ff70ffe04f10",
@@ -14198,20 +14198,19 @@
       "searches": 1,
       "inputTokens": 14695,
       "outputTokens": 3933,
-      "lastError": "no passed fields",
-      "updatedAt": "2026-12-01T09:36:19.559Z"
+      "lastError": "no-capacity",
+      "updatedAt": "2026-12-01T10:31:41.547Z"
     },
     "hec-chinese-government-scholarship-bilateral": {
       "seedId": "hec-chinese-government-scholarship-bilateral",
       "programId": null,
-      "status": "failed",
+      "status": "paused",
       "verification": "failed",
       "passedFields": [],
-      "attempts": 3,
+      "attempts": 4,
       "notes": "The Chinese Government Scholarship Program 2027-28, administered by HEC Pakistan as the nominating agency, offers 61 seats (25 Bachelor, 21 Master, 15 PhD) for Pakistani students to study in China. The HEC scholarship portal deadline is 5 January 2027. The program supports undergraduate, master’s and doctoral degrees, including a preparatory Chinese language year where required.",
       "sources": [
-        "https://www.hec.gov.pk/english/HECAnnouncements/Pages/CGS.aspx",
-        "https://www.hec.gov.pk/english/scholarshipsgrants/lao/CGSP/Pages/Program-Offered.aspx"
+        "https://www.hec.gov.pk/english/HECAnnouncements/Pages/CGS.aspx"
       ],
       "sourceHashes": {
         "https://www.hec.gov.pk/english/HECAnnouncements/Pages/CGS.aspx": "942e07ee1e1aa84abbcee09c41d9b475296222259b09e3bd5cb83aa15fa31b41",
@@ -14225,16 +14224,16 @@
       "searches": 7,
       "inputTokens": 49667,
       "outputTokens": 13105,
-      "lastError": "no passed fields",
-      "updatedAt": "2026-12-01T09:36:19.559Z"
+      "lastError": "no-capacity",
+      "updatedAt": "2026-12-01T10:31:41.547Z"
     },
     "hec-kuwait-government-scholarship": {
       "seedId": "hec-kuwait-government-scholarship",
       "programId": null,
-      "status": "failed",
+      "status": "paused",
       "verification": "failed",
       "passedFields": [],
-      "attempts": 3,
+      "attempts": 4,
       "notes": "Read HEC announcement page for Kuwait University Language Teaching Center Scholarship 2026‑27. Extracted deadline (12 June 2026), study start (13 September 2026), application portal URL, eligibility (Pakistani nationals, age 18‑25, HSSC or above), funded seats (2), and required documents. No explicit funding details provided.",
       "sources": [
         "https://www.hec.gov.pk/english/HECAnnouncements/Pages/Kuwait-Scholarship.aspx"
@@ -14248,13 +14247,13 @@
       "searches": 0,
       "inputTokens": 10979,
       "outputTokens": 5747,
-      "lastError": "no passed fields",
-      "updatedAt": "2026-12-01T09:36:19.559Z"
+      "lastError": "no-capacity",
+      "updatedAt": "2026-12-01T10:31:41.547Z"
     },
     "saarc-higher-education-commission-hec-pakistan": {
       "seedId": "hec-saarc-chair-fellowship-scholarship",
       "programId": "saarc-higher-education-commission-hec-pakistan",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -14270,7 +14269,7 @@
         "cycles[0].dates.studyStart",
         "cycles[0].apply.url"
       ],
-      "attempts": 3,
+      "attempts": 4,
       "notes": "Extracted details for the SAARC scholarship at Bangladesh University of Professionals (BUP) for 2026-27. The scholarship offers an 80% tuition fee waiver for Pakistani students. Application is direct to the university.",
       "sources": [
         "https://www.hec.gov.pk/english/HECAnnouncements/Pages/SAARC-Scholarship.aspx"
@@ -14285,12 +14284,12 @@
       "inputTokens": 10588,
       "outputTokens": 4272,
       "lastError": null,
-      "updatedAt": "2026-12-01T09:36:19.559Z"
+      "updatedAt": "2026-12-01T10:31:41.547Z"
     },
     "higher-education-commission-hec-pakistan-campus-france": {
       "seedId": "hec-pak-france-peridot-research-program",
       "programId": "higher-education-commission-hec-pakistan-campus-france",
-      "status": "failed",
+      "status": "paused",
       "verification": "failed",
       "passedFields": [
         "fields",
@@ -14299,11 +14298,10 @@
         "cycles[0].label",
         "sources[0].lastVerified"
       ],
-      "attempts": 2,
+      "attempts": 3,
       "notes": "The PERIDOT Research Program is announced by the Higher Education Commission (HEC) Pakistan in partnership with Campus France. The available pages list sections such as Eligibility Criteria, How to Apply, and Funding Details, but no specific eligibility rules, funding amounts, deadlines, or application URLs are provided in the excerpts.",
       "sources": [
-        "https://www.hec.gov.pk/english/HECAnnouncements/Pages/PERIDOT.aspx",
-        "https://www.hec.gov.pk/english/services/faculty/peridot/Pages/Downloads.aspx"
+        "https://www.hec.gov.pk/english/HECAnnouncements/Pages/PERIDOT.aspx"
       ],
       "sourceHashes": {
         "https://www.hec.gov.pk/english/HECAnnouncements/Pages/PERIDOT.aspx": "a38698b179061d263f12a65af167f306f7499a2c6a1e765baa84b62add299ab3",
@@ -14315,8 +14313,8 @@
       "searches": 5,
       "inputTokens": 18877,
       "outputTokens": 4721,
-      "lastError": "no passed fields",
-      "updatedAt": "2026-12-01T09:36:19.559Z"
+      "lastError": "no-capacity",
+      "updatedAt": "2026-12-01T10:31:41.547Z"
     },
     "higher-education-commission-hec-pakistan-pm-youth-programme": {
       "seedId": "hec-pmnls-laptop-scheme",
@@ -14381,10 +14379,10 @@
     "dalda-foundation-scholarships": {
       "seedId": "dalda-foundation-scholarships",
       "programId": null,
-      "status": "failed",
+      "status": "paused",
       "verification": "failed",
       "passedFields": [],
-      "attempts": 3,
+      "attempts": 4,
       "notes": "The Dalda Foundation Trust offers a scholarship for Pakistani students. Eligibility: 80% marks in matric and admission to government institutions. Application runs annually from July 15 to October 30. Forms are distributed via colleges or email. No specific year is mentioned, so dates are treated as recurring. No detailed apply URL or exact deadline year found yet.",
       "sources": [
         "https://daldafoundation.pk/"
@@ -14399,8 +14397,8 @@
       "searches": 1,
       "inputTokens": 44412,
       "outputTokens": 10620,
-      "lastError": "groq:3: 44098 tokens exceeds the 8000 TPM group limit",
-      "updatedAt": "2026-12-01T09:36:19.559Z"
+      "lastError": "no-capacity",
+      "updatedAt": "2026-12-01T10:31:41.547Z"
     },
     "sindh-education-foundation-sef-government-of-sindh": {
       "seedId": "sindh-sef-ssesp",
@@ -14440,7 +14438,7 @@
     "professional-education-foundation-pef-pakistan": {
       "seedId": "pef-financial-assistance",
       "programId": "professional-education-foundation-pef-pakistan",
-      "status": "failed",
+      "status": "paused",
       "verification": "failed",
       "passedFields": [
         "fundedLevels",
@@ -14454,7 +14452,7 @@
         "guide.steps",
         "guide.documents"
       ],
-      "attempts": 2,
+      "attempts": 3,
       "notes": "The Professional Education Foundation (PEF) provides financial assistance for professional education (Engineering, Computer Science, Medicine, etc.) to high-merit students in Pakistan. Funding is provided as tuition support. The process involves institutional admission, financial verification, and committee review. No specific deadline is mentioned on the website as it operates on an ongoing basis for partner universities.",
       "sources": [
         "https://thepef.com/"
@@ -14468,8 +14466,8 @@
       "searches": 0,
       "inputTokens": 15090,
       "outputTokens": 2158,
-      "lastError": "no passed fields",
-      "updatedAt": "2026-12-01T09:36:19.559Z"
+      "lastError": "no-capacity",
+      "updatedAt": "2026-12-01T10:31:41.547Z"
     },
     "peef-master-level-scholarships": {
       "seedId": "peef-master-level-scholarships",
@@ -14477,7 +14475,7 @@
       "status": "paused",
       "verification": null,
       "passedFields": [],
-      "attempts": 3,
+      "attempts": 4,
       "notes": "The Punjab Educational Endowment Fund (PEEF) scholarship page currently only displays placeholder text about an upcoming scholarship cycle and does not provide any specific information on eligibility criteria, funding amounts, application deadlines, or procedural details.",
       "sources": [
         "https://www.peef.org.pk/peef-scholarships"
@@ -14489,8 +14487,8 @@
       "searches": 1,
       "inputTokens": 62019,
       "outputTokens": 17774,
-      "lastError": "budget",
-      "updatedAt": "2026-12-01T09:36:19.559Z"
+      "lastError": "no-capacity",
+      "updatedAt": "2026-12-01T10:31:41.547Z"
     },
     "peef-chief-minister-merit-scholarship": {
       "seedId": "peef-chief-minister-merit-scholarship",
@@ -14498,7 +14496,7 @@
       "status": "paused",
       "verification": null,
       "passedFields": [],
-      "attempts": 3,
+      "attempts": 4,
       "notes": "Identified official page https://www.peef.org.pk/cmms but not fetched yet; no scholarship details extracted yet.",
       "sources": [
         "https://www.peef.org.pk/cmms"
@@ -14510,8 +14508,8 @@
       "searches": 0,
       "inputTokens": 59602,
       "outputTokens": 15453,
-      "lastError": "budget",
-      "updatedAt": "2026-12-01T09:36:19.559Z"
+      "lastError": "no-capacity",
+      "updatedAt": "2026-12-01T10:31:41.547Z"
     },
     "lahore-university-of-management-sciences-lums": {
       "seedId": "lums-national-outreach-programme",
@@ -14588,10 +14586,10 @@
     "usefp-hubert-humphrey-fellowship": {
       "seedId": "usefp-hubert-humphrey-fellowship",
       "programId": null,
-      "status": "failed",
+      "status": "paused",
       "verification": "failed",
       "passedFields": [],
-      "attempts": 3,
+      "attempts": 4,
       "notes": "Official USEFP Humphrey Fellowship page shows program status Closed and deadline May 20, 2026. No application link provided. Eligibility: Pakistani citizens, 8-18 years experience, 16 years education (bachelor or master), English proficiency via Duolingo/TOEFL/IELTS. Funding covers tuition, airfare, living stipend, health insurance. Mid‑career professionals apply online; no paper application.",
       "sources": [
         "https://www.usefp.org/scholarships/humphrey.cfm"
@@ -14606,44 +14604,41 @@
       "searches": 1,
       "inputTokens": 23937,
       "outputTokens": 7715,
-      "lastError": "no passed fields",
-      "updatedAt": "2026-12-01T09:36:19.559Z"
+      "lastError": "no-capacity",
+      "updatedAt": "2026-12-01T10:31:41.547Z"
     },
     "institute-of-business-administration-iba-karachi": {
-      "seedId": "iba-karachi-nthp",
+      "seedId": "iba-karachi-financial-assistance",
       "programId": "institute-of-business-administration-iba-karachi",
-      "status": "published",
-      "verification": "partial",
+      "status": "paused",
+      "verification": "failed",
       "passedFields": [
         "fundedLevels",
+        "applicantStages",
         "fields",
-        "eligibility.minDegree",
-        "eligibility.minMarks",
         "eligibility.nationalities",
         "eligibility.other",
         "funding.type",
         "funding.otherBenefits",
         "cycles[0].label",
-        "cycles[1].label",
         "cycles[0].dates.deadline"
       ],
-      "attempts": 5,
-      "notes": "The IBA National Talent Hunt Program (NTHP) is an orientation and aptitude test preparation program for underprivileged students in Pakistan. It is not a degree program itself but prepares students for the IBA undergraduate admission process. It provides free training, study materials, and mock tests. Eligibility requires 80% or above in HSSC-I and financial need. Two cycles are mentioned: 2027 (deadline Dec 15, 2027) and 2028 (deadline Feb 1, 2027).",
+      "attempts": 4,
+      "notes": "Read IBA Karachi Financial Assistance page (https://www.iba.edu.pk/financialassistance/). Need to locate scholarship deadline and application URL.",
       "sources": [
-        "https://nthp.iba.edu.pk/"
+        "https://www.iba.edu.pk/financialassistance/"
       ],
       "sourceHashes": {
-        "https://nthp.iba.edu.pk/": "7a4e2a22fef3f2ba029c78acfb459acd114ded71d56ed736815eb2081e995aa1",
-        "https://talenthunt.iba.edu.pk/": "33af168fb4bb28262d3f1a35cbd50fae5f330c18bd1ee1711883525007cd2c34",
-        "https://nthp.iba.edu.pk/apply.php": "5b6bae5139235e9af4564bf73b6d0f818ae73bd1487903b63e073178a1d74eb1"
+        "https://www.iba.edu.pk/financialassistance/": "23e6221b8deeef72dcd8209488be9d11a79c26bf9a2521833dd851492918f50f",
+        "https://www.iba.edu.pk/financialassistance/important-dates.php": "4226dcb9b9039a233487bf631dd17f29df2238699e4a3da2cb75b8f1792ae1e5"
       },
-      "lastResearchedAt": "2026-12-01T10:31:41.547Z",
-      "turns": 14,
+      "lastResearchedAt": "2026-12-01T07:35:37.946Z",
+      "turns": 10,
       "fetches": 6,
-      "searches": 1,
-      "inputTokens": 30203,
-      "outputTokens": 11900,
-      "lastError": null,
+      "searches": 2,
+      "inputTokens": 22529,
+      "outputTokens": 4498,
+      "lastError": "no-capacity",
       "updatedAt": "2026-12-01T10:31:41.547Z"
     },
     "commonwealth-scholarship-commission-in-the-uk-csc-uk": {
@@ -15078,11 +15073,11 @@
     "hec-indigenous-phd-5000-fellowships": {
       "seedId": "hec-indigenous-phd-5000-fellowships",
       "programId": null,
-      "status": "researching",
+      "status": "paused",
       "verification": "failed",
       "passedFields": [],
       "attempts": 3,
-      "notes": "The HEC Indigenous Ph.D. Fellowship Program Phase‑II is a government‑funded scholarship for Pakistani nationals to pursue PhD studies, but no specific cycle details, deadlines, or application URLs are available from the provided excerpts.",
+      "notes": "The HEC Indigenous Ph.D. Fellowship Program Phase-II is a government-funded scholarship for Pakistani nationals. The official page confirms the program exists but does not currently list an active application cycle, deadline, or specific portal link for a new intake.",
       "sources": [
         "https://www.hec.gov.pk/english/scholarshipsgrants/IPHDFP5000F/Pages/default.aspx"
       ],
@@ -15093,12 +15088,12 @@
         "https://www.hec.gov.pk/english/scholarshipsgrants/IPHDFP5000F/Pages/Current-Status.aspx": "d696e61b16796004bc4cf915ed5660c0c21ff57ae5bd79a7affc6fc91d4d3fed"
       },
       "lastResearchedAt": null,
-      "turns": 29,
-      "fetches": 17,
+      "turns": 30,
+      "fetches": 18,
       "searches": 9,
-      "inputTokens": 53440,
-      "outputTokens": 11710,
-      "lastError": null,
+      "inputTokens": 54915,
+      "outputTokens": 12275,
+      "lastError": "no-capacity",
       "updatedAt": "2026-12-01T10:31:41.547Z"
     },
     "sukkur-iba-university": {
@@ -15177,7 +15172,7 @@
     "fauji-foundation-pakistan": {
       "seedId": "fauji-foundation-educational-stipends",
       "programId": "fauji-foundation-pakistan",
-      "status": "failed",
+      "status": "paused",
       "verification": "failed",
       "passedFields": [
         "fundedLevels",
@@ -15191,7 +15186,7 @@
         "cycles[0].label",
         "cycles[0].dates.deadline"
       ],
-      "attempts": 3,
+      "attempts": 4,
       "notes": "The Fauji Foundation Educational Stipend Scheme is a long-standing welfare program for children of ex-servicemen. It covers students from Matric to PhD. The application process has transitioned to a fully online system (https://stipend.fauji.org.pk) as of October 1, 2026, and hard copies are no longer accepted. The deadline for the 2026-27 session is May 31, 2027.",
       "sources": [
         "https://www.fauji.org.pk/stipend.php"
@@ -15205,8 +15200,8 @@
       "searches": 0,
       "inputTokens": 10695,
       "outputTokens": 4456,
-      "lastError": "no passed fields",
-      "updatedAt": "2026-12-01T09:36:19.559Z"
+      "lastError": "no-capacity",
+      "updatedAt": "2026-12-01T10:31:41.547Z"
     },
     "aga-khan-university-aku-karachi": {
       "seedId": "aku-financial-assistance-programme",
@@ -15243,7 +15238,7 @@
     "punjab-higher-education-department-phec": {
       "seedId": "punjab-honhaar-undergraduate-scholarship",
       "programId": "punjab-higher-education-department-phec",
-      "status": "failed",
+      "status": "paused",
       "verification": "failed",
       "passedFields": [
         "fundedLevels",
@@ -15255,7 +15250,7 @@
         "cycles[0].label",
         "cycles[0].dates.deadline"
       ],
-      "attempts": 3,
+      "attempts": 4,
       "notes": "The Honhaar Scholarship, administered by the Punjab Higher Education Department (PHEC), is open to students domiciled in any district of Punjab who meet academic, financial and enrollment criteria. Phase‑IV accepts 1st semester/1st year students (Fall 2026) and students from the 2nd semester onward across selected public and partner private institutions. The online application deadline is 09 November 2026.",
       "sources": [
         "https://honhaarscholarship.punjabhec.gov.pk/"
@@ -15269,8 +15264,8 @@
       "searches": 6,
       "inputTokens": 25893,
       "outputTokens": 6368,
-      "lastError": "no passed fields",
-      "updatedAt": "2026-12-01T09:36:19.559Z"
+      "lastError": "no-capacity",
+      "updatedAt": "2026-12-01T10:31:41.547Z"
     },
     "ghulam-ishaq-khan-institute-of-engineering-sciences-and-tech": {
       "seedId": "giki-undergraduate-scholarships",
@@ -15921,15 +15916,13 @@
     "hec-overseas-scholarships-ms-phd": {
       "seedId": "hec-overseas-scholarships-ms-phd",
       "programId": null,
-      "status": "researching",
+      "status": "paused",
       "verification": "failed",
       "passedFields": [],
       "attempts": 2,
       "notes": "The Higher Education Commission (HEC) Pakistan offers an overseas PhD scholarship under Phase‑III (Batch‑4). Applications are open with a deadline of 28‑August‑2026. The scholarship is fully for PhD studies, targeting Pakistani nationals, but specific funding details and application portal URL are not provided in the excerpts.",
       "sources": [
-        "https://www.hec.gov.pk/english/scholarshipsgrants/OSSP/Pages/default.aspx",
-        "https://www.hec.gov.pk/english/scholarshipsgrants/OSSPhase-III/Pages/default.aspx",
-        "https://www.hec.gov.pk/english/scholarshipsgrants/OSSPhase-III/Pages/Batch-4.aspx"
+        "https://www.hec.gov.pk/english/scholarshipsgrants/OSSP/Pages/default.aspx"
       ],
       "sourceHashes": {
         "https://www.hec.gov.pk/english/scholarshipsgrants/OSSP/Pages/default.aspx": "74aab36775eb5360f700da1bf18e151b171bd6a62672cb3ee8798ec9cef7e00c",
@@ -15942,7 +15935,7 @@
       "searches": 2,
       "inputTokens": 28512,
       "outputTokens": 5502,
-      "lastError": null,
+      "lastError": "no-capacity",
       "updatedAt": "2026-12-01T10:31:41.547Z"
     },
     "hec-law-graduates-scholarship-program": {
@@ -16003,14 +15996,13 @@
     "usefp-fulbright-scholar-program": {
       "seedId": "usefp-fulbright-scholar-program",
       "programId": null,
-      "status": "failed",
+      "status": "paused",
       "verification": "failed",
       "passedFields": [],
-      "attempts": 1,
+      "attempts": 2,
       "notes": "The USEFP Fulbright Scholar page is closed; deadline listed as Oct 28, 2026. The application portal (https://applications.usefp.org/programs/fulbrightscholar/app/) states that applications for the 2027 edition are now closed. No specific deadline for the upcoming 2027‑2028 cycle is provided.",
       "sources": [
-        "https://www.usefp.org/scholarships/fulbright-scholar.cfm",
-        "https://applications.usefp.org/programs/fulbrightscholar/app/"
+        "https://www.usefp.org/scholarships/fulbright-scholar.cfm"
       ],
       "sourceHashes": {
         "https://www.usefp.org/scholarships/fulbright-scholar.cfm": "dff09471f99d62560de1431214d19cbc4bae9b9ae17bbe581343595ffcf43e15",
@@ -16022,16 +16014,16 @@
       "searches": 1,
       "inputTokens": 22950,
       "outputTokens": 4801,
-      "lastError": "no passed fields",
-      "updatedAt": "2026-12-01T09:36:19.559Z"
+      "lastError": "no-capacity",
+      "updatedAt": "2026-12-01T10:31:41.547Z"
     },
     "usefp-community-college-initiative": {
       "seedId": "usefp-community-college-initiative",
       "programId": null,
-      "status": "failed",
+      "status": "paused",
       "verification": "failed",
       "passedFields": [],
-      "attempts": 1,
+      "attempts": 2,
       "notes": "Fetched USEFP CCIP page. Program closed, deadline 20 Nov 2019, grant covers tuition, textbooks, airfare, living stipend, accommodation, health insurance. Eligible fields listed. Applicants: Pakistani residents, employed in listed fields, 2‑year bachelor (associate) degree, <3 years work experience, English test required. Application via courier, no online URL.",
       "sources": [
         "https://www.usefp.org/scholarships/ccip.cfm"
@@ -16045,8 +16037,8 @@
       "searches": 0,
       "inputTokens": 4552,
       "outputTokens": 1731,
-      "lastError": "no passed fields",
-      "updatedAt": "2026-12-01T09:36:19.559Z"
+      "lastError": "no-capacity",
+      "updatedAt": "2026-12-01T10:31:41.547Z"
     },
     "foreign-commonwealth-and-development-office-fcdo-united-king": {
       "seedId": "uk-chevening-scholarships",
@@ -16153,25 +16145,6 @@
       "lastError": null,
       "updatedAt": "2026-12-01T09:36:19.559Z"
     },
-    "hec-interim-placement-fresh-phds": {
-      "seedId": "hec-interim-placement-fresh-phds",
-      "programId": null,
-      "status": "researching",
-      "verification": null,
-      "passedFields": [],
-      "attempts": 1,
-      "notes": null,
-      "sources": [],
-      "sourceHashes": {},
-      "lastResearchedAt": null,
-      "turns": 0,
-      "fetches": 0,
-      "searches": 0,
-      "inputTokens": 0,
-      "outputTokens": 0,
-      "lastError": null,
-      "updatedAt": "2026-12-01T10:31:41.547Z"
-    },
     "hec-gwadar-undergraduate-scholarships": {
       "seedId": "hec-gwadar-undergraduate-scholarships",
       "programId": null,
@@ -16189,6 +16162,111 @@
       "inputTokens": 0,
       "outputTokens": 0,
       "lastError": null,
+      "updatedAt": "2026-12-01T10:31:41.547Z"
+    },
+    "hec-learning-opportunities-abroad": {
+      "seedId": "hec-learning-opportunities-abroad",
+      "programId": null,
+      "status": "paused",
+      "verification": null,
+      "passedFields": [],
+      "attempts": 1,
+      "notes": null,
+      "sources": [
+        "https://www.hec.gov.pk/english/scholarshipsgrants/lao/Pages/default.aspx"
+      ],
+      "sourceHashes": {},
+      "lastResearchedAt": null,
+      "turns": 0,
+      "fetches": 0,
+      "searches": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "lastError": "no-capacity",
+      "updatedAt": "2026-12-01T10:31:41.547Z"
+    },
+    "lums-financial-aid-program": {
+      "seedId": "lums-financial-aid-program",
+      "programId": null,
+      "status": "paused",
+      "verification": null,
+      "passedFields": [],
+      "attempts": 1,
+      "notes": null,
+      "sources": [
+        "https://lums.edu.pk/financial-aid"
+      ],
+      "sourceHashes": {},
+      "lastResearchedAt": null,
+      "turns": 0,
+      "fetches": 0,
+      "searches": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "lastError": "no-capacity",
+      "updatedAt": "2026-12-01T10:31:41.547Z"
+    },
+    "usefp-global-ugrad-pakistan": {
+      "seedId": "usefp-global-ugrad-pakistan",
+      "programId": null,
+      "status": "paused",
+      "verification": null,
+      "passedFields": [],
+      "attempts": 1,
+      "notes": null,
+      "sources": [
+        "https://www.usefp.org/scholarships/global-ugrad.cfm"
+      ],
+      "sourceHashes": {},
+      "lastResearchedAt": null,
+      "turns": 0,
+      "fetches": 0,
+      "searches": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "lastError": "no-capacity",
+      "updatedAt": "2026-12-01T10:31:41.547Z"
+    },
+    "usefp-flta-program": {
+      "seedId": "usefp-flta-program",
+      "programId": null,
+      "status": "paused",
+      "verification": null,
+      "passedFields": [],
+      "attempts": 1,
+      "notes": null,
+      "sources": [
+        "https://www.usefp.org/scholarships/flta.cfm"
+      ],
+      "sourceHashes": {},
+      "lastResearchedAt": null,
+      "turns": 0,
+      "fetches": 0,
+      "searches": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "lastError": "no-capacity",
+      "updatedAt": "2026-12-01T10:31:41.547Z"
+    },
+    "commonwealth-phd-scholarships-uk": {
+      "seedId": "commonwealth-phd-scholarships-uk",
+      "programId": null,
+      "status": "paused",
+      "verification": null,
+      "passedFields": [],
+      "attempts": 1,
+      "notes": null,
+      "sources": [
+        "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-phd-scholarships-for-least-developed-countries-and-vulnerable-states/"
+      ],
+      "sourceHashes": {},
+      "lastResearchedAt": null,
+      "turns": 0,
+      "fetches": 0,
+      "searches": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "lastError": "no-capacity",
       "updatedAt": "2026-12-01T10:31:41.547Z"
     }
   },

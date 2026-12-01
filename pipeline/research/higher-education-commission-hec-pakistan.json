@@ -1,20 +1,33 @@
 {
   "programId": "higher-education-commission-hec-pakistan",
-  "seedId": "hec-post-doctoral-fellowship-programme",
+  "seedId": "hec-interim-placement-fresh-phds",
   "researchedAt": "2026-12-01T10:31:41.547Z",
-  "notes": "The HEC Post Doctoral Fellowship Program Phase-III is currently closed. The official page provides eligibility criteria and documentation requirements but does not list an active application cycle or deadline. No further information is available on the page.",
+  "notes": "The HEC IPFP is a post-doctoral placement program for fresh PhD graduates in Pakistan, providing a 12-month fellowship with a monthly stipend of PKR 150,000. It is not a traditional student scholarship but a professional development and placement initiative. The program includes the National Faculty Development Program (NFDP) and placement at Higher Education Institutions.",
   "sources": [
     {
-      "url": "https://www.hec.gov.pk/english/scholarshipsgrants/postdoc/Pages/default.aspx",
+      "url": "https://www.hec.gov.pk/english/scholarshipsgrants/IPFP/Pages/default.aspx",
       "title": null,
       "parentUrl": null,
       "class": "gov"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "cycles[0].dates.deadline",
+      "value": "2025-04-22",
+      "sourceUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/IPFP/Pages/default.aspx",
+      "quote": "IPFP Phase II Batch VI Date Extended till 22-April-2025"
+    },
+    {
+      "field": "funding.monthlyStipend",
+      "value": 150000,
+      "sourceUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/IPFP/Pages/default.aspx",
+      "quote": "HEC will pay a fixed Salary/Remuneration, currently fixed at PKR 150,000/- per month for a period of 12 months"
+    }
+  ],
   "sectionSources": {
     "cycles": [
-      "https://www.hec.gov.pk/english/scholarshipsgrants/postdoc/Pages/default.aspx"
+      "https://www.hec.gov.pk/english/scholarshipsgrants/IPFP/Pages/default.aspx"
     ]
   },
   "verifier": {
@@ -22,33 +35,39 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'phd' as the applicant stage, but the program is for Post-Doctoral fellowships, meaning applicants must already hold a PhD degree."
+        "problem": "The draft lists 'phd' as the applicant stage, but the program is for 'fresh PhDs' who have already completed their degree, meaning they are post-doctoral candidates, not PhD students."
+      },
+      {
+        "field": "cycles[0].status",
+        "problem": "The page indicates 'IPFP Phase II Batch VI 2025 Result Announced', implying the cycle is completed/closed, but the draft status is correct; however, the deadline date is inconsistent with the fact that the test was held in May 2025."
       }
     ],
     "fixes": {
       "applicantStages": [
-        "phd-holder"
+        "postdoc"
       ]
     },
     "passedFields": [
-      "fundedLevels",
       "fields",
       "eligibility.minDegree",
-      "eligibility.experienceYears",
       "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
+      "funding.monthlyStipend",
+      "funding.currency",
+      "funding.otherBenefits",
+      "cycles[0].dates.deadline",
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key"
   },
   "usage": {
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 3521,
-    "outputTokens": 1259
+    "inputTokens": 3797,
+    "outputTokens": 1482
   }
 }
