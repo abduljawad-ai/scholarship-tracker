@@ -176,8 +176,17 @@ export function buildSeeds(
   // pointers here: the research session still has to read and verify the page.
   if (options.discovery) {
     const candidates = options.candidates ?? loadCandidates(config.candidatesPath)
+    // Hosts the curated registry already trusts; a candidate on any other host
+    // is a reported (unverified) listing, never a verified one.
+    const officialHosts = new Set(
+      sources.flatMap((source) => source.officialHosts.map((host) => host.toLowerCase())),
+    )
     for (const candidate of candidates) {
       if (candidate.status !== "pending-review") continue
+      const host = hostOf(candidate.officialUrl).toLowerCase()
+      const isOfficial = [...officialHosts].some(
+        (entry) => host === entry || host.endsWith(`.${entry}`),
+      )
       push({
         seedId: `candidate:${candidate.candidateId}`,
         programId: null,
@@ -187,6 +196,7 @@ export function buildSeeds(
         officialUrl: candidate.officialUrl,
         officialHosts: [hostOf(candidate.officialUrl)],
         sourceId: candidate.sourceId,
+        verification: isOfficial ? "verified" : "unverified",
       })
     }
   }
@@ -648,7 +658,7 @@ export async function runPipeline(options: OrchestratorOptions): Promise<Orchest
         config,
         today,
         now,
-        verification: unverified ? "unverified" : undefined,
+        verification: unverified || seed.verification === "unverified" ? "unverified" : undefined,
       })
       publishedIds.push(program.programId)
       let commit: { sha: string | null; error: string | null } | null = null

@@ -212,6 +212,31 @@ describe('buildSeeds', () => {
       seeds.find((entry) => entry.seedId === 'hec-post-doctoral-fellowship-programme')?.programId,
     ).toBe('hec-post-doctoral-fellowship-programme')
   })
+
+  test('a non-official host candidate is tagged unverified; an official one is not', () => {
+    const { config } = workspace()
+    const mk = (url: string, sourceId: string) => ({
+      candidateId: sourceId,
+      title: 'Test Award',
+      provider: 'Test Provider',
+      country: 'Pakistan',
+      officialUrl: url,
+      sourceId,
+      discoveredAt: '2026-12-01T00:00:00.000Z',
+      status: 'pending-review' as const,
+    })
+    const seeds = buildSeeds(config, {
+      scope: 'all',
+      max: 500,
+      discovery: true,
+      candidates: [
+        mk('https://smallprivateschool.example/award/', 'local'),
+        mk('https://www.chevening.org/another/', 'official'),
+      ],
+    })
+    expect(seeds.find((s) => s.seedId === 'candidate:local')?.verification).toBe('unverified')
+    expect(seeds.find((s) => s.seedId === 'candidate:official')?.verification).toBe('verified')
+  })
 })
 
 describe('matchProgram', () => {

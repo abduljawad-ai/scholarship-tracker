@@ -25,6 +25,8 @@ export interface ResearchSeed {
   officialUrl: string
   officialHosts: string[]
   sourceId?: string
+  /** "unverified" for a discovered source that is not an official host. */
+  verification?: "verified" | "unverified"
 }
 
 export interface SourceNote {
