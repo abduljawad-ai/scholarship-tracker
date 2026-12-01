@@ -1,0 +1,65 @@
+{
+  "programId": "european-education-and-culture-executive-agency-eacea",
+  "seedId": "erasmus-mundus-catalogue",
+  "researchedAt": "2026-12-01T09:00:34.141Z",
+  "notes": "The Erasmus Mundus Joint Masters (EMJM) program is a fully funded scholarship scheme for master's students worldwide, including Pakistan. It is managed by the EACEA. The program catalogue lists various master's courses, each with its own consortium, application portal, and specific deadlines, typically between October and January. The official page confirms that students must visit individual program websites for specific application details.",
+  "sources": [
+    {
+      "url": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
+      "title": null,
+      "parentUrl": null,
+      "class": "official-provider"
+    }
+  ],
+  "support": [
+    {
+      "field": "eligibility.nationalities",
+      "value": "PK",
+      "sourceUrl": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
+      "quote": "Master's level students from all over the world can apply."
+    },
+    {
+      "field": "funding.type",
+      "value": "fully-funded",
+      "sourceUrl": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
+      "quote": "Additionally, scholarships are available for outstanding students."
+    }
+  ],
+  "sectionSources": {
+    "cycles": [
+      "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en"
+    ]
+  },
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "funding.type",
+        "problem": "The source states scholarships are available for outstanding students, but does not confirm that all programs are 'fully-funded'."
+      }
+    ],
+    "fixes": {
+      "funding.type": "partially-funded"
+    },
+    "passedFields": [
+      "fundedLevels",
+      "applicantStages",
+      "fields",
+      "eligibility.nationalities",
+      "eligibility.other",
+      "funding.otherBenefits",
+      "cycles[0].label",
+      "funding.type"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:2",
+    "warning": "same-provider-key"
+  },
+  "usage": {
+    "turns": 2,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 4843,
+    "outputTokens": 1534
+  }
+}

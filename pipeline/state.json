@@ -244,10 +244,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 390
+        "2026-12-01": 393
       },
       "tokensByDay": {
-        "2026-12-01": 678852
+        "2026-12-01": 687252
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -295,10 +295,10 @@
         "gemini:2": {
           "callsByDay": {
             "2026-11-29": 1,
-            "2026-12-01": 89
+            "2026-12-01": 92
           },
           "tokensByDay": {
-            "2026-12-01": 143442
+            "2026-12-01": 151842
           },
           "cooldownUntil": "2026-12-01T07:59:59.620Z",
           "lastError": "lease failed",
@@ -8180,27 +8180,6 @@
       "lastError": null,
       "updatedAt": "2026-12-01T09:00:34.141Z"
     },
-    "erasmus-mundus-catalogue": {
-      "seedId": "erasmus-mundus-catalogue",
-      "programId": null,
-      "status": "paused",
-      "verification": null,
-      "passedFields": [],
-      "attempts": 1,
-      "notes": null,
-      "sources": [
-        "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en"
-      ],
-      "sourceHashes": {},
-      "lastResearchedAt": null,
-      "turns": 0,
-      "fetches": 0,
-      "searches": 0,
-      "inputTokens": 0,
-      "outputTokens": 0,
-      "lastError": "no-capacity",
-      "updatedAt": "2026-12-01T07:35:37.946Z"
-    },
     "swedish-institute-scholarships-global-professionals": {
       "seedId": "swedish-institute-scholarships-global-professionals",
       "programId": null,
@@ -9099,6 +9078,38 @@
       "searches": 4,
       "inputTokens": 17605,
       "outputTokens": 4594,
+      "lastError": null,
+      "updatedAt": "2026-12-01T09:00:34.141Z"
+    },
+    "european-education-and-culture-executive-agency-eacea": {
+      "seedId": "erasmus-mundus-catalogue",
+      "programId": "european-education-and-culture-executive-agency-eacea",
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fundedLevels",
+        "applicantStages",
+        "fields",
+        "eligibility.nationalities",
+        "eligibility.other",
+        "funding.otherBenefits",
+        "cycles[0].label",
+        "funding.type"
+      ],
+      "attempts": 2,
+      "notes": "The Erasmus Mundus Joint Masters (EMJM) program is a fully funded scholarship scheme for master's students worldwide, including Pakistan. It is managed by the EACEA. The program catalogue lists various master's courses, each with its own consortium, application portal, and specific deadlines, typically between October and January. The official page confirms that students must visit individual program websites for specific application details.",
+      "sources": [
+        "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en"
+      ],
+      "sourceHashes": {
+        "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en": "956c7961c71cd048441ffa58392e4d78da1fb3e6310321ea526b02bb418466b7"
+      },
+      "lastResearchedAt": "2026-12-01T09:00:34.141Z",
+      "turns": 2,
+      "fetches": 1,
+      "searches": 0,
+      "inputTokens": 4843,
+      "outputTokens": 1534,
       "lastError": null,
       "updatedAt": "2026-12-01T09:00:34.141Z"
     }
