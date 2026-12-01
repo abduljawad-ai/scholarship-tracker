@@ -1,8 +1,8 @@
 {
   "programId": "sukkur-iba-university",
   "seedId": "sukkur-iba-nthp",
-  "researchedAt": "2026-12-01T09:00:34.141Z",
-  "notes": "The OGDC National Talent Hunt Program (NTHP) at Sukkur IBA University is a fully funded scholarship program for undergraduate studies. It involves a six-month foundation semester, after which the top 200 performers are admitted to regular degree programs. The official page confirms the program is open for 2027, but no specific deadline or direct application URL was found on the main page.",
+  "researchedAt": "2026-12-01T09:36:19.559Z",
+  "notes": "The OGDC National Talent Hunt Program (NTHP) at Sukkur IBA University is a fully funded scholarship for students who have completed their Intermediate (HSSC). It involves a 6-month foundation semester for 340 selected candidates, with the top 200 performers receiving full funding for their undergraduate degree. The program is open to students from specific districts across Pakistan.",
   "sources": [
     {
       "url": "https://nthp.iba-suk.edu.pk/",
@@ -22,37 +22,38 @@
     "problems": [
       {
         "field": "fields",
-        "problem": "The provided fields (Business Administration, Mathematics, Engineering, Education) are not explicitly listed in the provided text as the only available programs."
+        "problem": "The draft lists specific fields (Business Administration, Mathematics, Engineering, Education) which are not mentioned in the provided source text."
       },
       {
-        "field": "cycles[0].status",
-        "problem": "The status is set to 'open' based on the text 'ADMISSION OPEN NOW!', but no specific deadline or start date is provided to confirm the cycle status."
+        "field": "funding.otherBenefits",
+        "problem": "The draft lists 'Monthly stipend' as a benefit, but the source text does not explicitly mention a monthly stipend, only that it is a 'fully funded scholarship'."
       }
     ],
     "fixes": {
       "fields": null,
-      "cycles[0].status": "open"
+      "funding.otherBenefits": [
+        "Accommodation"
+      ]
     },
     "passedFields": [
       "fundedLevels",
       "applicantStages",
+      "eligibility.minDegree",
       "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
-      "funding.otherBenefits",
       "cycles[0].label",
-      "fields",
-      "cycles[0].status"
+      "funding.otherBenefits"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key"
   },
   "usage": {
-    "turns": 3,
+    "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 7011,
-    "outputTokens": 1387
+    "inputTokens": 4692,
+    "outputTokens": 1315
   }
 }

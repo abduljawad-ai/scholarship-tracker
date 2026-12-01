@@ -244,10 +244,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 551
+        "2026-12-01": 554
       },
       "tokensByDay": {
-        "2026-12-01": 962075
+        "2026-12-01": 968197
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -295,10 +295,10 @@
         "gemini:2": {
           "callsByDay": {
             "2026-11-29": 1,
-            "2026-12-01": 148
+            "2026-12-01": 150
           },
           "tokensByDay": {
-            "2026-12-01": 260382
+            "2026-12-01": 266504
           },
           "cooldownUntil": "2026-12-01T07:59:59.620Z",
           "lastError": "lease failed",
@@ -307,7 +307,7 @@
         },
         "gemini:1": {
           "callsByDay": {
-            "2026-12-01": 153
+            "2026-12-01": 154
           },
           "tokensByDay": {
             "2026-12-01": 267677
@@ -9977,10 +9977,10 @@
     "iba-karachi-nthp": {
       "seedId": "iba-karachi-nthp",
       "programId": null,
-      "status": "verifying",
+      "status": "researching",
       "verification": "failed",
       "passedFields": [],
-      "attempts": 3,
+      "attempts": 4,
       "notes": "IBA Karachi's National Talent Hunt Program (NTHP) is a preparatory program for undergraduate admission. It provides free training, study materials, and resources. Eligibility requires 80% or above in HSSC-I. Two cycles are active: 2027 (deadline 15 Dec 2027) and 2028 (deadline 1 Feb 2027).",
       "sources": [
         "https://nthp.iba.edu.pk/"
@@ -9995,7 +9995,7 @@
       "inputTokens": 7876,
       "outputTokens": 3271,
       "lastError": null,
-      "updatedAt": "2026-12-01T09:00:34.141Z"
+      "updatedAt": "2026-12-01T09:36:19.559Z"
     },
     "neduet-scholarships": {
       "seedId": "neduet-scholarships",
@@ -11295,21 +11295,20 @@
     "sukkur-iba-university": {
       "seedId": "sukkur-iba-nthp",
       "programId": "sukkur-iba-university",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
         "applicantStages",
+        "eligibility.minDegree",
         "eligibility.nationalities",
         "eligibility.other",
         "funding.type",
-        "funding.otherBenefits",
         "cycles[0].label",
-        "fields",
-        "cycles[0].status"
+        "funding.otherBenefits"
       ],
       "attempts": 4,
-      "notes": "The OGDC National Talent Hunt Program (NTHP) at Sukkur IBA University is a fully funded scholarship program for undergraduate studies. It involves a six-month foundation semester, after which the top 200 performers are admitted to regular degree programs. The official page confirms the program is open for 2027, but no specific deadline or direct application URL was found on the main page.",
+      "notes": "The OGDC National Talent Hunt Program (NTHP) at Sukkur IBA University is a fully funded scholarship for students who have completed their Intermediate (HSSC). It involves a 6-month foundation semester for 340 selected candidates, with the top 200 performers receiving full funding for their undergraduate degree. The program is open to students from specific districts across Pakistan.",
       "sources": [
         "https://nthp.iba-suk.edu.pk/"
       ],
@@ -11318,12 +11317,12 @@
         "https://nthp.iba-suk.edu.pk/Admission/DatesDeadlines": "2b74ea23ec873b138128fa3adc57ddab12d3b65c1b3930c06980b273085c80d1",
         "https://nthp.iba-suk.edu.pk/Admission/Admission": "15f1faaf6881118d07cfe8ffe37f9c9c44c9ea04e28313aaca1edf8b6cdd722e"
       },
-      "lastResearchedAt": "2026-12-01T09:00:34.141Z",
-      "turns": 9,
-      "fetches": 4,
+      "lastResearchedAt": "2026-12-01T09:36:19.559Z",
+      "turns": 11,
+      "fetches": 5,
       "searches": 2,
-      "inputTokens": 20936,
-      "outputTokens": 3605,
+      "inputTokens": 25628,
+      "outputTokens": 4920,
       "lastError": null,
       "updatedAt": "2026-12-01T09:36:19.559Z"
     },
