@@ -1,0 +1,58 @@
+{
+  "programId": "ned-university-of-engineering-technology-neduet-karachi",
+  "seedId": "neduet-scholarships",
+  "researchedAt": "2026-12-01T10:45:11.635Z",
+  "notes": "I have accessed the official NED University scholarship page. The page provides a link to a list of scholarships but does not specify current deadlines or a centralized application portal for all programs. I have sufficient information to draft the entry based on the university's official resources.",
+  "sources": [
+    {
+      "url": "https://www.neduet.edu.pk/scholarships-NED",
+      "title": null,
+      "parentUrl": null,
+      "class": "edu"
+    }
+  ],
+  "support": [],
+  "sectionSources": {
+    "cycles": [
+      "https://www.neduet.edu.pk/scholarships-NED"
+    ]
+  },
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "applicantStages",
+        "problem": "The draft lists bachelor, master, and phd as applicant stages, but the source does not specify eligibility criteria for these levels, nor does it confirm that the scholarship is for students already enrolled at these levels."
+      },
+      {
+        "field": "cycles[0].status",
+        "problem": "The source page does not indicate that the scholarship cycle is currently 'open'."
+      },
+      {
+        "field": "cycles[0].label",
+        "problem": "The label '2026' is an assumption not supported by the page content."
+      }
+    ],
+    "fixes": {
+      "applicantStages": [],
+      "cycles": [],
+      "sources[0].lastVerified": "2026-01-01"
+    },
+    "passedFields": [
+      "fundedLevels",
+      "fields",
+      "eligibility.nationalities",
+      "eligibility.other"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:8",
+    "warning": "same-provider-key"
+  },
+  "usage": {
+    "turns": 2,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 3678,
+    "outputTokens": 1225
+  }
+}

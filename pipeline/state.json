@@ -244,10 +244,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 991
+        "2026-12-01": 994
       },
       "tokensByDay": {
-        "2026-12-01": 1897915
+        "2026-12-01": 1904740
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -320,10 +320,10 @@
         },
         "gemini:8": {
           "callsByDay": {
-            "2026-12-01": 332
+            "2026-12-01": 335
           },
           "tokensByDay": {
-            "2026-12-01": 619851
+            "2026-12-01": 626676
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -14758,30 +14758,6 @@
       "lastError": null,
       "updatedAt": "2026-12-01T10:45:11.635Z"
     },
-    "neduet-scholarships": {
-      "seedId": "neduet-scholarships",
-      "programId": null,
-      "status": "paused",
-      "verification": "failed",
-      "passedFields": [],
-      "attempts": 6,
-      "notes": "I have identified the HEC Need-Based Scholarship program at NED University. I am now fetching the official PDF notice to extract the specific deadline and application instructions for the 2025-26 cycle.",
-      "sources": [
-        "https://www.neduet.edu.pk/scholarships-NED"
-      ],
-      "sourceHashes": {
-        "https://www.neduet.edu.pk/scholarships-NED": "8aea0ec0451be2863a51532177c069a8c763e0289cf31d0facfc0616166f268e",
-        "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/List%20of%20Scholarship.pdf": "1433feba604324c8649d1e6426400a74838cef2aad11ea41169760772be35c31"
-      },
-      "lastResearchedAt": null,
-      "turns": 53,
-      "fetches": 8,
-      "searches": 9,
-      "inputTokens": 120110,
-      "outputTokens": 15670,
-      "lastError": "budget",
-      "updatedAt": "2026-12-01T10:45:11.635Z"
-    },
     "habib-university-karachi": {
       "seedId": "habib-university-scholarships-aid",
       "programId": "habib-university-karachi",
@@ -15385,10 +15361,10 @@
     "government-of-ireland-postgraduate-scholarship": {
       "seedId": "government-of-ireland-postgraduate-scholarship",
       "programId": null,
-      "status": "paused",
+      "status": "researching",
       "verification": "failed",
       "passedFields": [],
-      "attempts": 4,
+      "attempts": 5,
       "notes": "Official page read. Contains scholarship details: up to €31,000/yr (stipend €22k, fee up to €5,750, research expenses €3,250). Key dates: call open 29 Aug 2024, applicant deadline 10 Oct 2024, results end Apr 2025, study start 1 Sep 2025. Call status: CURRENT CALL CLOSED. Need exact apply URL from the \"Apply here\" link.",
       "sources": [
         "https://research.ie/funding/goipg/"
@@ -15402,8 +15378,8 @@
       "searches": 0,
       "inputTokens": 10321,
       "outputTokens": 3500,
-      "lastError": "no-capacity",
-      "updatedAt": "2026-12-01T10:31:41.547Z"
+      "lastError": null,
+      "updatedAt": "2026-12-01T10:45:11.635Z"
     },
     "world-bank-jjwbgsp-scholarship": {
       "seedId": "world-bank-jjwbgsp-scholarship",
@@ -16704,7 +16680,7 @@
     "islamic-development-bank-isdb": {
       "seedId": "isdb-scholarship-programmes",
       "programId": "islamic-development-bank-isdb",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -16719,7 +16695,7 @@
         "applicantStages",
         "eligibility.experienceYears"
       ],
-      "attempts": 4,
+      "attempts": 5,
       "notes": "The Islamic Development Bank (IsDB) Merit Scholarship Program (MSP) is available for Pakistani students at the PhD and post-doctoral levels in applied sciences and high technology. The program requires institutional nomination and is not for individual applicants. It covers tuition, a monthly stipend, medical insurance, and travel. The application portal is https://isdbscholarships.smartsimple.com.",
       "sources": [
         "https://www.isdb.org/scholarships",
@@ -16739,7 +16715,7 @@
       "inputTokens": 54496,
       "outputTokens": 8396,
       "lastError": null,
-      "updatedAt": "2026-12-01T10:31:41.547Z"
+      "updatedAt": "2026-12-01T10:45:11.635Z"
     },
     "higher-education-commission-hec-pakistan-china-scholarship-c": {
       "seedId": "hec-chinese-government-scholarship-bilateral",
@@ -16874,6 +16850,35 @@
       "searches": 5,
       "inputTokens": 35532,
       "outputTokens": 7461,
+      "lastError": null,
+      "updatedAt": "2026-12-01T10:45:11.635Z"
+    },
+    "ned-university-of-engineering-technology-neduet-karachi": {
+      "seedId": "neduet-scholarships",
+      "programId": "ned-university-of-engineering-technology-neduet-karachi",
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fundedLevels",
+        "fields",
+        "eligibility.nationalities",
+        "eligibility.other"
+      ],
+      "attempts": 6,
+      "notes": "I have accessed the official NED University scholarship page. The page provides a link to a list of scholarships but does not specify current deadlines or a centralized application portal for all programs. I have sufficient information to draft the entry based on the university's official resources.",
+      "sources": [
+        "https://www.neduet.edu.pk/scholarships-NED"
+      ],
+      "sourceHashes": {
+        "https://www.neduet.edu.pk/scholarships-NED": "8aea0ec0451be2863a51532177c069a8c763e0289cf31d0facfc0616166f268e",
+        "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/List%20of%20Scholarship.pdf": "1433feba604324c8649d1e6426400a74838cef2aad11ea41169760772be35c31"
+      },
+      "lastResearchedAt": "2026-12-01T10:45:11.635Z",
+      "turns": 55,
+      "fetches": 9,
+      "searches": 9,
+      "inputTokens": 123788,
+      "outputTokens": 16895,
       "lastError": null,
       "updatedAt": "2026-12-01T10:45:11.635Z"
     }
