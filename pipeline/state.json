@@ -119,10 +119,10 @@
       "callsByDay": {
         "2026-11-28": 9,
         "2026-11-29": 91,
-        "2026-12-01": 1
+        "2026-12-01": 2
       },
       "tokensByDay": {
-        "2026-12-01": 1672
+        "2026-12-01": 3331
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -146,9 +146,12 @@
         "groq:2": {
           "callsByDay": {
             "2026-11-28": 2,
-            "2026-11-29": 12
+            "2026-11-29": 12,
+            "2026-12-01": 1
           },
-          "tokensByDay": {},
+          "tokensByDay": {
+            "2026-12-01": 1659
+          },
           "cooldownUntil": null,
           "lastError": "lease failed",
           "fingerprint": "8dc149e2d574ac29",
@@ -229,10 +232,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 17
+        "2026-12-01": 27
       },
       "tokensByDay": {
-        "2026-12-01": 28749
+        "2026-12-01": 41614
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -280,10 +283,10 @@
         "gemini:2": {
           "callsByDay": {
             "2026-11-29": 1,
-            "2026-12-01": 6
+            "2026-12-01": 8
           },
           "tokensByDay": {
-            "2026-12-01": 9098
+            "2026-12-01": 11211
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -292,10 +295,10 @@
         },
         "gemini:1": {
           "callsByDay": {
-            "2026-12-01": 7
+            "2026-12-01": 9
           },
           "tokensByDay": {
-            "2026-12-01": 11166
+            "2026-12-01": 15384
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -305,15 +308,15 @@
         },
         "gemini:8": {
           "callsByDay": {
-            "2026-12-01": 4
+            "2026-12-01": 10
           },
           "tokensByDay": {
-            "2026-12-01": 8485
+            "2026-12-01": 15019
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
           "fingerprint": "705c0dfddf89c450",
-          "lastFailureKind": "network"
+          "lastFailureKind": "request"
         }
       }
     }
@@ -17158,6 +17161,37 @@
     "hec-indigenous-phd-5000-fellowships": {
       "seedId": "hec-indigenous-phd-5000-fellowships",
       "programId": "hec-indigenous-phd-5000-fellowships",
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fundedLevels",
+        "fields",
+        "eligibility.nationalities",
+        "eligibility.other",
+        "funding.type",
+        "funding.otherBenefits",
+        "cycles[0].label"
+      ],
+      "attempts": 1,
+      "notes": "The HEC Indigenous PhD Fellowship Program (Phase-II) page has been reviewed. The program is currently focused on managing existing scholars from previous batches. There is no active application cycle or deadline listed for 2027. The program is a government-funded initiative for PhD studies in Pakistan.",
+      "sources": [
+        "https://www.hec.gov.pk/english/scholarshipsgrants/IPHDFP5000F/Pages/default.aspx"
+      ],
+      "sourceHashes": {
+        "https://www.hec.gov.pk/english/scholarshipsgrants/IPHDFP5000F/Pages/default.aspx": "bc1fdc98a9450037cbc228dee7dc484126f7dd6b31c2c24df3f960a206135ce9"
+      },
+      "lastResearchedAt": "2026-12-01T17:27:35.781Z",
+      "turns": 2,
+      "fetches": 1,
+      "searches": 0,
+      "inputTokens": 3427,
+      "outputTokens": 1247,
+      "lastError": null,
+      "updatedAt": "2026-12-01T17:27:35.781Z"
+    },
+    "hec-overseas-scholarships-ms-phd": {
+      "seedId": "hec-overseas-scholarships-ms-phd",
+      "programId": "hec-overseas-scholarships-ms-phd",
       "status": "researching",
       "verification": null,
       "passedFields": [],
