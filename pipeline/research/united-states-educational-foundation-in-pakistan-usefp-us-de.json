@@ -1,45 +1,52 @@
 {
   "programId": "united-states-educational-foundation-in-pakistan-usefp-us-de",
-  "seedId": "usefp-global-ugrad-pakistan",
+  "seedId": "usefp-flta-program",
   "researchedAt": "2026-12-01T09:36:19.559Z",
-  "notes": "The Global UGRAD program is a fully-funded exchange program for Pakistani undergraduate students administered by USEFP. It is currently closed. The program covers tuition, airfare, living stipends, and health insurance. Applicants must be in their 2nd year of a Bachelor's degree (14th year of education) and aged 18-24.",
+  "notes": "The Fulbright Foreign Language Teaching Assistant (FLTA) program is a non-degree, 9-10 month program for early-career English teachers in Pakistan. It is fully funded by the U.S. Department of State and administered by USEFP. The program covers tuition, airfare, textbooks, a living stipend, and health insurance. The current cycle is closed with a deadline of May 13, 2026.",
   "sources": [
     {
-      "url": "https://www.usefp.org/scholarships/global-ugrad.cfm",
+      "url": "https://www.usefp.org/scholarships/flta.cfm",
       "title": null,
       "parentUrl": null,
       "class": "official-provider"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "cycles[0].dates.deadline",
+      "value": "2026-05-13",
+      "sourceUrl": "https://www.usefp.org/scholarships/flta.cfm",
+      "quote": "Deadline\nMay 13, 2026"
+    }
+  ],
   "sectionSources": {
     "cycles": [
-      "https://www.usefp.org/scholarships/global-ugrad.cfm"
+      "https://www.usefp.org/scholarships/flta.cfm"
     ]
   },
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].dates.deadline",
-        "problem": "The draft lists the deadline as null, but the source page explicitly states the deadline was September 25, 2024."
+        "field": "applicantStages",
+        "problem": "The draft lists 'bachelor' as the applicant stage, but the program requires 16 years of formal education, which implies the applicant must already hold a bachelor's degree."
       }
     ],
     "fixes": {
-      "cycles[0].dates.deadline": "2024-09-25"
+      "applicantStages": [
+        "master"
+      ]
     },
     "passedFields": [
-      "fundedLevels",
-      "applicantStages",
       "fields",
-      "eligibility.ageMax",
-      "eligibility.englishTest",
+      "eligibility.minDegree",
       "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
       "funding.otherBenefits",
+      "cycles[0].dates.deadline",
       "cycles[0].label",
-      "cycles[0].dates.deadline"
+      "applicantStages"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:1",
@@ -49,7 +56,7 @@
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 4638,
-    "outputTokens": 1515
+    "inputTokens": 4284,
+    "outputTokens": 1492
   }
 }
