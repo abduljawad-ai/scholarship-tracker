@@ -1,28 +1,28 @@
 {
   "programId": "turkiye-burslari",
   "seedId": "turkiye",
-  "researchedAt": "2026-12-01T07:35:37.946Z",
-  "notes": "Confirmed Türkiye Scholarships 2026 application period is 10 January – 20 February 2026. The application portal is TBBS. The program is fully funded and covers bachelor, master, and PhD levels.",
+  "researchedAt": "2026-12-01T10:45:11.635Z",
+  "notes": "The Türkiye Scholarships 2026 application cycle has concluded (deadline 20 February 2026). The program is fully funded and open to international students, including Pakistanis, for associate, bachelor's, master's, and doctoral degrees.",
   "sources": [
     {
       "url": "https://www.turkiyeburslari.gov.tr/announcements/turkiye-scholarships-2026-applications-121",
       "title": null,
       "parentUrl": null,
       "class": "gov"
-    },
-    {
-      "url": "https://tbbs.turkiyeburslari.gov.tr/Home/",
-      "title": null,
-      "parentUrl": "https://www.turkiyeburslari.gov.tr/announcements/turkiye-scholarships-2026-applications-121",
-      "class": "gov"
     }
   ],
   "support": [
     {
-      "field": "cycles[0].apply.url",
-      "value": "https://tbbs.turkiyeburslari.gov.tr/",
-      "sourceUrl": "https://tbbs.turkiyeburslari.gov.tr/Home/",
-      "quote": "You need to register before initiating an application."
+      "field": "cycles[0].dates.opens",
+      "value": "2026-01-10",
+      "sourceUrl": "https://www.turkiyeburslari.gov.tr/announcements/turkiye-scholarships-2026-applications-121",
+      "quote": "Application Dates: 10 January – 20 February 2026"
+    },
+    {
+      "field": "cycles[0].dates.deadline",
+      "value": "2026-02-20",
+      "sourceUrl": "https://www.turkiyeburslari.gov.tr/announcements/turkiye-scholarships-2026-applications-121",
+      "quote": "Application Dates: 10 January – 20 February 2026"
     }
   ],
   "sectionSources": {
@@ -34,40 +34,37 @@
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].dates.opens",
-        "problem": "The draft lists the date as null, but the source provides the opening date."
+        "field": "applicantStages",
+        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the source indicates applications are open for those wishing to pursue these degrees, not that they are currently at those stages. Additionally, 'intermediate' is not explicitly mentioned as a requirement in the provided text."
       },
       {
-        "field": "cycles[0].dates.deadline",
-        "problem": "The draft lists the date as null, but the source provides the deadline."
+        "field": "cycles[0].status",
+        "problem": "The current date is 2026-12-01, and the deadline was 2026-02-20. The status should be 'closed', but the draft lacks evidence for the current date context or verification of the status relative to the current date."
       }
     ],
     "fixes": {
-      "cycles[0].dates.opens": "2026-01-10",
-      "cycles[0].dates.deadline": "2026-02-20"
+      "applicantStages": null
     },
     "passedFields": [
       "fundedLevels",
-      "applicantStages",
       "fields",
       "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
       "funding.otherBenefits",
-      "cycles[0].apply.url",
-      "cycles[0].label",
       "cycles[0].dates.opens",
-      "cycles[0].dates.deadline"
+      "cycles[0].dates.deadline",
+      "cycles[0].label"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:2",
     "warning": "same-provider-key"
   },
   "usage": {
-    "turns": 7,
-    "fetches": 4,
-    "searches": 2,
-    "inputTokens": 12851,
-    "outputTokens": 2936
+    "turns": 2,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 3781,
+    "outputTokens": 1536
   }
 }
