@@ -1,11 +1,11 @@
 {
   "programId": "united-states-educational-foundation-in-pakistan-usefp-us-de",
-  "seedId": "usefp-flta-program",
+  "seedId": "usefp-tea-program",
   "researchedAt": "2026-12-01T09:36:19.559Z",
-  "notes": "The Fulbright Foreign Language Teaching Assistant (FLTA) program is a non-degree, 9-10 month program for early-career English teachers in Pakistan. It is fully funded by the U.S. Department of State and administered by USEFP. The program covers tuition, airfare, textbooks, a living stipend, and health insurance. The current cycle is closed with a deadline of May 13, 2026.",
+  "notes": "The Fulbright Teaching Excellence and Achievement (TEA) Program is a 6-week professional development program for Pakistani government school teachers of Science, Math, and Computer Science. It is funded by the U.S. Department of State and managed by USEFP. The program is currently closed with a deadline of February 26, 2026.",
   "sources": [
     {
-      "url": "https://www.usefp.org/scholarships/flta.cfm",
+      "url": "https://www.usefp.org/scholarships/tea.cfm",
       "title": null,
       "parentUrl": null,
       "class": "official-provider"
@@ -14,39 +14,60 @@
   "support": [
     {
       "field": "cycles[0].dates.deadline",
-      "value": "2026-05-13",
-      "sourceUrl": "https://www.usefp.org/scholarships/flta.cfm",
-      "quote": "Deadline\nMay 13, 2026"
+      "value": "2026-02-26",
+      "sourceUrl": "https://www.usefp.org/scholarships/tea.cfm",
+      "quote": "Deadline\nFebruary 26, 2026"
     }
   ],
   "sectionSources": {
     "cycles": [
-      "https://www.usefp.org/scholarships/flta.cfm"
+      "https://www.usefp.org/scholarships/tea.cfm"
     ]
   },
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' as the applicant stage, but the program requires 16 years of formal education, which implies the applicant must already hold a bachelor's degree."
+        "field": "eligibility.minDegree",
+        "problem": "The page does not specify a minimum degree requirement."
+      },
+      {
+        "field": "eligibility.experienceYears",
+        "problem": "The page does not specify a minimum of 5 years of experience."
+      },
+      {
+        "field": "eligibility.other",
+        "problem": "The requirement to continue teaching for five years is not mentioned in the provided excerpt."
+      },
+      {
+        "field": "funding.otherBenefits",
+        "problem": "The excerpt mentions 'maintenance allowance' and 'small grants', but does not explicitly list 'professional development allowance' as a separate item."
       }
     ],
     "fixes": {
-      "applicantStages": [
-        "master"
+      "eligibility.minDegree": null,
+      "eligibility.experienceYears": null,
+      "eligibility.other": [
+        "Government school teachers",
+        "Teaching Sciences, Mathematics, or Computer Science in classes 8 to 10"
+      ],
+      "funding.otherBenefits": [
+        "Round trip travel",
+        "Academic fees",
+        "Housing",
+        "Meals",
+        "Accident and sickness coverage",
+        "Maintenance allowance"
       ]
     },
     "passedFields": [
       "fields",
-      "eligibility.minDegree",
       "eligibility.nationalities",
-      "eligibility.other",
       "funding.type",
-      "funding.otherBenefits",
       "cycles[0].dates.deadline",
       "cycles[0].label",
-      "applicantStages"
+      "eligibility.other",
+      "funding.otherBenefits"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:1",
@@ -56,7 +77,7 @@
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 4284,
-    "outputTokens": 1492
+    "inputTokens": 4375,
+    "outputTokens": 1026
   }
 }
