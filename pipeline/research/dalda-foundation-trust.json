@@ -1,0 +1,67 @@
+{
+  "programId": "dalda-foundation-trust",
+  "seedId": "dalda-foundation-scholarships",
+  "researchedAt": "2026-12-01T10:45:11.635Z",
+  "notes": "The Dalda Foundation Trust provides scholarships for students in Pakistan. The application process is annual, running from July 15th to October 30th. The website mentions a screening process and social media announcements, but does not provide a direct online application portal URL. I have sufficient information to draft the entry.",
+  "sources": [
+    {
+      "url": "https://daldafoundation.pk/",
+      "title": null,
+      "parentUrl": null,
+      "class": "official-provider"
+    }
+  ],
+  "support": [
+    {
+      "field": "cycles[0].dates.opens",
+      "value": "2025-07-15",
+      "sourceUrl": "https://daldafoundation.pk/",
+      "quote": "It is an annual process beginning from 15th July to 30th October."
+    },
+    {
+      "field": "cycles[0].dates.deadline",
+      "value": "2025-10-30",
+      "sourceUrl": "https://daldafoundation.pk/",
+      "quote": "It is an annual process beginning from 15th July to 30th October."
+    }
+  ],
+  "sectionSources": {
+    "cycles": [
+      "https://daldafoundation.pk/"
+    ]
+  },
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "fundedLevels",
+        "problem": "The draft lists 'matric', 'intermediate', and 'bachelor' as funded levels, but the provided source text does not explicitly confirm these specific levels are covered."
+      },
+      {
+        "field": "applicantStages",
+        "problem": "The draft lists 'matric' and 'intermediate' as applicant stages, but the source text does not specify the required applicant stages."
+      }
+    ],
+    "fixes": {
+      "fundedLevels": null,
+      "applicantStages": null
+    },
+    "passedFields": [
+      "eligibility.nationalities",
+      "eligibility.other",
+      "cycles[0].dates.opens",
+      "cycles[0].dates.deadline",
+      "cycles[0].label"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:2",
+    "warning": "same-provider-key"
+  },
+  "usage": {
+    "turns": 10,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 19038,
+    "outputTokens": 6293
+  }
+}
