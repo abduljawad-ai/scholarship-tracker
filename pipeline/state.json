@@ -244,10 +244,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 268
+        "2026-12-01": 273
       },
       "tokensByDay": {
-        "2026-12-01": 467125
+        "2026-12-01": 475954
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -295,10 +295,10 @@
         "gemini:2": {
           "callsByDay": {
             "2026-11-29": 1,
-            "2026-12-01": 45
+            "2026-12-01": 46
           },
           "tokensByDay": {
-            "2026-12-01": 74237
+            "2026-12-01": 76030
           },
           "cooldownUntil": "2026-12-01T07:59:59.620Z",
           "lastError": "lease failed",
@@ -307,10 +307,10 @@
         },
         "gemini:1": {
           "callsByDay": {
-            "2026-12-01": 55
+            "2026-12-01": 56
           },
           "tokensByDay": {
-            "2026-12-01": 96807
+            "2026-12-01": 98695
           },
           "cooldownUntil": "2026-12-01T07:59:59.421Z",
           "lastError": "lease failed",
@@ -320,10 +320,10 @@
         },
         "gemini:8": {
           "callsByDay": {
-            "2026-12-01": 168
+            "2026-12-01": 171
           },
           "tokensByDay": {
-            "2026-12-01": 296081
+            "2026-12-01": 301229
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -6187,35 +6187,35 @@
       "updatedAt": "2026-12-01T07:35:37.946Z"
     },
     "higher-education-commission-hec-pakistan": {
-      "seedId": "hec-post-doctoral-fellowship-programme",
+      "seedId": "hec-law-graduates-scholarship-program",
       "programId": "higher-education-commission-hec-pakistan",
       "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
         "applicantStages",
+        "fields",
         "eligibility.minDegree",
-        "eligibility.experienceYears",
         "eligibility.nationalities",
         "eligibility.other",
         "funding.type",
         "cycles[0].label",
-        "cycles[0].apply.url"
+        "cycles[0].status"
       ],
-      "attempts": 1,
-      "notes": "The HEC Postdoctoral Fellowship Program Phase-III is a government-funded program for Pakistani faculty and researchers. The official page provides eligibility and application requirements but currently lists no active call or specific deadline.",
+      "attempts": 2,
+      "notes": "The Law Graduates Scholarship Program for Balochistan for Study Abroad is a government-funded initiative by the HEC. The program is currently closed, and the page provides no active application cycle or deadline information.",
       "sources": [
-        "https://www.hec.gov.pk/english/scholarshipsgrants/postdoc/Pages/default.aspx"
+        "https://www.hec.gov.pk/english/scholarshipsgrants/LGSP/Pages/default.aspx"
       ],
       "sourceHashes": {
-        "https://www.hec.gov.pk/english/scholarshipsgrants/postdoc/Pages/default.aspx": "e50a29da50bc0518890adcc4c40bbb0abf251bed99871cc7c06d2a80e7cf2df3"
+        "https://www.hec.gov.pk/english/scholarshipsgrants/LGSP/Pages/default.aspx": "3ebc178102539b31c9305d7866abf8b240bdc50300d21040d7c70204a4c0a9f6"
       },
       "lastResearchedAt": "2026-12-01T09:00:34.141Z",
-      "turns": 2,
-      "fetches": 1,
+      "turns": 4,
+      "fetches": 2,
       "searches": 0,
-      "inputTokens": 3114,
-      "outputTokens": 1365,
+      "inputTokens": 5682,
+      "outputTokens": 2300,
       "lastError": null,
       "updatedAt": "2026-12-01T09:00:34.141Z"
     },
@@ -6251,29 +6251,6 @@
       "lastError": null,
       "updatedAt": "2026-12-01T07:35:37.946Z"
     },
-    "hec-law-graduates-scholarship-program": {
-      "seedId": "hec-law-graduates-scholarship-program",
-      "programId": null,
-      "status": "researching",
-      "verification": "failed",
-      "passedFields": [],
-      "attempts": 2,
-      "notes": "The Law Graduates Scholarship Program for Balochistan for Study Abroad is a government-funded initiative by the HEC. The program is currently closed, and the page provides no active application cycle or deadline information.",
-      "sources": [
-        "https://www.hec.gov.pk/english/scholarshipsgrants/LGSP/Pages/default.aspx"
-      ],
-      "sourceHashes": {
-        "https://www.hec.gov.pk/english/scholarshipsgrants/LGSP/Pages/default.aspx": "3ebc178102539b31c9305d7866abf8b240bdc50300d21040d7c70204a4c0a9f6"
-      },
-      "lastResearchedAt": null,
-      "turns": 2,
-      "fetches": 1,
-      "searches": 0,
-      "inputTokens": 2841,
-      "outputTokens": 1150,
-      "lastError": null,
-      "updatedAt": "2026-12-01T09:00:34.141Z"
-    },
     "hec-interim-placement-fresh-phds": {
       "seedId": "hec-interim-placement-fresh-phds",
       "programId": null,
@@ -6302,7 +6279,7 @@
     "provision-of-higher-education-opportunities-for-the-students": {
       "seedId": "hec-balochistan-fata-opportunities",
       "programId": "provision-of-higher-education-opportunities-for-the-students",
-      "status": "published",
+      "status": "researching",
       "verification": "passed",
       "passedFields": [
         "fundedLevels",
@@ -6313,7 +6290,7 @@
         "cycles[0].dates.deadline",
         "cycles[0].label"
       ],
-      "attempts": 1,
+      "attempts": 2,
       "notes": "Fetched the official HEC page for the Balochistan & Erstwhile FATA (Phase-III) scholarship. Identified the deadline as December 14, 2026. The program is for undergraduate studies.",
       "sources": [
         "https://www.hec.gov.pk/english/scholarshipsgrants/BF-III/Pages/default.aspx"
@@ -6328,7 +6305,7 @@
       "inputTokens": 2934,
       "outputTokens": 1174,
       "lastError": null,
-      "updatedAt": "2026-12-01T07:35:37.946Z"
+      "updatedAt": "2026-12-01T09:00:34.141Z"
     },
     "hec-gwadar-undergraduate-scholarships": {
       "seedId": "hec-gwadar-undergraduate-scholarships",

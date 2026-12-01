@@ -1,11 +1,11 @@
 {
   "programId": "higher-education-commission-hec-pakistan",
-  "seedId": "hec-post-doctoral-fellowship-programme",
+  "seedId": "hec-law-graduates-scholarship-program",
   "researchedAt": "2026-12-01T09:00:34.141Z",
-  "notes": "The HEC Postdoctoral Fellowship Program Phase-III is a government-funded program for Pakistani faculty and researchers. The official page provides eligibility and application requirements but currently lists no active call or specific deadline.",
+  "notes": "The Law Graduates Scholarship Program for Balochistan for Study Abroad is a government-funded initiative by the HEC. The program is currently closed, and the page provides no active application cycle or deadline information.",
   "sources": [
     {
-      "url": "https://www.hec.gov.pk/english/scholarshipsgrants/postdoc/Pages/default.aspx",
+      "url": "https://www.hec.gov.pk/english/scholarshipsgrants/LGSP/Pages/default.aspx",
       "title": null,
       "parentUrl": null,
       "class": "gov"
@@ -14,40 +14,40 @@
   "support": [],
   "sectionSources": {
     "cycles": [
-      "https://www.hec.gov.pk/english/scholarshipsgrants/postdoc/Pages/default.aspx"
+      "https://www.hec.gov.pk/english/scholarshipsgrants/LGSP/Pages/default.aspx"
     ]
   },
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].apply.url",
-        "problem": "The URL pdfp.hec.gov.pk is mentioned in the text and should be included in the apply object."
+        "field": "cycles[0].status",
+        "problem": "The provided excerpt does not confirm the status of Batch-IV is 'closed', it only mentions a provisional merit list exists."
       }
     ],
     "fixes": {
-      "cycles[0].apply.url": "https://pdfp.hec.gov.pk"
+      "cycles[0].status": null
     },
     "passedFields": [
       "fundedLevels",
       "applicantStages",
+      "fields",
       "eligibility.minDegree",
-      "eligibility.experienceYears",
       "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
       "cycles[0].label",
-      "cycles[0].apply.url"
+      "cycles[0].status"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key"
   },
   "usage": {
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 3114,
-    "outputTokens": 1365
+    "inputTokens": 2841,
+    "outputTokens": 1150
   }
 }
