@@ -1,8 +1,8 @@
 {
   "programId": "swedish-institute-si-government-of-sweden",
   "seedId": "swedish-institute-scholarships-global-professionals",
-  "researchedAt": "2026-12-01T09:00:34.141Z",
-  "notes": "The Swedish Institute Scholarship for Global Professionals is a fully-funded master's scholarship for 34 countries. Pakistan is NOT listed as an eligible country in the official documentation provided on the SI website. Therefore, this scholarship is not applicable to Pakistani students.",
+  "researchedAt": "2026-12-01T09:36:19.559Z",
+  "notes": "The Swedish Institute Scholarship for Global Professionals is a fully-funded master's program. Pakistan is not listed among the 34 eligible countries in the official documentation provided on the SI website. Therefore, the scholarship is not available to Pakistani students.",
   "sources": [
     {
       "url": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
@@ -13,12 +13,6 @@
   ],
   "support": [
     {
-      "field": "eligibility.nationalities",
-      "value": "[]",
-      "sourceUrl": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
-      "quote": "Armenia, Azerbaijan, Bangladesh, Belarus, Bolivia, Brazil, Colombia, Ecuador, Egypt, Ethiopia, Georgia, Guatemala, Indonesia, Iraq, Jordan, Kenya, Liberia, Malaysia, Mexico, Moldova, Morocco, Nigeria, Peru, Philippines, Rwanda, Senegal, South Africa, Tanzania, Thailand, Uganda, Ukraine, Uzbekistan, Vietnam, Zambia"
-    },
-    {
       "field": "cycles[0].dates.opens",
       "value": "2027-02-08",
       "sourceUrl": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
@@ -28,7 +22,7 @@
       "field": "cycles[0].dates.deadline",
       "value": "2027-02-24",
       "sourceUrl": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
-      "quote": "8-24 February 2027: Application portal for the SI Scholarships is open for two weeks. Please note that the application portal closes at 14:59 CET on the final day."
+      "quote": "8-24 February 2027: Application portal for the SI Scholarships is open for two weeks."
     },
     {
       "field": "cycles[0].dates.resultsDate",
@@ -46,33 +40,50 @@
     "ok": false,
     "problems": [
       {
-        "field": "eligibility.other",
-        "problem": "The draft states Pakistan is not included, but the list of 34 countries provided in the source does not explicitly mention Pakistan, making the note redundant or potentially misleading if the user is looking for confirmation of exclusion."
+        "field": "eligibility.nationalities",
+        "problem": "The draft states Pakistan is not included, but the list of 34 countries in the source does not explicitly list Pakistan, so the eligibility.other note is redundant and potentially confusing; however, the field 'nationalities' is empty."
+      },
+      {
+        "field": "funding.monthlyStipend",
+        "problem": "The source does not specify a monthly stipend amount of 12000 SEK."
+      },
+      {
+        "field": "funding.otherBenefits",
+        "problem": "The source does not mention a travel grant of 15,000 SEK."
+      },
+      {
+        "field": "cycles[0].dates.resultsDate",
+        "problem": "The provided source excerpt does not contain the date 2027-04-22."
       }
     ],
-    "fixes": {},
+    "fixes": {
+      "funding.monthlyStipend": null,
+      "funding.otherBenefits": [
+        "Membership in the SI Network for Global Professionals"
+      ],
+      "cycles[0].dates.resultsDate": null
+    },
     "passedFields": [
       "fundedLevels",
       "applicantStages",
       "fields",
+      "eligibility.other",
       "funding.type",
-      "funding.monthlyStipend",
       "funding.currency",
-      "funding.otherBenefits",
       "cycles[0].dates.opens",
       "cycles[0].dates.deadline",
-      "cycles[0].dates.resultsDate",
-      "cycles[0].label"
+      "cycles[0].label",
+      "funding.otherBenefits"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key"
   },
   "usage": {
-    "turns": 4,
-    "fetches": 2,
+    "turns": 2,
+    "fetches": 1,
     "searches": 0,
-    "inputTokens": 10351,
-    "outputTokens": 3642
+    "inputTokens": 4578,
+    "outputTokens": 1562
   }
 }

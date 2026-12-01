@@ -119,10 +119,10 @@
       "callsByDay": {
         "2026-11-28": 9,
         "2026-11-29": 91,
-        "2026-12-01": 615
+        "2026-12-01": 616
       },
       "tokensByDay": {
-        "2026-12-01": 1248686
+        "2026-12-01": 1250804
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -161,10 +161,10 @@
           "callsByDay": {
             "2026-11-28": 2,
             "2026-11-29": 13,
-            "2026-12-01": 84
+            "2026-12-01": 85
           },
           "tokensByDay": {
-            "2026-12-01": 169167
+            "2026-12-01": 171285
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -244,10 +244,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 704
+        "2026-12-01": 707
       },
       "tokensByDay": {
-        "2026-12-01": 1253148
+        "2026-12-01": 1261737
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -295,10 +295,10 @@
         "gemini:2": {
           "callsByDay": {
             "2026-11-29": 1,
-            "2026-12-01": 217
+            "2026-12-01": 220
           },
           "tokensByDay": {
-            "2026-12-01": 390051
+            "2026-12-01": 398640
           },
           "cooldownUntil": "2026-12-01T07:59:59.620Z",
           "lastError": "lease failed",
@@ -13476,17 +13476,17 @@
       "verification": null,
       "passedFields": [],
       "attempts": 3,
-      "notes": "No details were found on the PEEF scholarships page; the draft contains only placeholder information with an upcoming cycle.",
+      "notes": "The Punjab Educational Endowment Fund (PEEF) scholarship page currently only displays placeholder text about an upcoming scholarship cycle and does not provide any specific information on eligibility criteria, funding amounts, application deadlines, or procedural details.",
       "sources": [
         "https://www.peef.org.pk/peef-scholarships"
       ],
       "sourceHashes": {},
       "lastResearchedAt": null,
-      "turns": 43,
+      "turns": 46,
       "fetches": 0,
       "searches": 1,
-      "inputTokens": 58190,
-      "outputTokens": 15680,
+      "inputTokens": 62019,
+      "outputTokens": 17774,
       "lastError": "budget",
       "updatedAt": "2026-12-01T09:36:19.559Z"
     },
@@ -14477,31 +14477,30 @@
         "fundedLevels",
         "applicantStages",
         "fields",
+        "eligibility.other",
         "funding.type",
-        "funding.monthlyStipend",
         "funding.currency",
-        "funding.otherBenefits",
         "cycles[0].dates.opens",
         "cycles[0].dates.deadline",
-        "cycles[0].dates.resultsDate",
-        "cycles[0].label"
+        "cycles[0].label",
+        "funding.otherBenefits"
       ],
-      "attempts": 2,
-      "notes": "The Swedish Institute Scholarship for Global Professionals is a fully-funded master's scholarship for 34 countries. Pakistan is NOT listed as an eligible country in the official documentation provided on the SI website. Therefore, this scholarship is not applicable to Pakistani students.",
+      "attempts": 3,
+      "notes": "The Swedish Institute Scholarship for Global Professionals is a fully-funded master's program. Pakistan is not listed among the 34 eligible countries in the official documentation provided on the SI website. Therefore, the scholarship is not available to Pakistani students.",
       "sources": [
         "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/"
       ],
       "sourceHashes": {
         "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/": "fd25fa5df7a336d6a5990c5c6f4e4bcd390dd7aa8633334b8128fce38a23c969"
       },
-      "lastResearchedAt": "2026-12-01T09:00:34.141Z",
-      "turns": 6,
-      "fetches": 4,
+      "lastResearchedAt": "2026-12-01T09:36:19.559Z",
+      "turns": 8,
+      "fetches": 5,
       "searches": 0,
-      "inputTokens": 14382,
-      "outputTokens": 4290,
+      "inputTokens": 18960,
+      "outputTokens": 5852,
       "lastError": null,
-      "updatedAt": "2026-12-01T09:00:34.141Z"
+      "updatedAt": "2026-12-01T09:36:19.559Z"
     },
     "tempus-public-foundation-ministry-of-foreign-affairs-and-tra": {
       "seedId": "stipendium-hungaricum-programme",
@@ -14579,7 +14578,7 @@
     "ministry-of-foreign-affairs-mae-romania": {
       "seedId": "romanian-government-scholarships",
       "programId": "ministry-of-foreign-affairs-mae-romania",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -14593,7 +14592,7 @@
         "cycles[0].label",
         "cycles[0].status"
       ],
-      "attempts": 2,
+      "attempts": 3,
       "notes": "The Ministry of Foreign Affairs (MAE) Romania scholarship for 2026-2027 is open to non-EU citizens, including Pakistanis. It covers Bachelor, Master, and PhD levels. Medicine, Dental Medicine, and Pharmacy are excluded. The deadline is 31 March 2026. Application is via the dedicated portal.",
       "sources": [
         "https://scholarships.studyinromania.gov.ro/",
@@ -14610,7 +14609,7 @@
       "inputTokens": 9088,
       "outputTokens": 2128,
       "lastError": null,
-      "updatedAt": "2026-12-01T09:00:34.141Z"
+      "updatedAt": "2026-12-01T09:36:19.559Z"
     },
     "aga-khan-development-network-akdn": {
       "seedId": "akf-international-scholarship-programme",
