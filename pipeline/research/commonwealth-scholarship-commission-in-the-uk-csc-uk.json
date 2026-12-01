@@ -1,19 +1,13 @@
 {
   "programId": "commonwealth-scholarship-commission-in-the-uk-csc-uk",
   "seedId": "commonwealth-phd-scholarships-uk",
-  "researchedAt": "2026-12-01T10:45:11.635Z",
-  "notes": "The Commonwealth Scholarship Commission (CSC) offers Master's and PhD scholarships for Pakistani students, managed in collaboration with the Higher Education Commission (HEC) of Pakistan. Applicants must apply through both the CSC and HEC portals. The 2027-28 cycle deadline is October 20, 2026.",
+  "researchedAt": "2026-12-01T17:27:35.781Z",
+  "notes": "The Commonwealth PhD Scholarship for least developed countries and vulnerable states is for full-time doctoral study in the UK. Pakistan is not currently listed as a least developed country or vulnerable state under the OECD DAC classification used for this specific scheme. The application cycle for 2027/28 is closed.",
   "sources": [
     {
       "url": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-phd-scholarships-for-least-developed-countries-and-vulnerable-states/",
       "title": null,
       "parentUrl": null,
-      "class": "gov"
-    },
-    {
-      "url": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/CW-Scholarship.aspx",
-      "title": null,
-      "parentUrl": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-phd-scholarships-for-least-developed-countries-and-vulnerable-states/",
       "class": "gov"
     }
   ],
@@ -21,31 +15,25 @@
     {
       "field": "cycles[0].dates.deadline",
       "value": "2026-10-20",
-      "sourceUrl": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/CW-Scholarship.aspx",
-      "quote": "Closing date for CSC applications: Tuesday, 20 October 2026 at 16:00 BST"
-    },
-    {
-      "field": "cycles[0].dates.opens",
-      "value": "2026-09-08",
-      "sourceUrl": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/CW-Scholarship.aspx",
-      "quote": "the scholarship portal will be active on 8 September 2026"
+      "sourceUrl": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-phd-scholarships-for-least-developed-countries-and-vulnerable-states/",
+      "quote": "The closing date for applications was 16:00 BST on Tuesday 20 October."
     },
     {
       "field": "cycles[0].dates.resultsDate",
       "value": "2027-07-01",
-      "sourceUrl": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/CW-Scholarship.aspx",
-      "quote": "Expected announcement of results: July 2027"
+      "sourceUrl": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-phd-scholarships-for-least-developed-countries-and-vulnerable-states/",
+      "quote": "Applicants can expect to hear the outcome of their applications by July 2027."
     },
     {
       "field": "cycles[0].dates.studyStart",
       "value": "2027-09-01",
-      "sourceUrl": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/CW-Scholarship.aspx",
-      "quote": "Expected commencement of studies in the UK: September/October 2027"
+      "sourceUrl": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-phd-scholarships-for-least-developed-countries-and-vulnerable-states/",
+      "quote": "Please note that this opportunity is for study in the UK beginning in September/October 2027."
     }
   ],
   "sectionSources": {
     "cycles": [
-      "https://www.hec.gov.pk/english/HECAnnouncements/Pages/CW-Scholarship.aspx"
+      "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-phd-scholarships-for-least-developed-countries-and-vulnerable-states/"
     ]
   },
   "verifier": {
@@ -53,51 +41,37 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'master' as an applicant stage for a PhD scholarship, but the source requires a 17/18 year degree (Masters/MS/MPhil) to apply for PhD, and a 16-year degree (Bachelors) to apply for Masters. The applicant stage should be the degree held, not the degree sought."
+        "problem": "The draft lists 'master' as the applicant stage for a PhD scholarship, but the source indicates the scholarship is for 'high-quality graduates' (typically bachelor's degree holders) to undertake doctoral study."
       },
       {
-        "field": "eligibility.minDegree",
-        "problem": "The draft sets minDegree to null, but the source specifies a 16-year Bachelors degree for Masters and 17/18-year Masters/MS/MPhil for PhD."
-      },
-      {
-        "field": "eligibility.minMarks",
-        "problem": "The draft sets minMarks to null, but the source requires a 'First division' in the terminal degree."
-      },
-      {
-        "field": "eligibility.other",
-        "problem": "The draft includes 'Must provide HAT test score (minimum 60/100)' in 'other', but this should be reflected in a structured field if possible, or kept as is if no specific field exists. However, the draft is missing the requirement for the terminal degree division."
+        "field": "cycles[0].dates.resultsDate",
+        "problem": "The source states applicants can expect to hear by July 2027, but does not specify a day. The draft invented '01'."
       }
     ],
     "fixes": {
       "applicantStages": [
-        "bachelor",
-        "master"
+        "bachelor"
       ],
-      "eligibility.minDegree": "16 years of education",
-      "eligibility.minMarks": "First division"
+      "cycles[0].dates.resultsDate": null
     },
     "passedFields": [
       "fundedLevels",
-      "fields",
-      "eligibility.nationalities",
+      "eligibility.other",
       "funding.type",
-      "cycles[0].dates.opens",
       "cycles[0].dates.deadline",
-      "cycles[0].dates.resultsDate",
       "cycles[0].dates.studyStart",
       "cycles[0].label",
-      "applicantStages",
-      "eligibility.minMarks"
+      "applicantStages"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key"
   },
   "usage": {
-    "turns": 4,
+    "turns": 2,
     "fetches": 1,
-    "searches": 2,
-    "inputTokens": 8879,
-    "outputTokens": 1553
+    "searches": 0,
+    "inputTokens": 4497,
+    "outputTokens": 1320
   }
 }
