@@ -119,10 +119,10 @@
       "callsByDay": {
         "2026-11-28": 9,
         "2026-11-29": 91,
-        "2026-12-01": 269
+        "2026-12-01": 270
       },
       "tokensByDay": {
-        "2026-12-01": 461375
+        "2026-12-01": 462883
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -161,10 +161,10 @@
           "callsByDay": {
             "2026-11-28": 2,
             "2026-11-29": 13,
-            "2026-12-01": 34
+            "2026-12-01": 35
           },
           "tokensByDay": {
-            "2026-12-01": 58393
+            "2026-12-01": 59901
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -244,10 +244,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 407
+        "2026-12-01": 412
       },
       "tokensByDay": {
-        "2026-12-01": 716024
+        "2026-12-01": 724738
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -295,7 +295,7 @@
         "gemini:2": {
           "callsByDay": {
             "2026-11-29": 1,
-            "2026-12-01": 99
+            "2026-12-01": 100
           },
           "tokensByDay": {
             "2026-12-01": 167855
@@ -307,10 +307,10 @@
         },
         "gemini:1": {
           "callsByDay": {
-            "2026-12-01": 95
+            "2026-12-01": 97
           },
           "tokensByDay": {
-            "2026-12-01": 174559
+            "2026-12-01": 179922
           },
           "cooldownUntil": "2026-12-01T07:59:59.421Z",
           "lastError": "lease failed",
@@ -320,10 +320,10 @@
         },
         "gemini:8": {
           "callsByDay": {
-            "2026-12-01": 213
+            "2026-12-01": 215
           },
           "tokensByDay": {
-            "2026-12-01": 373610
+            "2026-12-01": 376961
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -8328,34 +8328,13 @@
       "lastError": null,
       "updatedAt": "2026-12-01T09:00:34.141Z"
     },
-    "rhodes-scholarship-for-pakistan": {
-      "seedId": "rhodes-scholarship-for-pakistan",
+    "knight-hennessy-scholars-stanford": {
+      "seedId": "knight-hennessy-scholars-stanford",
       "programId": null,
       "status": "researching",
       "verification": null,
       "passedFields": [],
       "attempts": 2,
-      "notes": null,
-      "sources": [
-        "https://www.rhodeshouse.ox.ac.uk/scholarships/applications/pakistan/"
-      ],
-      "sourceHashes": {},
-      "lastResearchedAt": null,
-      "turns": 0,
-      "fetches": 0,
-      "searches": 0,
-      "inputTokens": 0,
-      "outputTokens": 0,
-      "lastError": null,
-      "updatedAt": "2026-12-01T09:00:34.141Z"
-    },
-    "knight-hennessy-scholars-stanford": {
-      "seedId": "knight-hennessy-scholars-stanford",
-      "programId": null,
-      "status": "paused",
-      "verification": null,
-      "passedFields": [],
-      "attempts": 1,
       "notes": null,
       "sources": [
         "https://knight-hennessy.stanford.edu/"
@@ -8367,8 +8346,8 @@
       "searches": 0,
       "inputTokens": 0,
       "outputTokens": 0,
-      "lastError": "no-capacity",
-      "updatedAt": "2026-12-01T07:35:37.946Z"
+      "lastError": null,
+      "updatedAt": "2026-12-01T09:00:34.141Z"
     },
     "akf-international-scholarship-programme": {
       "seedId": "akf-international-scholarship-programme",
@@ -9267,6 +9246,40 @@
       "searches": 2,
       "inputTokens": 20899,
       "outputTokens": 3976,
+      "lastError": null,
+      "updatedAt": "2026-12-01T09:00:34.141Z"
+    },
+    "the-rhodes-trust-university-of-oxford": {
+      "seedId": "rhodes-scholarship-for-pakistan",
+      "programId": "the-rhodes-trust-university-of-oxford",
+      "status": "published",
+      "verification": "passed",
+      "passedFields": [
+        "fundedLevels",
+        "applicantStages",
+        "fields",
+        "eligibility.nationalities",
+        "eligibility.other",
+        "funding.type",
+        "funding.otherBenefits",
+        "cycles[0].dates.opens",
+        "cycles[0].dates.deadline",
+        "cycles[0].label"
+      ],
+      "attempts": 2,
+      "notes": "The Rhodes Scholarship for Pakistan is a fully-funded postgraduate program at the University of Oxford. The official page provides the 2026 cycle dates and contact information for the National Secretary.",
+      "sources": [
+        "https://www.rhodeshouse.ox.ac.uk/scholarships/applications/pakistan/"
+      ],
+      "sourceHashes": {
+        "https://www.rhodeshouse.ox.ac.uk/scholarships/applications/pakistan/": "84b1953ae0c94902605953607304af2c428bc843d168286d3c037b0443720eba"
+      },
+      "lastResearchedAt": "2026-12-01T09:00:34.141Z",
+      "turns": 2,
+      "fetches": 1,
+      "searches": 0,
+      "inputTokens": 3895,
+      "outputTokens": 1597,
       "lastError": null,
       "updatedAt": "2026-12-01T09:00:34.141Z"
     }
