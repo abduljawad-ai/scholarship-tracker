@@ -6,6 +6,7 @@ import path from "node:path"
 import { deriveCycleStatus } from "../../src/lib/cycle-status"
 import { parseProgram, type Cycle, type Program, type ProgramSource } from "../../src/lib/schema"
 import type { ExtractedCycle, Extraction, SourceConfig } from "./types"
+import type { PipelineConfig } from "./types"
 
 export interface MergeOptions {
   today: string
@@ -243,6 +244,180 @@ export function createProgramFromExtraction(input: NewProgramInput): Program {
     firstSeen: input.now.toISOString(),
     lastUpdated: input.now.toISOString(),
   }
+}
+
+import type { ProgramDraft, SourceNote } from "./agent/types"
+
+export interface PublishDraftInput {
+  seed: import("./agent/types").ResearchSeed
+  draft: ProgramDraft
+  passedFields: string[]
+  sources: SourceNote[]
+  existing: Program | null
+  config: PipelineConfig
+  today: string
+  now: Date
+}
+
+/**
+ * Turn a verified draft into a Program. Existing cycles keep their identity;
+ * new cycles are appended. Only passed fields survive — everything else stays
+ * null/empty, never guessed.
+ */
+export function publishDraft(input: PublishDraftInput): Program {
+  const { draft, existing, today, now } = input
+  const sourceUrls = draft.sources.map((source) => source.url)
+  const passed = new Set(input.passedFields)
+
+  const cycles: Cycle[] = draft.cycles.map((cycle, index) => {
+    const keepDate = (field: "opens" | "deadline" | "resultsDate" | "studyStart") =>
+      passed.has(`cycles[${index}].dates.${field}`) ? cycle.dates[field] : null
+    const keepApply = passed.has(`cycles[${index}].apply.url`)
+    const dates = {
+      opens: keepDate("opens"),
+      deadline: keepDate("deadline"),
+      resultsDate: keepDate("resultsDate"),
+      studyStart: keepDate("studyStart"),
+    }
+    const cycleId = cycleIdFromLabel(cycle.label, dates.deadline ?? dates.opens)
+    return {
+      cycleId,
+      label: cycle.label ?? (cycleId === "current" ? "Current cycle" : `${cycleId} application cycle`),
+      dates,
+      status: statusFor(dates, today, cycle.status ?? "upcoming"),
+      apply: {
+        url: keepApply ? cycle.apply.url : null,
+        portalName: keepApply ? cycle.apply.portalName : null,
+        fee: keepApply ? cycle.apply.fee : null,
+      },
+    }
+  })
+
+  if (cycles.length === 0) {
+    throw new Error("Cannot publish a program without at least one cycle")
+  }
+
+  const base: Program = existing ?? {
+    programId: input.seed.programId ?? slugFor(input.seed.title),
+    title: draft.title,
+    provider: draft.provider,
+    providerType: draft.providerType,
+    country: draft.country || "Not confirmed",
+    officialUrl: input.seed.officialUrl,
+    fundedLevels: [],
+    applicantStages: [],
+    fields: [],
+    eligibility: {
+      nationalities: [],
+      ageMax: null,
+      minDegree: null,
+      minMarks: null,
+      englishTest: null,
+      experienceYears: null,
+      other: [],
+    },
+    funding: {
+      type: "unknown",
+      tuitionCovered: false,
+      monthlyStipend: null,
+      currency: null,
+      otherBenefits: [],
+    },
+    guide: { steps: [], documents: [], tips: [], timeline: [] },
+    details: undefined,
+    cycles: [],
+    sources: [],
+    firstSeen: now.toISOString(),
+    lastUpdated: now.toISOString(),
+  }
+
+  const mergedCycles = existing
+    ? mergeCycles(existing.cycles, cycles)
+    : dedupeCycles(cycles)
+
+  return {
+    ...base,
+    title: draft.title || base.title,
+    provider: draft.provider || base.provider,
+    providerType: draft.providerType || base.providerType,
+    country: draft.country || base.country,
+    fundedLevels: draft.fundedLevels.length > 0 ? (draft.fundedLevels as Program["fundedLevels"]) : base.fundedLevels,
+    applicantStages:
+      draft.applicantStages.length > 0
+        ? (draft.applicantStages as Program["applicantStages"])
+        : base.applicantStages,
+    fields: draft.fields.length > 0 ? draft.fields : base.fields,
+    eligibility: {
+      ...base.eligibility,
+      ...draft.eligibility,
+      minDegree: (draft.eligibility.minDegree as Program["eligibility"]["minDegree"]) ?? base.eligibility.minDegree,
+    },
+    funding: {
+      ...base.funding,
+      ...draft.funding,
+      type: draft.funding.type === "tuition-only" ? "tuition" : draft.funding.type,
+    },
+    guide: draft.guide ?? base.guide,
+    details: draft.details as Program["details"],
+    cycles: mergedCycles,
+    sources: refreshProgramSources(base.sources, sourceUrls, today),
+    lastUpdated: now.toISOString(),
+  }
+}
+
+function mergeCycles(existing: Cycle[], incoming: Cycle[]): Cycle[] {
+  const cycles = existing.map((cycle) => ({ ...cycle }))
+  for (const cycle of incoming) {
+    const index = cycles.findIndex((entry) => entry.cycleId === cycle.cycleId)
+    if (index >= 0) {
+      const current = cycles[index]!
+      const dates = { ...current.dates }
+      for (const field of ["opens", "deadline", "resultsDate", "studyStart"] as const) {
+        if (cycle.dates[field] !== null) dates[field] = cycle.dates[field]
+      }
+      const apply = { ...current.apply }
+      if (cycle.apply.url !== null) {
+        apply.url = cycle.apply.url
+        if (cycle.apply.portalName !== null) apply.portalName = cycle.apply.portalName
+        if (cycle.apply.fee !== null) apply.fee = cycle.apply.fee
+      }
+      cycles[index] = {
+        ...current,
+        label: cycle.label ?? current.label,
+        dates,
+        apply,
+        status: cycle.status ?? current.status,
+      }
+    } else {
+      cycles.push(cycle)
+    }
+  }
+  return cycles
+}
+
+function dedupeCycles(cycles: Cycle[]): Cycle[] {
+  const used = new Set<string>()
+  return cycles.map((cycle) => {
+    let cycleId = cycle.cycleId
+    let suffix = 2
+    while (used.has(cycleId)) {
+      cycleId = `${cycle.cycleId}-${suffix}`
+      suffix += 1
+    }
+    used.add(cycleId)
+    return { ...cycle, cycleId }
+  })
+}
+
+function slugFor(title: string): string {
+  return (
+    title
+      .toLowerCase()
+      .normalize("NFKD")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "")
+      .slice(0, 60) || "scholarship"
+  )
 }
 
 /** Validate, then write via temp file + rename so readers never see a partial file. */

@@ -19,6 +19,12 @@ export interface CliOptions {
   forceSearch: boolean
 }
 
+function positiveInt(raw: string | undefined, fallback: number): number {
+  if (raw === undefined) return fallback
+  const value = Number(raw)
+  return Number.isInteger(value) && value > 0 ? value : fallback
+}
+
 export function parseArgs(argv: string[]): CliOptions {
   const { values } = nodeParseArgs({
     args: argv,
@@ -70,6 +76,7 @@ export async function main(
   const result = await runPipeline({
     config,
     router,
+    scheduler,
     store,
     fetchImpl: fetch,
     now: new Date(),
@@ -79,6 +86,12 @@ export async function main(
     allowLive: options.live,
     discovery: options.discovery,
     forceSearch: options.forceSearch,
+    seedScope: "all",
+    maxSeeds: options.maxItems,
+    commit: !options.dryRun,
+    push: env.PIPELINE_PUSH === "1",
+    concurrency: positiveInt(env.PIPELINE_CONCURRENCY, 2),
+    runBudgetMs: positiveInt(env.PIPELINE_RUN_BUDGET_MS, 2_100_000),
   })
 
   const summary = renderSummary(result.report)

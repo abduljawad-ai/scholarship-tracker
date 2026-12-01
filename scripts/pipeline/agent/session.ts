@@ -2,6 +2,7 @@
 // and keeps it for every turn; on failure it releases, cools the key, and
 // leases the next one. It never publishes — it returns a draft and support.
 import { todayInPakistan } from "../../../src/lib/cycle-status"
+import { NoCapacityError } from "../scheduler"
 import type { AiRequest } from "../types"
 import type { KeyLease } from "../types"
 import { buildResearchRequest, parseAgentTurn } from "./prompt"
@@ -26,13 +27,16 @@ function emptyResult(deps: ResearchSessionDeps): ResearchResult {
     draft: null,
     support: [],
     sectionSources: {},
-    turns: deps.checkpoint?.turns ?? 0,
-    fetches: deps.checkpoint?.fetches ?? 0,
-    searches: deps.checkpoint?.searches ?? 0,
+    // A retry gets its own bounded budget; the report accumulates attempts.
+    turns: 0,
+    fetches: 0,
+    searches: 0,
     inputTokens: 0,
     outputTokens: 0,
     warnings: [],
     error: null,
+    provider: null,
+    keyLabel: null,
   }
 }
 
@@ -136,8 +140,14 @@ export async function runResearchSession(deps: ResearchSessionDeps): Promise<Res
           excludeKeys,
         })
       } catch (err) {
-        result.status = "failed"
-        result.error = err instanceof Error ? err.message : String(err)
+        if (err instanceof NoCapacityError) {
+          // Capacity may return later in the run: the orchestrator retries once.
+          result.status = "budget"
+          result.error = "no-capacity"
+        } else {
+          result.status = "failed"
+          result.error = err instanceof Error ? err.message : String(err)
+        }
         break
       }
 
@@ -153,6 +163,8 @@ export async function runResearchSession(deps: ResearchSessionDeps): Promise<Res
         continue
       }
 
+      result.provider = lease.providerId
+      result.keyLabel = lease.label
       result.turns += 1
       result.inputTokens += response.usage?.inputTokens ?? 0
       result.outputTokens += response.usage?.outputTokens ?? 0

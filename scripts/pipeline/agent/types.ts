@@ -140,6 +140,10 @@ export interface ResearchResult {
   outputTokens: number
   warnings: string[]
   error: string | null
+  /** The provider that served the last successful turn, for verifier routing. */
+  provider: ProviderId | null
+  /** The leased key label that served the last successful turn, for the report. */
+  keyLabel: string | null
 }
 
 export interface ResearchSessionDeps {

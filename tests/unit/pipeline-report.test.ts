@@ -53,6 +53,7 @@ function report(): RunReport {
       stopReason: 'round-cap',
       errors: ['https://example.org/sitemap.xml: HTTP 404'],
     },
+    sessions: [],
   }
 }
 

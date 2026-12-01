@@ -470,6 +470,18 @@ export interface RunReport {
   checked: number
   /** Known pages the queue did not reach because the run hit `maxItems`. */
   remaining: number
+  /** One entry per research session, in start order. */
+  sessions: Array<{
+    seedId: string
+    programId: string | null
+    status: "published" | "unchanged" | "failed" | "paused" | "skipped"
+    turns: number
+    fetches: number
+    searches: number
+    inputTokens: number
+    outputTokens: number
+    error: string | null
+  }>
   sources: Record<string, { fetched: number; published: number; failed: number }>
   providers: Record<
     string,
@@ -497,4 +509,6 @@ export interface RunSummary {
   leads: number
   promoted: number
   checked: number
+  skipped: string[]
+  sessions: RunReport["sessions"]
 }
