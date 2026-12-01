@@ -5,6 +5,7 @@ import { todayInPakistan } from "../../src/lib/cycle-status"
 import { loadConfig } from "./config"
 import { classifyFailure } from "./failure"
 import type { FetchLike } from "./http"
+import { defaultLimits, LIMIT_ENV_PREFIX } from "./limits"
 import { createProvider } from "./providers"
 import {
   applyKeyFailure,
@@ -19,6 +20,7 @@ import type { AiRequest, PipelineConfig, ProviderId } from "./types"
 export type KeysCommand =
   | { command: "status"; json: boolean }
   | { command: "check"; live: boolean; json: boolean }
+  | { command: "limits"; json: boolean }
   | { command: "reset"; label: string }
 
 export function parseKeysArgs(argv: string[]): KeysCommand {
@@ -30,6 +32,14 @@ export function parseKeysArgs(argv: string[]): KeysCommand {
       else throw new Error(`Unknown option for status: ${arg}`)
     }
     return { command: "status", json }
+  }
+  if (command === "limits") {
+    let json = false
+    for (const arg of rest) {
+      if (arg === "--json") json = true
+      else throw new Error(`Unknown option for limits: ${arg}`)
+    }
+    return { command: "limits", json }
   }
   if (command === "check") {
     let live = false
@@ -67,6 +77,84 @@ export interface KeysCliDeps {
   fetchImpl?: FetchLike
   write?: (line: string) => void
   now?: () => Date
+}
+
+export interface LimitsRow {
+  provider: ProviderId
+  model: string | null
+  rpm: number
+  rpd: number
+  tpm: number
+  tpd: number
+  scope: string
+  /** "env" when any of the four vendor variables overrides the default. */
+  source: "env" | "default"
+  overrides: string[]
+}
+
+/**
+ * The effective table the scheduler will lease against. Every configured
+ * provider appears, plus the unconfigured ones so a missing key is visible.
+ */
+export function buildLimitsRows(
+  config: PipelineConfig,
+  env: Record<string, string | undefined>,
+): LimitsRow[] {
+  const rows: LimitsRow[] = []
+  const providers = Object.keys(LIMIT_ENV_PREFIX) as ProviderId[]
+  for (const provider of providers) {
+    const entry = config.limits?.[provider] ?? defaultLimits(provider, "")
+    const prefix = LIMIT_ENV_PREFIX[provider]
+    const overrides = ["RPM", "RPD", "TPM", "TPD"]
+      .map((suffix) => `${prefix}_${suffix}`)
+      .filter((name) => env[name] !== undefined)
+    rows.push({
+      provider,
+      model: config.providers[provider]?.model ?? null,
+      rpm: entry.limits.rpm,
+      rpd: entry.limits.rpd,
+      tpm: entry.limits.tpm,
+      tpd: entry.limits.tpd,
+      scope: entry.scope,
+      source: overrides.length > 0 ? "env" : "default",
+      overrides,
+    })
+  }
+  return rows
+}
+
+export function formatLimits(rows: LimitsRow[]): string {
+  const header = [
+    "PROVIDER".padEnd(10),
+    "MODEL".padEnd(20),
+    "RPM".padStart(5),
+    "RPD".padStart(6),
+    "TPM".padStart(9),
+    "TPD".padStart(10),
+    "SCOPE".padEnd(8),
+    "SOURCE",
+  ].join("  ")
+
+  const body = rows.map((row) =>
+    [
+      row.provider.padEnd(10),
+      (row.model ?? "(not configured)").padEnd(20),
+      String(row.rpm).padStart(5),
+      String(row.rpd).padStart(6),
+      String(row.tpm).padStart(9),
+      String(row.tpd).padStart(10),
+      row.scope.padEnd(8),
+      row.source === "env" ? `env (${row.overrides.join(", ")})` : "default",
+    ].join("  "),
+  )
+
+  return [
+    header,
+    ...body,
+    "",
+    "A 0 means that window is not enforced. The scheduler also honours retry-after,",
+    "which is the real limit when this table is wrong.",
+  ].join("\n")
 }
 
 export function formatKeyStatus(rows: KeyStatusRow[]): string {
@@ -186,6 +274,12 @@ export async function runKeysCli(
     const synced = syncKeyFingerprints(store.get(), config.providers)
     const rows = buildStatusRows(synced, config, todayInPakistan(now()))
     write(command.json ? JSON.stringify(rows, null, 2) : formatKeyStatus(rows))
+    return 0
+  }
+
+  if (command.command === "limits") {
+    const rows = buildLimitsRows(config, env)
+    write(command.json ? JSON.stringify(rows, null, 2) : formatLimits(rows))
     return 0
   }
 

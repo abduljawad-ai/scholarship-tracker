@@ -21,7 +21,7 @@ const SCOPE: Record<ProviderId, LimitEntry["scope"]> = {
   gemini: "project",
 }
 
-const ENV_KEY: Record<ProviderId, string> = {
+export const LIMIT_ENV_PREFIX: Record<ProviderId, string> = {
   groq: "GROQ",
   cloudflare: "CLOUDFLARE",
   openrouter: "OPENROUTER",
@@ -52,7 +52,7 @@ export function loadLimits(
   const out: Partial<Record<ProviderId, LimitEntry>> = {}
   for (const id of Object.keys(DEFAULT_LIMITS) as ProviderId[]) {
     const entry = defaultLimits(id, "")
-    const prefix = ENV_KEY[id]
+    const prefix = LIMIT_ENV_PREFIX[id]
     entry.limits = {
       rpm: envInt(env, `${prefix}_RPM`, entry.limits.rpm),
       rpd: envInt(env, `${prefix}_RPD`, entry.limits.rpd),

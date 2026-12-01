@@ -1,5 +1,11 @@
 import { expect, test, vi } from 'vitest'
-import { parseKeysArgs, runKeysCli } from '../../scripts/pipeline/keys'
+import {
+  buildLimitsRows,
+  formatLimits,
+  parseKeysArgs,
+  runKeysCli,
+} from '../../scripts/pipeline/keys'
+import { loadConfig } from '../../scripts/pipeline/config'
 import { createMemoryStore, emptyState, setKeyDisabled } from '../../scripts/pipeline/state'
 import type { FetchLike } from '../../scripts/pipeline/http'
 
@@ -94,13 +100,14 @@ test('reset clears a disabled key', async () => {
   expect(store.get().providers.gemini!.keys!['gemini:3']!.disabledAt ?? null).toBeNull()
 })
 
-test('parseKeysArgs reads the three commands', () => {
+test('parseKeysArgs reads the four commands', () => {
   expect(parseKeysArgs(['status', '--json'])).toEqual({ command: 'status', json: true })
   expect(parseKeysArgs(['check', '--live'])).toEqual({
     command: 'check',
     live: true,
     json: false,
   })
+  expect(parseKeysArgs(['limits'])).toEqual({ command: 'limits', json: false })
   expect(parseKeysArgs(['reset', 'gemini:3'])).toEqual({
     command: 'reset',
     label: 'gemini:3',
@@ -109,4 +116,32 @@ test('parseKeysArgs reads the three commands', () => {
 
 test('parseKeysArgs rejects an unknown flag', () => {
   expect(() => parseKeysArgs(['status', '--turbo'])).toThrow()
+  expect(() => parseKeysArgs(['limits', '--turbo'])).toThrow()
+})
+
+test('limits prints the effective table and marks env overrides', () => {
+  const env = {
+    GEMINI_API_KEY: 'gemini-secret',
+    GROQ_API_KEY: 'groq-secret',
+    GEMINI_RPM: '5',
+    GEMINI_RPD: '100',
+  }
+  const config = loadConfig(env, '/tmp/limits-root')
+  const rows = buildLimitsRows(config, env)
+
+  const gemini = rows.find((row) => row.provider === 'gemini')
+  expect(gemini).toMatchObject({
+    rpm: 5,
+    rpd: 100,
+    tpm: 250_000,
+    source: 'env',
+    overrides: ['GEMINI_RPM', 'GEMINI_RPD'],
+  })
+  expect(rows.find((row) => row.provider === 'groq')?.source).toBe('default')
+  expect(rows.find((row) => row.provider === 'openrouter')?.model).toBeNull()
+
+  const table = formatLimits(rows)
+  expect(table).toContain('GEMINI_RPM')
+  expect(table).toContain('(not configured)')
+  expect(table).toContain('A 0 means that window is not enforced')
 })
