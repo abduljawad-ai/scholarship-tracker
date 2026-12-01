@@ -119,10 +119,10 @@
       "callsByDay": {
         "2026-11-28": 9,
         "2026-11-29": 91,
-        "2026-12-01": 45
+        "2026-12-01": 46
       },
       "tokensByDay": {
-        "2026-12-01": 65239
+        "2026-12-01": 66943
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -244,13 +244,13 @@
         },
         "groq:9": {
           "callsByDay": {
-            "2026-12-01": 5
+            "2026-12-01": 6
           },
           "cooldownUntil": null,
           "lastError": null,
           "fingerprint": "6733730d99e06d1d",
           "tokensByDay": {
-            "2026-12-01": 9481
+            "2026-12-01": 11185
           }
         }
       }
@@ -258,10 +258,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 174
+        "2026-12-01": 178
       },
       "tokensByDay": {
-        "2026-12-01": 280819
+        "2026-12-01": 293311
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -309,10 +309,10 @@
         "gemini:2": {
           "callsByDay": {
             "2026-11-29": 1,
-            "2026-12-01": 52
+            "2026-12-01": 55
           },
           "tokensByDay": {
-            "2026-12-01": 77346
+            "2026-12-01": 87782
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -321,10 +321,10 @@
         },
         "gemini:1": {
           "callsByDay": {
-            "2026-12-01": 56
+            "2026-12-01": 57
           },
           "tokensByDay": {
-            "2026-12-01": 85698
+            "2026-12-01": 87754
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -15747,7 +15747,7 @@
     "commonwealth-scholarship-commission-in-the-uk-csc-uk": {
       "seedId": "commonwealth-phd-scholarships-uk",
       "programId": "commonwealth-scholarship-commission-in-the-uk-csc-uk",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -15762,7 +15762,7 @@
         "applicantStages",
         "eligibility.minMarks"
       ],
-      "attempts": 2,
+      "attempts": 3,
       "notes": "The Commonwealth Scholarship Commission (CSC) offers Master's and PhD scholarships for Pakistani students, managed in collaboration with the Higher Education Commission (HEC) of Pakistan. Applicants must apply through both the CSC and HEC portals. The 2027-28 cycle deadline is October 20, 2026.",
       "sources": [
         "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-phd-scholarships-for-least-developed-countries-and-vulnerable-states/",
@@ -15778,7 +15778,7 @@
       "inputTokens": 8879,
       "outputTokens": 1553,
       "lastError": null,
-      "updatedAt": "2026-12-01T10:45:11.635Z"
+      "updatedAt": "2026-12-01T17:27:35.781Z"
     },
     "commonwealth-shared-scholarships": {
       "seedId": "commonwealth-shared-scholarships-uk",
@@ -17529,19 +17529,34 @@
     "lums-national-outreach-programme": {
       "seedId": "lums-national-outreach-programme",
       "programId": "lums-national-outreach-programme",
-      "status": "researching",
-      "verification": null,
-      "passedFields": [],
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fundedLevels",
+        "fields",
+        "eligibility.minMarks",
+        "eligibility.nationalities",
+        "eligibility.other",
+        "funding.type",
+        "funding.otherBenefits",
+        "cycles[0].apply.url",
+        "cycles[0].label"
+      ],
       "attempts": 1,
-      "notes": null,
-      "sources": [],
-      "sourceHashes": {},
-      "lastResearchedAt": null,
-      "turns": 0,
-      "fetches": 0,
-      "searches": 0,
-      "inputTokens": 0,
-      "outputTokens": 0,
+      "notes": "LUMS NOP is a fellowship for undergraduate studies at LUMS. It covers tuition, hostel, meals, books, and living costs. Eligibility requires 80% marks in Matric/O-Levels and financial need. No application fee or entrance test for the Summer Coaching Session. Applications are submitted via the NOP portal. The specific current cycle deadline is not explicitly stated on the FAQ page, so it remains null.",
+      "sources": [
+        "https://nop.lums.edu.pk/",
+        "https://nop.lums.edu.pk/faqs-nop"
+      ],
+      "sourceHashes": {
+        "https://nop.lums.edu.pk/faqs-nop": "d2b213212463ef967f14aa33f38f16b7d053081bb6c625b12413687798e89006"
+      },
+      "lastResearchedAt": "2026-12-01T17:27:35.781Z",
+      "turns": 9,
+      "fetches": 1,
+      "searches": 1,
+      "inputTokens": 16485,
+      "outputTokens": 2931,
       "lastError": null,
       "updatedAt": "2026-12-01T17:27:35.781Z"
     },
