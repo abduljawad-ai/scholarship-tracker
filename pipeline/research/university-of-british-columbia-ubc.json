@@ -1,72 +1,69 @@
 {
   "programId": "university-of-british-columbia-ubc",
   "seedId": "ubc-international-scholars-program",
-  "researchedAt": "2026-12-01T09:00:34.141Z",
-  "notes": "The UBC International Scholars Program is confirmed for international students, including Pakistanis. The application portal is hosted on SurveyMonkey Apply. The deadline for the 2027 cycle is December 2, 2026. All necessary information for the draft has been gathered.",
+  "researchedAt": "2026-12-01T17:27:35.781Z",
+  "notes": "The UBC International Scholars Program is for international students with financial need and leadership qualities. The deadline for the 2027 cycle is December 2nd, 2026. The application is managed via SurveyMonkey Apply.",
   "sources": [
     {
       "url": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/",
       "title": null,
       "parentUrl": null,
       "class": "official-provider"
-    },
-    {
-      "url": "https://undergraduatescholarships.ubc.ca/prog/2027_international_scholars_program_application/",
-      "title": null,
-      "parentUrl": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/",
-      "class": "official-provider"
     }
   ],
   "support": [
     {
-      "field": "cycles[0].dates.opens",
-      "value": "2026-07-22",
-      "sourceUrl": "https://undergraduatescholarships.ubc.ca/prog/2027_international_scholars_program_application/",
-      "quote": "Opens Jul 22 2026 09:00 AM (PDT)"
-    },
-    {
       "field": "cycles[0].dates.deadline",
       "value": "2026-12-02",
-      "sourceUrl": "https://undergraduatescholarships.ubc.ca/prog/2027_international_scholars_program_application/",
-      "quote": "Deadline Dec 2 2026 12:00 PM (PST)"
-    },
-    {
-      "field": "cycles[0].apply.url",
-      "value": "https://undergraduatescholarships.ubc.ca/prog/2027_international_scholars_program_application/",
-      "sourceUrl": "https://undergraduatescholarships.ubc.ca/prog/2027_international_scholars_program_application/",
-      "quote": "2027 International Scholars Program Application"
+      "sourceUrl": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/",
+      "quote": "We have extended the deadline to apply, and you now have until December 2nd, 2026, at 12:00PM PCT (Pacific Time) to apply to UBC and submit your International Scholars Program application."
     }
   ],
   "sectionSources": {
     "cycles": [
-      "https://undergraduatescholarships.ubc.ca/prog/2027_international_scholars_program_application/"
+      "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/"
     ]
   },
   "verifier": {
-    "ok": true,
-    "problems": [],
-    "fixes": {},
+    "ok": false,
+    "problems": [
+      {
+        "field": "applicantStages",
+        "problem": "The draft lists 'intermediate' as the applicant stage for a bachelor's degree, but the source indicates applicants must be entering UBC directly from secondary school. 'Intermediate' is the correct mapping for secondary school students."
+      },
+      {
+        "field": "cycles[0].status",
+        "problem": "The status 'open' is an assumption; the source does not explicitly state the current status of the cycle."
+      },
+      {
+        "field": "cycles[0].apply.url",
+        "problem": "The URL is missing from the draft."
+      }
+    ],
+    "fixes": {
+      "cycles[0].status": null,
+      "cycles[0].apply.url": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/"
+    },
     "passedFields": [
       "fundedLevels",
-      "applicantStages",
+      "fields",
       "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
       "funding.otherBenefits",
-      "cycles[0].dates.opens",
       "cycles[0].dates.deadline",
-      "cycles[0].apply.url",
-      "cycles[0].label"
+      "cycles[0].label",
+      "cycles[0].apply.url"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key"
   },
   "usage": {
-    "turns": 7,
-    "fetches": 5,
+    "turns": 3,
+    "fetches": 1,
     "searches": 1,
-    "inputTokens": 15918,
-    "outputTokens": 3061
+    "inputTokens": 7960,
+    "outputTokens": 1753
   }
 }
