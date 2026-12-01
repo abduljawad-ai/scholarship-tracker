@@ -244,10 +244,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 990
+        "2026-12-01": 991
       },
       "tokensByDay": {
-        "2026-12-01": 1895322
+        "2026-12-01": 1897915
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -295,10 +295,10 @@
         "gemini:2": {
           "callsByDay": {
             "2026-11-29": 1,
-            "2026-12-01": 330
+            "2026-12-01": 331
           },
           "tokensByDay": {
-            "2026-12-01": 647046
+            "2026-12-01": 649639
           },
           "cooldownUntil": "2026-12-01T07:59:59.620Z",
           "lastError": "lease failed",
@@ -15908,15 +15908,17 @@
     "european-education-and-culture-executive-agency-eacea": {
       "seedId": "erasmus-mundus-catalogue",
       "programId": "european-education-and-culture-executive-agency-eacea",
-      "status": "verifying",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
         "applicantStages",
         "fields",
+        "eligibility.minDegree",
         "eligibility.nationalities",
         "eligibility.other",
         "funding.otherBenefits",
+        "cycles[0].dates.deadline",
         "cycles[0].label",
         "funding.type"
       ],
@@ -15930,7 +15932,7 @@
         "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en": "956c7961c71cd048441ffa58392e4d78da1fb3e6310321ea526b02bb418466b7",
         "https://www.intermaths.eu/home/news/applications-open-erasmus-mundus-emjm-intermaths-2025": "4be4d0e208fc3765fbb5a1ec0748fcdef8e56dd07b172d74aab81379ae96a44f"
       },
-      "lastResearchedAt": "2026-12-01T09:00:34.141Z",
+      "lastResearchedAt": "2026-12-01T10:45:11.635Z",
       "turns": 10,
       "fetches": 3,
       "searches": 4,
@@ -16546,7 +16548,7 @@
     "schwarzman-college-tsinghua-university": {
       "seedId": "schwarzman-scholars-program",
       "programId": "schwarzman-college-tsinghua-university",
-      "status": "paused",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -16555,7 +16557,7 @@
         "funding.type",
         "cycles[0].label"
       ],
-      "attempts": 4,
+      "attempts": 5,
       "notes": "I have accessed the official Schwarzman Scholars website. It is a fully-funded master's program at Tsinghua University in Beijing, open to international students including those from Pakistan. The program is a one-year Master of Global Affairs. I have sufficient information to draft the entry, though specific current cycle dates are not explicitly listed on the landing page, so they will remain null.",
       "sources": [
         "https://www.schwarzmanscholars.org/"
@@ -16571,8 +16573,8 @@
       "searches": 0,
       "inputTokens": 14055,
       "outputTokens": 4613,
-      "lastError": "no-capacity",
-      "updatedAt": "2026-12-01T10:31:41.547Z"
+      "lastError": null,
+      "updatedAt": "2026-12-01T10:45:11.635Z"
     },
     "international-cooperation-and-development-fund-taiwanicdf": {
       "seedId": "taiwan-icdf-higher-education-scholarship",
