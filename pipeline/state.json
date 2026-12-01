@@ -244,10 +244,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 321
+        "2026-12-01": 326
       },
       "tokensByDay": {
-        "2026-12-01": 574466
+        "2026-12-01": 584258
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -307,10 +307,10 @@
         },
         "gemini:1": {
           "callsByDay": {
-            "2026-12-01": 68
+            "2026-12-01": 71
           },
           "tokensByDay": {
-            "2026-12-01": 122621
+            "2026-12-01": 131053
           },
           "cooldownUntil": "2026-12-01T07:59:59.421Z",
           "lastError": "lease failed",
@@ -320,10 +320,10 @@
         },
         "gemini:8": {
           "callsByDay": {
-            "2026-12-01": 193
+            "2026-12-01": 195
           },
           "tokensByDay": {
-            "2026-12-01": 344426
+            "2026-12-01": 345786
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -7231,29 +7231,6 @@
       "lastError": null,
       "updatedAt": "2026-12-01T09:00:34.141Z"
     },
-    "punjab-honhaar-undergraduate-scholarship": {
-      "seedId": "punjab-honhaar-undergraduate-scholarship",
-      "programId": null,
-      "status": "paused",
-      "verification": null,
-      "passedFields": [],
-      "attempts": 1,
-      "notes": "Fetched main Honhaar scholarship page. It lists eligibility, disciplines, and states deadline: November 09, 2026. No direct apply URL captured; need to locate the application page.",
-      "sources": [
-        "https://honhaarscholarship.punjabhec.gov.pk/"
-      ],
-      "sourceHashes": {
-        "https://honhaarscholarship.punjabhec.gov.pk/": "027514fccbffb495c8019b9afe6b823646fc80c66f99c60d2a78d2d2a5fdd948"
-      },
-      "lastResearchedAt": null,
-      "turns": 2,
-      "fetches": 1,
-      "searches": 1,
-      "inputTokens": 3729,
-      "outputTokens": 596,
-      "lastError": "no-capacity",
-      "updatedAt": "2026-12-01T07:35:37.946Z"
-    },
     "lahore-university-of-management-sciences-lums": {
       "seedId": "lums-financial-aid-program",
       "programId": "lahore-university-of-management-sciences-lums",
@@ -8519,6 +8496,38 @@
       "searches": 1,
       "inputTokens": 13646,
       "outputTokens": 4956,
+      "lastError": null,
+      "updatedAt": "2026-12-01T09:00:34.141Z"
+    },
+    "punjab-higher-education-department-phec": {
+      "seedId": "punjab-honhaar-undergraduate-scholarship",
+      "programId": "punjab-higher-education-department-phec",
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fundedLevels",
+        "applicantStages",
+        "fields",
+        "eligibility.nationalities",
+        "eligibility.other",
+        "funding.type",
+        "cycles[0].label",
+        "cycles[0].dates.deadline"
+      ],
+      "attempts": 2,
+      "notes": "The Honhaar Scholarship Program is a merit-based initiative by the Punjab Higher Education Commission (PHEC) providing 100% tuition fee coverage for undergraduate students in 70 selected disciplines. It is open to students in Punjab with specific income and academic criteria. The deadline for Phase-IV is November 09, 2026.",
+      "sources": [
+        "https://honhaarscholarship.punjabhec.gov.pk/"
+      ],
+      "sourceHashes": {
+        "https://honhaarscholarship.punjabhec.gov.pk/": "0cf9a1dee66b1d4ae5455f0021dd4ec5c7dfb2c11ee1616e7f07e5fee385ca4a"
+      },
+      "lastResearchedAt": "2026-12-01T09:00:34.141Z",
+      "turns": 4,
+      "fetches": 2,
+      "searches": 1,
+      "inputTokens": 7637,
+      "outputTokens": 2675,
       "lastError": null,
       "updatedAt": "2026-12-01T09:00:34.141Z"
     }

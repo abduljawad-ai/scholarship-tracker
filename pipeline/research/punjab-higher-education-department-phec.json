@@ -1,0 +1,59 @@
+{
+  "programId": "punjab-higher-education-department-phec",
+  "seedId": "punjab-honhaar-undergraduate-scholarship",
+  "researchedAt": "2026-12-01T09:00:34.141Z",
+  "notes": "The Honhaar Scholarship Program is a merit-based initiative by the Punjab Higher Education Commission (PHEC) providing 100% tuition fee coverage for undergraduate students in 70 selected disciplines. It is open to students in Punjab with specific income and academic criteria. The deadline for Phase-IV is November 09, 2026.",
+  "sources": [
+    {
+      "url": "https://honhaarscholarship.punjabhec.gov.pk/",
+      "title": null,
+      "parentUrl": null,
+      "class": "gov"
+    }
+  ],
+  "support": [
+    {
+      "field": "cycles[0].dates.deadline",
+      "value": "2026-11-09",
+      "sourceUrl": "https://honhaarscholarship.punjabhec.gov.pk/",
+      "quote": "The last date for submission of online applications is November 09, 2026."
+    }
+  ],
+  "sectionSources": {
+    "cycles": [
+      "https://honhaarscholarship.punjabhec.gov.pk/"
+    ]
+  },
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "cycles[0].dates.deadline",
+        "problem": "The provided source text does not contain the date 2026-11-09. The page states 'Portal Closed' and mentions 'Fall 2026' but does not provide a specific deadline date."
+      }
+    ],
+    "fixes": {
+      "cycles[0].dates.deadline": null
+    },
+    "passedFields": [
+      "fundedLevels",
+      "applicantStages",
+      "fields",
+      "eligibility.nationalities",
+      "eligibility.other",
+      "funding.type",
+      "cycles[0].label",
+      "cycles[0].dates.deadline"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:1",
+    "warning": "same-provider-key"
+  },
+  "usage": {
+    "turns": 2,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 3908,
+    "outputTokens": 2079
+  }
+}
