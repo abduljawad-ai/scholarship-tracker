@@ -1,0 +1,57 @@
+{
+  "programId": "sindh-endowment-fund",
+  "seedId": "sindh-endowment",
+  "researchedAt": "2026-12-01T06:59:03.093Z",
+  "notes": "Accessed the official Sindh Endowment Fund Scholarship page. The page confirms the 2026 program deadline as 31st August 2026. Sufficient information gathered to draft the entry.",
+  "sources": [
+    {
+      "url": "https://seef.sindh.gov.pk/news/apply-online-seef-scholarship-program-2026",
+      "title": null,
+      "parentUrl": null,
+      "class": "gov"
+    }
+  ],
+  "support": [
+    {
+      "field": "cycles[0].dates.deadline",
+      "value": "2026-08-31",
+      "sourceUrl": "https://seef.sindh.gov.pk/news/apply-online-seef-scholarship-program-2026",
+      "quote": "The last date to apply for the Sindh Education Endowment Fund Scholarship is 31st August 2026."
+    },
+    {
+      "field": "cycles[0].apply.url",
+      "value": "https://seef.sindh.gov.pk/news/apply-online-seef-scholarship-program-2026",
+      "sourceUrl": "https://seef.sindh.gov.pk/news/apply-online-seef-scholarship-program-2026",
+      "quote": "Apply Online Seef Scholarship Program 2026"
+    }
+  ],
+  "sectionSources": {
+    "cycles": [
+      "https://seef.sindh.gov.pk/news/apply-online-seef-scholarship-program-2026"
+    ]
+  },
+  "verifier": {
+    "ok": true,
+    "problems": [],
+    "fixes": {},
+    "passedFields": [
+      "fundedLevels",
+      "applicantStages",
+      "eligibility.nationalities",
+      "eligibility.other",
+      "cycles[0].dates.deadline",
+      "cycles[0].apply.url",
+      "cycles[0].label"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:2",
+    "warning": "same-provider-key"
+  },
+  "usage": {
+    "turns": 2,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 3223,
+    "outputTokens": 1428
+  }
+}

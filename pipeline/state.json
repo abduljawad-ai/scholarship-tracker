@@ -201,7 +201,7 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 17
+        "2026-12-01": 20
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -234,14 +234,14 @@
         "gemini:2": {
           "callsByDay": {
             "2026-11-29": 1,
-            "2026-12-01": 3
+            "2026-12-01": 6
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
           "fingerprint": "0a8b332a259b8aa9",
           "lastFailureKind": "network",
           "tokensByDay": {
-            "2026-12-01": 4033
+            "2026-12-01": 10419
           }
         },
         "gemini:1": {
@@ -259,7 +259,7 @@
         }
       },
       "tokensByDay": {
-        "2026-12-01": 33168
+        "2026-12-01": 39554
       }
     }
   },
@@ -4062,6 +4062,37 @@
       "searches": 0,
       "inputTokens": 2776,
       "outputTokens": 1241,
+      "lastError": null,
+      "updatedAt": "2026-12-01T06:59:03.093Z"
+    },
+    "sindh-endowment-fund": {
+      "seedId": "sindh-endowment",
+      "programId": "sindh-endowment-fund",
+      "status": "published",
+      "verification": "passed",
+      "passedFields": [
+        "fundedLevels",
+        "applicantStages",
+        "eligibility.nationalities",
+        "eligibility.other",
+        "cycles[0].dates.deadline",
+        "cycles[0].apply.url",
+        "cycles[0].label"
+      ],
+      "attempts": 1,
+      "notes": "Accessed the official Sindh Endowment Fund Scholarship page. The page confirms the 2026 program deadline as 31st August 2026. Sufficient information gathered to draft the entry.",
+      "sources": [
+        "https://seef.sindh.gov.pk/news/apply-online-seef-scholarship-program-2026"
+      ],
+      "sourceHashes": {
+        "https://seef.sindh.gov.pk/news/apply-online-seef-scholarship-program-2026": "2e93615346185118f1abf1261f6c30723eeaa301ef1e285b9f7964ad766d9b25"
+      },
+      "lastResearchedAt": "2026-12-01T06:59:03.093Z",
+      "turns": 2,
+      "fetches": 1,
+      "searches": 0,
+      "inputTokens": 3223,
+      "outputTokens": 1428,
       "lastError": null,
       "updatedAt": "2026-12-01T06:59:03.093Z"
     }
