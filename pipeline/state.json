@@ -244,10 +244,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 786
+        "2026-12-01": 792
       },
       "tokensByDay": {
-        "2026-12-01": 1435209
+        "2026-12-01": 1446189
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -295,10 +295,10 @@
         "gemini:2": {
           "callsByDay": {
             "2026-11-29": 1,
-            "2026-12-01": 263
+            "2026-12-01": 265
           },
           "tokensByDay": {
-            "2026-12-01": 496439
+            "2026-12-01": 499716
           },
           "cooldownUntil": "2026-12-01T07:59:59.620Z",
           "lastError": "lease failed",
@@ -307,10 +307,10 @@
         },
         "gemini:1": {
           "callsByDay": {
-            "2026-12-01": 261
+            "2026-12-01": 263
           },
           "tokensByDay": {
-            "2026-12-01": 478387
+            "2026-12-01": 482568
           },
           "cooldownUntil": "2026-12-01T07:59:59.421Z",
           "lastError": "lease failed",
@@ -320,10 +320,10 @@
         },
         "gemini:8": {
           "callsByDay": {
-            "2026-12-01": 262
+            "2026-12-01": 264
           },
           "tokensByDay": {
-            "2026-12-01": 460383
+            "2026-12-01": 463905
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -14253,7 +14253,7 @@
     "saarc-higher-education-commission-hec-pakistan": {
       "seedId": "hec-saarc-chair-fellowship-scholarship",
       "programId": "saarc-higher-education-commission-hec-pakistan",
-      "status": "researching",
+      "status": "paused",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -14270,7 +14270,7 @@
         "cycles[0].apply.url"
       ],
       "attempts": 4,
-      "notes": "Extracted details for the SAARC scholarship at Bangladesh University of Professionals (BUP) for 2026-27. The scholarship offers an 80% tuition fee waiver for Pakistani students. Application is direct to the university.",
+      "notes": "The official HEC page for the SAARC scholarship is currently empty or contains no active information regarding a specific scholarship program, as the page content is blank/not found. I have sufficient information to conclude that no active scholarship details are available.",
       "sources": [
         "https://www.hec.gov.pk/english/HECAnnouncements/Pages/SAARC-Scholarship.aspx"
       ],
@@ -14278,12 +14278,12 @@
         "https://www.hec.gov.pk/english/HECAnnouncements/Pages/SAARC-Scholarship.aspx": "0ca6f529b9a9b76912d53b83987de310c2d71b33cbd7c706d5c8dbe23fc81780"
       },
       "lastResearchedAt": "2026-12-01T09:36:19.559Z",
-      "turns": 6,
-      "fetches": 3,
+      "turns": 7,
+      "fetches": 4,
       "searches": 0,
-      "inputTokens": 10588,
-      "outputTokens": 4272,
-      "lastError": null,
+      "inputTokens": 12029,
+      "outputTokens": 4750,
+      "lastError": "no-capacity",
       "updatedAt": "2026-12-01T10:31:41.547Z"
     },
     "higher-education-commission-hec-pakistan-campus-france": {
@@ -14403,22 +14403,18 @@
     "sindh-education-foundation-sef-government-of-sindh": {
       "seedId": "sindh-sef-ssesp",
       "programId": "sindh-education-foundation-sef-government-of-sindh",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
-        "fundedLevels",
         "fields",
         "eligibility.nationalities",
-        "eligibility.other",
         "funding.type",
-        "funding.otherBenefits",
         "cycles[0].label"
       ],
       "attempts": 5,
-      "notes": "The Sindh School Education Scholarship Program (SSESP) is a government initiative for students in Sindh. The PDF document (17120403364.pdf) provides details on eligibility (Grade 8 students), funding (fully funded for secondary education), and the selection process. No specific deadline is mentioned in the document, and the application portal is currently not active.",
+      "notes": "The official application portal for the Sindh School Education Scholarship Program (SSESP) is currently inaccessible (404/error). No active cycle or deadline information is available on the official website.",
       "sources": [
-        "https://sef.org.pk/ssesp/apply",
-        "https://sef.org.pk/public/files/17120403364.pdf"
+        "https://sef.org.pk/ssesp/apply"
       ],
       "sourceHashes": {
         "https://sef.org.pk/ssesp/apply": "16be4378975976dbeb73edb018940d71694f203d5bf36b8f1efed3703c7a3c0b",
@@ -14426,12 +14422,12 @@
         "https://sef.org.pk/scholarship": "6b595dd197cbff9ee204bb925bf4b590405c7d6199cdeb04abeef341d6bc5440",
         "https://sef.org.pk/public/files/17120403364.pdf": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070"
       },
-      "lastResearchedAt": "2026-12-01T09:36:19.559Z",
-      "turns": 18,
-      "fetches": 10,
+      "lastResearchedAt": "2026-12-01T10:31:41.547Z",
+      "turns": 20,
+      "fetches": 11,
       "searches": 5,
-      "inputTokens": 29512,
-      "outputTokens": 6572,
+      "inputTokens": 32458,
+      "outputTokens": 7699,
       "lastError": null,
       "updatedAt": "2026-12-01T10:31:41.547Z"
     },
@@ -14680,7 +14676,7 @@
     "commonwealth-shared-scholarships": {
       "seedId": "commonwealth-shared-scholarships-uk",
       "programId": "commonwealth-shared-scholarships",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -14693,7 +14689,7 @@
         "cycles[0].label",
         "cycles[0].apply.portalName"
       ],
-      "attempts": 3,
+      "attempts": 4,
       "notes": "Read the official Commonwealth Shared Scholarships page. Confirmed eligibility for Pakistan, master's level study, and that it is fully funded. The application deadline for the 2027/28 cycle is December 8, 2026.",
       "sources": [
         "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/"
@@ -14709,15 +14705,15 @@
       "inputTokens": 24130,
       "outputTokens": 5831,
       "lastError": null,
-      "updatedAt": "2026-12-01T09:36:19.559Z"
+      "updatedAt": "2026-12-01T10:31:41.547Z"
     },
     "france-excellence-eiffel-scholarship": {
       "seedId": "france-excellence-eiffel-scholarship",
       "programId": null,
-      "status": "failed",
+      "status": "paused",
       "verification": "failed",
       "passedFields": [],
-      "attempts": 3,
+      "attempts": 4,
       "notes": "The France Excellence Eiffel Scholarship is a government-funded program for international students at Master's and PhD levels. It is open to Pakistani students. Applications are submitted by French higher education institutions, not directly by students. The 2027 campaign is currently open, with a deadline of January 6, 2027.",
       "sources": [
         "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program"
@@ -14731,8 +14727,8 @@
       "searches": 5,
       "inputTokens": 30671,
       "outputTokens": 5666,
-      "lastError": "no passed fields",
-      "updatedAt": "2026-12-01T09:36:19.559Z"
+      "lastError": "no-capacity",
+      "updatedAt": "2026-12-01T10:31:41.547Z"
     },
     "gates-cambridge-scholarship": {
       "seedId": "gates-cambridge-scholarship",
@@ -14740,7 +14736,7 @@
       "status": "paused",
       "verification": null,
       "passedFields": [],
-      "attempts": 3,
+      "attempts": 4,
       "notes": "Fetched How to Apply page; it describes combined application via University Graduate Application Portal but does not list eligibility specifics for Pakistani nationals nor deadline dates. Need to fetch the Timeline page to capture selection round deadlines and the official application portal URL (University Graduate Application Portal).",
       "sources": [
         "https://www.gatescambridge.org/"
@@ -14758,7 +14754,7 @@
       "inputTokens": 43814,
       "outputTokens": 10114,
       "lastError": "no-capacity",
-      "updatedAt": "2026-12-01T09:36:19.559Z"
+      "updatedAt": "2026-12-01T10:31:41.547Z"
     },
     "knight-hennessy-scholars-stanford": {
       "seedId": "knight-hennessy-scholars-stanford",
@@ -14766,7 +14762,7 @@
       "status": "paused",
       "verification": null,
       "passedFields": [],
-      "attempts": 3,
+      "attempts": 4,
       "notes": "Identified Knight‑Hennessy Scholars (KHS) as a Stanford scholarship open to Pakistani students for graduate study. Need official application deadline and application URL, likely on the news article announcing the 2026 cohort application. No deadline or apply URL extracted yet.",
       "sources": [
         "https://knight-hennessy.stanford.edu/"
@@ -14779,15 +14775,15 @@
       "inputTokens": 41668,
       "outputTokens": 8702,
       "lastError": "no-capacity",
-      "updatedAt": "2026-12-01T09:36:19.559Z"
+      "updatedAt": "2026-12-01T10:31:41.547Z"
     },
     "isdb-scholarship-programmes": {
       "seedId": "isdb-scholarship-programmes",
       "programId": null,
-      "status": "paused",
+      "status": "researching",
       "verification": "failed",
       "passedFields": [],
-      "attempts": 3,
+      "attempts": 4,
       "notes": "The main scholarships page lists four programs, including the Merit Scholarship Program for High Technology (MSP) for IsDB Member Countries. No specific eligibility or deadline details for Pakistan are present there. A PDF booklet for the MSP (Booklet-MSP-PhD.pdf) is available on the IsDB site and likely contains the needed details such as eligibility for Pakistani students and application deadline.",
       "sources": [
         "https://www.isdb.org/scholarships"
@@ -14805,8 +14801,8 @@
       "searches": 10,
       "inputTokens": 43375,
       "outputTokens": 6084,
-      "lastError": "no-capacity",
-      "updatedAt": "2026-12-01T09:36:19.559Z"
+      "lastError": null,
+      "updatedAt": "2026-12-01T10:31:41.547Z"
     },
     "government-of-ireland-postgraduate-scholarship": {
       "seedId": "government-of-ireland-postgraduate-scholarship",
@@ -14814,7 +14810,7 @@
       "status": "paused",
       "verification": "failed",
       "passedFields": [],
-      "attempts": 3,
+      "attempts": 4,
       "notes": "Official page read. Contains scholarship details: up to €31,000/yr (stipend €22k, fee up to €5,750, research expenses €3,250). Key dates: call open 29 Aug 2024, applicant deadline 10 Oct 2024, results end Apr 2025, study start 1 Sep 2025. Call status: CURRENT CALL CLOSED. Need exact apply URL from the \"Apply here\" link.",
       "sources": [
         "https://research.ie/funding/goipg/"
@@ -14829,19 +14825,18 @@
       "inputTokens": 10321,
       "outputTokens": 3500,
       "lastError": "no-capacity",
-      "updatedAt": "2026-12-01T09:36:19.559Z"
+      "updatedAt": "2026-12-01T10:31:41.547Z"
     },
     "world-bank-jjwbgsp-scholarship": {
       "seedId": "world-bank-jjwbgsp-scholarship",
       "programId": null,
-      "status": "failed",
+      "status": "paused",
       "verification": "failed",
       "passedFields": [],
-      "attempts": 3,
+      "attempts": 4,
       "notes": "Fetched the 2027 Application Guidelines PDF for Window 1, which outlines eligibility criteria and the application deadline (February 26, 2027). The PDF states applicants must be nationals of World Bank member countries listed in Annex 1, but does not directly list Pakistan. Need to locate Annex 1 to confirm Pakistan's inclusion.",
       "sources": [
-        "https://www.worldbank.org/en/programs/scholarships",
-        "https://thedocs.worldbank.org/en/doc/fb18adc82a2cc6746503a520fe18a3f9-0050052026/original/2027-Application-Guidelines-for-DevelopingCountryNationals-W1.pdf"
+        "https://www.worldbank.org/en/programs/scholarships"
       ],
       "sourceHashes": {
         "https://www.worldbank.org/en/programs/scholarships": "6c07d0ffb4bf734e754a8dac35922e58a4e2d1edc62bc5c4af61d8aa9ddb1184",
@@ -14853,8 +14848,8 @@
       "searches": 2,
       "inputTokens": 37377,
       "outputTokens": 5363,
-      "lastError": "groq:3: 8071 tokens exceeds the 8000 TPM group limit",
-      "updatedAt": "2026-12-01T09:36:19.559Z"
+      "lastError": "no-capacity",
+      "updatedAt": "2026-12-01T10:31:41.547Z"
     },
     "banting-postdoctoral-fellowships-canada": {
       "seedId": "banting-postdoctoral-fellowships-canada",
@@ -14862,7 +14857,7 @@
       "status": "paused",
       "verification": "failed",
       "passedFields": [],
-      "attempts": 3,
+      "attempts": 4,
       "notes": "The Banting Postdoctoral Fellowship page indicates applications are closed and directs users to the Canada Postdoctoral Research Award (CPRA) program. Need to fetch the official CPRA page to obtain eligibility, deadline, and application details. Searches are exhausted, so will fetch a known result URL.",
       "sources": [
         "https://banting.fellowships-bourses.gc.ca/en/home-accueil.html"
@@ -14879,7 +14874,7 @@
       "inputTokens": 20766,
       "outputTokens": 4665,
       "lastError": "no-capacity",
-      "updatedAt": "2026-12-01T09:36:19.559Z"
+      "updatedAt": "2026-12-01T10:31:41.547Z"
     },
     "kaust-fellowship-saudi-arabia": {
       "seedId": "kaust-fellowship-saudi-arabia",
@@ -14887,7 +14882,7 @@
       "status": "paused",
       "verification": null,
       "passedFields": [],
-      "attempts": 3,
+      "attempts": 4,
       "notes": "Fetched KAUST Global Fellowship main page which outlines funding amounts and general description but lacks specific eligibility criteria for Pakistani nationals and application deadline. Identified PDF application guidelines likely containing detailed eligibility and deadline information.",
       "sources": [
         "https://www.kaust.edu.sa/en/study/fellowship"
@@ -14904,7 +14899,7 @@
       "inputTokens": 12938,
       "outputTokens": 1398,
       "lastError": "no-capacity",
-      "updatedAt": "2026-12-01T09:36:19.559Z"
+      "updatedAt": "2026-12-01T10:31:41.547Z"
     },
     "slovak-republic-national-scholarship": {
       "seedId": "slovak-republic-national-scholarship",
@@ -14912,7 +14907,7 @@
       "status": "paused",
       "verification": null,
       "passedFields": [],
-      "attempts": 3,
+      "attempts": 4,
       "notes": "No information was found on eligibility, funding, or application dates for the Slovak Republic scholarship; the draft contains placeholders and an upcoming cycle with unknown details.",
       "sources": [
         "https://www.stipendia.sk/en/"
@@ -14925,7 +14920,7 @@
       "inputTokens": 27657,
       "outputTokens": 8809,
       "lastError": "no-capacity",
-      "updatedAt": "2026-12-01T09:36:19.559Z"
+      "updatedAt": "2026-12-01T10:31:41.547Z"
     },
     "austrian-development-cooperation-scholarships": {
       "seedId": "austrian-development-cooperation-scholarships",
@@ -14933,7 +14928,7 @@
       "status": "paused",
       "verification": "failed",
       "passedFields": [],
-      "attempts": 3,
+      "attempts": 4,
       "notes": "The OeAD is Austria's Agency for Education and Internationalisation, a non‑profit limited liability company owned by the Republic of Austria. No specific scholarship details, eligibility criteria, or application dates were found on the provided page.",
       "sources": [
         "https://grants.at/en"
@@ -14948,7 +14943,7 @@
       "inputTokens": 14091,
       "outputTokens": 5283,
       "lastError": "no-capacity",
-      "updatedAt": "2026-12-01T09:36:19.559Z"
+      "updatedAt": "2026-12-01T10:31:41.547Z"
     },
     "poland-nawa-banach-scholarship": {
       "seedId": "poland-nawa-banach-scholarship",
@@ -14956,7 +14951,7 @@
       "status": "paused",
       "verification": null,
       "passedFields": [],
-      "attempts": 3,
+      "attempts": 4,
       "notes": "The Banach Scholarship Programme is a major NAWA initiative. I have identified the official program page and the PDF announcement for the 2026 call. I need to check the list of eligible countries within the official documentation to confirm if Pakistan is included.",
       "sources": [
         "https://nawa.gov.pl/en/students/foreign-students/the-banach-scholarship-programme"
@@ -14972,7 +14967,7 @@
       "inputTokens": 12327,
       "outputTokens": 677,
       "lastError": "no-capacity",
-      "updatedAt": "2026-12-01T09:36:19.559Z"
+      "updatedAt": "2026-12-01T10:31:41.547Z"
     },
     "nus-singapore-scholarships": {
       "seedId": "nus-singapore-scholarships",
@@ -14980,7 +14975,7 @@
       "status": "paused",
       "verification": null,
       "passedFields": [],
-      "attempts": 3,
+      "attempts": 4,
       "notes": "The research identified the NUS International Undergraduate Scholarship page but no eligibility criteria or deadline were extracted from the provided excerpts. The only concrete information available is the scholarship name and that it is offered by the National University of Singapore. No specific dates, eligibility details, or application URLs are present in the excerpts.",
       "sources": [
         "https://nus.edu.sg/oam/scholarships"
@@ -14998,7 +14993,7 @@
       "inputTokens": 21541,
       "outputTokens": 4547,
       "lastError": "no-capacity",
-      "updatedAt": "2026-12-01T09:36:19.559Z"
+      "updatedAt": "2026-12-01T10:31:41.547Z"
     },
     "utoronto-lester-b-pearson-scholarship": {
       "seedId": "utoronto-lester-b-pearson-scholarship",
@@ -15006,7 +15001,7 @@
       "status": "paused",
       "verification": "failed",
       "passedFields": [],
-      "attempts": 3,
+      "attempts": 4,
       "notes": "Fetched Pearson International Student Scholarships page. Extracted title, provider, country, funding details, eligibility (international students), and key dates: school nomination deadline Oct 9 2026, admission application deadline Oct 16 2026, scholarship application deadline Nov 6 2026, study start Sep 2027. Scholarship is fully funded covering tuition, books, fees, residence for 4 years.",
       "sources": [
         "https://future.utoronto.ca/pearson-scholarships"
@@ -15021,7 +15016,7 @@
       "inputTokens": 3951,
       "outputTokens": 1807,
       "lastError": "no-capacity",
-      "updatedAt": "2026-12-01T09:36:19.559Z"
+      "updatedAt": "2026-12-01T10:31:41.547Z"
     },
     "unimelb-graduate-research-scholarships": {
       "seedId": "unimelb-graduate-research-scholarships",
@@ -15029,7 +15024,7 @@
       "status": "paused",
       "verification": "failed",
       "passedFields": [],
-      "attempts": 3,
+      "attempts": 4,
       "notes": "Fetched Graduate Research Scholarships page; scholarship offers 100% fee remission, stipend, relocation grant, OSHC. Open to domestic and international students, thus Pakistani nationals eligible. No explicit deadline found. Automatic consideration via course application.",
       "sources": [
         "https://scholarships.unimelb.edu.au/awards/graduate-research-scholarships"
@@ -15044,7 +15039,7 @@
       "inputTokens": 3674,
       "outputTokens": 2688,
       "lastError": "no-capacity",
-      "updatedAt": "2026-12-01T09:36:19.559Z"
+      "updatedAt": "2026-12-01T10:31:41.547Z"
     },
     "unsw-international-scholarships": {
       "seedId": "unsw-international-scholarships",
@@ -15052,7 +15047,7 @@
       "status": "paused",
       "verification": null,
       "passedFields": [],
-      "attempts": 3,
+      "attempts": 4,
       "notes": "The UNSW scholarship pages reviewed contain no specific details about eligibility, funding, deadlines, or application procedures for Pakistani students or any other group. Consequently, the draft includes only the known provider information and leaves all scholarship-specific fields empty or null.",
       "sources": [
         "https://www.scholarships.unsw.edu.au/"
@@ -15068,7 +15063,7 @@
       "inputTokens": 26296,
       "outputTokens": 3848,
       "lastError": "no-capacity",
-      "updatedAt": "2026-12-01T09:36:19.559Z"
+      "updatedAt": "2026-12-01T10:31:41.547Z"
     },
     "hec-indigenous-phd-5000-fellowships": {
       "seedId": "hec-indigenous-phd-5000-fellowships",
@@ -15362,7 +15357,7 @@
     "european-education-and-culture-executive-agency-eacea": {
       "seedId": "erasmus-mundus-catalogue",
       "programId": "european-education-and-culture-executive-agency-eacea",
-      "status": "failed",
+      "status": "paused",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -15374,7 +15369,7 @@
         "cycles[0].label",
         "funding.type"
       ],
-      "attempts": 3,
+      "attempts": 4,
       "notes": "The Erasmus Mundus Catalogue page lists many joint master programmes but provides no specific scholarship details, deadlines, or application links for Pakistani students. Need to find a particular EMJM programme that offers a scholarship to Pakistani applicants and obtain its application deadline and apply URL from official sources.",
       "sources": [
         "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en"
@@ -15388,8 +15383,8 @@
       "searches": 3,
       "inputTokens": 23452,
       "outputTokens": 3352,
-      "lastError": "groq:2: 8048 tokens exceeds the 8000 TPM group limit",
-      "updatedAt": "2026-12-01T09:36:19.559Z"
+      "lastError": "no-capacity",
+      "updatedAt": "2026-12-01T10:31:41.547Z"
     },
     "swedish-institute-si-government-of-sweden": {
       "seedId": "swedish-institute-scholarships-global-professionals",
@@ -15428,7 +15423,7 @@
     "tempus-public-foundation-ministry-of-foreign-affairs-and-tra": {
       "seedId": "stipendium-hungaricum-programme",
       "programId": "tempus-public-foundation-ministry-of-foreign-affairs-and-tra",
-      "status": "failed",
+      "status": "paused",
       "verification": "failed",
       "passedFields": [
         "fundedLevels",
@@ -15444,11 +15439,10 @@
         "sources[0].lastVerified",
         "sources[1].lastVerified"
       ],
-      "attempts": 3,
+      "attempts": 4,
       "notes": "Fetched the official apply page (https://stipendiumhungaricum.hu/apply/). It lists the application timeline with submission deadline 2026-01-15, results notification 2026-06-30, and arrival in Hungary 2026-09-30. The page also links to the online registration interface at https://apply.stipendiumhungaricum.hu/. No other eligibility or funding details specific to Pakistani students were found, so those fields remain null or generic.",
       "sources": [
-        "https://stipendiumhungaricum.hu/apply/",
-        "https://apply.stipendiumhungaricum.hu/"
+        "https://stipendiumhungaricum.hu/apply/"
       ],
       "sourceHashes": {
         "https://stipendiumhungaricum.hu/apply/": "94be15d84ea9166c7b5e57024ff26ac41fb8222388b983d04f53ff088be6c9b2",
@@ -15462,13 +15456,13 @@
       "searches": 3,
       "inputTokens": 36297,
       "outputTokens": 7071,
-      "lastError": "no passed fields",
-      "updatedAt": "2026-12-01T09:36:19.559Z"
+      "lastError": "no-capacity",
+      "updatedAt": "2026-12-01T10:31:41.547Z"
     },
     "the-rhodes-trust-university-of-oxford": {
       "seedId": "rhodes-scholarship-for-pakistan",
       "programId": "the-rhodes-trust-university-of-oxford",
-      "status": "failed",
+      "status": "paused",
       "verification": "failed",
       "passedFields": [
         "fundedLevels",
@@ -15482,7 +15476,7 @@
         "cycles[0].dates.deadline",
         "cycles[0].label"
       ],
-      "attempts": 3,
+      "attempts": 4,
       "notes": "The Rhodes Scholarship for Pakistan is a fully funded postgraduate opportunity at the University of Oxford. The official page confirms two scholarships are available annually. The 2026 cycle dates are provided.",
       "sources": [
         "https://www.rhodeshouse.ox.ac.uk/scholarships/applications/pakistan/"
@@ -15496,8 +15490,8 @@
       "searches": 0,
       "inputTokens": 8212,
       "outputTokens": 3113,
-      "lastError": "no passed fields",
-      "updatedAt": "2026-12-01T09:36:19.559Z"
+      "lastError": "no-capacity",
+      "updatedAt": "2026-12-01T10:31:41.547Z"
     },
     "ministry-of-foreign-affairs-mae-romania": {
       "seedId": "romanian-government-scholarships",
@@ -15516,7 +15510,7 @@
         "cycles[0].label",
         "cycles[0].status"
       ],
-      "attempts": 3,
+      "attempts": 4,
       "notes": "The MFA Romania scholarship for non‑EU citizens (including Pakistan) is confirmed. It covers bachelor, master and PhD levels (excluding Medicine/Dental/Pharmacy). Romanian language is required for bachelor/master studies. A deadline of 31 March 2026 is mentioned on the program description page, but the exact page and application URL have not been fetched.",
       "sources": [
         "https://scholarships.studyinromania.gov.ro/"
@@ -15533,8 +15527,8 @@
       "searches": 3,
       "inputTokens": 42087,
       "outputTokens": 9463,
-      "lastError": "budget",
-      "updatedAt": "2026-12-01T09:36:19.559Z"
+      "lastError": "no-capacity",
+      "updatedAt": "2026-12-01T10:31:41.547Z"
     },
     "aga-khan-development-network-akdn": {
       "seedId": "akf-international-scholarship-programme",
@@ -15608,7 +15602,7 @@
     "presidency-for-turks-abroad-and-related-communities-ytb-repu": {
       "seedId": "turkiye-burslari-scholarships",
       "programId": "presidency-for-turks-abroad-and-related-communities-ytb-repu",
-      "status": "published",
+      "status": "paused",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -15621,7 +15615,7 @@
         "applicantStages",
         "eligibility.nationalities"
       ],
-      "attempts": 3,
+      "attempts": 4,
       "notes": "The Türkiye Scholarships program is a government-funded initiative for international students, including Pakistanis. It covers bachelor's, master's, and PhD levels. Eligibility criteria include specific age limits and academic marks (70% for bachelor's, 75% for graduate, 90% for health sciences). The official page provides program details but does not currently list specific application dates for the upcoming cycle.",
       "sources": [
         "https://www.turkiyeburslari.gov.tr/scholarshipsprograms"
@@ -15638,8 +15632,8 @@
       "searches": 4,
       "inputTokens": 35909,
       "outputTokens": 6735,
-      "lastError": null,
-      "updatedAt": "2026-12-01T09:36:19.559Z"
+      "lastError": "no-capacity",
+      "updatedAt": "2026-12-01T10:31:41.547Z"
     },
     "national-university-of-sciences-and-technology-nust-islamaba": {
       "seedId": "nust-need-based-financial-aid",
@@ -15727,7 +15721,7 @@
         "cycles[0].label",
         "eligibility.nationalities"
       ],
-      "attempts": 3,
+      "attempts": 4,
       "notes": "Read ETH Zurich ESOP scholarship page (covers full study and living costs, CHF 12'000/semester, tuition waiver) and eApply page (application portal, contact email). Need exact deadline phrase from scholarship page and confirm apply URL (eApply page).",
       "sources": [
         "https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html"
@@ -15744,7 +15738,7 @@
       "inputTokens": 19895,
       "outputTokens": 4975,
       "lastError": "no-capacity",
-      "updatedAt": "2026-12-01T09:36:19.559Z"
+      "updatedAt": "2026-12-01T10:31:41.547Z"
     },
     "dutch-ministry-of-education-culture-and-science-nuffic": {
       "seedId": "netherlands-nl-scholarship",
@@ -15761,7 +15755,7 @@
         "cycles[0].label",
         "eligibility.nationalities"
       ],
-      "attempts": 3,
+      "attempts": 4,
       "notes": "The NL Scholarship is a government-funded partial scholarship for non-EEA students (including Pakistanis) pursuing bachelor's or master's degrees at participating Dutch institutions. It provides €5,000 in the first year. Application is handled directly by the participating institutions, and deadlines vary by institution.",
       "sources": [
         "https://www.studyinnl.org/finances/nl-scholarship"
@@ -15776,7 +15770,7 @@
       "inputTokens": 3603,
       "outputTokens": 1593,
       "lastError": "no-capacity",
-      "updatedAt": "2026-12-01T09:36:19.559Z"
+      "updatedAt": "2026-12-01T10:31:41.547Z"
     },
     "research-grants-council-rgc-of-hong-kong": {
       "seedId": "hong-kong-phd-fellowship-scheme",
@@ -15796,7 +15790,7 @@
         "cycles[0].dates.deadline",
         "cycles[0].status"
       ],
-      "attempts": 3,
+      "attempts": 4,
       "notes": "HKPFS is a fully‑funded PhD fellowship by Hong Kong RGC, open to all nationalities including Pakistan. Provides annual stipend HK$344,400 and travel allowance HK$14,400 for up to 3 years. Initial application opens 1 Sept 2026; university full‑application deadlines 1 Dec 2026. No explicit overall deadline found.",
       "sources": [
         "https://cerg1.ugc.edu.hk/hkpfs/index.html"
@@ -15812,7 +15806,7 @@
       "inputTokens": 8252,
       "outputTokens": 3277,
       "lastError": "no-capacity",
-      "updatedAt": "2026-12-01T09:36:19.559Z"
+      "updatedAt": "2026-12-01T10:31:41.547Z"
     },
     "mastercard-foundation": {
       "seedId": "mastercard-foundation-scholars-program",
@@ -15828,7 +15822,7 @@
         "cycles[0].label",
         "eligibility.nationalities"
       ],
-      "attempts": 3,
+      "attempts": 4,
       "notes": "The Mastercard Foundation Scholars Program is a network of partner universities and NGOs, not a single scholarship with a centralized tracker. It does not provide a free tracker for Pakistani students. Since the user specifically requested a scholarship that provides a free tracker, and no such 'scholarship' exists (trackers are platforms, not scholarships), I will finish by reporting the findings on the Mastercard Foundation program as the primary research target.",
       "sources": [
         "https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/"
@@ -15843,7 +15837,7 @@
       "inputTokens": 19255,
       "outputTokens": 2254,
       "lastError": "no-capacity",
-      "updatedAt": "2026-12-01T09:36:19.559Z"
+      "updatedAt": "2026-12-01T10:31:41.547Z"
     },
     "university-of-sydney": {
       "seedId": "usyd-international-scholarships",
@@ -15861,7 +15855,7 @@
         "eligibility.nationalities",
         "cycles[0].dates.deadline"
       ],
-      "attempts": 3,
+      "attempts": 4,
       "notes": "The Vice-Chancellor's International Scholarships Scheme at the University of Sydney is open to international students, including those from Pakistan. It is a merit-based scholarship for coursework degrees. No separate application is required; students are automatically considered upon receiving an unconditional offer. Deadlines are rolling based on the semester and round.",
       "sources": [
         "https://www.sydney.edu.au/scholarships/"
@@ -15876,7 +15870,7 @@
       "inputTokens": 5840,
       "outputTokens": 1573,
       "lastError": "no-capacity",
-      "updatedAt": "2026-12-01T09:36:19.559Z"
+      "updatedAt": "2026-12-01T10:31:41.547Z"
     },
     "university-of-british-columbia-ubc": {
       "seedId": "ubc-international-scholars-program",
@@ -15895,7 +15889,7 @@
         "cycles[0].apply.url",
         "cycles[0].label"
       ],
-      "attempts": 3,
+      "attempts": 4,
       "notes": "The UBC International Scholars Program is confirmed for international students, including Pakistanis. The application portal is hosted on SurveyMonkey Apply. The deadline for the 2027 cycle is December 2, 2026. All necessary information for the draft has been gathered.",
       "sources": [
         "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/"
@@ -15911,7 +15905,7 @@
       "inputTokens": 15918,
       "outputTokens": 3061,
       "lastError": "no-capacity",
-      "updatedAt": "2026-12-01T09:36:19.559Z"
+      "updatedAt": "2026-12-01T10:31:41.547Z"
     },
     "hec-overseas-scholarships-ms-phd": {
       "seedId": "hec-overseas-scholarships-ms-phd",
@@ -16077,7 +16071,7 @@
     "schwarzman-college-tsinghua-university": {
       "seedId": "schwarzman-scholars-program",
       "programId": "schwarzman-college-tsinghua-university",
-      "status": "published",
+      "status": "paused",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -16086,7 +16080,7 @@
         "funding.type",
         "cycles[0].label"
       ],
-      "attempts": 3,
+      "attempts": 4,
       "notes": "I have accessed the official Schwarzman Scholars website. It is a fully-funded master's program at Tsinghua University in Beijing, open to international students including those from Pakistan. The program is a one-year Master of Global Affairs. I have sufficient information to draft the entry, though specific current cycle dates are not explicitly listed on the landing page, so they will remain null.",
       "sources": [
         "https://www.schwarzmanscholars.org/"
@@ -16102,8 +16096,8 @@
       "searches": 0,
       "inputTokens": 14055,
       "outputTokens": 4613,
-      "lastError": null,
-      "updatedAt": "2026-12-01T09:36:19.559Z"
+      "lastError": "no-capacity",
+      "updatedAt": "2026-12-01T10:31:41.547Z"
     },
     "international-cooperation-and-development-fund-taiwanicdf": {
       "seedId": "taiwan-icdf-higher-education-scholarship",
@@ -16148,20 +16142,24 @@
     "hec-gwadar-undergraduate-scholarships": {
       "seedId": "hec-gwadar-undergraduate-scholarships",
       "programId": null,
-      "status": "researching",
+      "status": "paused",
       "verification": null,
       "passedFields": [],
       "attempts": 1,
-      "notes": null,
-      "sources": [],
-      "sourceHashes": {},
+      "notes": "The HEC page for the Global Undergraduate Scholarship Program (GUSP) has been accessed. It provides information on the program, but the current status is not explicitly stated as open or closed with a specific deadline for the current cycle.",
+      "sources": [
+        "https://www.hec.gov.pk/english/scholarshipsgrants/GUSP/Pages/default.aspx"
+      ],
+      "sourceHashes": {
+        "https://www.hec.gov.pk/english/scholarshipsgrants/GUSP/Pages/default.aspx": "d7e3ee67ef9454d1ec7d6c6d4a067045421067beb342605c7d9c16b34707ec41"
+      },
       "lastResearchedAt": null,
-      "turns": 0,
-      "fetches": 0,
+      "turns": 1,
+      "fetches": 1,
       "searches": 0,
-      "inputTokens": 0,
-      "outputTokens": 0,
-      "lastError": null,
+      "inputTokens": 1420,
+      "outputTokens": 705,
+      "lastError": "no-capacity",
       "updatedAt": "2026-12-01T10:31:41.547Z"
     },
     "hec-learning-opportunities-abroad": {
@@ -16258,6 +16256,90 @@
       "notes": null,
       "sources": [
         "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-phd-scholarships-for-least-developed-countries-and-vulnerable-states/"
+      ],
+      "sourceHashes": {},
+      "lastResearchedAt": null,
+      "turns": 0,
+      "fetches": 0,
+      "searches": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "lastError": "no-capacity",
+      "updatedAt": "2026-12-01T10:31:41.547Z"
+    },
+    "scholarships-for-saarc-students-at-bangladesh-university-of-": {
+      "seedId": "auto-scholarships-for-saarc-students-at-bangladesh-university-of-",
+      "programId": "scholarships-for-saarc-students-at-bangladesh-university-of-",
+      "status": "paused",
+      "verification": null,
+      "passedFields": [],
+      "attempts": 1,
+      "notes": null,
+      "sources": [
+        "https://www.hec.gov.pk//english/HECAnnouncements/Pages/SAARC-Scholarship.aspx"
+      ],
+      "sourceHashes": {},
+      "lastResearchedAt": null,
+      "turns": 0,
+      "fetches": 0,
+      "searches": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "lastError": "no-capacity",
+      "updatedAt": "2026-12-01T10:31:41.547Z"
+    },
+    "commonwealth-scholarship-programme-master-s-phd-for-academic": {
+      "seedId": "auto-commonwealth-scholarship-programme-master-s-phd-for-academic",
+      "programId": "commonwealth-scholarship-programme-master-s-phd-for-academic",
+      "status": "paused",
+      "verification": null,
+      "passedFields": [],
+      "attempts": 1,
+      "notes": null,
+      "sources": [
+        "https://www.hec.gov.pk//english/HECAnnouncements/Pages/CW-Scholarship.aspx"
+      ],
+      "sourceHashes": {},
+      "lastResearchedAt": null,
+      "turns": 0,
+      "fetches": 0,
+      "searches": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "lastError": "no-capacity",
+      "updatedAt": "2026-12-01T10:31:41.547Z"
+    },
+    "kuwait-university-language-teaching-center-scholarship-2026-": {
+      "seedId": "auto-kuwait-university-language-teaching-center-scholarship-2026-",
+      "programId": "kuwait-university-language-teaching-center-scholarship-2026-",
+      "status": "paused",
+      "verification": null,
+      "passedFields": [],
+      "attempts": 1,
+      "notes": null,
+      "sources": [
+        "https://www.hec.gov.pk//english/HECAnnouncements/Pages/Kuwait-Scholarship.aspx"
+      ],
+      "sourceHashes": {},
+      "lastResearchedAt": null,
+      "turns": 0,
+      "fetches": 0,
+      "searches": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "lastError": "no-capacity",
+      "updatedAt": "2026-12-01T10:31:41.547Z"
+    },
+    "ytb-islamic-development-bank-isdb-joint-scholarship-program-": {
+      "seedId": "program:ytb-islamic-development-bank-isdb-joint-scholarship-program-",
+      "programId": "ytb-islamic-development-bank-isdb-joint-scholarship-program-",
+      "status": "paused",
+      "verification": null,
+      "passedFields": [],
+      "attempts": 1,
+      "notes": null,
+      "sources": [
+        "https://www.turkiyeburslari.gov.tr/announcements/ytb-islamic-development-bank-isdb-joint-scholarship-program-2026-applicaiton-period-122"
       ],
       "sourceHashes": {},
       "lastResearchedAt": null,

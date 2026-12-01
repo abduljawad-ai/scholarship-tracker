@@ -1,19 +1,13 @@
 {
   "programId": "sindh-education-foundation-sef-government-of-sindh",
   "seedId": "sindh-sef-ssesp",
-  "researchedAt": "2026-12-01T09:36:19.559Z",
-  "notes": "The Sindh School Education Scholarship Program (SSESP) is a government initiative for students in Sindh. The PDF document (17120403364.pdf) provides details on eligibility (Grade 8 students), funding (fully funded for secondary education), and the selection process. No specific deadline is mentioned in the document, and the application portal is currently not active.",
+  "researchedAt": "2026-12-01T10:31:41.547Z",
+  "notes": "The official application portal for the Sindh School Education Scholarship Program (SSESP) is currently inaccessible (404/error). No active cycle or deadline information is available on the official website.",
   "sources": [
     {
       "url": "https://sef.org.pk/ssesp/apply",
       "title": null,
       "parentUrl": null,
-      "class": "official-provider"
-    },
-    {
-      "url": "https://sef.org.pk/public/files/17120403364.pdf",
-      "title": null,
-      "parentUrl": "https://sef.org.pk/ssesp/apply",
       "class": "official-provider"
     }
   ],
@@ -27,38 +21,54 @@
     "ok": false,
     "problems": [
       {
-        "field": "applicantStages",
-        "problem": "The draft lists 'matric' as the applicant stage, but the eligibility criteria states the student must be in Grade 8. Therefore, the applicant stage should be 'middle-school' or 'grade-8'."
+        "field": "title",
+        "problem": "The provided source URL returns a 404 error page, making it impossible to verify the existence or details of this scholarship."
       },
       {
-        "field": "sources",
-        "problem": "The provided URL https://sef.org.pk/ssesp/apply returns a 404 error page, and the PDF link is empty/inaccessible based on the provided excerpts."
+        "field": "provider",
+        "problem": "Cannot verify provider due to broken source link."
+      },
+      {
+        "field": "fundedLevels",
+        "problem": "Cannot verify funded levels due to broken source link."
+      },
+      {
+        "field": "applicantStages",
+        "problem": "Cannot verify applicant stages due to broken source link."
+      },
+      {
+        "field": "eligibility.other",
+        "problem": "Cannot verify eligibility criteria due to broken source link."
+      },
+      {
+        "field": "funding.otherBenefits",
+        "problem": "Cannot verify benefits due to broken source link."
       }
     ],
     "fixes": {
-      "applicantStages": [
-        "middle-school"
-      ],
-      "sources": null
+      "title": null,
+      "provider": null,
+      "providerType": null,
+      "fundedLevels": [],
+      "applicantStages": [],
+      "eligibility.other": [],
+      "funding.otherBenefits": []
     },
     "passedFields": [
-      "fundedLevels",
       "fields",
       "eligibility.nationalities",
-      "eligibility.other",
       "funding.type",
-      "funding.otherBenefits",
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key"
   },
   "usage": {
-    "turns": 9,
-    "fetches": 5,
-    "searches": 3,
-    "inputTokens": 14411,
-    "outputTokens": 3362
+    "turns": 2,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 2946,
+    "outputTokens": 1127
   }
 }
