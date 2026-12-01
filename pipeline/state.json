@@ -244,10 +244,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 827
+        "2026-12-01": 828
       },
       "tokensByDay": {
-        "2026-12-01": 1530699
+        "2026-12-01": 1532550
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -307,10 +307,10 @@
         },
         "gemini:1": {
           "callsByDay": {
-            "2026-12-01": 276
+            "2026-12-01": 277
           },
           "tokensByDay": {
-            "2026-12-01": 515906
+            "2026-12-01": 517757
           },
           "cooldownUntil": "2026-12-01T07:59:59.421Z",
           "lastError": "lease failed",
@@ -14266,38 +14266,36 @@
       "updatedAt": "2026-12-01T09:36:19.559Z"
     },
     "higher-education-commission-hec-pakistan": {
-      "seedId": "hec-interim-placement-fresh-phds",
+      "seedId": "hec-us-pakistan-knowledge-corridor",
       "programId": "higher-education-commission-hec-pakistan",
       "status": "published",
       "verification": "partial",
       "passedFields": [
+        "fundedLevels",
         "fields",
-        "eligibility.minDegree",
+        "eligibility.englishTest",
         "eligibility.nationalities",
-        "eligibility.other",
         "funding.type",
-        "funding.monthlyStipend",
-        "funding.currency",
-        "funding.otherBenefits",
-        "cycles[0].dates.deadline",
-        "cycles[0].label"
+        "cycles[0].label",
+        "applicantStages",
+        "eligibility.other"
       ],
       "attempts": 1,
-      "notes": "The HEC IPFP is a post-doctoral placement program for fresh PhD graduates in Pakistan, providing a 12-month fellowship with a monthly stipend of PKR 150,000. It is not a traditional student scholarship but a professional development and placement initiative. The program includes the National Faculty Development Program (NFDP) and placement at Higher Education Institutions.",
+      "notes": "The HEC US-Pakistan Knowledge Corridor PhD Scholarship Program page has been read. It confirms the program exists for PhD studies in US universities. The page mentions 'Scholarships are Open' but does not provide a specific deadline or application portal link on the main page. I have sufficient information to conclude the research based on the provided content.",
       "sources": [
-        "https://www.hec.gov.pk/english/scholarshipsgrants/IPFP/Pages/default.aspx"
+        "https://www.hec.gov.pk/english/scholarshipsgrants/US-Pakcorridor/Pages/default.aspx"
       ],
       "sourceHashes": {
-        "https://www.hec.gov.pk/english/scholarshipsgrants/IPFP/Pages/default.aspx": "3c5440544c865828a640a5d510ae046af190cfce9d4b6d0bd1ea173b65a31322"
+        "https://www.hec.gov.pk/english/scholarshipsgrants/US-Pakcorridor/Pages/default.aspx": "41e0917c1f4801074b98e48856586df4978008e0318bb36c2552f3e06cbd2bfc"
       },
-      "lastResearchedAt": "2026-12-01T10:31:41.547Z",
+      "lastResearchedAt": "2026-12-01T10:45:11.635Z",
       "turns": 2,
       "fetches": 1,
       "searches": 0,
-      "inputTokens": 3797,
-      "outputTokens": 1482,
+      "inputTokens": 3587,
+      "outputTokens": 1175,
       "lastError": null,
-      "updatedAt": "2026-12-01T10:31:41.547Z"
+      "updatedAt": "2026-12-01T10:45:11.635Z"
     },
     "higher-education-commission-hec-pakistan-usaid": {
       "seedId": "hec-pak-usaid-needs-based-scholarship",
@@ -16581,26 +16579,22 @@
       "lastError": null,
       "updatedAt": "2026-12-01T10:45:11.635Z"
     },
-    "hec-us-pakistan-knowledge-corridor": {
-      "seedId": "hec-us-pakistan-knowledge-corridor",
+    "hec-post-doctoral-fellowship-programme": {
+      "seedId": "hec-post-doctoral-fellowship-programme",
       "programId": null,
-      "status": "verifying",
+      "status": "researching",
       "verification": null,
       "passedFields": [],
       "attempts": 1,
-      "notes": "The HEC US-Pakistan Knowledge Corridor PhD Scholarship Program page has been read. It confirms the program exists for PhD studies in US universities. The page mentions 'Scholarships are Open' but does not provide a specific deadline or application portal link on the main page. I have sufficient information to conclude the research based on the provided content.",
-      "sources": [
-        "https://www.hec.gov.pk/english/scholarshipsgrants/US-Pakcorridor/Pages/default.aspx"
-      ],
-      "sourceHashes": {
-        "https://www.hec.gov.pk/english/scholarshipsgrants/US-Pakcorridor/Pages/default.aspx": "41e0917c1f4801074b98e48856586df4978008e0318bb36c2552f3e06cbd2bfc"
-      },
+      "notes": null,
+      "sources": [],
+      "sourceHashes": {},
       "lastResearchedAt": null,
-      "turns": 2,
-      "fetches": 1,
+      "turns": 0,
+      "fetches": 0,
       "searches": 0,
-      "inputTokens": 3587,
-      "outputTokens": 1175,
+      "inputTokens": 0,
+      "outputTokens": 0,
       "lastError": null,
       "updatedAt": "2026-12-01T10:45:11.635Z"
     }
