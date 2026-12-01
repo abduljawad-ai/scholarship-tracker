@@ -236,10 +236,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 69
+        "2026-12-01": 72
       },
       "tokensByDay": {
-        "2026-12-01": 117158
+        "2026-12-01": 123201
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -312,10 +312,10 @@
         },
         "gemini:8": {
           "callsByDay": {
-            "2026-12-01": 43
+            "2026-12-01": 46
           },
           "tokensByDay": {
-            "2026-12-01": 70727
+            "2026-12-01": 76770
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -4936,6 +4936,38 @@
       "searches": 0,
       "inputTokens": 3162,
       "outputTokens": 981,
+      "lastError": null,
+      "updatedAt": "2026-12-01T07:35:37.946Z"
+    },
+    "higher-education-commission-hec-pakistan-usaid": {
+      "seedId": "hec-pak-usaid-needs-based-scholarship",
+      "programId": "higher-education-commission-hec-pakistan-usaid",
+      "status": "published",
+      "verification": "passed",
+      "passedFields": [
+        "fundedLevels",
+        "applicantStages",
+        "fields",
+        "eligibility.nationalities",
+        "eligibility.other",
+        "funding.type",
+        "funding.otherBenefits",
+        "cycles[0].label"
+      ],
+      "attempts": 1,
+      "notes": "The USAID-funded Merit and Needs-Based Scholarship Program (MNBSP) is managed by HEC for Pakistani students. The official page explicitly states that the program is currently closed for new scholarship intake.",
+      "sources": [
+        "https://www.hec.gov.pk/english/scholarshipsgrants/USAID-NeedsBased/Pages/default.aspx"
+      ],
+      "sourceHashes": {
+        "https://www.hec.gov.pk/english/scholarshipsgrants/USAID-NeedsBased/Pages/default.aspx": "af66a7e254d79388b6ad72c0e48bf4a34a222740c180df89e9aa51845b1e003e"
+      },
+      "lastResearchedAt": "2026-12-01T07:35:37.946Z",
+      "turns": 2,
+      "fetches": 1,
+      "searches": 0,
+      "inputTokens": 3194,
+      "outputTokens": 1305,
       "lastError": null,
       "updatedAt": "2026-12-01T07:35:37.946Z"
     }

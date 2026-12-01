@@ -1,0 +1,52 @@
+{
+  "programId": "higher-education-commission-hec-pakistan-usaid",
+  "seedId": "hec-pak-usaid-needs-based-scholarship",
+  "researchedAt": "2026-12-01T07:35:37.946Z",
+  "notes": "The USAID-funded Merit and Needs-Based Scholarship Program (MNBSP) is managed by HEC for Pakistani students. The official page explicitly states that the program is currently closed for new scholarship intake.",
+  "sources": [
+    {
+      "url": "https://www.hec.gov.pk/english/scholarshipsgrants/USAID-NeedsBased/Pages/default.aspx",
+      "title": null,
+      "parentUrl": null,
+      "class": "gov"
+    }
+  ],
+  "support": [
+    {
+      "field": "cycles[0].status",
+      "value": "closed",
+      "sourceUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/USAID-NeedsBased/Pages/default.aspx",
+      "quote": "The Program is closed for new scholarship intake."
+    }
+  ],
+  "sectionSources": {
+    "cycles": [
+      "https://www.hec.gov.pk/english/scholarshipsgrants/USAID-NeedsBased/Pages/default.aspx"
+    ]
+  },
+  "verifier": {
+    "ok": true,
+    "problems": [],
+    "fixes": {},
+    "passedFields": [
+      "fundedLevels",
+      "applicantStages",
+      "fields",
+      "eligibility.nationalities",
+      "eligibility.other",
+      "funding.type",
+      "funding.otherBenefits",
+      "cycles[0].label"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:8",
+    "warning": "same-provider-key"
+  },
+  "usage": {
+    "turns": 2,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 3194,
+    "outputTokens": 1305
+  }
+}
