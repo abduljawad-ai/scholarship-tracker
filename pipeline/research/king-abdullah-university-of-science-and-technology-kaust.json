@@ -1,0 +1,83 @@
+{
+  "programId": "king-abdullah-university-of-science-and-technology-kaust",
+  "seedId": "kaust-fellowship-saudi-arabia",
+  "researchedAt": "2026-12-01T10:45:11.635Z",
+  "notes": "KAUST Fellowship is fully funded for MS, MS/PhD, and PhD students. Pakistani students are eligible. Benefits include full tuition, monthly stipend ($20k-$30k/year), accommodation, health insurance, and relocation support. Admission timelines for Fall 2027 are confirmed: Round 2 deadline is 2027-01-03.",
+  "sources": [
+    {
+      "url": "https://www.kaust.edu.sa/en/study/fellowship",
+      "title": null,
+      "parentUrl": null,
+      "class": "edu"
+    },
+    {
+      "url": "https://admissions.kaust.edu.sa/fees-funding",
+      "title": null,
+      "parentUrl": "https://www.kaust.edu.sa/en/study/fellowship",
+      "class": "edu"
+    },
+    {
+      "url": "https://admissions.kaust.edu.sa/how-to-apply/admission-timelines",
+      "title": null,
+      "parentUrl": "https://admissions.kaust.edu.sa/fees-funding",
+      "class": "edu"
+    }
+  ],
+  "support": [],
+  "sectionSources": {
+    "cycles": [
+      "https://admissions.kaust.edu.sa/how-to-apply/admission-timelines"
+    ]
+  },
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "cycles[0].label",
+        "problem": "The draft lists 2027-2028, but the source explicitly provides dates for the 2026-2027 cycle and Fall 2027 entry."
+      },
+      {
+        "field": "cycles[0].status",
+        "problem": "The status is set to 'open' without a specific deadline or current context provided in the draft."
+      },
+      {
+        "field": "cycles[0].dates.deadline",
+        "problem": "The deadline for Fall 2027 admission is explicitly stated as 3 January 2027."
+      },
+      {
+        "field": "cycles[0].dates.studyStart",
+        "problem": "The study start date for Fall 2027 is 29 August 2027."
+      }
+    ],
+    "fixes": {
+      "cycles[0].label": "2027",
+      "cycles[0].status": "open",
+      "cycles[0].dates.deadline": "2027-01-03",
+      "cycles[0].dates.studyStart": "2027-08-29"
+    },
+    "passedFields": [
+      "fundedLevels",
+      "applicantStages",
+      "fields",
+      "eligibility.nationalities",
+      "eligibility.other",
+      "funding.type",
+      "funding.currency",
+      "funding.otherBenefits",
+      "cycles[0].label",
+      "cycles[0].status",
+      "cycles[0].dates.deadline",
+      "cycles[0].dates.studyStart"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:8",
+    "warning": "same-provider-key"
+  },
+  "usage": {
+    "turns": 5,
+    "fetches": 2,
+    "searches": 2,
+    "inputTokens": 10104,
+    "outputTokens": 1586
+  }
+}
