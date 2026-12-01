@@ -250,10 +250,13 @@ function buildStatusRows(
 
 const PROBE: AiRequest = {
   task: "extract",
-  system: "Return JSON only.",
-  user: '{"ok":true}',
+  // Groq always sends response_format: json_object, and its validator rejects a
+  // bare object as the whole prompt. Ask for the object in words, and leave room
+  // for a reasoning model to answer.
+  system: "You are a JSON API. Reply with a single JSON object and no other text.",
+  user: 'Return this object: {"ok": true}',
   temperature: 0,
-  maxOutputTokens: 16,
+  maxOutputTokens: 64,
 }
 
 export async function runKeysCli(
