@@ -244,10 +244,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 361
+        "2026-12-01": 364
       },
       "tokensByDay": {
-        "2026-12-01": 628462
+        "2026-12-01": 634170
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -295,7 +295,7 @@
         "gemini:2": {
           "callsByDay": {
             "2026-11-29": 1,
-            "2026-12-01": 73
+            "2026-12-01": 74
           },
           "tokensByDay": {
             "2026-12-01": 122119
@@ -307,10 +307,10 @@
         },
         "gemini:1": {
           "callsByDay": {
-            "2026-12-01": 84
+            "2026-12-01": 86
           },
           "tokensByDay": {
-            "2026-12-01": 154623
+            "2026-12-01": 160331
           },
           "cooldownUntil": "2026-12-01T07:59:59.421Z",
           "lastError": "lease failed",
@@ -7558,29 +7558,6 @@
       "lastError": null,
       "updatedAt": "2026-12-01T09:00:34.141Z"
     },
-    "fast-nuces-financial-aid-study-loans": {
-      "seedId": "fast-nuces-financial-aid-study-loans",
-      "programId": null,
-      "status": "researching",
-      "verification": "failed",
-      "passedFields": [],
-      "attempts": 2,
-      "notes": "FAST-NUCES offers various internal and external scholarships. Internal merit scholarships are based on admission test performance and board results. Financial assistance includes interest-free study loans and various external government/community-based scholarships. No specific application deadlines are provided on the official page as they are integrated into the admission process.",
-      "sources": [
-        "https://nu.edu.pk/Admissions/Scholarship"
-      ],
-      "sourceHashes": {
-        "https://nu.edu.pk/Admissions/Scholarship": "88133cbd16c07b041d144eba4fc908cf2975f819b3415ddc9cc00b25d1bce332"
-      },
-      "lastResearchedAt": null,
-      "turns": 2,
-      "fetches": 1,
-      "searches": 0,
-      "inputTokens": 4166,
-      "outputTokens": 1308,
-      "lastError": null,
-      "updatedAt": "2026-12-01T09:00:34.141Z"
-    },
     "united-states-educational-foundation-in-pakistan-usefp-us-de": {
       "seedId": "usefp-fulbright-scholar-program",
       "programId": "united-states-educational-foundation-in-pakistan-usefp-us-de",
@@ -7723,10 +7700,10 @@
     "usefp-tea-program": {
       "seedId": "usefp-tea-program",
       "programId": null,
-      "status": "verifying",
+      "status": "researching",
       "verification": null,
       "passedFields": [],
-      "attempts": 1,
+      "attempts": 2,
       "notes": "The Fulbright Teaching Excellence and Achievement (TEA) Program is a 6-week professional development program for government school teachers in Pakistan. It is funded by the U.S. Department of State and administered by USEFP. The program is currently closed, with a deadline of February 26, 2026.",
       "sources": [
         "https://www.usefp.org/scholarships/tea.cfm"
@@ -7741,7 +7718,7 @@
       "inputTokens": 4045,
       "outputTokens": 1318,
       "lastError": null,
-      "updatedAt": "2026-12-01T07:35:37.946Z"
+      "updatedAt": "2026-12-01T09:00:34.141Z"
     },
     "uk-chevening-scholarships": {
       "seedId": "uk-chevening-scholarships",
@@ -8795,6 +8772,40 @@
       "searches": 0,
       "inputTokens": 9860,
       "outputTokens": 2074,
+      "lastError": null,
+      "updatedAt": "2026-12-01T09:00:34.141Z"
+    },
+    "national-university-of-computer-and-emerging-sciences-fast-n": {
+      "seedId": "fast-nuces-financial-aid-study-loans",
+      "programId": "national-university-of-computer-and-emerging-sciences-fast-n",
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fundedLevels",
+        "applicantStages",
+        "eligibility.nationalities",
+        "funding.type",
+        "cycles[0].label",
+        "fields",
+        "eligibility.other",
+        "funding.otherBenefits",
+        "guide.steps",
+        "guide.documents"
+      ],
+      "attempts": 2,
+      "notes": "FAST-NUCES offers various internal and external scholarships. Internal merit scholarships cover tuition fees for top position holders and require maintaining a 3.0 GPA. External scholarships include PEEF, ICT, HEC, and others. No specific application deadlines are listed as they are managed during the admission process.",
+      "sources": [
+        "https://nu.edu.pk/Admissions/Scholarship"
+      ],
+      "sourceHashes": {
+        "https://nu.edu.pk/Admissions/Scholarship": "88133cbd16c07b041d144eba4fc908cf2975f819b3415ddc9cc00b25d1bce332"
+      },
+      "lastResearchedAt": "2026-12-01T09:00:34.141Z",
+      "turns": 4,
+      "fetches": 2,
+      "searches": 0,
+      "inputTokens": 8331,
+      "outputTokens": 2606,
       "lastError": null,
       "updatedAt": "2026-12-01T09:00:34.141Z"
     }

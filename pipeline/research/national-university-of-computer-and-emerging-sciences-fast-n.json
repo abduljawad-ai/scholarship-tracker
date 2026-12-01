@@ -1,0 +1,80 @@
+{
+  "programId": "national-university-of-computer-and-emerging-sciences-fast-n",
+  "seedId": "fast-nuces-financial-aid-study-loans",
+  "researchedAt": "2026-12-01T09:00:34.141Z",
+  "notes": "FAST-NUCES offers various internal and external scholarships. Internal merit scholarships cover tuition fees for top position holders and require maintaining a 3.0 GPA. External scholarships include PEEF, ICT, HEC, and others. No specific application deadlines are listed as they are managed during the admission process.",
+  "sources": [
+    {
+      "url": "https://nu.edu.pk/Admissions/Scholarship",
+      "title": null,
+      "parentUrl": null,
+      "class": "edu"
+    }
+  ],
+  "support": [],
+  "sectionSources": {
+    "cycles": [
+      "https://nu.edu.pk/Admissions/Scholarship"
+    ]
+  },
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "fields",
+        "problem": "The provided excerpt does not list specific fields of study like Computer Science, Engineering, or Management Sciences."
+      },
+      {
+        "field": "eligibility.other",
+        "problem": "The excerpt does not mention a requirement to maintain a semester GPA of 3.0 or higher for merit scholarships."
+      },
+      {
+        "field": "funding.otherBenefits",
+        "problem": "The excerpt does not mention interest-free study loans."
+      },
+      {
+        "field": "guide.steps",
+        "problem": "The excerpt does not provide instructions on how to apply for scholarships."
+      },
+      {
+        "field": "guide.documents",
+        "problem": "The excerpt does not mention a loan application form."
+      }
+    ],
+    "fixes": {
+      "fields": null,
+      "eligibility.other": [
+        "Merit scholarship is awarded to the Top Three position holders of each Examination Board in the year of admission",
+        "Merit Scholarship is also offered to Top Three position holders in the merit list of NU admission merit list of each campuses",
+        "Student must not have failed, repeated or withdrawn from a course in that semester"
+      ],
+      "funding.otherBenefits": [
+        "Cash prizes for top position holders"
+      ],
+      "guide.steps": null,
+      "guide.documents": null
+    },
+    "passedFields": [
+      "fundedLevels",
+      "applicantStages",
+      "eligibility.nationalities",
+      "funding.type",
+      "cycles[0].label",
+      "fields",
+      "eligibility.other",
+      "funding.otherBenefits",
+      "guide.steps",
+      "guide.documents"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:1",
+    "warning": "same-provider-key"
+  },
+  "usage": {
+    "turns": 2,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 4165,
+    "outputTokens": 1298
+  }
+}
