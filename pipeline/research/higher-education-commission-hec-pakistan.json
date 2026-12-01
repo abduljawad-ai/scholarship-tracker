@@ -1,20 +1,26 @@
 {
   "programId": "higher-education-commission-hec-pakistan",
-  "seedId": "hec-gwadar-undergraduate-scholarships",
+  "seedId": "hec-interim-placement-fresh-phds",
   "researchedAt": "2026-12-01T09:36:19.559Z",
-  "notes": "The HEC Gwadar Undergraduate Scholarship page has been accessed. It confirms the program is for students from Gwadar pursuing BS-4 year programs. The page mentions sessions Fall-2022, Spring-2023, and Fall-2023, but does not provide a current active deadline or application portal link for a future cycle. I have sufficient information to conclude the research as no current cycle is active.",
+  "notes": "The IPFP program is a post-PhD fellowship for fresh PhD graduates in Pakistan. It provides a monthly stipend of PKR 150,000 for one year of placement at HEIs. The program is currently in the post-Batch VI phase, with no active application deadline currently listed on the main page. I have sufficient information to draft the program details.",
   "sources": [
     {
-      "url": "https://www.hec.gov.pk/english/scholarshipsgrants/GUSP/Pages/default.aspx",
+      "url": "https://www.hec.gov.pk/english/scholarshipsgrants/IPFP/Pages/default.aspx",
       "title": null,
       "parentUrl": null,
+      "class": "gov"
+    },
+    {
+      "url": "https://www.hec.gov.pk/english/scholarshipsgrants/IPFP/Pages/How-to-Apply.aspx",
+      "title": null,
+      "parentUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/IPFP/Pages/default.aspx",
       "class": "gov"
     }
   ],
   "support": [],
   "sectionSources": {
     "cycles": [
-      "https://www.hec.gov.pk/english/scholarshipsgrants/GUSP/Pages/default.aspx"
+      "https://www.hec.gov.pk/english/scholarshipsgrants/IPFP/Pages/default.aspx"
     ]
   },
   "verifier": {
@@ -22,32 +28,51 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'intermediate' as the applicant stage, but the source does not specify the required prior education level for applicants, only that they must be 'outstanding students of Gwadar'."
+        "problem": "The draft lists 'phd' as the applicant stage, but the program is for fresh PhD graduates, meaning they have already completed the PhD. The applicant stage should reflect the completed degree level or be null if not applicable as a student stage."
       },
       {
-        "field": "funding.type",
-        "problem": "The draft lists funding type as 'unknown', but the source implies a scholarship program which typically covers costs; however, the specific coverage details are not explicitly defined in the provided text."
+        "field": "cycles[0].status",
+        "problem": "The source page indicates 'IPFP Phase II Batch VI 2025 Result Announced', implying the cycle is completed/closed, but the draft lacks specific dates for the cycle."
+      },
+      {
+        "field": "guide.documents",
+        "problem": "The draft is missing several mandatory documents listed in the source, such as the Statement of Purpose, CNIC, letters of reference, and the application fee deposit slip."
       }
     ],
     "fixes": {
-      "applicantStages": null
+      "applicantStages": null,
+      "guide.documents": [
+        "PhD degree",
+        "Publications",
+        "Statement of Purpose",
+        "Abstract of PhD dissertation",
+        "CNIC",
+        "Three letters of reference",
+        "NOC (for HEC scholars)",
+        "Application fee deposit slip"
+      ]
     },
     "passedFields": [
-      "fundedLevels",
       "fields",
+      "eligibility.minDegree",
       "eligibility.nationalities",
       "eligibility.other",
-      "cycles[0].label"
+      "funding.type",
+      "funding.monthlyStipend",
+      "funding.currency",
+      "funding.otherBenefits",
+      "cycles[0].label",
+      "guide.documents"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:1",
     "warning": "same-provider-key"
   },
   "usage": {
-    "turns": 2,
-    "fetches": 1,
-    "searches": 0,
-    "inputTokens": 3102,
-    "outputTokens": 1068
+    "turns": 7,
+    "fetches": 5,
+    "searches": 1,
+    "inputTokens": 15913,
+    "outputTokens": 2513
   }
 }

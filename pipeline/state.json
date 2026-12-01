@@ -119,10 +119,10 @@
       "callsByDay": {
         "2026-11-28": 9,
         "2026-11-29": 91,
-        "2026-12-01": 511
+        "2026-12-01": 522
       },
       "tokensByDay": {
-        "2026-12-01": 1016762
+        "2026-12-01": 1040638
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -147,10 +147,10 @@
           "callsByDay": {
             "2026-11-28": 2,
             "2026-11-29": 12,
-            "2026-12-01": 64
+            "2026-12-01": 66
           },
           "tokensByDay": {
-            "2026-12-01": 138149
+            "2026-12-01": 144192
           },
           "cooldownUntil": "2026-11-29T11:30:17.069Z",
           "lastError": "lease failed",
@@ -161,10 +161,10 @@
           "callsByDay": {
             "2026-11-28": 2,
             "2026-11-29": 13,
-            "2026-12-01": 69
+            "2026-12-01": 70
           },
           "tokensByDay": {
-            "2026-12-01": 137441
+            "2026-12-01": 140210
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -175,10 +175,10 @@
           "callsByDay": {
             "2026-11-28": 1,
             "2026-11-29": 12,
-            "2026-12-01": 70
+            "2026-12-01": 72
           },
           "tokensByDay": {
-            "2026-12-01": 132710
+            "2026-12-01": 136787
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -189,10 +189,10 @@
           "callsByDay": {
             "2026-11-28": 1,
             "2026-11-29": 12,
-            "2026-12-01": 67
+            "2026-12-01": 68
           },
           "tokensByDay": {
-            "2026-12-01": 138773
+            "2026-12-01": 141374
           },
           "cooldownUntil": "2026-11-29T11:30:23.485Z",
           "lastError": "lease failed",
@@ -203,7 +203,7 @@
           "callsByDay": {
             "2026-11-28": 1,
             "2026-11-29": 9,
-            "2026-12-01": 67
+            "2026-12-01": 68
           },
           "tokensByDay": {
             "2026-12-01": 138009
@@ -211,15 +211,15 @@
           "cooldownUntil": "2026-11-29T11:42:15.863Z",
           "lastError": "lease failed",
           "fingerprint": "aab2ab5759636a8c",
-          "lastFailureKind": "network"
+          "lastFailureKind": "request"
         },
         "groq:7": {
           "callsByDay": {
             "2026-11-29": 8,
-            "2026-12-01": 60
+            "2026-12-01": 62
           },
           "tokensByDay": {
-            "2026-12-01": 133427
+            "2026-12-01": 137694
           },
           "cooldownUntil": "2026-11-29T11:42:22.863Z",
           "lastError": "lease failed",
@@ -229,10 +229,10 @@
         "groq:8": {
           "callsByDay": {
             "2026-11-29": 8,
-            "2026-12-01": 67
+            "2026-12-01": 69
           },
           "tokensByDay": {
-            "2026-12-01": 144497
+            "2026-12-01": 148616
           },
           "cooldownUntil": "2026-11-29T11:30:30.069Z",
           "lastError": "lease failed",
@@ -244,10 +244,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 619
+        "2026-12-01": 622
       },
       "tokensByDay": {
-        "2026-12-01": 1077063
+        "2026-12-01": 1086662
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -295,10 +295,10 @@
         "gemini:2": {
           "callsByDay": {
             "2026-11-29": 1,
-            "2026-12-01": 172
+            "2026-12-01": 173
           },
           "tokensByDay": {
-            "2026-12-01": 296238
+            "2026-12-01": 299591
           },
           "cooldownUntil": "2026-12-01T07:59:59.620Z",
           "lastError": "lease failed",
@@ -307,10 +307,10 @@
         },
         "gemini:1": {
           "callsByDay": {
-            "2026-12-01": 197
+            "2026-12-01": 199
           },
           "tokensByDay": {
-            "2026-12-01": 346809
+            "2026-12-01": 353055
           },
           "cooldownUntil": "2026-12-01T07:59:59.421Z",
           "lastError": "lease failed",
@@ -11621,31 +11621,39 @@
       "updatedAt": "2026-12-01T09:36:19.559Z"
     },
     "higher-education-commission-hec-pakistan": {
-      "seedId": "hec-gwadar-undergraduate-scholarships",
+      "seedId": "hec-interim-placement-fresh-phds",
       "programId": "higher-education-commission-hec-pakistan",
       "status": "published",
       "verification": "partial",
       "passedFields": [
-        "fundedLevels",
         "fields",
+        "eligibility.minDegree",
         "eligibility.nationalities",
         "eligibility.other",
-        "cycles[0].label"
+        "funding.type",
+        "funding.monthlyStipend",
+        "funding.currency",
+        "funding.otherBenefits",
+        "cycles[0].label",
+        "guide.documents"
       ],
-      "attempts": 1,
-      "notes": "The HEC Gwadar Undergraduate Scholarship page has been accessed. It confirms the program is for students from Gwadar pursuing BS-4 year programs. The page mentions sessions Fall-2022, Spring-2023, and Fall-2023, but does not provide a current active deadline or application portal link for a future cycle. I have sufficient information to conclude the research as no current cycle is active.",
+      "attempts": 3,
+      "notes": "The IPFP program is a post-PhD fellowship for fresh PhD graduates in Pakistan. It provides a monthly stipend of PKR 150,000 for one year of placement at HEIs. The program is currently in the post-Batch VI phase, with no active application deadline currently listed on the main page. I have sufficient information to draft the program details.",
       "sources": [
-        "https://www.hec.gov.pk/english/scholarshipsgrants/GUSP/Pages/default.aspx"
+        "https://www.hec.gov.pk/english/scholarshipsgrants/IPFP/Pages/default.aspx",
+        "https://www.hec.gov.pk/english/scholarshipsgrants/IPFP/Pages/How-to-Apply.aspx"
       ],
       "sourceHashes": {
-        "https://www.hec.gov.pk/english/scholarshipsgrants/GUSP/Pages/default.aspx": "d7e3ee67ef9454d1ec7d6c6d4a067045421067beb342605c7d9c16b34707ec41"
+        "https://www.hec.gov.pk/english/scholarshipsgrants/IPFP/Pages/default.aspx": "3c5440544c865828a640a5d510ae046af190cfce9d4b6d0bd1ea173b65a31322",
+        "https://www.hec.gov.pk/english/scholarshipsgrants/IPFP/Pages/Eligibility-Criteria.aspx": "d8d81ac152e394ccfa1821c02f870686d6f0dd5f37defcfecd3d909e4c1fcafc",
+        "https://www.hec.gov.pk/english/scholarshipsgrants/IPFP/Pages/How-to-Apply.aspx": "02bcd44824d0d7784ff4cb775e80157fca07c0408ed4b49b32d8d87c0eeccea7"
       },
       "lastResearchedAt": "2026-12-01T09:36:19.559Z",
-      "turns": 2,
-      "fetches": 1,
-      "searches": 0,
-      "inputTokens": 3102,
-      "outputTokens": 1068,
+      "turns": 18,
+      "fetches": 13,
+      "searches": 1,
+      "inputTokens": 37273,
+      "outputTokens": 8179,
       "lastError": null,
       "updatedAt": "2026-12-01T09:36:19.559Z"
     },
@@ -11797,11 +11805,11 @@
     "hec-kuwait-government-scholarship": {
       "seedId": "hec-kuwait-government-scholarship",
       "programId": null,
-      "status": "researching",
+      "status": "failed",
       "verification": "failed",
       "passedFields": [],
       "attempts": 3,
-      "notes": "Fetched HEC announcement page for Kuwait University Language Teaching Center Scholarship 2026–27. Extracted title, provider, deadline (12 June 2026), study start (13 September 2026), apply URL (https://scholarship.hec.gov.pk), eligibility (Pakistani nationals, age 18‑25, HSSC or above, medically fit), funding (scholarship seats funded by Kuwait government, assumed fully‑funded), required documents, and contact details.",
+      "notes": "Read HEC announcement page for Kuwait University Language Teaching Center Scholarship 2026‑27. Extracted deadline (12 June 2026), study start (13 September 2026), application portal URL, eligibility (Pakistani nationals, age 18‑25, HSSC or above), funded seats (2), and required documents. No explicit funding details provided.",
       "sources": [
         "https://www.hec.gov.pk/english/HECAnnouncements/Pages/Kuwait-Scholarship.aspx"
       ],
@@ -11809,18 +11817,18 @@
         "https://www.hec.gov.pk/english/HECAnnouncements/Pages/Kuwait-Scholarship.aspx": "cc01a161ae5cd90899c94141ed41447cec1a3e176c91473e534d24754c04e15f"
       },
       "lastResearchedAt": null,
-      "turns": 4,
-      "fetches": 2,
+      "turns": 6,
+      "fetches": 3,
       "searches": 0,
-      "inputTokens": 7138,
-      "outputTokens": 3639,
-      "lastError": null,
+      "inputTokens": 10979,
+      "outputTokens": 5747,
+      "lastError": "no passed fields",
       "updatedAt": "2026-12-01T09:36:19.559Z"
     },
     "saarc-higher-education-commission-hec-pakistan": {
       "seedId": "hec-saarc-chair-fellowship-scholarship",
       "programId": "saarc-higher-education-commission-hec-pakistan",
-      "status": "published",
+      "status": "verifying",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -11836,8 +11844,8 @@
         "cycles[0].dates.deadline",
         "cycles[0].dates.studyStart"
       ],
-      "attempts": 2,
-      "notes": "Extracted scholarship details for SAARC students at BUP from the official HEC announcement. The scholarship offers an 80% tuition fee waiver for Pakistani students. Application is direct to BUP.",
+      "attempts": 3,
+      "notes": "Extracted details for the SAARC scholarship at Bangladesh University of Professionals (BUP) for 2026-27. The scholarship offers an 80% tuition fee waiver for Pakistani students. Application is direct to the university.",
       "sources": [
         "https://www.hec.gov.pk/english/HECAnnouncements/Pages/SAARC-Scholarship.aspx"
       ],
@@ -11845,18 +11853,18 @@
         "https://www.hec.gov.pk/english/HECAnnouncements/Pages/SAARC-Scholarship.aspx": "0ca6f529b9a9b76912d53b83987de310c2d71b33cbd7c706d5c8dbe23fc81780"
       },
       "lastResearchedAt": "2026-12-01T09:00:34.141Z",
-      "turns": 4,
-      "fetches": 2,
+      "turns": 6,
+      "fetches": 3,
       "searches": 0,
-      "inputTokens": 6816,
-      "outputTokens": 2923,
+      "inputTokens": 10588,
+      "outputTokens": 4272,
       "lastError": null,
-      "updatedAt": "2026-12-01T09:00:34.141Z"
+      "updatedAt": "2026-12-01T09:36:19.559Z"
     },
     "higher-education-commission-hec-pakistan-campus-france": {
       "seedId": "hec-pak-france-peridot-research-program",
       "programId": "higher-education-commission-hec-pakistan-campus-france",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fields",
@@ -11865,7 +11873,7 @@
         "cycles[0].label",
         "sources[0].lastVerified"
       ],
-      "attempts": 1,
+      "attempts": 2,
       "notes": "The PERIDOT program is a bilateral research collaboration between Pakistan and France, managed by HEC and Campus France. It is a research grant program for faculty and researchers, not a degree-seeking scholarship for students. The official page confirms it is a research proposal call, not a student scholarship.",
       "sources": [
         "https://www.hec.gov.pk/english/HECAnnouncements/Pages/PERIDOT.aspx"
@@ -11880,7 +11888,7 @@
       "inputTokens": 2662,
       "outputTokens": 1140,
       "lastError": null,
-      "updatedAt": "2026-12-01T07:35:37.946Z"
+      "updatedAt": "2026-12-01T09:36:19.559Z"
     },
     "higher-education-commission-hec-pakistan-pm-youth-programme": {
       "seedId": "hec-pmnls-laptop-scheme",
