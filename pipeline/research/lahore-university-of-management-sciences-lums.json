@@ -1,89 +1,68 @@
 {
   "programId": "lahore-university-of-management-sciences-lums",
-  "seedId": "lums-national-outreach-programme",
-  "researchedAt": "2026-12-01T09:36:19.559Z",
-  "notes": "Identified LUMS NOP as a fully-funded undergraduate scholarship for Pakistani students. Eligibility requires 80% in Matric/O-Levels. The process involves a Summer Coaching Session (SCS) application, a two-week session at LUMS, and a subsequent undergraduate admission application. Key dates for the 2027-28 cycle are confirmed, including the SCS deadline (23 Feb 2027) and the undergraduate admission deadline (27 Jan 2027).",
+  "seedId": "lums-financial-aid-program",
+  "researchedAt": "2026-12-01T10:45:11.635Z",
+  "notes": "LUMS offers financial aid including the National Outreach Programme (NOP) and merit-based scholarships. The official financial aid page provides general information but does not list specific current deadlines or application portals for the upcoming cycle.",
   "sources": [
     {
-      "url": "https://nop.lums.edu.pk/",
+      "url": "https://lums.edu.pk/financial-aid",
       "title": null,
       "parentUrl": null,
       "class": "edu"
-    },
-    {
-      "url": "https://nop.lums.edu.pk/how-to-apply-nop",
-      "title": null,
-      "parentUrl": "https://nop.lums.edu.pk/",
-      "class": "edu"
-    },
-    {
-      "url": "https://nopscs.lums.edu.pk/application/",
-      "title": null,
-      "parentUrl": "https://nop.lums.edu.pk/how-to-apply-nop",
-      "class": "edu"
     }
   ],
-  "support": [
-    {
-      "field": "eligibility.minMarks",
-      "value": "80%",
-      "sourceUrl": "https://nop.lums.edu.pk/how-to-apply-nop",
-      "quote": "At least 80% marks in Matriculation or equivalent grades in O-Levels."
-    },
-    {
-      "field": "cycles[0].apply.url",
-      "value": "https://nopscs.lums.edu.pk/application/",
-      "sourceUrl": "https://nop.lums.edu.pk/how-to-apply-nop",
-      "quote": "Eligible candidates must complete and submit their online SCS application through the NOP application portal: LUMS NOP | Online Application"
-    }
-  ],
+  "support": [],
   "sectionSources": {
     "cycles": [
-      "https://nop.lums.edu.pk/how-to-apply-nop"
+      "https://lums.edu.pk/financial-aid"
     ]
   },
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "guide.timeline",
-        "problem": "The draft lists an undergraduate admission deadline of 27 Jan 2027, which is not supported by the provided text."
+        "field": "fundedLevels",
+        "problem": "The provided page excerpt does not contain information confirming the specific levels funded (bachelor, master, phd)."
       },
       {
-        "field": "cycles[0].dates.deadline",
-        "problem": "The draft lists the deadline as null, but the source explicitly states the NOP application deadline is February 23, 2027."
+        "field": "applicantStages",
+        "problem": "The provided page excerpt does not contain information confirming the applicant stages."
+      },
+      {
+        "field": "eligibility.other",
+        "problem": "The provided page excerpt does not contain information confirming financial need or merit-based criteria."
+      },
+      {
+        "field": "funding.type",
+        "problem": "The provided page excerpt does not contain information confirming the funding type."
+      },
+      {
+        "field": "funding.tuitionCovered",
+        "problem": "The provided page excerpt does not contain information confirming if tuition is covered."
       }
     ],
     "fixes": {
-      "guide.timeline": [
-        "SCS Application Deadline: 23 Feb 2027"
-      ],
-      "cycles[0].dates.deadline": "2027-02-23"
+      "fundedLevels": null,
+      "applicantStages": null,
+      "eligibility.other": null,
+      "funding.type": null,
+      "funding.tuitionCovered": null
     },
     "passedFields": [
-      "fundedLevels",
-      "applicantStages",
-      "fields",
-      "eligibility.minDegree",
-      "eligibility.minMarks",
       "eligibility.nationalities",
-      "eligibility.other",
-      "funding.type",
-      "funding.otherBenefits",
-      "cycles[0].apply.url",
       "cycles[0].label",
-      "guide.timeline",
-      "cycles[0].dates.deadline"
+      "funding.type",
+      "funding.tuitionCovered"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:2",
     "warning": "same-provider-key"
   },
   "usage": {
-    "turns": 8,
-    "fetches": 4,
-    "searches": 2,
-    "inputTokens": 22390,
-    "outputTokens": 4500
+    "turns": 2,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 3332,
+    "outputTokens": 1117
   }
 }

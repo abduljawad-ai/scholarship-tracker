@@ -244,10 +244,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 899
+        "2026-12-01": 904
       },
       "tokensByDay": {
-        "2026-12-01": 1684006
+        "2026-12-01": 1694643
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -295,10 +295,10 @@
         "gemini:2": {
           "callsByDay": {
             "2026-11-29": 1,
-            "2026-12-01": 301
+            "2026-12-01": 303
           },
           "tokensByDay": {
-            "2026-12-01": 578995
+            "2026-12-01": 583089
           },
           "cooldownUntil": "2026-12-01T07:59:59.620Z",
           "lastError": "lease failed",
@@ -307,10 +307,10 @@
         },
         "gemini:1": {
           "callsByDay": {
-            "2026-12-01": 298
+            "2026-12-01": 300
           },
           "tokensByDay": {
-            "2026-12-01": 561274
+            "2026-12-01": 565558
           },
           "cooldownUntil": "2026-12-01T07:59:59.421Z",
           "lastError": "lease failed",
@@ -320,10 +320,10 @@
         },
         "gemini:8": {
           "callsByDay": {
-            "2026-12-01": 300
+            "2026-12-01": 301
           },
           "tokensByDay": {
-            "2026-12-01": 543737
+            "2026-12-01": 545996
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -14743,45 +14743,32 @@
       "updatedAt": "2026-12-01T10:45:11.635Z"
     },
     "lahore-university-of-management-sciences-lums": {
-      "seedId": "lums-national-outreach-programme",
+      "seedId": "lums-financial-aid-program",
       "programId": "lahore-university-of-management-sciences-lums",
       "status": "published",
       "verification": "partial",
       "passedFields": [
-        "fundedLevels",
-        "applicantStages",
-        "fields",
-        "eligibility.minDegree",
-        "eligibility.minMarks",
         "eligibility.nationalities",
-        "eligibility.other",
-        "funding.type",
-        "funding.otherBenefits",
-        "cycles[0].apply.url",
         "cycles[0].label",
-        "guide.timeline",
-        "cycles[0].dates.deadline"
+        "funding.type",
+        "funding.tuitionCovered"
       ],
-      "attempts": 1,
-      "notes": "Identified LUMS NOP as a fully-funded undergraduate scholarship for Pakistani students. Eligibility requires 80% in Matric/O-Levels. The process involves a Summer Coaching Session (SCS) application, a two-week session at LUMS, and a subsequent undergraduate admission application. Key dates for the 2027-28 cycle are confirmed, including the SCS deadline (23 Feb 2027) and the undergraduate admission deadline (27 Jan 2027).",
+      "attempts": 2,
+      "notes": "LUMS offers financial aid including the National Outreach Programme (NOP) and merit-based scholarships. The official financial aid page provides general information but does not list specific current deadlines or application portals for the upcoming cycle.",
       "sources": [
-        "https://nop.lums.edu.pk/",
-        "https://nop.lums.edu.pk/how-to-apply-nop",
-        "https://nopscs.lums.edu.pk/application/"
+        "https://lums.edu.pk/financial-aid"
       ],
       "sourceHashes": {
-        "https://nop.lums.edu.pk/": "0437a65ebcda5cedcf22605c7c3725e5021365aa982597dda07001d941d93b0b",
-        "https://nop.lums.edu.pk/how-to-apply-nop": "7e4addf3303d617b9b72029560cf6bffb8f6cb8b190ebad4289922378aaf2e9f",
-        "https://nopscs.lums.edu.pk/application/": "5ba3afbea68cea7a527684ce798af12f2dbc860813397561674053b7d79b3f6c"
+        "https://lums.edu.pk/financial-aid": "ca4c835cf95504624981400796dc1ba2018e255bd35789b5447ae166e0db0734"
       },
-      "lastResearchedAt": "2026-12-01T09:36:19.559Z",
-      "turns": 8,
-      "fetches": 4,
-      "searches": 2,
-      "inputTokens": 22390,
-      "outputTokens": 4500,
+      "lastResearchedAt": "2026-12-01T10:45:11.635Z",
+      "turns": 2,
+      "fetches": 1,
+      "searches": 0,
+      "inputTokens": 3332,
+      "outputTokens": 1117,
       "lastError": null,
-      "updatedAt": "2026-12-01T09:36:19.559Z"
+      "updatedAt": "2026-12-01T10:45:11.635Z"
     },
     "united-states-educational-foundation-in-pakistan-usefp-us-de": {
       "seedId": "usefp-tea-program",
@@ -14817,10 +14804,10 @@
     "usefp-hubert-humphrey-fellowship": {
       "seedId": "usefp-hubert-humphrey-fellowship",
       "programId": null,
-      "status": "paused",
+      "status": "researching",
       "verification": "failed",
       "passedFields": [],
-      "attempts": 4,
+      "attempts": 5,
       "notes": "Official USEFP Humphrey Fellowship page shows program status Closed and deadline May 20, 2026. No application link provided. Eligibility: Pakistani citizens, 8-18 years experience, 16 years education (bachelor or master), English proficiency via Duolingo/TOEFL/IELTS. Funding covers tuition, airfare, living stipend, health insurance. Mid‑career professionals apply online; no paper application.",
       "sources": [
         "https://www.usefp.org/scholarships/humphrey.cfm"
@@ -14835,8 +14822,8 @@
       "searches": 1,
       "inputTokens": 23937,
       "outputTokens": 7715,
-      "lastError": "no-capacity",
-      "updatedAt": "2026-12-01T10:31:41.547Z"
+      "lastError": null,
+      "updatedAt": "2026-12-01T10:45:11.635Z"
     },
     "institute-of-business-administration-iba-karachi": {
       "seedId": "iba-karachi-financial-assistance",
@@ -16303,27 +16290,6 @@
       "notes": null,
       "sources": [
         "https://www.hec.gov.pk/english/scholarshipsgrants/lao/Pages/default.aspx"
-      ],
-      "sourceHashes": {},
-      "lastResearchedAt": null,
-      "turns": 0,
-      "fetches": 0,
-      "searches": 0,
-      "inputTokens": 0,
-      "outputTokens": 0,
-      "lastError": null,
-      "updatedAt": "2026-12-01T10:45:11.635Z"
-    },
-    "lums-financial-aid-program": {
-      "seedId": "lums-financial-aid-program",
-      "programId": null,
-      "status": "researching",
-      "verification": null,
-      "passedFields": [],
-      "attempts": 2,
-      "notes": null,
-      "sources": [
-        "https://lums.edu.pk/financial-aid"
       ],
       "sourceHashes": {},
       "lastResearchedAt": null,
