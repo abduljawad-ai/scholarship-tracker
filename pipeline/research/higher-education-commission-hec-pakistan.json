@@ -1,11 +1,11 @@
 {
   "programId": "higher-education-commission-hec-pakistan",
-  "seedId": "hec-gwadar-undergraduate-scholarships",
+  "seedId": "hec-allama-iqbal-afghan-scholarships",
   "researchedAt": "2026-12-01T10:45:11.635Z",
-  "notes": "The HEC 'Award of scholarships to students from Gwadar' program is for undergraduate studies in public sector universities in Punjab, KPK, and Sindh. The page explicitly mentions sessions Fall-2022, Spring-2023, and Fall-2023, indicating the program is currently closed or expired for those cycles. No new cycle information is available.",
+  "notes": "The HEC Allama Iqbal Scholarship for Afghan Nationals (AMISP) is exclusively for Afghan nationals, not Pakistani students. As the program does not apply to the target demographic, I am finishing the research.",
   "sources": [
     {
-      "url": "https://www.hec.gov.pk/english/scholarshipsgrants/GUSP/Pages/default.aspx",
+      "url": "https://www.hec.gov.pk/english/scholarshipsgrants/amisp/Pages/default.aspx",
       "title": null,
       "parentUrl": null,
       "class": "gov"
@@ -14,7 +14,7 @@
   "support": [],
   "sectionSources": {
     "cycles": [
-      "https://www.hec.gov.pk/english/scholarshipsgrants/GUSP/Pages/default.aspx"
+      "https://www.hec.gov.pk/english/scholarshipsgrants/amisp/Pages/default.aspx"
     ]
   },
   "verifier": {
@@ -22,40 +22,30 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'intermediate' as the applicant stage, but the source does not specify the current academic level of the applicants, only that they are 'outstanding students of Gwadar' intending to pursue undergraduate studies."
-      },
-      {
-        "field": "funding.type",
-        "problem": "The draft lists funding type as 'unknown', but the source indicates it is a scholarship program."
-      },
-      {
-        "field": "cycles[0].apply.url",
-        "problem": "The draft lists the apply URL as null, but the source contains a link to apply."
+        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the scholarship is for students to pursue these degrees, not for those who already hold them. The page does not specify the current academic status of applicants."
       }
     ],
     "fixes": {
-      "applicantStages": [],
-      "funding.type": "scholarship",
-      "cycles[0].apply.url": "https://www.hec.gov.pk/english/scholarshipsgrants/GUSP/Pages/default.aspx"
+      "applicantStages": []
     },
     "passedFields": [
       "fundedLevels",
       "fields",
       "eligibility.nationalities",
       "eligibility.other",
-      "cycles[0].label",
       "funding.type",
-      "cycles[0].apply.url"
+      "funding.otherBenefits",
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key"
   },
   "usage": {
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 3213,
-    "outputTokens": 1163
+    "inputTokens": 3343,
+    "outputTokens": 1414
   }
 }
