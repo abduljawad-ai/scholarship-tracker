@@ -1,19 +1,13 @@
 {
   "programId": "eth-zurich-switzerland",
   "seedId": "eth-zurich-excellence-scholarship-esop",
-  "researchedAt": "2026-12-01T09:00:34.141Z",
-  "notes": "Confirmed ETH Zurich Excellence Scholarship (ESOP) is open to international students including Pakistanis for Master's level studies. The application window for the 2027 intake is November 1st to November 30th, 2026.",
+  "researchedAt": "2026-12-01T10:45:11.635Z",
+  "notes": "The Excellence Scholarship & Opportunity Programme (ESOP) at ETH Zurich is for Master's students. It covers tuition and living costs (CHF 13,500 per semester from HS27). Applications are via eApply. The next window is Nov 1-30, 2026 for HS27 entry. Applicants must be in the top 10% of their Bachelor's degree.",
   "sources": [
     {
       "url": "https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html",
       "title": null,
       "parentUrl": null,
-      "class": "official-provider"
-    },
-    {
-      "url": "https://ethz.ch/en/studies/master/application/dates.html",
-      "title": null,
-      "parentUrl": "https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html",
       "class": "official-provider"
     }
   ],
@@ -21,27 +15,31 @@
     {
       "field": "cycles[0].dates.opens",
       "value": "2026-11-01",
-      "sourceUrl": "https://ethz.ch/en/studies/master/application/dates.html",
-      "quote": "International Bachelor's degrees: 1 - 30 November 2026"
+      "sourceUrl": "https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html",
+      "quote": "The next application window is open Nov, 1 - Nov, 30 2026"
     },
     {
       "field": "cycles[0].dates.deadline",
       "value": "2026-11-30",
-      "sourceUrl": "https://ethz.ch/en/studies/master/application/dates.html",
-      "quote": "Monday, 30 November 2026 11:59AM Central European Time (CET)"
+      "sourceUrl": "https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html",
+      "quote": "November 1 - 30 (11.59 MEZ)"
     }
   ],
   "sectionSources": {
     "cycles": [
-      "https://ethz.ch/en/studies/master/application/dates.html"
+      "https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html"
     ]
   },
   "verifier": {
     "ok": false,
     "problems": [
       {
+        "field": "applicantStages",
+        "problem": "The draft lists 'bachelor' as the applicant stage, but the source indicates that ETH Bachelor students are eligible for a consecutive Master programme, meaning the applicant stage is 'bachelor' (correct) but the draft implies this is the only stage. The source does not restrict this to only Pakistani students; it is open to all students."
+      },
+      {
         "field": "eligibility.nationalities",
-        "problem": "The scholarship is open to all international students, not specifically restricted to Pakistani students."
+        "problem": "The source does not state that the scholarship is restricted to Pakistani students. It is open to all students."
       }
     ],
     "fixes": {
@@ -49,26 +47,25 @@
     },
     "passedFields": [
       "fundedLevels",
-      "applicantStages",
-      "fields",
       "eligibility.minDegree",
+      "eligibility.minMarks",
       "eligibility.other",
       "funding.type",
+      "funding.currency",
       "funding.otherBenefits",
       "cycles[0].dates.opens",
       "cycles[0].dates.deadline",
-      "cycles[0].label",
-      "eligibility.nationalities"
+      "cycles[0].label"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:8",
     "warning": "same-provider-key"
   },
   "usage": {
-    "turns": 4,
+    "turns": 2,
     "fetches": 1,
-    "searches": 1,
-    "inputTokens": 6948,
-    "outputTokens": 2454
+    "searches": 0,
+    "inputTokens": 4046,
+    "outputTokens": 1807
   }
 }
