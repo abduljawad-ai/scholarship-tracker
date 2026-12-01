@@ -1,11 +1,11 @@
 {
   "programId": "higher-education-commission-hec-pakistan",
-  "seedId": "hec-us-pakistan-knowledge-corridor",
+  "seedId": "hec-overseas-scholarships-ms-phd",
   "researchedAt": "2026-12-01T10:45:11.635Z",
-  "notes": "The HEC US-Pakistan Knowledge Corridor PhD Scholarship Program page has been read. It confirms the program exists for PhD studies in US universities. The page mentions 'Scholarships are Open' but does not provide a specific deadline or application portal link on the main page. I have sufficient information to conclude the research based on the provided content.",
+  "notes": "The HEC Overseas Scholarship for MS/MPhil leading to PhD (Phase-II) is currently closed for new applications. The official page confirms the program is for MS/MPhil leading to PhD and covers all disciplines.",
   "sources": [
     {
-      "url": "https://www.hec.gov.pk/english/scholarshipsgrants/US-Pakcorridor/Pages/default.aspx",
+      "url": "https://www.hec.gov.pk/english/scholarshipsgrants/OSSP/Pages/default.aspx",
       "title": null,
       "parentUrl": null,
       "class": "gov"
@@ -14,7 +14,7 @@
   "support": [],
   "sectionSources": {
     "cycles": [
-      "https://www.hec.gov.pk/english/scholarshipsgrants/US-Pakcorridor/Pages/default.aspx"
+      "https://www.hec.gov.pk/english/scholarshipsgrants/OSSP/Pages/default.aspx"
     ]
   },
   "verifier": {
@@ -22,46 +22,29 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'master' as the applicant stage, but the program is for PhD scholarships. Applicants typically hold a Master's or Bachelor's degree to apply for a PhD."
-      },
-      {
-        "field": "eligibility.other",
-        "problem": "The draft states 'top 100', but the source specifies two distinct categories: Top 50 and Top 51-100."
-      },
-      {
-        "field": "cycles[0].status",
-        "problem": "The page states 'Scholarships are Open', but the draft does not provide a specific deadline or open date, making the status 'open' unverifiable without a timeframe."
+        "problem": "The draft lists 'bachelor' as the applicant stage for a program that includes MS/MPhil leading to PhD. While the program is for MS/MPhil leading to PhD, the page does not explicitly state that bachelor degree holders are the only eligible applicants; it mentions the program is for 'Direct PhD & MS/MPhil leading to PhD'. Without explicit confirmation of the entry requirement, this is an assumption."
       }
     ],
     "fixes": {
-      "applicantStages": [
-        "master",
-        "bachelor"
-      ],
-      "eligibility.other": [
-        "Must secure admission in top 100 QS World Ranked US University",
-        "Valid GRE General (min 300) or HAT (min 60%)"
-      ]
+      "applicantStages": null
     },
     "passedFields": [
       "fundedLevels",
       "fields",
-      "eligibility.englishTest",
       "eligibility.nationalities",
+      "eligibility.other",
       "funding.type",
-      "cycles[0].label",
-      "applicantStages",
-      "eligibility.other"
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key"
   },
   "usage": {
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 3587,
-    "outputTokens": 1175
+    "inputTokens": 3546,
+    "outputTokens": 1452
   }
 }

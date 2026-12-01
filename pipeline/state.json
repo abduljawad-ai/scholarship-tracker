@@ -244,10 +244,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 828
+        "2026-12-01": 831
       },
       "tokensByDay": {
-        "2026-12-01": 1532550
+        "2026-12-01": 1538835
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -295,10 +295,10 @@
         "gemini:2": {
           "callsByDay": {
             "2026-11-29": 1,
-            "2026-12-01": 273
+            "2026-12-01": 276
           },
           "tokensByDay": {
-            "2026-12-01": 521474
+            "2026-12-01": 527759
           },
           "cooldownUntil": "2026-12-01T07:59:59.620Z",
           "lastError": "lease failed",
@@ -14266,34 +14266,34 @@
       "updatedAt": "2026-12-01T09:36:19.559Z"
     },
     "higher-education-commission-hec-pakistan": {
-      "seedId": "hec-us-pakistan-knowledge-corridor",
+      "seedId": "hec-overseas-scholarships-ms-phd",
       "programId": "higher-education-commission-hec-pakistan",
       "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
         "fields",
-        "eligibility.englishTest",
         "eligibility.nationalities",
+        "eligibility.other",
         "funding.type",
-        "cycles[0].label",
-        "applicantStages",
-        "eligibility.other"
+        "cycles[0].label"
       ],
-      "attempts": 1,
-      "notes": "The HEC US-Pakistan Knowledge Corridor PhD Scholarship Program page has been read. It confirms the program exists for PhD studies in US universities. The page mentions 'Scholarships are Open' but does not provide a specific deadline or application portal link on the main page. I have sufficient information to conclude the research based on the provided content.",
+      "attempts": 3,
+      "notes": "The HEC Overseas Scholarship for MS/MPhil leading to PhD (Phase-II) is currently closed for new applications. The official page confirms the program is for MS/MPhil leading to PhD and covers all disciplines.",
       "sources": [
-        "https://www.hec.gov.pk/english/scholarshipsgrants/US-Pakcorridor/Pages/default.aspx"
+        "https://www.hec.gov.pk/english/scholarshipsgrants/OSSP/Pages/default.aspx"
       ],
       "sourceHashes": {
-        "https://www.hec.gov.pk/english/scholarshipsgrants/US-Pakcorridor/Pages/default.aspx": "41e0917c1f4801074b98e48856586df4978008e0318bb36c2552f3e06cbd2bfc"
+        "https://www.hec.gov.pk/english/scholarshipsgrants/OSSP/Pages/default.aspx": "74aab36775eb5360f700da1bf18e151b171bd6a62672cb3ee8798ec9cef7e00c",
+        "https://www.hec.gov.pk/english/scholarshipsgrants/OSSPhase-III/Pages/default.aspx": "0c4ac110144c9a4cb68f0400c21e3c3b66f6b14490cb464e1e6f2721564942ab",
+        "https://www.hec.gov.pk/english/scholarshipsgrants/OSSPhase-III/Pages/Batch-4.aspx": "b32f7d467c7882f192b9a7b7a77beeabbc97d9fb1c2a490206f2b8a1d2257bfa"
       },
       "lastResearchedAt": "2026-12-01T10:45:11.635Z",
-      "turns": 2,
-      "fetches": 1,
-      "searches": 0,
-      "inputTokens": 3587,
-      "outputTokens": 1175,
+      "turns": 16,
+      "fetches": 11,
+      "searches": 2,
+      "inputTokens": 32058,
+      "outputTokens": 6954,
       "lastError": null,
       "updatedAt": "2026-12-01T10:45:11.635Z"
     },
@@ -16075,31 +16075,6 @@
       "lastError": "no-capacity",
       "updatedAt": "2026-12-01T10:31:41.547Z"
     },
-    "hec-overseas-scholarships-ms-phd": {
-      "seedId": "hec-overseas-scholarships-ms-phd",
-      "programId": null,
-      "status": "researching",
-      "verification": "failed",
-      "passedFields": [],
-      "attempts": 3,
-      "notes": "The Higher Education Commission (HEC) Pakistan offers an overseas PhD scholarship under Phase‑III (Batch‑4). Applications are open with a deadline of 28‑August‑2026. The scholarship is fully for PhD studies, targeting Pakistani nationals, but specific funding details and application portal URL are not provided in the excerpts.",
-      "sources": [
-        "https://www.hec.gov.pk/english/scholarshipsgrants/OSSP/Pages/default.aspx"
-      ],
-      "sourceHashes": {
-        "https://www.hec.gov.pk/english/scholarshipsgrants/OSSP/Pages/default.aspx": "74aab36775eb5360f700da1bf18e151b171bd6a62672cb3ee8798ec9cef7e00c",
-        "https://www.hec.gov.pk/english/scholarshipsgrants/OSSPhase-III/Pages/default.aspx": "0c4ac110144c9a4cb68f0400c21e3c3b66f6b14490cb464e1e6f2721564942ab",
-        "https://www.hec.gov.pk/english/scholarshipsgrants/OSSPhase-III/Pages/Batch-4.aspx": "b32f7d467c7882f192b9a7b7a77beeabbc97d9fb1c2a490206f2b8a1d2257bfa"
-      },
-      "lastResearchedAt": null,
-      "turns": 14,
-      "fetches": 10,
-      "searches": 2,
-      "inputTokens": 28512,
-      "outputTokens": 5502,
-      "lastError": null,
-      "updatedAt": "2026-12-01T10:45:11.635Z"
-    },
     "hec-law-graduates-scholarship-program": {
       "seedId": "hec-law-graduates-scholarship-program",
       "programId": null,
@@ -16581,6 +16556,25 @@
     },
     "hec-post-doctoral-fellowship-programme": {
       "seedId": "hec-post-doctoral-fellowship-programme",
+      "programId": null,
+      "status": "researching",
+      "verification": null,
+      "passedFields": [],
+      "attempts": 1,
+      "notes": null,
+      "sources": [],
+      "sourceHashes": {},
+      "lastResearchedAt": null,
+      "turns": 0,
+      "fetches": 0,
+      "searches": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "lastError": null,
+      "updatedAt": "2026-12-01T10:45:11.635Z"
+    },
+    "hec-interim-placement-fresh-phds": {
+      "seedId": "hec-interim-placement-fresh-phds",
       "programId": null,
       "status": "researching",
       "verification": null,
