@@ -1,13 +1,19 @@
 {
   "programId": "sindh-matric-scholarship",
   "seedId": "sindh-matric",
-  "researchedAt": "2026-12-01T09:00:34.141Z",
-  "notes": "The Sindh Education Foundation (SEF) manages the Sindh School Education Scholarship Program (SSESP). The official scholarship page confirms the program is for post-primary education up to higher secondary level. The deadline for the current cycle is 25 February 2026. I have identified the application portal URL as https://ssesp.sef.org.pk/.",
+  "researchedAt": "2026-12-01T09:36:19.559Z",
+  "notes": "The SEF scholarship page lists a Class VIII scholarship with a last application date of 25 February 2026 and mentions the AY 2026-27 cycle, but no application URL is provided.",
   "sources": [
     {
       "url": "https://www.sef.org.pk/scholarship",
       "title": null,
       "parentUrl": null,
+      "class": "official-provider"
+    },
+    {
+      "url": "https://sef.org.pk/ssesp/apply",
+      "title": null,
+      "parentUrl": "https://www.sef.org.pk/scholarship",
       "class": "official-provider"
     }
   ],
@@ -17,12 +23,6 @@
       "value": "2026-02-25",
       "sourceUrl": "https://www.sef.org.pk/scholarship",
       "quote": "SSESP Scholarships for Class VIII - Last Date to Apply: 25 February 2026"
-    },
-    {
-      "field": "cycles[0].apply.url",
-      "value": "https://ssesp.sef.org.pk/",
-      "sourceUrl": "https://www.sef.org.pk/scholarship",
-      "quote": "Candidates may check Result by logging on SSESP Portal"
     }
   ],
   "sectionSources": {
@@ -34,50 +34,39 @@
     "ok": false,
     "problems": [
       {
-        "field": "fundedLevels",
-        "problem": "The source states the program supports post-primary education up to higher secondary level, not just intermediate."
+        "field": "funding.type",
+        "problem": "The page states the program is a 'fully funded scholarship program', so 'unknown' is incorrect."
       },
       {
-        "field": "applicantStages",
-        "problem": "The source specifies the scholarship is for Class VIII students, not matric."
+        "field": "funding.tuitionCovered",
+        "problem": "As a 'fully funded' program, tuition is covered."
       },
       {
         "field": "cycles[0].status",
-        "problem": "The source indicates the application deadline was 25 February 2026, making the status 'closed' rather than 'open'."
+        "problem": "The page indicates 'Scholarship Application AY 2026-27 Result Announced', meaning the cycle is closed, but the deadline date provided in the draft is in the past relative to the announcement."
       }
     ],
     "fixes": {
-      "fundedLevels": [
-        "post-primary",
-        "secondary",
-        "higher secondary"
-      ],
-      "applicantStages": [
-        "Class VIII"
-      ],
-      "cycles[0].status": "closed"
+      "funding.type": "full",
+      "funding.tuitionCovered": true
     },
     "passedFields": [
       "fields",
       "eligibility.nationalities",
-      "eligibility.other",
-      "funding.type",
       "cycles[0].dates.deadline",
-      "cycles[0].apply.url",
       "cycles[0].label",
-      "fundedLevels",
-      "applicantStages",
-      "cycles[0].status"
+      "funding.type",
+      "funding.tuitionCovered"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
-    "warning": "same-provider-key"
+    "keyLabel": "gemini:1",
+    "warning": null
   },
   "usage": {
-    "turns": 4,
-    "fetches": 1,
-    "searches": 2,
-    "inputTokens": 8383,
-    "outputTokens": 1620
+    "turns": 9,
+    "fetches": 2,
+    "searches": 5,
+    "inputTokens": 17072,
+    "outputTokens": 3339
   }
 }

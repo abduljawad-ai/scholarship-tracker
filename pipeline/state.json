@@ -119,10 +119,10 @@
       "callsByDay": {
         "2026-11-28": 9,
         "2026-11-29": 91,
-        "2026-12-01": 463
+        "2026-12-01": 465
       },
       "tokensByDay": {
-        "2026-12-01": 902583
+        "2026-12-01": 906955
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -175,10 +175,10 @@
           "callsByDay": {
             "2026-11-28": 1,
             "2026-11-29": 12,
-            "2026-12-01": 62
+            "2026-12-01": 63
           },
           "tokensByDay": {
-            "2026-12-01": 115018
+            "2026-12-01": 116665
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -203,10 +203,10 @@
           "callsByDay": {
             "2026-11-28": 1,
             "2026-11-29": 9,
-            "2026-12-01": 60
+            "2026-12-01": 61
           },
           "tokensByDay": {
-            "2026-12-01": 120730
+            "2026-12-01": 123455
           },
           "cooldownUntil": "2026-11-29T11:42:15.863Z",
           "lastError": "lease failed",
@@ -244,10 +244,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 595
+        "2026-12-01": 597
       },
       "tokensByDay": {
-        "2026-12-01": 1045368
+        "2026-12-01": 1047537
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -295,7 +295,7 @@
         "gemini:2": {
           "callsByDay": {
             "2026-11-29": 1,
-            "2026-12-01": 162
+            "2026-12-01": 163
           },
           "tokensByDay": {
             "2026-12-01": 281984
@@ -307,10 +307,10 @@
         },
         "gemini:1": {
           "callsByDay": {
-            "2026-12-01": 183
+            "2026-12-01": 184
           },
           "tokensByDay": {
-            "2026-12-01": 329368
+            "2026-12-01": 331537
           },
           "cooldownUntil": "2026-12-01T07:59:59.421Z",
           "lastError": "lease failed",
@@ -10794,34 +10794,32 @@
     "sindh-matric-scholarship": {
       "seedId": "sindh-matric",
       "programId": "sindh-matric-scholarship",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fields",
         "eligibility.nationalities",
-        "eligibility.other",
-        "funding.type",
         "cycles[0].dates.deadline",
-        "cycles[0].apply.url",
         "cycles[0].label",
-        "fundedLevels",
-        "applicantStages",
-        "cycles[0].status"
+        "funding.type",
+        "funding.tuitionCovered"
       ],
       "attempts": 5,
-      "notes": "The Sindh Education Foundation (SEF) manages the Sindh School Education Scholarship Program (SSESP). The official scholarship page confirms the program is for post-primary education up to higher secondary level. The deadline for the current cycle is 25 February 2026. I have identified the application portal URL as https://ssesp.sef.org.pk/.",
+      "notes": "The SEF scholarship page lists a Class VIII scholarship with a last application date of 25 February 2026 and mentions the AY 2026-27 cycle, but no application URL is provided.",
       "sources": [
-        "https://www.sef.org.pk/scholarship"
+        "https://www.sef.org.pk/scholarship",
+        "https://sef.org.pk/ssesp/apply"
       ],
       "sourceHashes": {
-        "https://www.sef.org.pk/scholarship": "6b595dd197cbff9ee204bb925bf4b590405c7d6199cdeb04abeef341d6bc5440"
+        "https://www.sef.org.pk/scholarship": "a06b5c75bb1b7c280a74cd457ec3f775b51b7d48ecd40e7a496c5898d816cef1",
+        "https://sef.org.pk/ssesp/apply": "16be4378975976dbeb73edb018940d71694f203d5bf36b8f1efed3703c7a3c0b"
       },
-      "lastResearchedAt": "2026-12-01T09:00:34.141Z",
-      "turns": 10,
-      "fetches": 3,
-      "searches": 3,
-      "inputTokens": 18986,
-      "outputTokens": 4603,
+      "lastResearchedAt": "2026-12-01T09:36:19.559Z",
+      "turns": 19,
+      "fetches": 5,
+      "searches": 8,
+      "inputTokens": 36058,
+      "outputTokens": 7942,
       "lastError": null,
       "updatedAt": "2026-12-01T09:36:19.559Z"
     },
@@ -11015,7 +11013,7 @@
     "higher-education-commission-hec-pakistan-usaid": {
       "seedId": "hec-pak-usaid-needs-based-scholarship",
       "programId": "higher-education-commission-hec-pakistan-usaid",
-      "status": "published",
+      "status": "researching",
       "verification": "passed",
       "passedFields": [
         "fundedLevels",
@@ -11027,7 +11025,7 @@
         "funding.otherBenefits",
         "cycles[0].label"
       ],
-      "attempts": 1,
+      "attempts": 2,
       "notes": "The USAID-funded Merit and Needs-Based Scholarship Program (MNBSP) is managed by HEC for Pakistani students. The official page explicitly states that the program is currently closed for new scholarship intake.",
       "sources": [
         "https://www.hec.gov.pk/english/scholarshipsgrants/USAID-NeedsBased/Pages/default.aspx"
@@ -11042,7 +11040,7 @@
       "inputTokens": 3194,
       "outputTokens": 1305,
       "lastError": null,
-      "updatedAt": "2026-12-01T07:35:37.946Z"
+      "updatedAt": "2026-12-01T09:36:19.559Z"
     },
     "provision-of-higher-education-opportunities-for-the-students": {
       "seedId": "hec-balochistan-fata-opportunities",
