@@ -146,3 +146,69 @@ Purpose 3/3 · Hierarchy 3/3 · Psychology 3/3 · Responsive 3/3 · States 3/3 �
   or drops each field, and a missing deadline reads "Not listed".
 
 `SHIP`
+
+## Review record — 2026-12-01
+
+Commit `6e140af` on `main`, after the agentic-pipeline work (Tasks 1–16). Evidence set:
+21 screenshots in `test-results/design-review/` — home, listing, archive, leads,
+my-applications, about, and 404 at 360/768/1440 px, plus dark mode for home, listing, and
+about — and the new source panel expanded at 360/768/1440 px. One fix landed during the
+review; the record below describes the shipped state.
+
+### Score
+
+Purpose 3/3 · Hierarchy 3/3 · Psychology 3/3 · Responsive 3/3 · States 3/3 · Access 3/3
+= **18/18 = 100/100 — PORTFOLIO-GRADE**
+
+### Automatic fails
+
+- none
+
+### Evidence
+
+- **Purpose.** The home masthead names the job and the search is the only saturated action.
+  Each listing puts the deadline, funding, and apply answers in one bar, with "Where this
+  comes from (N)" directly beneath the header. Apply appears only for an open or upcoming
+  cycle with a real URL; Chevening (closed) and DAAD (upcoming, no URL) both explain the
+  absence and carry no dead button.
+- **Hierarchy.** One face, Inter Variable; display, body, data, and labels separate by
+  scale, weight, and tracking. One `button--primary` per page, confirmed by the automated
+  count. Register rows scan stamp → title → funding/deadline.
+- **Psychology.** Three top-level nav links. The compact filter bar holds four always-visible
+  decisions plus two under "More filters"; the quick chips add presets, not new decisions.
+  Feedback is synchronous, so it lands under 100 ms. The tracker empty state and the stamped
+  404 keep the peak-end polish.
+- **Responsive.** 360/768/1440 clean; the 1024 px overflow test passes. The register is
+  one card per row at 360/768 and two at 1440; the listing moves its "Before you apply" rail
+  beside the sheet at 1440 and below it at 768. No horizontal overflow anywhere.
+- **States.** Hover, focus-visible, active, and disabled are styled (`global.css:227`,
+  `global.css:439`). Empty (no saved applications, no filter matches), error (invalid backup
+  code), and success (saved and restored) are covered by e2e. No asynchronous action exists
+  on the public pages, so no loading state is reachable. Reduced motion is handled at
+  `global.css:253`; scrollbars are themed at `global.css:144`.
+- **Access.** axe reports no serious violations on home, listing, archive, and
+  my-applications. Body text is at least 4.5:1; the control border measures 3.83:1 light and
+  3.86:1 dark. Every standalone target measures at least 44×44 px. Status is carried by
+  label text and border, never colour alone. The source panel is a native `<details>`, so
+  it works without JavaScript and in the tab order.
+
+### Fix made during the review
+
+`src/components/SourcesPanel.astro` printed the host twice on every row when a source had no
+page title (all 15 published programs), and a long path could overflow at 360 px. A source
+now shows its title plus host, or its host plus path when the title is missing; the path
+wraps anywhere. `tests/e2e/listing.spec.ts` asserts the two lines are never identical.
+
+### Notes
+
+- The country select carries nine options (All plus eight countries) because the seed set
+  spans eight countries. It is the only decision group above seven. It stays a native select
+  because that is the familiar pattern and it type-aheads; revisit if the 89-seed run grows
+  the list past roughly a dozen.
+- The seed data currently has no confirmed deadlines or apply URLs (Task 3 gating), so the
+  shipped screens show "Not listed" and no Apply button everywhere. That is the trust rules
+  working, not a design defect; the live run republishes verified values.
+- The `2026-11-27` evidence bullets describe the pre-agentic trust UI and are kept as
+  history only.
+
+`SHIP`
