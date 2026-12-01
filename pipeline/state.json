@@ -201,7 +201,7 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 14
+        "2026-12-01": 17
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -246,7 +246,7 @@
         },
         "gemini:1": {
           "callsByDay": {
-            "2026-12-01": 11
+            "2026-12-01": 14
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -254,12 +254,12 @@
           "disabledAt": null,
           "lastFailureKind": "request",
           "tokensByDay": {
-            "2026-12-01": 23917
+            "2026-12-01": 29135
           }
         }
       },
       "tokensByDay": {
-        "2026-12-01": 27950
+        "2026-12-01": 33168
       }
     }
   },
@@ -4032,6 +4032,36 @@
       "searches": 0,
       "inputTokens": 3788,
       "outputTokens": 1236,
+      "lastError": null,
+      "updatedAt": "2026-12-01T06:59:03.093Z"
+    },
+    "hec-need-based": {
+      "seedId": "hec",
+      "programId": "hec-need-based",
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "eligibility.nationalities",
+        "eligibility.other",
+        "funding.type",
+        "cycles[0].label",
+        "fundedLevels",
+        "applicantStages"
+      ],
+      "attempts": 1,
+      "notes": "The HEC Need-Based Scholarship is a government-funded program for Pakistani students at participating public sector universities. The official page confirms the program exists but does not provide a centralized deadline or application portal, as these are managed by individual institutions. No further information can be retrieved from the official HEC page.",
+      "sources": [
+        "https://www.hec.gov.pk/english/scholarshipsgrants/NBS/Pages/default.aspx"
+      ],
+      "sourceHashes": {
+        "https://www.hec.gov.pk/english/scholarshipsgrants/NBS/Pages/default.aspx": "5680a63c92f34a89e15f1f5085b2ec69b86d128f2215896c8849c7610a194930"
+      },
+      "lastResearchedAt": "2026-12-01T06:59:03.093Z",
+      "turns": 2,
+      "fetches": 1,
+      "searches": 0,
+      "inputTokens": 2776,
+      "outputTokens": 1241,
       "lastError": null,
       "updatedAt": "2026-12-01T06:59:03.093Z"
     }

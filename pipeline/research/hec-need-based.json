@@ -1,0 +1,59 @@
+{
+  "programId": "hec-need-based",
+  "seedId": "hec",
+  "researchedAt": "2026-12-01T06:59:03.093Z",
+  "notes": "The HEC Need-Based Scholarship is a government-funded program for Pakistani students at participating public sector universities. The official page confirms the program exists but does not provide a centralized deadline or application portal, as these are managed by individual institutions. No further information can be retrieved from the official HEC page.",
+  "sources": [
+    {
+      "url": "https://www.hec.gov.pk/english/scholarshipsgrants/NBS/Pages/default.aspx",
+      "title": null,
+      "parentUrl": null,
+      "class": "gov"
+    }
+  ],
+  "support": [],
+  "sectionSources": {
+    "cycles": [
+      "https://www.hec.gov.pk/english/scholarshipsgrants/NBS/Pages/default.aspx"
+    ]
+  },
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "fundedLevels",
+        "problem": "The source does not specify that the scholarship is for master's students; it only mentions 'higher education' generally, and the program is typically for undergraduate studies."
+      },
+      {
+        "field": "applicantStages",
+        "problem": "The source does not specify that the scholarship is for master's students."
+      }
+    ],
+    "fixes": {
+      "fundedLevels": [
+        "bachelor"
+      ],
+      "applicantStages": [
+        "bachelor"
+      ]
+    },
+    "passedFields": [
+      "eligibility.nationalities",
+      "eligibility.other",
+      "funding.type",
+      "cycles[0].label",
+      "fundedLevels",
+      "applicantStages"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:1",
+    "warning": "same-provider-key"
+  },
+  "usage": {
+    "turns": 2,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 2776,
+    "outputTokens": 1241
+  }
+}
