@@ -1,13 +1,16 @@
 ---
 import Icon from './Icon.astro'
+import { applyText } from '../lib/verification'
 
 interface Props {
   applyUrl: string
   label: string
   officialUrl: string
+  unverified?: boolean
 }
 
-const { applyUrl, label, officialUrl } = Astro.props
+const { applyUrl, label, officialUrl, unverified = false } = Astro.props
+const label2 = applyText(label, unverified)
 ---
 
 {/* Sticky inside the cycle panel, so the button always belongs to the cycle
@@ -17,7 +20,7 @@ const { applyUrl, label, officialUrl } = Astro.props
   <div class="apply-bar__inner">
     <a class="button--primary" href={applyUrl} rel="noopener noreferrer">
       <Icon name="external" size={16} />
-      Apply for {label} on the official portal
+      {label2}
     </a>
     <a class="apply-bar__official" href={officialUrl} rel="noopener noreferrer">
       <Icon name="source" size={15} />

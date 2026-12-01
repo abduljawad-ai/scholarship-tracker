@@ -2,6 +2,7 @@
 import Icon from './Icon.astro'
 import { DEFAULT_CURRENT_LEVEL } from '../lib/constants'
 import type { ProgramIndexEntry } from '../lib/filters'
+import { cardBadge } from '../lib/verification'
 import { daysUntil, formatDate, fundingLabel, studyLevelLabel } from '../lib/format'
 
 interface Props {
@@ -14,23 +15,15 @@ const archived = entry.status === 'archived'
 const hasDeadline = entry.nextDeadline !== null
 const isLead = entry.kind === 'lead'
 
-// Lifecycle (Active / Closed / Not confirmed) is a fact about the cycle, not a
-// trust claim. A lead is never Active/Closed because we have not confirmed it.
-const lifecycleLabel = isLead
-  ? 'Not confirmed'
-  : entry.lifecycle === 'active'
-    ? 'Active'
-    : 'Closed'
-const lifecycleTone = isLead
-  ? 'unverified'
-  : entry.lifecycle === 'active'
-    ? 'verified'
-    : 'closed'
-const lifecycleIcon = isLead
-  ? 'info'
-  : entry.lifecycle === 'active'
-    ? 'check-circle'
-    : 'clock'
+// Lifecycle (Active / Closed / Not confirmed / Unverified) is a fact about the
+// cycle and its source, not a trust score. A lead is never Active/Closed, and an
+// unverified listing is never shown as verified.
+const isLead = entry.kind === 'lead'
+const badge = cardBadge(entry)
+const isUnverified = badge.unverified
+const lifecycleLabel = badge.label
+const lifecycleTone = badge.tone
+const lifecycleIcon = badge.icon
 
 const days = hasDeadline ? daysUntil(entry.nextDeadline!, new Date()) : null
 const countdown =
@@ -68,10 +61,16 @@ const proofLine = isLead
 <article class:list={['feed-card', isLead && 'feed-card--lead']} data-program-id={entry.programId} data-testid="listing-card" data-kind={entry.kind}>
   <div class="feed-card__inner" data-testid={`card-${entry.programId}`}>
     <div class="feed-card__top">
-      <span class={`status-badge status-badge--${lifecycleTone}`} data-lifecycle={entry.lifecycle}>
+      <span class={`status-badge status-badge--${lifecycleTone}`} data-lifecycle={entry.lifecycle} data-verification={isUnverified ? 'unverified' : undefined}>
         <Icon name={lifecycleIcon} size={13} />
         {lifecycleLabel}
       </span>
+      {isUnverified && (
+        <details class="verify-disclosure" data-unverified-disclosure>
+          <summary>Unverified — what this means</summary>
+          <p>Not from a verified source. Details may be inaccurate or the link may be spam. Confirm with the school before applying or paying anything.</p>
+        </details>
+      )}
       <span
         class="chip chip--eligible"
         data-eligible-pill

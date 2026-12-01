@@ -171,6 +171,12 @@ const headApplyNote = headClosed
         <Icon name={headClosed ? 'clock' : 'check'} size={13} />
         {capitalize(defaultCycle.status)}
       </span>
+      {program.verification === 'unverified' && (
+        <span class="status-badge status-badge--unverified" data-verification="unverified">
+          <Icon name="info" size={13} />
+          Unverified
+        </span>
+      )}
       {!headClosed && (
         <span class={`deadline-pill deadline-pill--${headPill.tone}`}>
           <Icon name="calendar" size={13} />
@@ -178,6 +184,12 @@ const headApplyNote = headClosed
         </span>
       )}
     </div>
+
+    {program.verification === 'unverified' && (
+      <p class="unverified-banner" data-unverified-banner>
+        This listing is not from a verified source. Details may be inaccurate or the link may be spam. Confirm with the school before applying or paying anything.
+      </p>
+    )}
 
     <p class="eyebrow">{capitalize(program.providerType)} provider · {program.country}</p>
     <h1>{program.title}</h1>
@@ -444,6 +456,7 @@ const headApplyNote = headClosed
             applyUrl={applyUrl}
             label={cycle.label}
             officialUrl={program.officialUrl}
+            unverified={program.verification === 'unverified'}
           />
         )}
       </section>
