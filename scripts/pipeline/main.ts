@@ -4,6 +4,7 @@ import { appendFileSync } from "node:fs"
 import { pathToFileURL } from "node:url"
 import { parseArgs as nodeParseArgs } from "node:util"
 import { loadConfig } from "./config"
+import type { SeedScope } from "./orchestrator"
 import { renderSummary } from "./report"
 import { createRouter } from "./router"
 import { RateLimitScheduler } from "./scheduler"
@@ -17,42 +18,89 @@ export interface CliOptions {
   live: boolean
   discovery: boolean
   forceSearch: boolean
+  forceResearch: boolean
+  seedScope: SeedScope
+  maxSeeds: number
+  commit: boolean
+  push: boolean
+  concurrency: number
+  runBudgetMs: number
 }
 
-function positiveInt(raw: string | undefined, fallback: number): number {
+function positiveInt(raw: string | undefined, name: string, fallback: number): number {
   if (raw === undefined) return fallback
   const value = Number(raw)
-  return Number.isInteger(value) && value > 0 ? value : fallback
+  if (!Number.isInteger(value) || value < 1) {
+    throw new Error(`${name} must be a positive integer`)
+  }
+  return value
 }
 
-export function parseArgs(argv: string[]): CliOptions {
+function readSeedScope(raw: string | undefined): SeedScope {
+  const value = raw ?? "all"
+  if (value !== "known" && value !== "backlog" && value !== "all") {
+    throw new Error(`--seed-scope must be known, backlog, or all (got "${value}")`)
+  }
+  return value
+}
+
+/** Flags win over CI environment defaults; both must be valid. */
+export function parseArgs(
+  argv: string[],
+  env: Record<string, string | undefined> = {},
+): CliOptions {
   const { values } = nodeParseArgs({
     args: argv,
     options: {
       "max-items": { type: "string" },
+      "max-seeds": { type: "string" },
       source: { type: "string" },
       "dry-run": { type: "boolean" },
       live: { type: "boolean" },
       "no-discovery": { type: "boolean" },
       "force-search": { type: "boolean" },
+      "force-research": { type: "boolean" },
+      "seed-scope": { type: "string" },
+      "no-commit": { type: "boolean" },
+      push: { type: "boolean" },
+      concurrency: { type: "string" },
+      "run-budget-ms": { type: "string" },
     },
     strict: true,
     allowPositionals: false,
   })
 
-  const rawMaxItems = values["max-items"]
-  const maxItems = rawMaxItems === undefined ? 20 : Number(rawMaxItems)
-  if (!Number.isInteger(maxItems) || maxItems < 1) {
-    throw new Error("--max-items must be a positive integer")
-  }
+  const dryRun = values["dry-run"] ?? false
+  const maxItems = positiveInt(values["max-items"], "--max-items", 20)
+  const maxSeeds = positiveInt(
+    values["max-seeds"],
+    "--max-seeds",
+    positiveInt(env.PIPELINE_MAX_SEEDS, "PIPELINE_MAX_SEEDS", maxItems),
+  )
 
   return {
     maxItems,
     sourceId: values.source,
-    dryRun: values["dry-run"] ?? false,
+    dryRun,
     live: values.live ?? false,
     discovery: !(values["no-discovery"] ?? false),
     forceSearch: values["force-search"] ?? false,
+    forceResearch: values["force-research"] ?? false,
+    seedScope: readSeedScope(values["seed-scope"] ?? env.PIPELINE_SEED_SCOPE),
+    maxSeeds,
+    // A dry run never commits, even when commit was not explicitly disabled.
+    commit: !dryRun && !(values["no-commit"] ?? false),
+    push: (values.push ?? false) || env.PIPELINE_PUSH === "1",
+    concurrency: positiveInt(
+      values.concurrency,
+      "--concurrency",
+      positiveInt(env.PIPELINE_CONCURRENCY, "PIPELINE_CONCURRENCY", 2),
+    ),
+    runBudgetMs: positiveInt(
+      values["run-budget-ms"],
+      "--run-budget-ms",
+      positiveInt(env.PIPELINE_RUN_BUDGET_MS, "PIPELINE_RUN_BUDGET_MS", 2_100_000),
+    ),
   }
 }
 
@@ -60,13 +108,19 @@ export async function main(
   argv: string[] = process.argv.slice(2),
   env: Record<string, string | undefined> = process.env,
 ): Promise<number> {
-  const options = parseArgs(argv)
+  const options = parseArgs(argv, env)
   const config = loadConfig(env)
 
   if (Object.keys(config.providers).length === 0) {
     console.log("No AI providers configured — pipeline skipped.")
     return 0
   }
+
+  console.log(
+    `Pipeline: profile=${config.profile} scope=${options.seedScope} seeds=${options.maxSeeds} ` +
+      `concurrency=${options.concurrency} budget=${options.runBudgetMs}ms ` +
+      `dryRun=${options.dryRun} commit=${options.commit} push=${options.push}`,
+  )
 
   const baseStore = createFileStore(config.statePath)
   const store = options.dryRun ? createMemoryStore(baseStore.get()) : baseStore
@@ -86,12 +140,13 @@ export async function main(
     allowLive: options.live,
     discovery: options.discovery,
     forceSearch: options.forceSearch,
-    seedScope: "all",
-    maxSeeds: options.maxItems,
-    commit: !options.dryRun,
-    push: env.PIPELINE_PUSH === "1",
-    concurrency: positiveInt(env.PIPELINE_CONCURRENCY, 2),
-    runBudgetMs: positiveInt(env.PIPELINE_RUN_BUDGET_MS, 2_100_000),
+    forceResearch: options.forceResearch,
+    seedScope: options.seedScope,
+    maxSeeds: options.maxSeeds,
+    commit: options.commit,
+    push: options.push,
+    concurrency: options.concurrency,
+    runBudgetMs: options.runBudgetMs,
   })
 
   const summary = renderSummary(result.report)

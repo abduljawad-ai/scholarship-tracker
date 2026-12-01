@@ -3,6 +3,7 @@
 import path from "node:path"
 import { DEFAULT_DISCOVERY_BUDGETS } from "./discover"
 import { parseKeyPool } from "./key-pool"
+import { loadLimits } from "./limits"
 import type {
   AiTask,
   DiscoveryBudgets,
@@ -260,6 +261,7 @@ export function loadConfig(
     },
     discovery,
     routing,
+    limits: loadLimits(env),
     dailyCallLimit: readPositiveInt(
       env,
       "PIPELINE_DAILY_CALL_LIMIT",

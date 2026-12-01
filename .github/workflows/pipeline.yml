@@ -1,21 +1,38 @@
 name: Data pipeline
 
+# One orchestrator run drives the whole refresh. The scheduler leases a key per
+# session against each provider's real RPM/RPD/TPM/TPD, sessions run in
+# parallel, and every finished scholarship is committed on its own. There is no
+# segment loop: a run that hits its budget leaves sessions paused in
+# pipeline/state.json and the next run resumes them.
+#
+# Kept disabled until the first two clean manual runs (see docs/runbook.md).
+
 on:
   schedule:
     - cron: '0 2 * * *' # 07:00 Asia/Karachi
   workflow_dispatch:
     inputs:
-      force_search:
-        description: 'Bypass the 20h search frequency guard (manual runs)'
-        type: boolean
-        default: false
-      profile:
-        description: 'Run profile (steady for cron, boost for a manual full run)'
+      seed_scope:
+        description: 'Seed scope (known refreshes published programs, backlog researches new ones)'
         type: choice
         options:
-          - steady
-          - boost
-        default: steady
+          - all
+          - known
+          - backlog
+        default: all
+      max_seeds:
+        description: 'Maximum scholarships to research this run'
+        type: string
+        default: '1000'
+      force_search:
+        description: 'Bypass the search frequency guard (manual runs)'
+        type: boolean
+        default: false
+      discovery:
+        description: 'Add pending discovery candidates to the seed queue'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -38,9 +55,21 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - name: Refresh in checkpointed segments
+      - name: Configure the commit identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Research, verify, and commit each scholarship
         env:
-          PIPELINE_PROFILE: ${{ inputs.profile || 'steady' }}
+          PIPELINE_PROFILE: boost
+          PIPELINE_PUSH: '1'
+          # The scheduler enforces each provider's real quota. This is only the
+          # operator's own ceiling, so it must not bind before the vendors do.
+          PIPELINE_DAILY_CALL_LIMIT: '2000'
+          PIPELINE_RUN_BUDGET_MS: '2100000'
+          PIPELINE_CONCURRENCY: '4'
+          PIPELINE_SEED_SCOPE: ${{ inputs.seed_scope || 'all' }}
+          PIPELINE_MAX_SEEDS: ${{ inputs.max_seeds || '1000' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
           GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
@@ -108,34 +137,16 @@ jobs:
           set -uo pipefail
           FORCE_FLAG=""
           if [ "${{ inputs.force_search }}" = "true" ]; then FORCE_FLAG="--force-search"; fi
-          for i in $(seq 1 10); do
-            npm run pipeline -- --live --max-items 20 $FORCE_FLAG
-            code=$?
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add src/data pipeline
-            if ! git diff --cached --quiet; then
-              git commit -m "data: refresh scholarships $(date -u +%F)" || exit 1
-              git pull --rebase origin main || exit 1
-              git push origin HEAD:main || exit 1
-            fi
-            [ "$code" -ne 0 ] && exit "$code"
-            if [ -f pipeline/state.json ]; then
-              status=$(node -e "const s=require('./pipeline/state.json'); process.stdout.write(s.run?.status ?? 'complete')")
-            else
-              status=complete
-            fi
-            # Paused means out of quota or out of time: stop and resume later.
-            [ "$status" = "paused" ] && break
-            report="$(ls -t pipeline/runs/*.json 2>/dev/null | head -1 || true)"
-            remaining=0
-            if [ -n "$report" ]; then
-              remaining=$(node -e "const fs=require('node:fs'); const r=JSON.parse(fs.readFileSync(process.argv[1],'utf8')); process.stdout.write(String(r.remaining ?? 0))" "$report")
-            fi
-            case "$remaining" in ''|*[!0-9]*) remaining=0 ;; esac
-            # Complete with pages left means the cap cut the queue: run another segment.
-            [ "$remaining" -eq 0 ] && break
-          done
+          DISCOVERY_FLAG=""
+          if [ "${{ inputs.discovery }}" != "true" ]; then DISCOVERY_FLAG="--no-discovery"; fi
+          npm run pipeline -- --live $FORCE_FLAG $DISCOVERY_FLAG
+          code=$?
+          # Progress is already committed per scholarship; surface the report.
+          report="$(ls -t pipeline/runs/*.json 2>/dev/null | head -1 || true)"
+          if [ -n "$report" ]; then
+            node -e "const fs=require('node:fs');const r=JSON.parse(fs.readFileSync(process.argv[1],'utf8'));console.log('published',r.published.length,'failed',r.failed.length,'paused',r.paused.length,'remaining',r.remaining)" "$report"
+          fi
+          exit "$code"
       - name: Upload run reports
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
