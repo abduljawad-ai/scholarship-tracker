@@ -8,18 +8,26 @@ No fact is published without an official source. No UI is written without a brie
 
 ## 1. Trust rules (non-negotiable)
 
-- Every published **program** fact needs a quote from an official page or PDF. Aggregators are discovery only.
-- Auto-publish is governed by the deterministic trust score: official host + every core fact quoted + a second provider confirming + score ≥ 80 → published as `verified`; official host but score 60–79 or one detail unconfirmed → published as `provisional`; reputable third party 35–59 → a lead; aggregator, unknown host, or < 35 → rejected. There is no human approval step.
-- A provisional program may have empty `fundedLevels` / `applicantStages` and `funding.type: "unknown"`. Render "Not confirmed"; never invent the missing value.
-- Leads are pointers, not facts. A lead may name the title, provider, country, where it was
-  found, and its trust breakdown, but it never carries a deadline, an Apply button, or a claim
-  presented as verified. Leads live in `src/data/leads/`, are `noindex`, and are excluded from
-  the sitemap, site search, archive, and tracker.
-- Label each fact `verified`, `provisional`, or `unverified`.
-- Never render an unverified or provisional deadline as a date. Show "not confirmed".
-- Show Apply only for a verified, open or upcoming cycle with a real apply URL.
+- Official provenance is the gate. A program publishes only when every page it was researched
+  from sits on an official host (the provider's own domain, a ministry, or a government
+  portal) or is a page clearly linked from one. Aggregators are discovery only.
+- Each program carries one page-level `sources` list and nothing finer: no per-fact URL, no
+  evidence quote, no trust score. That list is the proof a reader can check.
+- Publication is per scholarship. A reasoning verifier reads the draft against the pages the
+  session actually fetched; only the fields it passes survive, and everything else stays
+  null. Groq never verifies. There is no batch verification step.
+- A missing deadline is never rendered as a date. It reads exactly "Not listed". A missing
+  funding amount reads "Not confirmed". Never invent a value to fill a gap.
+- Show Apply only for an open or upcoming cycle with a real apply URL. When Apply is not safe,
+  explain why instead of showing a dead button.
+- A closed cycle stays in the archive with no Apply button.
+- Leads are pointers, not facts. A lead may name the title, provider, country, and where it
+  was found, but never a deadline, an Apply button, or a claim presented as verified. Leads
+  live in `src/data/leads/`, are `noindex`, and are excluded from the sitemap, site search,
+  archive, and tracker.
 - Eligibility is conservative: match `applicantStages` only. Say "Likely eligible", never "You qualify".
-- Keep `src/data/run-status.json` at `sample` until a real automation run succeeds.
+- Keep `src/data/run-status.json` at `sample` until a real automation run succeeds. Only a
+  clean live run that published at least one program flips it to `live`.
 - Never commit API keys, tokens, or personal data.
 
 ## 2. Brief gate
@@ -91,7 +99,8 @@ Never present unreviewed UI as done. First drafts are never done.
 - [ ] All four viewports clean; standalone targets at least 44×44px.
 - [ ] All states implemented; AA contrast verified.
 - [ ] Screenshots attached; rubric at least 90 with zero automatic fails.
-- [ ] Trust rules hold: every program fact has a source; leads stay pointers; unverified deadlines are not dates.
+- [ ] Trust rules hold: every program fact comes from an official page; leads stay pointers;
+      a missing deadline says "Not listed" and never a date.
 
 ## 10. Data rules
 

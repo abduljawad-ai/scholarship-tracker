@@ -24,7 +24,7 @@ The site is not a news feed and not an aggregator. It is a short, verified guide
 | Page | Primary action | Secondary actions |
 | --- | --- | --- |
 | Home | Find scholarships: use search and filters | Open a guide |
-| Listing | Apply on the official portal (only when the cycle is verified and open) | Save to My Applications, visit the official page |
+| Listing | Apply on the official portal (only when the cycle is open or upcoming and has a real apply URL) | Save to My Applications, visit the official page |
 | Archive | Browse open scholarships (go home) | Open a closed guide |
 | My Applications | Browse scholarships when empty; export the backup when there are saved items | Change status, add a note, remove |
 | Unconfirmed | Open the page where the lead was found | Browse the main listing |
@@ -38,14 +38,14 @@ Only one saturated primary button per viewport. The Apply button is the only sat
 - **Job:** show the leads the robot found elsewhere, honestly, so a student can decide whether a pointer is worth opening — without mistaking it for a verified scholarship.
 - **Audience:** the same student, mid-comparison, who has already seen the main listing and wants to know what else exists.
 - **One action:** open the page where the lead was found. It is an external link, not an Apply button. The page's primary action is to return to the verified listing.
-- **Proof:** every lead names where it was found and shows its trust breakdown. It never shows a deadline, an amount, or an Apply button. The page says, in plain words, that these are unconfirmed pointers.
+- **Proof:** every lead names where it was found and says, in plain words, that it is an unconfirmed pointer. It never shows a deadline, an amount, or an Apply button, and it is never dressed as a verified scholarship.
 
 ## 4. Proof at the moment of doubt
 
-- Every listing links to the official page.
-- Every published fact has an evidence quote from an official page or PDF.
-- Each cycle shows a last-verified date and a label: verified, provisional, or unverified.
-- An unverified deadline is never shown as a date. It says "not confirmed".
+- Every listing links to the official page and shows when it was last checked.
+- Each listing carries one page-level source list, behind a compact "Where this comes from (N)" button. That list is the proof: there is no trust score, no per-fact URL, and no quote beside a fact.
+- A missing deadline is never shown as a date. It says exactly "Not listed". An unknown funding amount says "Not confirmed".
+- Only fields the verifier passed are published. A value that did not pass stays missing rather than guessed.
 - Eligibility says "Likely eligible", never "You qualify".
 - The demo banner is visible until a real automation run succeeds.
 - No login, no tracking, and no server copy of the student's applications.
@@ -65,7 +65,7 @@ Calm, plain-spoken, and specific. Short sentences. No hype. No "unlock your futu
 - Civic Scholar: warm parchment surfaces, white raised cards, a disciplined forest-emerald accent, and deep slate text. The subject is guidance and trust, not finance or entertainment.
 - One saturated accent for the primary action. Everything else is neutral or a tint of the accent.
 - One typeface: Inter Variable, for headings and body. Hierarchy comes from weight, tracking and scale, not from a second face.
-- Verification is a first-class visual system: a verified, provisional or unverified badge, a countdown pill, and a source quote beside the fact it supports.
+- Verification is visible, not loud: the page-level source list, a "last checked" date, and a deadline countdown pill. No fact wears a verified, provisional or unverified badge.
 - Generous space around text. Cards group by proximity and a hairline border; borders are not the primary grouping device.
 - Light and dark modes use the same semantic tokens. Dark mode is a first-class palette, not an inversion.
 - No gradients, no glassmorphism, no photography, no Material Symbols, no emoji as icons.
@@ -92,11 +92,12 @@ Status tokens, each with a surface, text and border value:
 
 | Status | Light surface / text / border | Dark surface / text / border |
 | --- | --- | --- |
-| Verified | `#ecfdf5` / `#065f46` / `#a7f3d0` | `#064e3b` / `#a7f3d0` / `#10b981` |
-| Provisional | `#fffbeb` / `#92400e` / `#fde68a` | `#451a03` / `#fbbf24` / `#92400e` |
-| Unverified | `#f1f5f9` / `#475569` / `#cbd5e1` | `#1e293b` / `#cbd5e1` / `#334155` |
 | Urgent | `#fef2f2` / `#991b1b` | `#4c0519` / `#fda4af` |
 | Funding | `#e0f2fe` / `#0369a1` | `#0c4a6e` / `#7dd3fc` |
+
+The verified, provisional and unverified tokens stay defined in `src/styles/global.css`
+because the lead pages and the eyebrow label still use that green, but no published fact is
+labelled with them any more. The source list is the proof, not a badge.
 
 All documented text pairs are at least 4.5:1; control borders at least 3:1. See `docs/design-direction.md` for the measured table.
 

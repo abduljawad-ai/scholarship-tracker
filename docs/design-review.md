@@ -23,9 +23,10 @@ Any one of these means the slice cannot ship, regardless of score:
 - More than one primary button per viewport.
 - Body text contrast under 4.5:1.
 - A banned default from `AGENTS.md` section 3.
-- An unverified or provisional deadline rendered as a date.
-- An Apply button on a cycle that is not verified and open.
-- A published fact with no official source or evidence quote.
+- A missing deadline rendered as a date (a missing deadline must read exactly "Not listed").
+- An Apply button on a cycle that is not open or upcoming, or with no real apply URL.
+- A published fact with no official source, or a per-fact evidence quote or trust score
+  that the data model no longer has.
 - The demo banner is absent from a fresh session while `src/data/run-status.json` is `sample`.
 
 ## The 18 checks
@@ -139,8 +140,9 @@ Purpose 3/3 · Hierarchy 3/3 · Psychology 3/3 · Responsive 3/3 · States 3/3 �
 ### Notes carried into Plan 2
 
 - Seed data marks some cycles `open` before their `opens` date (Chevening 2027/28, Erasmus
-  2028). The UI trusts `status`; Plan 2 must derive status from dates before publishing.
-- Evidence is one quote per cycle today. Plan 2 should attach a quote to every published
-  timeline and guide fact.
+  2028). The UI trusts `status`; the pipeline derives status from dates before publishing.
+- The evidence-quote and trust-score notes in this section are historical. The agentic
+  pipeline replaced them: a program carries one page-level source list, a verifier passes
+  or drops each field, and a missing deadline reads "Not listed".
 
 `SHIP`

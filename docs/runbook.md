@@ -160,7 +160,10 @@ Expected results:
   returned 200; an unknown path returned 404
 - Cloudflare deployment: **live** at `https://scholarships-pk.pages.dev`
 
-### First live run recorded on 2026-11-28
+### First live run recorded on 2026-11-28 (pre-agentic pipeline)
+
+This records the old sequential pipeline, kept so the failure mode is not lost. The
+router, backoff, and monitor-first ordering described here still exist.
 
 The first scheduled run (`46123512632`) paused after three sources: Groq answered
 429 with a nine-second token-per-minute limit and no `Retry-After` header. The
@@ -177,15 +180,11 @@ The resumed run (`46124152331`) completed in 2m52s and committed `aa73a84`:
 - `run-status.json` moved to `mode: "live"` because the gate held: `checked > 0`,
   zero failures, zero unhealthy sources, not a dry run
 
-What the live data still cannot show, and why:
-
-- No deadline renders as a date. Groq alone reads them, so they stay
-  `provisional` and the UI says "Not confirmed". A second provider
-  (`GEMINI_API_KEY` or `OPENROUTER_API_KEY` + `OPENROUTER_MODEL`) is required
-  before a deadline can be `verified`.
-- No Apply button anywhere, because no cycle has a verified apply URL.
-- Funding and eligibility stay behind the "not confirmed" panel until Plan 3
-  curation adds an official quote per program.
+What that run could not show, and why: with Groq alone every deadline stayed
+`provisional`, so none rendered as a date and no Apply button appeared; funding and
+eligibility stayed behind the "not confirmed" panel because the robot did not extract
+them. The agentic pipeline replaced both limits: a research session reads the page,
+and a verifier from a different key passes or drops each field.
 
 ## Freshness and the demo banner
 
@@ -206,73 +205,107 @@ The banner is dismissible per browser session and appears on every page.
 
 ## Daily data pipeline
 
-The robot runs on GitHub Actions, not on a laptop. It reads official pages,
-extracts cycles and guides, verifies them with a second model, and commits the
-result to `src/data/` and `pipeline/`. Git history is the audit log.
+The robot runs on GitHub Actions. Each scholarship gets its own reasoning agent: it
+fetches and reads official pages, decides what to search or fetch next, compacts its
+notes, and returns a structured draft. A second model verifies that draft against the
+pages the session actually read. Only the fields it passes are published. Every
+finished scholarship is committed on its own, so a crashed or budget-stopped run
+keeps its progress.
 
 - **Workflow:** `.github/workflows/pipeline.yml`
 - **Schedule:** `0 2 * * *` UTC, which is 07:00 in Pakistan
 - **Manual run:** GitHub → **Actions** → **Data pipeline** → **Run workflow**
-- **Job timeout:** 45 minutes; the loop runs up to 10 segments of 20 items
-- **Reports:** `pipeline/runs/` (uploaded as the `pipeline-reports` artifact)
+- **Job timeout:** 45 minutes, one orchestrator run (there is no segment loop)
+- **Run budget:** `PIPELINE_RUN_BUDGET_MS=2100000` (35 minutes); a session still
+  running when it expires is paused and resumes next run
+- **Reports:** `pipeline/runs/<runId>.json`, uploaded as the `pipeline-reports` artifact
+- **Audit trail:** `pipeline/research/<programId>.json`, one file per scholarship
+- **Commits:** one per finished scholarship, pushed immediately (`PIPELINE_PUSH=1`)
 
-A manual dispatch always checks out `main`, so a feature branch can never
-publish data.
+A manual dispatch always checks out `main`, so a feature branch can never publish data.
 
-### One-time setup (owner)
+The workflow is **disabled** until the first two clean manual runs:
 
-1. Add the provider secrets you have: **Settings → Secrets and variables →
-   Actions → New repository secret**. Every secret below is optional; a missing
-   one is skipped, not fatal.
+```bash
+gh workflow disable "Data pipeline"
+gh workflow enable "Data pipeline"
+```
 
-   | Secret | Form | Where to get it |
-   | --- | --- | --- |
-   | `GEMINI_API_KEY` | single key, or `GEMINI_API_KEYS` as a list, or `GEMINI_API_KEY_1..20` | Google AI Studio → API keys |
-   | `GROQ_API_KEY` | single key, or `GROQ_API_KEYS`, or `GROQ_API_KEY_1..20` | Groq console → API keys |
-   | `BRAVE_API_KEY` | one key only | Brave Search API dashboard (card required for the free credit; about 1,000 queries per month) |
-   | `EXA_API_KEYS` | comma/semicolon/newline list, or `EXA_API_KEY_1..10`, or `EXA_API_KEY` | Exa dashboard → API keys (one key per consenting account) |
-   | `TAVILY_API_KEY` | one key only | Tavily dashboard → API keys (about 1,000 credits per month) |
-   | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_MODEL` | all three or none | Cloudflare dashboard → Workers AI |
-   | `OPENROUTER_API_KEY`, `OPENROUTER_MODEL` | both or none | OpenRouter dashboard → Keys |
+### How one scholarship is researched
 
-   The pool parser drops duplicates, so setting the same key in both the list
-   and the numbered form is safe. `BRAVE_API_KEY` and `TAVILY_API_KEY` are
-   deliberately single-account: their terms forbid sharing or rotating keys
-   across accounts (see `docs/research/2026-11-29-free-search-and-social-apis.md`).
-   With no AI secrets the run exits 0 and changes nothing; with no search keys
-   the search pass is skipped and the registry still runs.
-2. Set **Settings → Actions → General → Workflow permissions → Read and write**.
-   The workflow requests `contents: write`; a repository or organization policy
-   that caps workflow permissions at read-only will still block the data commit.
-3. Run the workflow once by hand and confirm it commits. Only then is the site
-   allowed to leave demo mode.
+`scripts/pipeline/agent/session.ts` runs one session per seed:
 
-### Provider routing
+1. The agent gets the seed's official URL, its allowed hosts, and, on a resume, its
+   saved notes.
+2. Each turn returns compacted notes plus one next action: `fetch` a URL, `search` a
+   query, or `finish` with a draft.
+3. `fetch` is robots-checked, cached, truncated to an 8,000-character observation, and
+   accepts HTML, PDF, and image pages. `search` is filtered to the seed's official
+   hosts, so a result can point at the provider but cannot become a quiet second source.
+4. On `finish`, the session keeps only facts whose support quote appears in a page the
+   session actually read. Unsupported facts are stripped before the draft leaves the
+   agent.
+5. The draft, the source notes, the page hashes, and the token counts are written to
+   `pipeline/research/`.
 
-`extract` and `discover` use Groq then Gemini. `extract-long` and `verify` use
-Gemini then Cloudflare Workers AI. Groq is never a verifier, and the verifier
-excludes every provider that touched the extraction. With only Groq configured,
-no fact can be verified and the run says so in `### Warnings`. The ranked
-free-tier research behind this order is in
-`docs/research/2026-11-28-free-ai-provider-limits.md`.
+Default per-session budget: 12 turns, 6 fetches, 3 searches, 200k input tokens, 40k
+output tokens. A second attempt in the same run gets one turn: enough for a provider
+blip, not enough to burn a day's quota.
+
+### Verification is per scholarship
+
+`scripts/pipeline/verifier.ts` asks a reasoning model to check a draft against the
+excerpts the session read, and to return `passedFields` plus optional fixes. Only
+passed fields survive into `src/data/programs/<id>.json`; everything else stays null.
+A scholarship whose draft passes no field at all fails and publishes nothing.
+
+- **Groq never verifies.** It is the primary extractor and must not check its own work.
+- The verifier prefers Cloudflare or OpenRouter, then a Gemini key from a different
+  project. When the only available verifier shares a provider and project with the
+  researcher, the run reports a `same-provider-key` warning rather than claiming an
+  independence it does not have.
+- With no verifier at all, the run reports `no-verifier` and publishes nothing for that
+  scholarship.
+- Warnings appear in the report and in the job summary under `### Warnings`.
+
+### Provenance, sources, and what publishes
+
+Routing is host-based, not score-based:
+
+| Destination | When | Where it goes |
+| --- | --- | --- |
+| Program | Every page is on an official host, or clearly linked from one | `src/data/programs/`, published |
+| Lead | A recognised body or publication, not the provider itself | `src/data/leads/`, the Unconfirmed shelf |
+| Rejected | Aggregator, unknown or social host, or a non-HTTPS URL | `pipeline/candidates.json` audit trail only |
+
+A published program carries one page-level `sources` list (URL, title, `lastVerified`).
+There is no per-fact URL, no evidence quote, and no trust score. The listing shows the
+list behind a single "Where this comes from (N)" disclosure.
+
+Missing values stay missing:
+
+- A cycle with no confirmed deadline stores `dates.deadline: null` and renders exactly
+  “Not listed”.
+- An unknown funding type renders “Not confirmed”.
+- Apply appears only for an `open` or `upcoming` cycle whose `apply.url` is a real URL.
+
+Closed cycles stay in the archive with no Apply button. Cycles merge by `cycleId`, so a
+new intake is appended and history is never overwritten.
 
 ### Images and scanned PDFs (vision)
 
-Some official announcements exist only as a poster, a screenshot, or a scanned
-PDF with no text layer. When a fetched page is a raster image (JPEG/PNG/WebP) or
-a PDF whose text layer is empty, the robot reads it with a **vision model**
-(Gemini, then Cloudflare) instead of failing the short-page guard.
+Some official announcements exist only as a poster, a screenshot, or a scanned PDF with
+no text layer. When a fetched page is a raster image (JPEG/PNG/WebP) or a PDF whose text
+layer is empty, the robot reads it with a **vision model** (Gemini, then Cloudflare)
+instead of failing the short-page guard.
 
-The trust rule is the same, with one documented difference: an image has no
-source text to quote against, so an evidence `quote` is the model's
-**transcription** of what the image shows. A transcribed fact is published only
-when it is plausible (real calendar date, HTTPS apply link) **and** a second
-vision model reads the same value from the same image. Anything else is dropped,
-never guessed. The `extract-image` and `verify-image` tasks are routed like the
-other vision-capable work and honour the same key pools and cooldowns.
+An image has no text to quote, so the model's **transcription** becomes the page text the
+session reasons over. The same verifier then checks the draft against that excerpt, and a
+read that fails adds a warning instead of throwing. A fact the verifier cannot support is
+dropped, never guessed.
 
-GitHub emails the repository owner when a scheduled workflow fails, so no extra
-alert service is needed.
+GitHub emails the repository owner when a scheduled workflow fails, so no extra alert
+service is needed.
 
 ### Source modes
 
@@ -280,186 +313,87 @@ Every entry in `pipeline/sources.json` has a `mode`:
 
 | Mode | Use it for | What the robot does |
 | --- | --- | --- |
-| `extract` | A page with a machine-readable cycle (dates, apply link, guide) | Reads the page, verifies the facts with a second model, and publishes to `src/data/programs/` |
+| `extract` | A page with a machine-readable cycle (dates, apply link, guide) | Runs a research session, verifies the draft, and publishes to `src/data/programs/` |
 | `monitor` | An official page with no reliable cycle structure | Fetches and hashes the page only. A change adds a **review needed** item; nothing is published |
 
-Use `monitor` rather than guessing a cycle from prose. A monitor source keeps its
-last curated cycle in `src/data/` and never invents a deadline.
+Use `monitor` rather than guessing a cycle from prose. A monitor source keeps its last
+curated cycle in `src/data/` and never invents a deadline. The heavy run's seed scope
+only includes `extract` sources, so monitor sources are never researched.
 
-A monitor source pointed at a bare portal root (for example
-`https://www.uok.edu.pk/`) is usually a login or landing page. Discovery can only
-read that host's `sitemap.xml`, not the public notice behind the portal. Prefer a
-public notices/announcement URL in `indexUrls`, and read the run report: it warns
-once per bare-root monitor source so the blind spot is visible rather than silent.
-Discovery scoring already prefers a public notice page over a bare root.
+A monitor source pointed at a bare portal root (for example `https://www.uok.edu.pk/`) is
+usually a login or landing page. Prefer a public notices URL in `indexUrls`, and read the
+run report: it warns once per bare-root monitor source so the blind spot is visible rather
+than silent.
 
-### Evidence gates the listing
+### Commits per scholarship
 
-The listing publishes a funding or eligibility section only when the cycle has a
-`funding.*` or `eligibility.*` evidence quote. Without one it shows a neutral
-"not confirmed" panel and links to the official page. Cards show
-"Funding unconfirmed" instead of a funding label.
+`scripts/pipeline/commit.ts` serializes git, so parallel sessions cannot race. Each
+finished scholarship is one commit staging three files:
 
-The robot does not extract program-level funding or eligibility, so those
-sections stay hidden until a human adds a quote (Plan 3 curation). This is
-intentional: the site must never publish an unsourced fact. A curated entry
-survives later runs because `mergeEvidence` preserves fields the extraction does
-not produce.
+- `src/data/programs/<programId>.json`
+- `pipeline/research/<programId>.json`
+- `pipeline/state.json`
 
-### Rejected extractions get one repair
+Commits are rebased and pushed with bounded retries. A dry run never runs git.
 
-A model answer that fails the trust checks is never published. Instead, the
-pipeline sends it back once with the exact validation errors, the original page
-text, and the previous answer. The repaired answer must pass the same schema and
-quote checks. A second failure marks the item failed; there is no third attempt.
+- Locally the default is to commit and **not** push; `--push` opts in.
+- In CI, `PIPELINE_PUSH=1` pins each commit onto `origin/main`.
+- A failed commit is reported on that session and does not stop the others.
 
-This handles shape drift (an extra top-level key) and paraphrased quotes (for
-example an ellipsis in place of a list) without weakening either gate. The page
-text is resent because the model must copy quotes character for character.
+### State, resume, and the freshness re-check
 
-Verification excludes every provider that touched the extraction, including the
-repairer. If the repair used the only other provider, the fact stays provisional
-rather than letting an extractor verify its own work.
+`pipeline/state.json` is the checkpoint. `state.sessions` holds one record per
+scholarship, keyed by `programId` (or by `seedId` before a program exists):
 
-When a page has a deadline or apply link but no independent provider can verify
-it, the run report adds a `warnings` entry and the job summary prints
-`### Warnings`. A verifier that is configured but fails is reported with its
-actual reason, for example:
-
-```text
-- sindh-matric-scholarship: The second provider failed: API key not valid.
-```
-
-The run still publishes, because a provisional fact is allowed; the warning
-exists so a successful-looking run does not hide the missing or broken
-verifier.
-
-An HTTP 403 is reported as a possible cloud-IP block. The source backs off and
-retries; five consecutive source failures retire it. Before resetting a retired
-source, confirm the page is reachable from a normal network, then clear its
-health entry in `pipeline/state.json`.
-
-### Review queue
-
-Monitor sources and suspicious changes are not published. They appear in the run
-report (`pipeline/runs/<runId>.json` under `review`, and the `### Review needed`
-section of `pipeline/runs/<runId>.md`). To clear an item:
-
-1. Open the official page and confirm what changed.
-2. Update the program JSON and `lastVerified` date by hand, or change the source
-   to `extract` once the page has a stable cycle structure.
-3. Re-run the pipeline. The new hash is recorded, so the item does not repeat.
-
-Review items are a signal, not an error: a clean run can still need review.
-
-### State values
-
-`pipeline/state.json` is the checkpoint. `state.run.status` is one of:
-
-| Value | Meaning |
+| Field | Meaning |
 | --- | --- |
-| `running` | A run is in progress; the next segment resumes it |
-| `paused` | Stopped on purpose (for example a provider outage); resume by hand |
-| `complete` | Finished; the next run starts fresh |
-| `failed` | No item could be checked; the next run starts fresh |
+| `status` | `pending`, `researching`, `verifying`, `published`, `failed`, `paused` |
+| `verification` | `passed`, `partial`, `failed`, or null |
+| `notes`, `sources`, `sourceHashes` | what the session learned and read |
+| `attempts`, `turns`, `fetches`, `searches`, tokens | cumulative spend across runs |
 
-Per-item checkpoints live in `state.pages` and `state.sources`. A page whose
-content hash is unchanged is skipped, so a quiet day costs almost nothing.
+A `paused`, `researching`, or `verifying` session resumes from its notes with a fresh
+bounded budget. A `published` session is re-researched fresh.
 
-### Resume after a pause
+A published scholarship is skipped only when all three hold:
 
-A paused run keeps its item checkpoints. Clear the pause by running the
-workflow again; it picks up where it stopped. Do not delete
-`pipeline/state.json` to "fix" a pause — that re-fetches and re-spends model
-calls.
+1. Every key page still hashes to the stored value. The re-check fetches at most four:
+   the official page, the apply page, and two sources that rotate by day.
+2. The session is younger than `PIPELINE_RECHECK_DAYS` (7) for an open or upcoming
+   program, or `PIPELINE_RECHECK_CLOSED_DAYS` (30) when every cycle is closed.
+3. No active deadline falls within `PIPELINE_RECHECK_NEAR_DAYS` (30).
 
-A short rate limit is not a pause. The router reads `Retry-After` or the
-provider's "try again in 9s" message, waits it out (up to 30 seconds, twice),
-and retries the same model. A provider is cooled down only when the wait is
-longer than that or the retries fail. Monitor sources are checked before
-extract sources, so a provider outage never blocks the free hash checks.
+A failed key-page fetch blocks the skip (`recheck-failed`), so a page that now returns
+403 is researched rather than trusted. Use `--force-research` to ignore the re-check.
 
-### Roll back a bad data commit
+Sessions that finished more than 35 days ago are pruned; paused ones are kept.
 
-1. Find the commit that changed `src/data/programs/`.
-2. `git revert <sha>` and push to `main`.
-3. Cloudflare rebuilds from the corrected data.
+### Scheduler and rate limits
 
-Never hand-edit files in `src/data/`; the robot owns them.
+`scripts/pipeline/scheduler.ts` leases keys; it does not poll them. Each session leases
+one key exclusively and keeps it for every turn. When a call fails with a quota or auth
+error the session releases that key, cools it down, and leases the next one.
 
-### Discovery and auto-publish
+- Windows are per group: a sliding 60-second window for RPM and TPM, and a persisted day
+  total for RPD and TPD.
+- When nothing has capacity the scheduler sleeps until the earliest window opens, up to
+  `PIPELINE_LEASE_WAIT_MS`.
+- A request larger than a group's TPM raises `RequestTooLargeError`; the session shrinks
+  the observation and output first, then tries a provider whose TPM can hold it.
+- `PIPELINE_DAILY_CALL_LIMIT` is the operator's own ceiling across every key, not a
+  vendor quota. A run that reaches it pauses sessions instead of failing them.
 
-New scholarships are discovered from the registry, sitemaps, feeds, and a
-bounded web search, then routed automatically. There is no human approval step;
-the trust rules decide the destination.
+`npm run keys -- limits` prints the effective table: RPM, RPD, TPM, TPD, scope, and
+whether each row is the built-in default or an env override.
 
-| Destination | When | Where it goes |
-| --- | --- | --- |
-| Program | Official host, every core fact has a quote, a second provider confirms it, score ≥ 80 | `src/data/programs/`, published |
-| Provisional program | Official host, score 60–79, or one detail unconfirmed | `src/data/programs/`, published as provisional |
-| Lead | Reputable third party or publication, score 35–59 | `src/data/leads/`, the Unconfirmed shelf |
-| Rejected | Aggregator, unknown or social host, or score < 35 | `pipeline/candidates.json` audit trail only |
+The built-in Gemini row is a conservative starting point, not a published fact. When you
+know the real numbers, set `GEMINI_RPM`, `GEMINI_RPD`, `GEMINI_TPM`, and `GEMINI_TPD`. The
+same four variables exist for `GROQ_`, `CLOUDFLARE_`, and `OPENROUTER_`.
 
-A provisional program may have an empty `fundedLevels`, `applicantStages`, or
-`funding.type: "unknown"`. The UI renders those as “Not confirmed”; the pipeline
-never invents the missing value.
-
-`pipeline/candidates.json` is now an audit trail, not a review gate. It records
-what was seen, where it was routed, and why. Keep it in the data commit.
-Pending entries are never pruned (the merge cap bounds them); published, lead,
-and rejected entries age out after 90 days so the file stays readable.
-
-A lead that is later confirmed on the same official URL is marked `promoted`
-with a `promotedTo` program id. It stays on disk for audit but leaves the
-Unconfirmed shelf, so one scholarship is never listed twice.
-
-#### Search discovery
-
-Search is a discovery surface, never a fact source. Official hosts are fetched
-and classified; aggregators are followed to the official page they link to but
-are never quoted; recognised bodies and publications become pointer leads with
-no deadline and no Apply button.
-
-Budgets live in `scripts/pipeline/config.ts` and are deliberately small:
-
-- 12 queries per run, 10 results per query, 20 page fetches per run
-- 900 Brave calls, 300 Exa calls, 300 Tavily calls per month
-- A 20-hour minimum interval between successful search passes, so the
-  ten-segment workflow cannot spend a month of credit in one day
-- A 2-hour backoff after a pass that ended with errors, so one bad provider
-  neither silences search for a day nor burns the month's credit
-
-The state records `lastSearchAt` (last clean pass) and `lastSearchAttemptAt`
-(last attempt, clean or not). Only a clean pass earns the 20-hour interval.
-
-A manual run can bypass the interval with `--force-search`. Use it sparingly.
-
-Leads live in `src/data/leads/`, are `noindex`, and are excluded from the
-sitemap, site search, archive, and tracker. They carry a title, provider,
-country, where they were found, and the trust breakdown. They never carry a
-deadline, an Apply button, or a verified claim.
-
-To run maintenance without discovery or search:
-
-```bash
-npm run pipeline -- --no-discovery
-```
-
-Routing still runs: pending candidates from an earlier run are drained even
-when discovery is switched off. Only the discovery and search surfaces are
-skipped.
-
-### Trust score
-
-Every routed item gets a deterministic score from 0 to 100, stored with its
-factors. The factors are source authority (30), evidence quality (20),
-independent verification (20), corroboration (10), freshness (5), completeness
-(5), and source history (10), with penalties for conflicts and scam signals.
-Gates cap the band; a high score never lifts a fact above its evidence.
-
-The listing card and detail page show the stamp and, on the detail page, the
-factor breakdown. Keep the explanation visible: the score exists to be checked,
-not to be taken on faith.
+**One key per project.** The scheduler groups Gemini keys by project, but it only learns
+the project id when a provider reports one in an error. Two keys in the same project
+therefore look like two groups while sharing one real quota. Put one key per Google
+project, or lower `GEMINI_RPM` until the accounting matches reality.
 
 ### Groq key policy and rotation
 
@@ -506,12 +440,11 @@ shows as not configured.
 
 Search-provider keys rotate the same way but have no `keys` CLI row: replace
 `BRAVE_API_KEY`, `TAVILY_API_KEY`, or `EXA_API_KEY_<n>` in `.env` and in the
-repository secret, then run one search-enabled segment to confirm. Brave and
+repository secret, then run one search-enabled pass to confirm. Brave and
 Tavily are single-account; Exa is one key per consenting account. Exa's limits
 are account-wide ($10/month credits, 10 QPS team-wide), Tavily's free plan is
 1,000 credits/month, and Brave publishes no free query count. Do not create
-accounts to add quota; `DEFAULT_SEARCH_BUDGETS` holds local safety caps, not
-vendor quotas.
+accounts to add quota.
 
 ### Key inventory (recorded 2026-12-01)
 
@@ -528,72 +461,90 @@ This is a snapshot, not live truth. `npm run keys -- status` is the live source.
 | Groq | `groq:3`, `groq:4` | unknown until checked |
 
 Secrets present at that time: `GEMINI_API_KEY_1..8`, `GROQ_API_KEY_1..8`,
-`EXA_API_KEY_1..4`, `TAVILY_API_KEY`. Add Cloudflare before relying on
-verification.
+`EXA_API_KEY_1..4`, `TAVILY_API_KEY`. Add Cloudflare before relying on an
+independent verifier.
 
-### Run the full pipeline manually
+### Run the pipeline manually
 
 Preflight:
 
 ```bash
-npm run check
+npm run keys -- limits
 npm run keys -- status
+npm run keys -- check --live
 ```
 
-Dry run (writes nothing, spends a small number of calls):
+Dry run — it fetches and reasons, writes no data, state, or commit, and spends two
+sessions:
 
 ```bash
-./scripts/run-pipeline-full.sh --dry-run --no-checks --max-items 2
+./scripts/run-pipeline-full.sh --dry-run --no-checks --max-seeds 2
 ```
 
-Live full run:
+Live run over every active source, with per-scholarship commits and no push:
 
 ```bash
 ./scripts/run-pipeline-full.sh --profile boost
 ```
 
-Review `pipeline/runs/<runId>.json`, `pipeline/state.json`, and
-`git diff src/data`. The report must show `remaining: 0`. If it does not, rerun
-the same command; the state resumes at the pages left behind.
+Wrapper flags (each also exists on `npm run pipeline --`):
 
-Commit only a complete, failure-free run:
+| Flag | Default | Meaning |
+| --- | --- | --- |
+| `--seed-scope known\|backlog\|all` | `known` dry/steady, `all` boost | Published programs, unlinked `extract` sources, or both |
+| `--max-seeds N` | 2 dry, 20 steady, 1000 boost | Queue cap (`--max-items` still works as an alias) |
+| `--concurrency N` | 2 | Parallel sessions |
+| `--run-budget-ms N` | 2100000 | Stop and checkpoint after N ms |
+| `--no-commit` | off | Write data, commit nothing |
+| `--push` | off | Push each commit to `origin/main` |
+| `--force-research` | off | Ignore the freshness re-check |
+| `--no-discovery` | off | Do not queue discovery candidates |
+| `--source ID` | – | One registry source |
 
-```bash
-git add src/data pipeline && git commit -m "data: manual full refresh 2026-12-01"
-```
+The wrapper runs `npm run check` first unless `--no-checks` is given.
 
-`src/data/run-status.json` flips only through `setRunStatusLive`; never edit it.
+After a live run, read `pipeline/runs/<runId>.json` and `git log --oneline -20`.
+Per-scholarship commits are the audit log; do not squash them. `src/data/run-status.json`
+flips only through `setRunStatusLive`; never edit it.
 
-Rollback: `git revert <sha>`. If one key is the cause,
-`npm run keys -- reset <label>`.
+Rollback: `git revert <sha>`. If one key is the cause, `npm run keys -- reset <label>`.
 
-### Profiles, parallel checks, and steady state
+### Profiles
 
 | Budget | steady | boost |
 | --- | --- | --- |
-| Local AI calls | 180 | 300 |
-| Discovery | 3 rounds, 18 queries, 40 fetches, 10 candidates | 5 rounds, 30 queries, 60 fetches, 16 candidates |
-| Search | 12 queries, 20 fetches | 20 queries, 30 fetches |
+| Operator daily AI-call ceiling | 180 | 300 |
+| Discovery rounds / queries / fetches / candidates | 3 / 18 / 40 / 10 | 5 / 30 / 60 / 16 |
+| Search queries / fetches | 12 / 20 | 20 / 30 |
 
-`steady` is the cron default; `boost` is for a manual full run. These are local
-safety caps, not vendor quotas.
+`steady` is the cron default; `boost` is for a manual full run. These are local safety
+caps, not vendor quotas. CI sets `PIPELINE_DAILY_CALL_LIMIT=2000` so the operator ceiling
+cannot bind before the per-key rows do; do the same for a heavy local catch-up.
 
-- `npm run check` runs typecheck, unit tests, and eval in parallel; CI runs
-  `checks` and `e2e` as parallel jobs.
-- Checks never write `pipeline/state.json` or `src/data`, so they are safe to run
-  beside a live pipeline. The full-run wrapper still gates first: a broken build
-  should not spend API calls. The pipeline itself is one writer; its speed comes
-  from batched verification, the evidence excerpt, and the profile budgets, not
-  from running two pipeline processes.
-- The scheduled workflow checks 20 pages per segment and continues while the
-  newest run report shows `remaining` above zero, up to 10 segments. A paused
-  run stops the loop and resumes next time.
-- Body blocks survive only when their `quote` is on the page; a block without
-  one is dropped before publish, so a body fact is always something the official
-  page actually says.
-- Never run two pipeline processes against the same state file.
-- After the manual run, leave `PIPELINE_PROFILE` unset (or `steady`) so the cron
-  returns to the lean profile.
+- `npm run check` runs typecheck, unit tests, and eval in parallel; CI runs `checks` and
+  `e2e` as parallel jobs.
+- Checks never write `pipeline/state.json` or `src/data`, so they are safe beside a live
+  run. The wrapper gates first: a broken build should not spend API calls.
+- Never run two pipeline processes against the same state file or repository.
+- After a manual run, unset `PIPELINE_PROFILE` (or set `steady`) so the cron returns to
+  the lean profile.
+
+### The first heavy run
+
+At the start of the agentic rollout the registry holds 8 known sources with a `programId`
+and 81 backlog `extract` sources without one, so 89 sessions. The 43 `monitor` sources are
+excluded because they have no cycle to research.
+
+```bash
+./scripts/run-pipeline-full.sh --profile boost --seed-scope all --max-seeds 89 --no-checks
+```
+
+Expect: one commit per finished scholarship, one file per published program under
+`pipeline/research/`, and a `pipeline/runs/<runId>.json` that lists every session with its
+verifier, key labels, commit, and error. A run that stops at the 35-minute budget leaves
+the rest `paused`; the same command continues them.
+
+Do not push until the report and the commits have been read.
 
 ### Annual source URL curation
 
@@ -607,13 +558,13 @@ page). Before an intake opens:
 3. Keep the old cycle in the program JSON. Add the new cycle; never overwrite
    history.
 4. Run `npm run pipeline -- --source <sourceId> --no-discovery` and confirm the
-   new cycle, its evidence, and its verification labels.
+   new cycle, its source list, and its verification result.
 
 ### When the site leaves demo mode
 
-`src/data/run-status.json` flips to `live` only when a real run checked at
-least one item, had zero failures, zero unhealthy sources, and was not a dry
-run. Until then the banner stays. Never set `mode: "live"` by hand.
+`src/data/run-status.json` flips to `live` only on a live run that finished with zero
+failures and at least one published program. A dry run never flips it. Until then the
+demo banner stays. Never set `mode: "live"` by hand.
 
 ## Troubleshooting
 
@@ -629,5 +580,9 @@ run. Until then the banner stays. Never set `mode: "live"` by hand.
 | Scheduled workflow fails with “push declined” | Workflow permissions are read-only; set **Settings → Actions → General → Workflow permissions → Read and write**. |
 | Workflow runs but changes nothing | No provider secrets are set, so the pipeline exits 0 by design. Add at least one key. |
 | A run is stuck on `running` | Re-run the workflow; it resumes from the checkpoint. Do not delete `pipeline/state.json`. |
-| The same page is checked every day | Its content hash changed, or extraction failed validation. Read `pipeline/runs/` for the reason. |
+| Every scholarship pauses | The run budget or the operator's `PIPELINE_DAILY_CALL_LIMIT` ran out. Read `pipeline/runs/`, raise the ceiling if the vendor rows allow it, and run again. |
+| A scholarship is re-researched although nothing changed | A key page now returns an error (`recheck-failed`), or its deadline is inside `PIPELINE_RECHECK_NEAR_DAYS`. Both are deliberate. |
+| The verifier reports `same-provider-key` | Add a Gemini key from a different project, or Cloudflare / OpenRouter, so research and verification do not share one key. |
+| A run publishes nothing and warns `no-verifier` | No independent verifier is configured. Add a Cloudflare, OpenRouter, or second-project Gemini key. |
+| The same page is checked every day | Its content hash changed, or the source changed. Read `pipeline/runs/` for the reason. |
 | A monitor source reports “Review needed” | The official page changed. Confirm the new cycle by hand, update the program JSON, then re-run. If the page keeps changing (news banners, cookie notices), move the source to `extract` once its cycle structure is stable. |

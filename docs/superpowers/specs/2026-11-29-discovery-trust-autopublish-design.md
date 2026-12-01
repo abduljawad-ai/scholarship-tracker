@@ -1,7 +1,11 @@
 # Discovery, trust scoring, and auto-publish — draft design
 
 Date: 2026-11-29
-Status: **approved** — D1-A (separate `/leads/`), D2 approved (rule amended), D3-A (Gemini first). See §12.
+Status: **superseded by `2026-12-01-agentic-parallel-pipeline-design.md`.** The trust
+score, the evidence-quote publish gate, the verified/provisional decision, and batch
+verification were removed. Routing is now host-based, each scholarship is researched by
+its own agent and verified per scholarship, and a program carries one page-level source
+list. Kept for history only; do not implement from this file.
 Scope: how the robot finds scholarships beyond the nine configured sources, how it scores them, and what it is allowed to publish automatically.
 
 ## 1. What is actually true today

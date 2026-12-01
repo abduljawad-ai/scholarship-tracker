@@ -2,16 +2,16 @@
 
 Free, independent scholarship guidance for Pakistani students, focused on Sindh.
 Every listing is a step-by-step guide built from official pages and documents, with
-the evidence quote and the date it was last checked. There are no accounts, and the
+its source list and the date it was last checked. There are no accounts, and the
 application tracker stays in your browser.
 
 **Current status: public site with a live data pipeline.** The daily pipeline
-(`.github/workflows/pipeline.yml`, `scripts/pipeline/`) re-checks each official
-source, re-verifies facts, and commits refreshed data. `src/data/run-status.json`
-drives the freshness banner: `sample` always shows the demo notice, `live` shows a
-warning when the last successful run is missing or older than 36 hours. The
-`--live` flag is only set by a clean run, so the banner never claims live data
-without one. The listings are still a small, growing set.
+(`.github/workflows/pipeline.yml`, `scripts/pipeline/`) researches each scholarship
+with a reasoning agent, verifies the result per scholarship, and commits each finished
+one. `src/data/run-status.json` drives the freshness banner: `sample` always shows the
+demo notice, `live` shows a warning when the last successful run is missing or older
+than 36 hours. The `--live` flag is only set by a clean run, so the banner never claims
+live data without one. The listings are still a small, growing set.
 
 ## Stack
 
@@ -49,13 +49,13 @@ npm run dev        # http://localhost:4321
   “likely eligible” toggle, sorting, pagination, and server-rendered cards that work
   without JavaScript
 - **Listing** — eligibility, documents, timeline, funding, how and where to apply,
-  official sources with last-verified dates, evidence quotes, save to My
+  one page-level source list behind a “Where this comes from” disclosure, save to My
   Applications, share, and report a problem
 - **Archive** — closed cycles kept for reference, clearly labelled, with no Apply
   buttons
 - **My Applications** — on-device statuses, notes, deadline countdowns, and
   export/import backup
-- **About** — how sourcing, verification labels, privacy, and independence work
+- **About** — how sourcing, verification, privacy, and independence work
 - **404** — a useful page with links back to current and archived scholarships
 
 ## Data and trust model
@@ -64,14 +64,20 @@ Listings live in `src/data/programs/*.json` and are validated against
 `src/lib/schema.ts` on every build. Each program has stable `programId` values and
 one or more cycles, so a saved application survives when a new cycle opens.
 
-- **Verified** — read on an official page or document, with a stored evidence quote
-- **Provisional** — an official source exists but could not be fully checked (for
-  example, a bot-blocked page, an image PDF, or a Facebook post)
-- **Unverified** — not confirmed; an unverified deadline is never shown as a date
-  and an Apply button appears only for a verified, open cycle
+- **Official provenance is the gate.** A program publishes only when every page it was
+  researched from is on an official host, or is clearly linked from one. News sites
+  and aggregators are discovery only.
+- **One source list, no per-fact quote.** Each program lists the pages it came from,
+  with the date each was last checked. There is no trust score.
+- **Verification is per scholarship.** A second model checks the draft against the
+  pages the research session read and passes or drops each field. A field that does
+  not pass stays missing.
+- **Missing values stay missing.** A missing deadline says “Not listed” and is never
+  rendered as a date; an unknown funding type says “Not confirmed”. Apply appears only
+  for an open or upcoming cycle with a real apply URL.
 
 “Likely eligible” is a conservative guide based on study levels, never a provider’s
-decision. News articles and aggregators are discovery leads only, never facts.
+decision.
 
 `src/data/run-status.json` drives the freshness banner: `sample` always shows the
 demo notice; `live` shows a warning when the last successful run is missing or older
@@ -86,9 +92,10 @@ npm run build
 npm run test:e2e
 ```
 
-The e2e suite covers the home filters, listing trust rules, archive, tracker
-persistence, metadata/sitemap, the demo banner, axe accessibility checks, and
-375 px overflow. Unit tests cover schema validation, selectors, eligibility,
+The e2e suite covers the home filters, the listing deadline and Apply rules, the source
+disclosure, archive, tracker persistence, metadata/sitemap, the demo banner, axe
+accessibility checks, and 375 px overflow. Unit tests cover schema validation, selectors,
+eligibility,
 filters, formatting, the tracker, freshness, and the 2,000-listing index budget.
 
 ## Design workflow
