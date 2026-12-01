@@ -244,10 +244,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 1010
+        "2026-12-01": 1014
       },
       "tokensByDay": {
-        "2026-12-01": 1939247
+        "2026-12-01": 1948792
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -295,10 +295,10 @@
         "gemini:2": {
           "callsByDay": {
             "2026-11-29": 1,
-            "2026-12-01": 339
+            "2026-12-01": 341
           },
           "tokensByDay": {
-            "2026-12-01": 666689
+            "2026-12-01": 670315
           },
           "cooldownUntil": "2026-12-01T07:59:59.620Z",
           "lastError": "lease failed",
@@ -307,10 +307,10 @@
         },
         "gemini:1": {
           "callsByDay": {
-            "2026-12-01": 329
+            "2026-12-01": 331
           },
           "tokensByDay": {
-            "2026-12-01": 629979
+            "2026-12-01": 635898
           },
           "cooldownUntil": "2026-12-01T07:59:59.421Z",
           "lastError": "lease failed",
@@ -15332,29 +15332,6 @@
       "lastError": null,
       "updatedAt": "2026-12-01T10:45:11.635Z"
     },
-    "government-of-ireland-postgraduate-scholarship": {
-      "seedId": "government-of-ireland-postgraduate-scholarship",
-      "programId": null,
-      "status": "researching",
-      "verification": "failed",
-      "passedFields": [],
-      "attempts": 5,
-      "notes": "Official page read. Contains scholarship details: up to €31,000/yr (stipend €22k, fee up to €5,750, research expenses €3,250). Key dates: call open 29 Aug 2024, applicant deadline 10 Oct 2024, results end Apr 2025, study start 1 Sep 2025. Call status: CURRENT CALL CLOSED. Need exact apply URL from the \"Apply here\" link.",
-      "sources": [
-        "https://research.ie/funding/goipg/"
-      ],
-      "sourceHashes": {
-        "https://research.ie/funding/goipg/": "50945282565442fb2d0dd20d9bfacc34920563008b3a77e5fde4f5930f60cf53"
-      },
-      "lastResearchedAt": null,
-      "turns": 5,
-      "fetches": 3,
-      "searches": 0,
-      "inputTokens": 10321,
-      "outputTokens": 3500,
-      "lastError": null,
-      "updatedAt": "2026-12-01T10:45:11.635Z"
-    },
     "world-bank-jjwbgsp-scholarship": {
       "seedId": "world-bank-jjwbgsp-scholarship",
       "programId": null,
@@ -16310,7 +16287,7 @@
     "mastercard-foundation": {
       "seedId": "mastercard-foundation-scholars-program",
       "programId": "mastercard-foundation",
-      "status": "paused",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -16321,7 +16298,7 @@
         "cycles[0].label",
         "eligibility.nationalities"
       ],
-      "attempts": 4,
+      "attempts": 5,
       "notes": "The Mastercard Foundation Scholars Program is a network of partner universities and NGOs, not a single scholarship with a centralized tracker. It does not provide a free tracker for Pakistani students. Since the user specifically requested a scholarship that provides a free tracker, and no such 'scholarship' exists (trackers are platforms, not scholarships), I will finish by reporting the findings on the Mastercard Foundation program as the primary research target.",
       "sources": [
         "https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/"
@@ -16335,8 +16312,8 @@
       "searches": 4,
       "inputTokens": 19255,
       "outputTokens": 2254,
-      "lastError": "no-capacity",
-      "updatedAt": "2026-12-01T10:31:41.547Z"
+      "lastError": null,
+      "updatedAt": "2026-12-01T10:45:11.635Z"
     },
     "university-of-sydney": {
       "seedId": "usyd-international-scholarships",
@@ -16885,6 +16862,43 @@
       "searches": 1,
       "inputTokens": 47685,
       "outputTokens": 11118,
+      "lastError": null,
+      "updatedAt": "2026-12-01T10:45:11.635Z"
+    },
+    "irish-research-council-research-ireland": {
+      "seedId": "government-of-ireland-postgraduate-scholarship",
+      "programId": "irish-research-council-research-ireland",
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fundedLevels",
+        "applicantStages",
+        "fields",
+        "eligibility.nationalities",
+        "eligibility.other",
+        "funding.type",
+        "funding.currency",
+        "funding.otherBenefits",
+        "cycles[0].label",
+        "funding.monthlyStipend",
+        "cycles[0].dates.deadline",
+        "cycles[0].dates.resultsDate",
+        "cycles[0].dates.studyStart"
+      ],
+      "attempts": 5,
+      "notes": "The Government of Ireland Postgraduate Scholarship Programme is open to international students, including those from Pakistan. It provides a stipend, fee contribution, and research expenses. The 2025 call is closed, with the next cycle expected to follow a similar annual timeline.",
+      "sources": [
+        "https://research.ie/funding/goipg/"
+      ],
+      "sourceHashes": {
+        "https://research.ie/funding/goipg/": "50945282565442fb2d0dd20d9bfacc34920563008b3a77e5fde4f5930f60cf53"
+      },
+      "lastResearchedAt": "2026-12-01T10:45:11.635Z",
+      "turns": 7,
+      "fetches": 4,
+      "searches": 0,
+      "inputTokens": 14568,
+      "outputTokens": 5445,
       "lastError": null,
       "updatedAt": "2026-12-01T10:45:11.635Z"
     }

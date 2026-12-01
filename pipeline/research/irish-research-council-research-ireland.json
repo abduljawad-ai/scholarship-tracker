@@ -1,0 +1,79 @@
+{
+  "programId": "irish-research-council-research-ireland",
+  "seedId": "government-of-ireland-postgraduate-scholarship",
+  "researchedAt": "2026-12-01T10:45:11.635Z",
+  "notes": "The Government of Ireland Postgraduate Scholarship Programme is open to international students, including those from Pakistan. It provides a stipend, fee contribution, and research expenses. The 2025 call is closed, with the next cycle expected to follow a similar annual timeline.",
+  "sources": [
+    {
+      "url": "https://research.ie/funding/goipg/",
+      "title": null,
+      "parentUrl": null,
+      "class": "official-provider"
+    }
+  ],
+  "support": [
+    {
+      "field": "funding.monthlyStipend",
+      "value": 1833,
+      "sourceUrl": "https://research.ie/funding/goipg/",
+      "quote": "a stipend of €22,000 per annum"
+    }
+  ],
+  "sectionSources": {
+    "cycles": [
+      "https://research.ie/funding/goipg/"
+    ]
+  },
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "funding.monthlyStipend",
+        "problem": "The draft lists 1833, but the source states 22,000 per annum, which is 1833.33 per month. The value should be 1833.33 or the field should reflect the annual amount."
+      },
+      {
+        "field": "cycles[0].dates.deadline",
+        "problem": "The deadline for the 2025 cycle is explicitly provided in the source as 10 October 2024."
+      },
+      {
+        "field": "cycles[0].dates.resultsDate",
+        "problem": "The source provides the call outcome date as End of April 2025."
+      },
+      {
+        "field": "cycles[0].dates.studyStart",
+        "problem": "The source provides the award start date as 1 September 2025."
+      }
+    ],
+    "fixes": {
+      "funding.monthlyStipend": 1833.33,
+      "cycles[0].dates.deadline": "2024-10-10",
+      "cycles[0].dates.resultsDate": "2025-04-30",
+      "cycles[0].dates.studyStart": "2025-09-01"
+    },
+    "passedFields": [
+      "fundedLevels",
+      "applicantStages",
+      "fields",
+      "eligibility.nationalities",
+      "eligibility.other",
+      "funding.type",
+      "funding.currency",
+      "funding.otherBenefits",
+      "cycles[0].label",
+      "funding.monthlyStipend",
+      "cycles[0].dates.deadline",
+      "cycles[0].dates.resultsDate",
+      "cycles[0].dates.studyStart"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:1",
+    "warning": "same-provider-key"
+  },
+  "usage": {
+    "turns": 2,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 4247,
+    "outputTokens": 1945
+  }
+}
