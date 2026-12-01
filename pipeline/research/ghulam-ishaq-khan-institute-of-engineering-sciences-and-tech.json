@@ -1,8 +1,8 @@
 {
   "programId": "ghulam-ishaq-khan-institute-of-engineering-sciences-and-tech",
   "seedId": "giki-undergraduate-scholarships",
-  "researchedAt": "2026-12-01T09:00:34.141Z",
-  "notes": "Identified GIKI's undergraduate scholarship page. It lists 16 different scholarship programs with varying eligibility criteria (domicile, income, merit). Most applications occur after admission, though some (like GIK Merit Scholarship) are at the time of admission. No specific deadlines are listed on the page, as they are subject to annual announcements.",
+  "researchedAt": "2026-12-01T09:36:19.559Z",
+  "notes": "GIKI offers a wide range of undergraduate scholarships and financial aid, including merit-based, need-based, and regional/provincial scholarships. Most scholarships are applied for after admission, though some (like GIK Merit Scholarship and PEEF) are applied for at the time of admission. No specific upcoming deadlines are listed for the 2025-26 cycle.",
   "sources": [
     {
       "url": "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/",
@@ -11,14 +11,7 @@
       "class": "edu"
     }
   ],
-  "support": [
-    {
-      "field": "cycles[0].apply.url",
-      "value": "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/",
-      "sourceUrl": "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/",
-      "quote": "Following full or partial Scholarships and Financial Assistance are likely to be available for those to be admitted in the academic year 2025-26."
-    }
-  ],
+  "support": [],
   "sectionSources": {
     "cycles": [
       "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/"
@@ -28,32 +21,27 @@
     "ok": false,
     "problems": [
       {
-        "field": "fields",
-        "problem": "The provided fields list is not explicitly supported by the provided page excerpt."
-      },
-      {
         "field": "eligibility.other",
-        "problem": "The specific domicile and income threshold details are not present in the provided page excerpt."
+        "problem": "The provided excerpt does not contain information about merit-based criteria, need-based criteria, or provincial domicile requirements."
       },
       {
         "field": "funding.otherBenefits",
-        "problem": "The specific mention of interest-free loans is not present in the provided page excerpt."
+        "problem": "The provided excerpt cuts off at 'Following full or pa' and does not confirm the specific benefits listed."
       },
       {
         "field": "guide.steps",
-        "problem": "The specific application steps are not detailed in the provided page excerpt."
+        "problem": "The provided excerpt does not contain the application steps listed."
       },
       {
         "field": "guide.documents",
-        "problem": "The requirement for a financial assistance form is not mentioned in the provided page excerpt."
+        "problem": "The provided excerpt does not mention the required documents."
       },
       {
         "field": "guide.tips",
-        "problem": "The tips provided are not explicitly stated in the provided page excerpt."
+        "problem": "The provided excerpt does not contain the tips listed."
       }
     ],
     "fixes": {
-      "fields": null,
       "eligibility.other": null,
       "funding.otherBenefits": null,
       "guide.steps": null,
@@ -63,27 +51,20 @@
     "passedFields": [
       "fundedLevels",
       "applicantStages",
+      "fields",
       "eligibility.nationalities",
       "funding.type",
-      "funding.currency",
-      "cycles[0].apply.url",
-      "cycles[0].label",
-      "fields",
-      "eligibility.other",
-      "funding.otherBenefits",
-      "guide.steps",
-      "guide.documents",
-      "guide.tips"
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:1",
     "warning": "same-provider-key"
   },
   "usage": {
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 4668,
-    "outputTokens": 1100
+    "inputTokens": 5051,
+    "outputTokens": 1349
   }
 }
