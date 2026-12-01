@@ -1,20 +1,32 @@
 {
   "programId": "hec-need-based",
   "seedId": "hec",
-  "researchedAt": "2026-12-01T06:59:03.093Z",
-  "notes": "The HEC Need-Based Scholarship is a government-funded program for Pakistani students at participating public sector universities. The official page confirms the program exists but does not provide a centralized deadline or application portal, as these are managed by individual institutions. No further information can be retrieved from the official HEC page.",
+  "researchedAt": "2026-12-01T09:36:19.559Z",
+  "notes": "HEC Need-Based Scholarship is for students already enrolled in participating Pakistani universities. Applications are handled internally by university Financial Aid Offices (ISAC). No centralized deadline exists as it is institution-specific. I have sufficient information to conclude the research.",
   "sources": [
     {
       "url": "https://www.hec.gov.pk/english/scholarshipsgrants/NBS/Pages/default.aspx",
       "title": null,
       "parentUrl": null,
       "class": "gov"
+    },
+    {
+      "url": "https://www.hec.gov.pk/english/scholarshipsgrants/NBS/Pages/How-To-Apply.aspx",
+      "title": null,
+      "parentUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/NBS/Pages/default.aspx",
+      "class": "gov"
+    },
+    {
+      "url": "https://www.hec.gov.pk/english/scholarshipsgrants/NBS/Pages/Scholarship-Award-Process.aspx",
+      "title": null,
+      "parentUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/NBS/Pages/How-To-Apply.aspx",
+      "class": "gov"
     }
   ],
   "support": [],
   "sectionSources": {
     "cycles": [
-      "https://www.hec.gov.pk/english/scholarshipsgrants/NBS/Pages/default.aspx"
+      "https://www.hec.gov.pk/english/scholarshipsgrants/NBS/Pages/How-To-Apply.aspx"
     ]
   },
   "verifier": {
@@ -22,38 +34,32 @@
     "problems": [
       {
         "field": "fundedLevels",
-        "problem": "The source does not specify that the scholarship is for master's students; it only mentions 'higher education' generally, and the program is typically for undergraduate studies."
+        "problem": "The source does not specify the degree levels (bachelor/master) covered, only that it is for 'higher education' at participating public sector universities."
       },
       {
         "field": "applicantStages",
-        "problem": "The source does not specify that the scholarship is for master's students."
+        "problem": "The source does not specify the applicant stages; it only mentions students enrolled in participating universities."
       }
     ],
     "fixes": {
-      "fundedLevels": [
-        "bachelor"
-      ],
-      "applicantStages": [
-        "bachelor"
-      ]
+      "fundedLevels": [],
+      "applicantStages": []
     },
     "passedFields": [
       "eligibility.nationalities",
       "eligibility.other",
-      "funding.type",
-      "cycles[0].label",
-      "fundedLevels",
-      "applicantStages"
+      "funding.otherBenefits",
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key"
   },
   "usage": {
-    "turns": 2,
-    "fetches": 1,
-    "searches": 0,
-    "inputTokens": 2776,
-    "outputTokens": 1241
+    "turns": 7,
+    "fetches": 3,
+    "searches": 3,
+    "inputTokens": 13033,
+    "outputTokens": 2324
   }
 }
