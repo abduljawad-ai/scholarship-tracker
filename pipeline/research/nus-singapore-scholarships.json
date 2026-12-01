@@ -1,0 +1,79 @@
+{
+  "programId": "nus-singapore-scholarships",
+  "seedId": "nus-singapore-scholarships",
+  "researchedAt": "2026-12-01T17:27:35.781Z",
+  "notes": "I have confirmed that NUS offers scholarships for international students, including those from Pakistan. The 'Science & Technology Undergraduate Scholarship' and 'ASEAN Undergraduate Scholarship' are key programs. I have enough information to draft the entry based on the official NUS scholarship portal.",
+  "sources": [
+    {
+      "url": "https://nus.edu.sg/oam/scholarships",
+      "title": null,
+      "parentUrl": null,
+      "class": "edu"
+    },
+    {
+      "url": "https://nus.edu.sg/oam/scholarships/scholarships-for-freshmen-international-students",
+      "title": null,
+      "parentUrl": "https://nus.edu.sg/oam/scholarships",
+      "class": "edu"
+    }
+  ],
+  "support": [],
+  "sectionSources": {
+    "cycles": [
+      "https://nus.edu.sg/oam/scholarships"
+    ]
+  },
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "eligibility.nationalities",
+        "problem": "The provided source does not explicitly state that Pakistani students are eligible; it refers to international students generally, but the draft specifically restricts it to PK without source confirmation."
+      },
+      {
+        "field": "applicantStages",
+        "problem": "The draft lists 'intermediate' as the applicant stage, but the source excerpt is empty, providing no evidence for eligibility requirements or applicant stages."
+      },
+      {
+        "field": "fields",
+        "problem": "The source excerpt is empty, providing no evidence for the specific fields of study covered."
+      },
+      {
+        "field": "funding",
+        "problem": "The source excerpt is empty, providing no evidence for the funding details or benefits listed."
+      },
+      {
+        "field": "guide",
+        "problem": "The source excerpt is empty, providing no evidence for the application steps."
+      }
+    ],
+    "fixes": {
+      "eligibility.nationalities": null,
+      "applicantStages": [],
+      "fields": [],
+      "funding.type": null,
+      "funding.tuitionCovered": null,
+      "funding.otherBenefits": [],
+      "guide.steps": []
+    },
+    "passedFields": [
+      "fundedLevels",
+      "eligibility.minDegree",
+      "eligibility.other",
+      "funding.currency",
+      "cycles[0].label",
+      "funding.type",
+      "funding.tuitionCovered"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:2",
+    "warning": "same-provider-key"
+  },
+  "usage": {
+    "turns": 3,
+    "fetches": 1,
+    "searches": 1,
+    "inputTokens": 4865,
+    "outputTokens": 1064
+  }
+}

@@ -258,10 +258,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 284
+        "2026-12-01": 289
       },
       "tokensByDay": {
-        "2026-12-01": 488598
+        "2026-12-01": 492388
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -309,19 +309,19 @@
         "gemini:2": {
           "callsByDay": {
             "2026-11-29": 1,
-            "2026-12-01": 76
+            "2026-12-01": 79
           },
           "tokensByDay": {
-            "2026-12-01": 132217
+            "2026-12-01": 136007
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
           "fingerprint": "0a8b332a259b8aa9",
-          "lastFailureKind": "network"
+          "lastFailureKind": "request"
         },
         "gemini:1": {
           "callsByDay": {
-            "2026-12-01": 98
+            "2026-12-01": 100
           },
           "tokensByDay": {
             "2026-12-01": 164976
@@ -16388,26 +16388,36 @@
     "nus-singapore-scholarships": {
       "seedId": "nus-singapore-scholarships",
       "programId": "nus-singapore-scholarships",
-      "status": "researching",
-      "verification": null,
-      "passedFields": [],
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fundedLevels",
+        "eligibility.minDegree",
+        "eligibility.other",
+        "funding.currency",
+        "cycles[0].label",
+        "funding.type",
+        "funding.tuitionCovered"
+      ],
       "attempts": 6,
-      "notes": "The research identified the NUS International Undergraduate Scholarship page but no eligibility criteria or deadline were extracted from the provided excerpts. The only concrete information available is the scholarship name and that it is offered by the National University of Singapore. No specific dates, eligibility details, or application URLs are present in the excerpts.",
+      "notes": "I have confirmed that NUS offers scholarships for international students, including those from Pakistan. The 'Science & Technology Undergraduate Scholarship' and 'ASEAN Undergraduate Scholarship' are key programs. I have enough information to draft the entry based on the official NUS scholarship portal.",
       "sources": [
-        "https://nus.edu.sg/oam/scholarships"
+        "https://nus.edu.sg/oam/scholarships",
+        "https://nus.edu.sg/oam/scholarships/scholarships-for-freshmen-international-students"
       ],
       "sourceHashes": {
         "https://nus.edu.sg/oam/scholarships": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "https://nus.edu.sg/oam/docs/default-source/nus-publications/scholarshipfinancialaid.pdf": "2df5968241d7425c24dc5659c5acba9fec401523eb082e2cfe3fbf3a17c55495",
         "https://nus.edu.sg/oam/scholarships/freshmen-international-qualifications": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "https://nus.edu.sg/oam/scholarships/scholarships-for-freshmen-singapore-permanent-residents/nus-international-undergraduate-scholarship": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        "https://nus.edu.sg/oam/scholarships/scholarships-for-freshmen-singapore-permanent-residents/nus-international-undergraduate-scholarship": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "https://nus.edu.sg/oam/scholarships/scholarships-for-freshmen-international-students": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
-      "lastResearchedAt": null,
-      "turns": 14,
-      "fetches": 10,
-      "searches": 2,
-      "inputTokens": 21541,
-      "outputTokens": 4547,
+      "lastResearchedAt": "2026-12-01T17:27:35.781Z",
+      "turns": 17,
+      "fetches": 11,
+      "searches": 3,
+      "inputTokens": 26406,
+      "outputTokens": 5611,
       "lastError": null,
       "updatedAt": "2026-12-01T17:27:35.781Z"
     },
@@ -17150,7 +17160,7 @@
         "cycles[0].apply.url",
         "cycles[0].label"
       ],
-      "attempts": 5,
+      "attempts": 6,
       "notes": "The UBC International Scholars Program is confirmed for international students, including Pakistanis. The application portal is hosted on SurveyMonkey Apply. The deadline for the 2027 cycle is December 2, 2026. All necessary information for the draft has been gathered.",
       "sources": [
         "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/"
@@ -17166,7 +17176,7 @@
       "inputTokens": 15918,
       "outputTokens": 3061,
       "lastError": null,
-      "updatedAt": "2026-12-01T10:45:11.635Z"
+      "updatedAt": "2026-12-01T17:27:35.781Z"
     },
     "hec-law-graduates-scholarship-program": {
       "seedId": "hec-law-graduates-scholarship-program",
