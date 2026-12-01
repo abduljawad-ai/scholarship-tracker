@@ -1,8 +1,8 @@
 {
   "programId": "commonwealth-scholarship-commission-in-the-uk-csc-uk",
   "seedId": "commonwealth-phd-scholarships-uk",
-  "researchedAt": "2026-12-01T07:35:37.946Z",
-  "notes": "The Commonwealth PhD Scholarships for Least Developed Countries and Vulnerable States are specifically restricted to countries classified by the OECD DAC as least developed or vulnerable. Pakistan is not included in this category, making this specific scholarship scheme inapplicable to Pakistani students.",
+  "researchedAt": "2026-12-01T09:36:19.559Z",
+  "notes": "The Commonwealth PhD Scholarship for 2027/28 is closed. The deadline was October 20, 2026. The program is for students from least developed countries and vulnerable states. Pakistan is generally eligible for Commonwealth scholarships, but this specific PhD scheme is restricted to a subset of countries. I have sufficient information to conclude the research.",
   "sources": [
     {
       "url": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-phd-scholarships-for-least-developed-countries-and-vulnerable-states/",
@@ -23,12 +23,6 @@
       "value": "2027-07-01",
       "sourceUrl": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-phd-scholarships-for-least-developed-countries-and-vulnerable-states/",
       "quote": "Applicants can expect to hear the outcome of their applications by July 2027."
-    },
-    {
-      "field": "cycles[0].dates.studyStart",
-      "value": "2027-09-01",
-      "sourceUrl": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-phd-scholarships-for-least-developed-countries-and-vulnerable-states/",
-      "quote": "Please note that this opportunity is for study in the UK beginning in September/October 2027."
     }
   ],
   "sectionSources": {
@@ -40,32 +34,42 @@
     "ok": false,
     "problems": [
       {
+        "field": "eligibility.nationalities",
+        "problem": "The scholarship is for least developed countries and vulnerable states in the Commonwealth; Pakistan is not on the OECD DAC list of least developed countries or vulnerable states, and the draft incorrectly includes it."
+      },
+      {
+        "field": "applicantStages",
+        "problem": "The draft lists 'master' as the applicant stage, but the scholarship is for PhD study, which typically requires a Master's degree. The field should reflect the required entry qualification."
+      },
+      {
         "field": "cycles[0].dates.resultsDate",
-        "problem": "The source states applicants can expect to hear by July 2027, but does not specify a precise date of July 1st."
+        "problem": "The source states applicants can expect to hear by July 2027, but does not specify a day. The draft invented '01'."
       }
     ],
     "fixes": {
+      "eligibility.nationalities": [],
+      "applicantStages": [
+        "master"
+      ],
       "cycles[0].dates.resultsDate": null
     },
     "passedFields": [
       "fundedLevels",
-      "applicantStages",
       "eligibility.other",
       "funding.type",
       "cycles[0].dates.deadline",
-      "cycles[0].dates.studyStart",
       "cycles[0].label",
-      "cycles[0].dates.resultsDate"
+      "applicantStages"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key"
   },
   "usage": {
-    "turns": 2,
+    "turns": 3,
     "fetches": 1,
-    "searches": 0,
-    "inputTokens": 4132,
-    "outputTokens": 1392
+    "searches": 1,
+    "inputTokens": 8008,
+    "outputTokens": 1480
   }
 }
