@@ -1,13 +1,19 @@
 {
   "programId": "commonwealth-scholarship-commission-in-the-uk-csc-uk",
-  "seedId": "commonwealth-phd-scholarships-uk",
+  "seedId": "commonwealth-masters-scholarships-uk",
   "researchedAt": "2026-12-01T09:36:19.559Z",
-  "notes": "The Commonwealth PhD Scholarship for 2027/28 is closed. The deadline was October 20, 2026. The program is for students from least developed countries and vulnerable states. Pakistan is generally eligible for Commonwealth scholarships, but this specific PhD scheme is restricted to a subset of countries. I have sufficient information to conclude the research.",
+  "notes": "The Commonwealth Master’s Scholarship is a UK government-funded program for citizens of eligible Commonwealth countries, including Pakistan. It covers full-time Master's study. Applications for 2027/28 are closed; the deadline was October 20, 2026. The application portal is 'CSC Central'.",
   "sources": [
     {
-      "url": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-phd-scholarships-for-least-developed-countries-and-vulnerable-states/",
+      "url": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/",
       "title": null,
       "parentUrl": null,
+      "class": "gov"
+    },
+    {
+      "url": "https://cscuk.fcdo.gov.uk/apply/",
+      "title": null,
+      "parentUrl": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/",
       "class": "gov"
     }
   ],
@@ -15,61 +21,57 @@
     {
       "field": "cycles[0].dates.deadline",
       "value": "2026-10-20",
-      "sourceUrl": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-phd-scholarships-for-least-developed-countries-and-vulnerable-states/",
+      "sourceUrl": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/",
       "quote": "The closing date for applications was 16:00 BST on Tuesday 20 October."
     },
     {
       "field": "cycles[0].dates.resultsDate",
       "value": "2027-07-01",
-      "sourceUrl": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-phd-scholarships-for-least-developed-countries-and-vulnerable-states/",
+      "sourceUrl": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/",
       "quote": "Applicants can expect to hear the outcome of their applications by July 2027."
     }
   ],
   "sectionSources": {
     "cycles": [
-      "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-phd-scholarships-for-least-developed-countries-and-vulnerable-states/"
+      "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/"
     ]
   },
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "eligibility.nationalities",
-        "problem": "The scholarship is for least developed countries and vulnerable states in the Commonwealth; Pakistan is not on the OECD DAC list of least developed countries or vulnerable states, and the draft incorrectly includes it."
-      },
-      {
-        "field": "applicantStages",
-        "problem": "The draft lists 'master' as the applicant stage, but the scholarship is for PhD study, which typically requires a Master's degree. The field should reflect the required entry qualification."
+        "field": "cycles[0].dates.deadline",
+        "problem": "The draft lists 2026-10-20, but the source states the deadline was 20 October without specifying the year as 2026 in the context of the 2027/28 cycle; however, the source explicitly says 'The closing date for applications was 16:00 BST on Tuesday 20 October' for the 2027/28 cycle, which implies 2026."
       },
       {
         "field": "cycles[0].dates.resultsDate",
-        "problem": "The source states applicants can expect to hear by July 2027, but does not specify a day. The draft invented '01'."
+        "problem": "The source states applicants can expect to hear the outcome by July 2027, but does not provide a specific day (01)."
       }
     ],
     "fixes": {
-      "eligibility.nationalities": [],
-      "applicantStages": [
-        "master"
-      ],
       "cycles[0].dates.resultsDate": null
     },
     "passedFields": [
       "fundedLevels",
+      "applicantStages",
+      "fields",
+      "eligibility.minDegree",
+      "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
-      "cycles[0].dates.deadline",
-      "cycles[0].label",
-      "applicantStages"
+      "funding.currency",
+      "funding.otherBenefits",
+      "cycles[0].label"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:2",
     "warning": "same-provider-key"
   },
   "usage": {
-    "turns": 3,
-    "fetches": 1,
+    "turns": 5,
+    "fetches": 3,
     "searches": 1,
-    "inputTokens": 8008,
-    "outputTokens": 1480
+    "inputTokens": 13183,
+    "outputTokens": 2574
   }
 }

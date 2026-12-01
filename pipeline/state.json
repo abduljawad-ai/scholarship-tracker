@@ -119,7 +119,7 @@
       "callsByDay": {
         "2026-11-28": 9,
         "2026-11-29": 91,
-        "2026-12-01": 624
+        "2026-12-01": 631
       },
       "tokensByDay": {
         "2026-12-01": 1272191
@@ -147,7 +147,7 @@
           "callsByDay": {
             "2026-11-28": 2,
             "2026-11-29": 12,
-            "2026-12-01": 81
+            "2026-12-01": 82
           },
           "tokensByDay": {
             "2026-12-01": 175392
@@ -155,13 +155,13 @@
           "cooldownUntil": "2026-11-29T11:30:17.069Z",
           "lastError": "lease failed",
           "fingerprint": "8dc149e2d574ac29",
-          "lastFailureKind": "request"
+          "lastFailureKind": "network"
         },
         "groq:3": {
           "callsByDay": {
             "2026-11-28": 2,
             "2026-11-29": 13,
-            "2026-12-01": 86
+            "2026-12-01": 87
           },
           "tokensByDay": {
             "2026-12-01": 174144
@@ -175,7 +175,7 @@
           "callsByDay": {
             "2026-11-28": 1,
             "2026-11-29": 12,
-            "2026-12-01": 86
+            "2026-12-01": 87
           },
           "tokensByDay": {
             "2026-12-01": 173368
@@ -189,7 +189,7 @@
           "callsByDay": {
             "2026-11-28": 1,
             "2026-11-29": 12,
-            "2026-12-01": 81
+            "2026-12-01": 82
           },
           "tokensByDay": {
             "2026-12-01": 170921
@@ -197,13 +197,13 @@
           "cooldownUntil": "2026-11-29T11:30:23.485Z",
           "lastError": "lease failed",
           "fingerprint": "89896ae0d45f11f3",
-          "lastFailureKind": "request"
+          "lastFailureKind": "network"
         },
         "groq:6": {
           "callsByDay": {
             "2026-11-28": 1,
             "2026-11-29": 9,
-            "2026-12-01": 82
+            "2026-12-01": 83
           },
           "tokensByDay": {
             "2026-12-01": 164964
@@ -211,12 +211,12 @@
           "cooldownUntil": "2026-11-29T11:42:15.863Z",
           "lastError": "lease failed",
           "fingerprint": "aab2ab5759636a8c",
-          "lastFailureKind": "request"
+          "lastFailureKind": "network"
         },
         "groq:7": {
           "callsByDay": {
             "2026-11-29": 8,
-            "2026-12-01": 78
+            "2026-12-01": 79
           },
           "tokensByDay": {
             "2026-12-01": 174999
@@ -229,7 +229,7 @@
         "groq:8": {
           "callsByDay": {
             "2026-11-29": 8,
-            "2026-12-01": 83
+            "2026-12-01": 84
           },
           "tokensByDay": {
             "2026-12-01": 184647
@@ -237,17 +237,17 @@
           "cooldownUntil": "2026-11-29T11:30:30.069Z",
           "lastError": "lease failed",
           "fingerprint": "0b71627b10527f0c",
-          "lastFailureKind": "request"
+          "lastFailureKind": "network"
         }
       }
     },
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 721
+        "2026-12-01": 731
       },
       "tokensByDay": {
-        "2026-12-01": 1292135
+        "2026-12-01": 1309753
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -295,10 +295,10 @@
         "gemini:2": {
           "callsByDay": {
             "2026-11-29": 1,
-            "2026-12-01": 228
+            "2026-12-01": 231
           },
           "tokensByDay": {
-            "2026-12-01": 421239
+            "2026-12-01": 424389
           },
           "cooldownUntil": "2026-12-01T07:59:59.620Z",
           "lastError": "lease failed",
@@ -307,16 +307,16 @@
         },
         "gemini:1": {
           "callsByDay": {
-            "2026-12-01": 243
+            "2026-12-01": 250
           },
           "tokensByDay": {
-            "2026-12-01": 436880
+            "2026-12-01": 451348
           },
           "cooldownUntil": "2026-12-01T07:59:59.421Z",
           "lastError": "lease failed",
           "fingerprint": "63c436fd852eb9ba",
           "disabledAt": null,
-          "lastFailureKind": "request"
+          "lastFailureKind": "network"
         },
         "gemini:8": {
           "callsByDay": {
@@ -13836,56 +13836,39 @@
       "lastError": "no passed fields",
       "updatedAt": "2026-12-01T09:36:19.559Z"
     },
-    "commonwealth-masters-scholarships-uk": {
-      "seedId": "commonwealth-masters-scholarships-uk",
-      "programId": null,
-      "status": "researching",
-      "verification": "failed",
-      "passedFields": [],
-      "attempts": 3,
-      "notes": "The official page for Commonwealth Master’s Scholarships has been read. The 2027/28 cycle is closed. The deadline was October 20, 2026. The application portal is CSC Central.",
-      "sources": [
-        "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/"
-      ],
-      "sourceHashes": {
-        "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/": "e928828c2cbcdd380a5fd432420d0466db8652263efe06929a4c9da87878a560"
-      },
-      "lastResearchedAt": null,
-      "turns": 5,
-      "fetches": 3,
-      "searches": 0,
-      "inputTokens": 10796,
-      "outputTokens": 2557,
-      "lastError": null,
-      "updatedAt": "2026-12-01T09:36:19.559Z"
-    },
     "commonwealth-scholarship-commission-in-the-uk-csc-uk": {
-      "seedId": "commonwealth-phd-scholarships-uk",
+      "seedId": "commonwealth-masters-scholarships-uk",
       "programId": "commonwealth-scholarship-commission-in-the-uk-csc-uk",
       "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
+        "applicantStages",
+        "fields",
+        "eligibility.minDegree",
+        "eligibility.nationalities",
         "eligibility.other",
         "funding.type",
-        "cycles[0].dates.deadline",
-        "cycles[0].label",
-        "applicantStages"
+        "funding.currency",
+        "funding.otherBenefits",
+        "cycles[0].label"
       ],
-      "attempts": 2,
-      "notes": "The Commonwealth PhD Scholarship for 2027/28 is closed. The deadline was October 20, 2026. The program is for students from least developed countries and vulnerable states. Pakistan is generally eligible for Commonwealth scholarships, but this specific PhD scheme is restricted to a subset of countries. I have sufficient information to conclude the research.",
+      "attempts": 3,
+      "notes": "The Commonwealth Master’s Scholarship is a UK government-funded program for citizens of eligible Commonwealth countries, including Pakistan. It covers full-time Master's study. Applications for 2027/28 are closed; the deadline was October 20, 2026. The application portal is 'CSC Central'.",
       "sources": [
-        "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-phd-scholarships-for-least-developed-countries-and-vulnerable-states/"
+        "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/",
+        "https://cscuk.fcdo.gov.uk/apply/"
       ],
       "sourceHashes": {
-        "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-phd-scholarships-for-least-developed-countries-and-vulnerable-states/": "c2ec98db5fc7ced933d10ec0b39f11ba68e0deb5f7db1c624df1f8d08d7920e8"
+        "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/": "e928828c2cbcdd380a5fd432420d0466db8652263efe06929a4c9da87878a560",
+        "https://cscuk.fcdo.gov.uk/apply/": "f4e25790ee3db4ddacd10fa18d99e4fe7c6e7b621de819ab33a8682e0e27a547"
       },
       "lastResearchedAt": "2026-12-01T09:36:19.559Z",
-      "turns": 5,
-      "fetches": 2,
+      "turns": 10,
+      "fetches": 6,
       "searches": 1,
-      "inputTokens": 12140,
-      "outputTokens": 2872,
+      "inputTokens": 23979,
+      "outputTokens": 5131,
       "lastError": null,
       "updatedAt": "2026-12-01T09:36:19.559Z"
     },
@@ -13995,10 +13978,10 @@
     "isdb-scholarship-programmes": {
       "seedId": "isdb-scholarship-programmes",
       "programId": null,
-      "status": "failed",
+      "status": "researching",
       "verification": "failed",
       "passedFields": [],
-      "attempts": 2,
+      "attempts": 3,
       "notes": "The IsDB Merit Scholarship Program for High Technology (MSP) offers PhD scholarships to scholars from IsDB member countries. The PDF booklet describes the program's objective to develop technically qualified human resources, but does not provide specific application deadlines, eligibility details, or funding specifics.",
       "sources": [
         "https://www.isdb.org/scholarships",
@@ -14014,8 +13997,8 @@
       "searches": 5,
       "inputTokens": 21236,
       "outputTokens": 3801,
-      "lastError": "no passed fields",
-      "updatedAt": "2026-12-01T09:00:34.141Z"
+      "lastError": null,
+      "updatedAt": "2026-12-01T09:36:19.559Z"
     },
     "schwarzman-scholars-program": {
       "seedId": "schwarzman-scholars-program",
