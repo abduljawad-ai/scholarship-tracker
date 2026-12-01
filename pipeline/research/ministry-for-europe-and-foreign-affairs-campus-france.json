@@ -1,0 +1,78 @@
+{
+  "programId": "ministry-for-europe-and-foreign-affairs-campus-france",
+  "seedId": "france-excellence-eiffel-scholarship",
+  "researchedAt": "2026-12-01T10:45:11.635Z",
+  "notes": "The France Excellence Eiffel Scholarship is a government-funded program for international students at Master's and PhD levels. It is open to Pakistani students. Applications are submitted by French higher education institutions, not directly by students. The 2027 campaign deadline is January 6, 2027.",
+  "sources": [
+    {
+      "url": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
+      "title": null,
+      "parentUrl": null,
+      "class": "official-provider"
+    }
+  ],
+  "support": [
+    {
+      "field": "cycles[0].dates.deadline",
+      "value": "2027-01-06",
+      "sourceUrl": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
+      "quote": "Deadline for the reception of applications by Campus France: January 6, 2027 included."
+    },
+    {
+      "field": "cycles[0].dates.opens",
+      "value": "2026-10-01",
+      "sourceUrl": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
+      "quote": "Opening of the call for applications: October 2026"
+    },
+    {
+      "field": "cycles[0].dates.resultsDate",
+      "value": "2027-04-12",
+      "sourceUrl": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
+      "quote": "Publication of results: from the 12th of April, 2027"
+    }
+  ],
+  "sectionSources": {
+    "cycles": [
+      "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program"
+    ]
+  },
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "applicantStages",
+        "problem": "The draft lists 'master' as an applicant stage for a PhD scholarship, but the applicant must hold a master's degree to apply for a PhD, not be currently in a master's program."
+      }
+    ],
+    "fixes": {
+      "applicantStages": [
+        "bachelor"
+      ]
+    },
+    "passedFields": [
+      "fundedLevels",
+      "fields",
+      "eligibility.ageMax",
+      "eligibility.nationalities",
+      "eligibility.other",
+      "funding.type",
+      "funding.currency",
+      "funding.otherBenefits",
+      "cycles[0].dates.opens",
+      "cycles[0].dates.deadline",
+      "cycles[0].dates.resultsDate",
+      "cycles[0].label",
+      "applicantStages"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:2",
+    "warning": "same-provider-key"
+  },
+  "usage": {
+    "turns": 2,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 4861,
+    "outputTokens": 1795
+  }
+}
