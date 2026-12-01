@@ -1,0 +1,74 @@
+{
+  "programId": "eth-zurich-switzerland",
+  "seedId": "eth-zurich-excellence-scholarship-esop",
+  "researchedAt": "2026-12-01T09:00:34.141Z",
+  "notes": "Confirmed ETH Zurich Excellence Scholarship (ESOP) is open to international students including Pakistanis for Master's level studies. The application window for the 2027 intake is November 1st to November 30th, 2026.",
+  "sources": [
+    {
+      "url": "https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html",
+      "title": null,
+      "parentUrl": null,
+      "class": "official-provider"
+    },
+    {
+      "url": "https://ethz.ch/en/studies/master/application/dates.html",
+      "title": null,
+      "parentUrl": "https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html",
+      "class": "official-provider"
+    }
+  ],
+  "support": [
+    {
+      "field": "cycles[0].dates.opens",
+      "value": "2026-11-01",
+      "sourceUrl": "https://ethz.ch/en/studies/master/application/dates.html",
+      "quote": "International Bachelor's degrees: 1 - 30 November 2026"
+    },
+    {
+      "field": "cycles[0].dates.deadline",
+      "value": "2026-11-30",
+      "sourceUrl": "https://ethz.ch/en/studies/master/application/dates.html",
+      "quote": "Monday, 30 November 2026 11:59AM Central European Time (CET)"
+    }
+  ],
+  "sectionSources": {
+    "cycles": [
+      "https://ethz.ch/en/studies/master/application/dates.html"
+    ]
+  },
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "eligibility.nationalities",
+        "problem": "The scholarship is open to all international students, not specifically restricted to Pakistani students."
+      }
+    ],
+    "fixes": {
+      "eligibility.nationalities": null
+    },
+    "passedFields": [
+      "fundedLevels",
+      "applicantStages",
+      "fields",
+      "eligibility.minDegree",
+      "eligibility.other",
+      "funding.type",
+      "funding.otherBenefits",
+      "cycles[0].dates.opens",
+      "cycles[0].dates.deadline",
+      "cycles[0].label",
+      "eligibility.nationalities"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:8",
+    "warning": "same-provider-key"
+  },
+  "usage": {
+    "turns": 4,
+    "fetches": 1,
+    "searches": 1,
+    "inputTokens": 6948,
+    "outputTokens": 2454
+  }
+}
