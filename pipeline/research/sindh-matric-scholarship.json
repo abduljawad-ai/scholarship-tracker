@@ -1,8 +1,8 @@
 {
   "programId": "sindh-matric-scholarship",
   "seedId": "sindh-matric",
-  "researchedAt": "2026-12-01T10:31:41.547Z",
-  "notes": "The Sindh School Education Scholarship Program (SSESP) is a government-funded initiative for students in Sindh. The official page confirms the program covers post-primary education up to higher secondary level. A recent announcement mentions a deadline of 25 February 2026 for Class VIII applicants.",
+  "researchedAt": "2026-12-01T10:45:11.635Z",
+  "notes": "The Sindh School Education Scholarship Program (SSESP) is a fully funded government initiative for students in Sindh. The official page confirms a deadline of 25 February 2026 for Class VIII students. The application is managed via the SSESP portal.",
   "sources": [
     {
       "url": "https://www.sef.org.pk/scholarship",
@@ -30,21 +30,29 @@
       {
         "field": "applicantStages",
         "problem": "The draft lists 'matric' as the applicant stage, but the source states the scholarship is for 'Class VIII' students to pursue post-primary education."
+      },
+      {
+        "field": "fundedLevels",
+        "problem": "The draft lists 'intermediate' as the funded level, but the source states the program supports education 'up-to higher secondary level', which includes secondary/high school levels."
       }
     ],
     "fixes": {
       "applicantStages": [
         "8th grade"
+      ],
+      "fundedLevels": [
+        "secondary",
+        "higher secondary"
       ]
     },
     "passedFields": [
-      "fundedLevels",
       "fields",
       "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
       "cycles[0].dates.deadline",
-      "cycles[0].label"
+      "cycles[0].label",
+      "fundedLevels"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:2",
@@ -55,6 +63,6 @@
     "fetches": 1,
     "searches": 0,
     "inputTokens": 3785,
-    "outputTokens": 1184
+    "outputTokens": 1202
   }
 }

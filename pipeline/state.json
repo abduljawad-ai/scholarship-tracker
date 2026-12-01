@@ -244,10 +244,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 831
+        "2026-12-01": 833
       },
       "tokensByDay": {
-        "2026-12-01": 1538835
+        "2026-12-01": 1543956
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -295,10 +295,10 @@
         "gemini:2": {
           "callsByDay": {
             "2026-11-29": 1,
-            "2026-12-01": 276
+            "2026-12-01": 278
           },
           "tokensByDay": {
-            "2026-12-01": 527759
+            "2026-12-01": 532880
           },
           "cooldownUntil": "2026-12-01T07:59:59.620Z",
           "lastError": "lease failed",
@@ -14116,32 +14116,32 @@
     "sindh-matric-scholarship": {
       "seedId": "sindh-matric",
       "programId": "sindh-matric-scholarship",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
-        "fundedLevels",
         "fields",
         "eligibility.nationalities",
         "eligibility.other",
         "funding.type",
         "cycles[0].dates.deadline",
-        "cycles[0].label"
+        "cycles[0].label",
+        "fundedLevels"
       ],
       "attempts": 7,
-      "notes": "The Sindh School Education Scholarship Program (SSESP) is a government-funded initiative for students in Sindh. The official page confirms the program covers post-primary education up to higher secondary level. A recent announcement mentions a deadline of 25 February 2026 for Class VIII applicants.",
+      "notes": "The Sindh School Education Scholarship Program (SSESP) is a fully funded government initiative for students in Sindh. The official page confirms a deadline of 25 February 2026 for Class VIII students. The application is managed via the SSESP portal.",
       "sources": [
         "https://www.sef.org.pk/scholarship"
       ],
       "sourceHashes": {
-        "https://www.sef.org.pk/scholarship": "e636a6f35eef61c62a245b447f515938b81cd3ed37861b815fb2c7465551b345",
+        "https://www.sef.org.pk/scholarship": "a102eb62e91361cf932dceb729f703f14adde34a2b52c8f28cb1e7bc974e4371",
         "https://sef.org.pk/ssesp/apply": "16be4378975976dbeb73edb018940d71694f203d5bf36b8f1efed3703c7a3c0b"
       },
-      "lastResearchedAt": "2026-12-01T10:31:41.547Z",
-      "turns": 21,
-      "fetches": 6,
+      "lastResearchedAt": "2026-12-01T10:45:11.635Z",
+      "turns": 23,
+      "fetches": 7,
       "searches": 8,
-      "inputTokens": 39843,
-      "outputTokens": 9126,
+      "inputTokens": 43628,
+      "outputTokens": 10328,
       "lastError": null,
       "updatedAt": "2026-12-01T10:45:11.635Z"
     },
@@ -14336,7 +14336,7 @@
     "provision-of-higher-education-opportunities-for-the-students": {
       "seedId": "hec-balochistan-fata-opportunities",
       "programId": "provision-of-higher-education-opportunities-for-the-students",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -14349,7 +14349,7 @@
         "cycles[0].label",
         "cycles[0].apply.url"
       ],
-      "attempts": 4,
+      "attempts": 5,
       "notes": "The HEC Balochistan & Erstwhile FATA (Phase-III) scholarship program is active for Batch-V. The official page provides the deadline and application instructions.",
       "sources": [
         "https://www.hec.gov.pk/english/scholarshipsgrants/BF-III/Pages/default.aspx"
@@ -14364,7 +14364,7 @@
       "inputTokens": 13105,
       "outputTokens": 5019,
       "lastError": null,
-      "updatedAt": "2026-12-01T10:31:41.547Z"
+      "updatedAt": "2026-12-01T10:45:11.635Z"
     },
     "hec-allama-iqbal-afghan-scholarships": {
       "seedId": "hec-allama-iqbal-afghan-scholarships",
