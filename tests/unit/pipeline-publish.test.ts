@@ -385,7 +385,7 @@ test('normalizes model level names onto the published enum', () => {
     'master',
     'phd',
   ])
-  expect(normalizeLevels(['high school', 'diploma'])).toEqual([])
+  expect(normalizeLevels(['underwater basket weaving', 'diploma'])).toEqual([])
   expect(normalizeFundingType('Fully Funded')).toBe('fully-funded')
   expect(normalizeFundingType('tuition-only')).toBe('tuition')
 })
@@ -659,4 +659,10 @@ test('an unverified publish keeps reported dates and apply url despite no passed
   expect(program.cycles[0]!.dates.deadline).toBe('2027-03-31')
   expect(program.cycles[0]!.apply.url).toBe('https://example.org/apply')
   expect(program.funding.type).toBe('partial')
+})
+
+test('school-grade phrasings normalise onto study levels', () => {
+  expect(normalizeLevels(['8th grade', 'Grade 5', 'primary', 'middle school'])).toEqual(['matric'])
+  expect(normalizeLevels(['secondary', 'high school', 'Secondary School'])).toEqual(['matric'])
+  expect(normalizeLevels(['higher secondary', 'Higher Secondary'])).toEqual(['intermediate'])
 })

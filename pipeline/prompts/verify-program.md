@@ -44,3 +44,9 @@ Field meaning to check:
 - Fix types: dates are "YYYY-MM-DD"; ageMax, experienceYears and monthlyStipend
   are numbers, and a range ("8-18 years") is not a number — use null instead;
   tuitionCovered is true or false; apply URLs are https.
+- Levels must be one of: matric, intermediate, bachelor, master, phd. For a
+  school/child award (primary, middle, Class 1-8, "secondary"), use matric for
+  the applicant's current stage and matric for the funded level; for Class
+  11-12 / "higher secondary" use intermediate. Never send "8th grade",
+  "primary", "secondary" or other grade words as a level — map them to the
+  nearest of the five.
