@@ -1,58 +1,45 @@
 {
   "programId": "united-states-educational-foundation-in-pakistan-usefp-us-de",
-  "seedId": "usefp-fulbright-scholar-program",
+  "seedId": "usefp-global-ugrad-pakistan",
   "researchedAt": "2026-12-01T10:45:11.635Z",
-  "notes": "The Fulbright Scholar Program for Pakistani citizens is managed by USEFP. It supports post-doctoral research and lectureships. The program is currently closed, with a listed deadline of October 28, 2026, for the previous cycle. The program is fully funded, covering airfare, stipend, and health insurance.",
+  "notes": "The Global UGRAD program is a fully-funded exchange program for Pakistani undergraduate students administered by USEFP. It is currently closed. The program covers tuition, airfare, living stipends, and health insurance. Applicants must be in their 2nd year of a Bachelor's degree (14th year of education) and aged 18-24.",
   "sources": [
     {
-      "url": "https://www.usefp.org/scholarships/fulbright-scholar.cfm",
+      "url": "https://www.usefp.org/scholarships/global-ugrad.cfm",
       "title": null,
       "parentUrl": null,
       "class": "official-provider"
     }
   ],
-  "support": [
-    {
-      "field": "cycles[0].dates.deadline",
-      "value": "2026-10-28",
-      "sourceUrl": "https://www.usefp.org/scholarships/fulbright-scholar.cfm",
-      "quote": "Deadline\nOctober 28, 2026"
-    }
-  ],
+  "support": [],
   "sectionSources": {
     "cycles": [
-      "https://www.usefp.org/scholarships/fulbright-scholar.cfm"
+      "https://www.usefp.org/scholarships/global-ugrad.cfm"
     ]
   },
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "fundedLevels",
-        "problem": "The program is for post-doctoral research or lectureship, not PhD study."
-      },
-      {
-        "field": "applicantStages",
-        "problem": "The program is for professionals/scholars who already hold a PhD or terminal degree, not for PhD students."
+        "field": "cycles[0].dates.deadline",
+        "problem": "The draft lists the deadline as null, but the source page explicitly states the deadline was September 25, 2024."
       }
     ],
     "fixes": {
-      "fundedLevels": [
-        "post-doctoral"
-      ],
-      "applicantStages": [
-        "post-doctoral"
-      ]
+      "cycles[0].dates.deadline": "2024-09-25"
     },
     "passedFields": [
+      "fundedLevels",
+      "applicantStages",
       "fields",
-      "eligibility.minDegree",
+      "eligibility.ageMax",
+      "eligibility.englishTest",
       "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
       "funding.otherBenefits",
-      "cycles[0].dates.deadline",
-      "cycles[0].label"
+      "cycles[0].label",
+      "cycles[0].dates.deadline"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:8",
@@ -62,7 +49,7 @@
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 4548,
-    "outputTokens": 1651
+    "inputTokens": 4638,
+    "outputTokens": 1515
   }
 }

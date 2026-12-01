@@ -244,10 +244,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 921
+        "2026-12-01": 922
       },
       "tokensByDay": {
-        "2026-12-01": 1739840
+        "2026-12-01": 1742019
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -320,10 +320,10 @@
         },
         "gemini:8": {
           "callsByDay": {
-            "2026-12-01": 309
+            "2026-12-01": 310
           },
           "tokensByDay": {
-            "2026-12-01": 568672
+            "2026-12-01": 570851
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -14812,35 +14812,37 @@
       "updatedAt": "2026-12-01T10:45:11.635Z"
     },
     "united-states-educational-foundation-in-pakistan-usefp-us-de": {
-      "seedId": "usefp-fulbright-scholar-program",
+      "seedId": "usefp-global-ugrad-pakistan",
       "programId": "united-states-educational-foundation-in-pakistan-usefp-us-de",
       "status": "published",
       "verification": "partial",
       "passedFields": [
+        "fundedLevels",
+        "applicantStages",
         "fields",
-        "eligibility.minDegree",
+        "eligibility.ageMax",
+        "eligibility.englishTest",
         "eligibility.nationalities",
         "eligibility.other",
         "funding.type",
         "funding.otherBenefits",
-        "cycles[0].dates.deadline",
-        "cycles[0].label"
+        "cycles[0].label",
+        "cycles[0].dates.deadline"
       ],
-      "attempts": 3,
-      "notes": "The Fulbright Scholar Program for Pakistani citizens is managed by USEFP. It supports post-doctoral research and lectureships. The program is currently closed, with a listed deadline of October 28, 2026, for the previous cycle. The program is fully funded, covering airfare, stipend, and health insurance.",
+      "attempts": 2,
+      "notes": "The Global UGRAD program is a fully-funded exchange program for Pakistani undergraduate students administered by USEFP. It is currently closed. The program covers tuition, airfare, living stipends, and health insurance. Applicants must be in their 2nd year of a Bachelor's degree (14th year of education) and aged 18-24.",
       "sources": [
-        "https://www.usefp.org/scholarships/fulbright-scholar.cfm"
+        "https://www.usefp.org/scholarships/global-ugrad.cfm"
       ],
       "sourceHashes": {
-        "https://www.usefp.org/scholarships/fulbright-scholar.cfm": "dff09471f99d62560de1431214d19cbc4bae9b9ae17bbe581343595ffcf43e15",
-        "https://applications.usefp.org/programs/fulbrightscholar/app/": "2135a124ce9db5e9cfa7155276cbcce1e4b85e4b71041724478f8568d48cfde4"
+        "https://www.usefp.org/scholarships/global-ugrad.cfm": "52143eddb816925bbb7054ac34846c9661525a6fda235e3a5310d30a4159b543"
       },
       "lastResearchedAt": "2026-12-01T10:45:11.635Z",
-      "turns": 12,
-      "fetches": 9,
-      "searches": 1,
-      "inputTokens": 27498,
-      "outputTokens": 6452,
+      "turns": 2,
+      "fetches": 1,
+      "searches": 0,
+      "inputTokens": 4638,
+      "outputTokens": 1515,
       "lastError": null,
       "updatedAt": "2026-12-01T10:45:11.635Z"
     },
@@ -16173,10 +16175,10 @@
     "usefp-community-college-initiative": {
       "seedId": "usefp-community-college-initiative",
       "programId": null,
-      "status": "paused",
+      "status": "researching",
       "verification": "failed",
       "passedFields": [],
-      "attempts": 2,
+      "attempts": 3,
       "notes": "Fetched USEFP CCIP page. Program closed, deadline 20 Nov 2019, grant covers tuition, textbooks, airfare, living stipend, accommodation, health insurance. Eligible fields listed. Applicants: Pakistani residents, employed in listed fields, 2‑year bachelor (associate) degree, <3 years work experience, English test required. Application via courier, no online URL.",
       "sources": [
         "https://www.usefp.org/scholarships/ccip.cfm"
@@ -16190,8 +16192,8 @@
       "searches": 0,
       "inputTokens": 4552,
       "outputTokens": 1731,
-      "lastError": "no-capacity",
-      "updatedAt": "2026-12-01T10:31:41.547Z"
+      "lastError": null,
+      "updatedAt": "2026-12-01T10:45:11.635Z"
     },
     "foreign-commonwealth-and-development-office-fcdo-united-king": {
       "seedId": "uk-chevening-scholarships",
@@ -16317,29 +16319,6 @@
       "searches": 0,
       "inputTokens": 0,
       "outputTokens": 0,
-      "lastError": null,
-      "updatedAt": "2026-12-01T10:45:11.635Z"
-    },
-    "usefp-global-ugrad-pakistan": {
-      "seedId": "usefp-global-ugrad-pakistan",
-      "programId": null,
-      "status": "verifying",
-      "verification": null,
-      "passedFields": [],
-      "attempts": 2,
-      "notes": "The Global UGRAD program is a fully-funded exchange program for Pakistani undergraduate students administered by USEFP. It is currently closed. The program covers tuition, airfare, living stipends, and health insurance. Applicants must be in their 2nd year of a Bachelor's degree (14th year of education) and aged 18-24.",
-      "sources": [
-        "https://www.usefp.org/scholarships/global-ugrad.cfm"
-      ],
-      "sourceHashes": {
-        "https://www.usefp.org/scholarships/global-ugrad.cfm": "52143eddb816925bbb7054ac34846c9661525a6fda235e3a5310d30a4159b543"
-      },
-      "lastResearchedAt": null,
-      "turns": 2,
-      "fetches": 1,
-      "searches": 0,
-      "inputTokens": 4638,
-      "outputTokens": 1515,
       "lastError": null,
       "updatedAt": "2026-12-01T10:45:11.635Z"
     },
