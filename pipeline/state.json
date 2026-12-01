@@ -244,10 +244,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 267
+        "2026-12-01": 268
       },
       "tokensByDay": {
-        "2026-12-01": 465521
+        "2026-12-01": 467125
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -307,10 +307,10 @@
         },
         "gemini:1": {
           "callsByDay": {
-            "2026-12-01": 54
+            "2026-12-01": 55
           },
           "tokensByDay": {
-            "2026-12-01": 95203
+            "2026-12-01": 96807
           },
           "cooldownUntil": "2026-12-01T07:59:59.421Z",
           "lastError": "lease failed",
@@ -6187,33 +6187,35 @@
       "updatedAt": "2026-12-01T07:35:37.946Z"
     },
     "higher-education-commission-hec-pakistan": {
-      "seedId": "hec-us-pakistan-knowledge-corridor",
+      "seedId": "hec-post-doctoral-fellowship-programme",
       "programId": "higher-education-commission-hec-pakistan",
       "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
         "applicantStages",
-        "eligibility.englishTest",
+        "eligibility.minDegree",
+        "eligibility.experienceYears",
         "eligibility.nationalities",
+        "eligibility.other",
         "funding.type",
         "cycles[0].label",
-        "cycles[0].status"
+        "cycles[0].apply.url"
       ],
       "attempts": 1,
-      "notes": "The HEC US-Pakistan Knowledge Corridor PhD Scholarship program is a government-funded initiative for Pakistani students to pursue PhDs in top-ranked US universities. The program requires admission to top 100 QS-ranked US universities and specific test scores (GRE/HAT). The page indicates scholarships are currently open, but no specific deadline is provided on the main page.",
+      "notes": "The HEC Postdoctoral Fellowship Program Phase-III is a government-funded program for Pakistani faculty and researchers. The official page provides eligibility and application requirements but currently lists no active call or specific deadline.",
       "sources": [
-        "https://www.hec.gov.pk/english/scholarshipsgrants/US-Pakcorridor/Pages/default.aspx"
+        "https://www.hec.gov.pk/english/scholarshipsgrants/postdoc/Pages/default.aspx"
       ],
       "sourceHashes": {
-        "https://www.hec.gov.pk/english/scholarshipsgrants/US-Pakcorridor/Pages/default.aspx": "41e0917c1f4801074b98e48856586df4978008e0318bb36c2552f3e06cbd2bfc"
+        "https://www.hec.gov.pk/english/scholarshipsgrants/postdoc/Pages/default.aspx": "e50a29da50bc0518890adcc4c40bbb0abf251bed99871cc7c06d2a80e7cf2df3"
       },
       "lastResearchedAt": "2026-12-01T09:00:34.141Z",
       "turns": 2,
       "fetches": 1,
       "searches": 0,
-      "inputTokens": 3162,
-      "outputTokens": 981,
+      "inputTokens": 3114,
+      "outputTokens": 1365,
       "lastError": null,
       "updatedAt": "2026-12-01T09:00:34.141Z"
     },
@@ -6275,10 +6277,10 @@
     "hec-interim-placement-fresh-phds": {
       "seedId": "hec-interim-placement-fresh-phds",
       "programId": null,
-      "status": "failed",
+      "status": "researching",
       "verification": "failed",
       "passedFields": [],
-      "attempts": 1,
+      "attempts": 2,
       "notes": "The IPFP program is a fellowship for fresh PhDs in Pakistan. Eligibility: Pakistani/AJK nationality, max age 40, PhD earned within 2 years, at least two publications, unemployed/contract status, no prior IPFP. Benefits: PKR 150,000/month stipend, NFDP training, and 1-year placement. Application is via the HEC portal. No specific upcoming deadline is currently listed on the main page, as the most recent batch (VI) has concluded.",
       "sources": [
         "https://www.hec.gov.pk/english/scholarshipsgrants/IPFP/Pages/default.aspx",
@@ -6294,8 +6296,8 @@
       "searches": 0,
       "inputTokens": 13551,
       "outputTokens": 2945,
-      "lastError": "no passed fields",
-      "updatedAt": "2026-12-01T07:35:37.946Z"
+      "lastError": null,
+      "updatedAt": "2026-12-01T09:00:34.141Z"
     },
     "provision-of-higher-education-opportunities-for-the-students": {
       "seedId": "hec-balochistan-fata-opportunities",
@@ -7959,29 +7961,6 @@
       "searches": 2,
       "inputTokens": 20936,
       "outputTokens": 3605,
-      "lastError": null,
-      "updatedAt": "2026-12-01T09:00:34.141Z"
-    },
-    "hec-post-doctoral-fellowship-programme": {
-      "seedId": "hec-post-doctoral-fellowship-programme",
-      "programId": null,
-      "status": "verifying",
-      "verification": null,
-      "passedFields": [],
-      "attempts": 1,
-      "notes": "The HEC Postdoctoral Fellowship Program Phase-III is a government-funded program for Pakistani faculty and researchers. The official page provides eligibility and application requirements but currently lists no active call or specific deadline.",
-      "sources": [
-        "https://www.hec.gov.pk/english/scholarshipsgrants/postdoc/Pages/default.aspx"
-      ],
-      "sourceHashes": {
-        "https://www.hec.gov.pk/english/scholarshipsgrants/postdoc/Pages/default.aspx": "e50a29da50bc0518890adcc4c40bbb0abf251bed99871cc7c06d2a80e7cf2df3"
-      },
-      "lastResearchedAt": null,
-      "turns": 2,
-      "fetches": 1,
-      "searches": 0,
-      "inputTokens": 3114,
-      "outputTokens": 1365,
       "lastError": null,
       "updatedAt": "2026-12-01T09:00:34.141Z"
     }
