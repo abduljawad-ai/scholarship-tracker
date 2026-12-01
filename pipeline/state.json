@@ -119,10 +119,10 @@
       "callsByDay": {
         "2026-11-28": 9,
         "2026-11-29": 91,
-        "2026-12-01": 603
+        "2026-12-01": 604
       },
       "tokensByDay": {
-        "2026-12-01": 1222982
+        "2026-12-01": 1225422
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -229,10 +229,10 @@
         "groq:8": {
           "callsByDay": {
             "2026-11-29": 8,
-            "2026-12-01": 80
+            "2026-12-01": 81
           },
           "tokensByDay": {
-            "2026-12-01": 177978
+            "2026-12-01": 180418
           },
           "cooldownUntil": "2026-11-29T11:30:30.069Z",
           "lastError": "lease failed",
@@ -244,10 +244,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 690
+        "2026-12-01": 695
       },
       "tokensByDay": {
-        "2026-12-01": 1219373
+        "2026-12-01": 1228593
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -295,7 +295,7 @@
         "gemini:2": {
           "callsByDay": {
             "2026-11-29": 1,
-            "2026-12-01": 210
+            "2026-12-01": 211
           },
           "tokensByDay": {
             "2026-12-01": 372091
@@ -303,14 +303,14 @@
           "cooldownUntil": "2026-12-01T07:59:59.620Z",
           "lastError": "lease failed",
           "fingerprint": "0a8b332a259b8aa9",
-          "lastFailureKind": "network"
+          "lastFailureKind": "request"
         },
         "gemini:1": {
           "callsByDay": {
-            "2026-12-01": 230
+            "2026-12-01": 234
           },
           "tokensByDay": {
-            "2026-12-01": 413266
+            "2026-12-01": 422486
           },
           "cooldownUntil": "2026-12-01T07:59:59.421Z",
           "lastError": "lease failed",
@@ -13432,17 +13432,17 @@
       "verification": null,
       "passedFields": [],
       "attempts": 3,
-      "notes": "The Punjab Educational Endowment Fund (PEEF) offers a scholarship for Master's level studies at foreign universities and is described as fully funded, but the official page does not provide a specific deadline or an active application link for the next cycle.",
+      "notes": "Identified official page https://www.peef.org.pk/cmms but not fetched yet; no scholarship details extracted yet.",
       "sources": [
         "https://www.peef.org.pk/cmms"
       ],
       "sourceHashes": {},
       "lastResearchedAt": null,
-      "turns": 44,
+      "turns": 47,
       "fetches": 0,
       "searches": 0,
-      "inputTokens": 55591,
-      "outputTokens": 13838,
+      "inputTokens": 59602,
+      "outputTokens": 15453,
       "lastError": "budget",
       "updatedAt": "2026-12-01T09:36:19.559Z"
     },
@@ -14438,7 +14438,7 @@
     "tempus-public-foundation-ministry-of-foreign-affairs-and-tra": {
       "seedId": "stipendium-hungaricum-programme",
       "programId": "tempus-public-foundation-ministry-of-foreign-affairs-and-tra",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -14454,7 +14454,7 @@
         "sources[0].lastVerified",
         "sources[1].lastVerified"
       ],
-      "attempts": 2,
+      "attempts": 3,
       "notes": "Confirmed the Stipendium Hungaricum scholarship for 2026/2027 cycle. The official application deadline is 2026-01-15. The programme is fully funded and open to Pakistani students.",
       "sources": [
         "https://stipendiumhungaricum.hu/apply/",
@@ -14472,7 +14472,7 @@
       "inputTokens": 20899,
       "outputTokens": 3976,
       "lastError": null,
-      "updatedAt": "2026-12-01T09:00:34.141Z"
+      "updatedAt": "2026-12-01T09:36:19.559Z"
     },
     "the-rhodes-trust-university-of-oxford": {
       "seedId": "rhodes-scholarship-for-pakistan",
@@ -14619,23 +14619,20 @@
       "status": "published",
       "verification": "partial",
       "passedFields": [
+        "fundedLevels",
         "fields",
-        "eligibility.nationalities",
+        "eligibility.minMarks",
+        "eligibility.other",
         "funding.type",
         "funding.otherBenefits",
-        "cycles[0].apply.url",
         "cycles[0].label",
-        "cycles[0].dates.opens",
-        "cycles[0].dates.deadline",
-        "fundedLevels",
-        "applicantStages"
+        "applicantStages",
+        "eligibility.nationalities"
       ],
-      "attempts": 2,
-      "notes": "Confirmed Türkiye Scholarships 2026 application window for Pakistani students is 10 January to 20 February 2026. The application portal is the Türkiye Scholarships Information System (TBBS).",
+      "attempts": 3,
+      "notes": "The Türkiye Scholarships program is a government-funded initiative for international students, including Pakistanis. It covers bachelor's, master's, and PhD levels. Eligibility criteria include specific age limits and academic marks (70% for bachelor's, 75% for graduate, 90% for health sciences). The official page provides program details but does not currently list specific application dates for the upcoming cycle.",
       "sources": [
-        "https://www.turkiyeburslari.gov.tr/scholarshipsprograms",
-        "https://www.turkiyeburslari.gov.tr/announcements/turkiye-scholarships-2026-applications-121",
-        "https://tbbs.turkiyeburslari.gov.tr/auth/register"
+        "https://www.turkiyeburslari.gov.tr/scholarshipsprograms"
       ],
       "sourceHashes": {
         "https://www.turkiyeburslari.gov.tr/scholarshipsprograms": "511508a0aa9a536c3e4fc9d49bbc11c428c69d85bb8c856b5bb3daefc57d1d23",
@@ -14643,14 +14640,14 @@
         "https://www.turkiyeburslari.gov.tr/announcements/turkiye-scholarships-2026-applications-121": "4c5a138cb4a0689fe1a67a0f8c7204acb639f9fe7945b59670461097ad9b97e6",
         "https://tbbs.turkiyeburslari.gov.tr/auth/register": "a97e3694dc3938a8bd60ca88e802a101111ff8f0a02490b729d9b3489e486b4e"
       },
-      "lastResearchedAt": "2026-12-01T09:00:34.141Z",
-      "turns": 14,
-      "fetches": 9,
+      "lastResearchedAt": "2026-12-01T09:36:19.559Z",
+      "turns": 17,
+      "fetches": 10,
       "searches": 4,
-      "inputTokens": 30387,
-      "outputTokens": 4801,
+      "inputTokens": 35909,
+      "outputTokens": 6735,
       "lastError": null,
-      "updatedAt": "2026-12-01T09:00:34.141Z"
+      "updatedAt": "2026-12-01T09:36:19.559Z"
     },
     "national-university-of-sciences-and-technology-nust-islamaba": {
       "seedId": "nust-need-based-financial-aid",

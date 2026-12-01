@@ -1,98 +1,69 @@
 {
   "programId": "presidency-for-turks-abroad-and-related-communities-ytb-repu",
   "seedId": "turkiye-burslari-scholarships",
-  "researchedAt": "2026-12-01T09:00:34.141Z",
-  "notes": "Confirmed Türkiye Scholarships 2026 application window for Pakistani students is 10 January to 20 February 2026. The application portal is the Türkiye Scholarships Information System (TBBS).",
+  "researchedAt": "2026-12-01T09:36:19.559Z",
+  "notes": "The Türkiye Scholarships program is a government-funded initiative for international students, including Pakistanis. It covers bachelor's, master's, and PhD levels. Eligibility criteria include specific age limits and academic marks (70% for bachelor's, 75% for graduate, 90% for health sciences). The official page provides program details but does not currently list specific application dates for the upcoming cycle.",
   "sources": [
     {
       "url": "https://www.turkiyeburslari.gov.tr/scholarshipsprograms",
       "title": null,
       "parentUrl": null,
       "class": "gov"
-    },
-    {
-      "url": "https://www.turkiyeburslari.gov.tr/announcements/turkiye-scholarships-2026-applications-121",
-      "title": null,
-      "parentUrl": "https://www.turkiyeburslari.gov.tr/scholarshipsprograms",
-      "class": "gov"
-    },
-    {
-      "url": "https://tbbs.turkiyeburslari.gov.tr/auth/register",
-      "title": null,
-      "parentUrl": "https://www.turkiyeburslari.gov.tr/announcements/turkiye-scholarships-2026-applications-121",
-      "class": "gov"
     }
   ],
-  "support": [
-    {
-      "field": "cycles[0].apply.url",
-      "value": "https://tbbs.turkiyeburslari.gov.tr/",
-      "sourceUrl": "https://tbbs.turkiyeburslari.gov.tr/auth/register",
-      "quote": "Türkiye Scholarships Information System (TBBS)"
-    }
-  ],
+  "support": [],
   "sectionSources": {
     "cycles": [
-      "https://www.turkiyeburslari.gov.tr/announcements/turkiye-scholarships-2026-applications-121"
+      "https://www.turkiyeburslari.gov.tr/scholarshipsprograms"
     ]
   },
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].dates.opens",
-        "problem": "The draft lists the opening date as null, but the source specifies 10 January 2026."
-      },
-      {
-        "field": "cycles[0].dates.deadline",
-        "problem": "The draft lists the deadline as null, but the source specifies 20 February 2026."
-      },
-      {
-        "field": "fundedLevels",
-        "problem": "The draft omits 'associate' degrees, which are explicitly mentioned in the source."
-      },
-      {
         "field": "applicantStages",
-        "problem": "The draft omits 'associate' degrees, which are explicitly mentioned in the source."
+        "problem": "The draft incorrectly lists 'bachelor' and 'master' as applicant stages for those levels; the page indicates candidates must be graduates or those who will graduate, implying the previous level is the requirement."
+      },
+      {
+        "field": "eligibility.ageMax",
+        "problem": "The draft sets ageMax to null, but the page provides specific age limits for each level (21 for bachelor, 30 for master, 35 for PhD)."
+      },
+      {
+        "field": "eligibility.nationalities",
+        "problem": "The draft restricts eligibility to 'PK' (Pakistan), but the page states 'Citizens of all countries' are eligible."
       }
     ],
     "fixes": {
-      "cycles[0].dates.opens": "2026-01-10",
-      "cycles[0].dates.deadline": "2026-02-20",
-      "fundedLevels": [
-        "associate",
-        "bachelor",
-        "master",
-        "phd"
-      ],
       "applicantStages": [
-        "associate",
+        "intermediate",
         "bachelor",
-        "master",
-        "phd"
+        "master"
+      ],
+      "eligibility.ageMax": null,
+      "eligibility.nationalities": [
+        "all"
       ]
     },
     "passedFields": [
+      "fundedLevels",
       "fields",
-      "eligibility.nationalities",
+      "eligibility.minMarks",
+      "eligibility.other",
       "funding.type",
       "funding.otherBenefits",
-      "cycles[0].apply.url",
       "cycles[0].label",
-      "cycles[0].dates.opens",
-      "cycles[0].dates.deadline",
-      "fundedLevels",
-      "applicantStages"
+      "applicantStages",
+      "eligibility.nationalities"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:1",
     "warning": "same-provider-key"
   },
   "usage": {
-    "turns": 7,
-    "fetches": 4,
-    "searches": 2,
-    "inputTokens": 13943,
-    "outputTokens": 3001
+    "turns": 3,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 5522,
+    "outputTokens": 1934
   }
 }
