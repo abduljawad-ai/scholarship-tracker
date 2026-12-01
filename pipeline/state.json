@@ -167,7 +167,8 @@
     "groq": {
       "callsByDay": {
         "2026-11-28": 9,
-        "2026-11-29": 91
+        "2026-11-29": 91,
+        "2026-12-01": 1
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -175,10 +176,14 @@
         "groq:1": {
           "callsByDay": {
             "2026-11-28": 2,
-            "2026-11-29": 17
+            "2026-11-29": 17,
+            "2026-12-01": 1
           },
-          "cooldownUntil": "2026-11-29T11:30:50.069Z",
-          "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd3g7ek1a1x7g0gzc3f2n` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6524, Requested 6820. Please try again in 40.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing"
+          "cooldownUntil": null,
+          "lastError": null,
+          "fingerprint": "befb43dc8ceff7c4",
+          "disabledAt": null,
+          "lastFailureKind": null
         },
         "groq:2": {
           "callsByDay": {
@@ -274,6 +279,14 @@
           },
           "cooldownUntil": null,
           "lastError": null
+        },
+        "gemini:1": {
+          "callsByDay": {},
+          "cooldownUntil": null,
+          "lastError": "API key not valid. Please pass a valid API key.",
+          "fingerprint": "01631f8a486b70ec",
+          "disabledAt": "2026-12-01T04:47:19.062Z",
+          "lastFailureKind": "auth-permanent"
         }
       }
     }
@@ -3931,5 +3944,6 @@
       }
     }
   },
+  "sessions": {},
   "lastSuccessfulRun": "2026-11-29T15:19:40.113Z"
 }
