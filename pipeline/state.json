@@ -244,10 +244,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 769
+        "2026-12-01": 771
       },
       "tokensByDay": {
-        "2026-12-01": 1396551
+        "2026-12-01": 1403277
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -307,10 +307,10 @@
         },
         "gemini:1": {
           "callsByDay": {
-            "2026-12-01": 255
+            "2026-12-01": 257
           },
           "tokensByDay": {
-            "2026-12-01": 462821
+            "2026-12-01": 469547
           },
           "cooldownUntil": "2026-12-01T07:59:59.421Z",
           "lastError": "lease failed",
@@ -13988,33 +13988,6 @@
       "lastError": "no-capacity",
       "updatedAt": "2026-12-01T10:31:41.547Z"
     },
-    "iba-karachi-nthp": {
-      "seedId": "iba-karachi-nthp",
-      "programId": null,
-      "status": "researching",
-      "verification": "failed",
-      "passedFields": [],
-      "attempts": 5,
-      "notes": "Fetched https://nthp.iba.edu.pk/apply.php which lists key dates for Admission Cycle 2027: Pre‑Application Form opens 15 Jan 2026, deadline 11 Mar 2026, selected students notified 30 Mar 2026, detailed form deadline 30 Apr 2026, classes start mid July 2026. The page itself is the application portal.",
-      "sources": [
-        "https://nthp.iba.edu.pk/",
-        "https://talenthunt.iba.edu.pk/",
-        "https://nthp.iba.edu.pk/apply.php"
-      ],
-      "sourceHashes": {
-        "https://nthp.iba.edu.pk/": "7a4e2a22fef3f2ba029c78acfb459acd114ded71d56ed736815eb2081e995aa1",
-        "https://talenthunt.iba.edu.pk/": "33af168fb4bb28262d3f1a35cbd50fae5f330c18bd1ee1711883525007cd2c34",
-        "https://nthp.iba.edu.pk/apply.php": "5b6bae5139235e9af4564bf73b6d0f818ae73bd1487903b63e073178a1d74eb1"
-      },
-      "lastResearchedAt": null,
-      "turns": 11,
-      "fetches": 5,
-      "searches": 1,
-      "inputTokens": 22701,
-      "outputTokens": 9023,
-      "lastError": null,
-      "updatedAt": "2026-12-01T10:31:41.547Z"
-    },
     "neduet-scholarships": {
       "seedId": "neduet-scholarships",
       "programId": null,
@@ -14636,36 +14609,39 @@
       "updatedAt": "2026-12-01T09:36:19.559Z"
     },
     "institute-of-business-administration-iba-karachi": {
-      "seedId": "iba-karachi-financial-assistance",
+      "seedId": "iba-karachi-nthp",
       "programId": "institute-of-business-administration-iba-karachi",
-      "status": "researching",
-      "verification": "failed",
+      "status": "published",
+      "verification": "partial",
       "passedFields": [
         "fundedLevels",
-        "applicantStages",
         "fields",
+        "eligibility.minDegree",
+        "eligibility.minMarks",
         "eligibility.nationalities",
         "eligibility.other",
         "funding.type",
         "funding.otherBenefits",
         "cycles[0].label",
+        "cycles[1].label",
         "cycles[0].dates.deadline"
       ],
-      "attempts": 4,
-      "notes": "IBA Karachi offers comprehensive financial assistance including need-based scholarships, Qarz-e-Hasna (interest-free loans), and a fee installment plan. The programs are for enrolled or prospective students. Applications are submitted online via their portal. No specific deadline is listed as it is an ongoing institutional program.",
+      "attempts": 5,
+      "notes": "The IBA National Talent Hunt Program (NTHP) is an orientation and aptitude test preparation program for underprivileged students in Pakistan. It is not a degree program itself but prepares students for the IBA undergraduate admission process. It provides free training, study materials, and mock tests. Eligibility requires 80% or above in HSSC-I and financial need. Two cycles are mentioned: 2027 (deadline Dec 15, 2027) and 2028 (deadline Feb 1, 2027).",
       "sources": [
-        "https://www.iba.edu.pk/financialassistance/"
+        "https://nthp.iba.edu.pk/"
       ],
       "sourceHashes": {
-        "https://www.iba.edu.pk/financialassistance/": "23e6221b8deeef72dcd8209488be9d11a79c26bf9a2521833dd851492918f50f",
-        "https://www.iba.edu.pk/financialassistance/important-dates.php": "4226dcb9b9039a233487bf631dd17f29df2238699e4a3da2cb75b8f1792ae1e5"
+        "https://nthp.iba.edu.pk/": "7a4e2a22fef3f2ba029c78acfb459acd114ded71d56ed736815eb2081e995aa1",
+        "https://talenthunt.iba.edu.pk/": "33af168fb4bb28262d3f1a35cbd50fae5f330c18bd1ee1711883525007cd2c34",
+        "https://nthp.iba.edu.pk/apply.php": "5b6bae5139235e9af4564bf73b6d0f818ae73bd1487903b63e073178a1d74eb1"
       },
-      "lastResearchedAt": "2026-12-01T07:35:37.946Z",
-      "turns": 9,
-      "fetches": 5,
-      "searches": 2,
-      "inputTokens": 21154,
-      "outputTokens": 4174,
+      "lastResearchedAt": "2026-12-01T10:31:41.547Z",
+      "turns": 14,
+      "fetches": 6,
+      "searches": 1,
+      "inputTokens": 30203,
+      "outputTokens": 11900,
       "lastError": null,
       "updatedAt": "2026-12-01T10:31:41.547Z"
     },
@@ -15996,10 +15972,10 @@
     "hec-law-graduates-scholarship-program": {
       "seedId": "hec-law-graduates-scholarship-program",
       "programId": null,
-      "status": "failed",
+      "status": "researching",
       "verification": "failed",
       "passedFields": [],
-      "attempts": 1,
+      "attempts": 2,
       "notes": "The Law Graduates Scholarship Program for Balochistan for Study Abroad is an HEC-managed program for law graduates from Balochistan. The program aims to award 100 scholarships over five years. The page mentions a Batch-IV provisional merit list, but no current open application cycle or deadline is provided.",
       "sources": [
         "https://www.hec.gov.pk/english/scholarshipsgrants/LGSP/Pages/default.aspx"
@@ -16013,8 +15989,8 @@
       "searches": 0,
       "inputTokens": 3171,
       "outputTokens": 863,
-      "lastError": "no passed fields",
-      "updatedAt": "2026-12-01T09:36:19.559Z"
+      "lastError": null,
+      "updatedAt": "2026-12-01T10:31:41.547Z"
     },
     "ihsan-trust-pakistan": {
       "seedId": "ihsan-trust-student-financial-assistance",

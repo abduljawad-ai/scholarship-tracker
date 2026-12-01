@@ -1,64 +1,82 @@
 {
   "programId": "institute-of-business-administration-iba-karachi",
-  "seedId": "iba-karachi-financial-assistance",
-  "researchedAt": "2026-12-01T07:35:37.946Z",
-  "notes": "IBA Karachi offers need-based financial assistance, Qarz-e-Hasna, and fee installments. The 2027-28 cycle dates are available on the official website for various programs and rounds. I have sufficient information to draft the scholarship entry.",
+  "seedId": "iba-karachi-nthp",
+  "researchedAt": "2026-12-01T10:31:41.547Z",
+  "notes": "The IBA National Talent Hunt Program (NTHP) is an orientation and aptitude test preparation program for underprivileged students in Pakistan. It is not a degree program itself but prepares students for the IBA undergraduate admission process. It provides free training, study materials, and mock tests. Eligibility requires 80% or above in HSSC-I and financial need. Two cycles are mentioned: 2027 (deadline Dec 15, 2027) and 2028 (deadline Feb 1, 2027).",
   "sources": [
     {
-      "url": "https://www.iba.edu.pk/financialassistance/",
+      "url": "https://nthp.iba.edu.pk/",
       "title": null,
       "parentUrl": null,
       "class": "edu"
-    },
-    {
-      "url": "https://www.iba.edu.pk/financialassistance/important-dates.php",
-      "title": null,
-      "parentUrl": "https://www.iba.edu.pk/financialassistance/",
-      "class": "edu"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "cycles[0].dates.deadline",
+      "value": "2027-12-15",
+      "sourceUrl": "https://nthp.iba.edu.pk/",
+      "quote": "The Stage 1 One-page Pre-Application Form will be open from 7 October 2026 to 15 December 2027."
+    },
+    {
+      "field": "cycles[1].dates.deadline",
+      "value": "2027-02-01",
+      "sourceUrl": "https://nthp.iba.edu.pk/",
+      "quote": "The Stage 1 One-page Pre-Application Form will be open from 7 October 2026 to 1 February 2027."
+    },
+    {
+      "field": "eligibility.minMarks",
+      "value": "80%",
+      "sourceUrl": "https://nthp.iba.edu.pk/",
+      "quote": "Have obtained 80% or above marks in the HSSC-I examination from any Board of Secondary Education in Pakistan in the year 2026."
+    }
+  ],
   "sectionSources": {
     "cycles": [
-      "https://www.iba.edu.pk/financialassistance/important-dates.php"
+      "https://nthp.iba.edu.pk/"
     ]
   },
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].label",
-        "problem": "The label 2027-2028 is inconsistent with the source which specifies 'Important Dates 2027-28' but lists admission rounds for the 2027 academic year."
+        "field": "cycles[0].dates.deadline",
+        "problem": "The draft lists 2027-12-15, but the support quote states the deadline is 15 December 2026 (implied by the 2026 start date) or the provided quote text is inconsistent with the year 2027."
       },
       {
-        "field": "cycles[0].dates.deadline",
-        "problem": "The deadline is null, but the source provides specific admission deadlines for 2027."
+        "field": "cycles[1].dates.deadline",
+        "problem": "The draft lists 2027-02-01, but the support quote states 1 February 2027, which is a valid date but the draft labels this as the 2028 cycle."
+      },
+      {
+        "field": "applicantStages",
+        "problem": "The draft lists 'intermediate' as the applicant stage for a bachelor's program, which is correct, but the fields listed (Business Administration, Computer Science, etc.) are undergraduate programs, not intermediate subjects."
       }
     ],
     "fixes": {
-      "cycles[0].label": "2027",
-      "cycles[0].dates.deadline": "2027-03-01"
+      "cycles[0].dates.deadline": "2026-12-15"
     },
     "passedFields": [
       "fundedLevels",
-      "applicantStages",
       "fields",
+      "eligibility.minDegree",
+      "eligibility.minMarks",
       "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
       "funding.otherBenefits",
       "cycles[0].label",
+      "cycles[1].label",
       "cycles[0].dates.deadline"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:1",
     "warning": "same-provider-key"
   },
   "usage": {
-    "turns": 7,
-    "fetches": 4,
-    "searches": 2,
-    "inputTokens": 17126,
-    "outputTokens": 2817
+    "turns": 3,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 7502,
+    "outputTokens": 2877
   }
 }
