@@ -24,6 +24,8 @@ export interface CommitQueue {
     reportPath: string
     statePath: string
   }): Promise<CommitResult>
+  /** Force-push any commits not yet pushed (call at run end, on any outcome). */
+  flush(): Promise<CommitResult>
 }
 
 export interface CommitQueueOptions {
@@ -31,6 +33,8 @@ export interface CommitQueueOptions {
   branch: string
   push: boolean
   dryRun: boolean
+  /** Push every N commits (and always on commitRun). Default 10. 1 = old per-commit push. */
+  pushEvery?: number
   runner?: CommitRunner
   sleep?: (ms: number) => Promise<void>
 }
@@ -48,12 +52,16 @@ function defaultRunner(): CommitRunner {
 
 export function createCommitQueue(options: CommitQueueOptions): CommitQueue {
   const { cwd, branch, push, dryRun } = options
+  const pushEvery = Math.max(1, options.pushEvery ?? 10)
   const runner = options.runner ?? defaultRunner()
   const sleep =
     options.sleep ?? ((ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms)))
 
   // One chain: every commit waits for the previous one to finish.
   let chain: Promise<unknown> = Promise.resolve()
+  // Commits since the last push. Batching avoids one Cloudflare build per
+  // scholarship (which cancels/supersedes builds and leaves the site mixed).
+  let pending = 0
 
   function run(args: string[]): string {
     return runner.run(args, cwd)
@@ -63,6 +71,7 @@ export function createCommitQueue(options: CommitQueueOptions): CommitQueue {
     message: string,
     paths: string[],
     pushBranch: string | null,
+    forcePush: boolean,
   ): Promise<CommitResult> {
     if (dryRun) return { sha: null, error: null }
 
@@ -70,8 +79,13 @@ export function createCommitQueue(options: CommitQueueOptions): CommitQueue {
       run(["add", "--", ...paths])
       run(["commit", "-m", message])
       const sha = run(["rev-parse", "HEAD"]) || null
+      pending += 1
 
-      if (push && pushBranch) {
+      // Push in batches: every `pushEvery` commits, or when forced (run end).
+      // The final commitRun always forces, so nothing is left unpushed.
+      const due = forcePush || pending >= pushEvery
+      if (push && pushBranch && due) {
+        pending = 0
         for (let attempt = 0; attempt < PUSH_ATTEMPTS; attempt += 1) {
           try {
             run(["pull", "--rebase", "--autostash", "origin", pushBranch])
@@ -116,6 +130,7 @@ export function createCommitQueue(options: CommitQueueOptions): CommitQueue {
             ...(input.statePath ? [input.statePath] : []),
           ],
           branch,
+          false,
         ),
       )
     },
@@ -126,8 +141,32 @@ export function createCommitQueue(options: CommitQueueOptions): CommitQueue {
           `data: run ${input.runId}`,
           [input.reportPath, input.statePath],
           branch,
+          true,
         ),
       )
+    },
+
+    flush() {
+      return enqueue(async () => {
+        if (!push || !branch || pending === 0) return { sha: null, error: null }
+        pending = 0
+        for (let attempt = 0; attempt < PUSH_ATTEMPTS; attempt += 1) {
+          try {
+            run(["pull", "--rebase", "--autostash", "origin", branch])
+            run(["push", "origin", `HEAD:${branch}`])
+            return { sha: run(["rev-parse", "HEAD"]) || null, error: null }
+          } catch (err) {
+            if (attempt === PUSH_ATTEMPTS - 1) {
+              return {
+                sha: null,
+                error: `flush push failed: ${err instanceof Error ? err.message : String(err)}`,
+              }
+            }
+            await sleep(PUSH_BACKOFF_MS[attempt]!)
+          }
+        }
+        return { sha: null, error: null }
+      })
     },
   }
 }

@@ -131,6 +131,7 @@ describe('createCommitQueue', () => {
       branch: 'main',
       push: true,
       dryRun: false,
+      pushEvery: 1,
       runner: {
         run: (args) => {
           calls.push(args)

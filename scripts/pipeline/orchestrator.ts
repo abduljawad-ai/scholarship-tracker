@@ -804,6 +804,11 @@ export async function runPipeline(options: OrchestratorOptions): Promise<Orchest
   }
   await Promise.all(workers)
 
+  // Push any commits batched during the run (every pushEvery). Runs on every
+  // normal outcome — success, paused, failed, or budget — so no completed
+  // scholarship is left unpushed when a run stops early on quota.
+  await commitQueue.flush()
+
   // Keep state.json bounded: old page/provider history and finished sessions.
   store.set(pruneState(store.get(), now))
 
