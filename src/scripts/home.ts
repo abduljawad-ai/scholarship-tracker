@@ -10,6 +10,7 @@ import {
   type FilterState,
   type ProgramIndexEntry,
 } from '../lib/filters'
+import { initFilterMenus } from './filter-menu'
 
 const PAGE_SIZE = 24
 const STORAGE_KEY = 'scholarship-level'
@@ -20,7 +21,7 @@ type Sort = Parameters<typeof sortIndex>[1]
 
 const FUNDING_VALUES: Funding[] = ['all', 'fully', 'stipend', 'tuition', 'partial']
 const DEADLINE_VALUES: DeadlineWindow[] = ['all', '30', '90']
-const SORT_VALUES: Sort[] = ['newest', 'best-funded', 'deadline']
+const SORT_VALUES: Sort[] = ['newest', 'best-funded', 'deadline', 'name']
 
 const FUNDING_CHIP_LABELS: Record<Exclude<Funding, 'all'>, string> = {
   fully: 'Fully funded',
@@ -90,11 +91,20 @@ function init(): void {
   const grid = document.querySelector<HTMLElement>('#listing-grid')
   const form = document.querySelector<HTMLFormElement>('[data-filter-form]')
   const count = document.querySelector<HTMLElement>('[data-testid="results-count"]')
+  const stats = document.querySelector<HTMLElement>('[data-results-stats]')
+  const statNodes = {
+    total: stats?.querySelector<HTMLElement>('[data-stat="total"]') ?? null,
+    live: stats?.querySelector<HTMLElement>('[data-stat="live"]') ?? null,
+    verified: stats?.querySelector<HTMLElement>('[data-stat="verified"]') ?? null,
+    unverified: stats?.querySelector<HTMLElement>('[data-stat="unverified"]') ?? null,
+  }
   const note = document.querySelector<HTMLElement>('[data-testid="eligible-note"]')
   const empty = document.querySelector<HTMLElement>('[data-testid="empty-state"]')
   const pagination = document.querySelector<HTMLElement>('[data-testid="pagination"]')
   const pageStatus = document.querySelector<HTMLElement>('[data-testid="page-status"]')
-  if (!grid || !form || !count || !empty || !pagination || !pageStatus) return
+  if (!grid || !form || (!count && !stats) || !empty) return
+
+  initFilterMenus(form)
 
   const search = required<HTMLInputElement>(form, '[data-filter="q"]')
   // Home uses compact <select>s; the archive keeps its radio groups. Support
@@ -105,12 +115,14 @@ function init(): void {
   const country = required<HTMLSelectElement>(form, '[data-filter="country"]')
   const fundingControl = required<HTMLElement>(form, '[data-filter="funding"]')
   const fundingSelect = fundingControl instanceof HTMLSelectElement ? fundingControl : null
+  // The archive predates the Status select and has no control to bind.
+  const statusSelect = form.querySelector<HTMLSelectElement>('[data-filter="status"]')
   const deadlineGroup = form.querySelector<HTMLElement>('[data-filter="deadline"]')
   const eligible = form.querySelector<HTMLInputElement>('[data-filter="eligible"]')
   const sort = required<HTMLSelectElement>(document, '[data-filter="sort"]')
-  const sortRow = document.querySelector<HTMLElement>('[data-sort-row]')
-  const prev = required<HTMLButtonElement>(pagination, '[data-testid="prev-page"]')
-  const next = required<HTMLButtonElement>(pagination, '[data-testid="next-page"]')
+  // The home lists everything on one page; the archive keeps its pager.
+  const prev = pagination ? required<HTMLButtonElement>(pagination, '[data-testid="prev-page"]') : null
+  const next = pagination ? required<HTMLButtonElement>(pagination, '[data-testid="next-page"]') : null
   const clearButtons = document.querySelectorAll<HTMLButtonElement>('[data-clear-filters]')
 
   const panel = document.querySelector<HTMLElement>('[data-filter-panel]')
@@ -180,6 +192,7 @@ function init(): void {
     const deadlineParam = params.get('deadline')
     const sortParam = params.get('sort')
     const pageParam = Number.parseInt(params.get('page') ?? '1', 10)
+    const statusParam = params.get('status')
 
     return {
       query: params.get('q') ?? '',
@@ -198,7 +211,10 @@ function init(): void {
         listStatus === 'active' && isOneOf(deadlineParam, DEADLINE_VALUES) ? deadlineParam : 'all',
       sort: sortFrom(sortParam),
       eligibleOnly: listStatus === 'archived' ? false : params.get('eligible') === '1',
-      status: listStatus,
+      status:
+        listStatus === 'archived' || statusParam === 'closed' ? 'archived' : 'all',
+      verification:
+        statusParam === 'verified' || statusParam === 'unverified' ? statusParam : 'all',
       page: Number.isFinite(pageParam) && pageParam > 0 ? pageParam : 1,
     }
   }
@@ -220,10 +236,37 @@ function init(): void {
     return checked ? checked.value : fallback
   }
 
-  function syncSortRow(): void {
-    if (!sortRow) return
-    // Reveal the sort control only once a study level is chosen; compact by default.
-    sortRow.hidden = state.level === 'all'
+  /** The compact pills display the chosen option in a span; a native select
+   * cannot be sized to its current value without leaving a wide empty box.
+   * On phones the five pills share one row, so the filter pills keep their short
+   * names ("Country", "Level", …) and only the sort pill shows its short value;
+   * the chosen filters are listed in the active chips below. A green tint marks
+   * any pill that is no longer on its default. */
+  function syncSelectLabels(): void {
+    const compact = phone.matches
+    for (const select of form!.querySelectorAll<HTMLSelectElement>('select[data-filter]')) {
+      // The JS enhancement moves the native select next to its pill (not inside
+      // it), so fall back to the previous sibling to find the trigger.
+      const sibling = select.previousElementSibling
+      const filter =
+        select.closest<HTMLElement>('.lp-filter') ??
+        (sibling instanceof HTMLElement && sibling.classList.contains('lp-filter') ? sibling : null)
+      const label = filter?.querySelector<HTMLElement>('[data-select-label]')
+      const option = select.options[select.selectedIndex]
+      if (!label || !option) continue
+      const short = filter?.dataset.shortLabel
+      const compactLabel = option.dataset.compactLabel
+      const isSort = select.dataset.filter === 'sort'
+      const untouched = select.value === 'all' || (isSort && select.value === 'newest')
+      if (!compact) {
+        label.textContent = option.text
+      } else if (isSort && !untouched && compactLabel) {
+        label.textContent = compactLabel
+      } else {
+        label.textContent = short ?? option.text
+      }
+      filter?.toggleAttribute('data-active', !untouched)
+    }
   }
 
   function syncControls(): void {
@@ -234,10 +277,18 @@ function init(): void {
     country.value = state.country ?? 'all'
     if (fundingSelect) fundingSelect.value = state.funding
     else checkRadio(fundingInputs, state.funding)
+    if (statusSelect) {
+      statusSelect.value =
+        state.status === 'archived'
+          ? 'closed'
+          : state.verification === 'verified' || state.verification === 'unverified'
+            ? state.verification
+            : 'all'
+    }
     checkRadio(deadlineInputs, state.deadlineWindow)
     sort.value = state.sort
     if (eligible) eligible.checked = state.eligibleOnly
-    syncSortRow()
+    syncSelectLabels()
   }
 
   function syncUrl(): void {
@@ -247,6 +298,8 @@ function init(): void {
     if (current && state.currentLevel !== 'none') params.set('current', state.currentLevel)
     if (state.country && state.country !== 'all') params.set('country', state.country)
     if (state.funding !== 'all') params.set('funding', state.funding)
+    if (state.status === 'archived') params.set('status', 'closed')
+    else if (state.verification !== 'all') params.set('status', state.verification)
     if (deadlineGroup && state.deadlineWindow !== 'all')
       params.set('deadline', state.deadlineWindow)
     if (state.sort !== 'newest') params.set('sort', state.sort)
@@ -292,6 +345,21 @@ function init(): void {
       list.push({
         label: FUNDING_CHIP_LABELS[funding as Exclude<Funding, 'all'>],
         clear: () => { state.funding = 'all' },
+      })
+    }
+    if (listStatus === 'all' && (state.status !== 'all' || state.verification !== 'all')) {
+      const label =
+        state.status === 'archived'
+          ? 'Closed'
+          : state.verification === 'verified'
+            ? 'Verified'
+            : 'Unverified'
+      list.push({
+        label,
+        clear: () => {
+          state.status = 'all'
+          state.verification = 'all'
+        },
       })
     }
     if (deadlineGroup && state.deadlineWindow !== 'all') {
@@ -363,9 +431,11 @@ function init(): void {
 
   function render(): void {
     const filtered = sortGrouped(filterIndex(entries, { ...state }, new Date()), state.sort)
-    const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE))
-    state.page = Math.min(Math.max(state.page, 1), totalPages)
-    const visible = filtered.slice((state.page - 1) * PAGE_SIZE, state.page * PAGE_SIZE)
+    const totalPages = pagination ? Math.max(1, Math.ceil(filtered.length / PAGE_SIZE)) : 1
+    state.page = pagination ? Math.min(Math.max(state.page, 1), totalPages) : 1
+    const visible = pagination
+      ? filtered.slice((state.page - 1) * PAGE_SIZE, state.page * PAGE_SIZE)
+      : filtered
 
     const nodes: HTMLElement[] = []
     const pageCounts: Record<GroupKey, number> = { active: 0, unknown: 0, closed: 0 }
@@ -391,15 +461,26 @@ function init(): void {
     grid!.replaceChildren(...nodes)
     updatePills(visible)
 
-    count!.textContent = `Showing ${visible.length} of ${filtered.length} ${
-      filtered.length === 1 ? 'scholarship' : 'scholarships'
-    }`
+    if (count) {
+      count.textContent = `Showing ${visible.length} of ${filtered.length} ${
+        filtered.length === 1 ? 'scholarship' : 'scholarships'
+      }`
+    }
+    if (stats) {
+      const live = filtered.filter((entry) => entry.lifecycle === 'active').length
+      const verified = filtered.filter((entry) => entry.verification === 'verified').length
+      const unverified = filtered.filter((entry) => entry.verification === 'unverified').length
+      if (statNodes.total) statNodes.total.textContent = String(filtered.length)
+      if (statNodes.live) statNodes.live.textContent = String(live)
+      if (statNodes.verified) statNodes.verified.textContent = String(verified)
+      if (statNodes.unverified) statNodes.unverified.textContent = String(unverified)
+    }
     if (note) note.hidden = !state.eligibleOnly
     empty!.hidden = filtered.length !== 0
-    pagination!.hidden = totalPages <= 1
-    prev!.disabled = state.page <= 1
-    next!.disabled = state.page >= totalPages
-    pageStatus!.textContent = `Page ${state.page} of ${totalPages}`
+    if (pagination) pagination.hidden = totalPages <= 1
+    if (prev) prev.disabled = state.page <= 1
+    if (next) next.disabled = state.page >= totalPages
+    if (pageStatus) pageStatus.textContent = `Page ${state.page} of ${totalPages}`
 
     renderChips(activeFilters())
     syncRibbon()
@@ -422,6 +503,8 @@ function init(): void {
       behavior: reduceMotion ? 'auto' : 'smooth',
     })
   })
+  // Keep the visible pill label in step with its native select.
+  form.addEventListener('change', syncSelectLabels)
   search.addEventListener('input', () => {
     state.query = search.value
     changed()
@@ -429,7 +512,6 @@ function init(): void {
   levelControl.addEventListener('change', () => {
     const value = controlValue(levelSelect, levelInputs, 'all')
     state.level = isStudyLevel(value) ? value : 'all'
-    syncSortRow()
     changed()
   })
   current?.addEventListener('change', () => {
@@ -465,6 +547,22 @@ function init(): void {
     state.funding = isOneOf(value, FUNDING_VALUES) ? value : 'all'
     changed()
   })
+  if (statusSelect) {
+    statusSelect.addEventListener('change', () => {
+      const value = statusSelect.value
+      if (value === 'closed') {
+        state.status = 'archived'
+        state.verification = 'all'
+      } else if (value === 'verified' || value === 'unverified') {
+        state.status = 'all'
+        state.verification = value
+      } else {
+        state.status = 'all'
+        state.verification = 'all'
+      }
+      changed()
+    })
+  }
   deadlineGroup?.addEventListener('change', () => {
     const checked = deadlineInputs.find((input) => input.checked)
     state.deadlineWindow =
@@ -479,11 +577,11 @@ function init(): void {
     state.eligibleOnly = eligible.checked
     changed()
   })
-  prev.addEventListener('click', () => {
+  prev?.addEventListener('click', () => {
     state.page -= 1
     render()
   })
-  next.addEventListener('click', () => {
+  next?.addEventListener('click', () => {
     state.page += 1
     render()
   })
@@ -503,6 +601,8 @@ function init(): void {
       state.deadlineWindow = 'all'
       state.sort = 'newest'
       state.eligibleOnly = false
+      state.status = listStatus
+      state.verification = 'all'
       state.page = 1
       syncControls()
       render()
@@ -556,9 +656,25 @@ function init(): void {
     }
   })
 
+  // The approved phone hero has less room for a long placeholder, and the four
+  // filter pills need their short names to share one row. Only the home search
+  // opts in; the archive keeps its own wording and controls.
+  const phone = window.matchMedia('(max-width: 699px)')
+  const widePlaceholder =
+    search.getAttribute('data-wide-placeholder') ?? search.getAttribute('placeholder') ?? ''
+  function syncPhoneUi(): void {
+    if (!search.hasAttribute('data-home-search')) return
+    search.placeholder = phone.matches ? 'Search scholarships...' : widePlaceholder
+    syncSelectLabels()
+  }
+  syncPhoneUi()
+  if (phone.addEventListener) phone.addEventListener('change', syncPhoneUi)
+
   refreshCountdowns(new Date())
   syncControls()
   render()
+  // The first pass is done: retire the skeleton and show the real feed.
+  document.documentElement.classList.add('lp-ready')
 }
 
 init()

@@ -21,7 +21,7 @@ const viewports = [
 // Standalone touch targets must be at least 44x44 per the brief. Inline prose
 // links are exempt, so only buttons, nav links, and form controls are measured.
 const TARGET_SELECTOR =
-  'button, a[href], input:not([type="hidden"]), select, textarea, [role="button"], [role="tab"]'
+  'button, a[href], input:not([type="hidden"]), select:not([aria-hidden="true"]), textarea, [role="button"], [role="tab"]'
 
 async function smallTargets(page: import('@playwright/test').Page): Promise<string[]> {
   return page.evaluate((selector) => {
@@ -117,6 +117,7 @@ const darkRoutes = [
 for (const route of darkRoutes) {
   test(`dark design shot: ${route.name} at ${route.width}px`, async ({ page }) => {
     await page.setViewportSize({ width: route.width, height: route.height })
+    await page.addInitScript(() => localStorage.setItem('theme', 'dark'))
     await page.emulateMedia({ colorScheme: 'dark' })
     await page.goto(route.path)
 

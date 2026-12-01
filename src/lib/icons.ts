@@ -24,8 +24,11 @@ export const ICON_NAMES = [
   "list",
   "chevron-left",
   "chevron-right",
+  "chevron-down",
   "close",
   "building",
+  "globe",
+  "layers",
 ] as const
 
 export type IconName = (typeof ICON_NAMES)[number]
@@ -58,7 +61,12 @@ export const ICON_PATHS: Record<IconName, string> = {
   list: "M8.5 6.5h11M8.5 12h11M8.5 17.5h11M4.6 6.5h.01M4.6 12h.01M4.6 17.5h.01",
   "chevron-left": "M14.5 5.5 8 12l6.5 6.5",
   "chevron-right": "M9.5 5.5 16 12l-6.5 6.5",
+  "chevron-down": "M6 9.5 12 15.5 18 9.5",
   close: "M6 6l12 12M18 6 6 18",
   building:
     "M4 20.5h16M6 20.5V5.5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v15M14 10h3.5a1 1 0 0 1 1 1v9.5M9 8.5h2M9 12h2M9 15.5h2",
+  globe:
+    "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM3 12h18M12 3c2.4 2.5 3.6 5.5 3.6 9s-1.2 6.5-3.6 9c-2.4-2.5-3.6-5.5-3.6-9S9.6 5.5 12 3ZM4.7 7.5h14.6M4.7 16.5h14.6",
+  layers:
+    "m12 3 9 4.2-9 4.2-9-4.2L12 3ZM3.7 11.5l8.3 3.9 8.3-3.9 1 .5-9.3 4.3-9.3-4.3 1-.5ZM3.7 16.6l8.3 3.9 8.3-3.9 1 .5-9.3 4.3-9.3-4.3 1-.5Z",
 }

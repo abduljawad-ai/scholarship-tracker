@@ -18,9 +18,12 @@ test('a verified active card stays verified', () => {
   expect(['Active', 'Closed']).toContain(badge.label)
 })
 
-test('a lead is never marked unverified-tier', () => {
-  const badge = cardBadge(toIndexEntry({ ...base, verification: 'unverified' }))
-  expect(badge.unverified).toBe(true)
+test('a lead is never marked active or closed', () => {
+  const entry = toIndexEntry(base)
+  const badge = cardBadge({ ...entry, kind: 'lead' })
+  expect(badge.label).toBe('Unverified')
+  expect(badge.tone).toBe('unverified')
+  expect(badge.unverified).toBe(false)
 })
 
 test('apply text frames the risk only when unverified', () => {

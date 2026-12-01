@@ -9,13 +9,6 @@ test('lists seed programs and filters by study level', async ({ page }) => {
   expect(after).toBeLessThanOrEqual(before)
 })
 
-test('eligible toggle shows the honest note and only active items', async ({ page }) => {
-  await page.goto('/')
-  await page.getByRole('button', { name: /likely eligible/i }).click()
-  await expect(page.getByTestId('eligible-note')).toBeVisible()
-  await expect(page.getByTestId('eligible-note')).toContainText(/Likely eligible/i)
-})
-
 test('search with no matches shows the empty state', async ({ page }) => {
   await page.goto('/')
   await page.getByLabel(/search/i).fill('zzzz-no-match')
@@ -24,10 +17,10 @@ test('search with no matches shows the empty state', async ({ page }) => {
 
 test('filters by country', async ({ page }) => {
   await page.goto('/')
-  await page.getByLabel(/country/i).selectOption('Germany')
+  await page.locator('#country').selectOption('Germany')
   await expect(page.getByTestId('card-daad-epos')).toBeVisible()
   // Every visible card is the chosen country.
-  const countries = await page.$$eval('[data-testid="listing-card"] .feed-card__tags', (els) =>
+  const countries = await page.$$eval('[data-testid="listing-card"] .lp-card__place', (els) =>
     els.map((e) => e.textContent || ''),
   )
   expect(countries.every((c) => c.includes('Germany'))).toBe(true)
@@ -44,13 +37,6 @@ test('a card states the program funding type when it is known', async ({ page })
   await expect(card.getByText('Funding unconfirmed')).toHaveCount(0)
 })
 
-test('choosing a current stage does not force a study-level filter', async ({ page }) => {
-  await page.goto('/')
-  await page.getByLabel(/i'm currently in/i).selectOption('matric')
-  // The old behaviour auto-checked a study level (the trap). It must not.
-  await expect(page.locator('#level-select')).toHaveValue('all')
-})
-
 test('a missing deadline is rendered as "Not listed", never a date', async ({ page }) => {
   await page.goto('/listing/daad-epos/')
 
@@ -62,37 +48,14 @@ test('a missing deadline is rendered as "Not listed", never a date', async ({ pa
   await expect(page.locator('.deadline-pill--unconfirmed')).toHaveText(/Not listed/)
 })
 
-test('choosing a study level reveals sort; All collapses it', async ({ page }) => {
+test('the sort pill is available before and after choosing a study level', async ({ page }) => {
   await page.goto('/')
-  const sort = page.locator('[data-sort-row]')
-  await expect(sort).toBeHidden()
+  const sort = page.locator('.lp-filter--sort')
+  await expect(sort).toBeVisible()
   await page.locator('#level-select').selectOption('master')
   await expect(sort).toBeVisible()
   await page.locator('#level-select').selectOption('all')
-  await expect(sort).toBeHidden()
-})
-
-test('current stage defaults to None and does not empty the list', async ({ page }) => {
-  await page.goto('/')
-  const current = page.locator('[data-filter="current"]')
-  await expect(current).toHaveValue('none')
-  const count = await page.locator('[data-testid="results-count"]').textContent()
-  expect(count).toMatch(/Showing \d+ of \d+/)
-})
-
-test('choosing None forgets the saved stage for the next visit', async ({ page }) => {
-  await page.goto('/')
-  const current = page.locator('[data-filter="current"]')
-  await current.selectOption('bachelor')
-  await page.reload()
-  // A chosen stage is remembered, but it still must not filter the list.
-  await expect(current).toHaveValue('bachelor')
-  await expect(page.locator('#level-select')).toHaveValue('all')
-
-  await current.selectOption('none')
-  await page.reload()
-  await expect(current).toHaveValue('none')
-  await expect(page.locator('#level-select')).toHaveValue('all')
+  await expect(sort).toBeVisible()
 })
 
 test('home groups cards active → unknown → closed', async ({ page }) => {
@@ -115,19 +78,12 @@ test('home has no hero stats or proof section', async ({ page }) => {
 
 test('home renders visible lifecycle group headings in order', async ({ page }) => {
   await page.goto('/')
-  // A page shows a single lifecycle group's cards; page through the feed and
-  // confirm every group that appears is one of the three, never split, and in
-  // active → unknown → closed order.
-  const seen: string[] = []
-  for (let i = 0; i < 6; i += 1) {
-    const groups = await page.$$eval('[data-feed-group]', (els) =>
-      els.map((e) => e.getAttribute('data-feed-group') || ''),
-    )
-    for (const g of groups) if (!seen.includes(g)) seen.push(g)
-    const next = page.getByTestId('next-page')
-    if ((await next.count()) === 0 || (await next.isDisabled())) break
-    await next.click()
-  }
+  // The home loads the whole feed at once, so every non-empty lifecycle group
+  // is present on a single page and must follow active → unknown → closed.
+  const groups = await page.$$eval('[data-feed-group]', (els) =>
+    els.map((e) => e.getAttribute('data-feed-group') || ''),
+  )
+  const seen = [...new Set(groups)]
   expect(seen.length).toBeGreaterThanOrEqual(2)
   const rank: Record<string, number> = { active: 0, unknown: 1, closed: 2 }
   const ranks = seen.map((g) => rank[g])
@@ -136,21 +92,109 @@ test('home renders visible lifecycle group headings in order', async ({ page }) 
 
 test('a filtered feed shows no empty group heading', async ({ page }) => {
   await page.goto('/')
-  await page.getByLabel(/country/i).selectOption('Germany')
+  await page.locator('#country').selectOption('Germany')
   const headings = await page.locator('[data-feed-group]').count()
   const cards = await page.getByTestId('listing-card').count()
   expect(headings).toBeGreaterThan(0)
   expect(cards).toBeGreaterThan(0)
 })
 
-test('compact filters stay visible and usable on a phone', async ({ page }) => {
+test('compact filters stay on one row and usable on a phone', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 })
   await page.goto('/')
   await expect(page.locator('#level-select')).toBeVisible()
   await expect(page.locator('#country')).toBeVisible()
   await expect(page.locator('#funding')).toBeVisible()
+  await expect(page.locator('#status')).toBeVisible()
+  await expect(page.locator('#sort')).toBeVisible()
+  await expect(page.getByRole('button', { name: /more filters/i })).toHaveCount(0)
+
+  // Five compact pills share one row and stretch the full search width.
+  const boxes = await page.locator('.lp-filter').evaluateAll((els) =>
+    els.map((el) => {
+      const rect = el.getBoundingClientRect()
+      return {
+        top: Math.round(rect.top),
+        width: Math.round(rect.width),
+        right: Math.round(rect.right),
+        height: Math.round(rect.height),
+      }
+    }),
+  )
+  expect(boxes).toHaveLength(5)
+  expect(new Set(boxes.map((box) => box.top)).size).toBe(1)
+  expect(Math.max(...boxes.map((box) => box.right))).toBeLessThanOrEqual(360)
+  expect(boxes.every((box) => box.height >= 44)).toBe(true)
+  // Content-width pills, not five full-width quarters with squeezed text.
+  expect(Math.max(...boxes.map((box) => box.width))).toBeLessThan(130)
+
+  const row = await page.evaluate(() => {
+    const row = document.querySelector<HTMLElement>('.lp-filters__row')!.getBoundingClientRect()
+    const wrap = document.querySelector<HTMLElement>('.lp-filters')!.getBoundingClientRect()
+    return { row: row.width, wrap: wrap.width, right: row.right }
+  })
+  expect(Math.abs(row.row - row.wrap)).toBeLessThanOrEqual(1)
+  expect(Math.abs(Math.max(...boxes.map((box) => box.right)) - row.right)).toBeLessThanOrEqual(1)
+
   await page.locator('#level-select').selectOption('master')
-  await expect(page.locator('[data-sort-row]')).toBeVisible()
+  await expect(page.locator('#level-select')).toHaveValue('master')
+
+  // A long selected value must not force truncation or a second row.
+  await page.locator('#status').selectOption('unverified')
+  const fit = await page.evaluate(() => {
+    const labels = [...document.querySelectorAll<HTMLElement>('.lp-filter [data-select-label]')]
+    const tops = new Set(
+      [...document.querySelectorAll<HTMLElement>('.lp-filter')].map((el) =>
+        Math.round(el.getBoundingClientRect().top),
+      ),
+    )
+    return {
+      noClip: labels.every((label) => label.scrollWidth <= label.clientWidth),
+      oneRow: tops.size === 1,
+    }
+  })
+  expect(fit).toEqual({ noClip: true, oneRow: true })
+})
+
+test('filter pill opens a compact scrollable menu', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 })
+  await page.goto('/')
+  const pill = page.locator('.lp-filter--country')
+  await pill.click()
+  await expect(pill).toHaveAttribute('aria-expanded', 'true')
+  const menu = page.locator('.lp-filter__menu:not([hidden])')
+  await expect(menu).toBeVisible()
+
+  const metrics = await menu.evaluate((el) => ({
+    height: el.getBoundingClientRect().height,
+    scrollHeight: el.scrollHeight,
+    clientHeight: el.clientHeight,
+  }))
+  expect(metrics.height).toBeLessThanOrEqual(261)
+  expect(metrics.scrollHeight).toBeGreaterThan(metrics.clientHeight)
+
+  await menu.getByRole('option', { name: 'Canada' }).click()
+  await expect(page.locator('#country')).toHaveValue('Canada')
+  await expect(menu).toBeHidden()
+  await expect(pill).toHaveAttribute('aria-expanded', 'false')
+})
+
+test('sort pill changes the feed order and the URL', async ({ page }) => {
+  await page.goto('/')
+  await page.locator('#sort').selectOption('name')
+  await expect(page.locator('#sort')).toHaveValue('name')
+  await expect(page.locator('.lp-filter--sort [data-select-label]')).toHaveText(/name/i)
+  await expect.poll(() => page.evaluate(() => new URL(location.href).searchParams.get('sort'))).toBe('name')
+})
+
+test('status pill narrows the feed to verified listings', async ({ page }) => {
+  await page.goto('/')
+  const total = async () => Number(await page.locator('[data-stat="total"]').textContent())
+  const before = await total()
+  await page.locator('#status').selectOption('verified')
+  await expect(page.locator('#status')).toHaveValue('verified')
+  expect(await total()).toBeLessThan(before)
+  await expect(page.locator('[data-feed-group="unknown"]')).toHaveCount(0)
 })
 
 test('there is no trust filter control', async ({ page }) => {

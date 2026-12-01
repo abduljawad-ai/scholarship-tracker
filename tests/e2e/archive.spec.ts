@@ -9,6 +9,9 @@ test('archive shows only closed programs and no Apply buttons', async ({ page })
 
 test('archive excludes active programs and links to the official page', async ({ page }) => {
   await page.goto('/archive/')
+  // The archive paginates once it grows past one page, so find the programme
+  // by search rather than assuming it sits on page 1.
+  await page.getByLabel(/search/i).fill('Chevening')
   await expect(page.getByTestId('card-chevening-pakistan')).toBeVisible()
   await expect(page.getByTestId('card-daad-epos')).toHaveCount(0)
   await expect(

@@ -4,10 +4,11 @@ import CompactFilters from '../components/CompactFilters.astro'
 import EmptyState from '../components/EmptyState.astro'
 import Icon from '../components/Icon.astro'
 import ListingCard from '../components/ListingCard.astro'
-import Pagination from '../components/Pagination.astro'
 import { APP_NAME } from '../lib/constants'
 import { loadPrograms, loadLeadsFrom, visibleLeads } from '../lib/data'
 import { sortIndex, toIndexEntry, toIndexEntryFromLead } from '../lib/filters'
+import { formatDate } from '../lib/format'
+import '../styles/landing.css'
 
 // Build-time only: the client reads the embedded index below, never data.ts.
 // The home lists everything: active programs first, then unconfirmed leads, then
@@ -15,17 +16,26 @@ import { sortIndex, toIndexEntry, toIndexEntryFromLead } from '../lib/filters'
 const programs = loadPrograms()
 const leads = visibleLeads(loadLeadsFrom('src/data/leads'))
 
-const activeEntries = programs
-  .filter((p) => toIndexEntry(p).status === 'active')
-  .map(toIndexEntry)
-const closedEntries = programs
-  .filter((p) => toIndexEntry(p).status === 'archived')
-  .map(toIndexEntry)
+const programEntries = programs.map(toIndexEntry)
+const activeEntries = programEntries.filter((entry) => entry.status === 'active')
+const closedEntries = programEntries.filter((entry) => entry.status === 'archived')
 const leadEntries = leads.map(toIndexEntryFromLead)
 
+// The hero states the checked-program count, not the lead count: a lead is a
+// pointer, never a checked scholarship.
+const checkedCount = programEntries.length
+const openCount = activeEntries.length
+const latestChecked =
+  programEntries
+    .map((entry) => entry.lastChecked)
+    .filter((value): value is string => value !== null)
+    .sort()
+    .at(-1) ?? null
+const updatedLabel = latestChecked ? formatDate(latestChecked) : null
+
 // Active first (soonest deadline), then leads, then closed (newest first).
-// The same three groups render as visible headings, server-side and after
-// every client filter, so the order is never a mystery.
+// The open group needs no heading: the compact stats line carries its live
+// count, so the cards start immediately. Later groups keep a visible heading.
 const groups = [
   {
     key: 'active',
@@ -35,7 +45,7 @@ const groups = [
   },
   {
     key: 'unknown',
-    label: 'Not confirmed yet',
+    label: 'Unverified',
     note: 'Found by the robot. Check the official page before you rely on anything here.',
     items: leadEntries,
   },
@@ -48,6 +58,8 @@ const groups = [
 ].filter((group) => group.items.length > 0)
 
 const entries = groups.flatMap((group) => group.items)
+const verifiedCount = entries.filter((entry) => entry.verification === 'verified').length
+const unverifiedCount = entries.filter((entry) => entry.verification === 'unverified').length
 
 const countries = [...new Set(entries.map((entry) => entry.country))].sort((a, b) =>
   a.localeCompare(b),
@@ -58,166 +70,209 @@ const json = JSON.stringify(entries).replace(/</g, '\\u003c')
 ---
 
 <BaseLayout
-  title={APP_NAME}
-  description="A short, checked list of scholarships for Pakistani students. Filter by study level, country, funding and deadline, and check every official source."
+  title={`${APP_NAME} — Verified Scholarships for Pakistani Students`}
+  description="Find scholarships you can actually apply for. A short, checked list for Pakistani students, with every listing linked to the official source."
   canonicalPath="/"
+  bodyClass="landing-page"
+  headerVariant="landing"
 >
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="hero__copy">
-      <p class="eyebrow eyebrow--pill">
-        <Icon name="shield" size={14} />
-        Free student funding · Sindh &amp; Pakistan
-      </p>
-      <h1 id="hero-title" class="hero__title">
-        Find a scholarship you can actually apply for.
+  <div slot="backdrop" class="lp-hero-wash" aria-hidden="true">
+    <picture>
+      <source srcset="/brand/hero-desktop.avif" type="image/avif" />
+      <source srcset="/brand/hero-desktop.webp" type="image/webp" />
+      <img
+        class="lp-hero-wash__art"
+        src="/brand/hero-desktop.jpg"
+        alt=""
+        width="2064"
+        height="512"
+        decoding="async"
+        fetchpriority="high"
+      />
+    </picture>
+  </div>
+
+  <section class="lp-hero" aria-labelledby="hero-title">
+    <div class="lp-hero__copy">
+      <h1 id="hero-title" class="lp-hero__title">
+        Find a scholarship<br />you can <span class="lp-accent">actually<svg
+            class="lp-swoosh"
+            viewBox="0 0 171 24"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M3 17.5C40 8.5 98 2.2 166.5 9.2"
+              stroke="currentColor"
+              stroke-width="7"
+              stroke-linecap="round"
+            ></path>
+            <path
+              d="M9 20.6C48 12 101 6.8 161 12.1"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              opacity=".55"
+            ></path>
+          </svg></span><br />apply for.
       </h1>
-      <p class="hero__lede">
-        A short, checked list for Pakistani students. Every listing starts on the provider's
-        official page, with the source list and the date we checked it.
-      </p>
-      <p class="hero__meta">
-        <span>Built for Sindh</span>
-        <span>No account</span>
-        <span>Works on a slow connection</span>
+      <p class="lp-tagline">Simple search. Real opportunities.</p>
+      <p class="lp-hero__sub">A short, checked list for Pakistani students.</p>
+      <p class="lp-hero__note">
+        <span><b>{checkedCount}</b> checked scholarships</span>
+        <span class="lp-hero__sep" aria-hidden="true"></span>
+        <span><b>{openCount}</b> open now</span>
+        {updatedLabel && (
+          <>
+            <span class="lp-hero__sep" aria-hidden="true"></span>
+            <span>Updated <time datetime={latestChecked ?? undefined}>{updatedLabel}</time></span>
+          </>
+        )}
       </p>
     </div>
   </section>
 
-  <section id="find" aria-labelledby="find-title">
-    <h2 id="find-title" class="sr-only">Find scholarships</h2>
-
-    <form class="filter-form" data-filter-form method="get" action="/">
-      <div class="search-band">
-        <div class="search-band__row">
-          <div class="search-field">
-            <span class="search-field__icon"><Icon name="search" size={18} /></span>
-            <label class="sr-only" for="search">Search</label>
-            <input
-              id="search"
-              type="search"
-              name="q"
-              data-filter="q"
-              placeholder="Programme, provider or country"
-              autocomplete="off"
-            />
-          </div>
-          <button type="submit" class="button--primary" data-find-submit>
-            <Icon name="search" size={16} />
-            Find scholarships
-          </button>
-        </div>
-
-        <div class="search-band__actions">
-          <div class="view-toggle" data-view-toggle role="group" aria-label="Result layout">
-            <button
-              type="button"
-              class="view-toggle__button"
-              data-view="grid"
-              aria-pressed="true"
-              aria-label="Grid view"
-            >
-              <Icon name="grid" size={18} />
-            </button>
-            <button
-              type="button"
-              class="view-toggle__button"
-              data-view="list"
-              aria-pressed="false"
-              aria-label="List view"
-            >
-              <Icon name="list" size={18} />
-            </button>
-          </div>
-        </div>
-
-        <ul class="quick-ribbon" data-quick-ribbon aria-label="Quick filters">
-          <li>
-            <button type="button" class="quick-ribbon__chip" data-ribbon="all" aria-pressed="true">
-              All
-            </button>
-          </li>
-          <li>
-            <button type="button" class="quick-ribbon__chip" data-ribbon="eligible" aria-pressed="false">
-              <Icon name="check-circle" size={15} />
-              Likely eligible
-            </button>
-          </li>
-          <li>
-            <button type="button" class="quick-ribbon__chip" data-ribbon="fully" aria-pressed="false">
-              Fully funded
-            </button>
-          </li>
-          <li>
-            <button type="button" class="quick-ribbon__chip" data-ribbon="deadline30" aria-pressed="false">
-              <Icon name="clock" size={15} />
-              Next 30 days
-            </button>
-          </li>
-          <li>
-            <button type="button" class="quick-ribbon__chip" data-ribbon="bachelor" aria-pressed="false">
-              Bachelor's
-            </button>
-          </li>
-          <li>
-            <button type="button" class="quick-ribbon__chip" data-ribbon="master" aria-pressed="false">
-              Master's
-            </button>
-          </li>
-        </ul>
+  <section class="lp-search" aria-label="Find a scholarship">
+    <form class="lp-search__form" data-filter-form method="get" action="/">
+      <div class="lp-searchbar" role="search">
+        <span class="lp-searchbar__icon"><Icon name="search" size={21} /></span>
+        <label class="sr-only" for="search">Search</label>
+        <input
+          id="search"
+          type="search"
+          name="q"
+          data-filter="q"
+          data-home-search
+          data-wide-placeholder="Search by scholarship, provider or country..."
+          placeholder="Search scholarships..."
+          autocomplete="off"
+        />
+        <button type="submit" class="lp-searchbar__button" data-find-submit>
+          <span>Search</span>
+          <Icon name="arrow-right" size={19} />
+        </button>
       </div>
 
       <CompactFilters countries={countries} />
-
-      <div class="register-main">
-        <div class="results-bar">
-          <p
-            class="results-count"
-            data-testid="results-count"
-            aria-live="polite"
-            aria-atomic="true"
-          >
-            Showing {entries.length} of {entries.length} scholarships
-          </p>
-        </div>
-
-        <ul class="active-filters" data-active-filters aria-label="Active filters"></ul>
-
-        <p class="eligible-note" id="eligible-note" data-testid="eligible-note" hidden>
-          Eligible only shows listings marked <strong>Likely eligible</strong> for your current
-          stage. Confirm the details on each official page before applying.
-        </p>
-
-        <noscript>
-          <p class="noscript-note">
-            Filters need JavaScript. Every current scholarship is listed below, and every listing
-            page works without it.
-          </p>
-        </noscript>
-
-        <!-- No-JS fallback: every card is rendered on the server, grouped. -->
-        <div id="listing-grid" class="feed" data-view="grid" data-list-status="all">
-          {groups.map((group) => (
-            <>
-              <div class="feed-group" data-feed-group={group.key}>
-                <h3 class="feed-group__title">
-                  {group.label}
-                  <span class="feed-group__count" data-group-count>{group.items.length}</span>
-                </h3>
-                <p class="feed-group__note">{group.note}</p>
-              </div>
-              {group.items.map((entry) => <ListingCard entry={entry} />)}
-            </>
-          ))}
-        </div>
-
-        <EmptyState />
-        <Pagination />
-      </div>
     </form>
   </section>
 
+  <section class="lp-results" id="scholarships" aria-labelledby="results-title">
+    <h2 id="results-title" class="sr-only">Scholarships</h2>
+
+    <div class="lp-results__bar">
+      <ul class="lp-stats" data-results-stats aria-live="polite" aria-atomic="true">
+        <li class="lp-stat">
+          <span class="lp-stat__value" data-stat="total">{entries.length}</span> total
+        </li>
+        <li class="lp-stat lp-stat--live">
+          <span class="lp-stat__dot" aria-hidden="true"></span>
+          <span class="lp-stat__value" data-stat="live">{activeEntries.length}</span> live
+        </li>
+        <li class="lp-stat lp-stat--verified">
+          <span class="lp-stat__ico" aria-hidden="true"><Icon name="check" size={12} /></span>
+          <span class="lp-stat__value" data-stat="verified">{verifiedCount}</span> verified
+        </li>
+        <li class="lp-stat lp-stat--unverified">
+          <span class="lp-stat__dot" aria-hidden="true"></span>
+          <span class="lp-stat__value" data-stat="unverified">{unverifiedCount}</span> unverified
+        </li>
+      </ul>
+      <a class="lp-view-all" href="/archive/">
+        Browse archive
+        <Icon name="arrow-right" size={15} />
+      </a>
+    </div>
+
+    <ul class="active-filters" data-active-filters aria-label="Active filters"></ul>
+
+    <noscript>
+      <p class="noscript-note">
+        Filters need JavaScript. Every current scholarship is listed below, and every listing page
+        works without it.
+      </p>
+    </noscript>
+
+    <!-- With JS, this covers the first parse/render; without it the real cards
+         below are visible and the skeleton is never displayed. -->
+    <div class="lp-skeleton" role="status">
+      <span class="sr-only">Loading scholarships…</span>
+      {Array.from({ length: 6 }, () => (
+        <div class="lp-card lp-skeleton__card" aria-hidden="true">
+          <div class="lp-card__body">
+            <div class="lp-card__top">
+              <span class="lp-skeleton__pill"></span>
+              <span class="lp-skeleton__pill lp-skeleton__pill--short"></span>
+              <span class="lp-card__deadline lp-card__deadline--top">
+                <span class="lp-skeleton__line lp-skeleton__line--deadline-label"></span>
+                <span class="lp-skeleton__line lp-skeleton__line--deadline-date"></span>
+              </span>
+            </div>
+
+            <p class="lp-card__provider lp-skeleton__provider">
+              <span class="lp-skeleton__line lp-skeleton__line--provider"></span>
+            </p>
+            <h3 class="lp-card__title lp-skeleton__title">
+              <span class="lp-skeleton__line lp-skeleton__line--title"></span>
+              <span class="lp-skeleton__line lp-skeleton__line--title lp-skeleton__line--title-short"></span>
+            </h3>
+            <p class="lp-card__place">
+              <span class="lp-skeleton__line lp-skeleton__line--place"></span>
+            </p>
+
+            <div class="lp-card__meta">
+              <ul class="lp-card__tags lp-skeleton__tags">
+                <li class="lp-skeleton__tag"></li>
+                <li class="lp-skeleton__tag lp-skeleton__tag--funding"></li>
+              </ul>
+              <span class="lp-skeleton__cta lp-skeleton__cta--tag"></span>
+            </div>
+
+            <p class="lp-card__note">
+              <span class="lp-skeleton__line lp-skeleton__line--note"></span>
+            </p>
+          </div>
+
+          <div class="lp-card__foot">
+            <div class="lp-card__deadline">
+              <span class="lp-skeleton__line lp-skeleton__line--deadline-label"></span>
+              <span class="lp-skeleton__line lp-skeleton__line--deadline-date"></span>
+            </div>
+            <span class="lp-skeleton__cta lp-skeleton__cta--footer"></span>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- No-JS fallback: every card is rendered on the server, grouped. -->
+    <div id="listing-grid" class="feed lp-feed" data-view="grid" data-list-status="all">
+      {groups.map((group) => (
+        <>
+          {group.key !== 'active' && (
+            <div class="feed-group" data-feed-group={group.key}>
+              <h3 class="feed-group__title">
+                {group.label}
+                <span class="feed-group__count" data-group-count>{group.items.length}</span>
+              </h3>
+              <p class="feed-group__note">{group.note}</p>
+            </div>
+          )}
+          {group.items.map((entry) => <ListingCard entry={entry} variant="home" />)}
+        </>
+      ))}
+    </div>
+
+    <EmptyState />
+  </section>
 
   <script type="application/json" id="program-index" is:inline set:html={json}></script>
+
+  <script is:inline>
+    // Safety net: if the bundle fails, reveal the server-rendered feed anyway.
+    window.addEventListener('load', function () {
+      document.documentElement.classList.add('lp-ready')
+    })
+  </script>
 
   <script>
     import '../scripts/home'

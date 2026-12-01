@@ -21,6 +21,7 @@ const baseFilters: FilterState = {
   funding: 'all',
   deadlineWindow: 'all',
   status: 'all',
+  verification: 'all',
 }
 
 test('level filter keeps matching programs', () => {
@@ -57,6 +58,15 @@ test('newest sort orders by firstSeen descending', () => {
   for (let i = 1; i < out.length; i++) {
     expect(out[i - 1].firstSeen >= out[i].firstSeen).toBe(true)
   }
+})
+
+test('name sort orders titles alphabetically', () => {
+  const out = sortIndex(entries, 'name')
+  const titles = out.map((entry) => entry.title)
+  const expected = [...titles].sort((a, b) =>
+    a.localeCompare(b, undefined, { sensitivity: 'base' }),
+  )
+  expect(titles).toEqual(expected)
 })
 
 test('deadline window only matches entries with a listed deadline', () => {

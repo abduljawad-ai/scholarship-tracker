@@ -1,6 +1,7 @@
 ---
 import Icon from './Icon.astro'
 import { DEFAULT_CURRENT_LEVEL } from '../lib/constants'
+import { countryFlagCode } from '../lib/country'
 import type { ProgramIndexEntry } from '../lib/filters'
 import { cardBadge } from '../lib/verification'
 import { daysUntil, formatDate, fundingLabel, studyLevelLabel } from '../lib/format'
@@ -8,15 +9,18 @@ import { daysUntil, formatDate, fundingLabel, studyLevelLabel } from '../lib/for
 interface Props {
   entry: ProgramIndexEntry
   officialUrl?: string
+  /** The home feed uses a photo-free, denser card. Every other page keeps the default. */
+  variant?: 'default' | 'home'
 }
 
-const { entry, officialUrl } = Astro.props
+const { entry, officialUrl, variant = 'default' } = Astro.props
+const flagCode = countryFlagCode(entry.country)
 const archived = entry.status === 'archived'
 const hasDeadline = entry.nextDeadline !== null
 
-// Lifecycle (Active / Closed / Not confirmed / Unverified) is a fact about the
-// cycle and its source, not a trust score. A lead is never Active/Closed, and an
-// unverified listing is never shown as verified.
+// Lifecycle (Active / Closed / Unverified) is a fact about the cycle and its
+// source, not a trust score. A lead is never Active/Closed, and an unverified
+// listing is never shown as verified.
 const isLead = entry.kind === 'lead'
 const badge = cardBadge(entry)
 const isUnverified = badge.unverified
@@ -57,108 +61,274 @@ const proofLine = isLead
       : 'No source recorded'
 ---
 
-<article class:list={['feed-card', isLead && 'feed-card--lead']} data-program-id={entry.programId} data-testid="listing-card" data-kind={entry.kind}>
-  <div class="feed-card__inner" data-testid={`card-${entry.programId}`}>
-    <div class="feed-card__top">
-      <span class={`status-badge status-badge--${lifecycleTone}`} data-lifecycle={entry.lifecycle} data-verification={isUnverified ? 'unverified' : undefined}>
-        <Icon name={lifecycleIcon} size={13} />
-        {lifecycleLabel}
-      </span>
-      {isUnverified && (
-        <details class="verify-disclosure" data-unverified-disclosure>
-          <summary>Unverified — what this means</summary>
-          <p>Not from a verified source. Details may be inaccurate or the link may be spam. Confirm with the school before applying or paying anything.</p>
-        </details>
-      )}
-      <span
-        class="chip chip--eligible"
-        data-eligible-pill
-        hidden={!entry.likelyEligibleFor.includes(DEFAULT_CURRENT_LEVEL)}
-      >
-        <Icon name="check" size={12} />
-        Likely eligible
-      </span>
-
-      {/* A countdown is a bonus, not the only cue: the deadline fact below
-          always states the date or "Not listed" in words. */}
-      {!archived && days !== null && (
-        <span
-          class={`deadline-pill deadline-pill--${countdownTone}`}
-          data-countdown
-          data-deadline={entry.nextDeadline ?? undefined}
-          data-countdown-state={days < 0 ? 'closed' : 'open'}
-        >
-          <Icon name="clock" size={13} />
-          <span data-countdown-text>{countdown}</span>
-        </span>
-      )}
-    </div>
-
-    <div class="feed-card__heading">
-      <span class="provider-mark" aria-hidden="true">{providerMark}</span>
-      <div class="feed-card__heading-text">
-        <p class="feed-card__provider">{entry.provider}</p>
-        <h3 class="feed-card__title">
-          <a href={`/listing/${entry.programId}/`}>{entry.title}</a>
-        </h3>
-      </div>
-    </div>
-
-    {/* The two facts a student compares first: what it pays, and when it
-        closes. A lead is a pointer, so it carries neither. */}
-    {!isLead && (
-      <dl class="feed-card__facts">
-        <div class="feed-card__fact">
-          <dt>Funding</dt>
-          <dd class:list={{ 'feed-card__fact-value--muted': !entry.fundingVerified }}>
-            {entry.fundingVerified ? fundingLabel(entry.fundingType) : 'Not confirmed'}
-          </dd>
-        </div>
-        <div class="feed-card__fact">
-          <dt>Deadline</dt>
-          <dd class:list={{ 'feed-card__fact-value--muted': !hasDeadline }}>
-            {hasDeadline ? (
-              <time datetime={entry.nextDeadline!}>{deadlineState}</time>
-            ) : (
-              deadlineState
+<article
+  class:list={['feed-card', variant === 'home' && 'lp-card', isLead && 'feed-card--lead']}
+  data-program-id={entry.programId}
+  data-testid="listing-card"
+  data-kind={entry.kind}
+>
+  <div
+    class:list={[variant === 'home' ? 'lp-card__inner' : 'feed-card__inner']}
+    data-testid={`card-${entry.programId}`}
+  >
+    {variant === 'home' ? (
+      <>
+        <div class="lp-card__body">
+          <div class="lp-card__top">
+            <span
+              class={`status-badge status-badge--${lifecycleTone}`}
+              data-lifecycle={entry.lifecycle}
+              data-verification={isUnverified ? 'unverified' : undefined}
+            >
+              <Icon name={lifecycleIcon} size={13} />
+              {lifecycleLabel}
+            </span>
+            {isUnverified && (
+              <details class="verify-disclosure" data-unverified-disclosure>
+                <summary>Unverified — what this means</summary>
+                <p>
+                  Not from a verified source. Details may be inaccurate or the link may be spam.
+                  Confirm with the school before applying or paying anything.
+                </p>
+              </details>
             )}
-          </dd>
+            <span
+              class="chip chip--eligible lp-card__eligible"
+              data-eligible-pill
+              hidden={!entry.likelyEligibleFor.includes(DEFAULT_CURRENT_LEVEL)}
+            >
+              <Icon name="check" size={12} />
+              Likely eligible
+            </span>
+
+            {/* A countdown is a bonus, not the only cue: the deadline footer
+                always states the date or "Not listed" in words. */}
+            {!archived && days !== null && (
+              <span
+                class={`deadline-pill deadline-pill--${countdownTone} lp-card__countdown`}
+                data-countdown
+                data-deadline={entry.nextDeadline ?? undefined}
+                data-countdown-state={days < 0 ? 'closed' : 'open'}
+              >
+                <Icon name="clock" size={12} />
+                <span data-countdown-text>{countdown}</span>
+              </span>
+            )}
+
+            {/* Phones move the deadline to the top-right so the body keeps the
+                full card width for the scholarship name. */}
+            <span class="lp-card__deadline lp-card__deadline--top">
+              <span class="lp-card__deadline-label">
+                <Icon name="calendar" size={12} />
+                Deadline
+              </span>
+              <span class="lp-card__deadline-date">
+                {hasDeadline ? (
+                  <time datetime={entry.nextDeadline!}>{deadlineState}</time>
+                ) : (
+                  deadlineState
+                )}
+              </span>
+            </span>
+          </div>
+
+          <p class="lp-card__provider">{entry.provider}</p>
+          <h3 class="lp-card__title">
+            <a href={`/listing/${entry.programId}/`}>{entry.title}</a>
+          </h3>
+          <p class="lp-card__place">
+            {flagCode ? (
+              <img
+                class="lp-card__flag"
+                src={`/flags/${flagCode}.svg`}
+                alt=""
+                width="16"
+                height="12"
+                loading="lazy"
+                decoding="async"
+              />
+            ) : (
+              <Icon name="globe" size={13} />
+            )}
+            {entry.country}
+          </p>
+
+          <div class="lp-card__meta">
+            <ul class="feed-card__tags lp-card__tags" aria-label="Scholarship details">
+              {entry.fundedLevels.length > 0 &&
+                entry.fundedLevels.map((level) => (
+                  <li class="lp-tag lp-tag--level">
+                    <Icon name="bookmark" size={12} />
+                    {studyLevelLabel(level)}
+                  </li>
+                ))}
+              {!isLead && entry.fundingVerified && (
+                <li class="lp-tag lp-tag--funding">
+                  <Icon name="wallet" size={12} />
+                  {fundingLabel(entry.fundingType)}
+                </li>
+              )}
+            </ul>
+
+            {/* On phones the action sits on the tag line, same compact height. */}
+            <a
+              class="lp-card__cta lp-card__cta--tag"
+              href={isLead ? entry.sourceUrl : `/listing/${entry.programId}/`}
+              rel={isLead ? 'noopener noreferrer' : undefined}
+            >
+              <span class="lp-card__cta-pill">
+                {isLead ? 'View page' : 'View details'}
+                <Icon name="arrow-right" size={12} />
+              </span>
+            </a>
+          </div>
+
+          <p class="lp-card__note">{proofLine}</p>
         </div>
-      </dl>
+
+        <div class="lp-card__foot">
+          <div class="lp-card__deadline">
+            <span class="lp-card__deadline-label">
+              <Icon name="calendar" size={12} />
+              Deadline
+            </span>
+            <span class="lp-card__deadline-date">
+              {hasDeadline ? (
+                <time datetime={entry.nextDeadline!}>{deadlineState}</time>
+              ) : (
+                deadlineState
+              )}
+            </span>
+          </div>
+          {isLead ? (
+            <a class="lp-card__cta" href={entry.sourceUrl} rel="noopener noreferrer">
+              View page
+              <Icon name="arrow-right" size={14} />
+            </a>
+          ) : (
+            <a class="lp-card__cta" href={`/listing/${entry.programId}/`}>
+              View details
+              <Icon name="arrow-right" size={14} />
+            </a>
+          )}
+        </div>
+      </>
+    ) : (
+      <>
+        <div class="feed-card__top">
+          <span class={`status-badge status-badge--${lifecycleTone}`} data-lifecycle={entry.lifecycle} data-verification={isUnverified ? 'unverified' : undefined}>
+            <Icon name={lifecycleIcon} size={13} />
+            {lifecycleLabel}
+          </span>
+          {isUnverified && (
+            <details class="verify-disclosure" data-unverified-disclosure>
+              <summary>Unverified — what this means</summary>
+              <p>Not from a verified source. Details may be inaccurate or the link may be spam. Confirm with the school before applying or paying anything.</p>
+            </details>
+          )}
+          <span
+            class="chip chip--eligible"
+            data-eligible-pill
+            hidden={!entry.likelyEligibleFor.includes(DEFAULT_CURRENT_LEVEL)}
+          >
+            <Icon name="check" size={12} />
+            Likely eligible
+          </span>
+
+          {/* A countdown is a bonus, not the only cue: the deadline fact below
+              always states the date or "Not listed" in words. */}
+          {!archived && days !== null && (
+            <span
+              class={`deadline-pill deadline-pill--${countdownTone}`}
+              data-countdown
+              data-deadline={entry.nextDeadline ?? undefined}
+              data-countdown-state={days < 0 ? 'closed' : 'open'}
+            >
+              <Icon name="clock" size={13} />
+              <span data-countdown-text>{countdown}</span>
+            </span>
+          )}
+        </div>
+
+        <div class="feed-card__heading">
+          <span class="provider-mark" aria-hidden="true">{providerMark}</span>
+          <div class="feed-card__heading-text">
+            <p class="feed-card__provider">{entry.provider}</p>
+            <h3 class="feed-card__title">
+              <a href={`/listing/${entry.programId}/`}>{entry.title}</a>
+            </h3>
+          </div>
+        </div>
+
+        {/* The two facts a student compares first: what it pays, and when it
+            closes. A lead is a pointer, so it carries neither. */}
+        {!isLead && (
+          <dl class="feed-card__facts">
+            <div class="feed-card__fact">
+              <dt>Funding</dt>
+              <dd class:list={{ 'feed-card__fact-value--muted': !entry.fundingVerified }}>
+                {entry.fundingVerified ? fundingLabel(entry.fundingType) : 'Not confirmed'}
+              </dd>
+            </div>
+            <div class="feed-card__fact">
+              <dt>Deadline</dt>
+              <dd class:list={{ 'feed-card__fact-value--muted': !hasDeadline }}>
+                {hasDeadline ? (
+                  <time datetime={entry.nextDeadline!}>{deadlineState}</time>
+                ) : (
+                  deadlineState
+                )}
+              </dd>
+            </div>
+          </dl>
+        )}
+
+        <ul class="feed-card__tags" aria-label="Scholarship details">
+          {entry.fundedLevels.length > 0 &&
+            entry.fundedLevels.map((level) => (
+              <li class="chip chip--level">{studyLevelLabel(level)}</li>
+            ))}
+          {entry.country !== 'Not confirmed' && (
+            <li class="chip">
+              {flagCode ? (
+                <img
+                  class="chip__flag"
+                  src={`/flags/${flagCode}.svg`}
+                  alt=""
+                  width="14"
+                  height="10"
+                  loading="lazy"
+                  decoding="async"
+                />
+              ) : (
+                <Icon name="globe" size={12} />
+              )}
+              {entry.country}
+            </li>
+          )}
+        </ul>
+
+        <p class="feed-card__note">{proofLine}</p>
+
+        <div class="feed-card__foot">
+          {isLead ? (
+            <a class="feed-card__cta" href={entry.sourceUrl} rel="noopener noreferrer">
+              View reported page
+              <Icon name="arrow-right" size={16} />
+            </a>
+          ) : (
+            <a class="feed-card__cta" href={`/listing/${entry.programId}/`}>
+              View details
+              <Icon name="arrow-right" size={16} />
+            </a>
+          )}
+          {!isLead && archived && officialUrl && (
+            <a class="feed-card__official" href={officialUrl} rel="noopener noreferrer">
+              View official page (closed cycle)
+            </a>
+          )}
+        </div>
+      </>
     )}
-
-    <ul class="feed-card__tags" aria-label="Scholarship details">
-      {entry.fundedLevels.length > 0 &&
-        entry.fundedLevels.map((level) => (
-          <li class="chip chip--level">{studyLevelLabel(level)}</li>
-        ))}
-      {entry.country !== 'Not confirmed' && (
-        <li class="chip">
-          <Icon name="pin" size={12} />
-          {entry.country}
-        </li>
-      )}
-    </ul>
-
-    <p class="feed-card__note">{proofLine}</p>
-
-    <div class="feed-card__foot">
-      {isLead ? (
-        <a class="feed-card__cta" href={entry.sourceUrl} rel="noopener noreferrer">
-          View reported page
-          <Icon name="arrow-right" size={16} />
-        </a>
-      ) : (
-        <a class="feed-card__cta" href={`/listing/${entry.programId}/`}>
-          View details
-          <Icon name="arrow-right" size={16} />
-        </a>
-      )}
-      {!isLead && archived && officialUrl && (
-        <a class="feed-card__official" href={officialUrl} rel="noopener noreferrer">
-          View official page (closed cycle)
-        </a>
-      )}
-    </div>
   </div>
 </article>

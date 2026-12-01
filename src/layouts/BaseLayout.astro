@@ -10,9 +10,20 @@ interface Props {
   description: string
   canonicalPath?: string
   noindex?: boolean
+  /** Optional body class, used by the landing page to scope its own shell. */
+  bodyClass?: string
+  /** The landing header adds a short CTA and a phone menu without touching other pages. */
+  headerVariant?: 'default' | 'landing'
 }
 
-const { title, description, canonicalPath, noindex = false } = Astro.props
+const {
+  title,
+  description,
+  canonicalPath,
+  noindex = false,
+  bodyClass,
+  headerVariant = 'default',
+} = Astro.props
 
 // Never publish a canonical URL for a local preview or an unconfigured site.
 // A noindex page (the 404) is not a canonical destination either.
@@ -51,11 +62,13 @@ const canonicalURL = site && !isLocalhost && !noindex
         try {
           stored = localStorage.getItem('theme')
         } catch (error) {
-          /* Storage can be blocked; fall back to the system preference. */
+          /* Storage can be blocked; new visitors still start in light mode. */
         }
+        var choice =
+          stored === 'system' || stored === 'light' || stored === 'dark' ? stored : 'light'
         root.setAttribute(
           'data-theme',
-          stored === 'light' || stored === 'dark' ? stored : media.matches ? 'dark' : 'light'
+          choice === 'system' ? (media.matches ? 'dark' : 'light') : choice
         )
         // Before first paint, so a JavaScript-only control never flashes in a
         // no-JS layout and the filter panel stays visible without a script.
@@ -63,13 +76,13 @@ const canonicalURL = site && !isLocalhost && !noindex
 
         if (media.addEventListener) {
           media.addEventListener('change', function (event) {
-            var choice = null
+            var current = null
             try {
-              choice = localStorage.getItem('theme')
+              current = localStorage.getItem('theme')
             } catch (error) {
-              choice = null
+              current = null
             }
-            if (choice !== 'light' && choice !== 'dark') {
+            if (current === 'system') {
               root.setAttribute('data-theme', event.matches ? 'dark' : 'light')
             }
           })
@@ -77,9 +90,10 @@ const canonicalURL = site && !isLocalhost && !noindex
       })()
     </script>
   </head>
-  <body>
+  <body class={bodyClass}>
+    <slot name="backdrop" />
     <a class="skip-link" href="#main">Skip to main content</a>
-    <Header />
+    <Header variant={headerVariant} />
     <main id="main" tabindex="-1" class="site-main">
       <div class="container">
         <FreshnessBanner />

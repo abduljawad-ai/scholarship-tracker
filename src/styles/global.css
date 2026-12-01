@@ -520,6 +520,15 @@ time,
   overflow-wrap: anywhere;
 }
 
+.chip__flag {
+  width: 14px;
+  height: 10px;
+  flex: none;
+  border-radius: 2px;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px var(--color-border);
+}
+
 .chip--funding {
   background: var(--color-funding-surface);
   color: var(--color-funding-text);
@@ -777,75 +786,176 @@ time,
   font-weight: 700;
 }
 
-.theme-toggle {
-  display: inline-flex;
+/* Shared hamburger menu. The same control and panel are used on every page;
+   the landing skin overrides the colours, while these rules keep the archive,
+   listings and method pages usable. The menu is available at every width so
+   the theme choices never disappear. */
+.lp-menu {
+  position: relative;
+  flex: none;
+  margin-inline-start: var(--space-2);
+}
+
+.lp-menu__button {
+  display: flex;
   align-items: center;
   justify-content: center;
   width: 2.75rem;
   height: 2.75rem;
-  flex: none;
   padding: 0;
   border: 1px solid var(--color-control-border);
   border-radius: var(--radius-pill);
   background: var(--color-surface);
   color: var(--color-text-muted);
+  list-style: none;
   cursor: pointer;
   transition: border-color 120ms ease, color 120ms ease, background-color 120ms ease;
 }
 
-.theme-toggle:hover {
+.lp-menu__button::-webkit-details-marker {
+  display: none;
+}
+
+.lp-menu__button:hover {
   border-color: var(--color-accent-strong);
   background: var(--color-surface-alt);
   color: var(--color-accent);
 }
 
-.theme-toggle__icon {
-  width: 1.125rem;
-  height: 1.125rem;
+.lp-menu__button:focus-visible {
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 2px;
 }
 
-.theme-toggle__icon--dark {
-  display: none;
-}
-
-:root[data-theme="dark"] .theme-toggle__icon--light {
-  display: none;
-}
-
-:root[data-theme="dark"] .theme-toggle__icon--dark {
+.lp-menu__bars,
+.lp-menu__bars i {
   display: block;
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
 }
 
-/* Below 48rem the nav moves to its own row so every link keeps a 44px
-   target without a hamburger and without hiding a destination. */
+.lp-menu__bars {
+  position: relative;
+}
+
+.lp-menu__bars i {
+  position: absolute;
+  left: 0;
+}
+
+.lp-menu__bars i:first-child {
+  top: -6px;
+}
+
+.lp-menu__bars i:last-child {
+  top: 6px;
+}
+
+/* The native details element supplies open/close state and keyboard support. */
+.lp-menu__panel {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  right: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: min(15rem, calc(100vw - 2rem));
+  padding: var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+  background: var(--color-surface);
+  box-shadow: 0 24px 50px -18px rgb(15 23 42 / 0.28);
+}
+
+.lp-menu__panel a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-small);
+  color: var(--color-text-muted);
+  font-size: var(--type-sm);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.lp-menu__panel a:hover {
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+.lp-menu__panel a[aria-current="page"] {
+  background: var(--color-accent-soft);
+  color: var(--color-verified-text);
+  font-weight: 700;
+}
+
+.lp-menu__theme {
+  display: grid;
+  gap: 2px;
+  margin-top: var(--space-1);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border);
+}
+
+.lp-menu__theme-label {
+  margin: var(--space-1) var(--space-3) 2px;
+  color: var(--color-text-muted);
+  font-size: var(--type-xs);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.lp-menu__theme button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-radius: var(--radius-small);
+  background: transparent;
+  color: var(--color-text-muted);
+  font-family: inherit;
+  font-size: var(--type-sm);
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.lp-menu__theme button:hover {
+  background: var(--color-surface-alt);
+  color: var(--color-text);
+}
+
+.lp-menu__theme button[aria-pressed="true"] {
+  background: var(--color-accent-soft);
+  color: var(--color-verified-text);
+  font-weight: 700;
+}
+
+.lp-menu__theme button:focus-visible {
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+/* Below 48rem the inline destinations move into the menu so the header stays
+   one row and every target keeps a 44px tap area. */
 @media (max-width: 47.99rem) {
-  .site-header__inner {
-    flex-wrap: wrap;
-    row-gap: var(--space-1);
+  .site-header:not(.site-header--landing) .site-header__inner {
+    flex-wrap: nowrap;
   }
 
-  .site-brand {
-    order: 1;
+  .site-header:not(.site-header--landing) .site-nav {
+    display: none;
   }
 
-  .theme-toggle {
-    order: 2;
+  .site-header:not(.site-header--landing) .lp-menu {
     margin-inline-start: auto;
-  }
-
-  /* Five destinations no longer fit one row at 360. Wrapping to two rows
-     keeps every link visible; a hidden scroll strip would hide the last one. */
-  .site-nav {
-    order: 3;
-    width: 100%;
-    margin-inline-start: 0;
-    padding-bottom: var(--space-1);
-    gap: var(--space-1);
-  }
-
-  .site-nav__link {
-    padding-inline: var(--space-2);
-    white-space: nowrap;
   }
 }
 

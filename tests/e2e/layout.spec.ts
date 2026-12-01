@@ -1,12 +1,43 @@
 import { expect, test } from '@playwright/test'
 
-test('home renders header, footer, and a working theme toggle', async ({ page }) => {
+test('home renders header and footer', async ({ page }) => {
   await page.goto('/')
   await expect(page.getByRole('banner')).toBeVisible()
   await expect(page.getByRole('contentinfo')).toBeVisible()
-  const toggle = page.getByRole('button', { name: /theme/i })
-  await toggle.click()
-  await expect(page.locator('html')).toHaveAttribute('data-theme', /light|dark/)
+})
+
+test('the shared menu carries theme choices on every page', async ({ page }) => {
+  for (const path of ['/', '/about/', '/my-applications/']) {
+    await page.goto(path)
+    const menu = page.locator('.lp-menu')
+    const trigger = menu.locator('summary')
+    await expect(trigger).toBeVisible()
+    await trigger.click()
+    await expect(menu).toHaveAttribute('open', '')
+    await expect(menu.getByRole('button', { name: 'System' })).toBeVisible()
+    await expect(menu.getByRole('button', { name: 'Light mode' })).toBeVisible()
+    await expect(menu.getByRole('button', { name: 'Dark mode' })).toBeVisible()
+
+    await menu.getByRole('button', { name: 'Dark mode' }).click()
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
+    expect(await page.evaluate(() => localStorage.getItem('theme'))).toBe('dark')
+  }
+})
+
+test('new visitors start in light mode even when the OS is dark', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' })
+  await page.goto('/about/')
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
+})
+
+test('system theme follows the operating system', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' })
+  await page.addInitScript(() => localStorage.setItem('theme', 'system'))
+  await page.goto('/about/')
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
+
+  await page.emulateMedia({ colorScheme: 'light' })
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
 })
 
 test('home has no horizontal scroll at 375px', async ({ page }) => {

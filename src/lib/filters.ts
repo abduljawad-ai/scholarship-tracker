@@ -42,6 +42,8 @@ export interface FilterState {
   funding: "all" | "fully" | "stipend" | "tuition" | "partial"
   deadlineWindow: "all" | "30" | "90"
   status: "active" | "archived" | "all"
+  /** "verified" / "unverified" narrows by the program's verification tier. */
+  verification: "all" | "verified" | "unverified"
 }
 
 const FUNDING_FILTER: Record<Exclude<FilterState["funding"], "all">, FundingType> = {
@@ -178,6 +180,7 @@ export function filterIndex(
     if (filters.level !== "all" && !entry.fundedLevels.includes(filters.level)) continue
     if (filters.country && filters.country !== "all" && entry.country !== filters.country) continue
     if (filters.status !== "all" && entry.status !== filters.status) continue
+    if (filters.verification !== "all" && entry.verification !== filters.verification) continue
     if (filters.eligibleOnly && filters.currentLevel !== "none") {
       if (entry.status !== "active") continue
       if (!entry.likelyEligibleFor.includes(filters.currentLevel)) continue
@@ -197,9 +200,11 @@ export function filterIndex(
   return result
 }
 
+export type IndexSort = "newest" | "best-funded" | "deadline" | "name"
+
 export function sortIndex(
   entries: ProgramIndexEntry[],
-  sort: "newest" | "best-funded" | "deadline",
+  sort: IndexSort,
 ): ProgramIndexEntry[] {
   const copy = [...entries]
   if (sort === "newest") {
@@ -212,6 +217,8 @@ export function sortIndex(
       if (a.fundingScore === b.fundingScore) return 0
       return a.fundingScore < b.fundingScore ? 1 : -1
     })
+  } else if (sort === "name") {
+    copy.sort((a, b) => a.title.localeCompare(b.title, undefined, { sensitivity: "base" }))
   } else {
     copy.sort((a, b) => {
       if (a.nextDeadline === null && b.nextDeadline === null) return 0
@@ -236,7 +243,7 @@ function groupRank(entry: ProgramIndexEntry): number {
  */
 export function sortGrouped(
   entries: ProgramIndexEntry[],
-  sort: "newest" | "best-funded" | "deadline",
+  sort: IndexSort,
 ): ProgramIndexEntry[] {
   const groups: ProgramIndexEntry[][] = [[], [], []]
   for (const entry of entries) groups[groupRank(entry)]!.push(entry)

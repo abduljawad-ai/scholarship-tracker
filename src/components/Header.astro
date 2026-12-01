@@ -1,6 +1,13 @@
 ---
 import { APP_NAME } from '../lib/constants'
 
+interface Props {
+  variant?: 'default' | 'landing'
+}
+
+const { variant = 'default' } = Astro.props
+const isLanding = variant === 'landing'
+
 const path = Astro.url.pathname
 const links = [
   { href: '/', label: 'Explore' },
@@ -8,20 +15,25 @@ const links = [
   { href: '/about/', label: 'About' },
 ]
 
+const [brandLead, ...brandRest] = APP_NAME.split(' ')
+const brandTail = brandRest.join(' ')
+
 function isCurrent(href: string): boolean {
   if (href === '/') return path === '/'
   return path === href || path.startsWith(href)
 }
 ---
 
-<header class="site-header">
+<header class:list={['site-header', isLanding && 'site-header--landing']}>
   <div class="container site-header__inner">
     <a class="site-brand" href="/">
       <span class="site-brand__mark">
         <img src="/brand/mortarboard.png" alt="" width="128" height="128" decoding="async" />
       </span>
       <span class="site-brand__text">
-        <span class="site-brand__name">{APP_NAME}</span>
+        <span class="site-brand__name">
+          {isLanding ? <>{brandLead} <em>{brandTail}</em></> : APP_NAME}
+        </span>
       </span>
     </a>
 
@@ -37,55 +49,37 @@ function isCurrent(href: string): boolean {
       ))}
     </nav>
 
-    <button
-      class="theme-toggle"
-      type="button"
-      data-theme-toggle
-      aria-label="Switch to dark theme"
-    >
-      <svg
-        class="theme-toggle__icon theme-toggle__icon--light"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.7"
-        stroke-linecap="round"
-        aria-hidden="true"
-        focusable="false"
-      >
-        <circle cx="12" cy="12" r="4"></circle>
-        <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
-      </svg>
-      <svg
-        class="theme-toggle__icon theme-toggle__icon--dark"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.7"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-        focusable="false"
-      >
-        <path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1Z"></path>
-      </svg>
-    </button>
+    <details class="lp-menu">
+      <summary class="lp-menu__button" aria-label="Open menu">
+        <span class="lp-menu__bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      </summary>
+      <nav class="lp-menu__panel" aria-label="Mobile navigation">
+        {links.map((link) => (
+          <a href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined}>
+            {link.label}
+          </a>
+        ))}
+
+        <div class="lp-menu__theme" role="group" aria-label="Theme">
+          <p class="lp-menu__theme-label">Theme</p>
+          <button type="button" data-theme-choice="system" aria-pressed="false">System</button>
+          <button type="button" data-theme-choice="light" aria-pressed="false">Light mode</button>
+          <button type="button" data-theme-choice="dark" aria-pressed="false">Dark mode</button>
+        </div>
+      </nav>
+    </details>
   </div>
 </header>
 
 <script is:inline>
   ;(function () {
     var root = document.documentElement
-    var toggle = document.querySelector('[data-theme-toggle]')
-    if (!toggle) return
+    var menu = document.querySelector('.lp-menu')
+    var choices = document.querySelectorAll('[data-theme-choice]')
+    var media = window.matchMedia('(prefers-color-scheme: dark)')
 
     function systemTheme() {
-      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-    }
-
-    function syncLabel() {
-      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'
-      toggle.setAttribute('aria-label', 'Switch to ' + next + ' theme')
+      return media.matches ? 'dark' : 'light'
     }
 
     function syncThemeColor() {
@@ -96,22 +90,87 @@ function isCurrent(href: string): boolean {
       if (color) meta.setAttribute('content', color)
     }
 
-    if (root.getAttribute('data-theme') !== 'dark' && root.getAttribute('data-theme') !== 'light') {
-      root.setAttribute('data-theme', systemTheme())
-    }
-    syncLabel()
-    syncThemeColor()
-
-    toggle.addEventListener('click', function () {
-      var theme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'
-      root.setAttribute('data-theme', theme)
+    function savedChoice() {
       try {
-        localStorage.setItem('theme', theme)
+        var saved = localStorage.getItem('theme')
+        if (saved === 'system' || saved === 'light' || saved === 'dark') return saved
       } catch (error) {
-        /* Storage can be blocked; the in-memory theme still works. */
+        /* Storage can be blocked; new visitors still start in light mode. */
       }
-      syncLabel()
+      return 'light'
+    }
+
+    function syncChoices() {
+      var choice = savedChoice()
+      for (var i = 0; i < choices.length; i += 1) {
+        var button = choices[i]
+        button.setAttribute(
+          'aria-pressed',
+          button.getAttribute('data-theme-choice') === choice ? 'true' : 'false',
+        )
+      }
+    }
+
+    function applyChoice(choice) {
+      root.setAttribute('data-theme', choice === 'system' ? systemTheme() : choice)
       syncThemeColor()
+      syncChoices()
+    }
+
+    // A visitor with no saved choice gets the light theme, not the OS theme.
+    if (root.getAttribute('data-theme') !== 'dark' && root.getAttribute('data-theme') !== 'light') {
+      root.setAttribute('data-theme', 'light')
+    }
+    syncThemeColor()
+    syncChoices()
+
+    for (var i = 0; i < choices.length; i += 1) {
+      choices[i].addEventListener('click', function () {
+        var choice = this.getAttribute('data-theme-choice')
+        if (!choice) return
+        try {
+          localStorage.setItem('theme', choice)
+        } catch (error) {
+          /* Storage can be blocked; the in-memory theme still works. */
+        }
+        applyChoice(choice)
+        if (menu) {
+          menu.removeAttribute('open')
+          var summary = menu.querySelector('summary')
+          if (summary) summary.focus()
+        }
+      })
+    }
+
+    if (media.addEventListener) {
+      media.addEventListener('change', function () {
+        if (savedChoice() === 'system') applyChoice('system')
+      })
+    }
+  })()
+</script>
+
+<script is:inline>
+  ;(function () {
+    var menu = document.querySelector('.lp-menu')
+    if (!menu) return
+    var summary = menu.querySelector('summary')
+    if (summary) {
+      menu.addEventListener('toggle', function () {
+        summary.setAttribute('aria-label', menu.hasAttribute('open') ? 'Close menu' : 'Open menu')
+      })
+    }
+    document.addEventListener('click', function (event) {
+      if (menu.hasAttribute('open') && !menu.contains(event.target)) {
+        menu.removeAttribute('open')
+      }
+    })
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && menu.hasAttribute('open')) {
+        menu.removeAttribute('open')
+        var summary = menu.querySelector('summary')
+        if (summary) summary.focus()
+      }
     })
   })()
 </script>

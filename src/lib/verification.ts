@@ -16,7 +16,7 @@ export interface Badge {
 export function cardBadge(entry: ProgramIndexEntry): Badge {
   const isLead = entry.kind === "lead"
   const isUnverified = !isLead && entry.verification === "unverified"
-  if (isLead) return { label: "Not confirmed", tone: "unverified", icon: "info", unverified: false }
+  if (isLead) return { label: "Unverified", tone: "unverified", icon: "info", unverified: false }
   if (isUnverified) return { label: "Unverified", tone: "unverified", icon: "info", unverified: true }
   return entry.lifecycle === "active"
     ? { label: "Active", tone: "verified", icon: "check-circle", unverified: false }
