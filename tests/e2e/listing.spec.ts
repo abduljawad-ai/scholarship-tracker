@@ -40,6 +40,20 @@ test('one source panel replaces the per-fact trust UI', async ({ page }) => {
   const links = panel.locator('.sources-panel__link')
   await expect(links.first()).toBeVisible()
   expect(await links.count()).toBeGreaterThan(0)
+
+  // A source without a title names the page by its path; it must never print
+  // the host twice on the same row.
+  const lines = await links.evaluateAll((els) =>
+    els.map((el) =>
+      [...el.querySelectorAll('span')]
+        .map((span) => (span.textContent ?? '').trim())
+        .filter((text) => text.length > 0),
+    ),
+  )
+  for (const row of lines) {
+    if (row.length > 1) expect(row[0]).not.toBe(row[1])
+  }
+
   for (const href of await links.evaluateAll((els) =>
     els.map((e) => (e as HTMLAnchorElement).getAttribute('href') ?? ''),
   )) {

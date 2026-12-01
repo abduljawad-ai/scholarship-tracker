@@ -20,6 +20,16 @@ function hostOf(url: string): string {
     return url
   }
 }
+
+/** The page path names a source when it carries no title. "/" adds nothing. */
+function pathOf(url: string): string | null {
+  try {
+    const path = new URL(url).pathname.replace(/\/+$/, '')
+    return path === '' ? null : path.replace(/^\/+/, '/')
+  } catch {
+    return null
+  }
+}
 ---
 
 <details class="sources-panel">
@@ -34,6 +44,10 @@ function hostOf(url: string): string {
   <ul class="sources-panel__list" role="list">
     {sources.map((source) => {
       const host = hostOf(source.url)
+      // A missing title must not print the host twice. Name the page by its
+      // path instead, so two sources on one domain stay distinguishable.
+      const title = source.title ?? host
+      const detail = source.title !== null ? host : pathOf(source.url)
       return (
         <li class="sources-panel__item">
           <a
@@ -42,8 +56,8 @@ function hostOf(url: string): string {
             rel="noopener noreferrer"
             target="_blank"
           >
-            <span class="sources-panel__title">{source.title ?? host}</span>
-            <span class="sources-panel__host">{host}</span>
+            <span class="sources-panel__title">{title}</span>
+            {detail !== null && <span class="sources-panel__host">{detail}</span>}
             <Icon name="external" size={14} class="sources-panel__external" />
           </a>
         </li>
@@ -137,10 +151,11 @@ function hostOf(url: string): string {
     grid-column: 1 / 2;
     color: var(--color-text-muted);
     font-size: var(--type-sm);
+    overflow-wrap: anywhere;
   }
 
   .sources-panel__external {
-    grid-row: 1 / span 2;
+    grid-row: 1 / -1;
     grid-column: 2 / 3;
     color: var(--color-text-muted);
   }
