@@ -1,0 +1,71 @@
+{
+  "programId": "dutch-ministry-of-education-culture-and-science-nuffic",
+  "seedId": "netherlands-nl-scholarship",
+  "researchedAt": "2026-12-01T09:00:34.141Z",
+  "notes": "The NL Scholarship is a government-funded partial scholarship for non-EEA students (including Pakistanis) pursuing bachelor's or master's degrees at participating Dutch institutions. It provides €5,000 in the first year. Application is handled directly by the participating institutions, and deadlines vary by institution.",
+  "sources": [
+    {
+      "url": "https://www.studyinnl.org/finances/nl-scholarship",
+      "title": null,
+      "parentUrl": null,
+      "class": "official-provider"
+    }
+  ],
+  "support": [
+    {
+      "field": "eligibility.nationalities",
+      "value": "PK",
+      "sourceUrl": "https://www.studyinnl.org/finances/nl-scholarship",
+      "quote": "Your nationality is non-EEA."
+    },
+    {
+      "field": "funding.otherBenefits",
+      "value": "€ 5,000 in the first year",
+      "sourceUrl": "https://www.studyinnl.org/finances/nl-scholarship",
+      "quote": "The scholarship amounts to € 5,000. You will receive this in the first year of your studies."
+    },
+    {
+      "field": "cycles[0].label",
+      "value": "2027-2028",
+      "sourceUrl": "https://www.studyinnl.org/finances/nl-scholarship",
+      "quote": "The application period for the 2027-2028 academic year is currently open."
+    }
+  ],
+  "sectionSources": {
+    "cycles": [
+      "https://www.studyinnl.org/finances/nl-scholarship"
+    ]
+  },
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "eligibility.nationalities",
+        "problem": "The draft lists 'PK' (Pakistan) as a specific nationality, but the source only states 'non-EEA'. While Pakistan is non-EEA, the draft implies a specific nationality requirement rather than a regional status."
+      }
+    ],
+    "fixes": {
+      "eligibility.nationalities": null
+    },
+    "passedFields": [
+      "fundedLevels",
+      "applicantStages",
+      "eligibility.other",
+      "funding.type",
+      "funding.currency",
+      "funding.otherBenefits",
+      "cycles[0].label",
+      "eligibility.nationalities"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:1",
+    "warning": "same-provider-key"
+  },
+  "usage": {
+    "turns": 2,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 3603,
+    "outputTokens": 1593
+  }
+}
