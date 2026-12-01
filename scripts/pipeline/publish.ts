@@ -463,10 +463,18 @@ export function publishDraft(input: PublishDraftInput): Program {
   const sourceUrls = draft.sources.map((source) => source.url)
   const passed = new Set(input.passedFields)
 
+  // Only the fields the verifier passed may replace published values. A
+  // flagged field keeps the existing value (or stays empty), never the draft.
+  // Exception: an unverified listing has no verified facts by definition, so it
+  // keeps what the research reported (under the unverified badge) rather than
+  // publishing an empty card. A missing value still reads "Not listed".
+  const keep = (field: string): boolean =>
+    input.verification === "unverified" || passed.has(field)
+
   const cycles: Cycle[] = draft.cycles.map((cycle, index) => {
     const keepDate = (field: "opens" | "deadline" | "resultsDate" | "studyStart") =>
-      passed.has(`cycles[${index}].dates.${field}`) ? normalizeDate(cycle.dates[field]) : null
-    const keepApply = passed.has(`cycles[${index}].apply.url`)
+      keep(`cycles[${index}].dates.${field}`) ? normalizeDate(cycle.dates[field]) : null
+    const keepApply = keep(`cycles[${index}].apply.url`)
     const dates = {
       opens: keepDate("opens"),
       deadline: keepDate("deadline"),
@@ -541,7 +549,9 @@ export function publishDraft(input: PublishDraftInput): Program {
 
   // Only the fields the verifier passed may replace published values. A
   // flagged field keeps the existing value (or stays empty), never the draft.
-  const keep = (field: string): boolean => passed.has(field)
+  // Exception: an unverified listing has no verified facts by definition, so it
+  // keeps what the research reported (under the unverified badge) rather than
+  // publishing an empty card. A missing value still reads "Not listed".
   const levelList = (field: "fundedLevels" | "applicantStages"): StudyLevel[] =>
     keep(field) ? normalizeLevels(draft[field]) : base[field]
 

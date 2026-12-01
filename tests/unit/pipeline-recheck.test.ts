@@ -50,6 +50,8 @@ function program(overrides: Partial<Program> = {}): Program {
       },
     ],
     sources: [{ url: URL, title: null, lastVerified: '2026-11-29' }],
+    verification: 'verified',
+    grades: [],
     firstSeen: '2026-11-01T00:00:00.000Z',
     lastUpdated: '2026-11-29T00:00:00.000Z',
     ...overrides,

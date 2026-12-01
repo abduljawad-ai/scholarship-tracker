@@ -78,6 +78,8 @@ function baseProgram(): Program {
       },
     ],
     sources: [{ url: PAGE_URL, title: null, lastVerified: '2026-11-20' }],
+    verification: 'verified',
+    grades: [],
     firstSeen: '2026-11-18T00:00:00.000Z',
     lastUpdated: '2026-11-20T00:00:00.000Z',
   }
@@ -606,4 +608,55 @@ test('publishDraft normalises a verifier fix instead of failing the schema', () 
   expect(program.cycles[0]!.dates.deadline).toBe('2027-01-15')
   expect(program.eligibility.experienceYears).toBe(5)
   expect(parseProgram(program).programId).toBe('test-scholarship')
+})
+
+test('an unverified publish keeps reported dates and apply url despite no passed fields', () => {
+  const config = loadConfig({ GEMINI_API_KEY: 'g' }, '/srv/app')
+  const seed: ResearchSeed = {
+    seedId: 'local',
+    programId: null,
+    title: 'Local School Award',
+    provider: 'Small Private School',
+    country: 'Pakistan',
+    officialUrl: 'https://example.org/',
+    officialHosts: ['example.org'],
+  }
+  const draft: ProgramDraft = {
+    title: 'Local School Award',
+    provider: 'Small Private School',
+    providerType: 'org',
+    country: 'Pakistan',
+    fundedLevels: ['bachelor'],
+    applicantStages: ['intermediate'],
+    fields: ['All subjects'],
+    eligibility: baseProgram().eligibility,
+    funding: { ...baseProgram().funding, type: 'partial' },
+    guide: baseProgram().guide,
+    cycles: [
+      {
+        label: '2027 intake',
+        status: 'upcoming',
+        dates: { opens: null, deadline: '2027-03-31', resultsDate: null, studyStart: null },
+        apply: { url: 'https://example.org/apply', portalName: null, fee: null },
+      },
+    ],
+    sources: [{ url: 'https://example.org/', title: null, lastVerified: '2026-12-01' }],
+  }
+
+  const program = publishDraft({
+    seed,
+    draft,
+    passedFields: [],
+    sources: [{ url: 'https://example.org/', title: null, parentUrl: null, class: 'official-provider' }],
+    existing: null,
+    config,
+    today: '2026-12-01',
+    now: new Date('2026-12-01T00:00:00Z'),
+    verification: 'unverified',
+  })
+
+  expect(program.verification).toBe('unverified')
+  expect(program.cycles[0]!.dates.deadline).toBe('2027-03-31')
+  expect(program.cycles[0]!.apply.url).toBe('https://example.org/apply')
+  expect(program.funding.type).toBe('partial')
 })
