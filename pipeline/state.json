@@ -244,10 +244,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 326
+        "2026-12-01": 332
       },
       "tokensByDay": {
-        "2026-12-01": 584258
+        "2026-12-01": 594566
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -307,10 +307,10 @@
         },
         "gemini:1": {
           "callsByDay": {
-            "2026-12-01": 71
+            "2026-12-01": 75
           },
           "tokensByDay": {
-            "2026-12-01": 131053
+            "2026-12-01": 138595
           },
           "cooldownUntil": "2026-12-01T07:59:59.421Z",
           "lastError": "lease failed",
@@ -320,10 +320,10 @@
         },
         "gemini:8": {
           "callsByDay": {
-            "2026-12-01": 195
+            "2026-12-01": 197
           },
           "tokensByDay": {
-            "2026-12-01": 345786
+            "2026-12-01": 348552
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -7232,10 +7232,10 @@
       "updatedAt": "2026-12-01T09:00:34.141Z"
     },
     "lahore-university-of-management-sciences-lums": {
-      "seedId": "lums-financial-aid-program",
+      "seedId": "lums-national-outreach-programme",
       "programId": "lahore-university-of-management-sciences-lums",
       "status": "published",
-      "verification": "partial",
+      "verification": "passed",
       "passedFields": [
         "fundedLevels",
         "applicantStages",
@@ -7243,29 +7243,28 @@
         "eligibility.nationalities",
         "eligibility.other",
         "funding.type",
-        "cycles[0].label",
         "funding.otherBenefits",
-        "guide.documents",
-        "guide.tips"
+        "cycles[0].dates.opens",
+        "cycles[0].dates.deadline",
+        "cycles[0].dates.resultsDate",
+        "cycles[0].label"
       ],
       "attempts": 1,
-      "notes": "LUMS offers need-based financial aid for undergraduate and graduate students. The application is integrated into the main admission portal. Financial aid is awarded for one academic year and requires annual reapplication. Specific deadlines are not listed on the FAQ page, but the portal is accessible after submitting the admission application and fee.",
+      "notes": "The LUMS National Outreach Programme (NOP) is a fully-funded scholarship for Pakistani students to pursue undergraduate studies at LUMS. The program includes academic preparation (Summer Coaching Session) and financial assistance. The 2027 cycle dates are clearly defined on the official website.",
       "sources": [
-        "https://lums.edu.pk/financial-aid",
-        "https://financial-aid.lums.edu.pk/financial-aid-faqs"
+        "https://nop.lums.edu.pk/"
       ],
       "sourceHashes": {
-        "https://lums.edu.pk/financial-aid": "ca4c835cf95504624981400796dc1ba2018e255bd35789b5447ae166e0db0734",
-        "https://financial-aid.lums.edu.pk/financial-aid-faqs": "9571b1189b4fc8587f617ee7d3b210c049946f94bdc033e805a8c3392ca22e4e"
+        "https://nop.lums.edu.pk/": "0437a65ebcda5cedcf22605c7c3725e5021365aa982597dda07001d941d93b0b"
       },
-      "lastResearchedAt": "2026-12-01T07:35:37.946Z",
-      "turns": 4,
-      "fetches": 2,
-      "searches": 1,
-      "inputTokens": 8030,
-      "outputTokens": 1617,
+      "lastResearchedAt": "2026-12-01T09:00:34.141Z",
+      "turns": 2,
+      "fetches": 1,
+      "searches": 0,
+      "inputTokens": 4118,
+      "outputTokens": 1496,
       "lastError": null,
-      "updatedAt": "2026-12-01T07:35:37.946Z"
+      "updatedAt": "2026-12-01T09:00:34.141Z"
     },
     "nust-need-based-financial-aid": {
       "seedId": "nust-need-based-financial-aid",
