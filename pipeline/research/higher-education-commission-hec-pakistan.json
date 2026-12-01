@@ -1,27 +1,39 @@
 {
   "programId": "higher-education-commission-hec-pakistan",
-  "seedId": "hec-learning-opportunities-abroad",
+  "seedId": "hec-post-doctoral-fellowship-programme",
   "researchedAt": "2026-12-01T09:36:19.559Z",
-  "notes": "HEC's official page for Learning Opportunities Abroad (LOA) lists various foreign-funded scholarships but does not provide a 'free tracker' tool. Several third-party websites (e.g., PakEdguide, SkolarHub) offer scholarship trackers for Pakistani students, but these are not official HEC tools. I have identified that the HEC LOA portal is the primary hub for applications, but it does not contain a tracker feature.",
+  "notes": "The HEC Post Doctoral Fellowship Program Phase-III is for PhD holders to conduct research at top 200 QS-ranked universities. Applications are submitted via pdfp.hec.gov.pk. No specific deadline is currently listed on the official pages. The program requires a Rs. 2000 application fee.",
   "sources": [
     {
-      "url": "https://www.hec.gov.pk/english/scholarshipsgrants/lao/Pages/default.aspx",
+      "url": "https://www.hec.gov.pk/english/scholarshipsgrants/postdoc/Pages/default.aspx",
       "title": null,
       "parentUrl": null,
+      "class": "gov"
+    },
+    {
+      "url": "https://www.hec.gov.pk/english/scholarshipsgrants/postdoc/Pages/How-to-Apply.aspx",
+      "title": null,
+      "parentUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/postdoc/Pages/default.aspx",
       "class": "gov"
     }
   ],
   "support": [
     {
       "field": "cycles[0].apply.url",
-      "value": "https://www.hec.gov.pk/english/scholarshipsgrants/lao/Pages/default.aspx",
-      "sourceUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/lao/Pages/default.aspx",
-      "quote": "Under Learning Opportunities Abroad, Higher Education Commission Pakistan is offering foreign funded scholarships to potential Pakistani/AJK nationals received through diplomatic channel."
+      "value": "https://pdfp.hec.gov.pk",
+      "sourceUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/postdoc/Pages/How-to-Apply.aspx",
+      "quote": "Submission must be made to the HEC online portal (pdfp.hec.gov.pk​)."
+    },
+    {
+      "field": "cycles[0].apply.fee",
+      "value": "2000 PKR",
+      "sourceUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/postdoc/Pages/How-to-Apply.aspx",
+      "quote": "Applicants have to deposit/online transfer Rs.2000/- (non-refundable), as an application processing fee"
     }
   ],
   "sectionSources": {
     "cycles": [
-      "https://www.hec.gov.pk/english/scholarshipsgrants/lao/Pages/default.aspx"
+      "https://www.hec.gov.pk/english/scholarshipsgrants/postdoc/Pages/How-to-Apply.aspx"
     ]
   },
   "verifier": {
@@ -29,39 +41,32 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'master' as an applicant stage for PhD programs, but the source does not specify applicant stages, and the draft incorrectly includes funded levels as applicant stages."
-      },
-      {
-        "field": "cycles[0].status",
-        "problem": "The status is set to 'open', but the page does not provide a specific deadline or open date for the 2027-28 cycle, making the status unverifiable."
+        "problem": "The draft lists 'phd' as the applicant stage, but the program is for post-doctoral research, meaning applicants must already hold a PhD degree."
       }
     ],
     "fixes": {
       "applicantStages": [
-        "intermediate",
-        "bachelor",
-        "master"
-      ],
-      "cycles[0].status": null
+        "phd-holder"
+      ]
     },
     "passedFields": [
       "fundedLevels",
+      "fields",
+      "eligibility.minDegree",
       "eligibility.nationalities",
       "eligibility.other",
-      "funding.type",
       "cycles[0].apply.url",
-      "cycles[0].label",
-      "applicantStages"
+      "cycles[0].label"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:2",
     "warning": "same-provider-key"
   },
   "usage": {
-    "turns": 5,
-    "fetches": 1,
+    "turns": 10,
+    "fetches": 6,
     "searches": 3,
-    "inputTokens": 9661,
-    "outputTokens": 3036
+    "inputTokens": 22938,
+    "outputTokens": 3863
   }
 }
