@@ -1,73 +1,59 @@
 {
   "programId": "european-education-and-culture-executive-agency-eacea",
   "seedId": "erasmus-mundus-catalogue",
-  "researchedAt": "2026-12-01T10:45:11.635Z",
-  "notes": "The Erasmus Mundus Joint Masters (EMJM) is a fully-funded scholarship scheme for international students, including Pakistanis. I have analyzed the 'InterMaths' programme as a representative example. It provides tuition waivers, insurance, and contributions to travel/installation costs. The 2025 application deadline was March 5, 2025.",
+  "researchedAt": "2026-12-01T17:27:35.781Z",
+  "notes": "The Erasmus Mundus Joint Masters (EMJM) is a fully funded program for international students, including those from Pakistan. It covers tuition, travel, and living costs. Applications are handled by individual consortia, typically between October and January for the following academic year. The official catalogue is the primary source for program selection.",
   "sources": [
     {
       "url": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
       "title": null,
       "parentUrl": null,
       "class": "official-provider"
-    },
-    {
-      "url": "https://www.intermaths.eu/home/news/applications-open-erasmus-mundus-emjm-intermaths-2025",
-      "title": null,
-      "parentUrl": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
-      "class": "unknown"
     }
   ],
-  "support": [
-    {
-      "field": "cycles[0].dates.deadline",
-      "value": "2025-03-05",
-      "sourceUrl": "https://www.intermaths.eu/home/news/applications-open-erasmus-mundus-emjm-intermaths-2025",
-      "quote": "The deadline is 5 March 2025 at 1 PM (Italy Time) for applicants who wish to be considered for Consortium scholarships and other funding opportunities."
-    },
-    {
-      "field": "funding.type",
-      "value": "fully-funded",
-      "sourceUrl": "https://www.intermaths.eu/home/news/applications-open-erasmus-mundus-emjm-intermaths-2025",
-      "quote": "The InterMaths Consortium scholarship may grant students a partial waiver of the participation costs, which include tuition fees, full insurance coverage and any other mandatory costs related to the student's participation in the study programme at any of our partner universities."
-    }
-  ],
+  "support": [],
   "sectionSources": {
     "cycles": [
-      "https://www.intermaths.eu/home/news/applications-open-erasmus-mundus-emjm-intermaths-2025"
+      "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en"
     ]
   },
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "funding.type",
-        "problem": "The source states the scholarship may grant a 'partial waiver' of costs, which contradicts the 'fully-funded' classification."
+        "field": "applicantStages",
+        "problem": "The draft lists 'bachelor' as the applicant stage, but the source states 'Master's level students from all over the world can apply', implying the applicant must already be at the master's level or hold a bachelor's degree to apply for a master's program. Given the context of EMJM, the applicant stage is typically a bachelor's degree holder."
+      },
+      {
+        "field": "sources[0].lastVerified",
+        "problem": "The date 2026-12-01 is in the future and cannot be a valid verification date."
       }
     ],
     "fixes": {
-      "funding.type": "partially-funded"
+      "applicantStages": [
+        "bachelor"
+      ],
+      "sources[0].lastVerified": null
     },
     "passedFields": [
       "fundedLevels",
-      "applicantStages",
       "fields",
-      "eligibility.minDegree",
       "eligibility.nationalities",
       "eligibility.other",
+      "funding.type",
       "funding.otherBenefits",
-      "cycles[0].dates.deadline",
       "cycles[0].label",
-      "funding.type"
+      "applicantStages"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:1",
     "warning": "same-provider-key"
   },
   "usage": {
-    "turns": 3,
+    "turns": 2,
     "fetches": 1,
-    "searches": 1,
-    "inputTokens": 7102,
-    "outputTokens": 1275
+    "searches": 0,
+    "inputTokens": 5243,
+    "outputTokens": 1315
   }
 }
