@@ -244,10 +244,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 405
+        "2026-12-01": 407
       },
       "tokensByDay": {
-        "2026-12-01": 708781
+        "2026-12-01": 716024
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -295,10 +295,10 @@
         "gemini:2": {
           "callsByDay": {
             "2026-11-29": 1,
-            "2026-12-01": 97
+            "2026-12-01": 99
           },
           "tokensByDay": {
-            "2026-12-01": 160612
+            "2026-12-01": 167855
           },
           "cooldownUntil": "2026-12-01T07:59:59.620Z",
           "lastError": "lease failed",
@@ -8263,30 +8263,6 @@
       "lastError": null,
       "updatedAt": "2026-12-01T09:00:34.141Z"
     },
-    "stipendium-hungaricum-programme": {
-      "seedId": "stipendium-hungaricum-programme",
-      "programId": null,
-      "status": "researching",
-      "verification": null,
-      "passedFields": [],
-      "attempts": 2,
-      "notes": "The main apply page (https://stipendiumhungaricum.hu/apply/) provides an application timeline for the 2026 cycle, showing the first submission date (2026-01-15) as the deadline for submitting applications to the Tempus Public Foundation and the sending partner. It also contains an \"APPLY\" button that directs users to the online registration interface, but the exact URL of that interface is not visible on the page. A news article on the apply subdomain (apply.stipendiumhungaricum.hu) likely contains the direct registration link.",
-      "sources": [
-        "https://stipendiumhungaricum.hu/apply/"
-      ],
-      "sourceHashes": {
-        "https://stipendiumhungaricum.hu/apply/": "94be15d84ea9166c7b5e57024ff26ac41fb8222388b983d04f53ff088be6c9b2",
-        "https://apply.stipendiumhungaricum.hu/news/new/135-stipendium-hungaricum-application-system-open": "980de2a0e056a5894e78ad1cfc6686da030baedc1a9e3bf743d2ad571a0dd2e1"
-      },
-      "lastResearchedAt": null,
-      "turns": 3,
-      "fetches": 2,
-      "searches": 1,
-      "inputTokens": 8254,
-      "outputTokens": 1500,
-      "lastError": null,
-      "updatedAt": "2026-12-01T09:00:34.141Z"
-    },
     "france-excellence-eiffel-scholarship": {
       "seedId": "france-excellence-eiffel-scholarship",
       "programId": null,
@@ -8355,10 +8331,10 @@
     "rhodes-scholarship-for-pakistan": {
       "seedId": "rhodes-scholarship-for-pakistan",
       "programId": null,
-      "status": "paused",
+      "status": "researching",
       "verification": null,
       "passedFields": [],
-      "attempts": 1,
+      "attempts": 2,
       "notes": null,
       "sources": [
         "https://www.rhodeshouse.ox.ac.uk/scholarships/applications/pakistan/"
@@ -8370,8 +8346,8 @@
       "searches": 0,
       "inputTokens": 0,
       "outputTokens": 0,
-      "lastError": "no-capacity",
-      "updatedAt": "2026-12-01T07:35:37.946Z"
+      "lastError": null,
+      "updatedAt": "2026-12-01T09:00:34.141Z"
     },
     "knight-hennessy-scholars-stanford": {
       "seedId": "knight-hennessy-scholars-stanford",
@@ -9252,6 +9228,45 @@
       "searches": 0,
       "inputTokens": 14382,
       "outputTokens": 4290,
+      "lastError": null,
+      "updatedAt": "2026-12-01T09:00:34.141Z"
+    },
+    "tempus-public-foundation-ministry-of-foreign-affairs-and-tra": {
+      "seedId": "stipendium-hungaricum-programme",
+      "programId": "tempus-public-foundation-ministry-of-foreign-affairs-and-tra",
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fundedLevels",
+        "applicantStages",
+        "fields",
+        "eligibility.nationalities",
+        "eligibility.other",
+        "funding.type",
+        "funding.otherBenefits",
+        "cycles[0].label",
+        "cycles[0].dates.deadline",
+        "cycles[0].status",
+        "sources[0].lastVerified",
+        "sources[1].lastVerified"
+      ],
+      "attempts": 2,
+      "notes": "Confirmed the Stipendium Hungaricum scholarship for 2026/2027 cycle. The official application deadline is 2026-01-15. The programme is fully funded and open to Pakistani students.",
+      "sources": [
+        "https://stipendiumhungaricum.hu/apply/",
+        "https://apply.stipendiumhungaricum.hu"
+      ],
+      "sourceHashes": {
+        "https://stipendiumhungaricum.hu/apply/": "94be15d84ea9166c7b5e57024ff26ac41fb8222388b983d04f53ff088be6c9b2",
+        "https://apply.stipendiumhungaricum.hu/news/new/135-stipendium-hungaricum-application-system-open": "980de2a0e056a5894e78ad1cfc6686da030baedc1a9e3bf743d2ad571a0dd2e1",
+        "https://apply.stipendiumhungaricum.hu": "0faa0dfaf5a9bd83dfa59de74ae97308334cee452ba5828d6770a8c8bc4ba557"
+      },
+      "lastResearchedAt": "2026-12-01T09:00:34.141Z",
+      "turns": 7,
+      "fetches": 3,
+      "searches": 2,
+      "inputTokens": 20899,
+      "outputTokens": 3976,
       "lastError": null,
       "updatedAt": "2026-12-01T09:00:34.141Z"
     }
