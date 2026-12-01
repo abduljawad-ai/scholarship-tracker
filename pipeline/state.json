@@ -244,10 +244,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 968
+        "2026-12-01": 969
       },
       "tokensByDay": {
-        "2026-12-01": 1839049
+        "2026-12-01": 1841265
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -307,10 +307,10 @@
         },
         "gemini:1": {
           "callsByDay": {
-            "2026-12-01": 321
+            "2026-12-01": 322
           },
           "tokensByDay": {
-            "2026-12-01": 611584
+            "2026-12-01": 613800
           },
           "cooldownUntil": "2026-12-01T07:59:59.421Z",
           "lastError": "lease failed",
@@ -15072,36 +15072,35 @@
       "updatedAt": "2026-12-01T10:45:11.635Z"
     },
     "united-states-educational-foundation-in-pakistan-usefp-us-de": {
-      "seedId": "usefp-tea-program",
+      "seedId": "usefp-flta-program",
       "programId": "united-states-educational-foundation-in-pakistan-usefp-us-de",
       "status": "published",
       "verification": "partial",
       "passedFields": [
         "fields",
         "eligibility.minDegree",
-        "eligibility.englishTest",
-        "eligibility.experienceYears",
         "eligibility.nationalities",
         "eligibility.other",
         "funding.type",
         "funding.otherBenefits",
+        "cycles[0].dates.deadline",
         "cycles[0].label",
-        "cycles[0].dates.deadline"
+        "applicantStages"
       ],
-      "attempts": 1,
-      "notes": "The Fulbright Teaching Excellence and Achievement (TEA) Program is a professional development program for government school teachers in Pakistan. It is not a degree-granting scholarship for students. The program is currently closed, with a deadline of February 26, 2026.",
+      "attempts": 2,
+      "notes": "The Fulbright Foreign Language Teaching Assistant (FLTA) program is a non-degree, 9-10 month program for early-career English teachers in Pakistan. It is fully funded by the U.S. Department of State and administered by USEFP. The program covers tuition, airfare, textbooks, a living stipend, and health insurance. The current cycle is closed with a deadline of May 13, 2026.",
       "sources": [
-        "https://www.usefp.org/scholarships/tea.cfm"
+        "https://www.usefp.org/scholarships/flta.cfm"
       ],
       "sourceHashes": {
-        "https://www.usefp.org/scholarships/tea.cfm": "e34b6c46efb8395e2ed86410c9bf753ba98dcd34ab4e0065204d156b28a0684f"
+        "https://www.usefp.org/scholarships/flta.cfm": "3195d98043a6826a57f23c0275116ab785fce015ff21dba651ea519a5946fd03"
       },
       "lastResearchedAt": "2026-12-01T10:45:11.635Z",
       "turns": 2,
       "fetches": 1,
       "searches": 0,
-      "inputTokens": 4443,
-      "outputTokens": 1289,
+      "inputTokens": 4284,
+      "outputTokens": 1492,
       "lastError": null,
       "updatedAt": "2026-12-01T10:45:11.635Z"
     },
@@ -15779,7 +15778,7 @@
     "european-education-and-culture-executive-agency-eacea": {
       "seedId": "erasmus-mundus-catalogue",
       "programId": "european-education-and-culture-executive-agency-eacea",
-      "status": "paused",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -15791,7 +15790,7 @@
         "cycles[0].label",
         "funding.type"
       ],
-      "attempts": 4,
+      "attempts": 5,
       "notes": "The Erasmus Mundus Catalogue page lists many joint master programmes but provides no specific scholarship details, deadlines, or application links for Pakistani students. Need to find a particular EMJM programme that offers a scholarship to Pakistani applicants and obtain its application deadline and apply URL from official sources.",
       "sources": [
         "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en"
@@ -15805,8 +15804,8 @@
       "searches": 3,
       "inputTokens": 23452,
       "outputTokens": 3352,
-      "lastError": "no-capacity",
-      "updatedAt": "2026-12-01T10:31:41.547Z"
+      "lastError": null,
+      "updatedAt": "2026-12-01T10:45:11.635Z"
     },
     "swedish-institute-si-government-of-sweden": {
       "seedId": "swedish-institute-scholarships-global-professionals",
@@ -16489,29 +16488,6 @@
       "outputTokens": 6071,
       "lastError": null,
       "updatedAt": "2026-12-01T10:31:41.547Z"
-    },
-    "usefp-flta-program": {
-      "seedId": "usefp-flta-program",
-      "programId": null,
-      "status": "verifying",
-      "verification": null,
-      "passedFields": [],
-      "attempts": 2,
-      "notes": "The Fulbright Foreign Language Teaching Assistant (FLTA) program is a non-degree, 9-10 month program for early-career English teachers in Pakistan. It is fully funded by the U.S. Department of State and administered by USEFP. The program covers tuition, airfare, textbooks, a living stipend, and health insurance. The current cycle is closed with a deadline of May 13, 2026.",
-      "sources": [
-        "https://www.usefp.org/scholarships/flta.cfm"
-      ],
-      "sourceHashes": {
-        "https://www.usefp.org/scholarships/flta.cfm": "3195d98043a6826a57f23c0275116ab785fce015ff21dba651ea519a5946fd03"
-      },
-      "lastResearchedAt": null,
-      "turns": 2,
-      "fetches": 1,
-      "searches": 0,
-      "inputTokens": 4284,
-      "outputTokens": 1492,
-      "lastError": null,
-      "updatedAt": "2026-12-01T10:45:11.635Z"
     },
     "commonwealth-phd-scholarships-uk": {
       "seedId": "commonwealth-phd-scholarships-uk",

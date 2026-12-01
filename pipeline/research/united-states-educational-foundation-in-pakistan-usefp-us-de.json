@@ -1,54 +1,62 @@
 {
   "programId": "united-states-educational-foundation-in-pakistan-usefp-us-de",
-  "seedId": "usefp-tea-program",
+  "seedId": "usefp-flta-program",
   "researchedAt": "2026-12-01T10:45:11.635Z",
-  "notes": "The Fulbright Teaching Excellence and Achievement (TEA) Program is a professional development program for government school teachers in Pakistan. It is not a degree-granting scholarship for students. The program is currently closed, with a deadline of February 26, 2026.",
+  "notes": "The Fulbright Foreign Language Teaching Assistant (FLTA) program is a non-degree, 9-10 month program for early-career English teachers in Pakistan. It is fully funded by the U.S. Department of State and administered by USEFP. The program covers tuition, airfare, textbooks, a living stipend, and health insurance. The current cycle is closed with a deadline of May 13, 2026.",
   "sources": [
     {
-      "url": "https://www.usefp.org/scholarships/tea.cfm",
+      "url": "https://www.usefp.org/scholarships/flta.cfm",
       "title": null,
       "parentUrl": null,
       "class": "official-provider"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "cycles[0].dates.deadline",
+      "value": "2026-05-13",
+      "sourceUrl": "https://www.usefp.org/scholarships/flta.cfm",
+      "quote": "Deadline\nMay 13, 2026"
+    }
+  ],
   "sectionSources": {
     "cycles": [
-      "https://www.usefp.org/scholarships/tea.cfm"
+      "https://www.usefp.org/scholarships/flta.cfm"
     ]
   },
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].dates.deadline",
-        "problem": "The draft lists the deadline as null, but the source explicitly states February 26, 2026."
+        "field": "applicantStages",
+        "problem": "The draft lists 'bachelor' as the applicant stage, but the program requires 16 years of formal education, which implies the applicant must already hold a bachelor's degree."
       }
     ],
     "fixes": {
-      "cycles[0].dates.deadline": "2026-02-26"
+      "applicantStages": [
+        "master"
+      ]
     },
     "passedFields": [
       "fields",
       "eligibility.minDegree",
-      "eligibility.englishTest",
-      "eligibility.experienceYears",
       "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
       "funding.otherBenefits",
+      "cycles[0].dates.deadline",
       "cycles[0].label",
-      "cycles[0].dates.deadline"
+      "applicantStages"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:1",
     "warning": "same-provider-key"
   },
   "usage": {
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 4443,
-    "outputTokens": 1289
+    "inputTokens": 4284,
+    "outputTokens": 1492
   }
 }
