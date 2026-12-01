@@ -258,10 +258,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 173
+        "2026-12-01": 174
       },
       "tokensByDay": {
-        "2026-12-01": 278741
+        "2026-12-01": 280819
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -309,10 +309,10 @@
         "gemini:2": {
           "callsByDay": {
             "2026-11-29": 1,
-            "2026-12-01": 51
+            "2026-12-01": 52
           },
           "tokensByDay": {
-            "2026-12-01": 75268
+            "2026-12-01": 77346
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -17671,9 +17671,20 @@
     "usefp-tea-program": {
       "seedId": "usefp-tea-program",
       "programId": "usefp-tea-program",
-      "status": "verifying",
-      "verification": null,
-      "passedFields": [],
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fields",
+        "eligibility.minDegree",
+        "eligibility.englishTest",
+        "eligibility.experienceYears",
+        "eligibility.nationalities",
+        "eligibility.other",
+        "funding.type",
+        "funding.otherBenefits",
+        "cycles[0].label",
+        "cycles[0].dates.deadline"
+      ],
       "attempts": 1,
       "notes": "The Fulbright Teaching Excellence and Achievement (TEA) Program is a professional development program for government school teachers in Pakistan. It is not a degree-granting scholarship for students. The program is currently closed, with a deadline of February 26, 2026.",
       "sources": [
@@ -17682,12 +17693,31 @@
       "sourceHashes": {
         "https://www.usefp.org/scholarships/tea.cfm": "e34b6c46efb8395e2ed86410c9bf753ba98dcd34ab4e0065204d156b28a0684f"
       },
-      "lastResearchedAt": null,
+      "lastResearchedAt": "2026-12-01T17:27:35.781Z",
       "turns": 2,
       "fetches": 1,
       "searches": 0,
       "inputTokens": 4443,
       "outputTokens": 1289,
+      "lastError": null,
+      "updatedAt": "2026-12-01T17:27:35.781Z"
+    },
+    "commonwealth-masters-scholarships-uk": {
+      "seedId": "commonwealth-masters-scholarships-uk",
+      "programId": "commonwealth-masters-scholarships-uk",
+      "status": "researching",
+      "verification": null,
+      "passedFields": [],
+      "attempts": 1,
+      "notes": null,
+      "sources": [],
+      "sourceHashes": {},
+      "lastResearchedAt": null,
+      "turns": 0,
+      "fetches": 0,
+      "searches": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
       "lastError": null,
       "updatedAt": "2026-12-01T17:27:35.781Z"
     }
