@@ -236,10 +236,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 117
+        "2026-12-01": 120
       },
       "tokensByDay": {
-        "2026-12-01": 213209
+        "2026-12-01": 218070
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -312,10 +312,10 @@
         },
         "gemini:8": {
           "callsByDay": {
-            "2026-12-01": 91
+            "2026-12-01": 94
           },
           "tokensByDay": {
-            "2026-12-01": 166778
+            "2026-12-01": 171639
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -5439,6 +5439,37 @@
       "searches": 0,
       "inputTokens": 2662,
       "outputTokens": 1140,
+      "lastError": null,
+      "updatedAt": "2026-12-01T07:35:37.946Z"
+    },
+    "higher-education-commission-hec-pakistan-pm-youth-programme": {
+      "seedId": "hec-pmnls-laptop-scheme",
+      "programId": "higher-education-commission-hec-pakistan-pm-youth-programme",
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fundedLevels",
+        "applicantStages",
+        "eligibility.nationalities",
+        "funding.type",
+        "funding.otherBenefits",
+        "cycles[0].label",
+        "eligibility.other"
+      ],
+      "attempts": 1,
+      "notes": "The Prime Minister's National Laptop Scheme (PMNLS) is a government initiative for students in Pakistan. The official HEC page confirms the scheme exists but does not currently provide an active application window or deadline, indicating it is closed.",
+      "sources": [
+        "https://www.hec.gov.pk/english/services/students/pmnls/Pages/default.aspx"
+      ],
+      "sourceHashes": {
+        "https://www.hec.gov.pk/english/services/students/pmnls/Pages/default.aspx": "a0a34c3d0539aaecc3a78563a8f749061c02e35b331a69f89a92527c323c2876"
+      },
+      "lastResearchedAt": "2026-12-01T07:35:37.946Z",
+      "turns": 2,
+      "fetches": 1,
+      "searches": 0,
+      "inputTokens": 2652,
+      "outputTokens": 1213,
       "lastError": null,
       "updatedAt": "2026-12-01T07:35:37.946Z"
     }
