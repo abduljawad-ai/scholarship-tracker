@@ -244,10 +244,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 845
+        "2026-12-01": 848
       },
       "tokensByDay": {
-        "2026-12-01": 1571824
+        "2026-12-01": 1577852
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -295,10 +295,10 @@
         "gemini:2": {
           "callsByDay": {
             "2026-11-29": 1,
-            "2026-12-01": 282
+            "2026-12-01": 284
           },
           "tokensByDay": {
-            "2026-12-01": 542623
+            "2026-12-01": 546341
           },
           "cooldownUntil": "2026-12-01T07:59:59.620Z",
           "lastError": "lease failed",
@@ -320,10 +320,10 @@
         },
         "gemini:8": {
           "callsByDay": {
-            "2026-12-01": 282
+            "2026-12-01": 283
           },
           "tokensByDay": {
-            "2026-12-01": 501814
+            "2026-12-01": 504124
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -14266,36 +14266,33 @@
       "updatedAt": "2026-12-01T09:36:19.559Z"
     },
     "higher-education-commission-hec-pakistan": {
-      "seedId": "hec-interim-placement-fresh-phds",
+      "seedId": "hec-gwadar-undergraduate-scholarships",
       "programId": "higher-education-commission-hec-pakistan",
       "status": "published",
       "verification": "partial",
       "passedFields": [
+        "fundedLevels",
         "fields",
-        "eligibility.minDegree",
         "eligibility.nationalities",
         "eligibility.other",
+        "cycles[0].label",
         "funding.type",
-        "funding.monthlyStipend",
-        "funding.currency",
-        "funding.otherBenefits",
-        "cycles[0].dates.deadline",
-        "cycles[0].label"
+        "cycles[0].apply.url"
       ],
-      "attempts": 1,
-      "notes": "The HEC IPFP is a post-doctoral placement program for fresh PhD graduates in Pakistan, providing a 12-month fellowship with a monthly stipend of PKR 150,000. It is not a traditional student scholarship but a professional development and placement initiative. The program includes the National Faculty Development Program (NFDP) and placement at Higher Education Institutions.",
+      "attempts": 2,
+      "notes": "The HEC 'Award of scholarships to students from Gwadar' program is for undergraduate studies in public sector universities in Punjab, KPK, and Sindh. The page explicitly mentions sessions Fall-2022, Spring-2023, and Fall-2023, indicating the program is currently closed or expired for those cycles. No new cycle information is available.",
       "sources": [
-        "https://www.hec.gov.pk/english/scholarshipsgrants/IPFP/Pages/default.aspx"
+        "https://www.hec.gov.pk/english/scholarshipsgrants/GUSP/Pages/default.aspx"
       ],
       "sourceHashes": {
-        "https://www.hec.gov.pk/english/scholarshipsgrants/IPFP/Pages/default.aspx": "3c5440544c865828a640a5d510ae046af190cfce9d4b6d0bd1ea173b65a31322"
+        "https://www.hec.gov.pk/english/scholarshipsgrants/GUSP/Pages/default.aspx": "d7e3ee67ef9454d1ec7d6c6d4a067045421067beb342605c7d9c16b34707ec41"
       },
       "lastResearchedAt": "2026-12-01T10:45:11.635Z",
-      "turns": 2,
-      "fetches": 1,
+      "turns": 3,
+      "fetches": 2,
       "searches": 0,
-      "inputTokens": 3797,
-      "outputTokens": 1482,
+      "inputTokens": 4633,
+      "outputTokens": 1868,
       "lastError": null,
       "updatedAt": "2026-12-01T10:45:11.635Z"
     },
@@ -16250,36 +16247,13 @@
       "lastError": null,
       "updatedAt": "2026-12-01T10:31:41.547Z"
     },
-    "hec-gwadar-undergraduate-scholarships": {
-      "seedId": "hec-gwadar-undergraduate-scholarships",
+    "hec-learning-opportunities-abroad": {
+      "seedId": "hec-learning-opportunities-abroad",
       "programId": null,
       "status": "researching",
       "verification": null,
       "passedFields": [],
       "attempts": 2,
-      "notes": "The HEC page for the Global Undergraduate Scholarship Program (GUSP) has been accessed. It provides information on the program, but the current status is not explicitly stated as open or closed with a specific deadline for the current cycle.",
-      "sources": [
-        "https://www.hec.gov.pk/english/scholarshipsgrants/GUSP/Pages/default.aspx"
-      ],
-      "sourceHashes": {
-        "https://www.hec.gov.pk/english/scholarshipsgrants/GUSP/Pages/default.aspx": "d7e3ee67ef9454d1ec7d6c6d4a067045421067beb342605c7d9c16b34707ec41"
-      },
-      "lastResearchedAt": null,
-      "turns": 1,
-      "fetches": 1,
-      "searches": 0,
-      "inputTokens": 1420,
-      "outputTokens": 705,
-      "lastError": null,
-      "updatedAt": "2026-12-01T10:45:11.635Z"
-    },
-    "hec-learning-opportunities-abroad": {
-      "seedId": "hec-learning-opportunities-abroad",
-      "programId": null,
-      "status": "paused",
-      "verification": null,
-      "passedFields": [],
-      "attempts": 1,
       "notes": null,
       "sources": [
         "https://www.hec.gov.pk/english/scholarshipsgrants/lao/Pages/default.aspx"
@@ -16291,8 +16265,8 @@
       "searches": 0,
       "inputTokens": 0,
       "outputTokens": 0,
-      "lastError": "no-capacity",
-      "updatedAt": "2026-12-01T10:31:41.547Z"
+      "lastError": null,
+      "updatedAt": "2026-12-01T10:45:11.635Z"
     },
     "lums-financial-aid-program": {
       "seedId": "lums-financial-aid-program",
