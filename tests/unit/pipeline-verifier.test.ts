@@ -224,7 +224,7 @@ describe('verifyProgram', () => {
   test('reports no-verifier when nothing is ready', async () => {
     const result = await verifyProgram(deps(fakeRouter({ ok: true }, [])))
 
-    expect(result.warning).toBe('no-verifier')
+    expect(result.warning).toContain('no-verifier')
     expect(result.ok).toBe(false)
   })
 

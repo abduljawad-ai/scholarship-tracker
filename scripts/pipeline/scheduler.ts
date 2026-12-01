@@ -59,7 +59,9 @@ const DAY_MS = 24 * 60 * 60_000
 function groupFor(providerId: ProviderId, label: string, state: ReturnType<StateStore["get"]>): string {
   if (providerId === "groq") {
     const orgId = state.providers.groq?.keys?.[label]?.orgId
-    return orgId ? `groq:${orgId}` : "groq:default"
+    // A key with no known org still gets its own window: pooling several
+    // accounts must not make them share one account's TPM.
+    return orgId ? `groq:${orgId}` : `groq:${label}`
   }
   if (providerId === "gemini") {
     const project = state.providers.gemini?.keys?.[label]?.orgId
@@ -192,8 +194,17 @@ export class RateLimitScheduler {
           }
 
           const window = this.windowFor(key.group, at.getTime())
-          const dayTokens = state.providers[key.providerId]?.tokensByDay?.[day] ?? 0
-          const dayCalls = state.providers[key.providerId]?.callsByDay?.[day] ?? 0
+          // Daily limits are per key when the pool has several accounts; a
+          // single-key provider falls back to the provider totals for state
+          // written before per-key accounting existed.
+          const poolSize = this.keys.filter((entry) => entry.providerId === key.providerId).length
+          const keyUsage = state.providers[key.providerId]?.keys?.[key.label]
+          const dayTokens =
+            keyUsage?.tokensByDay?.[day] ??
+            (poolSize === 1 ? (state.providers[key.providerId]?.tokensByDay?.[day] ?? 0) : 0)
+          const dayCalls =
+            keyUsage?.callsByDay?.[day] ??
+            (poolSize === 1 ? (state.providers[key.providerId]?.callsByDay?.[day] ?? 0) : 0)
 
           const waits: number[] = []
           if (limits.rpm > 0 && window.requests >= limits.rpm) {

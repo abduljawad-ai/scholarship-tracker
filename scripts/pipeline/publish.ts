@@ -4,6 +4,7 @@
 import { mkdirSync, renameSync, writeFileSync } from "node:fs"
 import path from "node:path"
 import { deriveCycleStatus } from "../../src/lib/cycle-status"
+import type { FundingType, StudyLevel } from "../../src/lib/constants"
 import { parseProgram, type Cycle, type Program, type ProgramSource } from "../../src/lib/schema"
 import type { ExtractedCycle, Extraction, SourceConfig } from "./types"
 import type { PipelineConfig } from "./types"
@@ -248,6 +249,104 @@ export function createProgramFromExtraction(input: NewProgramInput): Program {
 
 import type { ProgramDraft, SourceNote } from "./agent/types"
 
+// Models use their own vocabulary for study levels and funding. Map the
+// common synonyms onto the published enums; an unknown value is dropped
+// rather than guessed, because a wrong level is worse than a missing one.
+const LEVEL_ALIASES: Record<string, StudyLevel> = {
+  matric: "matric",
+  matriculation: "matric",
+  "matriculation-level": "matric",
+  "class-8": "matric",
+  "class-9": "matric",
+  "class-10": "matric",
+  "grade-9": "matric",
+  "grade-10": "matric",
+  intermediate: "intermediate",
+  "intermediate-level": "intermediate",
+  fsc: "intermediate",
+  "f-sc": "intermediate",
+  fa: "intermediate",
+  hssc: "intermediate",
+  "higher-secondary": "intermediate",
+  "a-level": "intermediate",
+  "a-levels": "intermediate",
+  "grade-11": "intermediate",
+  "grade-12": "intermediate",
+  "twelfth-grade": "intermediate",
+  bachelor: "bachelor",
+  bachelors: "bachelor",
+  "bachelor-s": "bachelor",
+  undergraduate: "bachelor",
+  undergrad: "bachelor",
+  bs: "bachelor",
+  bsc: "bachelor",
+  ba: "bachelor",
+  bcom: "bachelor",
+  llb: "bachelor",
+  master: "master",
+  masters: "master",
+  "master-s": "master",
+  postgraduate: "master",
+  graduate: "master",
+  ms: "master",
+  msc: "master",
+  mphil: "master",
+  mba: "master",
+  phd: "phd",
+  doctorate: "phd",
+  doctoral: "phd",
+  dphil: "phd",
+  "doctor-of-philosophy": "phd",
+}
+
+const FUNDING_ALIASES: Record<string, FundingType> = {
+  "fully-funded": "fully-funded",
+  "fully-funded-scholarship": "fully-funded",
+  fullyfunded: "fully-funded",
+  "full-funding": "fully-funded",
+  "full-ride": "fully-funded",
+  full: "fully-funded",
+  stipend: "stipend",
+  "monthly-stipend": "stipend",
+  allowance: "stipend",
+  tuition: "tuition",
+  "tuition-only": "tuition",
+  "tuition-fee": "tuition",
+  "tuition-fees": "tuition",
+  "fee-waiver": "tuition",
+  "tuition-waiver": "tuition",
+  partial: "partial",
+  "partially-funded": "partial",
+  unknown: "unknown",
+}
+
+function levelKey(value: string): string {
+  return value
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+}
+
+/** Map model level names onto the published enum; drop what is not a level. */
+export function normalizeLevels(values: readonly string[]): StudyLevel[] {
+  const levels: StudyLevel[] = []
+  for (const value of values) {
+    const level = LEVEL_ALIASES[levelKey(value)]
+    if (level !== undefined && !levels.includes(level)) levels.push(level)
+  }
+  return levels
+}
+
+export function normalizeLevel(value: string | null): StudyLevel | null {
+  if (value === null) return null
+  return LEVEL_ALIASES[levelKey(value)] ?? null
+}
+
+export function normalizeFundingType(value: string): FundingType {
+  return FUNDING_ALIASES[levelKey(value)] ?? "unknown"
+}
+
 export interface PublishDraftInput {
   seed: import("./agent/types").ResearchSeed
   draft: ProgramDraft
@@ -335,28 +434,47 @@ export function publishDraft(input: PublishDraftInput): Program {
     ? mergeCycles(existing.cycles, cycles)
     : dedupeCycles(cycles)
 
+  // Only the fields the verifier passed may replace published values. A
+  // flagged field keeps the existing value (or stays empty), never the draft.
+  const keep = (field: string): boolean => passed.has(field)
+  const levelList = (field: "fundedLevels" | "applicantStages"): StudyLevel[] =>
+    keep(field) ? normalizeLevels(draft[field]) : base[field]
+
+  const eligibility = { ...base.eligibility }
+  if (keep("eligibility.nationalities")) eligibility.nationalities = draft.eligibility.nationalities
+  if (keep("eligibility.other")) eligibility.other = draft.eligibility.other
+  if (keep("eligibility.ageMax")) eligibility.ageMax = draft.eligibility.ageMax
+  if (keep("eligibility.minMarks")) eligibility.minMarks = draft.eligibility.minMarks
+  if (keep("eligibility.englishTest")) eligibility.englishTest = draft.eligibility.englishTest
+  if (keep("eligibility.experienceYears")) eligibility.experienceYears = draft.eligibility.experienceYears
+  if (keep("eligibility.minDegree")) eligibility.minDegree = normalizeLevel(draft.eligibility.minDegree)
+
+  const funding = { ...base.funding }
+  if (keep("funding.type")) {
+    funding.type = normalizeFundingType(draft.funding.type)
+    funding.tuitionCovered = draft.funding.tuitionCovered
+  }
+  if (keep("funding.monthlyStipend")) funding.monthlyStipend = draft.funding.monthlyStipend
+  if (keep("funding.currency")) funding.currency = draft.funding.currency
+  if (keep("funding.otherBenefits")) funding.otherBenefits = draft.funding.otherBenefits
+
+  const guide = { ...base.guide }
+  for (const key of ["steps", "documents", "tips", "timeline"] as const) {
+    if (keep(`guide.${key}`)) guide[key] = draft.guide[key]
+  }
+
   return {
     ...base,
     title: draft.title || base.title,
     provider: draft.provider || base.provider,
     providerType: draft.providerType || base.providerType,
     country: draft.country || base.country,
-    fundedLevels: draft.fundedLevels.length > 0 ? (draft.fundedLevels as Program["fundedLevels"]) : base.fundedLevels,
-    applicantStages:
-      draft.applicantStages.length > 0
-        ? (draft.applicantStages as Program["applicantStages"])
-        : base.applicantStages,
-    fields: draft.fields.length > 0 ? draft.fields : base.fields,
-    eligibility: {
-      ...base.eligibility,
-      ...draft.eligibility,
-      minDegree: (draft.eligibility.minDegree as Program["eligibility"]["minDegree"]) ?? base.eligibility.minDegree,
-    },
-    funding: {
-      ...base.funding,
-      ...draft.funding,
-    },
-    guide: draft.guide ?? base.guide,
+    fundedLevels: levelList("fundedLevels"),
+    applicantStages: levelList("applicantStages"),
+    fields: keep("fields") ? draft.fields : base.fields,
+    eligibility,
+    funding,
+    guide,
     details: draft.details as Program["details"],
     cycles: mergedCycles,
     sources: refreshProgramSources(base.sources, sourceUrls, today),

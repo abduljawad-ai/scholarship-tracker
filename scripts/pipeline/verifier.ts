@@ -240,7 +240,7 @@ export async function verifyProgram(deps: VerifyDeps): Promise<VerifyResult> {
       keyLabel: null,
       warning:
         err instanceof ProvidersExhaustedError
-          ? "no-verifier"
+          ? `no-verifier: ${err.message}`
           : err instanceof Error
             ? err.message
             : String(err),

@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest'
 import { loadConfig } from '../../scripts/pipeline/config'
 import { RateLimitScheduler, RequestTooLargeError } from '../../scripts/pipeline/scheduler'
-import { createMemoryStore, emptyState, setKeyCooldown } from '../../scripts/pipeline/state'
+import { createMemoryStore, emptyState, recordProviderCall, setKeyCooldown } from '../../scripts/pipeline/state'
 import type { AiRequest, PipelineConfig, ProviderId } from '../../scripts/pipeline/types'
 
 const REQUEST: AiRequest = {
@@ -76,6 +76,30 @@ describe('RateLimitScheduler', () => {
     // The first three calls use three different keys, then the rotation wraps.
     expect(new Set(labels.slice(0, 3)).size).toBe(3)
     expect(labels[3]).toBe(labels[0])
+  })
+
+  test('a key at its daily cap is skipped for a healthy key in the pool', async () => {
+    const store = createMemoryStore()
+    const config = configWithKeys('gemini', ['gemini:1', 'gemini:2'])
+    config.limits = {
+      gemini: {
+        providerId: 'gemini',
+        model: 'gemini-test',
+        limits: { rpm: 10, rpd: 2, tpm: 100_000, tpd: 1_000_000 },
+        scope: 'project',
+      },
+    }
+    for (let i = 0; i < 2; i += 1) {
+      store.set(recordProviderCall(store.get(), 'gemini', '2026-12-01', 'gemini:1'))
+    }
+    const scheduler = new RateLimitScheduler({
+      config,
+      store,
+      now: () => new Date('2026-12-01T10:00:00Z'),
+    })
+
+    const lease = await scheduler.lease({ task: 'extract', estimatedInputTokens: 10, maxOutputTokens: 10 })
+    expect(lease.label).toBe('gemini:2')
   })
 
   test('waits for the minute window instead of overshooting RPM', async () => {

@@ -3,14 +3,19 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { expect, test } from 'vitest'
 import { parseProgram, type Program } from '../../src/lib/schema'
+import { loadConfig } from '../../scripts/pipeline/config'
 import {
   cycleIdFromLabel,
   mergeExtraction,
+  normalizeFundingType,
+  normalizeLevels,
+  publishDraft,
   refreshProgramSources,
   setRunStatusLive,
   writeProgramFile,
   type MergeOptions,
 } from '../../scripts/pipeline/publish'
+import type { ProgramDraft, ResearchSeed } from '../../scripts/pipeline/agent/types'
 import type { Extraction, SourceConfig } from '../../scripts/pipeline/types'
 
 const PAGE_URL = 'https://example.org/scholarships/'
@@ -368,4 +373,83 @@ test('empty extraction details keep the existing details', () => {
   const program = { ...baseProgram(), details: [{ type: 'heading' as const, heading: 'Keep' }] }
   const merged = mergeExtraction(program, baseExtraction(), SOURCE, options())
   expect(merged.details).toEqual(program.details)
+})
+test('normalizes model level names onto the published enum', () => {
+  expect(normalizeLevels(['Undergraduate', 'Masters', 'PhD'])).toEqual([
+    'bachelor',
+    'master',
+    'phd',
+  ])
+  expect(normalizeLevels(['high school', 'diploma'])).toEqual([])
+  expect(normalizeFundingType('Fully Funded')).toBe('fully-funded')
+  expect(normalizeFundingType('tuition-only')).toBe('tuition')
+})
+
+test('publishDraft only publishes fields the verifier passed', () => {
+  const seed: ResearchSeed = {
+    seedId: 'test-seed',
+    programId: null,
+    title: 'Test Scholarship',
+    provider: 'Test Provider',
+    country: 'Pakistan',
+    officialUrl: 'https://example.org/',
+    officialHosts: ['example.org'],
+  }
+  const draft: ProgramDraft = {
+    title: 'Test Scholarship',
+    provider: 'Test Provider',
+    providerType: 'gov',
+    country: 'Pakistan',
+    fundedLevels: ['Undergraduate'],
+    applicantStages: ['matriculation'],
+    fields: ['All subjects'],
+    eligibility: {
+      nationalities: ['PK'],
+      ageMax: 25,
+      minDegree: null,
+      minMarks: null,
+      englishTest: 'IELTS',
+      experienceYears: null,
+      other: [],
+    },
+    funding: {
+      type: 'fully funded',
+      tuitionCovered: true,
+      monthlyStipend: null,
+      currency: 'PKR',
+      otherBenefits: [],
+    },
+    guide: { steps: ['Apply'], documents: [], tips: [], timeline: [] },
+    cycles: [
+      {
+        label: '2027',
+        status: 'upcoming',
+        dates: { opens: null, deadline: '2027-01-15', resultsDate: null, studyStart: null },
+        apply: { url: 'https://example.org/apply', portalName: null, fee: null },
+      },
+    ],
+    sources: [{ url: 'https://example.org/', title: null, lastVerified: '2026-12-01' }],
+  }
+  const config = loadConfig({ GEMINI_API_KEY: 'g' }, '/srv/app')
+
+  const program = publishDraft({
+    seed,
+    draft,
+    // fundedLevels, applicantStages, funding.type, and the deadline were
+    // flagged by the verifier: none of them may reach the published file.
+    passedFields: ['fields', 'eligibility.nationalities', 'cycles[0].label'],
+    sources: [{ url: 'https://example.org/', title: null, parentUrl: null, class: 'official-provider' }],
+    existing: null,
+    config,
+    today: '2026-12-01',
+    now: new Date('2026-12-01T00:00:00Z'),
+  })
+
+  expect(program.fundedLevels).toEqual([])
+  expect(program.applicantStages).toEqual([])
+  expect(program.funding.type).toBe('unknown')
+  expect(program.eligibility.ageMax).toBeNull()
+  expect(program.cycles[0]!.dates.deadline).toBeNull()
+  expect(program.cycles[0]!.apply.url).toBeNull()
+  expect(parseProgram(program).programId).toBe('test-scholarship')
 })
