@@ -244,10 +244,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 869
+        "2026-12-01": 874
       },
       "tokensByDay": {
-        "2026-12-01": 1619317
+        "2026-12-01": 1627157
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -295,10 +295,10 @@
         "gemini:2": {
           "callsByDay": {
             "2026-11-29": 1,
-            "2026-12-01": 291
+            "2026-12-01": 293
           },
           "tokensByDay": {
-            "2026-12-01": 560656
+            "2026-12-01": 562696
           },
           "cooldownUntil": "2026-12-01T07:59:59.620Z",
           "lastError": "lease failed",
@@ -307,10 +307,10 @@
         },
         "gemini:1": {
           "callsByDay": {
-            "2026-12-01": 289
+            "2026-12-01": 291
           },
           "tokensByDay": {
-            "2026-12-01": 541916
+            "2026-12-01": 545464
           },
           "cooldownUntil": "2026-12-01T07:59:59.421Z",
           "lastError": "lease failed",
@@ -320,10 +320,10 @@
         },
         "gemini:8": {
           "callsByDay": {
-            "2026-12-01": 289
+            "2026-12-01": 290
           },
           "tokensByDay": {
-            "2026-12-01": 516745
+            "2026-12-01": 518997
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -14553,30 +14553,30 @@
     "higher-education-commission-hec-pakistan-campus-france": {
       "seedId": "hec-pak-france-peridot-research-program",
       "programId": "higher-education-commission-hec-pakistan-campus-france",
-      "status": "researching",
-      "verification": "failed",
+      "status": "published",
+      "verification": "partial",
       "passedFields": [
         "fields",
         "eligibility.nationalities",
         "eligibility.other",
-        "cycles[0].label",
-        "sources[0].lastVerified"
+        "cycles[0].label"
       ],
       "attempts": 4,
-      "notes": "The PERIDOT Research Program is announced by the Higher Education Commission (HEC) Pakistan in partnership with Campus France. The available pages list sections such as Eligibility Criteria, How to Apply, and Funding Details, but no specific eligibility rules, funding amounts, deadlines, or application URLs are provided in the excerpts.",
+      "notes": "The PERIDOT Research Program is a bilateral mobility program between Pakistan and France. I have accessed the official HEC download page, but the current page content does not list an active call for proposals or a specific deadline. The program is currently inactive or between cycles.",
       "sources": [
-        "https://www.hec.gov.pk/english/HECAnnouncements/Pages/PERIDOT.aspx"
+        "https://www.hec.gov.pk/english/HECAnnouncements/Pages/PERIDOT.aspx",
+        "https://www.hec.gov.pk/english/services/faculty/peridot/Pages/Downloads.aspx"
       ],
       "sourceHashes": {
         "https://www.hec.gov.pk/english/HECAnnouncements/Pages/PERIDOT.aspx": "a38698b179061d263f12a65af167f306f7499a2c6a1e765baa84b62add299ab3",
         "https://www.hec.gov.pk/english/services/faculty/peridot/Pages/Downloads.aspx": "5c23caad5fbc608d11bf1c7957fab868e8698c4223b433e1a8de44b7f160b572"
       },
-      "lastResearchedAt": "2026-12-01T07:35:37.946Z",
-      "turns": 11,
-      "fetches": 3,
-      "searches": 5,
-      "inputTokens": 18877,
-      "outputTokens": 4721,
+      "lastResearchedAt": "2026-12-01T10:45:11.635Z",
+      "turns": 14,
+      "fetches": 4,
+      "searches": 6,
+      "inputTokens": 24025,
+      "outputTokens": 5597,
       "lastError": null,
       "updatedAt": "2026-12-01T10:45:11.635Z"
     },
@@ -14698,7 +14698,7 @@
     "professional-education-foundation-pef-pakistan": {
       "seedId": "pef-financial-assistance",
       "programId": "professional-education-foundation-pef-pakistan",
-      "status": "paused",
+      "status": "researching",
       "verification": "failed",
       "passedFields": [
         "fundedLevels",
@@ -14712,7 +14712,7 @@
         "guide.steps",
         "guide.documents"
       ],
-      "attempts": 3,
+      "attempts": 4,
       "notes": "The Professional Education Foundation (PEF) provides financial assistance for professional education (Engineering, Computer Science, Medicine, etc.) to high-merit students in Pakistan. Funding is provided as tuition support. The process involves institutional admission, financial verification, and committee review. No specific deadline is mentioned on the website as it operates on an ongoing basis for partner universities.",
       "sources": [
         "https://thepef.com/"
@@ -14726,8 +14726,8 @@
       "searches": 0,
       "inputTokens": 15090,
       "outputTokens": 2158,
-      "lastError": "no-capacity",
-      "updatedAt": "2026-12-01T10:31:41.547Z"
+      "lastError": null,
+      "updatedAt": "2026-12-01T10:45:11.635Z"
     },
     "peef-master-level-scholarships": {
       "seedId": "peef-master-level-scholarships",

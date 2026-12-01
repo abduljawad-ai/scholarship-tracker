@@ -1,49 +1,59 @@
 {
   "programId": "higher-education-commission-hec-pakistan-campus-france",
   "seedId": "hec-pak-france-peridot-research-program",
-  "researchedAt": "2026-12-01T07:35:37.946Z",
-  "notes": "The PERIDOT program is a bilateral research collaboration between Pakistan and France, managed by HEC and Campus France. It is a research grant program for faculty and researchers, not a degree-seeking scholarship for students. The official page confirms it is a research proposal call, not a student scholarship.",
+  "researchedAt": "2026-12-01T10:45:11.635Z",
+  "notes": "The PERIDOT Research Program is a bilateral mobility program between Pakistan and France. I have accessed the official HEC download page, but the current page content does not list an active call for proposals or a specific deadline. The program is currently inactive or between cycles.",
   "sources": [
     {
       "url": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/PERIDOT.aspx",
       "title": null,
       "parentUrl": null,
       "class": "gov"
+    },
+    {
+      "url": "https://www.hec.gov.pk/english/services/faculty/peridot/Pages/Downloads.aspx",
+      "title": null,
+      "parentUrl": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/PERIDOT.aspx",
+      "class": "gov"
     }
   ],
   "support": [],
   "sectionSources": {
     "cycles": [
-      "https://www.hec.gov.pk/english/HECAnnouncements/Pages/PERIDOT.aspx"
+      "https://www.hec.gov.pk/english/services/faculty/peridot/Pages/Downloads.aspx"
     ]
   },
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "sources[0].lastVerified",
-        "problem": "The date 2026-12-01 is in the future and cannot be a valid verification date."
+        "field": "applicantStages",
+        "problem": "The PERIDOT program is a research mobility program for faculty/researchers, not a degree-seeking scholarship for students. 'phd' is an incorrect applicant stage."
+      },
+      {
+        "field": "fundedLevels",
+        "problem": "The program funds research mobility projects, not degree programs."
       }
     ],
     "fixes": {
-      "sources[0].lastVerified": null
+      "applicantStages": [],
+      "fundedLevels": []
     },
     "passedFields": [
       "fields",
       "eligibility.nationalities",
       "eligibility.other",
-      "cycles[0].label",
-      "sources[0].lastVerified"
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:1",
     "warning": "same-provider-key"
   },
   "usage": {
-    "turns": 2,
+    "turns": 3,
     "fetches": 1,
-    "searches": 0,
-    "inputTokens": 2662,
-    "outputTokens": 1140
+    "searches": 1,
+    "inputTokens": 5148,
+    "outputTokens": 876
   }
 }
