@@ -1,0 +1,66 @@
+{
+  "programId": "fauji-foundation-pakistan",
+  "seedId": "fauji-foundation-educational-stipends",
+  "researchedAt": "2026-12-01T09:00:34.141Z",
+  "notes": "Fauji Foundation provides educational stipends for beneficiaries. The 2026-27 application cycle is open from 1 October 2026 to 31 May 2027 for all groups. Applications are strictly online via https://stipend.fauji.org.pk.",
+  "sources": [
+    {
+      "url": "https://www.fauji.org.pk/stipend.php",
+      "title": null,
+      "parentUrl": null,
+      "class": "official-provider"
+    }
+  ],
+  "support": [
+    {
+      "field": "cycles[0].apply.url",
+      "value": "https://stipend.fauji.org.pk",
+      "sourceUrl": "https://www.fauji.org.pk/stipend.php",
+      "quote": "Online stipend applications for all groups (GP-I, GP-II, GP-III & GP-IV) will be accepted for upcoming session 2026-27 wef 1 October 2026 onward. No hard copy of application forms will be accepted.\" Please ensure that you complete the process online,\" ( Link is:https://stipend.fauji.org.pk )"
+    }
+  ],
+  "sectionSources": {
+    "cycles": [
+      "https://www.fauji.org.pk/stipend.php"
+    ]
+  },
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "cycles[0].status",
+        "problem": "The status is currently set to 'open', but the source indicates the application period is from 1 Oct 2026 to 31 May 2027. While it is currently open, the draft lacks specific deadline dates which are provided in the source."
+      },
+      {
+        "field": "cycles[0].dates.deadline",
+        "problem": "The deadline is missing from the draft, but the source explicitly states the application schedule is from 1st Oct 2026 to 31st May 2027."
+      }
+    ],
+    "fixes": {
+      "cycles[0].dates.opens": "2026-10-01",
+      "cycles[0].dates.deadline": "2027-05-31"
+    },
+    "passedFields": [
+      "fundedLevels",
+      "applicantStages",
+      "fields",
+      "eligibility.nationalities",
+      "eligibility.other",
+      "funding.type",
+      "cycles[0].dates.opens",
+      "cycles[0].apply.url",
+      "cycles[0].label",
+      "cycles[0].dates.deadline"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:8",
+    "warning": "same-provider-key"
+  },
+  "usage": {
+    "turns": 2,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 3410,
+    "outputTokens": 1253
+  }
+}

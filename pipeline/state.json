@@ -244,10 +244,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 306
+        "2026-12-01": 307
       },
       "tokensByDay": {
-        "2026-12-01": 536506
+        "2026-12-01": 538681
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -320,10 +320,10 @@
         },
         "gemini:8": {
           "callsByDay": {
-            "2026-12-01": 187
+            "2026-12-01": 188
           },
           "tokensByDay": {
-            "2026-12-01": 327517
+            "2026-12-01": 329692
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -7095,36 +7095,13 @@
       "lastError": null,
       "updatedAt": "2026-12-01T07:35:37.946Z"
     },
-    "fauji-foundation-educational-stipends": {
-      "seedId": "fauji-foundation-educational-stipends",
-      "programId": null,
-      "status": "verifying",
-      "verification": "failed",
-      "passedFields": [],
-      "attempts": 2,
-      "notes": "Fauji Foundation provides educational stipends for beneficiaries. The 2026-27 application cycle is open from 1 October 2026 to 31 May 2027 for all groups. Applications are strictly online via https://stipend.fauji.org.pk.",
-      "sources": [
-        "https://www.fauji.org.pk/stipend.php"
-      ],
-      "sourceHashes": {
-        "https://www.fauji.org.pk/stipend.php": "fa0bf611c6510e36647f1147f057c0fe941db74e93835a475ff3d8986787553a"
-      },
-      "lastResearchedAt": null,
-      "turns": 4,
-      "fetches": 2,
-      "searches": 0,
-      "inputTokens": 6843,
-      "outputTokens": 2837,
-      "lastError": null,
-      "updatedAt": "2026-12-01T09:00:34.141Z"
-    },
     "dalda-foundation-scholarships": {
       "seedId": "dalda-foundation-scholarships",
       "programId": null,
-      "status": "failed",
+      "status": "researching",
       "verification": "failed",
       "passedFields": [],
-      "attempts": 1,
+      "attempts": 2,
       "notes": "Dalda Foundation Trust provides scholarships for students in Pakistan. Eligibility requires 80% marks in matric and admission to government institutions. The application cycle is annual, running from July 15th to October 30th. I have sufficient information to finish.",
       "sources": [
         "https://daldafoundation.pk/",
@@ -7139,8 +7116,8 @@
       "searches": 1,
       "inputTokens": 11688,
       "outputTokens": 2834,
-      "lastError": "no passed fields",
-      "updatedAt": "2026-12-01T07:35:37.946Z"
+      "lastError": null,
+      "updatedAt": "2026-12-01T09:00:34.141Z"
     },
     "sindh-education-foundation-sef-government-of-sindh": {
       "seedId": "sindh-sef-ssesp",
@@ -8498,6 +8475,40 @@
       "searches": 0,
       "inputTokens": 14883,
       "outputTokens": 6016,
+      "lastError": null,
+      "updatedAt": "2026-12-01T09:00:34.141Z"
+    },
+    "fauji-foundation-pakistan": {
+      "seedId": "fauji-foundation-educational-stipends",
+      "programId": "fauji-foundation-pakistan",
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fundedLevels",
+        "applicantStages",
+        "fields",
+        "eligibility.nationalities",
+        "eligibility.other",
+        "funding.type",
+        "cycles[0].dates.opens",
+        "cycles[0].apply.url",
+        "cycles[0].label",
+        "cycles[0].dates.deadline"
+      ],
+      "attempts": 2,
+      "notes": "Fauji Foundation provides educational stipends for beneficiaries. The 2026-27 application cycle is open from 1 October 2026 to 31 May 2027 for all groups. Applications are strictly online via https://stipend.fauji.org.pk.",
+      "sources": [
+        "https://www.fauji.org.pk/stipend.php"
+      ],
+      "sourceHashes": {
+        "https://www.fauji.org.pk/stipend.php": "fa0bf611c6510e36647f1147f057c0fe941db74e93835a475ff3d8986787553a"
+      },
+      "lastResearchedAt": "2026-12-01T09:00:34.141Z",
+      "turns": 4,
+      "fetches": 2,
+      "searches": 0,
+      "inputTokens": 6843,
+      "outputTokens": 2837,
       "lastError": null,
       "updatedAt": "2026-12-01T09:00:34.141Z"
     }
