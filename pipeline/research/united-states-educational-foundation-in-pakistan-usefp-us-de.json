@@ -1,82 +1,58 @@
 {
   "programId": "united-states-educational-foundation-in-pakistan-usefp-us-de",
-  "seedId": "usefp-hubert-humphrey-fellowship",
+  "seedId": "usefp-community-college-initiative",
   "researchedAt": "2026-12-01T10:45:11.635Z",
-  "notes": "The Hubert H. Humphrey Fellowship is a mid-career professional program for Pakistani citizens. It provides 10-12 months of non-degree graduate-level academic coursework and professional development in the U.S. The program is fully funded. The official page lists the current status as closed with a deadline of May 20, 2026.",
+  "notes": "The Community College Initiative Program (CCIP) is a USEFP-managed program for Pakistani professionals with 2-year bachelor's degrees and less than 3 years of work experience. It provides a 1-year non-degree certificate program in the US. The program is currently closed.",
   "sources": [
     {
-      "url": "https://www.usefp.org/scholarships/humphrey.cfm",
+      "url": "https://www.usefp.org/scholarships/ccip.cfm",
       "title": null,
       "parentUrl": null,
       "class": "official-provider"
     }
   ],
-  "support": [
-    {
-      "field": "cycles[0].dates.deadline",
-      "value": "2026-05-20",
-      "sourceUrl": "https://www.usefp.org/scholarships/humphrey.cfm",
-      "quote": "Deadline\nMay 20, 2026"
-    }
-  ],
+  "support": [],
   "sectionSources": {
     "cycles": [
-      "https://www.usefp.org/scholarships/humphrey.cfm"
+      "https://www.usefp.org/scholarships/ccip.cfm"
     ]
   },
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "fundedLevels",
-        "problem": "The Hubert H. Humphrey Fellowship is a non-degree program, not a master's degree program."
+        "field": "cycles[0].dates.deadline",
+        "problem": "The draft lists the deadline as null, but the source page specifies November 20, 2019."
       },
       {
         "field": "applicantStages",
-        "problem": "The program is for mid-career professionals, not students at the master's stage."
-      },
-      {
-        "field": "eligibility.experienceYears",
-        "problem": "The draft has null, but the source specifies 8-18 years."
-      },
-      {
-        "field": "eligibility.other",
-        "problem": "The draft includes '8-18 years of progressively responsible professional/work experience' in 'other' instead of the dedicated field."
+        "problem": "The draft lists 'bachelor' as the applicant stage, but the program requires a 2-year Bachelor's degree (14-15 years of education) to apply, which is the minimum degree, not the current stage."
       }
     ],
     "fixes": {
-      "fundedLevels": [],
-      "applicantStages": [
-        "professional"
-      ],
-      "eligibility.experienceYears": null,
-      "eligibility.other": [
-        "Must be a Pakistani citizen",
-        "Must have a guarantee of re-employment upon return to Pakistan",
-        "Must not have dual U.S./Pakistan nationality",
-        "Must not have a spouse, parent or child over 18 who is a U.S. citizen or permanent resident"
-      ]
+      "cycles[0].dates.deadline": "2019-11-20",
+      "applicantStages": []
     },
     "passedFields": [
       "fields",
       "eligibility.minDegree",
       "eligibility.englishTest",
       "eligibility.nationalities",
+      "eligibility.other",
       "funding.type",
       "funding.otherBenefits",
-      "cycles[0].dates.deadline",
       "cycles[0].label",
-      "eligibility.other"
+      "cycles[0].dates.deadline"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key"
   },
   "usage": {
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 4548,
-    "outputTokens": 1672
+    "inputTokens": 4744,
+    "outputTokens": 1542
   }
 }
