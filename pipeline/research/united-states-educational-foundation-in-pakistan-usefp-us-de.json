@@ -1,11 +1,11 @@
 {
   "programId": "united-states-educational-foundation-in-pakistan-usefp-us-de",
-  "seedId": "usefp-community-college-initiative",
-  "researchedAt": "2026-12-01T09:00:34.141Z",
-  "notes": "Fetched official USEFP CCIP page; extracted program name, provider, eligibility, fields, funding details, and deadline (Nov 20, 2019). No online application URL; application via courier. Status closed.",
+  "seedId": "usefp-global-ugrad-pakistan",
+  "researchedAt": "2026-12-01T09:36:19.559Z",
+  "notes": "The Global UGRAD program is a fully-funded exchange program for Pakistani undergraduate students administered by USEFP. It is currently closed. The program covers tuition, airfare, living stipends, and health insurance. Applicants must be in their 2nd year of a Bachelor's degree (14th year of education) and aged 18-24.",
   "sources": [
     {
-      "url": "https://www.usefp.org/scholarships/ccip.cfm",
+      "url": "https://www.usefp.org/scholarships/global-ugrad.cfm",
       "title": null,
       "parentUrl": null,
       "class": "official-provider"
@@ -14,7 +14,7 @@
   "support": [],
   "sectionSources": {
     "cycles": [
-      "https://www.usefp.org/scholarships/ccip.cfm"
+      "https://www.usefp.org/scholarships/global-ugrad.cfm"
     ]
   },
   "verifier": {
@@ -22,18 +22,18 @@
     "problems": [
       {
         "field": "cycles[0].dates.deadline",
-        "problem": "The draft lists the deadline as null, but the source explicitly states the deadline was November 20, 2019."
+        "problem": "The draft lists the deadline as null, but the source page explicitly states the deadline was September 25, 2024."
       }
     ],
     "fixes": {
-      "cycles[0].dates.deadline": "2019-11-20"
+      "cycles[0].dates.deadline": "2024-09-25"
     },
     "passedFields": [
+      "fundedLevels",
       "applicantStages",
       "fields",
-      "eligibility.minDegree",
+      "eligibility.ageMax",
       "eligibility.englishTest",
-      "eligibility.experienceYears",
       "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
@@ -42,14 +42,14 @@
       "cycles[0].dates.deadline"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
-    "warning": null
+    "keyLabel": "gemini:1",
+    "warning": "same-provider-key"
   },
   "usage": {
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 4232,
-    "outputTokens": 1550
+    "inputTokens": 4638,
+    "outputTokens": 1515
   }
 }
