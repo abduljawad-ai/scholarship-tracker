@@ -1,11 +1,11 @@
 {
   "programId": "higher-education-commission-hec-pakistan",
-  "seedId": "hec-us-pakistan-knowledge-corridor",
+  "seedId": "hec-post-doctoral-fellowship-programme",
   "researchedAt": "2026-12-01T10:31:41.547Z",
-  "notes": "The HEC US-Pakistan Knowledge Corridor PhD Scholarship Program page has been read. It confirms the program exists for PhD studies in US universities. The page mentions 'Scholarships are Open' but does not provide a specific deadline or application portal link on the main page. I have sufficient information to conclude the research based on the provided content.",
+  "notes": "The HEC Post Doctoral Fellowship Program Phase-III is currently closed. The official page provides eligibility criteria and documentation requirements but does not list an active application cycle or deadline. No further information is available on the page.",
   "sources": [
     {
-      "url": "https://www.hec.gov.pk/english/scholarshipsgrants/US-Pakcorridor/Pages/default.aspx",
+      "url": "https://www.hec.gov.pk/english/scholarshipsgrants/postdoc/Pages/default.aspx",
       "title": null,
       "parentUrl": null,
       "class": "gov"
@@ -14,7 +14,7 @@
   "support": [],
   "sectionSources": {
     "cycles": [
-      "https://www.hec.gov.pk/english/scholarshipsgrants/US-Pakcorridor/Pages/default.aspx"
+      "https://www.hec.gov.pk/english/scholarshipsgrants/postdoc/Pages/default.aspx"
     ]
   },
   "verifier": {
@@ -22,46 +22,33 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'master' as the applicant stage, but the program is for PhD scholarships. Applicants typically hold a Master's or Bachelor's degree to apply for a PhD."
-      },
-      {
-        "field": "eligibility.other",
-        "problem": "The draft states 'top 100', but the source specifies two distinct categories: Top 50 and Top 51-100."
-      },
-      {
-        "field": "cycles[0].status",
-        "problem": "The page states 'Scholarships are Open', but the draft does not provide a specific deadline or open date, making the status 'open' unverifiable without a timeframe."
+        "problem": "The draft lists 'phd' as the applicant stage, but the program is for Post-Doctoral fellowships, meaning applicants must already hold a PhD degree."
       }
     ],
     "fixes": {
       "applicantStages": [
-        "master",
-        "bachelor"
-      ],
-      "eligibility.other": [
-        "Must secure admission in top 100 QS World Ranked US University",
-        "Valid GRE General (min 300) or HAT (min 60%)"
+        "phd-holder"
       ]
     },
     "passedFields": [
       "fundedLevels",
       "fields",
-      "eligibility.englishTest",
+      "eligibility.minDegree",
+      "eligibility.experienceYears",
       "eligibility.nationalities",
+      "eligibility.other",
       "funding.type",
-      "cycles[0].label",
-      "applicantStages",
-      "eligibility.other"
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key"
   },
   "usage": {
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 3587,
-    "outputTokens": 1175
+    "inputTokens": 3521,
+    "outputTokens": 1259
   }
 }

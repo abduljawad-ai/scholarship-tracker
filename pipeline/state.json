@@ -244,10 +244,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 774
+        "2026-12-01": 781
       },
       "tokensByDay": {
-        "2026-12-01": 1409937
+        "2026-12-01": 1422816
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -295,10 +295,10 @@
         "gemini:2": {
           "callsByDay": {
             "2026-11-29": 1,
-            "2026-12-01": 259
+            "2026-12-01": 261
           },
           "tokensByDay": {
-            "2026-12-01": 490154
+            "2026-12-01": 492144
           },
           "cooldownUntil": "2026-12-01T07:59:59.620Z",
           "lastError": "lease failed",
@@ -307,10 +307,10 @@
         },
         "gemini:1": {
           "callsByDay": {
-            "2026-12-01": 257
+            "2026-12-01": 259
           },
           "tokensByDay": {
-            "2026-12-01": 469547
+            "2026-12-01": 473578
           },
           "cooldownUntil": "2026-12-01T07:59:59.421Z",
           "lastError": "lease failed",
@@ -320,10 +320,10 @@
         },
         "gemini:8": {
           "callsByDay": {
-            "2026-12-01": 258
+            "2026-12-01": 261
           },
           "tokensByDay": {
-            "2026-12-01": 450236
+            "2026-12-01": 457094
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -14075,35 +14075,35 @@
       "updatedAt": "2026-12-01T09:36:19.559Z"
     },
     "higher-education-commission-hec-pakistan": {
-      "seedId": "hec-us-pakistan-knowledge-corridor",
+      "seedId": "hec-post-doctoral-fellowship-programme",
       "programId": "higher-education-commission-hec-pakistan",
       "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
         "fields",
-        "eligibility.englishTest",
+        "eligibility.minDegree",
+        "eligibility.experienceYears",
         "eligibility.nationalities",
+        "eligibility.other",
         "funding.type",
-        "cycles[0].label",
-        "applicantStages",
-        "eligibility.other"
+        "cycles[0].label"
       ],
       "attempts": 2,
-      "notes": "The HEC US-Pakistan Knowledge Corridor PhD Scholarship Program page has been read. It confirms the program exists for PhD studies in US universities. The page mentions 'Scholarships are Open' but does not provide a specific deadline or application portal link on the main page. I have sufficient information to conclude the research based on the provided content.",
+      "notes": "The HEC Post Doctoral Fellowship Program Phase-III is currently closed. The official page provides eligibility criteria and documentation requirements but does not list an active application cycle or deadline. No further information is available on the page.",
       "sources": [
-        "https://www.hec.gov.pk/english/scholarshipsgrants/US-Pakcorridor/Pages/default.aspx"
+        "https://www.hec.gov.pk/english/scholarshipsgrants/postdoc/Pages/default.aspx"
       ],
       "sourceHashes": {
-        "https://www.hec.gov.pk/english/scholarshipsgrants/US-Pakcorridor/Pages/default.aspx": "41e0917c1f4801074b98e48856586df4978008e0318bb36c2552f3e06cbd2bfc",
-        "https://www.hec.gov.pk/english/scholarshipsgrants/US-Pakcorridor/Pages/How-to-Apply.aspx": "d632e733fc71c493fec46f3e7757cd85e4d95ee363127c0c17a3f827bad54b81"
+        "https://www.hec.gov.pk/english/scholarshipsgrants/postdoc/Pages/default.aspx": "e50a29da50bc0518890adcc4c40bbb0abf251bed99871cc7c06d2a80e7cf2df3",
+        "https://www.hec.gov.pk/english/scholarshipsgrants/postdoc/Pages/How-to-Apply.aspx": "fd437f0bf94e2b1c3779dbafc88a17153a13382b86123c081ee3cd2a63b1263b"
       },
       "lastResearchedAt": "2026-12-01T10:31:41.547Z",
-      "turns": 7,
-      "fetches": 3,
-      "searches": 2,
-      "inputTokens": 14439,
-      "outputTokens": 3172,
+      "turns": 12,
+      "fetches": 7,
+      "searches": 3,
+      "inputTokens": 26459,
+      "outputTokens": 5122,
       "lastError": null,
       "updatedAt": "2026-12-01T10:31:41.547Z"
     },
@@ -14146,7 +14146,7 @@
     "provision-of-higher-education-opportunities-for-the-students": {
       "seedId": "hec-balochistan-fata-opportunities",
       "programId": "provision-of-higher-education-opportunities-for-the-students",
-      "status": "failed",
+      "status": "researching",
       "verification": "failed",
       "passedFields": [
         "fundedLevels",
@@ -14158,7 +14158,7 @@
         "cycles[0].dates.deadline",
         "cycles[0].label"
       ],
-      "attempts": 3,
+      "attempts": 4,
       "notes": "Read the official HEC page for the Balochistan & Erstwhile FATA (Phase-III) scholarship. Identified the deadline as December 14, 2026. The page specifies it is for undergraduate scholarships.",
       "sources": [
         "https://www.hec.gov.pk/english/scholarshipsgrants/BF-III/Pages/default.aspx"
@@ -14172,8 +14172,8 @@
       "searches": 0,
       "inputTokens": 9483,
       "outputTokens": 3645,
-      "lastError": "no passed fields",
-      "updatedAt": "2026-12-01T09:36:19.559Z"
+      "lastError": null,
+      "updatedAt": "2026-12-01T10:31:41.547Z"
     },
     "hec-allama-iqbal-afghan-scholarships": {
       "seedId": "hec-allama-iqbal-afghan-scholarships",
@@ -15947,11 +15947,11 @@
     "hec-law-graduates-scholarship-program": {
       "seedId": "hec-law-graduates-scholarship-program",
       "programId": null,
-      "status": "researching",
+      "status": "failed",
       "verification": "failed",
       "passedFields": [],
       "attempts": 2,
-      "notes": "The Law Graduates Scholarship Program for Balochistan for Study Abroad is an HEC-managed program for law graduates from Balochistan. The program aims to award 100 scholarships over five years. The page mentions a Batch-IV provisional merit list, but no current open application cycle or deadline is provided.",
+      "notes": "The Law Graduates Scholarship Program for Balochistan for Study Abroad is a government-funded initiative by the HEC to support law students from Balochistan in pursuing higher education. The program was approved in 2018 for 100 scholarships over five years. The official page provides general information but does not currently list an active application cycle, deadline, or specific eligibility criteria beyond being a law graduate from Balochistan.",
       "sources": [
         "https://www.hec.gov.pk/english/scholarshipsgrants/LGSP/Pages/default.aspx"
       ],
@@ -15959,12 +15959,12 @@
         "https://www.hec.gov.pk/english/scholarshipsgrants/LGSP/Pages/default.aspx": "3ebc178102539b31c9305d7866abf8b240bdc50300d21040d7c70204a4c0a9f6"
       },
       "lastResearchedAt": null,
-      "turns": 2,
-      "fetches": 1,
+      "turns": 4,
+      "fetches": 2,
       "searches": 0,
-      "inputTokens": 3171,
-      "outputTokens": 863,
-      "lastError": null,
+      "inputTokens": 6415,
+      "outputTokens": 1968,
+      "lastError": "empty draft",
       "updatedAt": "2026-12-01T10:31:41.547Z"
     },
     "ihsan-trust-pakistan": {
@@ -16151,6 +16151,25 @@
       "outputTokens": 4440,
       "lastError": null,
       "updatedAt": "2026-12-01T09:36:19.559Z"
+    },
+    "hec-interim-placement-fresh-phds": {
+      "seedId": "hec-interim-placement-fresh-phds",
+      "programId": null,
+      "status": "researching",
+      "verification": null,
+      "passedFields": [],
+      "attempts": 1,
+      "notes": null,
+      "sources": [],
+      "sourceHashes": {},
+      "lastResearchedAt": null,
+      "turns": 0,
+      "fetches": 0,
+      "searches": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "lastError": null,
+      "updatedAt": "2026-12-01T10:31:41.547Z"
     }
   },
   "lastSuccessfulRun": "2026-11-29T15:19:40.113Z"
