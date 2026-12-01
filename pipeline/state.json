@@ -244,10 +244,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 766
+        "2026-12-01": 769
       },
       "tokensByDay": {
-        "2026-12-01": 1389868
+        "2026-12-01": 1396551
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -295,10 +295,10 @@
         "gemini:2": {
           "callsByDay": {
             "2026-11-29": 1,
-            "2026-12-01": 256
+            "2026-12-01": 257
           },
           "tokensByDay": {
-            "2026-12-01": 483541
+            "2026-12-01": 485567
           },
           "cooldownUntil": "2026-12-01T07:59:59.620Z",
           "lastError": "lease failed",
@@ -320,10 +320,10 @@
         },
         "gemini:8": {
           "callsByDay": {
-            "2026-12-01": 255
+            "2026-12-01": 257
           },
           "tokensByDay": {
-            "2026-12-01": 443506
+            "2026-12-01": 448163
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -13895,33 +13895,28 @@
     "sindh-endowment-fund": {
       "seedId": "sindh-endowment",
       "programId": "sindh-endowment-fund",
-      "status": "researching",
-      "verification": "failed",
+      "status": "published",
+      "verification": "passed",
       "passedFields": [
-        "fundedLevels",
-        "applicantStages",
         "eligibility.nationalities",
-        "eligibility.other",
         "cycles[0].dates.deadline",
-        "cycles[0].apply.url",
         "cycles[0].label"
       ],
       "attempts": 3,
-      "notes": "The Sindh Endowment Fund Scholarship 2026 deadline is confirmed as 31st August 2026. The official page provides a link for the application, though the specific portal URL is not explicitly listed as a clickable link in the text, the page title and content confirm the program. I have sufficient information to finish.",
+      "notes": "I have confirmed the Sindh Endowment Fund Scholarship (SEEF) details from the official government portal. The deadline for the 2026 cycle is August 31, 2026. I have sufficient information to complete the draft.",
       "sources": [
-        "https://seef.sindh.gov.pk/news/apply-online-seef-scholarship-program-2026",
-        "https://seef.sindh.gov.pk/apply-online-seef-scholarship-program-2026"
+        "https://seef.sindh.gov.pk/news/apply-online-seef-scholarship-program-2026"
       ],
       "sourceHashes": {
         "https://seef.sindh.gov.pk/news/apply-online-seef-scholarship-program-2026": "2e93615346185118f1abf1261f6c30723eeaa301ef1e285b9f7964ad766d9b25",
         "https://seef.sindh.gov.pk/apply-online-seef-scholarship-program-2026": "1bb45f57f5b650c72ee2275d8ef89900300d82c7f898aa3d0a2c294bc0aea31d"
       },
-      "lastResearchedAt": "2026-12-01T06:59:03.093Z",
-      "turns": 15,
-      "fetches": 8,
+      "lastResearchedAt": "2026-12-01T10:31:41.547Z",
+      "turns": 21,
+      "fetches": 9,
       "searches": 3,
-      "inputTokens": 29101,
-      "outputTokens": 7057,
+      "inputTokens": 41887,
+      "outputTokens": 10446,
       "lastError": null,
       "updatedAt": "2026-12-01T10:31:41.547Z"
     },
@@ -15976,10 +15971,10 @@
     "hec-us-pakistan-knowledge-corridor": {
       "seedId": "hec-us-pakistan-knowledge-corridor",
       "programId": null,
-      "status": "failed",
+      "status": "researching",
       "verification": "failed",
       "passedFields": [],
-      "attempts": 1,
+      "attempts": 2,
       "notes": "The US-Pakistan Knowledge Corridor PhD Scholarship is an HEC program for PhD studies in the US. The application process is online via the HEC portal. No specific deadline is currently listed on the official pages. I have sufficient information to conclude the research as the official application portal and instructions are identified.",
       "sources": [
         "https://www.hec.gov.pk/english/scholarshipsgrants/US-Pakcorridor/Pages/default.aspx",
@@ -15995,8 +15990,8 @@
       "searches": 2,
       "inputTokens": 10852,
       "outputTokens": 1997,
-      "lastError": "no passed fields",
-      "updatedAt": "2026-12-01T09:36:19.559Z"
+      "lastError": null,
+      "updatedAt": "2026-12-01T10:31:41.547Z"
     },
     "hec-law-graduates-scholarship-program": {
       "seedId": "hec-law-graduates-scholarship-program",
