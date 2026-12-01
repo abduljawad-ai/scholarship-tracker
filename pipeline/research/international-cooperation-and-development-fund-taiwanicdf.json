@@ -1,0 +1,85 @@
+{
+  "programId": "international-cooperation-and-development-fund-taiwanicdf",
+  "seedId": "taiwan-icdf-higher-education-scholarship",
+  "researchedAt": "2026-12-01T09:36:19.559Z",
+  "notes": "Identified the TaiwanICDF Scholarship Program as a fully-funded opportunity for international students, including those from Pakistan. The 2027 application cycle is confirmed to be open from December 1, 2026, to March 15, 2027. The program covers tuition, airfare, housing, and a monthly stipend.",
+  "sources": [
+    {
+      "url": "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2",
+      "title": null,
+      "parentUrl": null,
+      "class": "official-provider"
+    },
+    {
+      "url": "https://www.icdf.org.tw/wSite/ct?xItem=12505&ctNode=31561&mp=2",
+      "title": null,
+      "parentUrl": "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2",
+      "class": "official-provider"
+    },
+    {
+      "url": "https://www.icdf.org.tw/wSite/ct?ctNode=31562&mp=2&xItem=12505",
+      "title": null,
+      "parentUrl": "https://www.icdf.org.tw/wSite/ct?xItem=12505&ctNode=31561&mp=2",
+      "class": "official-provider"
+    }
+  ],
+  "support": [],
+  "sectionSources": {
+    "cycles": [
+      "https://www.icdf.org.tw/wSite/ct?ctNode=31562&mp=2&xItem=12505"
+    ]
+  },
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "applicantStages",
+        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, which implies students are already in those programs, but the scholarship is for pursuing higher degrees (bachelor, master, PhD). The applicant stages should reflect the prerequisite level (e.g., high school for bachelor, bachelor for master, master for PhD)."
+      },
+      {
+        "field": "eligibility.nationalities",
+        "problem": "The draft lists 'PK' (Pakistan) as an eligible nationality, but the provided source text does not list Pakistan among the partner countries."
+      },
+      {
+        "field": "cycles[0].dates.opens",
+        "problem": "The draft lists the opening date as null, but the source states it opens on December 1, 2026."
+      },
+      {
+        "field": "cycles[0].dates.deadline",
+        "problem": "The draft lists the deadline as null, but the source states it is March 15, 2027."
+      }
+    ],
+    "fixes": {
+      "applicantStages": [
+        "high-school",
+        "bachelor",
+        "master"
+      ],
+      "eligibility.nationalities": [],
+      "cycles[0].dates.opens": "2026-12-01",
+      "cycles[0].dates.deadline": "2027-03-15"
+    },
+    "passedFields": [
+      "fundedLevels",
+      "fields",
+      "eligibility.other",
+      "funding.type",
+      "funding.currency",
+      "funding.otherBenefits",
+      "cycles[0].label",
+      "applicantStages",
+      "cycles[0].dates.opens",
+      "cycles[0].dates.deadline"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:2",
+    "warning": "same-provider-key"
+  },
+  "usage": {
+    "turns": 5,
+    "fetches": 3,
+    "searches": 1,
+    "inputTokens": 10141,
+    "outputTokens": 1837
+  }
+}
