@@ -1,19 +1,13 @@
 {
   "programId": "sindh-matric-scholarship",
   "seedId": "sindh-matric",
-  "researchedAt": "2026-12-01T09:36:19.559Z",
-  "notes": "The SEF scholarship page lists a Class VIII scholarship with a last application date of 25 February 2026 and mentions the AY 2026-27 cycle, but no application URL is provided.",
+  "researchedAt": "2026-12-01T10:31:41.547Z",
+  "notes": "The Sindh School Education Scholarship Program (SSESP) is a government-funded initiative for students in Sindh. The official page confirms the program covers post-primary education up to higher secondary level. A recent announcement mentions a deadline of 25 February 2026 for Class VIII applicants.",
   "sources": [
     {
       "url": "https://www.sef.org.pk/scholarship",
       "title": null,
       "parentUrl": null,
-      "class": "official-provider"
-    },
-    {
-      "url": "https://sef.org.pk/ssesp/apply",
-      "title": null,
-      "parentUrl": "https://www.sef.org.pk/scholarship",
       "class": "official-provider"
     }
   ],
@@ -34,39 +28,33 @@
     "ok": false,
     "problems": [
       {
-        "field": "funding.type",
-        "problem": "The page states the program is a 'fully funded scholarship program', so 'unknown' is incorrect."
-      },
-      {
-        "field": "funding.tuitionCovered",
-        "problem": "As a 'fully funded' program, tuition is covered."
-      },
-      {
-        "field": "cycles[0].status",
-        "problem": "The page indicates 'Scholarship Application AY 2026-27 Result Announced', meaning the cycle is closed, but the deadline date provided in the draft is in the past relative to the announcement."
+        "field": "applicantStages",
+        "problem": "The draft lists 'matric' as the applicant stage, but the source states the scholarship is for 'Class VIII' students to pursue post-primary education."
       }
     ],
     "fixes": {
-      "funding.type": "full",
-      "funding.tuitionCovered": true
+      "applicantStages": [
+        "8th grade"
+      ]
     },
     "passedFields": [
+      "fundedLevels",
       "fields",
       "eligibility.nationalities",
-      "cycles[0].dates.deadline",
-      "cycles[0].label",
+      "eligibility.other",
       "funding.type",
-      "funding.tuitionCovered"
+      "cycles[0].dates.deadline",
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
-    "warning": null
+    "keyLabel": "gemini:2",
+    "warning": "same-provider-key"
   },
   "usage": {
-    "turns": 9,
-    "fetches": 2,
-    "searches": 5,
-    "inputTokens": 17072,
-    "outputTokens": 3339
+    "turns": 2,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 3785,
+    "outputTokens": 1184
   }
 }
