@@ -10,8 +10,8 @@ import { loadPrograms, loadLeadsFrom, visibleLeads } from '../lib/data'
 import { sortIndex, toIndexEntry, toIndexEntryFromLead } from '../lib/filters'
 
 // Build-time only: the client reads the embedded index below, never data.ts.
-// The home lists everything: active programs first, then unverified leads, then
-// closed programs. Each card carries its own lifecycle + trust labels.
+// The home lists everything: active programs first, then unconfirmed leads, then
+// closed programs. Each card carries its own lifecycle labels.
 const programs = loadPrograms()
 const leads = visibleLeads(loadLeadsFrom('src/data/leads'))
 

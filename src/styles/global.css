@@ -452,7 +452,7 @@ time,
 }
 
 /* --------------------------------------------------------------------------
-   Status badges, chips and pills: the trust system made visible
+   Status badges, chips and pills: lifecycle and evidence, made visible
    -------------------------------------------------------------------------- */
 
 .status-badge {
@@ -2471,85 +2471,6 @@ legend.field-label {
   min-height: 2.75rem;
   color: var(--color-accent);
   font-weight: 600;
-}
-
-.trust-label {
-  margin: 0;
-  color: var(--color-text-muted);
-  font-size: var(--type-xs);
-  line-height: var(--leading-xs);
-}
-
-/* --------------------------------------------------------------------------
-   Listing: trust score disclosure
-   -------------------------------------------------------------------------- */
-
-.trust-panel {
-  margin-top: var(--space-4);
-  padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-large);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-card);
-}
-
-.trust-panel summary {
-  display: flex;
-  align-items: center;
-  min-height: 2.75rem;
-  cursor: pointer;
-  color: var(--color-text);
-  font-size: var(--type-sm);
-  font-weight: 700;
-}
-
-.trust-panel summary:focus-visible {
-  outline: 2px solid var(--color-focus-ring);
-  outline-offset: 3px;
-}
-
-.trust-panel__intro {
-  max-width: 65ch;
-  margin: var(--space-2) 0 var(--space-3);
-  color: var(--color-text-muted);
-  font-size: var(--type-sm);
-  line-height: var(--leading-sm);
-}
-
-.trust-factors {
-  display: grid;
-  gap: var(--space-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.trust-factor {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--space-1) var(--space-3);
-  padding-top: var(--space-2);
-  border-top: 1px solid var(--color-border);
-  font-size: var(--type-sm);
-  line-height: var(--leading-sm);
-}
-
-.trust-factor:first-child {
-  padding-top: 0;
-  border-top: 0;
-}
-
-.trust-factor__note {
-  flex: 1 1 20ch;
-  min-width: 0;
-  color: var(--color-text-muted);
-}
-
-.trust-factor__value {
-  color: var(--color-text);
-  font-size: var(--type-xs);
-  font-variant-numeric: tabular-nums;
 }
 
 /* --------------------------------------------------------------------------
