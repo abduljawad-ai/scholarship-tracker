@@ -1,8 +1,8 @@
 {
   "programId": "provision-of-higher-education-opportunities-for-the-students",
   "seedId": "hec-balochistan-fata-opportunities",
-  "researchedAt": "2026-12-01T10:45:11.635Z",
-  "notes": "The HEC Balochistan & Erstwhile FATA (Phase-III) scholarship program is active for Batch-V. The official page provides the deadline and application instructions.",
+  "researchedAt": "2026-12-01T17:27:35.781Z",
+  "notes": "The scholarship is for students from Balochistan and erstwhile FATA to pursue undergraduate studies. The official HEC page confirms the deadline for the current batch (Batch-V) is December 14, 2026.",
   "sources": [
     {
       "url": "https://www.hec.gov.pk/english/scholarshipsgrants/BF-III/Pages/default.aspx",
@@ -25,16 +25,9 @@
     ]
   },
   "verifier": {
-    "ok": false,
-    "problems": [
-      {
-        "field": "cycles[0].apply.url",
-        "problem": "The apply URL is missing from the draft, but the source page provides a link."
-      }
-    ],
-    "fixes": {
-      "cycles[0].apply.url": "https://scholarships.hec.gov.pk/"
-    },
+    "ok": true,
+    "problems": [],
+    "fixes": {},
     "passedFields": [
       "fundedLevels",
       "applicantStages",
@@ -43,8 +36,7 @@
       "eligibility.other",
       "funding.type",
       "cycles[0].dates.deadline",
-      "cycles[0].label",
-      "cycles[0].apply.url"
+      "cycles[0].label"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:8",
@@ -54,7 +46,7 @@
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 3622,
+    "inputTokens": 3634,
     "outputTokens": 1374
   }
 }

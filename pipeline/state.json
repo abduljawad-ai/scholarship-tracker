@@ -247,10 +247,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 55
+        "2026-12-01": 57
       },
       "tokensByDay": {
-        "2026-12-01": 81383
+        "2026-12-01": 86199
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -310,10 +310,10 @@
         },
         "gemini:1": {
           "callsByDay": {
-            "2026-12-01": 18
+            "2026-12-01": 19
           },
           "tokensByDay": {
-            "2026-12-01": 26040
+            "2026-12-01": 28969
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -323,10 +323,10 @@
         },
         "gemini:8": {
           "callsByDay": {
-            "2026-12-01": 20
+            "2026-12-01": 21
           },
           "tokensByDay": {
-            "2026-12-01": 31150
+            "2026-12-01": 33037
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -15286,8 +15286,8 @@
     "provision-of-higher-education-opportunities-for-the-students": {
       "seedId": "hec-balochistan-fata-opportunities",
       "programId": "provision-of-higher-education-opportunities-for-the-students",
-      "status": "researching",
-      "verification": "partial",
+      "status": "published",
+      "verification": "passed",
       "passedFields": [
         "fundedLevels",
         "applicantStages",
@@ -15296,23 +15296,22 @@
         "eligibility.other",
         "funding.type",
         "cycles[0].dates.deadline",
-        "cycles[0].label",
-        "cycles[0].apply.url"
+        "cycles[0].label"
       ],
       "attempts": 6,
-      "notes": "The HEC Balochistan & Erstwhile FATA (Phase-III) scholarship program is active for Batch-V. The official page provides the deadline and application instructions.",
+      "notes": "The scholarship is for students from Balochistan and erstwhile FATA to pursue undergraduate studies. The official HEC page confirms the deadline for the current batch (Batch-V) is December 14, 2026.",
       "sources": [
         "https://www.hec.gov.pk/english/scholarshipsgrants/BF-III/Pages/default.aspx"
       ],
       "sourceHashes": {
         "https://www.hec.gov.pk/english/scholarshipsgrants/BF-III/Pages/default.aspx": "d1d3e2054daa07ae12cb3162297a1ac20d86147c971ac24b5e2d8747ef81d2da"
       },
-      "lastResearchedAt": "2026-12-01T10:45:11.635Z",
-      "turns": 10,
-      "fetches": 5,
+      "lastResearchedAt": "2026-12-01T17:27:35.781Z",
+      "turns": 12,
+      "fetches": 6,
       "searches": 0,
-      "inputTokens": 16727,
-      "outputTokens": 6393,
+      "inputTokens": 20361,
+      "outputTokens": 7767,
       "lastError": null,
       "updatedAt": "2026-12-01T17:27:35.781Z"
     },
@@ -17329,6 +17328,25 @@
       "searches": 0,
       "inputTokens": 3797,
       "outputTokens": 1482,
+      "lastError": null,
+      "updatedAt": "2026-12-01T17:27:35.781Z"
+    },
+    "hec-gwadar-undergraduate-scholarships": {
+      "seedId": "hec-gwadar-undergraduate-scholarships",
+      "programId": "hec-gwadar-undergraduate-scholarships",
+      "status": "researching",
+      "verification": null,
+      "passedFields": [],
+      "attempts": 1,
+      "notes": null,
+      "sources": [],
+      "sourceHashes": {},
+      "lastResearchedAt": null,
+      "turns": 0,
+      "fetches": 0,
+      "searches": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
       "lastError": null,
       "updatedAt": "2026-12-01T17:27:35.781Z"
     }
