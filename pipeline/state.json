@@ -229,10 +229,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 14
+        "2026-12-01": 17
       },
       "tokensByDay": {
-        "2026-12-01": 20410
+        "2026-12-01": 28749
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -280,10 +280,10 @@
         "gemini:2": {
           "callsByDay": {
             "2026-11-29": 1,
-            "2026-12-01": 5
+            "2026-12-01": 6
           },
           "tokensByDay": {
-            "2026-12-01": 7526
+            "2026-12-01": 9098
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -292,10 +292,10 @@
         },
         "gemini:1": {
           "callsByDay": {
-            "2026-12-01": 5
+            "2026-12-01": 7
           },
           "tokensByDay": {
-            "2026-12-01": 4399
+            "2026-12-01": 11166
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -17121,6 +17121,43 @@
     "iba-karachi-nthp": {
       "seedId": "iba-karachi-nthp",
       "programId": "iba-karachi-nthp",
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fundedLevels",
+        "applicantStages",
+        "fields",
+        "eligibility.minDegree",
+        "eligibility.minMarks",
+        "eligibility.nationalities",
+        "eligibility.other",
+        "funding.type",
+        "funding.otherBenefits",
+        "cycles[0].label",
+        "cycles[1].label",
+        "cycles[0].dates.deadline",
+        "cycles[1].dates.deadline"
+      ],
+      "attempts": 1,
+      "notes": "The IBA National Talent Hunt Program (NTHP) is an orientation and aptitude test preparation program for underprivileged students in Pakistan. It is not a degree program itself but prepares students for the IBA undergraduate admission process. It provides free training, study materials, and mock tests. Eligibility requires 80% or above in HSSC-I and financial need. Two cycles are mentioned: 2027 (deadline Dec 15, 2027) and 2028 (deadline Feb 1, 2027).",
+      "sources": [
+        "https://nthp.iba.edu.pk/"
+      ],
+      "sourceHashes": {
+        "https://nthp.iba.edu.pk/": "7a4e2a22fef3f2ba029c78acfb459acd114ded71d56ed736815eb2081e995aa1"
+      },
+      "lastResearchedAt": "2026-12-01T17:27:35.781Z",
+      "turns": 3,
+      "fetches": 1,
+      "searches": 0,
+      "inputTokens": 7502,
+      "outputTokens": 2877,
+      "lastError": null,
+      "updatedAt": "2026-12-01T17:27:35.781Z"
+    },
+    "hec-indigenous-phd-5000-fellowships": {
+      "seedId": "hec-indigenous-phd-5000-fellowships",
+      "programId": "hec-indigenous-phd-5000-fellowships",
       "status": "researching",
       "verification": null,
       "passedFields": [],
