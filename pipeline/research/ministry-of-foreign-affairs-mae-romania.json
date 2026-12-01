@@ -1,27 +1,39 @@
 {
   "programId": "ministry-of-foreign-affairs-mae-romania",
   "seedId": "romanian-government-scholarships",
-  "researchedAt": "2026-12-01T10:45:11.635Z",
-  "notes": "The Ministry of Foreign Affairs (MAE) Romania scholarship is confirmed for non-EU citizens, including Pakistan. It covers bachelor, master, and PhD levels (excluding medical fields). Official sources indicate a recurring deadline of March 31st for recent cycles. I have sufficient information to draft the scholarship entry.",
+  "researchedAt": "2026-12-01T17:27:35.781Z",
+  "notes": "The Ministry of Foreign Affairs (MAE) scholarship for 2026-2027 is open to non-EU citizens, including Pakistanis. It covers Bachelor, Master, and PhD levels. Medicine, Dental Medicine, and Pharmacy are excluded. The deadline is 31 March 2026. The application is online via the dedicated portal.",
   "sources": [
     {
       "url": "https://scholarships.studyinromania.gov.ro/",
       "title": null,
       "parentUrl": null,
       "class": "gov"
+    },
+    {
+      "url": "https://studyinromania.gov.ro/mfa_2026-2027",
+      "title": null,
+      "parentUrl": "https://scholarships.studyinromania.gov.ro/",
+      "class": "gov"
     }
   ],
   "support": [
     {
-      "field": "eligibility.minMarks",
-      "value": "7",
-      "sourceUrl": "https://scholarships.studyinromania.gov.ro/",
-      "quote": "an average of the study years, for the last graduated school, of at least 7 (seven) corresponding to the scoring system in Romania or the \"Good\" score"
+      "field": "cycles[0].dates.deadline",
+      "value": "2026-03-31",
+      "sourceUrl": "https://studyinromania.gov.ro/mfa_2026-2027",
+      "quote": "Deadline for submitting your application: 31 March 2026"
+    },
+    {
+      "field": "cycles[0].dates.resultsDate",
+      "value": "2026-07-15",
+      "sourceUrl": "https://studyinromania.gov.ro/mfa_2026-2027",
+      "quote": "Announcing the selection results: around 15 July 2026"
     }
   ],
   "sectionSources": {
     "cycles": [
-      "https://haga.mae.ro/en/local-news/1989"
+      "https://studyinromania.gov.ro/mfa_2026-2027"
     ]
   },
   "verifier": {
@@ -29,7 +41,7 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, which overlaps with fundedLevels. The program is for students applying to study these levels, not for those already enrolled in them."
+        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, which are the same as the funded levels. According to the instructions, applicant stages should be one level below the funded level (e.g., intermediate for bachelor, bachelor for master)."
       }
     ],
     "fixes": {
@@ -41,11 +53,12 @@
     "passedFields": [
       "fundedLevels",
       "fields",
-      "eligibility.minMarks",
       "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
       "funding.otherBenefits",
+      "cycles[0].dates.deadline",
+      "cycles[0].dates.resultsDate",
       "cycles[0].label",
       "applicantStages"
     ],
@@ -54,10 +67,10 @@
     "warning": "same-provider-key"
   },
   "usage": {
-    "turns": 4,
-    "fetches": 1,
+    "turns": 8,
+    "fetches": 5,
     "searches": 1,
-    "inputTokens": 8444,
-    "outputTokens": 1956
+    "inputTokens": 15725,
+    "outputTokens": 3172
   }
 }
