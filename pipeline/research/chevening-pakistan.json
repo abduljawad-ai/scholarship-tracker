@@ -1,0 +1,63 @@
+{
+  "programId": "chevening-pakistan",
+  "seedId": "chevening",
+  "researchedAt": "2026-12-01T07:30:23.162Z",
+  "notes": "The Chevening Scholarship for Pakistan is currently closed for the 2027-2028 cycle. The official page confirms the status as closed and provides no upcoming dates or active application links. All specific date fields are set to null.",
+  "sources": [
+    {
+      "url": "https://www.chevening.org/scholarship/pakistan/",
+      "title": null,
+      "parentUrl": null,
+      "class": "official-provider"
+    }
+  ],
+  "support": [],
+  "sectionSources": {
+    "cycles": [
+      "https://www.chevening.org/scholarship/pakistan/"
+    ]
+  },
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "eligibility.other",
+        "problem": "The provided excerpt does not contain the specific eligibility requirements listed (undergraduate degree, two years work experience, return to home country)."
+      },
+      {
+        "field": "funding.otherBenefits",
+        "problem": "The provided excerpt does not list the specific funding benefits."
+      },
+      {
+        "field": "guide.documents",
+        "problem": "The provided excerpt does not list the required documents."
+      }
+    ],
+    "fixes": {
+      "eligibility.other": null,
+      "funding.otherBenefits": null,
+      "guide.documents": null
+    },
+    "passedFields": [
+      "fundedLevels",
+      "applicantStages",
+      "fields",
+      "eligibility.nationalities",
+      "funding.type",
+      "cycles[0].label",
+      "eligibility.other",
+      "funding.otherBenefits",
+      "guide.documents"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:8",
+    "warning": "same-provider-key"
+  },
+  "usage": {
+    "turns": 2,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 3740,
+    "outputTokens": 1437
+  }
+}
