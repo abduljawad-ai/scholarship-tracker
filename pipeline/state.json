@@ -244,10 +244,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 814
+        "2026-12-01": 818
       },
       "tokensByDay": {
-        "2026-12-01": 1503141
+        "2026-12-01": 1510846
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -307,10 +307,10 @@
         },
         "gemini:1": {
           "callsByDay": {
-            "2026-12-01": 270
+            "2026-12-01": 272
           },
           "tokensByDay": {
-            "2026-12-01": 500620
+            "2026-12-01": 506308
           },
           "cooldownUntil": "2026-12-01T07:59:59.421Z",
           "lastError": "lease failed",
@@ -320,10 +320,10 @@
         },
         "gemini:8": {
           "callsByDay": {
-            "2026-12-01": 271
+            "2026-12-01": 273
           },
           "tokensByDay": {
-            "2026-12-01": 481047
+            "2026-12-01": 483064
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -14797,34 +14797,40 @@
     "institute-of-business-administration-iba-karachi": {
       "seedId": "iba-karachi-nthp",
       "programId": "institute-of-business-administration-iba-karachi",
-      "status": "researching",
-      "verification": "failed",
+      "status": "published",
+      "verification": "partial",
       "passedFields": [
         "fundedLevels",
         "applicantStages",
         "fields",
+        "eligibility.minDegree",
+        "eligibility.minMarks",
         "eligibility.nationalities",
         "eligibility.other",
         "funding.type",
         "funding.otherBenefits",
+        "cycles[0].dates.opens",
+        "cycles[0].dates.deadline",
         "cycles[0].label",
-        "cycles[0].dates.deadline"
+        "cycles[0].status",
+        "cycles[0].apply.url"
       ],
       "attempts": 5,
-      "notes": "Read IBA Karachi Financial Assistance page (https://www.iba.edu.pk/financialassistance/). Need to locate scholarship deadline and application URL.",
+      "notes": "I have identified the IBA National Talent Hunt Program (NTHP). It is an orientation and aptitude test preparation program for students who have completed their intermediate education. The program is currently accepting applications for the 2028 cycle. I have the application portal URL and the deadline for the 2028 cycle.",
       "sources": [
-        "https://www.iba.edu.pk/financialassistance/"
+        "https://nthp.iba.edu.pk/"
       ],
       "sourceHashes": {
         "https://www.iba.edu.pk/financialassistance/": "23e6221b8deeef72dcd8209488be9d11a79c26bf9a2521833dd851492918f50f",
-        "https://www.iba.edu.pk/financialassistance/important-dates.php": "4226dcb9b9039a233487bf631dd17f29df2238699e4a3da2cb75b8f1792ae1e5"
+        "https://www.iba.edu.pk/financialassistance/important-dates.php": "4226dcb9b9039a233487bf631dd17f29df2238699e4a3da2cb75b8f1792ae1e5",
+        "https://nthp.iba.edu.pk/": "7a4e2a22fef3f2ba029c78acfb459acd114ded71d56ed736815eb2081e995aa1"
       },
-      "lastResearchedAt": "2026-12-01T07:35:37.946Z",
-      "turns": 10,
-      "fetches": 6,
+      "lastResearchedAt": "2026-12-01T10:45:11.635Z",
+      "turns": 12,
+      "fetches": 7,
       "searches": 2,
-      "inputTokens": 22529,
-      "outputTokens": 4498,
+      "inputTokens": 26393,
+      "outputTokens": 5586,
       "lastError": null,
       "updatedAt": "2026-12-01T10:45:11.635Z"
     },
@@ -15232,10 +15238,10 @@
     "hec-indigenous-phd-5000-fellowships": {
       "seedId": "hec-indigenous-phd-5000-fellowships",
       "programId": null,
-      "status": "paused",
+      "status": "researching",
       "verification": "failed",
       "passedFields": [],
-      "attempts": 3,
+      "attempts": 4,
       "notes": "The HEC Indigenous Ph.D. Fellowship Program Phase-II is a government-funded scholarship for Pakistani nationals. The official page confirms the program exists but does not currently list an active application cycle, deadline, or specific portal link for a new intake.",
       "sources": [
         "https://www.hec.gov.pk/english/scholarshipsgrants/IPHDFP5000F/Pages/default.aspx"
@@ -15252,8 +15258,8 @@
       "searches": 9,
       "inputTokens": 54915,
       "outputTokens": 12275,
-      "lastError": "no-capacity",
-      "updatedAt": "2026-12-01T10:31:41.547Z"
+      "lastError": null,
+      "updatedAt": "2026-12-01T10:45:11.635Z"
     },
     "sukkur-iba-university": {
       "seedId": "sukkur-iba-nthp",
@@ -16074,10 +16080,10 @@
     "hec-overseas-scholarships-ms-phd": {
       "seedId": "hec-overseas-scholarships-ms-phd",
       "programId": null,
-      "status": "paused",
+      "status": "researching",
       "verification": "failed",
       "passedFields": [],
-      "attempts": 2,
+      "attempts": 3,
       "notes": "The Higher Education Commission (HEC) Pakistan offers an overseas PhD scholarship under Phase‑III (Batch‑4). Applications are open with a deadline of 28‑August‑2026. The scholarship is fully for PhD studies, targeting Pakistani nationals, but specific funding details and application portal URL are not provided in the excerpts.",
       "sources": [
         "https://www.hec.gov.pk/english/scholarshipsgrants/OSSP/Pages/default.aspx"
@@ -16093,8 +16099,8 @@
       "searches": 2,
       "inputTokens": 28512,
       "outputTokens": 5502,
-      "lastError": "no-capacity",
-      "updatedAt": "2026-12-01T10:31:41.547Z"
+      "lastError": null,
+      "updatedAt": "2026-12-01T10:45:11.635Z"
     },
     "hec-law-graduates-scholarship-program": {
       "seedId": "hec-law-graduates-scholarship-program",

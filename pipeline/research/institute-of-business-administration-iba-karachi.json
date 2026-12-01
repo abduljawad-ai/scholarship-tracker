@@ -1,8 +1,8 @@
 {
   "programId": "institute-of-business-administration-iba-karachi",
   "seedId": "iba-karachi-nthp",
-  "researchedAt": "2026-12-01T10:31:41.547Z",
-  "notes": "The IBA National Talent Hunt Program (NTHP) is an orientation and aptitude test preparation program for underprivileged students in Pakistan. It is not a degree program itself but prepares students for the IBA undergraduate admission process. It provides free training, study materials, and mock tests. Eligibility requires 80% or above in HSSC-I and financial need. Two cycles are mentioned: 2027 (deadline Dec 15, 2027) and 2028 (deadline Feb 1, 2027).",
+  "researchedAt": "2026-12-01T10:45:11.635Z",
+  "notes": "I have identified the IBA National Talent Hunt Program (NTHP). It is an orientation and aptitude test preparation program for students who have completed their intermediate education. The program is currently accepting applications for the 2028 cycle. I have the application portal URL and the deadline for the 2028 cycle.",
   "sources": [
     {
       "url": "https://nthp.iba.edu.pk/",
@@ -13,22 +13,16 @@
   ],
   "support": [
     {
-      "field": "cycles[0].dates.deadline",
-      "value": "2027-12-15",
-      "sourceUrl": "https://nthp.iba.edu.pk/",
-      "quote": "The Stage 1 One-page Pre-Application Form will be open from 7 October 2026 to 15 December 2027."
-    },
-    {
-      "field": "cycles[1].dates.deadline",
-      "value": "2027-02-01",
+      "field": "cycles[0].dates.opens",
+      "value": "2026-10-07",
       "sourceUrl": "https://nthp.iba.edu.pk/",
       "quote": "The Stage 1 One-page Pre-Application Form will be open from 7 October 2026 to 1 February 2027."
     },
     {
-      "field": "eligibility.minMarks",
-      "value": "80%",
+      "field": "cycles[0].dates.deadline",
+      "value": "2027-02-01",
       "sourceUrl": "https://nthp.iba.edu.pk/",
-      "quote": "Have obtained 80% or above marks in the HSSC-I examination from any Board of Secondary Education in Pakistan in the year 2026."
+      "quote": "The Stage 1 One-page Pre-Application Form will be open from 7 October 2026 to 1 February 2027."
     }
   ],
   "sectionSources": {
@@ -40,23 +34,21 @@
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].dates.deadline",
-        "problem": "The draft lists 2027-12-15, but the support quote states the deadline is 15 December 2026 (implied by the 2026 start date) or the provided quote text is inconsistent with the year 2027."
+        "field": "cycles[0].status",
+        "problem": "The cycle 2028 dates (Oct 2026 to Feb 2027) have passed relative to the current date (Dec 2026), but the status is marked as 'open' without verification of current availability."
       },
       {
-        "field": "cycles[1].dates.deadline",
-        "problem": "The draft lists 2027-02-01, but the support quote states 1 February 2027, which is a valid date but the draft labels this as the 2028 cycle."
-      },
-      {
-        "field": "applicantStages",
-        "problem": "The draft lists 'intermediate' as the applicant stage for a bachelor's program, which is correct, but the fields listed (Business Administration, Computer Science, etc.) are undergraduate programs, not intermediate subjects."
+        "field": "cycles[0].apply.url",
+        "problem": "The apply URL is null, but the source provides a specific URL: https://talenthunt.iba.edu.pk/"
       }
     ],
     "fixes": {
-      "cycles[0].dates.deadline": "2026-12-15"
+      "cycles[0].status": "closed",
+      "cycles[0].apply.url": "https://talenthunt.iba.edu.pk/"
     },
     "passedFields": [
       "fundedLevels",
+      "applicantStages",
       "fields",
       "eligibility.minDegree",
       "eligibility.minMarks",
@@ -64,19 +56,21 @@
       "eligibility.other",
       "funding.type",
       "funding.otherBenefits",
+      "cycles[0].dates.opens",
+      "cycles[0].dates.deadline",
       "cycles[0].label",
-      "cycles[1].label",
-      "cycles[0].dates.deadline"
+      "cycles[0].status",
+      "cycles[0].apply.url"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:1",
     "warning": "same-provider-key"
   },
   "usage": {
-    "turns": 3,
+    "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 7502,
-    "outputTokens": 2877
+    "inputTokens": 3864,
+    "outputTokens": 1088
   }
 }
