@@ -236,10 +236,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 66
+        "2026-12-01": 69
       },
       "tokensByDay": {
-        "2026-12-01": 111201
+        "2026-12-01": 117158
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -312,10 +312,10 @@
         },
         "gemini:8": {
           "callsByDay": {
-            "2026-12-01": 40
+            "2026-12-01": 43
           },
           "tokensByDay": {
-            "2026-12-01": 64770
+            "2026-12-01": 70727
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -4909,33 +4909,33 @@
       "updatedAt": "2026-12-01T07:35:37.946Z"
     },
     "higher-education-commission-hec-pakistan": {
-      "seedId": "hec-overseas-scholarships-ms-phd",
+      "seedId": "hec-us-pakistan-knowledge-corridor",
       "programId": "higher-education-commission-hec-pakistan",
       "status": "published",
-      "verification": "passed",
+      "verification": "partial",
       "passedFields": [
         "fundedLevels",
         "applicantStages",
-        "fields",
+        "eligibility.englishTest",
         "eligibility.nationalities",
-        "eligibility.other",
         "funding.type",
-        "cycles[0].label"
+        "cycles[0].label",
+        "cycles[0].status"
       ],
       "attempts": 1,
-      "notes": "The HEC Overseas Scholarship for MS/MPhil leading to PhD is a government-funded program for Pakistani students. The official page confirms the program is currently closed for new awards.",
+      "notes": "The HEC US-Pakistan Knowledge Corridor PhD Scholarship program is a government-funded initiative for Pakistani students to pursue PhDs in top-ranked US universities. The program requires admission to top 100 QS-ranked US universities and specific test scores (GRE/HAT). The page indicates scholarships are currently open, but no specific deadline is provided on the main page.",
       "sources": [
-        "https://www.hec.gov.pk/english/scholarshipsgrants/OSSP/Pages/default.aspx"
+        "https://www.hec.gov.pk/english/scholarshipsgrants/US-Pakcorridor/Pages/default.aspx"
       ],
       "sourceHashes": {
-        "https://www.hec.gov.pk/english/scholarshipsgrants/OSSP/Pages/default.aspx": "74aab36775eb5360f700da1bf18e151b171bd6a62672cb3ee8798ec9cef7e00c"
+        "https://www.hec.gov.pk/english/scholarshipsgrants/US-Pakcorridor/Pages/default.aspx": "41e0917c1f4801074b98e48856586df4978008e0318bb36c2552f3e06cbd2bfc"
       },
       "lastResearchedAt": "2026-12-01T07:35:37.946Z",
       "turns": 2,
       "fetches": 1,
       "searches": 0,
-      "inputTokens": 3084,
-      "outputTokens": 1373,
+      "inputTokens": 3162,
+      "outputTokens": 981,
       "lastError": null,
       "updatedAt": "2026-12-01T07:35:37.946Z"
     }
