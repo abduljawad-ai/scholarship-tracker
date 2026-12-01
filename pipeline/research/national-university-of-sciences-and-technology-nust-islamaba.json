@@ -1,0 +1,69 @@
+{
+  "programId": "national-university-of-sciences-and-technology-nust-islamaba",
+  "seedId": "nust-need-based-financial-aid",
+  "researchedAt": "2026-12-01T09:00:34.141Z",
+  "notes": "The PEEF scholarship at NUST is for undergraduate and master's students with Punjab domicile. Eligibility includes 60% marks in previous exams and household income <= 60,000 PKR. Applications are submitted through the institution, not directly online. No specific deadline is provided on the official page; it is announced tentatively in September/October.",
+  "sources": [
+    {
+      "url": "https://nust.edu.pk/admissions/scholarships/",
+      "title": null,
+      "parentUrl": null,
+      "class": "edu"
+    },
+    {
+      "url": "https://nust.edu.pk/admissions/scholarships/punjab-educational-endowment-fund-peef-scholarships/",
+      "title": null,
+      "parentUrl": "https://nust.edu.pk/admissions/scholarships/",
+      "class": "edu"
+    }
+  ],
+  "support": [],
+  "sectionSources": {
+    "cycles": [
+      "https://nust.edu.pk/admissions/scholarships/punjab-educational-endowment-fund-peef-scholarships/"
+    ]
+  },
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "cycles[0].status",
+        "problem": "The status is marked as upcoming for 2024-2025, but the current date is 2026, making this cycle outdated."
+      },
+      {
+        "field": "sources[0].lastVerified",
+        "problem": "The lastVerified date is set to 2026-12-01, which is a future date relative to the current time."
+      },
+      {
+        "field": "sources[1].lastVerified",
+        "problem": "The lastVerified date is set to 2026-12-01, which is a future date relative to the current time."
+      }
+    ],
+    "fixes": {
+      "cycles[0].status": "closed",
+      "sources[0].lastVerified": null,
+      "sources[1].lastVerified": null
+    },
+    "passedFields": [
+      "fundedLevels",
+      "applicantStages",
+      "eligibility.minMarks",
+      "eligibility.nationalities",
+      "eligibility.other",
+      "cycles[0].label",
+      "cycles[0].status",
+      "sources[0].lastVerified",
+      "sources[1].lastVerified"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:2",
+    "warning": "same-provider-key"
+  },
+  "usage": {
+    "turns": 12,
+    "fetches": 2,
+    "searches": 4,
+    "inputTokens": 39021,
+    "outputTokens": 4474
+  }
+}
