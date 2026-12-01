@@ -1,8 +1,8 @@
 {
   "programId": "tempus-public-foundation-ministry-of-foreign-affairs-and-tra",
   "seedId": "stipendium-hungaricum-programme",
-  "researchedAt": "2026-12-01T10:45:11.635Z",
-  "notes": "The Stipendium Hungaricum Scholarship Programme is a government-funded scholarship for international students, including Pakistanis. The official application portal is https://apply.stipendiumhungaricum.hu/. The current cycle deadline is 2026-01-15.",
+  "researchedAt": "2026-12-01T17:27:35.781Z",
+  "notes": "The Stipendium Hungaricum Scholarship Programme is a government-funded scholarship for international students, including Pakistanis. The official application page provides a timeline for the 2026 cycle, with a submission deadline of 2026-01-15. The application portal is the online system of the Tempus Public Foundation.",
   "sources": [
     {
       "url": "https://stipendiumhungaricum.hu/apply/",
@@ -11,7 +11,26 @@
       "class": "official-provider"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "cycles[0].dates.deadline",
+      "value": "2026-01-15",
+      "sourceUrl": "https://stipendiumhungaricum.hu/apply/",
+      "quote": "2026-01-15\nSubmitting application: to TPF and to Sendiong partner"
+    },
+    {
+      "field": "cycles[0].dates.resultsDate",
+      "value": "2026-06-30",
+      "sourceUrl": "https://stipendiumhungaricum.hu/apply/",
+      "quote": "2026-06-30\nNotification about selection results"
+    },
+    {
+      "field": "cycles[0].apply.url",
+      "value": "https://stipendiumhungaricum.hu/apply/",
+      "sourceUrl": "https://stipendiumhungaricum.hu/apply/",
+      "quote": "All applications shall be submitted through the online application system of Tempus Public Foundation."
+    }
+  ],
   "sectionSources": {
     "cycles": [
       "https://stipendiumhungaricum.hu/apply/"
@@ -22,15 +41,11 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, which implies they are already enrolled in these levels. The program is for students applying to these levels, so the applicant stages should be 'intermediate' (for bachelor applicants) and 'bachelor' (for master applicants)."
+        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, which are the same as the funded levels. Applicants for bachelor programs are typically at the 'intermediate' stage, and applicants for master programs are at the 'bachelor' stage."
       },
       {
-        "field": "cycles[0].dates.deadline",
-        "problem": "The draft has a null deadline in the cycles object, but the source provides a specific date of 2026-01-15."
-      },
-      {
-        "field": "cycles[0].apply.url",
-        "problem": "The draft has a null apply URL, but the source provides a clear path to the online registration interface."
+        "field": "guide.timeline",
+        "problem": "The timeline includes dates (2026-02-28, 2026-05-23) that are not reflected in the cycles object, and the timeline entries are missing the 2026-03-15 milestone mentioned in the source."
       }
     ],
     "fixes": {
@@ -38,30 +53,34 @@
         "intermediate",
         "bachelor"
       ],
-      "cycles[0].dates.deadline": "2026-01-15",
-      "cycles[0].apply.url": "https://apply.stipendiumhungaricum.hu/"
+      "guide.timeline": [
+        "2026-01-15: Submitting application",
+        "2026-02-28: First selection point",
+        "2026-03-15: Statement of the Supervisor",
+        "2026-05-23: Second selection point",
+        "2026-06-30: Notification about selection results"
+      ]
     },
     "passedFields": [
       "fundedLevels",
-      "fields",
       "eligibility.nationalities",
-      "eligibility.other",
       "funding.type",
-      "funding.otherBenefits",
+      "cycles[0].dates.deadline",
+      "cycles[0].dates.resultsDate",
+      "cycles[0].apply.url",
       "cycles[0].label",
       "applicantStages",
-      "cycles[0].dates.deadline",
-      "cycles[0].apply.url"
+      "guide.timeline"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:1",
     "warning": "same-provider-key"
   },
   "usage": {
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 5161,
-    "outputTokens": 1907
+    "inputTokens": 5133,
+    "outputTokens": 1372
   }
 }

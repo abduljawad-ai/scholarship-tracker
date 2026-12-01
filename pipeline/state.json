@@ -258,10 +258,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 200
+        "2026-12-01": 202
       },
       "tokensByDay": {
-        "2026-12-01": 340941
+        "2026-12-01": 345729
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -321,10 +321,10 @@
         },
         "gemini:1": {
           "callsByDay": {
-            "2026-12-01": 63
+            "2026-12-01": 65
           },
           "tokensByDay": {
-            "2026-12-01": 104621
+            "2026-12-01": 109409
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -16311,19 +16311,18 @@
     "tempus-public-foundation-ministry-of-foreign-affairs-and-tra": {
       "seedId": "stipendium-hungaricum-programme",
       "programId": "tempus-public-foundation-ministry-of-foreign-affairs-and-tra",
-      "status": "verifying",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
-        "fields",
         "eligibility.nationalities",
-        "eligibility.other",
         "funding.type",
-        "funding.otherBenefits",
+        "cycles[0].dates.deadline",
+        "cycles[0].dates.resultsDate",
+        "cycles[0].apply.url",
         "cycles[0].label",
         "applicantStages",
-        "cycles[0].dates.deadline",
-        "cycles[0].apply.url"
+        "guide.timeline"
       ],
       "attempts": 6,
       "notes": "The Stipendium Hungaricum Scholarship Programme is a government-funded scholarship for international students, including Pakistanis. The official application page provides a timeline for the 2026 cycle, with a submission deadline of 2026-01-15. The application portal is the online system of the Tempus Public Foundation.",
@@ -16336,7 +16335,7 @@
         "https://apply.stipendiumhungaricum.hu": "0faa0dfaf5a9bd83dfa59de74ae97308334cee452ba5828d6770a8c8bc4ba557",
         "https://apply.stipendiumhungaricum.hu/": "0faa0dfaf5a9bd83dfa59de74ae97308334cee452ba5828d6770a8c8bc4ba557"
       },
-      "lastResearchedAt": "2026-12-01T10:45:11.635Z",
+      "lastResearchedAt": "2026-12-01T17:27:35.781Z",
       "turns": 16,
       "fetches": 8,
       "searches": 3,
@@ -17060,7 +17059,7 @@
     "gates-cambridge-trust-bill-melinda-gates-foundation": {
       "seedId": "gates-cambridge-scholarship",
       "programId": "gates-cambridge-trust-bill-melinda-gates-foundation",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -17073,7 +17072,7 @@
         "applicantStages",
         "cycles[0].dates.opens"
       ],
-      "attempts": 5,
+      "attempts": 6,
       "notes": "Confirmed Gates Cambridge is open to Pakistani students for postgraduate study (Master's and PhD). The 2027/8 cycle is open. Deadlines for non-US citizens are dependent on the course, typically December 2026 or January 2027.",
       "sources": [
         "https://www.gatescambridge.org/",
@@ -17092,7 +17091,7 @@
       "inputTokens": 47685,
       "outputTokens": 11118,
       "lastError": null,
-      "updatedAt": "2026-12-01T10:45:11.635Z"
+      "updatedAt": "2026-12-01T17:27:35.781Z"
     },
     "irish-research-council-research-ireland": {
       "seedId": "government-of-ireland-postgraduate-scholarship",
