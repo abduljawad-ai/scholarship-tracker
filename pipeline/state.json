@@ -119,10 +119,10 @@
       "callsByDay": {
         "2026-11-28": 9,
         "2026-11-29": 91,
-        "2026-12-01": 2
+        "2026-12-01": 3
       },
       "tokensByDay": {
-        "2026-12-01": 3331
+        "2026-12-01": 4981
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -171,9 +171,12 @@
         "groq:4": {
           "callsByDay": {
             "2026-11-28": 1,
-            "2026-11-29": 12
+            "2026-11-29": 12,
+            "2026-12-01": 1
           },
-          "tokensByDay": {},
+          "tokensByDay": {
+            "2026-12-01": 1650
+          },
           "cooldownUntil": null,
           "lastError": "lease failed",
           "fingerprint": "befb43dc8ceff7c4",
@@ -232,10 +235,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 27
+        "2026-12-01": 41
       },
       "tokensByDay": {
-        "2026-12-01": 41614
+        "2026-12-01": 56841
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -283,35 +286,35 @@
         "gemini:2": {
           "callsByDay": {
             "2026-11-29": 1,
-            "2026-12-01": 8
+            "2026-12-01": 13
           },
           "tokensByDay": {
-            "2026-12-01": 11211
+            "2026-12-01": 16817
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
           "fingerprint": "0a8b332a259b8aa9",
-          "lastFailureKind": "request"
+          "lastFailureKind": "network"
         },
         "gemini:1": {
           "callsByDay": {
-            "2026-12-01": 9
+            "2026-12-01": 14
           },
           "tokensByDay": {
-            "2026-12-01": 15384
+            "2026-12-01": 20146
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
           "fingerprint": "63c436fd852eb9ba",
           "disabledAt": null,
-          "lastFailureKind": "network"
+          "lastFailureKind": "request"
         },
         "gemini:8": {
           "callsByDay": {
-            "2026-12-01": 10
+            "2026-12-01": 14
           },
           "tokensByDay": {
-            "2026-12-01": 15019
+            "2026-12-01": 19878
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -17192,19 +17195,53 @@
     "hec-overseas-scholarships-ms-phd": {
       "seedId": "hec-overseas-scholarships-ms-phd",
       "programId": "hec-overseas-scholarships-ms-phd",
-      "status": "researching",
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fundedLevels",
+        "fields",
+        "eligibility.nationalities",
+        "eligibility.other",
+        "funding.type",
+        "cycles[0].label"
+      ],
+      "attempts": 1,
+      "notes": "The HEC Overseas Scholarship for MS/MPhil leading to PhD (Phase-II) is currently closed. The program targets Pakistani students for PhD studies in technologically advanced countries with low tuition fees. No active deadline or application portal is available.",
+      "sources": [
+        "https://www.hec.gov.pk/english/scholarshipsgrants/OSSP/Pages/default.aspx"
+      ],
+      "sourceHashes": {
+        "https://www.hec.gov.pk/english/scholarshipsgrants/OSSP/Pages/default.aspx": "74aab36775eb5360f700da1bf18e151b171bd6a62672cb3ee8798ec9cef7e00c"
+      },
+      "lastResearchedAt": "2026-12-01T17:27:35.781Z",
+      "turns": 2,
+      "fetches": 1,
+      "searches": 0,
+      "inputTokens": 3486,
+      "outputTokens": 1352,
+      "lastError": null,
+      "updatedAt": "2026-12-01T17:27:35.781Z"
+    },
+    "hec-us-pakistan-knowledge-corridor": {
+      "seedId": "hec-us-pakistan-knowledge-corridor",
+      "programId": "hec-us-pakistan-knowledge-corridor",
+      "status": "verifying",
       "verification": null,
       "passedFields": [],
       "attempts": 1,
-      "notes": null,
-      "sources": [],
-      "sourceHashes": {},
+      "notes": "The HEC US-Pakistan Knowledge Corridor PhD Scholarship Program page has been read. It confirms the program exists for PhD studies in US universities. The page mentions 'Scholarships are Open' but does not provide a specific deadline or application portal link on the main page. I have sufficient information to conclude the research based on the provided content.",
+      "sources": [
+        "https://www.hec.gov.pk/english/scholarshipsgrants/US-Pakcorridor/Pages/default.aspx"
+      ],
+      "sourceHashes": {
+        "https://www.hec.gov.pk/english/scholarshipsgrants/US-Pakcorridor/Pages/default.aspx": "41e0917c1f4801074b98e48856586df4978008e0318bb36c2552f3e06cbd2bfc"
+      },
       "lastResearchedAt": null,
-      "turns": 0,
-      "fetches": 0,
+      "turns": 2,
+      "fetches": 1,
       "searches": 0,
-      "inputTokens": 0,
-      "outputTokens": 0,
+      "inputTokens": 3587,
+      "outputTokens": 1175,
       "lastError": null,
       "updatedAt": "2026-12-01T17:27:35.781Z"
     }
