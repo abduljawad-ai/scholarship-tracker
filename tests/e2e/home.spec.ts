@@ -48,10 +48,15 @@ test('choosing a current stage does not force a study-level filter', async ({ pa
   await expect(page.locator('#level-select')).toHaveValue('all')
 })
 
-test('a listed deadline is rendered as a date', async ({ page }) => {
-  await page.goto('/listing/fulbright-pakistan/')
-  await expect(page.getByText(/01 Apr 2026/).first()).toBeVisible()
-  await expect(page.getByText(/Deadline not confirmed/i)).toHaveCount(0)
+test('a missing deadline is rendered as "Not listed", never a date', async ({ page }) => {
+  await page.goto('/listing/daad-epos/')
+
+  // The cycle is upcoming but no deadline is confirmed, so the answer and the
+  // header pill must both say "Not listed" and no deadline date may appear.
+  const answer = page.locator('.listing-answer', { hasText: 'Deadline' })
+  await expect(answer.locator('.listing-answer__value')).toHaveText('Not listed')
+  await expect(answer.locator('time')).toHaveCount(0)
+  await expect(page.locator('.deadline-pill--unconfirmed')).toHaveText(/Not listed/)
 })
 
 test('choosing a study level reveals sort; All collapses it', async ({ page }) => {
