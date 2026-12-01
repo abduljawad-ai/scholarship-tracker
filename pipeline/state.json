@@ -119,10 +119,10 @@
       "callsByDay": {
         "2026-11-28": 9,
         "2026-11-29": 91,
-        "2026-12-01": 46
+        "2026-12-01": 48
       },
       "tokensByDay": {
-        "2026-12-01": 66943
+        "2026-12-01": 70320
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -244,13 +244,13 @@
         },
         "groq:9": {
           "callsByDay": {
-            "2026-12-01": 6
+            "2026-12-01": 8
           },
           "cooldownUntil": null,
           "lastError": null,
           "fingerprint": "6733730d99e06d1d",
           "tokensByDay": {
-            "2026-12-01": 11185
+            "2026-12-01": 14562
           }
         }
       }
@@ -258,10 +258,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 184
+        "2026-12-01": 187
       },
       "tokensByDay": {
-        "2026-12-01": 303869
+        "2026-12-01": 314277
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -309,10 +309,10 @@
         "gemini:2": {
           "callsByDay": {
             "2026-11-29": 1,
-            "2026-12-01": 55
+            "2026-12-01": 56
           },
           "tokensByDay": {
-            "2026-12-01": 87782
+            "2026-12-01": 91895
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -334,10 +334,10 @@
         },
         "gemini:8": {
           "callsByDay": {
-            "2026-12-01": 69
+            "2026-12-01": 71
           },
           "tokensByDay": {
-            "2026-12-01": 119788
+            "2026-12-01": 126083
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -15747,7 +15747,7 @@
     "commonwealth-scholarship-commission-in-the-uk-csc-uk": {
       "seedId": "commonwealth-phd-scholarships-uk",
       "programId": "commonwealth-scholarship-commission-in-the-uk-csc-uk",
-      "status": "researching",
+      "status": "verifying",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -15763,41 +15763,41 @@
         "eligibility.minMarks"
       ],
       "attempts": 3,
-      "notes": "The Commonwealth Scholarship Commission (CSC) offers Master's and PhD scholarships for Pakistani students, managed in collaboration with the Higher Education Commission (HEC) of Pakistan. Applicants must apply through both the CSC and HEC portals. The 2027-28 cycle deadline is October 20, 2026.",
+      "notes": "The Commonwealth PhD Scholarship for least developed countries and vulnerable states is for full-time doctoral study in the UK. Pakistan is not currently listed as a least developed country or vulnerable state under the OECD DAC classification used for this specific scheme. The application cycle for 2027/28 is closed.",
       "sources": [
-        "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-phd-scholarships-for-least-developed-countries-and-vulnerable-states/",
-        "https://www.hec.gov.pk/english/HECAnnouncements/Pages/CW-Scholarship.aspx"
+        "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-phd-scholarships-for-least-developed-countries-and-vulnerable-states/"
       ],
       "sourceHashes": {
-        "https://www.hec.gov.pk/english/HECAnnouncements/Pages/CW-Scholarship.aspx": "02b83981883c24f444e54a1f25e200169e2f511723b1eb3d57ebeb5bc9bede23"
+        "https://www.hec.gov.pk/english/HECAnnouncements/Pages/CW-Scholarship.aspx": "02b83981883c24f444e54a1f25e200169e2f511723b1eb3d57ebeb5bc9bede23",
+        "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-phd-scholarships-for-least-developed-countries-and-vulnerable-states/": "c2ec98db5fc7ced933d10ec0b39f11ba68e0deb5f7db1c624df1f8d08d7920e8"
       },
       "lastResearchedAt": "2026-12-01T10:45:11.635Z",
-      "turns": 4,
-      "fetches": 1,
+      "turns": 6,
+      "fetches": 2,
       "searches": 2,
-      "inputTokens": 8879,
-      "outputTokens": 1553,
+      "inputTokens": 13376,
+      "outputTokens": 2873,
       "lastError": null,
       "updatedAt": "2026-12-01T17:27:35.781Z"
     },
     "commonwealth-shared-scholarships": {
       "seedId": "commonwealth-shared-scholarships-uk",
       "programId": "commonwealth-shared-scholarships",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
+        "fields",
         "eligibility.nationalities",
         "eligibility.other",
         "funding.type",
         "funding.otherBenefits",
         "cycles[0].dates.deadline",
         "cycles[0].dates.studyStart",
-        "cycles[0].label",
-        "cycles[0].apply.portalName"
+        "cycles[0].label"
       ],
       "attempts": 6,
-      "notes": "Read the official Commonwealth Shared Scholarships page. Confirmed eligibility for Pakistan, master's level study, and that it is fully funded. The application deadline for the 2027/28 cycle is December 8, 2026.",
+      "notes": "The Commonwealth Shared Scholarships are for Master's study in the UK for students from developing Commonwealth countries, including Pakistan. The 2027/28 cycle is currently open with a deadline of December 8, 2026.",
       "sources": [
         "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/"
       ],
@@ -15805,12 +15805,12 @@
         "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/": "44722ae998120d6bdca78dda720680ffb5579d2c11e569d76f9402b6e3841089",
         "https://cscuk.fcdo.gov.uk/apply/": "f4e25790ee3db4ddacd10fa18d99e4fe7c6e7b621de819ab33a8682e0e27a547"
       },
-      "lastResearchedAt": "2026-12-01T10:45:11.635Z",
-      "turns": 14,
-      "fetches": 7,
+      "lastResearchedAt": "2026-12-01T17:27:35.781Z",
+      "turns": 16,
+      "fetches": 8,
       "searches": 2,
-      "inputTokens": 33042,
-      "outputTokens": 8903,
+      "inputTokens": 37489,
+      "outputTokens": 10431,
       "lastError": null,
       "updatedAt": "2026-12-01T17:27:35.781Z"
     },
@@ -16253,7 +16253,7 @@
     "tempus-public-foundation-ministry-of-foreign-affairs-and-tra": {
       "seedId": "stipendium-hungaricum-programme",
       "programId": "tempus-public-foundation-ministry-of-foreign-affairs-and-tra",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -16267,7 +16267,7 @@
         "cycles[0].dates.deadline",
         "cycles[0].apply.url"
       ],
-      "attempts": 5,
+      "attempts": 6,
       "notes": "The Stipendium Hungaricum Scholarship Programme is a government-funded scholarship for international students, including Pakistanis. The official application portal is https://apply.stipendiumhungaricum.hu/. The current cycle deadline is 2026-01-15.",
       "sources": [
         "https://stipendiumhungaricum.hu/apply/"
@@ -16285,7 +16285,7 @@
       "inputTokens": 41458,
       "outputTokens": 8978,
       "lastError": null,
-      "updatedAt": "2026-12-01T10:45:11.635Z"
+      "updatedAt": "2026-12-01T17:27:35.781Z"
     },
     "the-rhodes-trust-university-of-oxford": {
       "seedId": "rhodes-scholarship-for-pakistan",

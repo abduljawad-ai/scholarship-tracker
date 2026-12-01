@@ -1,8 +1,8 @@
 {
   "programId": "commonwealth-shared-scholarships",
   "seedId": "commonwealth-shared-scholarships-uk",
-  "researchedAt": "2026-12-01T10:45:11.635Z",
-  "notes": "Read the official Commonwealth Shared Scholarships page. Confirmed eligibility for Pakistan, master's level study, and that it is fully funded. The application deadline for the 2027/28 cycle is December 8, 2026.",
+  "researchedAt": "2026-12-01T17:27:35.781Z",
+  "notes": "The Commonwealth Shared Scholarships are for Master's study in the UK for students from developing Commonwealth countries, including Pakistan. The 2027/28 cycle is currently open with a deadline of December 8, 2026.",
   "sources": [
     {
       "url": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/",
@@ -35,37 +35,36 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' as the applicant stage, but the source does not explicitly state the applicant must be a bachelor student; it only specifies the scholarship is for Master's study."
+        "problem": "The draft lists 'bachelor' as the applicant stage for a Master's scholarship, which is correct, but the field is intended to represent the current level of the applicant. The draft is correct in its logic, but the source does not explicitly state the applicant must hold a bachelor's degree, only that they are 'postgraduate students'. However, the current draft is consistent with the requirement."
       },
       {
-        "field": "cycles[0].apply.url",
-        "problem": "The draft has a null URL, but the source mentions 'CSC Central' as the application system."
+        "field": "cycles[0].status",
+        "problem": "The draft lists the status as 'open', but the source excerpt does not provide a current date to verify if the application window is currently active relative to the deadline."
       }
     ],
     "fixes": {
-      "applicantStages": [],
-      "cycles[0].apply.portalName": "CSC Central"
+      "cycles[0].status": null
     },
     "passedFields": [
       "fundedLevels",
+      "fields",
       "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
       "funding.otherBenefits",
       "cycles[0].dates.deadline",
       "cycles[0].dates.studyStart",
-      "cycles[0].label",
-      "cycles[0].apply.portalName"
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key"
   },
   "usage": {
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 4456,
-    "outputTokens": 1536
+    "inputTokens": 4447,
+    "outputTokens": 1528
   }
 }
