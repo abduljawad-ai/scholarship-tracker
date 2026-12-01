@@ -244,10 +244,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 276
+        "2026-12-01": 282
       },
       "tokensByDay": {
-        "2026-12-01": 480309
+        "2026-12-01": 489046
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -295,10 +295,10 @@
         "gemini:2": {
           "callsByDay": {
             "2026-11-29": 1,
-            "2026-12-01": 48
+            "2026-12-01": 50
           },
           "tokensByDay": {
-            "2026-12-01": 80385
+            "2026-12-01": 83959
           },
           "cooldownUntil": "2026-12-01T07:59:59.620Z",
           "lastError": "lease failed",
@@ -307,7 +307,7 @@
         },
         "gemini:1": {
           "callsByDay": {
-            "2026-12-01": 56
+            "2026-12-01": 57
           },
           "tokensByDay": {
             "2026-12-01": 98695
@@ -316,14 +316,14 @@
           "lastError": "lease failed",
           "fingerprint": "63c436fd852eb9ba",
           "disabledAt": null,
-          "lastFailureKind": "network"
+          "lastFailureKind": "request"
         },
         "gemini:8": {
           "callsByDay": {
-            "2026-12-01": 172
+            "2026-12-01": 175
           },
           "tokensByDay": {
-            "2026-12-01": 301229
+            "2026-12-01": 306392
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -6187,7 +6187,7 @@
       "updatedAt": "2026-12-01T07:35:37.946Z"
     },
     "higher-education-commission-hec-pakistan": {
-      "seedId": "hec-law-graduates-scholarship-program",
+      "seedId": "hec-gwadar-undergraduate-scholarships",
       "programId": "higher-education-commission-hec-pakistan",
       "status": "published",
       "verification": "partial",
@@ -6195,27 +6195,25 @@
         "fundedLevels",
         "applicantStages",
         "fields",
-        "eligibility.minDegree",
         "eligibility.nationalities",
         "eligibility.other",
-        "funding.type",
         "cycles[0].label",
-        "cycles[0].status"
+        "funding.type"
       ],
       "attempts": 2,
-      "notes": "The Law Graduates Scholarship Program for Balochistan for Study Abroad is a government-funded initiative by the HEC. The program is currently closed, and the page provides no active application cycle or deadline information.",
+      "notes": "The HEC 'Undergraduate Scholarships for students from Gwadar' program is confirmed as closed, as it explicitly targeted sessions up to Fall-2023. No further cycles are active or announced.",
       "sources": [
-        "https://www.hec.gov.pk/english/scholarshipsgrants/LGSP/Pages/default.aspx"
+        "https://www.hec.gov.pk/english/scholarshipsgrants/GUSP/Pages/default.aspx"
       ],
       "sourceHashes": {
-        "https://www.hec.gov.pk/english/scholarshipsgrants/LGSP/Pages/default.aspx": "3ebc178102539b31c9305d7866abf8b240bdc50300d21040d7c70204a4c0a9f6"
+        "https://www.hec.gov.pk/english/scholarshipsgrants/GUSP/Pages/default.aspx": "d7e3ee67ef9454d1ec7d6c6d4a067045421067beb342605c7d9c16b34707ec41"
       },
       "lastResearchedAt": "2026-12-01T09:00:34.141Z",
       "turns": 4,
       "fetches": 2,
       "searches": 0,
-      "inputTokens": 5682,
-      "outputTokens": 2300,
+      "inputTokens": 5570,
+      "outputTokens": 2367,
       "lastError": null,
       "updatedAt": "2026-12-01T09:00:34.141Z"
     },
@@ -6308,36 +6306,13 @@
       "lastError": null,
       "updatedAt": "2026-12-01T09:00:34.141Z"
     },
-    "hec-gwadar-undergraduate-scholarships": {
-      "seedId": "hec-gwadar-undergraduate-scholarships",
-      "programId": null,
-      "status": "researching",
-      "verification": null,
-      "passedFields": [],
-      "attempts": 2,
-      "notes": "The HEC 'Award of scholarships to students from Gwadar' program is for undergraduate studies in public sector universities in Punjab, KPK, and Sindh. The program is currently closed as it targeted sessions up to Fall-2023.",
-      "sources": [
-        "https://www.hec.gov.pk/english/scholarshipsgrants/GUSP/Pages/default.aspx"
-      ],
-      "sourceHashes": {
-        "https://www.hec.gov.pk/english/scholarshipsgrants/GUSP/Pages/default.aspx": "d7e3ee67ef9454d1ec7d6c6d4a067045421067beb342605c7d9c16b34707ec41"
-      },
-      "lastResearchedAt": null,
-      "turns": 2,
-      "fetches": 1,
-      "searches": 0,
-      "inputTokens": 2760,
-      "outputTokens": 1201,
-      "lastError": null,
-      "updatedAt": "2026-12-01T09:00:34.141Z"
-    },
     "hec-allama-iqbal-afghan-scholarships": {
       "seedId": "hec-allama-iqbal-afghan-scholarships",
       "programId": null,
       "status": "failed",
       "verification": null,
       "passedFields": [],
-      "attempts": 1,
+      "attempts": 2,
       "notes": "The HEC page for the Allama Muhammad Iqbal Scholarships for Afghan Students (Phase-III) was reviewed. This program is exclusively for Afghan students, not Pakistani students. No scholarship for Pakistani students was found on this page.",
       "sources": [
         "https://www.hec.gov.pk/english/scholarshipsgrants/amisp/Pages/default.aspx"
@@ -6346,21 +6321,21 @@
         "https://www.hec.gov.pk/english/scholarshipsgrants/amisp/Pages/default.aspx": "e797d1ec3463f2175ae34bfa9c8be19db82e08a848cd08bebb16ff70ffe04f10"
       },
       "lastResearchedAt": null,
-      "turns": 2,
-      "fetches": 1,
+      "turns": 4,
+      "fetches": 2,
       "searches": 0,
-      "inputTokens": 2866,
-      "outputTokens": 708,
+      "inputTokens": 5732,
+      "outputTokens": 1416,
       "lastError": "empty draft",
-      "updatedAt": "2026-12-01T07:35:37.946Z"
+      "updatedAt": "2026-12-01T09:00:34.141Z"
     },
     "hec-chinese-government-scholarship-bilateral": {
       "seedId": "hec-chinese-government-scholarship-bilateral",
       "programId": null,
-      "status": "verifying",
+      "status": "researching",
       "verification": null,
       "passedFields": [],
-      "attempts": 1,
+      "attempts": 2,
       "notes": "The HEC China Scholarship Council (CSC) program for 2027-28 is confirmed via the official HEC website. It offers 61 seats across Bachelor, Master, and PhD levels. The deadline is January 5, 2027.",
       "sources": [
         "https://www.hec.gov.pk/english/HECAnnouncements/Pages/CGS.aspx"
@@ -6375,7 +6350,7 @@
       "inputTokens": 2903,
       "outputTokens": 1379,
       "lastError": null,
-      "updatedAt": "2026-12-01T07:35:37.946Z"
+      "updatedAt": "2026-12-01T09:00:34.141Z"
     },
     "hec-commonwealth-scholarships-nomination": {
       "seedId": "hec-commonwealth-scholarships-nomination",
