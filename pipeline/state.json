@@ -119,10 +119,10 @@
       "callsByDay": {
         "2026-11-28": 9,
         "2026-11-29": 91,
-        "2026-12-01": 13
+        "2026-12-01": 39
       },
       "tokensByDay": {
-        "2026-12-01": 23065
+        "2026-12-01": 63163
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -131,10 +131,10 @@
           "callsByDay": {
             "2026-11-28": 2,
             "2026-11-29": 17,
-            "2026-12-01": 2
+            "2026-12-01": 5
           },
           "tokensByDay": {
-            "2026-12-01": 3498
+            "2026-12-01": 8376
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -147,10 +147,10 @@
           "callsByDay": {
             "2026-11-28": 2,
             "2026-11-29": 12,
-            "2026-12-01": 2
+            "2026-12-01": 5
           },
           "tokensByDay": {
-            "2026-12-01": 3459
+            "2026-12-01": 8359
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -172,38 +172,40 @@
           "callsByDay": {
             "2026-11-28": 1,
             "2026-11-29": 12,
-            "2026-12-01": 2
+            "2026-12-01": 5
           },
           "tokensByDay": {
-            "2026-12-01": 3505
+            "2026-12-01": 6720
           },
-          "cooldownUntil": null,
+          "cooldownUntil": "2026-12-01T17:54:14.333Z",
           "lastError": "lease failed",
           "fingerprint": "befb43dc8ceff7c4",
-          "lastFailureKind": "network"
+          "lastFailureKind": "quota",
+          "orgId": "org_01kak7d02pf3ptjcaav76s83x9"
         },
         "groq:5": {
           "callsByDay": {
             "2026-11-28": 1,
             "2026-11-29": 12,
-            "2026-12-01": 2
+            "2026-12-01": 5
           },
           "tokensByDay": {
-            "2026-12-01": 3408
+            "2026-12-01": 7672
           },
-          "cooldownUntil": null,
+          "cooldownUntil": "2026-12-01T17:56:15.404Z",
           "lastError": "lease failed",
           "fingerprint": "89896ae0d45f11f3",
-          "lastFailureKind": "network"
+          "lastFailureKind": "quota",
+          "orgId": "org_01kzmvk4rve6rv6zskt8w5830q"
         },
         "groq:6": {
           "callsByDay": {
             "2026-11-28": 1,
             "2026-11-29": 9,
-            "2026-12-01": 2
+            "2026-12-01": 5
           },
           "tokensByDay": {
-            "2026-12-01": 4225
+            "2026-12-01": 9120
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -213,23 +215,24 @@
         "groq:7": {
           "callsByDay": {
             "2026-11-29": 8,
-            "2026-12-01": 1
+            "2026-12-01": 5
           },
           "tokensByDay": {
-            "2026-12-01": 1748
+            "2026-12-01": 6811
           },
-          "cooldownUntil": null,
+          "cooldownUntil": "2026-12-01T17:47:46.361Z",
           "lastError": "lease failed",
           "fingerprint": "79e544a4a997457e",
-          "lastFailureKind": "network"
+          "lastFailureKind": "quota",
+          "orgId": "org_01kzrxd4fge5a9kzj16bvjyfse"
         },
         "groq:8": {
           "callsByDay": {
             "2026-11-29": 8,
-            "2026-12-01": 1
+            "2026-12-01": 5
           },
           "tokensByDay": {
-            "2026-12-01": 1609
+            "2026-12-01": 8700
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -238,13 +241,13 @@
         },
         "groq:9": {
           "callsByDay": {
-            "2026-12-01": 1
+            "2026-12-01": 4
           },
           "cooldownUntil": null,
           "lastError": null,
           "fingerprint": "6733730d99e06d1d",
           "tokensByDay": {
-            "2026-12-01": 1613
+            "2026-12-01": 7405
           }
         }
       }
@@ -252,10 +255,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 94
+        "2026-12-01": 160
       },
       "tokensByDay": {
-        "2026-12-01": 176412
+        "2026-12-01": 246509
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -303,35 +306,35 @@
         "gemini:2": {
           "callsByDay": {
             "2026-11-29": 1,
-            "2026-12-01": 28
+            "2026-12-01": 47
           },
           "tokensByDay": {
-            "2026-12-01": 48355
+            "2026-12-01": 66415
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
           "fingerprint": "0a8b332a259b8aa9",
-          "lastFailureKind": "network"
+          "lastFailureKind": "request"
         },
         "gemini:1": {
           "callsByDay": {
-            "2026-12-01": 28
+            "2026-12-01": 49
           },
           "tokensByDay": {
-            "2026-12-01": 46234
+            "2026-12-01": 66336
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
           "fingerprint": "63c436fd852eb9ba",
           "disabledAt": null,
-          "lastFailureKind": "network"
+          "lastFailureKind": "request"
         },
         "gemini:8": {
           "callsByDay": {
-            "2026-12-01": 38
+            "2026-12-01": 64
           },
           "tokensByDay": {
-            "2026-12-01": 81823
+            "2026-12-01": 113758
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -3164,13 +3167,13 @@
       "exa": {
         "callsByMonth": {
           "2026-11": 6,
-          "2026-12": 170
+          "2026-12": 171
         },
         "keys": {
           "exa:1": {
             "callsByMonth": {
               "2026-11": 2,
-              "2026-12": 170
+              "2026-12": 171
             },
             "cooldownUntil": null,
             "lastError": null
@@ -3214,6 +3217,71 @@
       }
     },
     "cache": {
+      "exa:cm punjab honhaar scholarship deadline eligibility application": {
+        "at": "2026-12-01T17:46:06.747Z",
+        "results": [
+          {
+            "url": "https://honhaarscholarship.punjabhec.gov.pk/",
+            "title": "CM Punjab Honhaar Scholarship Program",
+            "snippet": "",
+            "provider": "exa"
+          },
+          {
+            "url": "https://cfd.nu.edu.pk/2026/10/20/cm-punjab-honhaar-scholarship-2026/",
+            "title": "CM Punjab Honhaar Scholarship 2026 – FAST NUCES | CFD",
+            "snippet": "",
+            "provider": "exa"
+          },
+          {
+            "url": "https://honhaarscholarship.punjabhec.gov.pk/faqs.php",
+            "title": "Frequently Asked Questions | Honhaar Scholarships",
+            "snippet": "",
+            "provider": "exa"
+          },
+          {
+            "url": "https://pakrozgarnews.com/honhaar-scholarship-phase-4-last-date-19-november-2026/",
+            "title": "Honhaar Scholarship Phase IV 2026: Last Date Extended to 19 November — 50,000 Full-Tuition Awards - Pak Rozgar News",
+            "snippet": "",
+            "provider": "exa"
+          },
+          {
+            "url": "https://pakera.pk/honhaar-scholarship-2026-punjab-registration-open-last-date-9-november/",
+            "title": "Honhaar Scholarship 2026 Punjab: Last Date 19 November",
+            "snippet": "",
+            "provider": "exa"
+          },
+          {
+            "url": "https://plcpunjab.pk/honhaar-scholarship-registration-apply-2026/",
+            "title": "Honhaar Scholarship Phase 4 Registration Closed: Merit List Update",
+            "snippet": "",
+            "provider": "exa"
+          },
+          {
+            "url": "https://punjab.gov.pk/node/6433",
+            "title": "Chief Minister Honhaar Scholarship Program",
+            "snippet": "",
+            "provider": "exa"
+          },
+          {
+            "url": "https://scholarship.ac.pk/guides/how-to-apply-honhaar-scholarship-2026/",
+            "title": "How to Apply for Honhaar Scholarship 2026, Step by Step | Scholarship AC PK",
+            "snippet": "",
+            "provider": "exa"
+          },
+          {
+            "url": "https://punjab.ac.pk/blog/honhaar-scholarship-2026-phase-4-eligibility-marks-documents-last-date",
+            "title": "Honhaar Scholarship 2026 Phase IV: Eligibility, Marks, Last Date",
+            "snippet": "",
+            "provider": "exa"
+          },
+          {
+            "url": "https://rozanacareer.com/guides/cm-punjab-honhaar-scholarship-program",
+            "title": "CM Punjab Honhaar Scholarship 2026 Phase 4: Last Date, Eligibility and How to Apply",
+            "snippet": "",
+            "provider": "exa"
+          }
+        ]
+      },
       "exa:unsw sydney scholarships for international students from pakistan": {
         "at": "2026-12-01T10:54:56.708Z",
         "results": [
@@ -14980,7 +15048,7 @@
         "applicantStages"
       ],
       "attempts": 5,
-      "notes": "DAAD EPOS Development-Related Postgraduate Courses is a scholarship for postgraduate (master’s/PhD) studies. Open to candidates from developing countries including Pakistan. Requires minimum two years professional experience and applicants must apply directly to the respective universities. Official page provides overview and links to course list.",
+      "notes": "DAAD EPOS is a German scholarship for postgraduate studies (Master/PhD) for candidates from developing countries, including Pakistan. It requires two years of professional experience and applicants apply directly to the university. The official page lists individual courses with their own deadlines.",
       "sources": [
         "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=50076777"
       ],
@@ -14989,11 +15057,11 @@
         "https://static.daad.de/media/daad_de/pdfs_nicht_barrierefrei/in-deutschland-studieren-forschen-lehren/daad_epos_deadlines.pdf": "0ff23c1fef3b06f55b56c6915467aa1f4acf43a4d76607b29e3c0aeb75bd9d0b"
       },
       "lastResearchedAt": "2026-12-01T10:45:11.635Z",
-      "turns": 24,
+      "turns": 27,
       "fetches": 7,
       "searches": 1,
-      "inputTokens": 46582,
-      "outputTokens": 12182,
+      "inputTokens": 50835,
+      "outputTokens": 14433,
       "lastError": "budget",
       "updatedAt": "2026-12-01T17:27:35.781Z"
     },
@@ -15476,45 +15544,45 @@
     },
     "peef-master-level-scholarships": {
       "seedId": "peef-master-level-scholarships",
-      "programId": null,
+      "programId": "peef-master-level-scholarships",
       "status": "paused",
       "verification": null,
       "passedFields": [],
-      "attempts": 5,
-      "notes": "No specific details were found for the Punjab Educational Endowment Fund scholarship; the draft includes placeholders with unknown values.",
+      "attempts": 6,
+      "notes": "Identified official PEEF scholarships page (https://www.peef.org.pk/peef-scholarships) but have not fetched or read its content yet.",
       "sources": [
         "https://www.peef.org.pk/peef-scholarships"
       ],
       "sourceHashes": {},
       "lastResearchedAt": null,
-      "turns": 63,
+      "turns": 74,
       "fetches": 0,
       "searches": 2,
-      "inputTokens": 86703,
-      "outputTokens": 26998,
+      "inputTokens": 102376,
+      "outputTokens": 30768,
       "lastError": "budget",
-      "updatedAt": "2026-12-01T10:45:11.635Z"
+      "updatedAt": "2026-12-01T17:27:35.781Z"
     },
     "peef-chief-minister-merit-scholarship": {
       "seedId": "peef-chief-minister-merit-scholarship",
-      "programId": null,
+      "programId": "peef-chief-minister-merit-scholarship",
       "status": "paused",
       "verification": null,
       "passedFields": [],
-      "attempts": 5,
-      "notes": "The PEEF CMMS program is a scholarship for PhD studies at top-ranked international universities for students from Punjab. The official page confirms the program is currently inactive or closed, with no active application cycle or deadline listed.",
+      "attempts": 6,
+      "notes": "No page fetched yet. Need to retrieve details from the official PEEF CMMS page.",
       "sources": [
         "https://www.peef.org.pk/cmms"
       ],
       "sourceHashes": {},
       "lastResearchedAt": null,
-      "turns": 64,
+      "turns": 75,
       "fetches": 0,
       "searches": 0,
-      "inputTokens": 83709,
-      "outputTokens": 24115,
+      "inputTokens": 99375,
+      "outputTokens": 29722,
       "lastError": "budget",
-      "updatedAt": "2026-12-01T10:45:11.635Z"
+      "updatedAt": "2026-12-01T17:27:35.781Z"
     },
     "lahore-university-of-management-sciences-lums": {
       "seedId": "lums-financial-aid-program",
@@ -15837,7 +15905,7 @@
         "funding.otherBenefits"
       ],
       "attempts": 5,
-      "notes": "Identified OGDC National Talent Hunt Program (NTHP) as a fully funded scholarship for Pakistani students who have completed Intermediate (HSSC) to pursue a Bachelor’s degree at Sukkur IBA University. The official page has been identified.",
+      "notes": "The OGDC National Talent Hunt Program (NTHP) is a fully funded scholarship initiative at Sukkur IBA University designed to support Pakistani students who have completed their Intermediate (HSSC) education in pursuing a Bachelor's degree.",
       "sources": [
         "https://nthp.iba-suk.edu.pk/"
       ],
@@ -15847,18 +15915,18 @@
         "https://nthp.iba-suk.edu.pk/Admission/Admission": "15f1faaf6881118d07cfe8ffe37f9c9c44c9ea04e28313aaca1edf8b6cdd722e"
       },
       "lastResearchedAt": "2026-12-01T09:36:19.559Z",
-      "turns": 24,
+      "turns": 27,
       "fetches": 5,
       "searches": 2,
-      "inputTokens": 44511,
-      "outputTokens": 10141,
+      "inputTokens": 48663,
+      "outputTokens": 11491,
       "lastError": "budget",
       "updatedAt": "2026-12-01T17:27:35.781Z"
     },
     "fauji-foundation-pakistan": {
       "seedId": "fauji-foundation-educational-stipends",
       "programId": "fauji-foundation-pakistan",
-      "status": "researching",
+      "status": "paused",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -15872,7 +15940,7 @@
         "cycles[0].dates.deadline"
       ],
       "attempts": 6,
-      "notes": "The Fauji Foundation Educational Stipend Scheme is a long-standing welfare program for children of ex-servicemen. It covers various levels of education. The 2026-27 application cycle is active, with deadlines varying by group (Gp-I/II: May 31, Gp-III: Jun 30, Gp-IV: Jun 30). Applications are strictly online.",
+      "notes": "The Fauji Foundation Educational Stipend Scheme provides financial assistance to the children of ex-servicemen and widows. Research indicates that applications must be submitted to regional offices, but specific deadlines and online portals are not provided in the available documentation.",
       "sources": [
         "https://www.fauji.org.pk/stipend.php"
       ],
@@ -15880,12 +15948,12 @@
         "https://www.fauji.org.pk/stipend.php": "fa0bf611c6510e36647f1147f057c0fe941db74e93835a475ff3d8986787553a"
       },
       "lastResearchedAt": "2026-12-01T10:45:11.635Z",
-      "turns": 8,
+      "turns": 22,
       "fetches": 4,
       "searches": 0,
-      "inputTokens": 14652,
-      "outputTokens": 6287,
-      "lastError": null,
+      "inputTokens": 34765,
+      "outputTokens": 13481,
+      "lastError": "budget",
       "updatedAt": "2026-12-01T17:27:35.781Z"
     },
     "aga-khan-university-aku-karachi": {
@@ -15923,7 +15991,7 @@
     "punjab-higher-education-department-phec": {
       "seedId": "punjab-honhaar-undergraduate-scholarship",
       "programId": "punjab-higher-education-department-phec",
-      "status": "published",
+      "status": "paused",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -15935,8 +16003,8 @@
         "cycles[0].label",
         "cycles[0].status"
       ],
-      "attempts": 5,
-      "notes": "The CM Punjab Honhaar Scholarship Program is a government-funded initiative providing 100% tuition fee coverage for undergraduate students in Punjab. It covers 70 selected disciplines across public, partner private, and federal institutions. Eligibility requires Punjab domicile, specific family income thresholds, and enrollment in selected disciplines. The deadline for Phase-IV is November 09, 2026.",
+      "attempts": 6,
+      "notes": "The CM Punjab Honhaar Scholarship Program is a government initiative for students in Punjab, but specific eligibility criteria, deadlines, and application details were not available in the provided excerpts. Further research is required to populate the program details.",
       "sources": [
         "https://honhaarscholarship.punjabhec.gov.pk/"
       ],
@@ -15944,13 +16012,13 @@
         "https://honhaarscholarship.punjabhec.gov.pk/": "ea733b3cedac77c1ad5490f995f6c1318c101bb9f46e5bfdf23a10f4db1a3d44"
       },
       "lastResearchedAt": "2026-12-01T10:45:11.635Z",
-      "turns": 15,
+      "turns": 26,
       "fetches": 5,
-      "searches": 6,
-      "inputTokens": 30259,
-      "outputTokens": 8450,
-      "lastError": null,
-      "updatedAt": "2026-12-01T10:45:11.635Z"
+      "searches": 7,
+      "inputTokens": 46220,
+      "outputTokens": 11607,
+      "lastError": "budget",
+      "updatedAt": "2026-12-01T17:27:35.781Z"
     },
     "ghulam-ishaq-khan-institute-of-engineering-sciences-and-tech": {
       "seedId": "giki-undergraduate-scholarships",
@@ -17388,6 +17456,60 @@
       "inputTokens": 3263,
       "outputTokens": 704,
       "lastError": "empty draft",
+      "updatedAt": "2026-12-01T17:27:35.781Z"
+    },
+    "lums-national-outreach-programme": {
+      "seedId": "lums-national-outreach-programme",
+      "programId": "lums-national-outreach-programme",
+      "status": "researching",
+      "verification": null,
+      "passedFields": [],
+      "attempts": 1,
+      "notes": null,
+      "sources": [],
+      "sourceHashes": {},
+      "lastResearchedAt": null,
+      "turns": 0,
+      "fetches": 0,
+      "searches": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "lastError": null,
+      "updatedAt": "2026-12-01T17:27:35.781Z"
+    },
+    "usefp-global-ugrad-pakistan": {
+      "seedId": "usefp-global-ugrad-pakistan",
+      "programId": "usefp-global-ugrad-pakistan",
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fundedLevels",
+        "applicantStages",
+        "fields",
+        "eligibility.ageMax",
+        "eligibility.englishTest",
+        "eligibility.nationalities",
+        "eligibility.other",
+        "funding.type",
+        "funding.otherBenefits",
+        "cycles[0].label",
+        "cycles[0].dates.deadline"
+      ],
+      "attempts": 1,
+      "notes": "The Global UGRAD program is a fully-funded exchange program for Pakistani undergraduate students administered by USEFP. It is currently closed. The program covers tuition, airfare, living stipends, and health insurance. Applicants must be in their 2nd year of a Bachelor's degree (14th year of education) and aged 18-24.",
+      "sources": [
+        "https://www.usefp.org/scholarships/global-ugrad.cfm"
+      ],
+      "sourceHashes": {
+        "https://www.usefp.org/scholarships/global-ugrad.cfm": "52143eddb816925bbb7054ac34846c9661525a6fda235e3a5310d30a4159b543"
+      },
+      "lastResearchedAt": "2026-12-01T17:27:35.781Z",
+      "turns": 2,
+      "fetches": 1,
+      "searches": 0,
+      "inputTokens": 4638,
+      "outputTokens": 1515,
+      "lastError": null,
       "updatedAt": "2026-12-01T17:27:35.781Z"
     }
   },

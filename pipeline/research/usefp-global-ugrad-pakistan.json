@@ -1,0 +1,55 @@
+{
+  "programId": "usefp-global-ugrad-pakistan",
+  "seedId": "usefp-global-ugrad-pakistan",
+  "researchedAt": "2026-12-01T17:27:35.781Z",
+  "notes": "The Global UGRAD program is a fully-funded exchange program for Pakistani undergraduate students administered by USEFP. It is currently closed. The program covers tuition, airfare, living stipends, and health insurance. Applicants must be in their 2nd year of a Bachelor's degree (14th year of education) and aged 18-24.",
+  "sources": [
+    {
+      "url": "https://www.usefp.org/scholarships/global-ugrad.cfm",
+      "title": null,
+      "parentUrl": null,
+      "class": "official-provider"
+    }
+  ],
+  "support": [],
+  "sectionSources": {
+    "cycles": [
+      "https://www.usefp.org/scholarships/global-ugrad.cfm"
+    ]
+  },
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "cycles[0].dates.deadline",
+        "problem": "The draft lists the deadline as null, but the source page specifies September 25, 2024."
+      }
+    ],
+    "fixes": {
+      "cycles[0].dates.deadline": "2024-09-25"
+    },
+    "passedFields": [
+      "fundedLevels",
+      "applicantStages",
+      "fields",
+      "eligibility.ageMax",
+      "eligibility.englishTest",
+      "eligibility.nationalities",
+      "eligibility.other",
+      "funding.type",
+      "funding.otherBenefits",
+      "cycles[0].label",
+      "cycles[0].dates.deadline"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:8",
+    "warning": "same-provider-key"
+  },
+  "usage": {
+    "turns": 2,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 4638,
+    "outputTokens": 1515
+  }
+}
