@@ -10,7 +10,7 @@ name: Data pipeline
 
 on:
   schedule:
-    - cron: '0 2 * * *' # 07:00 Asia/Karachi
+    - cron: '0 0 * * *' # 05:00 Asia/Karachi
   workflow_dispatch:
     inputs:
       seed_scope:
