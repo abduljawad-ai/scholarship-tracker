@@ -1,55 +1,82 @@
 {
   "programId": "united-states-educational-foundation-in-pakistan-usefp-us-de",
-  "seedId": "usefp-global-ugrad-pakistan",
+  "seedId": "usefp-hubert-humphrey-fellowship",
   "researchedAt": "2026-12-01T10:45:11.635Z",
-  "notes": "The Global UGRAD program is a fully-funded exchange program for Pakistani undergraduate students administered by USEFP. It is currently closed. The program covers tuition, airfare, living stipends, and health insurance. Applicants must be in their 2nd year of a Bachelor's degree (14th year of education) and aged 18-24.",
+  "notes": "The Hubert H. Humphrey Fellowship is a mid-career professional program for Pakistani citizens. It provides 10-12 months of non-degree graduate-level academic coursework and professional development in the U.S. The program is fully funded. The official page lists the current status as closed with a deadline of May 20, 2026.",
   "sources": [
     {
-      "url": "https://www.usefp.org/scholarships/global-ugrad.cfm",
+      "url": "https://www.usefp.org/scholarships/humphrey.cfm",
       "title": null,
       "parentUrl": null,
       "class": "official-provider"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "cycles[0].dates.deadline",
+      "value": "2026-05-20",
+      "sourceUrl": "https://www.usefp.org/scholarships/humphrey.cfm",
+      "quote": "Deadline\nMay 20, 2026"
+    }
+  ],
   "sectionSources": {
     "cycles": [
-      "https://www.usefp.org/scholarships/global-ugrad.cfm"
+      "https://www.usefp.org/scholarships/humphrey.cfm"
     ]
   },
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].dates.deadline",
-        "problem": "The draft lists the deadline as null, but the source page explicitly states the deadline was September 25, 2024."
+        "field": "fundedLevels",
+        "problem": "The Hubert H. Humphrey Fellowship is a non-degree program, not a master's degree program."
+      },
+      {
+        "field": "applicantStages",
+        "problem": "The program is for mid-career professionals, not students at the master's stage."
+      },
+      {
+        "field": "eligibility.experienceYears",
+        "problem": "The draft has null, but the source specifies 8-18 years."
+      },
+      {
+        "field": "eligibility.other",
+        "problem": "The draft includes '8-18 years of progressively responsible professional/work experience' in 'other' instead of the dedicated field."
       }
     ],
     "fixes": {
-      "cycles[0].dates.deadline": "2024-09-25"
+      "fundedLevels": [],
+      "applicantStages": [
+        "professional"
+      ],
+      "eligibility.experienceYears": null,
+      "eligibility.other": [
+        "Must be a Pakistani citizen",
+        "Must have a guarantee of re-employment upon return to Pakistan",
+        "Must not have dual U.S./Pakistan nationality",
+        "Must not have a spouse, parent or child over 18 who is a U.S. citizen or permanent resident"
+      ]
     },
     "passedFields": [
-      "fundedLevels",
-      "applicantStages",
       "fields",
-      "eligibility.ageMax",
+      "eligibility.minDegree",
       "eligibility.englishTest",
       "eligibility.nationalities",
-      "eligibility.other",
       "funding.type",
       "funding.otherBenefits",
+      "cycles[0].dates.deadline",
       "cycles[0].label",
-      "cycles[0].dates.deadline"
+      "eligibility.other"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:1",
     "warning": "same-provider-key"
   },
   "usage": {
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 4638,
-    "outputTokens": 1515
+    "inputTokens": 4548,
+    "outputTokens": 1672
   }
 }
