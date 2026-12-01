@@ -1,77 +1,81 @@
 {
   "programId": "university-of-sydney",
   "seedId": "usyd-international-scholarships",
-  "researchedAt": "2026-12-01T09:00:34.141Z",
-  "notes": "The Vice-Chancellor's International Scholarships Scheme at the University of Sydney is open to international students, including those from Pakistan. It is a merit-based scholarship for coursework degrees. No separate application is required; students are automatically considered upon receiving an unconditional offer. Deadlines are rolling based on the semester and round.",
+  "researchedAt": "2026-12-01T10:45:11.635Z",
+  "notes": "The University of Sydney offers the Vice-Chancellor's International Scholarships Scheme for international students, including those from Pakistan. It is a merit-based award for coursework degrees (Bachelor's and Master's). No separate application is required; students are automatically considered upon receiving an unconditional offer. The official scholarship search page does not provide a specific deadline, as it is a rolling process.",
   "sources": [
     {
       "url": "https://www.sydney.edu.au/scholarships/",
       "title": null,
       "parentUrl": null,
       "class": "edu"
-    },
-    {
-      "url": "https://www.sydney.edu.au/scholarships/e/vice-chancellor-international-scholarships-scheme.html",
-      "title": null,
-      "parentUrl": "https://www.sydney.edu.au/scholarships/",
-      "class": "edu"
     }
   ],
-  "support": [
-    {
-      "field": "eligibility.nationalities",
-      "value": "PK",
-      "sourceUrl": "https://www.sydney.edu.au/scholarships/e/vice-chancellor-international-scholarships-scheme.html",
-      "quote": "The Scholarship is open to all commencing international students"
-    },
-    {
-      "field": "funding.otherBenefits",
-      "value": "Up to $60,000 scholarship",
-      "sourceUrl": "https://www.sydney.edu.au/scholarships/e/vice-chancellor-international-scholarships-scheme.html",
-      "quote": "Up to $60,000 scholarship to support high-achieving international students to pursue coursework studies at the University of Sydney."
-    }
-  ],
+  "support": [],
   "sectionSources": {
     "cycles": [
-      "https://www.sydney.edu.au/scholarships/e/vice-chancellor-international-scholarships-scheme.html"
+      "https://www.sydney.edu.au/scholarships/"
     ]
   },
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "eligibility.nationalities",
-        "problem": "The draft restricts eligibility to 'PK' (Pakistan), but the source states the scholarship is open to all international students."
+        "field": "title",
+        "problem": "The provided page excerpt does not contain information about the 'Vice-Chancellor's International Scholarships Scheme'."
       },
       {
-        "field": "cycles[0].dates.deadline",
-        "problem": "The deadline for Semester 1, 2027 is missing; the source lists multiple rounds (17 August 2026, 5 October 2026, 16 November 2026)."
+        "field": "fundedLevels",
+        "problem": "The provided page excerpt does not confirm the scholarship covers bachelor or master levels."
+      },
+      {
+        "field": "applicantStages",
+        "problem": "The provided page excerpt does not confirm the applicant stages."
+      },
+      {
+        "field": "eligibility.nationalities",
+        "problem": "The provided page excerpt does not confirm eligibility for Pakistani students."
+      },
+      {
+        "field": "eligibility.other",
+        "problem": "The provided page excerpt does not confirm the eligibility criteria listed."
+      },
+      {
+        "field": "funding.type",
+        "problem": "The provided page excerpt does not confirm the funding type."
+      },
+      {
+        "field": "guide.steps",
+        "problem": "The provided page excerpt does not confirm the application steps."
+      },
+      {
+        "field": "guide.tips",
+        "problem": "The provided page excerpt does not confirm that no separate application is required."
       }
     ],
     "fixes": {
-      "eligibility.nationalities": [],
-      "cycles[0].dates.deadline": null
+      "title": null,
+      "fundedLevels": null,
+      "applicantStages": null,
+      "eligibility.nationalities": null,
+      "eligibility.other": null,
+      "funding.type": null,
+      "guide.steps": null,
+      "guide.tips": null
     },
     "passedFields": [
-      "fundedLevels",
-      "applicantStages",
-      "eligibility.other",
-      "funding.type",
-      "funding.currency",
-      "funding.otherBenefits",
       "cycles[0].label",
-      "eligibility.nationalities",
-      "cycles[0].dates.deadline"
+      "funding.type"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:1",
     "warning": "same-provider-key"
   },
   "usage": {
-    "turns": 3,
+    "turns": 2,
     "fetches": 1,
-    "searches": 1,
-    "inputTokens": 5840,
-    "outputTokens": 1573
+    "searches": 0,
+    "inputTokens": 3475,
+    "outputTokens": 1475
   }
 }
