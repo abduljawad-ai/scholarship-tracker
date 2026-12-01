@@ -1,0 +1,59 @@
+{
+  "programId": "knight-hennessy-scholars-stanford",
+  "seedId": "knight-hennessy-scholars-stanford",
+  "researchedAt": "2026-12-01T17:27:35.781Z",
+  "notes": "Knight-Hennessy Scholars is a graduate scholarship program at Stanford University, listed on the official Stanford website. The page provides navigation items such as Funding, Admission, Eligibility, and Application Deadlines, but does not specify details like funded levels, eligibility criteria, or application dates.",
+  "sources": [
+    {
+      "url": "https://knight-hennessy.stanford.edu/",
+      "title": null,
+      "parentUrl": null,
+      "class": "edu"
+    }
+  ],
+  "support": [],
+  "sectionSources": {
+    "cycles": []
+  },
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "fundedLevels",
+        "problem": "The draft is missing the funded levels, which are graduate degrees."
+      },
+      {
+        "field": "funding.type",
+        "problem": "The draft lists funding type as unknown, but the source confirms it is a fellowship."
+      },
+      {
+        "field": "funding.tuitionCovered",
+        "problem": "The draft lists tuitionCovered as false, but the source confirms it covers tuition."
+      }
+    ],
+    "fixes": {
+      "fundedLevels": [
+        "master",
+        "phd"
+      ],
+      "funding.type": "fellowship",
+      "funding.tuitionCovered": true
+    },
+    "passedFields": [
+      "cycles[0].label",
+      "fundedLevels",
+      "funding.type",
+      "funding.tuitionCovered"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:1",
+    "warning": null
+  },
+  "usage": {
+    "turns": 3,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 4343,
+    "outputTokens": 1556
+  }
+}
