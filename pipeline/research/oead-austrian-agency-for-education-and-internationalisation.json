@@ -1,0 +1,53 @@
+{
+  "programId": "oead-austrian-agency-for-education-and-internationalisation",
+  "seedId": "austrian-development-cooperation-scholarships",
+  "researchedAt": "2026-12-01T10:45:11.635Z",
+  "notes": "The OeAD (Austrian Agency for Education and Internationalisation) operates the grants.at portal, which serves as a comprehensive database for scholarships and research grants in Austria. As the provided excerpt functions as a landing page for the database rather than a specific scholarship program, no individual program details, eligibility criteria, or deadlines are available to populate specific fields.",
+  "sources": [
+    {
+      "url": "https://grants.at/en",
+      "title": null,
+      "parentUrl": null,
+      "class": "official-provider"
+    }
+  ],
+  "support": [
+    {
+      "field": "cycles[0].apply.url",
+      "value": "https://grants.at/en",
+      "sourceUrl": "https://grants.at/en",
+      "quote": "grants.at - Austrian Database for Scholarships and Research Grants"
+    }
+  ],
+  "sectionSources": {
+    "cycles": [
+      "https://grants.at/en"
+    ]
+  },
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "sources[0].lastVerified",
+        "problem": "The date 2026-12-01 is in the future and cannot be verified."
+      }
+    ],
+    "fixes": {
+      "sources[0].lastVerified": null
+    },
+    "passedFields": [
+      "cycles[0].apply.url",
+      "cycles[0].label"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:8",
+    "warning": "same-provider-key"
+  },
+  "usage": {
+    "turns": 8,
+    "fetches": 1,
+    "searches": 5,
+    "inputTokens": 13004,
+    "outputTokens": 1648
+  }
+}
