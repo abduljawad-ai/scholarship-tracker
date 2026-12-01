@@ -244,10 +244,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 874
+        "2026-12-01": 878
       },
       "tokensByDay": {
-        "2026-12-01": 1627157
+        "2026-12-01": 1639141
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -295,10 +295,10 @@
         "gemini:2": {
           "callsByDay": {
             "2026-11-29": 1,
-            "2026-12-01": 293
+            "2026-12-01": 294
           },
           "tokensByDay": {
-            "2026-12-01": 562696
+            "2026-12-01": 566151
           },
           "cooldownUntil": "2026-12-01T07:59:59.620Z",
           "lastError": "lease failed",
@@ -307,10 +307,10 @@
         },
         "gemini:1": {
           "callsByDay": {
-            "2026-12-01": 291
+            "2026-12-01": 293
           },
           "tokensByDay": {
-            "2026-12-01": 545464
+            "2026-12-01": 551802
           },
           "cooldownUntil": "2026-12-01T07:59:59.421Z",
           "lastError": "lease failed",
@@ -320,10 +320,10 @@
         },
         "gemini:8": {
           "callsByDay": {
-            "2026-12-01": 290
+            "2026-12-01": 291
           },
           "tokensByDay": {
-            "2026-12-01": 518997
+            "2026-12-01": 521188
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -14492,29 +14492,6 @@
       "lastError": null,
       "updatedAt": "2026-12-01T10:45:11.635Z"
     },
-    "hec-kuwait-government-scholarship": {
-      "seedId": "hec-kuwait-government-scholarship",
-      "programId": null,
-      "status": "researching",
-      "verification": "failed",
-      "passedFields": [],
-      "attempts": 5,
-      "notes": "Read HEC announcement page for Kuwait University Language Teaching Center Scholarship 2026‑27. Extracted deadline (12 June 2026), study start (13 September 2026), application portal URL, eligibility (Pakistani nationals, age 18‑25, HSSC or above), funded seats (2), and required documents. No explicit funding details provided.",
-      "sources": [
-        "https://www.hec.gov.pk/english/HECAnnouncements/Pages/Kuwait-Scholarship.aspx"
-      ],
-      "sourceHashes": {
-        "https://www.hec.gov.pk/english/HECAnnouncements/Pages/Kuwait-Scholarship.aspx": "cc01a161ae5cd90899c94141ed41447cec1a3e176c91473e534d24754c04e15f"
-      },
-      "lastResearchedAt": null,
-      "turns": 6,
-      "fetches": 3,
-      "searches": 0,
-      "inputTokens": 10979,
-      "outputTokens": 5747,
-      "lastError": null,
-      "updatedAt": "2026-12-01T10:45:11.635Z"
-    },
     "saarc-higher-education-commission-hec-pakistan": {
       "seedId": "hec-saarc-chair-fellowship-scholarship",
       "programId": "saarc-higher-education-commission-hec-pakistan",
@@ -14732,10 +14709,10 @@
     "peef-master-level-scholarships": {
       "seedId": "peef-master-level-scholarships",
       "programId": null,
-      "status": "paused",
+      "status": "researching",
       "verification": null,
       "passedFields": [],
-      "attempts": 4,
+      "attempts": 5,
       "notes": "The Punjab Educational Endowment Fund (PEEF) scholarship page currently only displays placeholder text about an upcoming scholarship cycle and does not provide any specific information on eligibility criteria, funding amounts, application deadlines, or procedural details.",
       "sources": [
         "https://www.peef.org.pk/peef-scholarships"
@@ -14747,8 +14724,8 @@
       "searches": 1,
       "inputTokens": 62019,
       "outputTokens": 17774,
-      "lastError": "no-capacity",
-      "updatedAt": "2026-12-01T10:31:41.547Z"
+      "lastError": null,
+      "updatedAt": "2026-12-01T10:45:11.635Z"
     },
     "peef-chief-minister-merit-scholarship": {
       "seedId": "peef-chief-minister-merit-scholarship",
@@ -15375,7 +15352,7 @@
     "fauji-foundation-pakistan": {
       "seedId": "fauji-foundation-educational-stipends",
       "programId": "fauji-foundation-pakistan",
-      "status": "researching",
+      "status": "verifying",
       "verification": "failed",
       "passedFields": [
         "fundedLevels",
@@ -15390,7 +15367,7 @@
         "cycles[0].dates.deadline"
       ],
       "attempts": 5,
-      "notes": "The Fauji Foundation Educational Stipend Scheme is a long-standing welfare program for children of ex-servicemen. It covers students from Matric to PhD. The application process has transitioned to a fully online system (https://stipend.fauji.org.pk) as of October 1, 2026, and hard copies are no longer accepted. The deadline for the 2026-27 session is May 31, 2027.",
+      "notes": "The Fauji Foundation Educational Stipend Scheme is a long-standing welfare program for children of ex-servicemen. It covers various levels of education. The 2026-27 application cycle is active, with deadlines varying by group (Gp-I/II: May 31, Gp-III: Jun 30, Gp-IV: Jun 30). Applications are strictly online.",
       "sources": [
         "https://www.fauji.org.pk/stipend.php"
       ],
@@ -15398,11 +15375,11 @@
         "https://www.fauji.org.pk/stipend.php": "fa0bf611c6510e36647f1147f057c0fe941db74e93835a475ff3d8986787553a"
       },
       "lastResearchedAt": "2026-12-01T09:00:34.141Z",
-      "turns": 6,
-      "fetches": 3,
+      "turns": 8,
+      "fetches": 4,
       "searches": 0,
-      "inputTokens": 10695,
-      "outputTokens": 4456,
+      "inputTokens": 14652,
+      "outputTokens": 6287,
       "lastError": null,
       "updatedAt": "2026-12-01T10:45:11.635Z"
     },
@@ -16583,6 +16560,41 @@
       "searches": 7,
       "inputTokens": 53052,
       "outputTokens": 14712,
+      "lastError": null,
+      "updatedAt": "2026-12-01T10:45:11.635Z"
+    },
+    "ministry-of-higher-education-kuwait-hec-pakistan": {
+      "seedId": "hec-kuwait-government-scholarship",
+      "programId": "ministry-of-higher-education-kuwait-hec-pakistan",
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fundedLevels",
+        "fields",
+        "eligibility.minDegree",
+        "eligibility.nationalities",
+        "eligibility.other",
+        "cycles[0].dates.deadline",
+        "cycles[0].dates.studyStart",
+        "cycles[0].apply.url",
+        "cycles[0].label",
+        "applicantStages",
+        "funding.type"
+      ],
+      "attempts": 5,
+      "notes": "Extracted details for the Kuwait University Language Teaching Center Scholarship 2026-27 from the HEC official page. The program is for Arabic language study. Funding details are not explicitly stated, so funding type is marked as unknown. Deadline is 12 June 2026.",
+      "sources": [
+        "https://www.hec.gov.pk/english/HECAnnouncements/Pages/Kuwait-Scholarship.aspx"
+      ],
+      "sourceHashes": {
+        "https://www.hec.gov.pk/english/HECAnnouncements/Pages/Kuwait-Scholarship.aspx": "cc01a161ae5cd90899c94141ed41447cec1a3e176c91473e534d24754c04e15f"
+      },
+      "lastResearchedAt": "2026-12-01T10:45:11.635Z",
+      "turns": 8,
+      "fetches": 4,
+      "searches": 0,
+      "inputTokens": 15115,
+      "outputTokens": 7854,
       "lastError": null,
       "updatedAt": "2026-12-01T10:45:11.635Z"
     }

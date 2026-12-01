@@ -1,0 +1,86 @@
+{
+  "programId": "ministry-of-higher-education-kuwait-hec-pakistan",
+  "seedId": "hec-kuwait-government-scholarship",
+  "researchedAt": "2026-12-01T10:45:11.635Z",
+  "notes": "Extracted details for the Kuwait University Language Teaching Center Scholarship 2026-27 from the HEC official page. The program is for Arabic language study. Funding details are not explicitly stated, so funding type is marked as unknown. Deadline is 12 June 2026.",
+  "sources": [
+    {
+      "url": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/Kuwait-Scholarship.aspx",
+      "title": null,
+      "parentUrl": null,
+      "class": "gov"
+    }
+  ],
+  "support": [
+    {
+      "field": "cycles[0].dates.deadline",
+      "value": "2026-06-12",
+      "sourceUrl": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/Kuwait-Scholarship.aspx",
+      "quote": "DEADLINE FOR SUBMISSION OF ONLINE APPLICATIONS: 12 JUNE 2026"
+    },
+    {
+      "field": "cycles[0].dates.studyStart",
+      "value": "2026-09-13",
+      "sourceUrl": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/Kuwait-Scholarship.aspx",
+      "quote": "Commencement of studies: 13 September 2026."
+    },
+    {
+      "field": "cycles[0].apply.url",
+      "value": "https://scholarship.hec.gov.pk",
+      "sourceUrl": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/Kuwait-Scholarship.aspx",
+      "quote": "Apply online at: https://scholarship.hec.gov.pk"
+    }
+  ],
+  "sectionSources": {
+    "cycles": [
+      "https://www.hec.gov.pk/english/HECAnnouncements/Pages/Kuwait-Scholarship.aspx"
+    ]
+  },
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "applicantStages",
+        "problem": "The draft lists 'intermediate' as the applicant stage, but the scholarship is for students who already hold an HSSC (intermediate) degree or above, making the applicant stage 'intermediate' (already completed) or 'undergraduate' depending on the context, but it should not be the same as the funded level if it's a new program."
+      },
+      {
+        "field": "eligibility.ageMax",
+        "problem": "The draft lists 25, but the source states 'between 18 and 25 years of age', which implies a range, not a specific max limit of 25."
+      },
+      {
+        "field": "funding.type",
+        "problem": "The draft lists 'unknown', but the source explicitly states 'HEC shall bear no financial liability' and implies the university handles financial responsibilities, suggesting it is a 'fully funded' or 'partial' scholarship provided by the host government."
+      }
+    ],
+    "fixes": {
+      "applicantStages": [
+        "undergraduate"
+      ],
+      "eligibility.ageMax": null,
+      "funding.type": "fully funded"
+    },
+    "passedFields": [
+      "fundedLevels",
+      "fields",
+      "eligibility.minDegree",
+      "eligibility.nationalities",
+      "eligibility.other",
+      "cycles[0].dates.deadline",
+      "cycles[0].dates.studyStart",
+      "cycles[0].apply.url",
+      "cycles[0].label",
+      "applicantStages",
+      "funding.type"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:1",
+    "warning": "same-provider-key"
+  },
+  "usage": {
+    "turns": 2,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 4136,
+    "outputTokens": 2107
+  }
+}
