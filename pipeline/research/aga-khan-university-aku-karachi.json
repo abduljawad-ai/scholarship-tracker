@@ -1,0 +1,60 @@
+{
+  "programId": "aga-khan-university-aku-karachi",
+  "seedId": "aku-financial-assistance-programme",
+  "researchedAt": "2026-12-01T09:00:34.141Z",
+  "notes": "AKU Karachi offers a needs-sensitive financial assistance program for Pakistani students. New students receive deadline information in their admission offer package, while existing students must apply by the last working day of February each year. The process involves a point-based evaluation of socio-economic status. I have sufficient information to finish.",
+  "sources": [
+    {
+      "url": "https://www.aku.edu/admissions/fees-and-funding/Pages/financial-assistance-pk.aspx",
+      "title": null,
+      "parentUrl": null,
+      "class": "edu"
+    },
+    {
+      "url": "https://www.aku.edu/admissions/fees-and-funding/Pages/financial-assistance-pk-procedure.aspx",
+      "title": null,
+      "parentUrl": "https://www.aku.edu/admissions/fees-and-funding/Pages/financial-assistance-pk.aspx",
+      "class": "edu"
+    }
+  ],
+  "support": [],
+  "sectionSources": {
+    "cycles": [
+      "https://www.aku.edu/admissions/fees-and-funding/Pages/financial-assistance-pk-procedure.aspx"
+    ]
+  },
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "funding.otherBenefits",
+        "problem": "The draft states 'Interest-free student loans', but the source specifies an annual administrative charge of 5%."
+      }
+    ],
+    "fixes": {
+      "funding.otherBenefits": [
+        "Grant-in-aid",
+        "Student loans (with 5% annual administrative charge)"
+      ]
+    },
+    "passedFields": [
+      "fundedLevels",
+      "applicantStages",
+      "eligibility.nationalities",
+      "eligibility.other",
+      "funding.type",
+      "cycles[0].label",
+      "funding.otherBenefits"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:1",
+    "warning": "same-provider-key"
+  },
+  "usage": {
+    "turns": 5,
+    "fetches": 2,
+    "searches": 1,
+    "inputTokens": 10398,
+    "outputTokens": 3571
+  }
+}
