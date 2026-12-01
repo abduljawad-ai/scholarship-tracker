@@ -244,10 +244,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 1027
+        "2026-12-01": 1028
       },
       "tokensByDay": {
-        "2026-12-01": 1977813
+        "2026-12-01": 1979734
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -307,10 +307,10 @@
         },
         "gemini:1": {
           "callsByDay": {
-            "2026-12-01": 335
+            "2026-12-01": 336
           },
           "tokensByDay": {
-            "2026-12-01": 645590
+            "2026-12-01": 647511
           },
           "cooldownUntil": "2026-12-01T07:59:59.421Z",
           "lastError": "lease failed",
@@ -15462,30 +15462,6 @@
       "lastError": null,
       "updatedAt": "2026-12-01T10:45:11.635Z"
     },
-    "world-bank-jjwbgsp-scholarship": {
-      "seedId": "world-bank-jjwbgsp-scholarship",
-      "programId": null,
-      "status": "verifying",
-      "verification": "failed",
-      "passedFields": [],
-      "attempts": 5,
-      "notes": "The World Bank / Government of Japan Scholarship Program (JJ/WBGSP) is confirmed as a fully-funded program for nationals of developing countries, including Pakistan. The program supports mid-career professionals for graduate degrees in development-related fields. The 2027 application cycle is active, with separate windows for applicants.",
-      "sources": [
-        "https://www.worldbank.org/en/programs/scholarships"
-      ],
-      "sourceHashes": {
-        "https://www.worldbank.org/en/programs/scholarships": "6c07d0ffb4bf734e754a8dac35922e58a4e2d1edc62bc5c4af61d8aa9ddb1184",
-        "https://thedocs.worldbank.org/en/doc/fb18adc82a2cc6746503a520fe18a3f9-0050052026/original/2027-Application-Guidelines-for-DevelopingCountryNationals-W1.pdf": "f626a99bf384488764ab394b71e59392f9eec00704b1b7f2e713c7d90481d56c"
-      },
-      "lastResearchedAt": null,
-      "turns": 20,
-      "fetches": 4,
-      "searches": 2,
-      "inputTokens": 41167,
-      "outputTokens": 6702,
-      "lastError": null,
-      "updatedAt": "2026-12-01T10:45:11.635Z"
-    },
     "banting-postdoctoral-fellowships-canada": {
       "seedId": "banting-postdoctoral-fellowships-canada",
       "programId": null,
@@ -16348,7 +16324,7 @@
     "dutch-ministry-of-education-culture-and-science-nuffic": {
       "seedId": "netherlands-nl-scholarship",
       "programId": "dutch-ministry-of-education-culture-and-science-nuffic",
-      "status": "paused",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -16360,7 +16336,7 @@
         "cycles[0].label",
         "eligibility.nationalities"
       ],
-      "attempts": 4,
+      "attempts": 5,
       "notes": "The NL Scholarship is a government-funded partial scholarship for non-EEA students (including Pakistanis) pursuing bachelor's or master's degrees at participating Dutch institutions. It provides €5,000 in the first year. Application is handled directly by the participating institutions, and deadlines vary by institution.",
       "sources": [
         "https://www.studyinnl.org/finances/nl-scholarship"
@@ -16374,8 +16350,8 @@
       "searches": 0,
       "inputTokens": 3603,
       "outputTokens": 1593,
-      "lastError": "no-capacity",
-      "updatedAt": "2026-12-01T10:31:41.547Z"
+      "lastError": null,
+      "updatedAt": "2026-12-01T10:45:11.635Z"
     },
     "research-grants-council-rgc-of-hong-kong": {
       "seedId": "hong-kong-phd-fellowship-scheme",
@@ -17028,6 +17004,38 @@
       "searches": 0,
       "inputTokens": 14568,
       "outputTokens": 5445,
+      "lastError": null,
+      "updatedAt": "2026-12-01T10:45:11.635Z"
+    },
+    "world-bank-government-of-japan": {
+      "seedId": "world-bank-jjwbgsp-scholarship",
+      "programId": "world-bank-government-of-japan",
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fundedLevels",
+        "fields",
+        "eligibility.nationalities",
+        "eligibility.other",
+        "funding.type",
+        "funding.otherBenefits",
+        "cycles[0].label"
+      ],
+      "attempts": 5,
+      "notes": "The World Bank / Government of Japan Scholarship Program (JJ/WBGSP) is confirmed as a fully-funded program for nationals of developing countries, including Pakistan. The program supports mid-career professionals for graduate degrees in development-related fields. The 2027 application cycle is active, with separate windows for applicants.",
+      "sources": [
+        "https://www.worldbank.org/en/programs/scholarships"
+      ],
+      "sourceHashes": {
+        "https://www.worldbank.org/en/programs/scholarships": "6c07d0ffb4bf734e754a8dac35922e58a4e2d1edc62bc5c4af61d8aa9ddb1184",
+        "https://thedocs.worldbank.org/en/doc/fb18adc82a2cc6746503a520fe18a3f9-0050052026/original/2027-Application-Guidelines-for-DevelopingCountryNationals-W1.pdf": "f626a99bf384488764ab394b71e59392f9eec00704b1b7f2e713c7d90481d56c"
+      },
+      "lastResearchedAt": "2026-12-01T10:45:11.635Z",
+      "turns": 20,
+      "fetches": 4,
+      "searches": 2,
+      "inputTokens": 41167,
+      "outputTokens": 6702,
       "lastError": null,
       "updatedAt": "2026-12-01T10:45:11.635Z"
     }
