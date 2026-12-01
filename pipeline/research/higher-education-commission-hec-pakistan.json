@@ -1,53 +1,51 @@
 {
   "programId": "higher-education-commission-hec-pakistan",
-  "seedId": "hec-post-doctoral-fellowship-programme",
-  "researchedAt": "2026-12-01T07:35:37.946Z",
-  "notes": "The HEC Postdoctoral Fellowship Program Phase-III is a government-funded program for Pakistani faculty and researchers. The official page provides eligibility and application requirements but currently lists no active call or specific deadline.",
+  "seedId": "hec-overseas-scholarships-ms-phd",
+  "researchedAt": "2026-12-01T09:00:34.141Z",
+  "notes": "The HEC Overseas Scholarship for MS/MPhil leading to PhD is a government-funded program for Pakistani students. The official page confirms the program is currently closed for new awards.",
   "sources": [
     {
-      "url": "https://www.hec.gov.pk/english/scholarshipsgrants/postdoc/Pages/default.aspx",
+      "url": "https://www.hec.gov.pk/english/scholarshipsgrants/OSSP/Pages/default.aspx",
       "title": null,
       "parentUrl": null,
       "class": "gov"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "cycles[0].status",
+      "value": "closed",
+      "sourceUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/OSSP/Pages/default.aspx",
+      "quote": "Currently Overseas Scholarships Phase-II is Closed for the Award of New Scholarship"
+    }
+  ],
   "sectionSources": {
     "cycles": [
-      "https://www.hec.gov.pk/english/scholarshipsgrants/postdoc/Pages/default.aspx"
+      "https://www.hec.gov.pk/english/scholarshipsgrants/OSSP/Pages/default.aspx"
     ]
   },
   "verifier": {
-    "ok": false,
-    "problems": [
-      {
-        "field": "cycles[0].apply.url",
-        "problem": "The URL pdfp.hec.gov.pk is mentioned in the text and should be included in the apply object."
-      }
-    ],
-    "fixes": {
-      "cycles[0].apply.url": "https://pdfp.hec.gov.pk"
-    },
+    "ok": true,
+    "problems": [],
+    "fixes": {},
     "passedFields": [
       "fundedLevels",
       "applicantStages",
-      "eligibility.minDegree",
-      "eligibility.experienceYears",
+      "fields",
       "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
-      "cycles[0].label",
-      "cycles[0].apply.url"
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:1",
     "warning": "same-provider-key"
   },
   "usage": {
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 3114,
-    "outputTokens": 1365
+    "inputTokens": 3084,
+    "outputTokens": 1373
   }
 }

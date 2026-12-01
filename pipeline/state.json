@@ -244,10 +244,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 260
+        "2026-12-01": 263
       },
       "tokensByDay": {
-        "2026-12-01": 451107
+        "2026-12-01": 456436
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -295,10 +295,10 @@
         "gemini:2": {
           "callsByDay": {
             "2026-11-29": 1,
-            "2026-12-01": 42
+            "2026-12-01": 43
           },
           "tokensByDay": {
-            "2026-12-01": 68280
+            "2026-12-01": 69631
           },
           "cooldownUntil": "2026-12-01T07:59:59.620Z",
           "lastError": "lease failed",
@@ -307,10 +307,10 @@
         },
         "gemini:1": {
           "callsByDay": {
-            "2026-12-01": 50
+            "2026-12-01": 52
           },
           "tokensByDay": {
-            "2026-12-01": 86746
+            "2026-12-01": 90724
           },
           "cooldownUntil": "2026-12-01T07:59:59.421Z",
           "lastError": "lease failed",
@@ -6187,37 +6187,35 @@
       "updatedAt": "2026-12-01T07:35:37.946Z"
     },
     "higher-education-commission-hec-pakistan": {
-      "seedId": "hec-post-doctoral-fellowship-programme",
+      "seedId": "hec-overseas-scholarships-ms-phd",
       "programId": "higher-education-commission-hec-pakistan",
       "status": "published",
-      "verification": "partial",
+      "verification": "passed",
       "passedFields": [
         "fundedLevels",
         "applicantStages",
-        "eligibility.minDegree",
-        "eligibility.experienceYears",
+        "fields",
         "eligibility.nationalities",
         "eligibility.other",
         "funding.type",
-        "cycles[0].label",
-        "cycles[0].apply.url"
+        "cycles[0].label"
       ],
       "attempts": 1,
-      "notes": "The HEC Postdoctoral Fellowship Program Phase-III is a government-funded program for Pakistani faculty and researchers. The official page provides eligibility and application requirements but currently lists no active call or specific deadline.",
+      "notes": "The HEC Overseas Scholarship for MS/MPhil leading to PhD is a government-funded program for Pakistani students. The official page confirms the program is currently closed for new awards.",
       "sources": [
-        "https://www.hec.gov.pk/english/scholarshipsgrants/postdoc/Pages/default.aspx"
+        "https://www.hec.gov.pk/english/scholarshipsgrants/OSSP/Pages/default.aspx"
       ],
       "sourceHashes": {
-        "https://www.hec.gov.pk/english/scholarshipsgrants/postdoc/Pages/default.aspx": "e50a29da50bc0518890adcc4c40bbb0abf251bed99871cc7c06d2a80e7cf2df3"
+        "https://www.hec.gov.pk/english/scholarshipsgrants/OSSP/Pages/default.aspx": "74aab36775eb5360f700da1bf18e151b171bd6a62672cb3ee8798ec9cef7e00c"
       },
-      "lastResearchedAt": "2026-12-01T07:35:37.946Z",
+      "lastResearchedAt": "2026-12-01T09:00:34.141Z",
       "turns": 2,
       "fetches": 1,
       "searches": 0,
-      "inputTokens": 3114,
-      "outputTokens": 1365,
+      "inputTokens": 3084,
+      "outputTokens": 1373,
       "lastError": null,
-      "updatedAt": "2026-12-01T07:35:37.946Z"
+      "updatedAt": "2026-12-01T09:00:34.141Z"
     },
     "higher-education-commission-hec-pakistan-usaid": {
       "seedId": "hec-pak-usaid-needs-based-scholarship",
@@ -6254,10 +6252,10 @@
     "hec-law-graduates-scholarship-program": {
       "seedId": "hec-law-graduates-scholarship-program",
       "programId": null,
-      "status": "failed",
+      "status": "researching",
       "verification": "failed",
       "passedFields": [],
-      "attempts": 1,
+      "attempts": 2,
       "notes": "The Law Graduates Scholarship Program for Balochistan for Study Abroad is a government-funded initiative by the HEC. The program is currently closed, and the page provides no active application cycle or deadline information.",
       "sources": [
         "https://www.hec.gov.pk/english/scholarshipsgrants/LGSP/Pages/default.aspx"
@@ -6271,8 +6269,8 @@
       "searches": 0,
       "inputTokens": 2841,
       "outputTokens": 1150,
-      "lastError": "no passed fields",
-      "updatedAt": "2026-12-01T07:35:37.946Z"
+      "lastError": null,
+      "updatedAt": "2026-12-01T09:00:34.141Z"
     },
     "hec-interim-placement-fresh-phds": {
       "seedId": "hec-interim-placement-fresh-phds",
@@ -7961,25 +7959,6 @@
       "searches": 2,
       "inputTokens": 20936,
       "outputTokens": 3605,
-      "lastError": null,
-      "updatedAt": "2026-12-01T09:00:34.141Z"
-    },
-    "hec-overseas-scholarships-ms-phd": {
-      "seedId": "hec-overseas-scholarships-ms-phd",
-      "programId": null,
-      "status": "researching",
-      "verification": null,
-      "passedFields": [],
-      "attempts": 1,
-      "notes": null,
-      "sources": [],
-      "sourceHashes": {},
-      "lastResearchedAt": null,
-      "turns": 0,
-      "fetches": 0,
-      "searches": 0,
-      "inputTokens": 0,
-      "outputTokens": 0,
       "lastError": null,
       "updatedAt": "2026-12-01T09:00:34.141Z"
     },
