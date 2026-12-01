@@ -66,11 +66,17 @@ jobs:
           # The scheduler enforces each provider's real RPM/RPD/TPM/TPD. This is only the
           # operator's own ceiling, so it must not bind before the vendors do.
           PIPELINE_DAILY_CALL_LIMIT: '2000'
-          # Gemini's free RPD is per project; 1000 lets the 3 working keys carry research
-          # overflow instead of capping at the 250 self-imposed default and stalling the run.
+          # Gemini's free RPD is per project; 1000 lets the working keys carry
+          # research overflow instead of capping at the 250 default and stalling.
           GEMINI_RPD: '1000'
+          # 3.8-flash (the code default) is overloaded/429 in practice; 3.1-flash-lite
+          # is the reliable free workhorse. Pin it explicitly for the deployed run.
+          GEMINI_MODEL: 'gemini-3.1-flash-lite'
           PIPELINE_RUN_BUDGET_MS: '2100000'
           PIPELINE_CONCURRENCY: '4'
+          # A no-capacity session must pause in seconds, not block 30 min and blow
+          # past the run budget. 5 min bounds the wait; leftover resumes next run.
+          PIPELINE_LEASE_WAIT_MS: '300000'
           PIPELINE_SEED_SCOPE: ${{ inputs.seed_scope || 'all' }}
           PIPELINE_MAX_SEEDS: ${{ inputs.max_seeds || '1000' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}

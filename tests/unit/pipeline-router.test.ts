@@ -41,6 +41,7 @@ function geminiAnswer(text: string): Response {
 interface FixtureOptions {
   state?: PipelineState
   groq?: () => Response
+  gemini?: () => Response
 }
 
 function fixture(options: FixtureOptions = {}) {
@@ -51,7 +52,7 @@ function fixture(options: FixtureOptions = {}) {
   const fetchImpl = vi.fn<FetchLike>(async (url) =>
     url.includes('groq.com')
       ? (options.groq ?? (() => groqAnswer('from groq')))()
-      : geminiAnswer('from gemini'),
+      : (options.gemini ?? (() => geminiAnswer('from gemini')))(),
   )
   let now = NOW
   const scheduler = new RateLimitScheduler({ config, store, now: () => now })
@@ -72,10 +73,9 @@ test('the first configured provider in the task order is used', async () => {
 
   const response = await router.complete(REQUEST)
 
-  expect(response.providerId).toBe('groq')
-  expect(response.text).toBe('from groq')
-  expect(response.model).toBe('openai/gpt-oss-120b')
-  expect(response.keyLabel).toBe('groq:1')
+  expect(response.providerId).toBe('gemini')
+  expect(response.text).toBe('from gemini')
+  expect(response.keyLabel).toBe('gemini:1')
 })
 
 test('a successful call records usage and the day count', async () => {
@@ -84,36 +84,36 @@ test('a successful call records usage and the day count', async () => {
   const response = await router.complete(REQUEST)
 
   expect(response.usage?.inputTokens).toBeGreaterThan(0)
-  expect(getState().providers.groq?.callsByDay[DAY]).toBe(1)
-  expect(getState().providers.groq?.tokensByDay?.[DAY]).toBe(
+  expect(getState().providers.gemini?.callsByDay[DAY]).toBe(1)
+  expect(getState().providers.gemini?.tokensByDay?.[DAY]).toBe(
     response.usage!.inputTokens + response.usage!.outputTokens,
   )
 })
 
 test('a 429 cools that provider down and the next provider answers', async () => {
   const { router, getState } = fixture({
-    groq: () =>
+    gemini: () =>
       jsonResponse({ error: { message: 'rate limit exceeded' } }, 429, { 'retry-after': '60' }),
   })
 
   const response = await router.complete(REQUEST)
 
-  expect(response.providerId).toBe('gemini')
+  expect(response.providerId).toBe('groq')
   // The cooled key's cooldown is tracked per key; the provider falls through.
-  expect(getState().providers.groq?.keys?.['groq:1']?.cooldownUntil).toBe(
+  expect(getState().providers.gemini?.keys?.['gemini:1']?.cooldownUntil).toBe(
     '2026-11-27T06:01:00.000Z',
   )
-  expect(router.available('extract')).toEqual(['gemini'])
+  expect(router.available('extract')).toEqual(['groq'])
 })
 
 test('exclude skips the primary provider for the second-model check', async () => {
   const { router, fetchImpl } = fixture()
 
-  const response = await router.complete(REQUEST, { exclude: ['groq'] })
+  const response = await router.complete(REQUEST, { exclude: ['gemini'] })
 
-  expect(response.providerId).toBe('gemini')
+  expect(response.providerId).toBe('groq')
   expect(fetchImpl).toHaveBeenCalledTimes(1)
-  expect(String(fetchImpl.mock.calls[0]![0])).toContain('generativelanguage.googleapis.com')
+  expect(String(fetchImpl.mock.calls[0]![0])).toContain('groq.com')
 })
 
 test('a provider over the daily cap is skipped', async () => {

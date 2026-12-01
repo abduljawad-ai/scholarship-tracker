@@ -70,7 +70,7 @@ const PROFILE_OVERRIDES: Record<
   steady: { dailyCallLimit: 180, leaseWaitMs: 15 * 60_000, discovery: {}, search: {} },
   boost: {
     dailyCallLimit: 300,
-    leaseWaitMs: 30 * 60_000,
+    leaseWaitMs: 5 * 60_000,
     discovery: {
       maxRounds: 5,
       maxQueriesPerRun: 30,
@@ -229,7 +229,11 @@ export function loadConfig(
   )
 
   const routing: Record<AiTask, ProviderId[]> = {
-    extract: ["groq", "gemini"],
+    // Gemini-first: it is the more reliable reasoning model and has a far
+    // larger free TPM/TPD per key than Groq's shared-org cap. Groq is the
+    // overflow research lane. Verification never includes Groq (it must not
+    // check its own work).
+    extract: ["gemini", "groq"],
     // Cloudflare is an independent vendor and a safer long-page fallback.
     // Verification never includes Groq: it is the primary extractor and must
     // not check its own work. See docs/research/2026-11-28-free-ai-provider-limits.md.

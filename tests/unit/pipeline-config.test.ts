@@ -142,7 +142,7 @@ test('defaults are stable', () => {
 
 test('routing prefers the free model order for each task', () => {
   const config = loadConfig({}, '/srv/app')
-  expect(config.routing.extract).toEqual(['groq', 'gemini'])
+  expect(config.routing.extract).toEqual(['gemini', 'groq'])
   expect(config.routing['extract-long']).toEqual(['gemini', 'cloudflare'])
   expect(config.routing.verify).toEqual(['gemini', 'cloudflare'])
   expect(config.routing.discover).toEqual(['groq', 'gemini'])

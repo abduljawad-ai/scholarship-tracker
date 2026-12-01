@@ -245,6 +245,8 @@ export function createProgramFromExtraction(input: NewProgramInput): Program {
     details: input.extraction.details,
     cycles,
     sources: refreshProgramSources([], input.source.pageUrls, input.today),
+    verification: "verified",
+    grades: [],
     firstSeen: input.now.toISOString(),
     lastUpdated: input.now.toISOString(),
   }
