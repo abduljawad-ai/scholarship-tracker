@@ -1,8 +1,8 @@
 {
   "programId": "aga-khan-development-network-akdn",
   "seedId": "akf-international-scholarship-programme",
-  "researchedAt": "2026-12-01T09:00:34.141Z",
-  "notes": "The Aga Khan Foundation’s International Scholarship Programme (AKF ISP) is a 50/50 grant/loan model for postgraduate studies (Master's and PhD) for students from selected countries, including Pakistan. The 2026-2027 cycle is closed; the next cycle opens in early 2027. The program requires a guarantor and is intended as a resource of last resort.",
+  "researchedAt": "2026-12-01T09:36:19.559Z",
+  "notes": "The Aga Khan Foundation International Scholarship Programme (AKF ISP) is a cost-sharing (50% grant, 50% loan) program for postgraduate studies (Master's and PhD). It is open to Pakistani students. The 2026-2027 cycle is closed; the next cycle opens in early 2027. Applications are handled by local country contacts.",
   "sources": [
     {
       "url": "https://the.akdn/en/what-we-do/developing-human-capacity/education/international-scholarships",
@@ -13,16 +13,22 @@
   ],
   "support": [
     {
-      "field": "cycles[0].dates.opens",
-      "value": "2027-01-01",
-      "sourceUrl": "https://the.akdn/en/what-we-do/developing-human-capacity/education/international-scholarships",
-      "quote": "The next cycle will open in early 2027."
-    },
-    {
       "field": "eligibility.nationalities",
       "value": "PK",
       "sourceUrl": "https://the.akdn/en/what-we-do/developing-human-capacity/education/international-scholarships",
       "quote": "For example, the AKF ISP is available in Afghanistan, Australia, Bangladesh, Egypt, India, Kenya, the Kyrgyz Republic, Madagascar, Mozambique, New Zealand, Pakistan, Syria, Tajikistan, Tanzania and Uganda."
+    },
+    {
+      "field": "eligibility.ageMax",
+      "value": 30,
+      "sourceUrl": "https://the.akdn/en/what-we-do/developing-human-capacity/education/international-scholarships",
+      "quote": "Note: preference is given to young professionals under 30 years of age."
+    },
+    {
+      "field": "cycles[0].dates.opens",
+      "value": "2027-01-01",
+      "sourceUrl": "https://the.akdn/en/what-we-do/developing-human-capacity/education/international-scholarships",
+      "quote": "The next cycle will open in early 2027."
     }
   ],
   "sectionSources": {
@@ -34,30 +40,34 @@
     "ok": false,
     "problems": [
       {
-        "field": "eligibility.ageMax",
-        "problem": "The source states preference is given to those under 30, but does not define a strict maximum age limit of 30."
+        "field": "applicantStages",
+        "problem": "The draft lists 'master' as an applicant stage, but the source states applicants must hold a Bachelor's degree and be entering the first year of a postgraduate programme. 'Master' is a funded level, not an applicant stage."
+      },
+      {
+        "field": "funding.type",
+        "problem": "The source states the award is structured as half grant and half loan, which is a 'loan-grant' or 'partial' model, but the draft does not specify the loan component."
       },
       {
         "field": "cycles[0].dates.opens",
-        "problem": "The source states the cycle opens in 'early 2027', but '2027-01-01' is an invention."
+        "problem": "The source states the cycle opens in 'early 2027', which is not a specific date like 2027-01-01."
       }
     ],
     "fixes": {
-      "eligibility.ageMax": null,
+      "applicantStages": [
+        "bachelor"
+      ],
       "cycles[0].dates.opens": null
     },
     "passedFields": [
       "fundedLevels",
-      "applicantStages",
       "fields",
+      "eligibility.ageMax",
       "eligibility.minDegree",
       "eligibility.nationalities",
       "eligibility.other",
-      "funding.type",
       "funding.otherBenefits",
       "cycles[0].label",
-      "eligibility.ageMax",
-      "cycles[0].dates.opens"
+      "applicantStages"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:2",
@@ -67,7 +77,7 @@
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 3708,
-    "outputTokens": 1556
+    "inputTokens": 4099,
+    "outputTokens": 1624
   }
 }
