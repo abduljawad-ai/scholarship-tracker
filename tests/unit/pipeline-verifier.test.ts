@@ -3,6 +3,7 @@ import type { Observation, ProgramDraft, SourceNote, SupportFact } from '../../s
 import {
   applyVerifierFixes,
   buildVerifyRequest,
+  coerceFix,
   computePassedFields,
   structuredFields,
   verifyProgram,
@@ -133,6 +134,45 @@ describe('applyVerifierFixes', () => {
   test('never nulls a whole cycle', () => {
     const next = applyVerifierFixes(DRAFT, { 'cycles[0]': null })
     expect(next.cycles).toHaveLength(1)
+  })
+})
+
+describe('coerceFix', () => {
+  test('normalises a written date and drops an ambiguous one', () => {
+    expect(coerceFix('cycles[0].dates.deadline', '15 November 2026')).toEqual({
+      ok: true,
+      value: '2026-11-15',
+    })
+    expect(coerceFix('cycles[0].dates.deadline', '15/11/2026')).toEqual({ ok: false })
+  })
+
+  test('refuses to collapse a range into a number', () => {
+    expect(coerceFix('eligibility.experienceYears', '8-18 years')).toEqual({ ok: false })
+    expect(coerceFix('funding.monthlyStipend', 'PKR 10,000')).toEqual({
+      ok: true,
+      value: 10000,
+    })
+  })
+
+  test('normalises provider vocabulary and rejects an unknown level', () => {
+    expect(coerceFix('fundedLevels', ['Undergraduate'])).toEqual({
+      ok: true,
+      value: ['bachelor'],
+    })
+    expect(coerceFix('eligibility.minDegree', '16 years of education')).toEqual({ ok: false })
+    expect(coerceFix('funding.type', 'Fully Funded')).toEqual({
+      ok: true,
+      value: 'fully-funded',
+    })
+  })
+
+  test('a dropped fix is not counted as a passed field', () => {
+    const passed = computePassedFields(
+      DRAFT,
+      [{ field: 'eligibility.experienceYears', problem: 'range, not a number' }],
+      { 'eligibility.experienceYears': '8-18 years' },
+    )
+    expect(passed).not.toContain('eligibility.experienceYears')
   })
 })
 

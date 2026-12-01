@@ -71,6 +71,18 @@ The draft has exactly this shape. No extra keys, no markdown.
   "sources": []
 }
 
+Field meaning — these two arrays are not the same thing:
+- fundedLevels: the study levels the award pays for. A master's scholarship is ["master"].
+- applicantStages: the level the applicant is at now, when applying. A master's taken
+  after a bachelor's is ["bachelor"]; a PhD after a master's is ["master"]; a bachelor's
+  taken after intermediate is ["intermediate"]. Financial aid for students already
+  enrolled in a level uses that level. Never copy fundedLevels into applicantStages
+  without checking who the page says may apply.
+
+Types: dates are "YYYY-MM-DD" or null. ageMax, experienceYears and monthlyStipend are
+numbers or null; a range such as "8-18 years" is not a number, so use null. tuitionCovered
+is true or false. Apply URLs are https and must be the real application page.
+
 A "field" in support is a dotted path into that draft, using exactly one of:
 - fundedLevels, applicantStages, fields
 - eligibility.nationalities, eligibility.other, eligibility.ageMax,

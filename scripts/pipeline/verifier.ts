@@ -2,6 +2,17 @@
 // against the cited page excerpts, flags wrong fields, and may fix a field
 // only when the excerpt clearly shows the value. Groq never verifies.
 import { z } from "zod"
+import {
+  normalizeApplyUrl,
+  normalizeBoolean,
+  normalizeDate,
+  normalizeFundingType,
+  normalizeLevel,
+  normalizeLevels,
+  normalizeNumber,
+  normalizeText,
+  normalizeTextList,
+} from "./publish"
 import { loadPrompt, renderPrompt } from "./prompts"
 import type { Observation, ProgramDraft, SourceNote, SupportFact } from "./agent/types"
 import { ProvidersExhaustedError } from "./router"
@@ -144,6 +155,109 @@ function writePath(draft: ProgramDraft, path: string, value: unknown): boolean {
   return true
 }
 
+type CoercedFix = { ok: true; value: unknown } | { ok: false }
+
+const DROP: CoercedFix = { ok: false }
+
+function textFix(value: unknown): CoercedFix {
+  if (value === null) return { ok: true, value: null }
+  const text = normalizeText(value)
+  return text === null ? DROP : { ok: true, value: text }
+}
+
+function numberFix(value: unknown): CoercedFix {
+  if (value === null) return { ok: true, value: null }
+  const parsed = normalizeNumber(value)
+  return parsed === null ? DROP : { ok: true, value: parsed }
+}
+
+function dateFix(value: unknown): CoercedFix {
+  if (value === null) return { ok: true, value: null }
+  const parsed = normalizeDate(value)
+  return parsed === null ? DROP : { ok: true, value: parsed }
+}
+
+function listFix(value: unknown, normalize: (input: unknown) => unknown): CoercedFix {
+  if (value === null) return { ok: true, value: [] }
+  if (!Array.isArray(value)) return DROP
+  return { ok: true, value: normalize(value) }
+}
+
+/**
+ * The verifier answers in prose-shaped JSON, so a fix can be the right fact in
+ * the wrong type ("8-18 years", "15 November 2026", a null boolean). Coerce it
+ * onto the draft's type; when that is impossible, drop the fix so the field
+ * stays flagged instead of publishing a malformed value.
+ */
+export function coerceFix(path: string, value: unknown): CoercedFix {
+  if (path === "fundedLevels" || path === "applicantStages") {
+    return listFix(value, (input) =>
+      normalizeLevels((input as unknown[]).filter((entry): entry is string => typeof entry === "string")),
+    )
+  }
+  if (
+    path === "fields" ||
+    path === "eligibility.nationalities" ||
+    path === "eligibility.other" ||
+    path === "funding.otherBenefits" ||
+    path === "guide.steps" ||
+    path === "guide.documents" ||
+    path === "guide.tips" ||
+    path === "guide.timeline"
+  ) {
+    return listFix(value, normalizeTextList)
+  }
+  if (/^cycles\[\d+\]\.dates\.(opens|deadline|resultsDate|studyStart)$/.test(path)) {
+    return dateFix(value)
+  }
+  if (/^cycles\[\d+\]\.apply\.url$/.test(path)) {
+    if (value === null) return { ok: true, value: null }
+    const url = normalizeApplyUrl(value)
+    return url === null ? DROP : { ok: true, value: url }
+  }
+  if (/^cycles\[\d+\]\.apply\.(portalName|fee)$/.test(path)) return textFix(value)
+  if (/^cycles\[\d+\]\.label$/.test(path)) return textFix(value)
+  if (/^cycles\[\d+\]\.status$/.test(path)) {
+    const status = normalizeText(value)
+    return status === "open" || status === "upcoming" || status === "closed"
+      ? { ok: true, value: status }
+      : DROP
+  }
+
+  if (path === "eligibility.ageMax" || path === "eligibility.experienceYears") {
+    return numberFix(value)
+  }
+  if (path === "eligibility.minDegree") {
+    if (value === null) return { ok: true, value: null }
+    const level = normalizeLevel(typeof value === "string" ? value : null)
+    return level === null ? DROP : { ok: true, value: level }
+  }
+  if (path === "eligibility.minMarks" || path === "eligibility.englishTest") return textFix(value)
+
+  if (path === "funding.type") {
+    // A cleared funding type is "unknown", not a reason to keep the old claim.
+    const type = normalizeText(value)
+    return type === null ? { ok: true, value: "unknown" } : { ok: true, value: normalizeFundingType(type) }
+  }
+  if (path === "funding.tuitionCovered") {
+    // The schema has no "unknown" boolean; cleared means not confirmed, false.
+    if (value === null) return { ok: true, value: false }
+    const flag = normalizeBoolean(value)
+    return flag === null ? DROP : { ok: true, value: flag }
+  }
+  if (path === "funding.monthlyStipend") return numberFix(value)
+  if (path === "funding.currency") return textFix(value)
+
+  if (path === "title" || path === "provider" || path === "country") return textFix(value)
+  if (path === "providerType") {
+    const type = normalizeText(value)
+    return type === "gov" || type === "university" || type === "foundation" || type === "org"
+      ? { ok: true, value: type }
+      : DROP
+  }
+  return DROP
+}
+
 /** Apply verifier fixes for paths that exist in the draft. */
 export function applyVerifierFixes(
   draft: ProgramDraft,
@@ -151,9 +265,12 @@ export function applyVerifierFixes(
 ): ProgramDraft {
   const next = structuredClone(draft)
   for (const [path, value] of Object.entries(fixes)) {
+    const coerced = coerceFix(path, value)
+    if (!coerced.ok) continue
     const current = readPath(next, path)
     if (current === undefined) continue
-    if (value === null) {
+    const fixed = coerced.value
+    if (fixed === null) {
       // A fix may clear a scalar, but it must never break the draft shape:
       // an array becomes empty, and an object (a cycle) is kept as it is.
       if (Array.isArray(current)) {
@@ -162,12 +279,19 @@ export function applyVerifierFixes(
       }
       if (current !== null && typeof current === "object") continue
     }
-    writePath(next, path, value)
+    writePath(next, path, fixed)
   }
   return next
 }
 
-/** Every non-null field, minus flagged fields, plus fixed fields. */
+function hasFixValue(value: unknown): boolean {
+  if (value === null || value === undefined) return false
+  if (Array.isArray(value)) return value.length > 0
+  if (typeof value === "string") return value.trim().length > 0
+  return true
+}
+
+/** Every non-null field, minus flagged fields, plus usable fixed fields. */
 export function computePassedFields(
   draft: ProgramDraft,
   problems: VerifyProblem[],
@@ -175,7 +299,9 @@ export function computePassedFields(
 ): string[] {
   const flagged = new Set(problems.map((problem) => problem.field))
   const passed = structuredFields(draft).filter((field) => !flagged.has(field))
-  for (const field of Object.keys(fixes)) {
+  for (const [field, raw] of Object.entries(fixes)) {
+    const coerced = coerceFix(field, raw)
+    if (!coerced.ok || !hasFixValue(coerced.value)) continue
     if (!passed.includes(field)) passed.push(field)
   }
   return passed

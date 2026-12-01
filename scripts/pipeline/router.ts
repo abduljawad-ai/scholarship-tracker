@@ -5,7 +5,7 @@ import { todayInPakistan } from "../../src/lib/cycle-status"
 import { classifyFailure } from "./failure"
 import type { FetchLike } from "./http"
 import { createProvider } from "./providers"
-import type { RateLimitScheduler } from "./scheduler"
+import { RequestTooLargeError, type RateLimitScheduler } from "./scheduler"
 import { syncKeyFingerprints, callsOn, type StateStore } from "./state"
 import type {
   AiRequest,
@@ -67,6 +67,15 @@ export function createRouter(deps: RouterDeps): Router {
             excludeKeys,
           })
         } catch (err) {
+          // A request bigger than one provider's TPM window is not a dead end:
+          // skip that provider and let the next one in the routing order try.
+          if (err instanceof RequestTooLargeError) {
+            if (!excludeProviders.includes(err.providerId)) {
+              excludeProviders.push(err.providerId)
+            }
+            lastError = err
+            continue
+          }
           throw new ProvidersExhaustedError(failureMessage(err))
         }
 

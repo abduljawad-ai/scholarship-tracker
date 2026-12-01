@@ -26,9 +26,12 @@ import type {
 } from "./types"
 
 export class RequestTooLargeError extends Error {
-  constructor(message: string) {
+  readonly providerId: ProviderId
+
+  constructor(providerId: ProviderId, message: string) {
     super(message)
     this.name = "RequestTooLargeError"
+    this.providerId = providerId
   }
 }
 
@@ -189,6 +192,7 @@ export class RateLimitScheduler {
           const estimate = request.estimatedInputTokens + request.maxOutputTokens
           if (limits.tpm > 0 && estimate > limits.tpm) {
             throw new RequestTooLargeError(
+              key.providerId,
               `${key.label}: ${estimate} tokens exceeds the ${limits.tpm} TPM group limit`,
             )
           }

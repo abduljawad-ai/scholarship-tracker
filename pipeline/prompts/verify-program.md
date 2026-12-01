@@ -33,3 +33,14 @@ Rules:
 - A fix is only allowed when the cited page excerpt clearly shows the value.
 - Never invent a value. When the page does not say, flag it and fix it to null.
 - ok is true only when problems is empty.
+
+Field meaning to check:
+- applicantStages is the applicant's current level, not the level being funded.
+  For a scholarship to pursue a higher degree it is one stage below the funded
+  level: master -> bachelor, phd -> master, bachelor -> intermediate. Flag a
+  draft that repeats fundedLevels in applicantStages when the page says the
+  applicant must already hold the lower degree. Financial aid for students
+  already enrolled in a level is the exception: it uses that same level.
+- Fix types: dates are "YYYY-MM-DD"; ageMax, experienceYears and monthlyStipend
+  are numbers, and a range ("8-18 years") is not a number — use null instead;
+  tuitionCovered is true or false; apply URLs are https.

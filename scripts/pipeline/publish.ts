@@ -347,6 +347,95 @@ export function normalizeFundingType(value: string): FundingType {
   return FUNDING_ALIASES[levelKey(value)] ?? "unknown"
 }
 
+const MONTHS: Record<string, number> = {
+  january: 1,
+  february: 2,
+  march: 3,
+  april: 4,
+  may: 5,
+  june: 6,
+  july: 7,
+  august: 8,
+  september: 9,
+  october: 10,
+  november: 11,
+  december: 12,
+}
+
+function isoDate(year: number, month: number, day: number): string | null {
+  const date = new Date(Date.UTC(year, month - 1, day))
+  if (
+    date.getUTCFullYear() !== year ||
+    date.getUTCMonth() !== month - 1 ||
+    date.getUTCDate() !== day
+  ) {
+    return null
+  }
+  return `${String(year).padStart(4, "0")}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`
+}
+
+/**
+ * Accept only dates whose meaning is unambiguous: ISO, ISO datetime, or a day
+ * plus a written month. "15/11/2026" is dropped rather than guessed, because a
+ * wrong deadline is worse than a missing one.
+ */
+export function normalizeDate(value: unknown): string | null {
+  if (typeof value !== "string") return null
+  const text = value.trim()
+  const iso = /^(\d{4})-(\d{2})-(\d{2})(?:T|$)/.exec(text)
+  if (iso) return isoDate(Number(iso[1]), Number(iso[2]), Number(iso[3]))
+
+  const dayFirst = /^(\d{1,2})\s+([A-Za-z]+),?\s+(\d{4})$/.exec(text)
+  if (dayFirst) {
+    const month = MONTHS[dayFirst[2]!.toLowerCase()]
+    if (month !== undefined) return isoDate(Number(dayFirst[3]), month, Number(dayFirst[1]))
+  }
+
+  const monthFirst = /^([A-Za-z]+)\s+(\d{1,2}),?\s+(\d{4})$/.exec(text)
+  if (monthFirst) {
+    const month = MONTHS[monthFirst[1]!.toLowerCase()]
+    if (month !== undefined) return isoDate(Number(monthFirst[3]), month, Number(monthFirst[2]))
+  }
+  return null
+}
+
+/** A single number, or null. A range ("8-18 years") is never collapsed. */
+export function normalizeNumber(value: unknown): number | null {
+  if (typeof value === "number") return Number.isFinite(value) ? value : null
+  if (typeof value !== "string") return null
+  const matches = value.replace(/,/g, "").match(/-?\d+(?:\.\d+)?/g)
+  if (!matches || matches.length !== 1) return null
+  const parsed = Number(matches[0])
+  return Number.isFinite(parsed) ? parsed : null
+}
+
+export function normalizeBoolean(value: unknown): boolean | null {
+  if (typeof value === "boolean") return value
+  if (value === "true") return true
+  if (value === "false") return false
+  return null
+}
+
+export function normalizeText(value: unknown): string | null {
+  if (typeof value !== "string") return null
+  const text = value.trim()
+  return text === "" ? null : text
+}
+
+export function normalizeTextList(value: unknown): string[] {
+  if (!Array.isArray(value)) return []
+  return value
+    .map((entry) => (typeof entry === "string" ? entry.trim() : ""))
+    .filter((entry) => entry.length > 0)
+}
+
+/** Only https apply links are published; anything else stays unlinked. */
+export function normalizeApplyUrl(value: unknown): string | null {
+  const text = normalizeText(value)
+  if (text === null || !/^https:\/\//.test(text)) return null
+  return text
+}
+
 export interface PublishDraftInput {
   seed: import("./agent/types").ResearchSeed
   draft: ProgramDraft
@@ -370,7 +459,7 @@ export function publishDraft(input: PublishDraftInput): Program {
 
   const cycles: Cycle[] = draft.cycles.map((cycle, index) => {
     const keepDate = (field: "opens" | "deadline" | "resultsDate" | "studyStart") =>
-      passed.has(`cycles[${index}].dates.${field}`) ? cycle.dates[field] : null
+      passed.has(`cycles[${index}].dates.${field}`) ? normalizeDate(cycle.dates[field]) : null
     const keepApply = passed.has(`cycles[${index}].apply.url`)
     const dates = {
       opens: keepDate("opens"),
@@ -378,16 +467,20 @@ export function publishDraft(input: PublishDraftInput): Program {
       resultsDate: keepDate("resultsDate"),
       studyStart: keepDate("studyStart"),
     }
-    const cycleId = cycleIdFromLabel(cycle.label, dates.deadline ?? dates.opens)
+    const cycleId = cycleIdFromLabel(normalizeText(cycle.label), dates.deadline ?? dates.opens)
     return {
       cycleId,
-      label: cycle.label ?? (cycleId === "current" ? "Current cycle" : `${cycleId} application cycle`),
+      // A cycle needs a readable label; an empty string fails the schema and
+      // loses the whole program, so fall back to the cycle identity.
+      label:
+        normalizeText(cycle.label) ??
+        (cycleId === "current" ? "Current cycle" : `${cycleId} application cycle`),
       dates,
       status: statusFor(dates, today, cycle.status ?? "upcoming"),
       apply: {
-        url: keepApply ? cycle.apply.url : null,
-        portalName: keepApply ? cycle.apply.portalName : null,
-        fee: keepApply ? cycle.apply.fee : null,
+        url: keepApply ? normalizeApplyUrl(cycle.apply.url) : null,
+        portalName: keepApply ? normalizeText(cycle.apply.portalName) : null,
+        fee: keepApply ? normalizeText(cycle.apply.fee) : null,
       },
     }
   })
@@ -441,37 +534,48 @@ export function publishDraft(input: PublishDraftInput): Program {
     keep(field) ? normalizeLevels(draft[field]) : base[field]
 
   const eligibility = { ...base.eligibility }
-  if (keep("eligibility.nationalities")) eligibility.nationalities = draft.eligibility.nationalities
-  if (keep("eligibility.other")) eligibility.other = draft.eligibility.other
-  if (keep("eligibility.ageMax")) eligibility.ageMax = draft.eligibility.ageMax
-  if (keep("eligibility.minMarks")) eligibility.minMarks = draft.eligibility.minMarks
-  if (keep("eligibility.englishTest")) eligibility.englishTest = draft.eligibility.englishTest
-  if (keep("eligibility.experienceYears")) eligibility.experienceYears = draft.eligibility.experienceYears
+  if (keep("eligibility.nationalities")) {
+    eligibility.nationalities = normalizeTextList(draft.eligibility.nationalities)
+  }
+  if (keep("eligibility.other")) eligibility.other = normalizeTextList(draft.eligibility.other)
+  if (keep("eligibility.ageMax")) eligibility.ageMax = normalizeNumber(draft.eligibility.ageMax)
+  if (keep("eligibility.minMarks")) eligibility.minMarks = normalizeText(draft.eligibility.minMarks)
+  if (keep("eligibility.englishTest")) {
+    eligibility.englishTest = normalizeText(draft.eligibility.englishTest)
+  }
+  if (keep("eligibility.experienceYears")) {
+    eligibility.experienceYears = normalizeNumber(draft.eligibility.experienceYears)
+  }
   if (keep("eligibility.minDegree")) eligibility.minDegree = normalizeLevel(draft.eligibility.minDegree)
 
   const funding = { ...base.funding }
-  if (keep("funding.type")) {
-    funding.type = normalizeFundingType(draft.funding.type)
-    funding.tuitionCovered = draft.funding.tuitionCovered
+  if (keep("funding.type")) funding.type = normalizeFundingType(draft.funding.type)
+  if (keep("funding.tuitionCovered")) {
+    const tuition = normalizeBoolean(draft.funding.tuitionCovered)
+    if (tuition !== null) funding.tuitionCovered = tuition
   }
-  if (keep("funding.monthlyStipend")) funding.monthlyStipend = draft.funding.monthlyStipend
-  if (keep("funding.currency")) funding.currency = draft.funding.currency
-  if (keep("funding.otherBenefits")) funding.otherBenefits = draft.funding.otherBenefits
+  if (keep("funding.monthlyStipend")) {
+    funding.monthlyStipend = normalizeNumber(draft.funding.monthlyStipend)
+  }
+  if (keep("funding.currency")) funding.currency = normalizeText(draft.funding.currency)
+  if (keep("funding.otherBenefits")) {
+    funding.otherBenefits = normalizeTextList(draft.funding.otherBenefits)
+  }
 
   const guide = { ...base.guide }
   for (const key of ["steps", "documents", "tips", "timeline"] as const) {
-    if (keep(`guide.${key}`)) guide[key] = draft.guide[key]
+    if (keep(`guide.${key}`)) guide[key] = normalizeTextList(draft.guide[key])
   }
 
   return {
     ...base,
-    title: draft.title || base.title,
-    provider: draft.provider || base.provider,
+    title: normalizeText(draft.title) ?? base.title,
+    provider: normalizeText(draft.provider) ?? base.provider,
     providerType: draft.providerType || base.providerType,
-    country: draft.country || base.country,
+    country: normalizeText(draft.country) ?? base.country,
     fundedLevels: levelList("fundedLevels"),
     applicantStages: levelList("applicantStages"),
-    fields: keep("fields") ? draft.fields : base.fields,
+    fields: keep("fields") ? normalizeTextList(draft.fields) : base.fields,
     eligibility,
     funding,
     guide,

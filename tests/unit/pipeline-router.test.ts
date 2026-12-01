@@ -195,3 +195,33 @@ test('multi-key failover: when one key hits 429, the next key takes over', async
   expect(store.get().providers.groq?.keys?.['groq:1']?.cooldownUntil).toBe('2026-11-27T06:01:00.000Z')
   expect(store.get().providers.groq?.keys?.['groq:2']?.callsByDay[DAY]).toBe(1)
 })
+test('a request too large for the first provider is tried on the next', async () => {
+  const config = loadConfig({ GEMINI_API_KEY: 'g', GROQ_API_KEY: 'q' }, '/srv/app')
+  config.limits = {
+    groq: {
+      providerId: 'groq',
+      model: 'openai/gpt-oss-120b',
+      limits: { rpm: 30, rpd: 1000, tpm: 100, tpd: 100_000 },
+      scope: 'project',
+    },
+    gemini: {
+      providerId: 'gemini',
+      model: 'gemini-test',
+      limits: { rpm: 30, rpd: 1000, tpm: 1_000_000, tpd: 10_000_000 },
+      scope: 'project',
+    },
+  }
+  const base = createMemoryStore(emptyState())
+  const store = { kind: base.kind, get: base.get, set: base.set }
+  const fetchImpl = vi.fn<FetchLike>(async (url) =>
+    url.includes('groq.com') ? groqAnswer('from groq') : geminiAnswer('from gemini'),
+  )
+  const scheduler = new RateLimitScheduler({ config, store, now: () => NOW })
+  const router = createRouter({ config, store, scheduler, fetchImpl })
+
+  const response = await router.complete({ ...REQUEST, user: 'x'.repeat(4000) })
+
+  expect(response.providerId).toBe('gemini')
+  expect(response.text).toBe('from gemini')
+  expect(fetchImpl).toHaveBeenCalledTimes(1)
+})

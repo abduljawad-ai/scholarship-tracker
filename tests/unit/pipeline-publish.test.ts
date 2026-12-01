@@ -7,8 +7,10 @@ import { loadConfig } from '../../scripts/pipeline/config'
 import {
   cycleIdFromLabel,
   mergeExtraction,
+  normalizeDate,
   normalizeFundingType,
   normalizeLevels,
+  normalizeNumber,
   publishDraft,
   refreshProgramSources,
   setRunStatusLive,
@@ -413,7 +415,7 @@ test('publishDraft only publishes fields the verifier passed', () => {
       other: [],
     },
     funding: {
-      type: 'fully funded',
+      type: 'fully-funded',
       tuitionCovered: true,
       monthlyStipend: null,
       currency: 'PKR',
@@ -451,5 +453,98 @@ test('publishDraft only publishes fields the verifier passed', () => {
   expect(program.eligibility.ageMax).toBeNull()
   expect(program.cycles[0]!.dates.deadline).toBeNull()
   expect(program.cycles[0]!.apply.url).toBeNull()
+  expect(parseProgram(program).programId).toBe('test-scholarship')
+})
+
+test('unambiguous dates normalise to ISO and ambiguous ones are dropped', () => {
+  expect(normalizeDate('2027-01-15')).toBe('2027-01-15')
+  expect(normalizeDate('2027-01-15T00:00:00Z')).toBe('2027-01-15')
+  expect(normalizeDate('15 November 2026')).toBe('2026-11-15')
+  expect(normalizeDate('November 15, 2026')).toBe('2026-11-15')
+  expect(normalizeDate('15/11/2026')).toBeNull()
+  expect(normalizeDate('2026-02-30')).toBeNull()
+  expect(normalizeDate('soon')).toBeNull()
+})
+
+test('a range is not collapsed into one number', () => {
+  expect(normalizeNumber('18')).toBe(18)
+  expect(normalizeNumber('PKR 10,000')).toBe(10000)
+  expect(normalizeNumber('8-18 years')).toBeNull()
+  expect(normalizeNumber('')).toBeNull()
+})
+
+test('publishDraft normalises a verifier fix instead of failing the schema', () => {
+  const seed: ResearchSeed = {
+    seedId: 'test-seed',
+    programId: null,
+    title: 'Test Scholarship',
+    provider: 'Test Provider',
+    country: 'Pakistan',
+    officialUrl: 'https://example.org/',
+    officialHosts: ['example.org'],
+  }
+  const draft: ProgramDraft = {
+    title: 'Test Scholarship',
+    provider: 'Test Provider',
+    providerType: 'gov',
+    country: 'Pakistan',
+    fundedLevels: ['master'],
+    applicantStages: ['bachelor'],
+    fields: [],
+    eligibility: {
+      nationalities: ['PK'],
+      ageMax: null,
+      minDegree: 'bachelor',
+      minMarks: null,
+      englishTest: null,
+      experienceYears: 5,
+      other: [],
+    },
+    funding: {
+      type: 'fully-funded',
+      tuitionCovered: true,
+      monthlyStipend: null,
+      currency: null,
+      otherBenefits: [],
+    },
+    guide: { steps: [], documents: [], tips: [], timeline: [] },
+    cycles: [
+      {
+        // An empty label used to fail the whole program on write.
+        label: '',
+        status: 'upcoming',
+        // The verifier may answer in a written format; publish converts it.
+        dates: { opens: '15 November 2026', deadline: '2027-01-15', resultsDate: null, studyStart: null },
+        apply: { url: 'https://example.org/apply', portalName: null, fee: null },
+      },
+    ],
+    sources: [{ url: 'https://example.org/', title: null, lastVerified: '2026-12-01' }],
+  }
+  const config = loadConfig({ GEMINI_API_KEY: 'g' }, '/srv/app')
+  const program = publishDraft({
+    seed,
+    draft,
+    passedFields: [
+      'fundedLevels',
+      'applicantStages',
+      'eligibility.minDegree',
+      'eligibility.experienceYears',
+      'funding.type',
+      'cycles[0].label',
+      'cycles[0].dates.opens',
+      'cycles[0].dates.deadline',
+      'cycles[0].apply.url',
+    ],
+    sources: [{ url: 'https://example.org/', title: null, parentUrl: null, class: 'official-provider' }],
+    existing: null,
+    config,
+    today: '2026-12-01',
+    now: new Date('2026-12-01T00:00:00Z'),
+  })
+
+  expect(program.cycles[0]!.label).toBe('2027 application cycle')
+  expect(program.cycles[0]!.dates.opens).toBe('2026-11-15')
+  expect(program.cycles[0]!.dates.deadline).toBe('2027-01-15')
+  expect(program.eligibility.experienceYears).toBe(5)
   expect(parseProgram(program).programId).toBe('test-scholarship')
 })
