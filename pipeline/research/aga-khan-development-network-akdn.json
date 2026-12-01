@@ -1,0 +1,73 @@
+{
+  "programId": "aga-khan-development-network-akdn",
+  "seedId": "akf-international-scholarship-programme",
+  "researchedAt": "2026-12-01T09:00:34.141Z",
+  "notes": "The Aga Khan Foundation’s International Scholarship Programme (AKF ISP) is a 50/50 grant/loan model for postgraduate studies (Master's and PhD) for students from selected countries, including Pakistan. The 2026-2027 cycle is closed; the next cycle opens in early 2027. The program requires a guarantor and is intended as a resource of last resort.",
+  "sources": [
+    {
+      "url": "https://the.akdn/en/what-we-do/developing-human-capacity/education/international-scholarships",
+      "title": null,
+      "parentUrl": null,
+      "class": "official-provider"
+    }
+  ],
+  "support": [
+    {
+      "field": "cycles[0].dates.opens",
+      "value": "2027-01-01",
+      "sourceUrl": "https://the.akdn/en/what-we-do/developing-human-capacity/education/international-scholarships",
+      "quote": "The next cycle will open in early 2027."
+    },
+    {
+      "field": "eligibility.nationalities",
+      "value": "PK",
+      "sourceUrl": "https://the.akdn/en/what-we-do/developing-human-capacity/education/international-scholarships",
+      "quote": "For example, the AKF ISP is available in Afghanistan, Australia, Bangladesh, Egypt, India, Kenya, the Kyrgyz Republic, Madagascar, Mozambique, New Zealand, Pakistan, Syria, Tajikistan, Tanzania and Uganda."
+    }
+  ],
+  "sectionSources": {
+    "cycles": [
+      "https://the.akdn/en/what-we-do/developing-human-capacity/education/international-scholarships"
+    ]
+  },
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "eligibility.ageMax",
+        "problem": "The source states preference is given to those under 30, but does not define a strict maximum age limit of 30."
+      },
+      {
+        "field": "cycles[0].dates.opens",
+        "problem": "The source states the cycle opens in 'early 2027', but '2027-01-01' is an invention."
+      }
+    ],
+    "fixes": {
+      "eligibility.ageMax": null,
+      "cycles[0].dates.opens": null
+    },
+    "passedFields": [
+      "fundedLevels",
+      "applicantStages",
+      "fields",
+      "eligibility.minDegree",
+      "eligibility.nationalities",
+      "eligibility.other",
+      "funding.type",
+      "funding.otherBenefits",
+      "cycles[0].label",
+      "eligibility.ageMax",
+      "cycles[0].dates.opens"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:2",
+    "warning": "same-provider-key"
+  },
+  "usage": {
+    "turns": 2,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 3708,
+    "outputTokens": 1556
+  }
+}

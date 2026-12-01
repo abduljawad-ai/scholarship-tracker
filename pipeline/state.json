@@ -244,10 +244,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 418
+        "2026-12-01": 423
       },
       "tokensByDay": {
-        "2026-12-01": 743168
+        "2026-12-01": 751515
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -295,10 +295,10 @@
         "gemini:2": {
           "callsByDay": {
             "2026-11-29": 1,
-            "2026-12-01": 101
+            "2026-12-01": 102
           },
           "tokensByDay": {
-            "2026-12-01": 171261
+            "2026-12-01": 173298
           },
           "cooldownUntil": "2026-12-01T07:59:59.620Z",
           "lastError": "lease failed",
@@ -320,15 +320,15 @@
         },
         "gemini:8": {
           "callsByDay": {
-            "2026-12-01": 220
+            "2026-12-01": 224
           },
           "tokensByDay": {
-            "2026-12-01": 391985
+            "2026-12-01": 398295
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
           "fingerprint": "705c0dfddf89c450",
-          "lastFailureKind": "network"
+          "lastFailureKind": "request"
         }
       }
     }
@@ -8654,29 +8654,6 @@
       "lastError": null,
       "updatedAt": "2026-12-01T09:00:34.141Z"
     },
-    "akf-international-scholarship-programme": {
-      "seedId": "akf-international-scholarship-programme",
-      "programId": null,
-      "status": "verifying",
-      "verification": null,
-      "passedFields": [],
-      "attempts": 2,
-      "notes": "The Aga Khan Foundation’s International Scholarship Programme (AKF ISP) is a 50/50 grant/loan model for postgraduate studies (Master's and PhD) for students from selected countries, including Pakistan. The 2026-2027 cycle is closed; the next cycle opens in early 2027. The program requires a guarantor and is intended as a resource of last resort.",
-      "sources": [
-        "https://the.akdn/en/what-we-do/developing-human-capacity/education/international-scholarships"
-      ],
-      "sourceHashes": {
-        "https://the.akdn/en/what-we-do/developing-human-capacity/education/international-scholarships": "b3cfb0009023853a7e2496950cb6597227a7323be9686feca3dc332b52fa81a0"
-      },
-      "lastResearchedAt": null,
-      "turns": 2,
-      "fetches": 1,
-      "searches": 0,
-      "inputTokens": 3708,
-      "outputTokens": 1556,
-      "lastError": null,
-      "updatedAt": "2026-12-01T09:00:34.141Z"
-    },
     "isdb-scholarship-programmes": {
       "seedId": "isdb-scholarship-programmes",
       "programId": null,
@@ -8701,10 +8678,10 @@
     "schwarzman-scholars-program": {
       "seedId": "schwarzman-scholars-program",
       "programId": null,
-      "status": "paused",
+      "status": "researching",
       "verification": null,
       "passedFields": [],
-      "attempts": 1,
+      "attempts": 2,
       "notes": null,
       "sources": [
         "https://www.schwarzmanscholars.org/"
@@ -8716,8 +8693,8 @@
       "searches": 0,
       "inputTokens": 0,
       "outputTokens": 0,
-      "lastError": "no-capacity",
-      "updatedAt": "2026-12-01T07:35:37.946Z"
+      "lastError": null,
+      "updatedAt": "2026-12-01T09:00:34.141Z"
     },
     "swiss-government-excellence-scholarships": {
       "seedId": "swiss-government-excellence-scholarships",
@@ -9623,6 +9600,41 @@
       "searches": 1,
       "inputTokens": 9088,
       "outputTokens": 2128,
+      "lastError": null,
+      "updatedAt": "2026-12-01T09:00:34.141Z"
+    },
+    "aga-khan-development-network-akdn": {
+      "seedId": "akf-international-scholarship-programme",
+      "programId": "aga-khan-development-network-akdn",
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fundedLevels",
+        "applicantStages",
+        "fields",
+        "eligibility.minDegree",
+        "eligibility.nationalities",
+        "eligibility.other",
+        "funding.type",
+        "funding.otherBenefits",
+        "cycles[0].label",
+        "eligibility.ageMax",
+        "cycles[0].dates.opens"
+      ],
+      "attempts": 2,
+      "notes": "The Aga Khan Foundation’s International Scholarship Programme (AKF ISP) is a 50/50 grant/loan model for postgraduate studies (Master's and PhD) for students from selected countries, including Pakistan. The 2026-2027 cycle is closed; the next cycle opens in early 2027. The program requires a guarantor and is intended as a resource of last resort.",
+      "sources": [
+        "https://the.akdn/en/what-we-do/developing-human-capacity/education/international-scholarships"
+      ],
+      "sourceHashes": {
+        "https://the.akdn/en/what-we-do/developing-human-capacity/education/international-scholarships": "b3cfb0009023853a7e2496950cb6597227a7323be9686feca3dc332b52fa81a0"
+      },
+      "lastResearchedAt": "2026-12-01T09:00:34.141Z",
+      "turns": 2,
+      "fetches": 1,
+      "searches": 0,
+      "inputTokens": 3708,
+      "outputTokens": 1556,
       "lastError": null,
       "updatedAt": "2026-12-01T09:00:34.141Z"
     }
