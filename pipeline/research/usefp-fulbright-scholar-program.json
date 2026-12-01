@@ -1,0 +1,64 @@
+{
+  "programId": "usefp-fulbright-scholar-program",
+  "seedId": "usefp-fulbright-scholar-program",
+  "researchedAt": "2026-12-01T17:27:35.781Z",
+  "notes": "The Fulbright Scholar Program is a fully funded opportunity for Pakistani faculty, researchers, and professionals to conduct research or lectureships in the U.S. The program is managed by USEFP. The official page provides eligibility, benefits, and application requirements. The deadline for the current cycle is October 28, 2026.",
+  "sources": [
+    {
+      "url": "https://www.usefp.org/scholarships/fulbright-scholar.cfm",
+      "title": null,
+      "parentUrl": null,
+      "class": "official-provider"
+    }
+  ],
+  "support": [
+    {
+      "field": "cycles[0].dates.deadline",
+      "value": "2026-10-28",
+      "sourceUrl": "https://www.usefp.org/scholarships/fulbright-scholar.cfm",
+      "quote": "Deadline\nOctober 28, 2026"
+    }
+  ],
+  "sectionSources": {
+    "cycles": [
+      "https://www.usefp.org/scholarships/fulbright-scholar.cfm"
+    ]
+  },
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "fundedLevels",
+        "problem": "The Fulbright Scholar Program is for post-doctoral research or lectureship, not a PhD degree program."
+      },
+      {
+        "field": "applicantStages",
+        "problem": "The program is for scholars and professionals, not PhD students."
+      }
+    ],
+    "fixes": {
+      "fundedLevels": [],
+      "applicantStages": []
+    },
+    "passedFields": [
+      "fields",
+      "eligibility.minDegree",
+      "eligibility.nationalities",
+      "eligibility.other",
+      "funding.type",
+      "funding.otherBenefits",
+      "cycles[0].dates.deadline",
+      "cycles[0].label"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:1",
+    "warning": "same-provider-key"
+  },
+  "usage": {
+    "turns": 2,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 4457,
+    "outputTokens": 1516
+  }
+}
