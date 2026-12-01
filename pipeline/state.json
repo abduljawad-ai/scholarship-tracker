@@ -119,7 +119,7 @@
       "callsByDay": {
         "2026-11-28": 9,
         "2026-11-29": 91,
-        "2026-12-01": 7
+        "2026-12-01": 8
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -128,7 +128,7 @@
           "callsByDay": {
             "2026-11-28": 2,
             "2026-11-29": 17,
-            "2026-12-01": 7
+            "2026-12-01": 8
           },
           "cooldownUntil": null,
           "lastError": null,
@@ -136,7 +136,7 @@
           "disabledAt": null,
           "lastFailureKind": null,
           "tokensByDay": {
-            "2026-12-01": 5583
+            "2026-12-01": 7097
           }
         },
         "groq:2": {
@@ -195,13 +195,13 @@
         }
       },
       "tokensByDay": {
-        "2026-12-01": 5583
+        "2026-12-01": 7097
       }
     },
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 12
+        "2026-12-01": 14
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -246,7 +246,7 @@
         },
         "gemini:1": {
           "callsByDay": {
-            "2026-12-01": 9
+            "2026-12-01": 11
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -254,12 +254,12 @@
           "disabledAt": null,
           "lastFailureKind": "request",
           "tokensByDay": {
-            "2026-12-01": 18449
+            "2026-12-01": 23917
           }
         }
       },
       "tokensByDay": {
-        "2026-12-01": 22482
+        "2026-12-01": 27950
       }
     }
   },
@@ -3999,6 +3999,39 @@
       "searches": 0,
       "inputTokens": 7047,
       "outputTokens": 2455,
+      "lastError": null,
+      "updatedAt": "2026-12-01T06:59:03.093Z"
+    },
+    "erasmus-mundus-joint-masters": {
+      "seedId": "erasmus",
+      "programId": "erasmus-mundus-joint-masters",
+      "status": "published",
+      "verification": "passed",
+      "passedFields": [
+        "fundedLevels",
+        "applicantStages",
+        "fields",
+        "eligibility.minDegree",
+        "eligibility.nationalities",
+        "eligibility.other",
+        "funding.type",
+        "funding.otherBenefits",
+        "cycles[0].label"
+      ],
+      "attempts": 1,
+      "notes": "Identified Erasmus Mundus Joint Masters as a fully-funded program for international students, including Pakistanis. The official page confirms applications are made directly to the chosen program's website, typically between October and January. No specific single deadline exists as it varies by program.",
+      "sources": [
+        "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters"
+      ],
+      "sourceHashes": {
+        "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters": "1cc7dbe4a59c751cbf0e8d11772e22329e5948940ad4275412bb56d74d1407c3"
+      },
+      "lastResearchedAt": "2026-12-01T06:59:03.093Z",
+      "turns": 2,
+      "fetches": 1,
+      "searches": 0,
+      "inputTokens": 3788,
+      "outputTokens": 1236,
       "lastError": null,
       "updatedAt": "2026-12-01T06:59:03.093Z"
     }
