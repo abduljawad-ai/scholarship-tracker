@@ -244,10 +244,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 879
+        "2026-12-01": 892
       },
       "tokensByDay": {
-        "2026-12-01": 1641441
+        "2026-12-01": 1668342
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -295,10 +295,10 @@
         "gemini:2": {
           "callsByDay": {
             "2026-11-29": 1,
-            "2026-12-01": 295
+            "2026-12-01": 299
           },
           "tokensByDay": {
-            "2026-12-01": 568451
+            "2026-12-01": 576933
           },
           "cooldownUntil": "2026-12-01T07:59:59.620Z",
           "lastError": "lease failed",
@@ -307,10 +307,10 @@
         },
         "gemini:1": {
           "callsByDay": {
-            "2026-12-01": 293
+            "2026-12-01": 297
           },
           "tokensByDay": {
-            "2026-12-01": 551802
+            "2026-12-01": 559291
           },
           "cooldownUntil": "2026-12-01T07:59:59.421Z",
           "lastError": "lease failed",
@@ -320,10 +320,10 @@
         },
         "gemini:8": {
           "callsByDay": {
-            "2026-12-01": 291
+            "2026-12-01": 296
           },
           "tokensByDay": {
-            "2026-12-01": 521188
+            "2026-12-01": 532118
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -14675,34 +14675,28 @@
     "professional-education-foundation-pef-pakistan": {
       "seedId": "pef-financial-assistance",
       "programId": "professional-education-foundation-pef-pakistan",
-      "status": "researching",
-      "verification": "failed",
+      "status": "published",
+      "verification": "partial",
       "passedFields": [
         "fundedLevels",
-        "applicantStages",
         "eligibility.nationalities",
         "funding.type",
-        "funding.currency",
-        "cycles[0].label",
-        "fields",
-        "eligibility.other",
-        "guide.steps",
-        "guide.documents"
+        "cycles[0].label"
       ],
       "attempts": 4,
-      "notes": "The Professional Education Foundation (PEF) provides financial assistance for professional education (Engineering, Computer Science, Medicine, etc.) to high-merit students in Pakistan. Funding is provided as tuition support. The process involves institutional admission, financial verification, and committee review. No specific deadline is mentioned on the website as it operates on an ongoing basis for partner universities.",
+      "notes": "The Professional Education Foundation (PEF) provides financial assistance for professional degrees (Engineering, Computer Science, Medicine, etc.) to students in Pakistan. It operates through 42 partner universities. The program is ongoing/continuous with no specific annual deadline mentioned. Funding is provided as tuition credit directly to the institution.",
       "sources": [
         "https://thepef.com/"
       ],
       "sourceHashes": {
         "https://thepef.com/": "2d4d883fcd83cc4e2f4cbd23b986f2a7d35452539b2e95f087298b8bf9842611"
       },
-      "lastResearchedAt": "2026-12-01T07:35:37.946Z",
-      "turns": 9,
-      "fetches": 2,
+      "lastResearchedAt": "2026-12-01T10:45:11.635Z",
+      "turns": 11,
+      "fetches": 3,
       "searches": 0,
-      "inputTokens": 15090,
-      "outputTokens": 2158,
+      "inputTokens": 19898,
+      "outputTokens": 3333,
       "lastError": null,
       "updatedAt": "2026-12-01T10:45:11.635Z"
     },
@@ -15417,7 +15411,7 @@
     "punjab-higher-education-department-phec": {
       "seedId": "punjab-honhaar-undergraduate-scholarship",
       "programId": "punjab-higher-education-department-phec",
-      "status": "paused",
+      "status": "researching",
       "verification": "failed",
       "passedFields": [
         "fundedLevels",
@@ -15429,7 +15423,7 @@
         "cycles[0].label",
         "cycles[0].dates.deadline"
       ],
-      "attempts": 4,
+      "attempts": 5,
       "notes": "The Honhaar Scholarship, administered by the Punjab Higher Education Department (PHEC), is open to students domiciled in any district of Punjab who meet academic, financial and enrollment criteria. Phase‑IV accepts 1st semester/1st year students (Fall 2026) and students from the 2nd semester onward across selected public and partner private institutions. The online application deadline is 09 November 2026.",
       "sources": [
         "https://honhaarscholarship.punjabhec.gov.pk/"
@@ -15443,8 +15437,8 @@
       "searches": 6,
       "inputTokens": 25893,
       "outputTokens": 6368,
-      "lastError": "no-capacity",
-      "updatedAt": "2026-12-01T10:31:41.547Z"
+      "lastError": null,
+      "updatedAt": "2026-12-01T10:45:11.635Z"
     },
     "ghulam-ishaq-khan-institute-of-engineering-sciences-and-tech": {
       "seedId": "giki-undergraduate-scholarships",

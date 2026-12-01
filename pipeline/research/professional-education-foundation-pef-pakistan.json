@@ -1,8 +1,8 @@
 {
   "programId": "professional-education-foundation-pef-pakistan",
   "seedId": "pef-financial-assistance",
-  "researchedAt": "2026-12-01T07:35:37.946Z",
-  "notes": "The Professional Education Foundation (PEF) provides interest-free loans for professional undergraduate education in Pakistan. It operates through 42 partner universities. The application process involves institutional admission, financial verification, and committee review. The website does not list specific annual deadlines, as it appears to be an ongoing support program for students already enrolled in partner institutions.",
+  "researchedAt": "2026-12-01T10:45:11.635Z",
+  "notes": "The Professional Education Foundation (PEF) provides financial assistance for professional degrees (Engineering, Computer Science, Medicine, etc.) to students in Pakistan. It operates through 42 partner universities. The program is ongoing/continuous with no specific annual deadline mentioned. Funding is provided as tuition credit directly to the institution.",
   "sources": [
     {
       "url": "https://thepef.com/",
@@ -21,53 +21,48 @@
     "ok": false,
     "problems": [
       {
+        "field": "applicantStages",
+        "problem": "The draft lists 'bachelor' as the applicant stage, but the source does not specify the entry requirement (e.g., intermediate/high school) for applicants."
+      },
+      {
         "field": "fields",
-        "problem": "The draft lists specific fields, but the source only mentions Engineering, Computer Science, and Medicine as examples of costs, not an exhaustive list of eligible fields."
+        "problem": "The source mentions Engineering, Computer Science, and Medicine as examples of professional education, but does not explicitly state these are the only fields or that these are the specific fields covered."
       },
       {
         "field": "eligibility.other",
-        "problem": "The draft claims students must demonstrate financial need through an 'independent audit', but the source states the foundation is audited by A.F. Ferguson & Co., not that the student undergoes an independent audit."
+        "problem": "The source does not explicitly state that students must be enrolled in a partner university, demonstrate financial need, or maintain academic standards, although these are implied by the nature of the foundation."
       },
       {
         "field": "guide.steps",
-        "problem": "The draft lists specific application steps that are not explicitly detailed in the provided source text."
+        "problem": "The source does not provide a step-by-step guide for the application process."
       },
       {
         "field": "guide.documents",
-        "problem": "The draft lists specific documents required, which are not mentioned in the provided source text."
+        "problem": "The source does not list required documentation for the application."
       }
     ],
     "fixes": {
+      "applicantStages": null,
       "fields": null,
-      "eligibility.other": [
-        "Must be enrolled in a partner professional school",
-        "Must demonstrate financial need",
-        "Must maintain academic standards"
-      ],
+      "eligibility.other": null,
       "guide.steps": null,
       "guide.documents": null
     },
     "passedFields": [
       "fundedLevels",
-      "applicantStages",
       "eligibility.nationalities",
       "funding.type",
-      "funding.currency",
-      "cycles[0].label",
-      "fields",
-      "eligibility.other",
-      "guide.steps",
-      "guide.documents"
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key"
   },
   "usage": {
-    "turns": 7,
+    "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 10383,
-    "outputTokens": 1455
+    "inputTokens": 4808,
+    "outputTokens": 1175
   }
 }
