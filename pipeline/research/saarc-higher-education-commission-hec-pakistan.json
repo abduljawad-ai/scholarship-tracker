@@ -1,0 +1,68 @@
+{
+  "programId": "saarc-higher-education-commission-hec-pakistan",
+  "seedId": "hec-saarc-chair-fellowship-scholarship",
+  "researchedAt": "2026-12-01T07:35:37.946Z",
+  "notes": "Extracted details for the Bangladesh University of Professionals (BUP) scholarship for SAARC students from the HEC announcement page. The scholarship offers an 80% tuition fee waiver for various undergraduate and graduate programs.",
+  "sources": [
+    {
+      "url": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/SAARC-Scholarship.aspx",
+      "title": null,
+      "parentUrl": null,
+      "class": "gov"
+    }
+  ],
+  "support": [
+    {
+      "field": "cycles[0].apply.url",
+      "value": "https://internationalstudents.bup.edu.bd/",
+      "sourceUrl": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/SAARC-Scholarship.aspx",
+      "quote": "https://internationalstudents.bup.edu.bd/"
+    }
+  ],
+  "sectionSources": {
+    "cycles": [
+      "https://www.hec.gov.pk/english/HECAnnouncements/Pages/SAARC-Scholarship.aspx"
+    ]
+  },
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "cycles[0].dates.deadline",
+        "problem": "The deadline is missing in the draft but provided in the source as 31 December 2026."
+      },
+      {
+        "field": "cycles[0].dates.studyStart",
+        "problem": "The study start date is missing in the draft but provided in the source as 31 January 2027."
+      }
+    ],
+    "fixes": {
+      "cycles[0].dates.deadline": "2026-12-31",
+      "cycles[0].dates.studyStart": "2027-01-31"
+    },
+    "passedFields": [
+      "fundedLevels",
+      "applicantStages",
+      "fields",
+      "eligibility.nationalities",
+      "eligibility.other",
+      "funding.type",
+      "funding.currency",
+      "funding.otherBenefits",
+      "cycles[0].apply.url",
+      "cycles[0].label",
+      "cycles[0].dates.deadline",
+      "cycles[0].dates.studyStart"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:8",
+    "warning": "same-provider-key"
+  },
+  "usage": {
+    "turns": 2,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 3378,
+    "outputTokens": 1418
+  }
+}
