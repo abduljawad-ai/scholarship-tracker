@@ -1,0 +1,57 @@
+{
+  "programId": "higher-education-commission-hec-pakistan",
+  "seedId": "hec-indigenous-phd-5000-fellowships",
+  "researchedAt": "2026-12-01T07:35:37.946Z",
+  "notes": "The HEC Indigenous Ph.D. Fellowship Program Phase-II (Batch-VI) is a government-funded program for Pakistani students. I have confirmed the application process via the HEC eportal. The current status and specific deadlines are not explicitly listed on the main landing pages, and the program appears to be in a dormant or closed state for the current cycle.",
+  "sources": [
+    {
+      "url": "https://www.hec.gov.pk/english/scholarshipsgrants/IPHDFP5000F/Pages/default.aspx",
+      "title": null,
+      "parentUrl": null,
+      "class": "gov"
+    },
+    {
+      "url": "https://www.hec.gov.pk/english/scholarshipsgrants/IPHDFP5000F/Pages/How-to-Apply.aspx",
+      "title": null,
+      "parentUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/IPHDFP5000F/Pages/default.aspx",
+      "class": "gov"
+    }
+  ],
+  "support": [],
+  "sectionSources": {
+    "cycles": [
+      "https://www.hec.gov.pk/english/scholarshipsgrants/IPHDFP5000F/Pages/How-to-Apply.aspx"
+    ]
+  },
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "cycles[0].status",
+        "problem": "The provided source does not explicitly state that Batch-VI is closed; it only provides instructions on how to apply."
+      }
+    ],
+    "fixes": {
+      "cycles[0].status": null
+    },
+    "passedFields": [
+      "fundedLevels",
+      "applicantStages",
+      "eligibility.nationalities",
+      "eligibility.other",
+      "funding.type",
+      "cycles[0].label",
+      "cycles[0].status"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:8",
+    "warning": "same-provider-key"
+  },
+  "usage": {
+    "turns": 9,
+    "fetches": 2,
+    "searches": 3,
+    "inputTokens": 17603,
+    "outputTokens": 2671
+  }
+}
