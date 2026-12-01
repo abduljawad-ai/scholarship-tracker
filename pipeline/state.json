@@ -244,10 +244,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 735
+        "2026-12-01": 738
       },
       "tokensByDay": {
-        "2026-12-01": 1317594
+        "2026-12-01": 1325264
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -295,10 +295,10 @@
         "gemini:2": {
           "callsByDay": {
             "2026-11-29": 1,
-            "2026-12-01": 235
+            "2026-12-01": 238
           },
           "tokensByDay": {
-            "2026-12-01": 432230
+            "2026-12-01": 439900
           },
           "cooldownUntil": "2026-12-01T07:59:59.620Z",
           "lastError": "lease failed",
@@ -14995,32 +14995,34 @@
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
-        "applicantStages",
         "fields",
         "eligibility.ageMax",
+        "eligibility.minDegree",
+        "eligibility.nationalities",
+        "eligibility.other",
         "funding.type",
         "funding.monthlyStipend",
         "funding.currency",
+        "funding.otherBenefits",
         "cycles[0].dates.opens",
-        "cycles[0].label",
-        "eligibility.nationalities"
+        "cycles[0].label"
       ],
-      "attempts": 2,
-      "notes": "Official page read. Swiss Government Excellence Scholarships 2027‑2028 are open to early‑career researchers (post‑Master) from 183 countries including Pakistan. Max age 35, funding CHF 2450 per month. Applications open 20 Aug 2026; deadline not specified. No separate application portal URL found.",
+      "attempts": 3,
+      "notes": "The Swiss Government Excellence Scholarships are for PhD and postdoctoral research. Pakistan is eligible. The program is fully funded (CHF 2450/month). The 2027-2028 cycle is upcoming, with applications opening August 20, 2026. No specific deadline is currently listed for the 2027-2028 cycle.",
       "sources": [
         "https://www.sbfi.admin.ch/en/swiss-government-excellence-scholarships"
       ],
       "sourceHashes": {
         "https://www.sbfi.admin.ch/en/swiss-government-excellence-scholarships": "ca42fb79b1b5f10296ddcc228174cf6ccca8585260d41d849a84349074140c03"
       },
-      "lastResearchedAt": "2026-12-01T09:00:34.141Z",
-      "turns": 7,
-      "fetches": 1,
+      "lastResearchedAt": "2026-12-01T09:36:19.559Z",
+      "turns": 9,
+      "fetches": 2,
       "searches": 0,
-      "inputTokens": 16031,
-      "outputTokens": 6851,
+      "inputTokens": 20112,
+      "outputTokens": 8323,
       "lastError": null,
-      "updatedAt": "2026-12-01T09:00:34.141Z"
+      "updatedAt": "2026-12-01T09:36:19.559Z"
     },
     "presidency-for-turks-abroad-and-related-communities-ytb-repu": {
       "seedId": "turkiye-burslari-scholarships",
