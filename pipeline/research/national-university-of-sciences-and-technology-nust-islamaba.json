@@ -1,69 +1,70 @@
 {
   "programId": "national-university-of-sciences-and-technology-nust-islamaba",
   "seedId": "nust-need-based-financial-aid",
-  "researchedAt": "2026-12-01T09:00:34.141Z",
-  "notes": "The PEEF scholarship at NUST is for undergraduate and master's students with Punjab domicile. Eligibility includes 60% marks in previous exams and household income <= 60,000 PKR. Applications are submitted through the institution, not directly online. No specific deadline is provided on the official page; it is announced tentatively in September/October.",
+  "researchedAt": "2026-12-01T09:36:19.559Z",
+  "notes": "I have accessed the NUST scholarships page. It lists various programs including the NUST Need-Based Scholarship. The page provides general information but does not list specific current deadlines or application portals for the upcoming cycle, as these are typically managed internally via the NFAAF process.",
   "sources": [
     {
       "url": "https://nust.edu.pk/admissions/scholarships/",
       "title": null,
       "parentUrl": null,
       "class": "edu"
-    },
-    {
-      "url": "https://nust.edu.pk/admissions/scholarships/punjab-educational-endowment-fund-peef-scholarships/",
-      "title": null,
-      "parentUrl": "https://nust.edu.pk/admissions/scholarships/",
-      "class": "edu"
     }
   ],
   "support": [],
   "sectionSources": {
     "cycles": [
-      "https://nust.edu.pk/admissions/scholarships/punjab-educational-endowment-fund-peef-scholarships/"
+      "https://nust.edu.pk/admissions/scholarships/"
     ]
   },
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].status",
-        "problem": "The status is marked as upcoming for 2024-2025, but the current date is 2026, making this cycle outdated."
+        "field": "fundedLevels",
+        "problem": "The source only explicitly links 'Need Based Financial Aid' to undergraduate students in the provided text; master and PhD levels are not confirmed for this specific program."
       },
       {
-        "field": "sources[0].lastVerified",
-        "problem": "The lastVerified date is set to 2026-12-01, which is a future date relative to the current time."
+        "field": "applicantStages",
+        "problem": "The source only explicitly links 'Need Based Financial Aid' to undergraduate students; master and PhD stages are not confirmed."
       },
       {
-        "field": "sources[1].lastVerified",
-        "problem": "The lastVerified date is set to 2026-12-01, which is a future date relative to the current time."
+        "field": "funding.type",
+        "problem": "The source does not specify if the aid is partial or full; it only mentions the existence of the program."
+      },
+      {
+        "field": "funding.tuitionCovered",
+        "problem": "The source does not confirm if tuition is covered; it only mentions a separate 'Deferment of Tuition Fee' option."
       }
     ],
     "fixes": {
-      "cycles[0].status": "closed",
-      "sources[0].lastVerified": null,
-      "sources[1].lastVerified": null
+      "fundedLevels": [
+        "bachelor"
+      ],
+      "applicantStages": [
+        "bachelor"
+      ],
+      "funding.type": null,
+      "funding.tuitionCovered": null
     },
     "passedFields": [
-      "fundedLevels",
-      "applicantStages",
-      "eligibility.minMarks",
       "eligibility.nationalities",
       "eligibility.other",
       "cycles[0].label",
-      "cycles[0].status",
-      "sources[0].lastVerified",
-      "sources[1].lastVerified"
+      "fundedLevels",
+      "applicantStages",
+      "funding.type",
+      "funding.tuitionCovered"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:1",
     "warning": "same-provider-key"
   },
   "usage": {
-    "turns": 12,
-    "fetches": 2,
-    "searches": 4,
-    "inputTokens": 39021,
-    "outputTokens": 4474
+    "turns": 2,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 4067,
+    "outputTokens": 1192
   }
 }

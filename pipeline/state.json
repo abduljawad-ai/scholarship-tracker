@@ -244,10 +244,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 649
+        "2026-12-01": 654
       },
       "tokensByDay": {
-        "2026-12-01": 1135320
+        "2026-12-01": 1142802
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -295,10 +295,10 @@
         "gemini:2": {
           "callsByDay": {
             "2026-11-29": 1,
-            "2026-12-01": 192
+            "2026-12-01": 194
           },
           "tokensByDay": {
-            "2026-12-01": 336780
+            "2026-12-01": 338782
           },
           "cooldownUntil": "2026-12-01T07:59:59.620Z",
           "lastError": "lease failed",
@@ -307,10 +307,10 @@
         },
         "gemini:1": {
           "callsByDay": {
-            "2026-12-01": 207
+            "2026-12-01": 210
           },
           "tokensByDay": {
-            "2026-12-01": 364524
+            "2026-12-01": 370004
           },
           "cooldownUntil": "2026-12-01T07:59:59.421Z",
           "lastError": "lease failed",
@@ -14175,34 +14175,31 @@
       "status": "published",
       "verification": "partial",
       "passedFields": [
-        "fundedLevels",
-        "applicantStages",
-        "eligibility.minMarks",
         "eligibility.nationalities",
         "eligibility.other",
         "cycles[0].label",
-        "cycles[0].status",
-        "sources[0].lastVerified",
-        "sources[1].lastVerified"
+        "fundedLevels",
+        "applicantStages",
+        "funding.type",
+        "funding.tuitionCovered"
       ],
-      "attempts": 2,
-      "notes": "The PEEF scholarship at NUST is for undergraduate and master's students with Punjab domicile. Eligibility includes 60% marks in previous exams and household income <= 60,000 PKR. Applications are submitted through the institution, not directly online. No specific deadline is provided on the official page; it is announced tentatively in September/October.",
+      "attempts": 3,
+      "notes": "I have accessed the NUST scholarships page. It lists various programs including the NUST Need-Based Scholarship. The page provides general information but does not list specific current deadlines or application portals for the upcoming cycle, as these are typically managed internally via the NFAAF process.",
       "sources": [
-        "https://nust.edu.pk/admissions/scholarships/",
-        "https://nust.edu.pk/admissions/scholarships/punjab-educational-endowment-fund-peef-scholarships/"
+        "https://nust.edu.pk/admissions/scholarships/"
       ],
       "sourceHashes": {
         "https://nust.edu.pk/admissions/scholarships/": "149494abf1d84249ed073aac0ad3cde696f422bda0ce50e66c6e24b05dc1ac43",
         "https://nust.edu.pk/admissions/scholarships/punjab-educational-endowment-fund-peef-scholarships/": "737d35c20e78fde21fcb081b018f72c07be2a26b933631a6579a095eb8df9a8a"
       },
-      "lastResearchedAt": "2026-12-01T09:00:34.141Z",
-      "turns": 14,
-      "fetches": 3,
+      "lastResearchedAt": "2026-12-01T09:36:19.559Z",
+      "turns": 16,
+      "fetches": 4,
       "searches": 4,
-      "inputTokens": 42657,
-      "outputTokens": 5402,
+      "inputTokens": 46724,
+      "outputTokens": 6594,
       "lastError": null,
-      "updatedAt": "2026-12-01T09:00:34.141Z"
+      "updatedAt": "2026-12-01T09:36:19.559Z"
     },
     "ministry-of-foreign-affairs-brunei-darussalam": {
       "seedId": "brunei-darussalam-government-scholarship",
