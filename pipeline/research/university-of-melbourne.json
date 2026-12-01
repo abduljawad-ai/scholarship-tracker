@@ -1,0 +1,79 @@
+{
+  "programId": "university-of-melbourne",
+  "seedId": "unimelb-graduate-research-scholarships",
+  "researchedAt": "2026-12-01T10:45:11.635Z",
+  "notes": "The University of Melbourne Graduate Research Scholarships are open to international students, including those from Pakistan. The scholarship provides 100% fee remission, a stipend of $41,100 per year (2027 rate), a relocation grant, and OSHC. There is no specific deadline as consideration is automatic upon course application.",
+  "sources": [
+    {
+      "url": "https://scholarships.unimelb.edu.au/awards/graduate-research-scholarships",
+      "title": null,
+      "parentUrl": null,
+      "class": "edu"
+    }
+  ],
+  "support": [
+    {
+      "field": "eligibility.nationalities",
+      "value": "PK",
+      "sourceUrl": "https://scholarships.unimelb.edu.au/awards/graduate-research-scholarships",
+      "quote": "The Melbourne Research Scholarship and Research Training Program (RTP) Scholarship are offered to high-achieving international and domestic students"
+    },
+    {
+      "field": "funding.type",
+      "value": "fully-funded",
+      "sourceUrl": "https://scholarships.unimelb.edu.au/awards/graduate-research-scholarships",
+      "quote": "100% fee remission and up to $135,000"
+    },
+    {
+      "field": "cycles[0].status",
+      "value": "open",
+      "sourceUrl": "https://scholarships.unimelb.edu.au/awards/graduate-research-scholarships",
+      "quote": "Open for automatic consideration"
+    }
+  ],
+  "sectionSources": {
+    "cycles": [
+      "https://scholarships.unimelb.edu.au/awards/graduate-research-scholarships"
+    ]
+  },
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "applicantStages",
+        "problem": "The draft lists 'master' as an applicant stage for a PhD, but the page indicates the scholarship is for students enrolling in a graduate research degree (Master by Research or PhD). The applicant stage should reflect the prior degree held, not the degree being funded."
+      },
+      {
+        "field": "funding.monthlyStipend",
+        "problem": "The draft lists 3425, but the source states the living allowance is $41,100 per year. 41100 / 12 = 3425. While mathematically correct, the source specifies an annual rate, and the draft should reflect the annual figure or be null if monthly is not explicitly stated."
+      }
+    ],
+    "fixes": {
+      "applicantStages": [
+        "bachelor"
+      ],
+      "funding.monthlyStipend": null
+    },
+    "passedFields": [
+      "fundedLevels",
+      "fields",
+      "eligibility.nationalities",
+      "eligibility.other",
+      "funding.type",
+      "funding.currency",
+      "funding.otherBenefits",
+      "cycles[0].label",
+      "applicantStages"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:2",
+    "warning": "same-provider-key"
+  },
+  "usage": {
+    "turns": 2,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 4268,
+    "outputTokens": 1619
+  }
+}

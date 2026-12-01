@@ -244,10 +244,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 1062
+        "2026-12-01": 1067
       },
       "tokensByDay": {
-        "2026-12-01": 2052407
+        "2026-12-01": 2064513
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -295,10 +295,10 @@
         "gemini:2": {
           "callsByDay": {
             "2026-11-29": 1,
-            "2026-12-01": 356
+            "2026-12-01": 359
           },
           "tokensByDay": {
-            "2026-12-01": 704533
+            "2026-12-01": 712259
           },
           "cooldownUntil": "2026-12-01T07:59:59.620Z",
           "lastError": "lease failed",
@@ -320,10 +320,10 @@
         },
         "gemini:8": {
           "callsByDay": {
-            "2026-12-01": 360
+            "2026-12-01": 362
           },
           "tokensByDay": {
-            "2026-12-01": 680357
+            "2026-12-01": 684737
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -15778,29 +15778,6 @@
       "lastError": null,
       "updatedAt": "2026-12-01T10:45:11.635Z"
     },
-    "unimelb-graduate-research-scholarships": {
-      "seedId": "unimelb-graduate-research-scholarships",
-      "programId": null,
-      "status": "researching",
-      "verification": "failed",
-      "passedFields": [],
-      "attempts": 5,
-      "notes": "Fetched Graduate Research Scholarships page; scholarship offers 100% fee remission, stipend, relocation grant, OSHC. Open to domestic and international students, thus Pakistani nationals eligible. No explicit deadline found. Automatic consideration via course application.",
-      "sources": [
-        "https://scholarships.unimelb.edu.au/awards/graduate-research-scholarships"
-      ],
-      "sourceHashes": {
-        "https://scholarships.unimelb.edu.au/awards/graduate-research-scholarships": "559e55c582eee9f7fc37d7b6037651e9c00f2489a40272473e0078b64f26b978"
-      },
-      "lastResearchedAt": null,
-      "turns": 2,
-      "fetches": 1,
-      "searches": 0,
-      "inputTokens": 3674,
-      "outputTokens": 2688,
-      "lastError": null,
-      "updatedAt": "2026-12-01T10:45:11.635Z"
-    },
     "unsw-international-scholarships": {
       "seedId": "unsw-international-scholarships",
       "programId": null,
@@ -16570,7 +16547,7 @@
     "university-of-sydney": {
       "seedId": "usyd-international-scholarships",
       "programId": "university-of-sydney",
-      "status": "paused",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -16583,7 +16560,7 @@
         "eligibility.nationalities",
         "cycles[0].dates.deadline"
       ],
-      "attempts": 4,
+      "attempts": 5,
       "notes": "The Vice-Chancellor's International Scholarships Scheme at the University of Sydney is open to international students, including those from Pakistan. It is a merit-based scholarship for coursework degrees. No separate application is required; students are automatically considered upon receiving an unconditional offer. Deadlines are rolling based on the semester and round.",
       "sources": [
         "https://www.sydney.edu.au/scholarships/"
@@ -16597,8 +16574,8 @@
       "searches": 1,
       "inputTokens": 5840,
       "outputTokens": 1573,
-      "lastError": "no-capacity",
-      "updatedAt": "2026-12-01T10:31:41.547Z"
+      "lastError": null,
+      "updatedAt": "2026-12-01T10:45:11.635Z"
     },
     "university-of-british-columbia-ubc": {
       "seedId": "ubc-international-scholars-program",
@@ -17251,6 +17228,39 @@
       "searches": 10,
       "inputTokens": 27095,
       "outputTokens": 6931,
+      "lastError": null,
+      "updatedAt": "2026-12-01T10:45:11.635Z"
+    },
+    "university-of-melbourne": {
+      "seedId": "unimelb-graduate-research-scholarships",
+      "programId": "university-of-melbourne",
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fundedLevels",
+        "fields",
+        "eligibility.nationalities",
+        "eligibility.other",
+        "funding.type",
+        "funding.currency",
+        "funding.otherBenefits",
+        "cycles[0].label",
+        "applicantStages"
+      ],
+      "attempts": 5,
+      "notes": "The University of Melbourne Graduate Research Scholarships are open to international students, including those from Pakistan. The scholarship provides 100% fee remission, a stipend of $41,100 per year (2027 rate), a relocation grant, and OSHC. There is no specific deadline as consideration is automatic upon course application.",
+      "sources": [
+        "https://scholarships.unimelb.edu.au/awards/graduate-research-scholarships"
+      ],
+      "sourceHashes": {
+        "https://scholarships.unimelb.edu.au/awards/graduate-research-scholarships": "559e55c582eee9f7fc37d7b6037651e9c00f2489a40272473e0078b64f26b978"
+      },
+      "lastResearchedAt": "2026-12-01T10:45:11.635Z",
+      "turns": 4,
+      "fetches": 2,
+      "searches": 0,
+      "inputTokens": 7942,
+      "outputTokens": 4307,
       "lastError": null,
       "updatedAt": "2026-12-01T10:45:11.635Z"
     }
