@@ -1,64 +1,15 @@
 {
   "version": 1,
   "run": {
-    "runId": "2026-11-29T18-29-29-038Z",
-    "startedAt": "2026-11-29T18:29:29.038Z",
-    "status": "complete",
+    "runId": "2026-12-01T06-59-03-093Z",
+    "startedAt": "2026-12-01T06:59:03.093Z",
+    "status": "running",
     "items": {
-      "erasmus::https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters": {
-        "state": "published",
-        "attempts": 0,
-        "hash": "1cc7dbe4a59c751cbf0e8d11772e22329e5948940ad4275412bb56d74d1407c3",
-        "lastError": null,
-        "updatedAt": "2026-11-29T18:29:29.038Z"
-      },
-      "hec::https://www.hec.gov.pk/english/scholarshipsgrants/NBS/Pages/default.aspx": {
-        "state": "published",
-        "attempts": 0,
-        "hash": "5680a63c92f34a89e15f1f5085b2ec69b86d128f2215896c8849c7610a194930",
-        "lastError": null,
-        "updatedAt": "2026-11-29T18:29:29.038Z"
-      },
-      "chevening::https://www.chevening.org/scholarship/pakistan/": {
-        "state": "published",
-        "attempts": 0,
-        "hash": "1d24d2c14bed0eaba8011e76f43134f6e192d51e063b3190593da6ab6fd5a9db",
-        "lastError": null,
-        "updatedAt": "2026-11-29T18:29:29.038Z"
-      },
-      "fulbright::https://www.usefp.org/scholarships/fulbright-degree.cfm": {
-        "state": "published",
-        "attempts": 0,
-        "hash": "b10780d329bb38650d46f7ec081c4405935faed6a77823975db487d580e598b6",
-        "lastError": null,
-        "updatedAt": "2026-11-29T18:29:29.038Z"
-      },
       "daad::https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=50076777": {
         "state": "failed",
         "attempts": 1,
         "hash": null,
         "lastError": "Network error for https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=50076777: fetch failed",
-        "updatedAt": "2026-11-29T18:29:29.038Z"
-      },
-      "sindh-endowment::https://seef.sindh.gov.pk/news/apply-online-seef-scholarship-program-2026": {
-        "state": "published",
-        "attempts": 0,
-        "hash": "2e93615346185118f1abf1261f6c30723eeaa301ef1e285b9f7964ad766d9b25",
-        "lastError": null,
-        "updatedAt": "2026-11-29T18:29:29.038Z"
-      },
-      "sindh-matric::https://www.sef.org.pk/scholarship": {
-        "state": "published",
-        "attempts": 0,
-        "hash": "ae5ddbc624b87e589376c2e5023ba25ad3ac85f45a17a7ac5e0513c0bc0fbb45",
-        "lastError": null,
-        "updatedAt": "2026-11-29T18:29:29.038Z"
-      },
-      "turkiye::https://www.turkiyeburslari.gov.tr/announcements/turkiye-scholarships-2026-applications-121": {
-        "state": "published",
-        "attempts": 0,
-        "hash": "4c5a138cb4a0689fe1a67a0f8c7204acb639f9fe7945b59670461097ad9b97e6",
-        "lastError": null,
         "updatedAt": "2026-11-29T18:29:29.038Z"
       }
     }
@@ -168,7 +119,7 @@
       "callsByDay": {
         "2026-11-28": 9,
         "2026-11-29": 91,
-        "2026-12-01": 1
+        "2026-12-01": 7
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -177,13 +128,16 @@
           "callsByDay": {
             "2026-11-28": 2,
             "2026-11-29": 17,
-            "2026-12-01": 1
+            "2026-12-01": 7
           },
           "cooldownUntil": null,
           "lastError": null,
-          "fingerprint": "befb43dc8ceff7c4",
+          "fingerprint": "a81dd4922871c964",
           "disabledAt": null,
-          "lastFailureKind": null
+          "lastFailureKind": null,
+          "tokensByDay": {
+            "2026-12-01": 5583
+          }
         },
         "groq:2": {
           "callsByDay": {
@@ -239,11 +193,15 @@
           "cooldownUntil": "2026-11-29T11:30:30.069Z",
           "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m0exe43se6t88aqg41cr7myr` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5374, Requested 5307. Please try again in 20.1075s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing"
         }
+      },
+      "tokensByDay": {
+        "2026-12-01": 5583
       }
     },
     "gemini": {
       "callsByDay": {
-        "2026-11-29": 1
+        "2026-11-29": 1,
+        "2026-12-01": 12
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -275,19 +233,33 @@
         },
         "gemini:2": {
           "callsByDay": {
-            "2026-11-29": 1
+            "2026-11-29": 1,
+            "2026-12-01": 3
           },
           "cooldownUntil": null,
-          "lastError": null
+          "lastError": "lease failed",
+          "fingerprint": "0a8b332a259b8aa9",
+          "lastFailureKind": "network",
+          "tokensByDay": {
+            "2026-12-01": 4033
+          }
         },
         "gemini:1": {
-          "callsByDay": {},
+          "callsByDay": {
+            "2026-12-01": 9
+          },
           "cooldownUntil": null,
-          "lastError": "API key not valid. Please pass a valid API key.",
-          "fingerprint": "01631f8a486b70ec",
-          "disabledAt": "2026-12-01T04:47:19.062Z",
-          "lastFailureKind": "auth-permanent"
+          "lastError": "lease failed",
+          "fingerprint": "63c436fd852eb9ba",
+          "disabledAt": null,
+          "lastFailureKind": "request",
+          "tokensByDay": {
+            "2026-12-01": 18449
+          }
         }
+      },
+      "tokensByDay": {
+        "2026-12-01": 22482
       }
     }
   },
@@ -3944,6 +3916,92 @@
       }
     }
   },
-  "sessions": {},
+  "sessions": {
+    "chevening-pakistan": {
+      "seedId": "chevening",
+      "programId": "chevening-pakistan",
+      "status": "verifying",
+      "verification": null,
+      "passedFields": [],
+      "attempts": 1,
+      "notes": "Confirmed Chevening Scholarships for Pakistan are currently closed for the 2027-2028 cycle. The official website provides general information but no active application portal or specific upcoming deadline at this time.",
+      "sources": [
+        "https://www.chevening.org/scholarship/pakistan/",
+        "https://www.chevening.org/apply/"
+      ],
+      "sourceHashes": {
+        "https://www.chevening.org/scholarship/pakistan/": "1d24d2c14bed0eaba8011e76f43134f6e192d51e063b3190593da6ab6fd5a9db",
+        "https://www.chevening.org/apply/": "81a5cde057e9e5d5ca24408996090b5f83b6e71aac2998a054b819efed7a405a"
+      },
+      "lastResearchedAt": null,
+      "turns": 3,
+      "fetches": 2,
+      "searches": 0,
+      "inputTokens": 6562,
+      "outputTokens": 1132,
+      "lastError": null,
+      "updatedAt": "2026-12-01T06:59:03.093Z"
+    },
+    "fulbright-pakistan": {
+      "seedId": "fulbright",
+      "programId": "fulbright-pakistan",
+      "status": "failed",
+      "verification": "failed",
+      "passedFields": [],
+      "attempts": 1,
+      "notes": "The Fulbright Program in Pakistan is a fully funded scholarship for Master's and PhD degrees in the U.S. It is managed by USEFP. The program covers tuition, airfare, living stipend, and health insurance. Clinical medicine is excluded. Applicants must be Pakistani citizens residing in Pakistan. The application process requires GRE and TOEFL scores. The current cycle is closed, with a deadline of April 1, 2026.",
+      "sources": [
+        "https://www.usefp.org/scholarships/fulbright-degree.cfm"
+      ],
+      "sourceHashes": {
+        "https://www.usefp.org/scholarships/fulbright-degree.cfm": "b10780d329bb38650d46f7ec081c4405935faed6a77823975db487d580e598b6"
+      },
+      "lastResearchedAt": null,
+      "turns": 2,
+      "fetches": 1,
+      "searches": 0,
+      "inputTokens": 4115,
+      "outputTokens": 1661,
+      "lastError": "no passed fields",
+      "updatedAt": "2026-12-01T06:59:03.093Z"
+    },
+    "daad-epos": {
+      "seedId": "daad",
+      "programId": "daad-epos",
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fields",
+        "eligibility.minDegree",
+        "eligibility.englishTest",
+        "eligibility.experienceYears",
+        "eligibility.nationalities",
+        "eligibility.other",
+        "funding.type",
+        "funding.monthlyStipend",
+        "funding.currency",
+        "funding.otherBenefits",
+        "cycles[0].label",
+        "fundedLevels",
+        "applicantStages"
+      ],
+      "attempts": 1,
+      "notes": "Identified DAAD EPOS scholarship details. It is a fully-funded program for postgraduate studies in Germany for students from developing countries (including Pakistan). Deadlines are course-specific and managed by individual universities.",
+      "sources": [
+        "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=50076777"
+      ],
+      "sourceHashes": {
+        "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=50076777": "b9efbd72b8a163e14442621f1c450c8853cde7c6f408dbef44e5ffdf75314692"
+      },
+      "lastResearchedAt": "2026-12-01T06:59:03.093Z",
+      "turns": 3,
+      "fetches": 1,
+      "searches": 0,
+      "inputTokens": 7047,
+      "outputTokens": 2455,
+      "lastError": null,
+      "updatedAt": "2026-12-01T06:59:03.093Z"
+    }
+  },
   "lastSuccessfulRun": "2026-11-29T15:19:40.113Z"
 }

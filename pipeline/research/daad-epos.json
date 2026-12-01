@@ -1,0 +1,77 @@
+{
+  "programId": "daad-epos",
+  "seedId": "daad",
+  "researchedAt": "2026-12-01T06:59:03.093Z",
+  "notes": "Identified DAAD EPOS scholarship details. It is a fully-funded program for postgraduate studies in Germany for students from developing countries (including Pakistan). Deadlines are course-specific and managed by individual universities.",
+  "sources": [
+    {
+      "url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=50076777",
+      "title": null,
+      "parentUrl": null,
+      "class": "official-provider"
+    }
+  ],
+  "support": [
+    {
+      "field": "funding.monthlyStipend",
+      "value": 992,
+      "sourceUrl": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=50076777",
+      "quote": "monthly payments of 992 euros for graduates"
+    },
+    {
+      "field": "eligibility.experienceYears",
+      "value": 2,
+      "sourceUrl": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=50076777",
+      "quote": "Candidates have at least two years' professional experience"
+    }
+  ],
+  "sectionSources": {
+    "cycles": [
+      "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=50076777"
+    ]
+  },
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "fundedLevels",
+        "problem": "The draft includes 'phd', but the source states the program is for postgraduate/Master's degrees, and doctoral degrees are only in 'exceptional cases'."
+      },
+      {
+        "field": "applicantStages",
+        "problem": "The draft lists 'bachelor' as an applicant stage, but this is a postgraduate scholarship for graduates who already hold a bachelor's degree."
+      }
+    ],
+    "fixes": {
+      "fundedLevels": [
+        "master"
+      ],
+      "applicantStages": []
+    },
+    "passedFields": [
+      "fields",
+      "eligibility.minDegree",
+      "eligibility.englishTest",
+      "eligibility.experienceYears",
+      "eligibility.nationalities",
+      "eligibility.other",
+      "funding.type",
+      "funding.monthlyStipend",
+      "funding.currency",
+      "funding.otherBenefits",
+      "cycles[0].label",
+      "fundedLevels",
+      "applicantStages"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:1",
+    "warning": "same-provider-key"
+  },
+  "usage": {
+    "turns": 3,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 7047,
+    "outputTokens": 2455
+  }
+}
