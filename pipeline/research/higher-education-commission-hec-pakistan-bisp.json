@@ -1,72 +1,53 @@
 {
   "programId": "higher-education-commission-hec-pakistan-bisp",
   "seedId": "hec-ehsaas-undergraduate-scholarships",
-  "researchedAt": "2026-12-01T07:35:37.946Z",
-  "notes": "The HEC BISP Undergraduate Scholarship is for Pakistani students in public universities. The portal is currently closed. Eligibility excludes distance learning, self-financed, evening programs, and specific degree holders. No active deadline is available.",
+  "researchedAt": "2026-12-01T09:36:19.559Z",
+  "notes": "The HEC BISP Undergraduate Scholarship program is a government-funded initiative for Pakistani students. The official page provides program details but does not currently list a specific deadline or application portal link.",
   "sources": [
     {
       "url": "https://www.hec.gov.pk/english/scholarshipsgrants/Ehsaas/Pages/default.aspx",
       "title": null,
       "parentUrl": null,
       "class": "gov"
-    },
-    {
-      "url": "https://www.hec.gov.pk/english/scholarshipsgrants/Ehsaas/Pages/Eligibility-Criteria.aspx",
-      "title": null,
-      "parentUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/Ehsaas/Pages/default.aspx",
-      "class": "gov"
-    },
-    {
-      "url": "https://www.hec.gov.pk/english/scholarshipsgrants/Ehsaas/Pages/How-to-Apply.aspx",
-      "title": null,
-      "parentUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/Ehsaas/Pages/Eligibility-Criteria.aspx",
-      "class": "gov"
     }
   ],
-  "support": [
-    {
-      "field": "cycles[0].status",
-      "value": "closed",
-      "sourceUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/Ehsaas/Pages/How-to-Apply.aspx",
-      "quote": "The scholarship portal is currently closed"
-    }
-  ],
+  "support": [],
   "sectionSources": {
     "cycles": [
-      "https://www.hec.gov.pk/english/scholarshipsgrants/Ehsaas/Pages/How-to-Apply.aspx"
+      "https://www.hec.gov.pk/english/scholarshipsgrants/Ehsaas/Pages/default.aspx"
     ]
   },
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "eligibility.minDegree",
-        "problem": "The source states the scholarship is for undergraduate programs and explicitly excludes two-year associate degrees; 'intermediate' is the level of education required to apply for admission, not the minimum degree level for the scholarship itself."
+        "field": "applicantStages",
+        "problem": "The draft lists 'intermediate' as the applicant stage, but the page describes this as a scholarship for students already enrolled in undergraduate programs (higher education institutions)."
       }
     ],
     "fixes": {
-      "eligibility.minDegree": null
+      "applicantStages": [
+        "bachelor"
+      ]
     },
     "passedFields": [
       "fundedLevels",
-      "applicantStages",
       "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
-      "funding.currency",
       "funding.otherBenefits",
       "cycles[0].label",
-      "eligibility.minDegree"
+      "applicantStages"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:1",
     "warning": "same-provider-key"
   },
   "usage": {
-    "turns": 4,
-    "fetches": 3,
+    "turns": 2,
+    "fetches": 1,
     "searches": 0,
-    "inputTokens": 6041,
-    "outputTokens": 1543
+    "inputTokens": 3260,
+    "outputTokens": 1102
   }
 }
