@@ -119,10 +119,10 @@
       "callsByDay": {
         "2026-11-28": 9,
         "2026-11-29": 91,
-        "2026-12-01": 80
+        "2026-12-01": 82
       },
       "tokensByDay": {
-        "2026-12-01": 119188
+        "2026-12-01": 122241
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -159,26 +159,26 @@
           "callsByDay": {
             "2026-11-28": 2,
             "2026-11-29": 13,
-            "2026-12-01": 7
+            "2026-12-01": 8
           },
           "cooldownUntil": null,
           "lastError": null,
           "fingerprint": "fc23ff10403b0636",
           "tokensByDay": {
-            "2026-12-01": 9213
+            "2026-12-01": 10709
           }
         },
         "groq:4": {
           "callsByDay": {
             "2026-11-28": 1,
             "2026-11-29": 12,
-            "2026-12-01": 7
+            "2026-12-01": 8
           },
           "cooldownUntil": null,
           "lastError": null,
           "fingerprint": "befb43dc8ceff7c4",
           "tokensByDay": {
-            "2026-12-01": 11514
+            "2026-12-01": 13071
           }
         },
         "groq:5": {
@@ -236,10 +236,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 183
+        "2026-12-01": 195
       },
       "tokensByDay": {
-        "2026-12-01": 319127
+        "2026-12-01": 336272
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -287,22 +287,22 @@
         "gemini:2": {
           "callsByDay": {
             "2026-11-29": 1,
-            "2026-12-01": 15
+            "2026-12-01": 17
           },
           "tokensByDay": {
-            "2026-12-01": 24582
+            "2026-12-01": 28520
           },
           "cooldownUntil": "2026-12-01T07:59:59.620Z",
           "lastError": "lease failed",
           "fingerprint": "0a8b332a259b8aa9",
-          "lastFailureKind": "request"
+          "lastFailureKind": "network"
         },
         "gemini:1": {
           "callsByDay": {
-            "2026-12-01": 22
+            "2026-12-01": 26
           },
           "tokensByDay": {
-            "2026-12-01": 40763
+            "2026-12-01": 44621
           },
           "cooldownUntil": "2026-12-01T07:59:59.421Z",
           "lastError": "lease failed",
@@ -312,10 +312,10 @@
         },
         "gemini:8": {
           "callsByDay": {
-            "2026-12-01": 146
+            "2026-12-01": 152
           },
           "tokensByDay": {
-            "2026-12-01": 253782
+            "2026-12-01": 263131
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -6233,6 +6233,64 @@
       "searches": 0,
       "inputTokens": 0,
       "outputTokens": 0,
+      "lastError": null,
+      "updatedAt": "2026-12-01T07:35:37.946Z"
+    },
+    "fast-nuces-financial-aid-study-loans": {
+      "seedId": "fast-nuces-financial-aid-study-loans",
+      "programId": null,
+      "status": "failed",
+      "verification": "failed",
+      "passedFields": [],
+      "attempts": 1,
+      "notes": "FAST-NUCES offers various internal and external scholarships. Internal merit scholarships are based on admission test performance and board results. Financial assistance includes interest-free study loans and various external government/community-based scholarships. No specific application deadlines are provided on the official page as they are integrated into the admission process.",
+      "sources": [
+        "https://nu.edu.pk/Admissions/Scholarship"
+      ],
+      "sourceHashes": {
+        "https://nu.edu.pk/Admissions/Scholarship": "88133cbd16c07b041d144eba4fc908cf2975f819b3415ddc9cc00b25d1bce332"
+      },
+      "lastResearchedAt": null,
+      "turns": 2,
+      "fetches": 1,
+      "searches": 0,
+      "inputTokens": 4166,
+      "outputTokens": 1308,
+      "lastError": "no passed fields",
+      "updatedAt": "2026-12-01T07:35:37.946Z"
+    },
+    "united-states-educational-foundation-in-pakistan-usefp-us-de": {
+      "seedId": "usefp-global-ugrad-pakistan",
+      "programId": "united-states-educational-foundation-in-pakistan-usefp-us-de",
+      "status": "published",
+      "verification": "passed",
+      "passedFields": [
+        "fundedLevels",
+        "applicantStages",
+        "fields",
+        "eligibility.ageMax",
+        "eligibility.englishTest",
+        "eligibility.nationalities",
+        "eligibility.other",
+        "funding.type",
+        "funding.otherBenefits",
+        "cycles[0].dates.deadline",
+        "cycles[0].label"
+      ],
+      "attempts": 1,
+      "notes": "The Global UGRAD program is a fully funded exchange program for Pakistani undergraduate students to study in the US for one semester. It is administered by USEFP. The program is currently closed, and no future deadline is listed on the official page.",
+      "sources": [
+        "https://www.usefp.org/scholarships/global-ugrad.cfm"
+      ],
+      "sourceHashes": {
+        "https://www.usefp.org/scholarships/global-ugrad.cfm": "52143eddb816925bbb7054ac34846c9661525a6fda235e3a5310d30a4159b543"
+      },
+      "lastResearchedAt": "2026-12-01T07:35:37.946Z",
+      "turns": 2,
+      "fetches": 1,
+      "searches": 0,
+      "inputTokens": 4245,
+      "outputTokens": 1545,
       "lastError": null,
       "updatedAt": "2026-12-01T07:35:37.946Z"
     }
