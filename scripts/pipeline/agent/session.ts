@@ -81,6 +81,7 @@ export async function runResearchSession(deps: ResearchSessionDeps): Promise<Res
     fetchImpl: deps.fetchImpl,
     seed: deps.seed,
     now: () => new Date(),
+    router: deps.router,
   })
   const pages = new Map<string, Observation>()
   const excludeKeys: string[] = []
@@ -224,17 +225,22 @@ export async function runResearchSession(deps: ResearchSessionDeps): Promise<Res
       result.support = support
       result.sectionSources = parsed.sectionSources ?? {}
       result.sources = tools.sources()
-      if (parsed.draft) {
-        result.draft = stripUnsupported(parsed.draft, support)
-        const lastVerified = today
-        result.draft = {
-          ...result.draft,
-          sources: result.sources.map((note) => ({
-            url: note.url,
-            title: note.title,
-            lastVerified,
-          })),
-        }
+      result.warnings.push(...tools.warnings)
+      const draft = parsed.draft ? stripUnsupported(parsed.draft, support) : null
+      // An unreadable image or a model that gave up must not publish a husk.
+      if (!draft || draft.title.trim() === "" || draft.cycles.length === 0) {
+        result.status = "failed"
+        result.error = "empty draft"
+        return result
+      }
+      const lastVerified = today
+      result.draft = {
+        ...draft,
+        sources: result.sources.map((note) => ({
+          url: note.url,
+          title: note.title,
+          lastVerified,
+        })),
       }
       result.status = "finished"
       return result
@@ -244,11 +250,13 @@ export async function runResearchSession(deps: ResearchSessionDeps): Promise<Res
       result.status = "budget"
     }
     result.sources = tools.sources()
+    result.warnings.push(...tools.warnings)
     return result
   } catch (err) {
     result.status = "failed"
     result.error = err instanceof Error ? err.message : String(err)
     result.sources = tools.sources()
+    result.warnings.push(...tools.warnings)
     return result
   }
 }

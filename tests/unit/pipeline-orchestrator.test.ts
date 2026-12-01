@@ -167,6 +167,31 @@ describe('buildSeeds', () => {
     const knownUrls = new Set(known.map((entry) => entry.officialUrl))
     expect(backlog.some((entry) => knownUrls.has(entry.officialUrl))).toBe(false)
   })
+
+  test('adds discovery candidates as seeds only when discovery is enabled', () => {
+    const { config } = workspace()
+    const candidate = {
+      candidateId: 'candidate-1',
+      title: 'Example New Scholarship',
+      provider: 'Example University',
+      country: 'Pakistan',
+      officialUrl: 'https://www.example.edu/new-scholarship/',
+      sourceId: 'example',
+      discoveredAt: '2026-12-01T00:00:00.000Z',
+      status: 'pending-review' as const,
+    }
+
+    const withDiscovery = buildSeeds(config, {
+      scope: 'all',
+      max: 500,
+      discovery: true,
+      candidates: [candidate],
+    })
+    const withoutDiscovery = buildSeeds(config, { scope: 'all', max: 500 })
+
+    expect(withDiscovery.some((entry) => entry.officialUrl === candidate.officialUrl)).toBe(true)
+    expect(withoutDiscovery.some((entry) => entry.officialUrl === candidate.officialUrl)).toBe(false)
+  })
 })
 
 describe('matchProgram', () => {

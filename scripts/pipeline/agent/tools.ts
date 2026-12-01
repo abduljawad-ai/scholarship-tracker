@@ -1,11 +1,13 @@
 // The agent's two tools: fetch a page (robots-checked, cached, truncated to
 // an observation window) and search (filtered to the seed's official hosts).
 import { htmlToText } from "../html"
+import { todayInPakistan } from "../../../src/lib/cycle-status"
 import { FetchError, fetchText, robotsAllows } from "../fetch"
+import { extractImageText } from "../extract-image"
 import type { FetchLike } from "../http"
 import { classifyHost, hostAllowed, ProvenanceTracker } from "../provenance"
 import { createSearchClient } from "../search/client"
-import type { PipelineConfig } from "../types"
+import type { PipelineConfig, Router, SourceConfig } from "../types"
 import type { StateStore } from "../state"
 import type { Observation, ResearchSeed, SearchObservation, SourceNote } from "./types"
 
@@ -16,6 +18,8 @@ export interface AgentTools {
   search(query: string): Promise<SearchObservation[]>
   sources(): SourceNote[]
   tracker: ProvenanceTracker
+  /** Warnings from image reads; the session copies these into its result. */
+  warnings: string[]
 }
 
 export interface AgentToolsOptions {
@@ -24,12 +28,29 @@ export interface AgentToolsOptions {
   fetchImpl: FetchLike
   seed: ResearchSeed
   now: () => Date
+  router?: Router
+}
+
+/** The image extractor wants a SourceConfig; the agent only has a seed. */
+function sourceFromSeed(seed: ResearchSeed): SourceConfig {
+  return {
+    sourceId: seed.sourceId ?? seed.seedId,
+    programId: seed.programId,
+    provider: seed.provider,
+    officialHosts: seed.officialHosts,
+    pageUrls: [seed.officialUrl],
+    indexUrls: [],
+    discovery: false,
+    archived: false,
+    mode: "extract",
+  }
 }
 
 export function createAgentTools(options: AgentToolsOptions): AgentTools {
   const { config, store, fetchImpl, seed, now } = options
   const tracker = new ProvenanceTracker(seed.officialUrl, seed.officialHosts)
   const cache = new Map<string, Observation>()
+  const warnings: string[] = []
 
   async function fetch(url: string, from: string, focus?: string): Promise<Observation> {
     const key = url
@@ -64,7 +85,25 @@ export function createAgentTools(options: AgentToolsOptions): AgentTools {
     }
 
     const provenance = tracker.record(url, from, snapshot)
-    let text = snapshot.text || htmlToText(snapshot.html ?? "")
+    let text: string
+    if (snapshot.image) {
+      if (!options.router) {
+        warnings.push(`Image page ${url} could not be read: no verifier router configured`)
+        text = ""
+      } else {
+        const extracted = await extractImageText({
+          source: sourceFromSeed(seed),
+          snapshot,
+          router: options.router,
+          promptsDir: config.promptsDir,
+          today: todayInPakistan(now()),
+        })
+        text = extracted.text
+        warnings.push(...extracted.warnings)
+      }
+    } else {
+      text = snapshot.text || htmlToText(snapshot.html ?? "")
+    }
     let truncated = false
     if (focus) {
       const at = text.toLowerCase().indexOf(focus.toLowerCase())
@@ -120,5 +159,5 @@ export function createAgentTools(options: AgentToolsOptions): AgentTools {
     }))
   }
 
-  return { fetch, search, sources, tracker }
+  return { fetch, search, sources, tracker, warnings }
 }

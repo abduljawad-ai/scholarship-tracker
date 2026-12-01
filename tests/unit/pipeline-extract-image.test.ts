@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { extractImageScholarship } from '../../scripts/pipeline/extract-image'
+import { extractImageScholarship, extractImageText } from '../../scripts/pipeline/extract-image'
 import type { PageSnapshot, Router, SourceConfig } from '../../scripts/pipeline/types'
 
 const TODAY = '2026-11-29'
@@ -136,5 +136,51 @@ describe('extractImageScholarship', () => {
     })
 
     expect(result.extraction.pageKind).toBe('unknown')
+  })
+})
+
+describe('extractImageText', () => {
+  test('renders an image as readable text for the agent', async () => {
+    const withQuote = {
+      ...EXTRACTION,
+      cycles: [
+        {
+          ...EXTRACTION.cycles[0]!,
+          evidence: [
+            { field: 'deadline', quote: 'Deadline: 15 January 2027', sourceUrl: PAGE_URL },
+          ],
+        },
+      ],
+    }
+
+    const result = await extractImageText({
+      source: SOURCE,
+      snapshot: imageSnapshot(),
+      promptsDir,
+      router: routerMock(withQuote),
+      today: TODAY,
+    })
+
+    expect(result.text).toContain('Deadline: 15 January 2027')
+    expect(result.text).toContain('2027-11-03')
+    expect(result.warnings).toEqual([])
+  })
+
+  test('an unreadable image returns empty text and a warning', async () => {
+    const router: Router = {
+      available: () => ['gemini'],
+      complete: async () => ({ text: 'not json', providerId: 'gemini', model: 'test' }),
+    }
+
+    const result = await extractImageText({
+      source: SOURCE,
+      snapshot: imageSnapshot(),
+      promptsDir,
+      router,
+      today: TODAY,
+    })
+
+    expect(result.text).toBe('')
+    expect(result.warnings.some((w) => w.includes('Image read failed'))).toBe(true)
   })
 })

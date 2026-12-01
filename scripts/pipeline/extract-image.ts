@@ -150,6 +150,86 @@ function sanitizeDates(extraction: Extraction, today: string, warnings: Set<stri
   }
 }
 
+/** Render an image extraction as the text an agent would have read on a page. */
+function renderExtraction(extraction: Extraction, url: string): string {
+  const lines: string[] = [`Image: ${url}`, `Page kind: ${extraction.pageKind}`]
+
+  extraction.cycles.forEach((cycle, index) => {
+    lines.push("", `Cycle ${index + 1}: ${cycle.label ?? "not stated"}`)
+    if (cycle.status !== null) lines.push(`Status: ${cycle.status}`)
+    for (const field of ["opens", "deadline", "resultsDate", "studyStart"] as const) {
+      const value = cycle.dates[field]
+      if (value !== null) lines.push(`${field}: ${value}`)
+    }
+    if (cycle.apply.url !== null) lines.push(`Apply: ${cycle.apply.url}`)
+    if (cycle.apply.portalName !== null) lines.push(`Portal: ${cycle.apply.portalName}`)
+    if (cycle.apply.fee !== null) lines.push(`Fee: ${cycle.apply.fee}`)
+    for (const item of cycle.evidence ?? []) {
+      const quote = (item as { quote?: unknown }).quote
+      if (typeof quote === "string" && quote.length > 0) lines.push(`> ${quote}`)
+    }
+  })
+
+  const guide = extraction.guide
+  if (guide) {
+    const groups: Array<[string, string[]]> = [
+      ["Steps", guide.steps],
+      ["Documents", guide.documents],
+      ["Tips", guide.tips],
+      ["Timeline", guide.timeline],
+    ]
+    for (const [label, items] of groups) {
+      if (items.length === 0) continue
+      lines.push("", `${label}:`)
+      for (const item of items) lines.push(`- ${item}`)
+    }
+  }
+
+  for (const block of extraction.details ?? []) {
+    if ("heading" in block && block.heading) lines.push("", block.heading)
+    if (block.type === "paragraph") lines.push(block.text)
+    else if (block.type === "bullets") {
+      block.items.forEach((item, index) => {
+        lines.push(`${block.ordered ? `${index + 1}.` : "-"} ${item}`)
+      })
+    } else if (block.type === "key-values") {
+      for (const [key, value] of block.rows) lines.push(`${key}: ${value}`)
+    } else if (block.type === "table") {
+      lines.push(block.columns.join(" | "))
+      for (const row of block.rows) lines.push(row.join(" | "))
+    }
+  }
+
+  return lines.join("\n")
+}
+
+/**
+ * Read an image page for the research agent. Returns plain text plus warnings;
+ * a failed read is an empty text, never a thrown error that aborts the session.
+ */
+export async function extractImageText(input: {
+  source: SourceConfig
+  snapshot: PageSnapshot
+  router: Router
+  promptsDir: string
+  today: string
+}): Promise<{ text: string; warnings: string[] }> {
+  const { source, snapshot, router, promptsDir, today } = input
+  const warnings = new Set<string>()
+  try {
+    const response = await router.complete(
+      buildImageExtractRequest(source, snapshot, promptsDir),
+    )
+    const extraction = parseExtraction(response.text)
+    sanitizeDates(extraction, today, warnings)
+    return { text: renderExtraction(extraction, snapshot.finalUrl), warnings: [...warnings] }
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err)
+    warnings.add(`Image read failed: ${message}`)
+    return { text: "", warnings: [...warnings] }
+  }
+}
+
 /** Extract from an image. Never throws on a single implausible fact. */
 export async function extractImageScholarship(options: {
   source: SourceConfig

@@ -10,6 +10,7 @@ import type {
   KeyLease,
   PipelineConfig,
   ProviderId,
+  Router,
   TokenUsage,
 } from "../types"
 
@@ -155,6 +156,8 @@ export interface ResearchSessionDeps {
   existing: Program | null
   budget: AgentBudget
   checkpoint?: SessionCheckpoint
+  /** Shared with the agent tools so an image page can be read. */
+  router?: Router
   /** Test hook: one model turn through the session's leased key. */
   complete?: (request: AiRequest, lease: KeyLease) => Promise<AiResponse>
   fetchPage?: (url: string, from: string, focus?: string) => Promise<Observation>

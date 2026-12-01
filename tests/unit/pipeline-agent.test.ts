@@ -1,4 +1,5 @@
 import { describe, expect, test, vi } from 'vitest'
+import { createAgentTools } from '../../scripts/pipeline/agent/tools'
 import { runResearchSession } from '../../scripts/pipeline/agent/session'
 import type { AgentTurnResponse, Observation, ResearchSeed } from '../../scripts/pipeline/agent/types'
 import { loadConfig } from '../../scripts/pipeline/config'
@@ -217,5 +218,81 @@ describe('runResearchSession', () => {
     } as never)
 
     expect(result.warnings.some((w) => w.includes('no fetchable'))).toBe(true)
+  })
+
+  test('refuses to finish with an empty draft', async () => {
+    const emptyDraft = { ...DRAFT, title: '', cycles: [] }
+    const result = await runResearchSession({
+      ...deps(),
+      complete: scripted([
+        { notes: '', next: { action: 'finish' }, draft: emptyDraft, support: [], sectionSources: {} },
+      ]),
+      fetchPage: async () => ({ ...PAGE, text: '' }),
+    } as never)
+
+    expect(result.status).toBe('failed')
+    expect(result.draft).toBeNull()
+    expect(result.error).toBe('empty draft')
+  })
+})
+
+describe('createAgentTools', () => {
+  test('turns an image page into text for the agent', async () => {
+    const png = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])
+    const fetchImpl = vi.fn(async (input: string | URL | Request) => {
+      const url = String(input)
+      if (url.endsWith('/robots.txt')) {
+        return new Response('User-agent: *\nAllow: /\n', {
+          status: 200,
+          headers: { 'content-type': 'text/plain' },
+        })
+      }
+      return new Response(png, { status: 200, headers: { 'content-type': 'image/png' } })
+    })
+    const router = {
+      available: () => ['gemini'] as const,
+      complete: async (request: AiRequest): Promise<AiResponse> => {
+        expect(request.task).toBe('extract-image')
+        return {
+          text: JSON.stringify({
+            pageKind: 'program',
+            cycles: [
+              {
+                label: '2027 intake',
+                status: null,
+                dates: { opens: null, deadline: '2027-01-15', resultsDate: null, studyStart: null },
+                apply: { url: 'https://apply.chevening.org/', portalName: null, fee: null },
+                evidence: [
+                  {
+                    field: 'deadline',
+                    quote: 'Deadline: 15 January 2027',
+                    sourceUrl: SEED.officialUrl,
+                  },
+                ],
+              },
+            ],
+            guide: { steps: [], documents: [], tips: [], timeline: [] },
+          }),
+          providerId: 'gemini',
+          model: 'test',
+          keyLabel: 'gemini:1',
+        }
+      },
+    }
+
+    const base = deps()
+    const tools = createAgentTools({
+      config: base.config,
+      store: base.store,
+      fetchImpl: fetchImpl as never,
+      seed: SEED,
+      now: () => new Date('2026-12-01T00:00:00.000Z'),
+      router: router as never,
+    })
+
+    const observation = await tools.fetch(SEED.officialUrl, 'https://www.chevening.org/')
+
+    expect(observation.text).toContain('Deadline: 15 January 2027')
+    expect(observation.text).toContain('deadline: 2027-01-15')
   })
 })

@@ -18,12 +18,14 @@ import type {
   SourceNote,
 } from "./agent/types"
 import { createCommitQueue } from "./commit"
+import { loadCandidates } from "./discover"
 import type { FetchLike } from "./http"
 import { publishDraft, writeProgramFile } from "./publish"
 import { RateLimitScheduler } from "./scheduler"
 import { loadSourcesWithDiscovered } from "./sources"
 import { createFileStore, createMemoryStore, startOrResumeRun, type StateStore } from "./state"
 import type {
+  Candidate,
   PipelineConfig,
   ProviderId,
   Router,
@@ -82,7 +84,14 @@ function normalizeUrlKey(url: string): string {
 /** Build the research seed queue from the registry and published programs. */
 export function buildSeeds(
   config: PipelineConfig,
-  options: { scope: SeedScope; max: number; sourceId?: string },
+  options: {
+    scope: SeedScope
+    max: number
+    sourceId?: string
+    discovery?: boolean
+    /** Discovery candidates to append; defaults to the persisted queue. */
+    candidates?: Candidate[]
+  },
 ): ResearchSeed[] {
   const sources = loadSourcesWithDiscovered(config.registryPath, config.discoveredSourcesPath)
   const programs = existsSync(config.dataDir) ? loadProgramsFrom(config.dataDir) : []
@@ -139,7 +148,34 @@ export function buildSeeds(
     }
   }
 
+  // Discovery finds official pages the registry does not list. It only adds
+  // pointers here: the research session still has to read and verify the page.
+  if (options.discovery) {
+    const candidates = options.candidates ?? loadCandidates(config.candidatesPath)
+    for (const candidate of candidates) {
+      if (candidate.status !== "pending-review") continue
+      push({
+        seedId: `candidate:${candidate.candidateId}`,
+        programId: null,
+        title: candidate.title,
+        provider: candidate.provider,
+        country: candidate.country,
+        officialUrl: candidate.officialUrl,
+        officialHosts: [hostOf(candidate.officialUrl)],
+        sourceId: candidate.sourceId,
+      })
+    }
+  }
+
   return seeds.slice(0, options.max)
+}
+
+function hostOf(url: string): string {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "")
+  } catch {
+    return url
+  }
 }
 
 /** Match a seed to an existing program by URL, then title/provider/country. */
@@ -221,6 +257,7 @@ export async function runPipeline(options: OrchestratorOptions): Promise<Orchest
     scope: options.seedScope,
     max: options.maxSeeds,
     sourceId: options.sourceId,
+    discovery: options.discovery,
   })
 
   const commitQueue = createCommitQueue({
@@ -265,6 +302,7 @@ export async function runPipeline(options: OrchestratorOptions): Promise<Orchest
           fetchImpl,
           seed,
           existing,
+          router,
           budget: attempt === 1 ? (options.budget ?? DEFAULT_BUDGET) : { ...(options.budget ?? DEFAULT_BUDGET), turns: 1 },
           checkpoint,
           complete: options.complete,

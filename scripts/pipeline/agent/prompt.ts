@@ -9,7 +9,9 @@ const DateStr = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "expected YYYY-MM-DD")
 
 const DraftSchema = z
   .object({
-    title: z.string().min(1),
+    // Deliberately permissive: the session rejects an empty draft explicitly so
+    // an unreadable page fails cleanly instead of burning the whole budget.
+    title: z.string(),
     provider: z.string().min(1),
     providerType: z.enum(["gov", "university", "foundation", "org"]),
     country: z.string().min(1),
@@ -67,8 +69,7 @@ const DraftSchema = z
               .strict(),
           })
           .strict(),
-      )
-      .min(1),
+      ),
     details: z.array(z.unknown()).optional(),
     sources: z.array(
       z
