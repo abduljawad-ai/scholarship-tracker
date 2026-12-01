@@ -119,10 +119,10 @@
       "callsByDay": {
         "2026-11-28": 9,
         "2026-11-29": 91,
-        "2026-12-01": 85
+        "2026-12-01": 87
       },
       "tokensByDay": {
-        "2026-12-01": 126986
+        "2026-12-01": 128458
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -131,16 +131,17 @@
           "callsByDay": {
             "2026-11-28": 2,
             "2026-11-29": 17,
-            "2026-12-01": 30
+            "2026-12-01": 31
           },
           "tokensByDay": {
             "2026-12-01": 40491
           },
-          "cooldownUntil": null,
+          "cooldownUntil": "2026-12-01T08:08:40.211Z",
           "lastError": "lease failed",
           "fingerprint": "a81dd4922871c964",
           "disabledAt": null,
-          "lastFailureKind": "request"
+          "lastFailureKind": "quota",
+          "orgId": "org_01kzrxd3g7ek1a1x7g0gzc3f2n"
         },
         "groq:2": {
           "callsByDay": {
@@ -222,13 +223,13 @@
         "groq:8": {
           "callsByDay": {
             "2026-11-29": 8,
-            "2026-12-01": 7
+            "2026-12-01": 8
           },
           "cooldownUntil": "2026-11-29T11:30:30.069Z",
           "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m0exe43se6t88aqg41cr7myr` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5374, Requested 5307. Please try again in 20.1075s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
           "fingerprint": "0b71627b10527f0c",
           "tokensByDay": {
-            "2026-12-01": 12046
+            "2026-12-01": 13518
           }
         }
       }
@@ -236,10 +237,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 205
+        "2026-12-01": 236
       },
       "tokensByDay": {
-        "2026-12-01": 356918
+        "2026-12-01": 404867
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -287,22 +288,22 @@
         "gemini:2": {
           "callsByDay": {
             "2026-11-29": 1,
-            "2026-12-01": 22
+            "2026-12-01": 33
           },
           "tokensByDay": {
-            "2026-12-01": 43451
+            "2026-12-01": 50094
           },
           "cooldownUntil": "2026-12-01T07:59:59.620Z",
           "lastError": "lease failed",
           "fingerprint": "0a8b332a259b8aa9",
-          "lastFailureKind": "network"
+          "lastFailureKind": "request"
         },
         "gemini:1": {
           "callsByDay": {
-            "2026-12-01": 31
+            "2026-12-01": 42
           },
           "tokensByDay": {
-            "2026-12-01": 50336
+            "2026-12-01": 74429
           },
           "cooldownUntil": "2026-12-01T07:59:59.421Z",
           "lastError": "lease failed",
@@ -312,10 +313,10 @@
         },
         "gemini:8": {
           "callsByDay": {
-            "2026-12-01": 152
+            "2026-12-01": 161
           },
           "tokensByDay": {
-            "2026-12-01": 263131
+            "2026-12-01": 280344
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -6093,17 +6094,17 @@
       "verification": null,
       "passedFields": [],
       "attempts": 1,
-      "notes": "PEEF is a government-funded scholarship for students in Punjab, Pakistan. It covers various levels including Matric, Intermediate, Graduate, and PhD. Applications are processed through partner institutions, and there is no unified deadline. I have sufficient information to conclude that a specific deadline cannot be provided as it varies by institution.",
+      "notes": "No details were found on the Punjab Educational Endowment Fund (PEEF) scholarship page; therefore the draft contains only placeholder fields with nulls or empty lists where information was not provided.",
       "sources": [
         "https://www.peef.org.pk/peef-scholarships"
       ],
       "sourceHashes": {},
       "lastResearchedAt": null,
-      "turns": 11,
+      "turns": 14,
       "fetches": 0,
       "searches": 0,
-      "inputTokens": 13865,
-      "outputTokens": 5606,
+      "inputTokens": 17358,
+      "outputTokens": 6858,
       "lastError": "budget",
       "updatedAt": "2026-12-01T07:35:37.946Z"
     },
@@ -6184,38 +6185,46 @@
     "nust-need-based-financial-aid": {
       "seedId": "nust-need-based-financial-aid",
       "programId": null,
-      "status": "researching",
-      "verification": null,
+      "status": "failed",
+      "verification": "failed",
       "passedFields": [],
       "attempts": 1,
-      "notes": null,
-      "sources": [],
-      "sourceHashes": {},
+      "notes": "Identified the official NUST scholarships page. The page lists several programs including PEEF, Honhaar, and Need-Based Financial Aid, but does not provide a 'free tracker' tool. I will finish the research as the requested 'free tracker' is not a standard feature of these scholarship programs.",
+      "sources": [
+        "https://nust.edu.pk/admissions/scholarships/"
+      ],
+      "sourceHashes": {
+        "https://nust.edu.pk/admissions/scholarships/": "149494abf1d84249ed073aac0ad3cde696f422bda0ce50e66c6e24b05dc1ac43"
+      },
       "lastResearchedAt": null,
-      "turns": 0,
-      "fetches": 0,
+      "turns": 2,
+      "fetches": 1,
       "searches": 0,
-      "inputTokens": 0,
-      "outputTokens": 0,
-      "lastError": null,
+      "inputTokens": 3636,
+      "outputTokens": 928,
+      "lastError": "no passed fields",
       "updatedAt": "2026-12-01T07:35:37.946Z"
     },
     "giki-undergraduate-scholarships": {
       "seedId": "giki-undergraduate-scholarships",
       "programId": null,
-      "status": "researching",
+      "status": "verifying",
       "verification": null,
       "passedFields": [],
       "attempts": 1,
-      "notes": null,
-      "sources": [],
-      "sourceHashes": {},
+      "notes": "GIKI offers various undergraduate scholarships for the 2025-26 academic year. Most scholarships are applied for after admission, though some (like GIK Merit Scholarship and Financial Assistance) are applied for at the time of admission. No specific deadline dates are provided on the page; applications are generally tied to the admission cycle or post-admission announcements.",
+      "sources": [
+        "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/"
+      ],
+      "sourceHashes": {
+        "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/": "bb4347c238818134ad7d2ea96ba1f1e0f47539a3b01d4be99c37fd915cdccc03"
+      },
       "lastResearchedAt": null,
-      "turns": 0,
-      "fetches": 0,
+      "turns": 2,
+      "fetches": 1,
       "searches": 0,
-      "inputTokens": 0,
-      "outputTokens": 0,
+      "inputTokens": 5192,
+      "outputTokens": 974,
       "lastError": null,
       "updatedAt": "2026-12-01T07:35:37.946Z"
     },
@@ -6280,19 +6289,23 @@
     "usefp-hubert-humphrey-fellowship": {
       "seedId": "usefp-hubert-humphrey-fellowship",
       "programId": null,
-      "status": "researching",
+      "status": "verifying",
       "verification": null,
       "passedFields": [],
       "attempts": 1,
-      "notes": null,
-      "sources": [],
-      "sourceHashes": {},
+      "notes": "The Hubert H. Humphrey Fellowship is a non-degree program for mid-career professionals from Pakistan. It is fully funded by the US Department of State and administered by USEFP. The program requires 8-18 years of professional experience and 16 years of education. The current status is closed with a deadline of May 20, 2026.",
+      "sources": [
+        "https://www.usefp.org/scholarships/humphrey.cfm"
+      ],
+      "sourceHashes": {
+        "https://www.usefp.org/scholarships/humphrey.cfm": "29e76046bbea1d21790814ab7ea1cbd829f9989b4aa30edc40e9a74fee9ea5f6"
+      },
       "lastResearchedAt": null,
-      "turns": 0,
-      "fetches": 0,
+      "turns": 3,
+      "fetches": 1,
       "searches": 0,
-      "inputTokens": 0,
-      "outputTokens": 0,
+      "inputTokens": 7023,
+      "outputTokens": 2561,
       "lastError": null,
       "updatedAt": "2026-12-01T07:35:37.946Z"
     },
@@ -6328,6 +6341,164 @@
       "searches": 2,
       "inputTokens": 17126,
       "outputTokens": 2817,
+      "lastError": null,
+      "updatedAt": "2026-12-01T07:35:37.946Z"
+    },
+    "usefp-fulbright-scholar-program": {
+      "seedId": "usefp-fulbright-scholar-program",
+      "programId": null,
+      "status": "researching",
+      "verification": null,
+      "passedFields": [],
+      "attempts": 1,
+      "notes": null,
+      "sources": [],
+      "sourceHashes": {},
+      "lastResearchedAt": null,
+      "turns": 0,
+      "fetches": 0,
+      "searches": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "lastError": null,
+      "updatedAt": "2026-12-01T07:35:37.946Z"
+    },
+    "usefp-flta-program": {
+      "seedId": "usefp-flta-program",
+      "programId": null,
+      "status": "researching",
+      "verification": null,
+      "passedFields": [],
+      "attempts": 1,
+      "notes": null,
+      "sources": [],
+      "sourceHashes": {},
+      "lastResearchedAt": null,
+      "turns": 0,
+      "fetches": 0,
+      "searches": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "lastError": null,
+      "updatedAt": "2026-12-01T07:35:37.946Z"
+    },
+    "usefp-community-college-initiative": {
+      "seedId": "usefp-community-college-initiative",
+      "programId": null,
+      "status": "verifying",
+      "verification": null,
+      "passedFields": [],
+      "attempts": 1,
+      "notes": "The Community College Initiative Program (CCIP) is a fully funded, one-year non-degree certificate program for Pakistani students. It targets young professionals with 2-3 years of post-secondary education (14-15 years total) who are currently employed in specific fields. The program is currently closed, and the official page does not provide a current active cycle deadline.",
+      "sources": [
+        "https://www.usefp.org/scholarships/ccip.cfm"
+      ],
+      "sourceHashes": {
+        "https://www.usefp.org/scholarships/ccip.cfm": "7f4c3ab6c7392218f0aac2679aad68063b51e182cbd833822f49ed1d5077ca16"
+      },
+      "lastResearchedAt": null,
+      "turns": 2,
+      "fetches": 1,
+      "searches": 0,
+      "inputTokens": 4257,
+      "outputTokens": 1463,
+      "lastError": null,
+      "updatedAt": "2026-12-01T07:35:37.946Z"
+    },
+    "usefp-tea-program": {
+      "seedId": "usefp-tea-program",
+      "programId": null,
+      "status": "verifying",
+      "verification": null,
+      "passedFields": [],
+      "attempts": 1,
+      "notes": "The Fulbright Teaching Excellence and Achievement (TEA) Program is a 6-week professional development program for government school teachers in Pakistan. It is funded by the U.S. Department of State and administered by USEFP. The program is currently closed, with a deadline of February 26, 2026.",
+      "sources": [
+        "https://www.usefp.org/scholarships/tea.cfm"
+      ],
+      "sourceHashes": {
+        "https://www.usefp.org/scholarships/tea.cfm": "e34b6c46efb8395e2ed86410c9bf753ba98dcd34ab4e0065204d156b28a0684f"
+      },
+      "lastResearchedAt": null,
+      "turns": 2,
+      "fetches": 1,
+      "searches": 0,
+      "inputTokens": 4045,
+      "outputTokens": 1318,
+      "lastError": null,
+      "updatedAt": "2026-12-01T07:35:37.946Z"
+    },
+    "uk-chevening-scholarships": {
+      "seedId": "uk-chevening-scholarships",
+      "programId": null,
+      "status": "verifying",
+      "verification": null,
+      "passedFields": [],
+      "attempts": 1,
+      "notes": "I have confirmed that Chevening is a fully-funded UK government scholarship for master's degrees, open to Pakistani citizens. The official page provides general information but does not currently list a specific deadline for the next cycle, as the application window is not currently open.",
+      "sources": [
+        "https://www.chevening.org/scholarships/"
+      ],
+      "sourceHashes": {
+        "https://www.chevening.org/scholarships/": "447bedbaaed43a6d5b33f946170d6fe369825153989d2f7b6fb7c262a07c6fab"
+      },
+      "lastResearchedAt": null,
+      "turns": 2,
+      "fetches": 1,
+      "searches": 0,
+      "inputTokens": 4189,
+      "outputTokens": 1252,
+      "lastError": null,
+      "updatedAt": "2026-12-01T07:35:37.946Z"
+    },
+    "commonwealth-masters-scholarships-uk": {
+      "seedId": "commonwealth-masters-scholarships-uk",
+      "programId": null,
+      "status": "researching",
+      "verification": null,
+      "passedFields": [],
+      "attempts": 1,
+      "notes": null,
+      "sources": [],
+      "sourceHashes": {},
+      "lastResearchedAt": null,
+      "turns": 0,
+      "fetches": 0,
+      "searches": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "lastError": null,
+      "updatedAt": "2026-12-01T07:35:37.946Z"
+    },
+    "commonwealth-scholarship-commission-in-the-uk-csc-uk": {
+      "seedId": "commonwealth-phd-scholarships-uk",
+      "programId": "commonwealth-scholarship-commission-in-the-uk-csc-uk",
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fundedLevels",
+        "applicantStages",
+        "eligibility.other",
+        "funding.type",
+        "cycles[0].dates.deadline",
+        "cycles[0].dates.studyStart",
+        "cycles[0].label",
+        "cycles[0].dates.resultsDate"
+      ],
+      "attempts": 1,
+      "notes": "The Commonwealth PhD Scholarships for Least Developed Countries and Vulnerable States are specifically restricted to countries classified by the OECD DAC as least developed or vulnerable. Pakistan is not included in this category, making this specific scholarship scheme inapplicable to Pakistani students.",
+      "sources": [
+        "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-phd-scholarships-for-least-developed-countries-and-vulnerable-states/"
+      ],
+      "sourceHashes": {
+        "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-phd-scholarships-for-least-developed-countries-and-vulnerable-states/": "c2ec98db5fc7ced933d10ec0b39f11ba68e0deb5f7db1c624df1f8d08d7920e8"
+      },
+      "lastResearchedAt": "2026-12-01T07:35:37.946Z",
+      "turns": 2,
+      "fetches": 1,
+      "searches": 0,
+      "inputTokens": 4132,
+      "outputTokens": 1392,
       "lastError": null,
       "updatedAt": "2026-12-01T07:35:37.946Z"
     }

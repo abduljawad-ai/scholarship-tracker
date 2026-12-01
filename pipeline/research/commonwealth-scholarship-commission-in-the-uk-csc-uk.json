@@ -1,0 +1,71 @@
+{
+  "programId": "commonwealth-scholarship-commission-in-the-uk-csc-uk",
+  "seedId": "commonwealth-phd-scholarships-uk",
+  "researchedAt": "2026-12-01T07:35:37.946Z",
+  "notes": "The Commonwealth PhD Scholarships for Least Developed Countries and Vulnerable States are specifically restricted to countries classified by the OECD DAC as least developed or vulnerable. Pakistan is not included in this category, making this specific scholarship scheme inapplicable to Pakistani students.",
+  "sources": [
+    {
+      "url": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-phd-scholarships-for-least-developed-countries-and-vulnerable-states/",
+      "title": null,
+      "parentUrl": null,
+      "class": "gov"
+    }
+  ],
+  "support": [
+    {
+      "field": "cycles[0].dates.deadline",
+      "value": "2026-10-20",
+      "sourceUrl": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-phd-scholarships-for-least-developed-countries-and-vulnerable-states/",
+      "quote": "The closing date for applications was 16:00 BST on Tuesday 20 October."
+    },
+    {
+      "field": "cycles[0].dates.resultsDate",
+      "value": "2027-07-01",
+      "sourceUrl": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-phd-scholarships-for-least-developed-countries-and-vulnerable-states/",
+      "quote": "Applicants can expect to hear the outcome of their applications by July 2027."
+    },
+    {
+      "field": "cycles[0].dates.studyStart",
+      "value": "2027-09-01",
+      "sourceUrl": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-phd-scholarships-for-least-developed-countries-and-vulnerable-states/",
+      "quote": "Please note that this opportunity is for study in the UK beginning in September/October 2027."
+    }
+  ],
+  "sectionSources": {
+    "cycles": [
+      "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-phd-scholarships-for-least-developed-countries-and-vulnerable-states/"
+    ]
+  },
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "cycles[0].dates.resultsDate",
+        "problem": "The source states applicants can expect to hear by July 2027, but does not specify a precise date of July 1st."
+      }
+    ],
+    "fixes": {
+      "cycles[0].dates.resultsDate": null
+    },
+    "passedFields": [
+      "fundedLevels",
+      "applicantStages",
+      "eligibility.other",
+      "funding.type",
+      "cycles[0].dates.deadline",
+      "cycles[0].dates.studyStart",
+      "cycles[0].label",
+      "cycles[0].dates.resultsDate"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:8",
+    "warning": "same-provider-key"
+  },
+  "usage": {
+    "turns": 2,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 4132,
+    "outputTokens": 1392
+  }
+}
