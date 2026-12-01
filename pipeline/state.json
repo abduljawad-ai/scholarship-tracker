@@ -244,10 +244,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 856
+        "2026-12-01": 857
       },
       "tokensByDay": {
-        "2026-12-01": 1595520
+        "2026-12-01": 1597131
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -307,10 +307,10 @@
         },
         "gemini:1": {
           "callsByDay": {
-            "2026-12-01": 284
+            "2026-12-01": 285
           },
           "tokensByDay": {
-            "2026-12-01": 534315
+            "2026-12-01": 535926
           },
           "cooldownUntil": "2026-12-01T07:59:59.421Z",
           "lastError": "lease failed",
@@ -14366,32 +14366,6 @@
       "lastError": null,
       "updatedAt": "2026-12-01T10:45:11.635Z"
     },
-    "hec-chinese-government-scholarship-bilateral": {
-      "seedId": "hec-chinese-government-scholarship-bilateral",
-      "programId": null,
-      "status": "verifying",
-      "verification": "failed",
-      "passedFields": [],
-      "attempts": 5,
-      "notes": "The Chinese Government Scholarship Program 2027-28 is managed by HEC Pakistan. It offers 61 seats for Bachelor, Master, and PhD levels. The HEC portal deadline is 2027-01-05. The official page provides instructions for the HEC portal and mentions a separate China online application process.",
-      "sources": [
-        "https://www.hec.gov.pk/english/HECAnnouncements/Pages/CGS.aspx"
-      ],
-      "sourceHashes": {
-        "https://www.hec.gov.pk/english/HECAnnouncements/Pages/CGS.aspx": "942e07ee1e1aa84abbcee09c41d9b475296222259b09e3bd5cb83aa15fa31b41",
-        "https://scholarship.hec.gov.pk/": "00298bae2bacc4fb67fc2d186cce148fb347073fc962a74e077fd004cfe0ab68",
-        "https://www.hec.gov.pk/english/scholarshipsgrants/lao/CGSP/Pages/How-to-Apply.aspx": "ceb9c77db6f5d054073de1de2657faa2c54c13c53ee2eaa40e1a9000abc68c4b",
-        "https://www.hec.gov.pk/english/scholarshipsgrants/lao/CGSP/Pages/Program-Offered.aspx": "68a9732722978826084b6fca9016d2b4b707bbbc8c07cd6637eba85d341e3f43"
-      },
-      "lastResearchedAt": null,
-      "turns": 29,
-      "fetches": 18,
-      "searches": 7,
-      "inputTokens": 53052,
-      "outputTokens": 14712,
-      "lastError": null,
-      "updatedAt": "2026-12-01T10:45:11.635Z"
-    },
     "hec-kuwait-government-scholarship": {
       "seedId": "hec-kuwait-government-scholarship",
       "programId": null,
@@ -14454,7 +14428,7 @@
     "higher-education-commission-hec-pakistan-campus-france": {
       "seedId": "hec-pak-france-peridot-research-program",
       "programId": "higher-education-commission-hec-pakistan-campus-france",
-      "status": "paused",
+      "status": "researching",
       "verification": "failed",
       "passedFields": [
         "fields",
@@ -14463,7 +14437,7 @@
         "cycles[0].label",
         "sources[0].lastVerified"
       ],
-      "attempts": 3,
+      "attempts": 4,
       "notes": "The PERIDOT Research Program is announced by the Higher Education Commission (HEC) Pakistan in partnership with Campus France. The available pages list sections such as Eligibility Criteria, How to Apply, and Funding Details, but no specific eligibility rules, funding amounts, deadlines, or application URLs are provided in the excerpts.",
       "sources": [
         "https://www.hec.gov.pk/english/HECAnnouncements/Pages/PERIDOT.aspx"
@@ -14478,8 +14452,8 @@
       "searches": 5,
       "inputTokens": 18877,
       "outputTokens": 4721,
-      "lastError": "no-capacity",
-      "updatedAt": "2026-12-01T10:31:41.547Z"
+      "lastError": null,
+      "updatedAt": "2026-12-01T10:45:11.635Z"
     },
     "higher-education-commission-hec-pakistan-pm-youth-programme": {
       "seedId": "hec-pmnls-laptop-scheme",
@@ -16469,6 +16443,40 @@
       "searches": 0,
       "inputTokens": 0,
       "outputTokens": 0,
+      "lastError": null,
+      "updatedAt": "2026-12-01T10:45:11.635Z"
+    },
+    "higher-education-commission-hec-pakistan-china-scholarship-c": {
+      "seedId": "hec-chinese-government-scholarship-bilateral",
+      "programId": "higher-education-commission-hec-pakistan-china-scholarship-c",
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fundedLevels",
+        "eligibility.nationalities",
+        "eligibility.other",
+        "funding.type",
+        "cycles[0].dates.deadline",
+        "cycles[0].label",
+        "applicantStages"
+      ],
+      "attempts": 5,
+      "notes": "The Chinese Government Scholarship Program 2027-28 is managed by HEC Pakistan. It offers 61 seats for Bachelor, Master, and PhD levels. The HEC portal deadline is 2027-01-05. The official page provides instructions for the HEC portal and mentions a separate China online application process.",
+      "sources": [
+        "https://www.hec.gov.pk/english/HECAnnouncements/Pages/CGS.aspx"
+      ],
+      "sourceHashes": {
+        "https://www.hec.gov.pk/english/HECAnnouncements/Pages/CGS.aspx": "942e07ee1e1aa84abbcee09c41d9b475296222259b09e3bd5cb83aa15fa31b41",
+        "https://scholarship.hec.gov.pk/": "00298bae2bacc4fb67fc2d186cce148fb347073fc962a74e077fd004cfe0ab68",
+        "https://www.hec.gov.pk/english/scholarshipsgrants/lao/CGSP/Pages/How-to-Apply.aspx": "ceb9c77db6f5d054073de1de2657faa2c54c13c53ee2eaa40e1a9000abc68c4b",
+        "https://www.hec.gov.pk/english/scholarshipsgrants/lao/CGSP/Pages/Program-Offered.aspx": "68a9732722978826084b6fca9016d2b4b707bbbc8c07cd6637eba85d341e3f43"
+      },
+      "lastResearchedAt": "2026-12-01T10:45:11.635Z",
+      "turns": 29,
+      "fetches": 18,
+      "searches": 7,
+      "inputTokens": 53052,
+      "outputTokens": 14712,
       "lastError": null,
       "updatedAt": "2026-12-01T10:45:11.635Z"
     }

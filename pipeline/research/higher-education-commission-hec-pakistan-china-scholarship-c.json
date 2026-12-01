@@ -1,0 +1,61 @@
+{
+  "programId": "higher-education-commission-hec-pakistan-china-scholarship-c",
+  "seedId": "hec-chinese-government-scholarship-bilateral",
+  "researchedAt": "2026-12-01T10:45:11.635Z",
+  "notes": "The Chinese Government Scholarship Program 2027-28 is managed by HEC Pakistan. It offers 61 seats for Bachelor, Master, and PhD levels. The HEC portal deadline is 2027-01-05. The official page provides instructions for the HEC portal and mentions a separate China online application process.",
+  "sources": [
+    {
+      "url": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/CGS.aspx",
+      "title": null,
+      "parentUrl": null,
+      "class": "gov"
+    }
+  ],
+  "support": [
+    {
+      "field": "cycles[0].dates.deadline",
+      "value": "2027-01-05",
+      "sourceUrl": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/CGS.aspx",
+      "quote": "HEC SCHOLARSHIP PORTAL DEADLINE: TUESDAY, 05 JANUARY 2027 (04:00 PM PAKISTAN STANDARD TIME)"
+    }
+  ],
+  "sectionSources": {
+    "cycles": [
+      "https://www.hec.gov.pk/english/HECAnnouncements/Pages/CGS.aspx"
+    ]
+  },
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "applicantStages",
+        "problem": "The draft lists 'bachelor' and 'master' as applicant stages for programs that fund those same levels, which contradicts the requirement that applicants must hold the degree below the funded level (e.g., intermediate for bachelor, bachelor for master)."
+      }
+    ],
+    "fixes": {
+      "applicantStages": [
+        "intermediate",
+        "bachelor"
+      ]
+    },
+    "passedFields": [
+      "fundedLevels",
+      "eligibility.nationalities",
+      "eligibility.other",
+      "funding.type",
+      "cycles[0].dates.deadline",
+      "cycles[0].label",
+      "applicantStages"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:1",
+    "warning": "same-provider-key"
+  },
+  "usage": {
+    "turns": 2,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 3385,
+    "outputTokens": 1607
+  }
+}
