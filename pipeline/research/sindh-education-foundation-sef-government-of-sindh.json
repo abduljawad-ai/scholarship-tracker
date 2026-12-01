@@ -1,0 +1,71 @@
+{
+  "programId": "sindh-education-foundation-sef-government-of-sindh",
+  "seedId": "sindh-sef-ssesp",
+  "researchedAt": "2026-12-01T07:35:37.946Z",
+  "notes": "The Sindh Education Foundation (SEF) offers the Sindh School Education Scholarship Program (SSESP). The official announcement page confirms the deadline for Class VIII scholarships as 25 February 2026. The application portal is linked via the official website.",
+  "sources": [
+    {
+      "url": "https://sef.org.pk/ssesp/apply",
+      "title": null,
+      "parentUrl": null,
+      "class": "official-provider"
+    },
+    {
+      "url": "https://sef.org.pk/news_and_updates/56",
+      "title": null,
+      "parentUrl": null,
+      "class": "official-provider"
+    }
+  ],
+  "support": [
+    {
+      "field": "cycles[0].dates.deadline",
+      "value": "2026-02-25",
+      "sourceUrl": "https://sef.org.pk/news_and_updates/56",
+      "quote": "SSESP Scholarships for Class VIII - Last Date to Apply: 25 February 2026"
+    },
+    {
+      "field": "cycles[0].apply.url",
+      "value": "https://sef.org.pk/ssesp/apply",
+      "sourceUrl": "https://sef.org.pk/news_and_updates/56",
+      "quote": "Candidates may check Result by logging on SSESP Portal"
+    }
+  ],
+  "sectionSources": {
+    "cycles": [
+      "https://sef.org.pk/news_and_updates/56"
+    ]
+  },
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "cycles[0].apply.url",
+        "problem": "The provided URL https://sef.org.pk/ssesp/apply returns a 404 error (page lost) in the provided source excerpt."
+      }
+    ],
+    "fixes": {
+      "cycles[0].apply.url": null
+    },
+    "passedFields": [
+      "fundedLevels",
+      "applicantStages",
+      "fields",
+      "eligibility.nationalities",
+      "eligibility.other",
+      "cycles[0].dates.deadline",
+      "cycles[0].label",
+      "cycles[0].apply.url"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:8",
+    "warning": "same-provider-key"
+  },
+  "usage": {
+    "turns": 5,
+    "fetches": 3,
+    "searches": 1,
+    "inputTokens": 8352,
+    "outputTokens": 1932
+  }
+}
