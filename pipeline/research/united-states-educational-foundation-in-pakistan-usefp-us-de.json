@@ -1,65 +1,55 @@
 {
   "programId": "united-states-educational-foundation-in-pakistan-usefp-us-de",
-  "seedId": "usefp-tea-program",
+  "seedId": "usefp-community-college-initiative",
   "researchedAt": "2026-12-01T09:00:34.141Z",
-  "notes": "The Fulbright Teaching Excellence and Achievement (TEA) Program is a 6-week professional development program for government school teachers in Pakistan, funded by the U.S. Department of State and administered by USEFP. The program is currently closed, with a deadline of February 26, 2026.",
+  "notes": "Fetched official USEFP CCIP page; extracted program name, provider, eligibility, fields, funding details, and deadline (Nov 20, 2019). No online application URL; application via courier. Status closed.",
   "sources": [
     {
-      "url": "https://www.usefp.org/scholarships/tea.cfm",
+      "url": "https://www.usefp.org/scholarships/ccip.cfm",
       "title": null,
       "parentUrl": null,
       "class": "official-provider"
     }
   ],
-  "support": [
-    {
-      "field": "cycles[0].dates.deadline",
-      "value": "2026-02-26",
-      "sourceUrl": "https://www.usefp.org/scholarships/tea.cfm",
-      "quote": "Deadline\nFebruary 26, 2026"
-    },
-    {
-      "field": "eligibility.minDegree",
-      "value": "Bachelor's degree",
-      "sourceUrl": "https://www.usefp.org/scholarships/tea.cfm",
-      "quote": "Hold at least a Bachelor's degree or have 16 years of formal education completed."
-    },
-    {
-      "field": "eligibility.experienceYears",
-      "value": 5,
-      "sourceUrl": "https://www.usefp.org/scholarships/tea.cfm",
-      "quote": "Minimum of five years classroom teaching experience in Maths and Sciences."
-    }
-  ],
+  "support": [],
   "sectionSources": {
     "cycles": [
-      "https://www.usefp.org/scholarships/tea.cfm"
+      "https://www.usefp.org/scholarships/ccip.cfm"
     ]
   },
   "verifier": {
-    "ok": true,
-    "problems": [],
-    "fixes": {},
+    "ok": false,
+    "problems": [
+      {
+        "field": "cycles[0].dates.deadline",
+        "problem": "The draft lists the deadline as null, but the source explicitly states the deadline was November 20, 2019."
+      }
+    ],
+    "fixes": {
+      "cycles[0].dates.deadline": "2019-11-20"
+    },
     "passedFields": [
+      "applicantStages",
       "fields",
       "eligibility.minDegree",
+      "eligibility.englishTest",
       "eligibility.experienceYears",
       "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
       "funding.otherBenefits",
-      "cycles[0].dates.deadline",
-      "cycles[0].label"
+      "cycles[0].label",
+      "cycles[0].dates.deadline"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
-    "warning": "same-provider-key"
+    "keyLabel": "gemini:2",
+    "warning": null
   },
   "usage": {
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 4109,
-    "outputTokens": 1579
+    "inputTokens": 4232,
+    "outputTokens": 1550
   }
 }
