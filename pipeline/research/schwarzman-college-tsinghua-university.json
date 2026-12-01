@@ -1,8 +1,8 @@
 {
   "programId": "schwarzman-college-tsinghua-university",
   "seedId": "schwarzman-scholars-program",
-  "researchedAt": "2026-12-01T09:36:19.559Z",
-  "notes": "I have accessed the official Schwarzman Scholars website. It is a fully-funded master's program at Tsinghua University in Beijing, open to international students including those from Pakistan. The program is a one-year Master of Global Affairs. I have sufficient information to draft the entry, though specific current cycle dates are not explicitly listed on the landing page, so they will remain null.",
+  "researchedAt": "2026-12-01T10:45:11.635Z",
+  "notes": "Confirmed Schwarzman Scholars is a fully-funded master's program at Tsinghua University for international students, including Pakistan. The program covers tuition, room, board, and travel. Application deadlines are not explicitly listed on the current landing page.",
   "sources": [
     {
       "url": "https://www.schwarzmanscholars.org/",
@@ -22,27 +22,23 @@
     "problems": [
       {
         "field": "eligibility.nationalities",
-        "problem": "The provided excerpt does not confirm that Pakistani students are eligible."
+        "problem": "The provided source does not explicitly confirm that Pakistani students are eligible."
       },
       {
         "field": "eligibility.other",
-        "problem": "The provided excerpt does not confirm the bachelor's degree requirement."
-      },
-      {
-        "field": "funding.otherBenefits",
-        "problem": "The provided excerpt does not list these specific benefits."
+        "problem": "The provided source does not explicitly state that a bachelor's degree is required."
       }
     ],
     "fixes": {
       "eligibility.nationalities": null,
-      "eligibility.other": null,
-      "funding.otherBenefits": null
+      "eligibility.other": []
     },
     "passedFields": [
       "fundedLevels",
       "applicantStages",
       "fields",
       "funding.type",
+      "funding.otherBenefits",
       "cycles[0].label"
     ],
     "provider": "gemini",
@@ -53,7 +49,7 @@
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 4358,
-    "outputTokens": 1539
+    "inputTokens": 4462,
+    "outputTokens": 1092
   }
 }

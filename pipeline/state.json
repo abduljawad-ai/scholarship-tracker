@@ -119,10 +119,10 @@
       "callsByDay": {
         "2026-11-28": 9,
         "2026-11-29": 91,
-        "2026-12-01": 707
+        "2026-12-01": 709
       },
       "tokensByDay": {
-        "2026-12-01": 1444557
+        "2026-12-01": 1447139
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -131,12 +131,12 @@
           "callsByDay": {
             "2026-11-28": 2,
             "2026-11-29": 17,
-            "2026-12-01": 57
+            "2026-12-01": 58
           },
           "tokensByDay": {
             "2026-12-01": 64171
           },
-          "cooldownUntil": "2026-12-01T10:52:40.395Z",
+          "cooldownUntil": "2026-12-01T11:01:36.684Z",
           "lastError": "lease failed",
           "fingerprint": "a81dd4922871c964",
           "orgId": "org_01kzrxd3g7ek1a1x7g0gzc3f2n",
@@ -203,10 +203,10 @@
           "callsByDay": {
             "2026-11-28": 1,
             "2026-11-29": 9,
-            "2026-12-01": 96
+            "2026-12-01": 97
           },
           "tokensByDay": {
-            "2026-12-01": 195527
+            "2026-12-01": 198109
           },
           "cooldownUntil": "2026-11-29T11:42:15.863Z",
           "lastError": "lease failed",
@@ -244,10 +244,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 1002
+        "2026-12-01": 1010
       },
       "tokensByDay": {
-        "2026-12-01": 1923359
+        "2026-12-01": 1939247
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -295,10 +295,10 @@
         "gemini:2": {
           "callsByDay": {
             "2026-11-29": 1,
-            "2026-12-01": 335
+            "2026-12-01": 339
           },
           "tokensByDay": {
-            "2026-12-01": 658244
+            "2026-12-01": 666689
           },
           "cooldownUntil": "2026-12-01T07:59:59.620Z",
           "lastError": "lease failed",
@@ -307,10 +307,10 @@
         },
         "gemini:1": {
           "callsByDay": {
-            "2026-12-01": 328
+            "2026-12-01": 329
           },
           "tokensByDay": {
-            "2026-12-01": 628425
+            "2026-12-01": 629979
           },
           "cooldownUntil": "2026-12-01T07:59:59.421Z",
           "lastError": "lease failed",
@@ -320,10 +320,10 @@
         },
         "gemini:8": {
           "callsByDay": {
-            "2026-12-01": 339
+            "2026-12-01": 342
           },
           "tokensByDay": {
-            "2026-12-01": 636690
+            "2026-12-01": 642579
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -15114,17 +15114,17 @@
       "verification": null,
       "passedFields": [],
       "attempts": 5,
-      "notes": "The PEEF website is active but fragmented. I have identified that they offer Master Level scholarships and have specific pages for special quotas. I will fetch the Master Level scholarship page to gather details for the draft.",
+      "notes": "No specific details were found for the Punjab Educational Endowment Fund scholarship; the draft includes placeholders with unknown values.",
       "sources": [
         "https://www.peef.org.pk/peef-scholarships"
       ],
       "sourceHashes": {},
       "lastResearchedAt": null,
-      "turns": 60,
+      "turns": 63,
       "fetches": 0,
       "searches": 2,
-      "inputTokens": 82632,
-      "outputTokens": 25371,
+      "inputTokens": 86703,
+      "outputTokens": 26998,
       "lastError": "budget",
       "updatedAt": "2026-12-01T10:45:11.635Z"
     },
@@ -15382,10 +15382,10 @@
     "banting-postdoctoral-fellowships-canada": {
       "seedId": "banting-postdoctoral-fellowships-canada",
       "programId": null,
-      "status": "paused",
+      "status": "researching",
       "verification": "failed",
       "passedFields": [],
-      "attempts": 4,
+      "attempts": 5,
       "notes": "The Banting Postdoctoral Fellowship page indicates applications are closed and directs users to the Canada Postdoctoral Research Award (CPRA) program. Need to fetch the official CPRA page to obtain eligibility, deadline, and application details. Searches are exhausted, so will fetch a known result URL.",
       "sources": [
         "https://banting.fellowships-bourses.gc.ca/en/home-accueil.html"
@@ -15401,8 +15401,8 @@
       "searches": 5,
       "inputTokens": 20766,
       "outputTokens": 4665,
-      "lastError": "no-capacity",
-      "updatedAt": "2026-12-01T10:31:41.547Z"
+      "lastError": null,
+      "updatedAt": "2026-12-01T10:45:11.635Z"
     },
     "kaust-fellowship-saudi-arabia": {
       "seedId": "kaust-fellowship-saudi-arabia",
@@ -16205,7 +16205,7 @@
     "eth-zurich-switzerland": {
       "seedId": "eth-zurich-excellence-scholarship-esop",
       "programId": "eth-zurich-switzerland",
-      "status": "paused",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -16220,7 +16220,7 @@
         "cycles[0].label",
         "eligibility.nationalities"
       ],
-      "attempts": 4,
+      "attempts": 5,
       "notes": "Read ETH Zurich ESOP scholarship page (covers full study and living costs, CHF 12'000/semester, tuition waiver) and eApply page (application portal, contact email). Need exact deadline phrase from scholarship page and confirm apply URL (eApply page).",
       "sources": [
         "https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html"
@@ -16236,8 +16236,8 @@
       "searches": 2,
       "inputTokens": 19895,
       "outputTokens": 4975,
-      "lastError": "no-capacity",
-      "updatedAt": "2026-12-01T10:31:41.547Z"
+      "lastError": null,
+      "updatedAt": "2026-12-01T10:45:11.635Z"
     },
     "dutch-ministry-of-education-culture-and-science-nuffic": {
       "seedId": "netherlands-nl-scholarship",
@@ -16498,31 +16498,32 @@
     "schwarzman-college-tsinghua-university": {
       "seedId": "schwarzman-scholars-program",
       "programId": "schwarzman-college-tsinghua-university",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
         "applicantStages",
         "fields",
         "funding.type",
+        "funding.otherBenefits",
         "cycles[0].label"
       ],
       "attempts": 5,
-      "notes": "I have accessed the official Schwarzman Scholars website. It is a fully-funded master's program at Tsinghua University in Beijing, open to international students including those from Pakistan. The program is a one-year Master of Global Affairs. I have sufficient information to draft the entry, though specific current cycle dates are not explicitly listed on the landing page, so they will remain null.",
+      "notes": "Confirmed Schwarzman Scholars is a fully-funded master's program at Tsinghua University for international students, including Pakistan. The program covers tuition, room, board, and travel. Application deadlines are not explicitly listed on the current landing page.",
       "sources": [
         "https://www.schwarzmanscholars.org/"
       ],
       "sourceHashes": {
-        "https://www.schwarzmanscholars.org/": "df6ae149c1e509eaddd10adf4c91b757bc2407da2b36cf366adc830dd3e37c14",
+        "https://www.schwarzmanscholars.org/": "ce5bce2dc86f5b3250bb008e6a7ac15a73d20578f6291e503545b404b2023b1a",
         "https://www.schwarzmanscholars.org/admissions/application-instructions/": "8c26dd893800cc506553ac84cf9747492ae539e9e97a84eb2023c6dbefa7ee29",
         "https://www.schwarzmanscholars.org/admissions/": "00c43efd3c24a0c12b446bce78b177070ac65db01d4b979fc38a14317e487a4f"
       },
-      "lastResearchedAt": "2026-12-01T09:36:19.559Z",
-      "turns": 6,
-      "fetches": 4,
+      "lastResearchedAt": "2026-12-01T10:45:11.635Z",
+      "turns": 8,
+      "fetches": 5,
       "searches": 0,
-      "inputTokens": 14055,
-      "outputTokens": 4613,
+      "inputTokens": 18517,
+      "outputTokens": 5705,
       "lastError": null,
       "updatedAt": "2026-12-01T10:45:11.635Z"
     },
