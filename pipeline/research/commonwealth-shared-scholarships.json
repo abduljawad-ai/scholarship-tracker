@@ -1,13 +1,19 @@
 {
   "programId": "commonwealth-shared-scholarships",
   "seedId": "commonwealth-shared-scholarships-uk",
-  "researchedAt": "2026-12-01T07:35:37.946Z",
-  "notes": "The Commonwealth Shared Scholarships are for Master's study in the UK for students from developing Commonwealth countries, including Pakistan. The official page confirms the application deadline for the 2027/28 cycle is December 8, 2026, and the application portal is CSC Central.",
+  "researchedAt": "2026-12-01T09:00:34.141Z",
+  "notes": "The Commonwealth Shared Scholarship is a fully funded Master's program for students from eligible Commonwealth countries, including Pakistan. Applications for the 2027/28 cycle are open via the CSC Central portal. The deadline is 8 December 2026.",
   "sources": [
     {
       "url": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/",
       "title": null,
       "parentUrl": null,
+      "class": "gov"
+    },
+    {
+      "url": "https://cscuk.fcdo.gov.uk/apply/",
+      "title": null,
+      "parentUrl": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/",
       "class": "gov"
     }
   ],
@@ -31,30 +37,36 @@
     ]
   },
   "verifier": {
-    "ok": true,
-    "problems": [],
-    "fixes": {},
+    "ok": false,
+    "problems": [
+      {
+        "field": "applicantStages",
+        "problem": "The draft lists 'bachelor' as an applicant stage, but the source explicitly states these scholarships are for Master’s courses only and not for undergraduate study."
+      }
+    ],
+    "fixes": {
+      "applicantStages": []
+    },
     "passedFields": [
       "fundedLevels",
-      "applicantStages",
-      "fields",
       "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
       "funding.otherBenefits",
       "cycles[0].dates.deadline",
       "cycles[0].dates.studyStart",
-      "cycles[0].label"
+      "cycles[0].label",
+      "applicantStages"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key"
   },
   "usage": {
-    "turns": 2,
-    "fetches": 1,
-    "searches": 0,
-    "inputTokens": 4048,
-    "outputTokens": 1587
+    "turns": 6,
+    "fetches": 3,
+    "searches": 2,
+    "inputTokens": 15626,
+    "outputTokens": 2708
   }
 }
