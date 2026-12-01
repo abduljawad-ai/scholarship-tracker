@@ -119,10 +119,10 @@
       "callsByDay": {
         "2026-11-28": 9,
         "2026-11-29": 91,
-        "2026-12-01": 396
+        "2026-12-01": 403
       },
       "tokensByDay": {
-        "2026-12-01": 742426
+        "2026-12-01": 757067
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -147,10 +147,10 @@
           "callsByDay": {
             "2026-11-28": 2,
             "2026-11-29": 12,
-            "2026-12-01": 49
+            "2026-12-01": 50
           },
           "tokensByDay": {
-            "2026-12-01": 99139
+            "2026-12-01": 100811
           },
           "cooldownUntil": "2026-11-29T11:30:17.069Z",
           "lastError": "lease failed",
@@ -161,10 +161,10 @@
           "callsByDay": {
             "2026-11-28": 2,
             "2026-11-29": 13,
-            "2026-12-01": 53
+            "2026-12-01": 54
           },
           "tokensByDay": {
-            "2026-12-01": 98953
+            "2026-12-01": 101249
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -189,10 +189,10 @@
           "callsByDay": {
             "2026-11-28": 1,
             "2026-11-29": 12,
-            "2026-12-01": 49
+            "2026-12-01": 50
           },
           "tokensByDay": {
-            "2026-12-01": 100202
+            "2026-12-01": 101865
           },
           "cooldownUntil": "2026-11-29T11:30:23.485Z",
           "lastError": "lease failed",
@@ -203,10 +203,10 @@
           "callsByDay": {
             "2026-11-28": 1,
             "2026-11-29": 9,
-            "2026-12-01": 51
+            "2026-12-01": 52
           },
           "tokensByDay": {
-            "2026-12-01": 97667
+            "2026-12-01": 100045
           },
           "cooldownUntil": "2026-11-29T11:42:15.863Z",
           "lastError": "lease failed",
@@ -216,10 +216,10 @@
         "groq:7": {
           "callsByDay": {
             "2026-11-29": 8,
-            "2026-12-01": 44
+            "2026-12-01": 46
           },
           "tokensByDay": {
-            "2026-12-01": 96221
+            "2026-12-01": 100399
           },
           "cooldownUntil": "2026-11-29T11:42:22.863Z",
           "lastError": "lease failed",
@@ -229,10 +229,10 @@
         "groq:8": {
           "callsByDay": {
             "2026-11-29": 8,
-            "2026-12-01": 49
+            "2026-12-01": 50
           },
           "tokensByDay": {
-            "2026-12-01": 101703
+            "2026-12-01": 104157
           },
           "cooldownUntil": "2026-11-29T11:30:30.069Z",
           "lastError": "lease failed",
@@ -244,10 +244,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 540
+        "2026-12-01": 543
       },
       "tokensByDay": {
-        "2026-12-01": 934740
+        "2026-12-01": 943301
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -295,10 +295,10 @@
         "gemini:2": {
           "callsByDay": {
             "2026-11-29": 1,
-            "2026-12-01": 142
+            "2026-12-01": 143
           },
           "tokensByDay": {
-            "2026-12-01": 247390
+            "2026-12-01": 249659
           },
           "cooldownUntil": "2026-12-01T07:59:59.620Z",
           "lastError": "lease failed",
@@ -307,10 +307,10 @@
         },
         "gemini:1": {
           "callsByDay": {
-            "2026-12-01": 148
+            "2026-12-01": 150
           },
           "tokensByDay": {
-            "2026-12-01": 253334
+            "2026-12-01": 259626
           },
           "cooldownUntil": "2026-12-01T07:59:59.421Z",
           "lastError": "lease failed",
@@ -10786,21 +10786,29 @@
     "nus-singapore-scholarships": {
       "seedId": "nus-singapore-scholarships",
       "programId": null,
-      "status": "researching",
+      "status": "verifying",
       "verification": null,
       "passedFields": [],
       "attempts": 2,
-      "notes": null,
+      "notes": "The research identified the NUS International Undergraduate Scholarship page but no eligibility criteria or deadline were extracted from the provided excerpts. The only concrete information available is the scholarship name and that it is offered by the National University of Singapore. No specific dates, eligibility details, or application URLs are present in the excerpts.",
       "sources": [
-        "https://nus.edu.sg/oam/scholarships"
+        "https://nus.edu.sg/oam/scholarships",
+        "https://nus.edu.sg/oam/docs/default-source/nus-publications/scholarshipfinancialaid.pdf",
+        "https://nus.edu.sg/oam/scholarships/freshmen-international-qualifications",
+        "https://nus.edu.sg/oam/scholarships/scholarships-for-freshmen-singapore-permanent-residents/nus-international-undergraduate-scholarship"
       ],
-      "sourceHashes": {},
+      "sourceHashes": {
+        "https://nus.edu.sg/oam/scholarships": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "https://nus.edu.sg/oam/docs/default-source/nus-publications/scholarshipfinancialaid.pdf": "2df5968241d7425c24dc5659c5acba9fec401523eb082e2cfe3fbf3a17c55495",
+        "https://nus.edu.sg/oam/scholarships/freshmen-international-qualifications": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "https://nus.edu.sg/oam/scholarships/scholarships-for-freshmen-singapore-permanent-residents/nus-international-undergraduate-scholarship": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
       "lastResearchedAt": null,
-      "turns": 0,
-      "fetches": 0,
-      "searches": 0,
-      "inputTokens": 0,
-      "outputTokens": 0,
+      "turns": 14,
+      "fetches": 10,
+      "searches": 2,
+      "inputTokens": 21541,
+      "outputTokens": 4547,
       "lastError": null,
       "updatedAt": "2026-12-01T09:00:34.141Z"
     },
@@ -10825,27 +10833,6 @@
       "inputTokens": 3951,
       "outputTokens": 1807,
       "lastError": "no passed fields",
-      "updatedAt": "2026-12-01T09:00:34.141Z"
-    },
-    "ubc-international-scholars-program": {
-      "seedId": "ubc-international-scholars-program",
-      "programId": null,
-      "status": "researching",
-      "verification": null,
-      "passedFields": [],
-      "attempts": 2,
-      "notes": null,
-      "sources": [
-        "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/"
-      ],
-      "sourceHashes": {},
-      "lastResearchedAt": null,
-      "turns": 0,
-      "fetches": 0,
-      "searches": 0,
-      "inputTokens": 0,
-      "outputTokens": 0,
-      "lastError": null,
       "updatedAt": "2026-12-01T09:00:34.141Z"
     },
     "unimelb-graduate-research-scholarships": {
@@ -11726,6 +11713,42 @@
       "searches": 1,
       "inputTokens": 5840,
       "outputTokens": 1573,
+      "lastError": null,
+      "updatedAt": "2026-12-01T09:00:34.141Z"
+    },
+    "university-of-british-columbia-ubc": {
+      "seedId": "ubc-international-scholars-program",
+      "programId": "university-of-british-columbia-ubc",
+      "status": "published",
+      "verification": "passed",
+      "passedFields": [
+        "fundedLevels",
+        "applicantStages",
+        "eligibility.nationalities",
+        "eligibility.other",
+        "funding.type",
+        "funding.otherBenefits",
+        "cycles[0].dates.opens",
+        "cycles[0].dates.deadline",
+        "cycles[0].apply.url",
+        "cycles[0].label"
+      ],
+      "attempts": 2,
+      "notes": "The UBC International Scholars Program is confirmed for international students, including Pakistanis. The application portal is hosted on SurveyMonkey Apply. The deadline for the 2027 cycle is December 2, 2026. All necessary information for the draft has been gathered.",
+      "sources": [
+        "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/",
+        "https://undergraduatescholarships.ubc.ca/prog/2027_international_scholars_program_application/"
+      ],
+      "sourceHashes": {
+        "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/": "f33d19ff966f1777d59937f48d060648693f6b1086bf85ac81898de3adf80c68",
+        "https://undergraduatescholarships.ubc.ca/prog/2027_international_scholars_program_application/": "968f410b3e708c634d5dfdd18bd5ee2f52899abcee4a9b6aeabd3252f6a17b44"
+      },
+      "lastResearchedAt": "2026-12-01T09:00:34.141Z",
+      "turns": 7,
+      "fetches": 5,
+      "searches": 1,
+      "inputTokens": 15918,
+      "outputTokens": 3061,
       "lastError": null,
       "updatedAt": "2026-12-01T09:00:34.141Z"
     }
