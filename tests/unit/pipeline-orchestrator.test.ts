@@ -299,6 +299,27 @@ describe('runPipeline', () => {
     expect(result.summary.failed).toHaveLength(1)
   })
 
+  test('a verifier crash fails one scholarship instead of the whole run', async () => {
+    const base = deps({
+      router: {
+        available: () => ['gemini'],
+        complete: async (): Promise<AiResponse> => {
+          throw new Error('verifier exploded')
+        },
+      },
+    })
+    const result = await runPipeline({
+      ...base,
+      seeds: [seed()],
+      complete: scriptedPerSeed(),
+      fetchPage: async () => PAGE,
+    } as never)
+
+    expect(result.summary.published).toHaveLength(0)
+    expect(result.summary.failed).toHaveLength(1)
+    expect(result.report.sessions[0]!.verifier?.warning).toContain('verifier exploded')
+  })
+
   test('a second budget stop leaves the session paused', async () => {
     let calls = 0
     const complete = vi.fn(async (): Promise<AiResponse> => {

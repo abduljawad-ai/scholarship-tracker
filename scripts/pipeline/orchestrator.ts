@@ -550,16 +550,31 @@ export async function runPipeline(options: OrchestratorOptions): Promise<Orchest
       session.status = "verifying"
       persistSession(session)
 
-      const verification = await verifyProgram({
-        router,
-        draft: result.draft,
-        support: result.support,
-        sources: result.sources,
-        excerpts: result.pages,
-        researchProvider: result.provider ?? "gemini",
-        promptsDir: config.promptsDir,
-        today,
-      })
+      // Verification must never take the whole run down: a malformed verifier
+      // answer fails this scholarship, not the other 88 sessions.
+      let verification
+      try {
+        verification = await verifyProgram({
+          router,
+          draft: result.draft,
+          support: result.support,
+          sources: result.sources,
+          excerpts: result.pages,
+          researchProvider: result.provider ?? "gemini",
+          promptsDir: config.promptsDir,
+          today,
+        })
+      } catch (err) {
+        verification = {
+          ok: false,
+          problems: [],
+          fixes: {},
+          passedFields: [],
+          provider: result.provider ?? "gemini",
+          keyLabel: null,
+          warning: `verify crashed: ${err instanceof Error ? err.message : String(err)}`,
+        }
+      }
       const verifier = {
         provider: verification.provider,
         keyLabel: verification.keyLabel,
@@ -719,7 +734,23 @@ export async function runPipeline(options: OrchestratorOptions): Promise<Orchest
         })
         continue
       }
-      const outcome = await runSeed(claim)
+      // One bad scholarship must never abort the batch: record the failure
+      // and let the other sessions finish.
+      let outcome: SessionOutcome
+      try {
+        outcome = await runSeed(claim)
+      } catch (err) {
+        outcome = {
+          seed: claim,
+          programId: claim.programId,
+          status: "failed",
+          result: null,
+          error: err instanceof Error ? err.message : String(err),
+          verification: null,
+          verifier: null,
+          commit: null,
+        }
+      }
       outcomes.push(outcome)
     }
   }

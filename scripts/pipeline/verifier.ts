@@ -4,6 +4,7 @@
 import { z } from "zod"
 import { loadPrompt, renderPrompt } from "./prompts"
 import type { Observation, ProgramDraft, SourceNote, SupportFact } from "./agent/types"
+import { ProvidersExhaustedError } from "./router"
 import type { AiRequest, ProviderId, Router } from "./types"
 
 const VERIFY_PROVIDERS: ProviderId[] = ["cloudflare", "openrouter", "gemini"]
@@ -38,21 +39,25 @@ const AnswerSchema = z
   })
   .strict()
 
+function listLength(value: unknown): number {
+  return Array.isArray(value) ? value.length : 0
+}
+
 /** Every non-null structured field in the draft, as field paths. */
 export function structuredFields(draft: ProgramDraft): string[] {
   const fields: string[] = []
   for (const key of ["fundedLevels", "applicantStages", "fields"] as const) {
-    if (draft[key].length > 0) fields.push(key)
+    if (listLength(draft[key]) > 0) fields.push(key)
   }
   for (const key of ["ageMax", "minDegree", "minMarks", "englishTest", "experienceYears"] as const) {
     if (draft.eligibility[key] !== null) fields.push(`eligibility.${key}`)
   }
-  if (draft.eligibility.nationalities.length > 0) fields.push("eligibility.nationalities")
-  if (draft.eligibility.other.length > 0) fields.push("eligibility.other")
+  if (listLength(draft.eligibility.nationalities) > 0) fields.push("eligibility.nationalities")
+  if (listLength(draft.eligibility.other) > 0) fields.push("eligibility.other")
   if (draft.funding.type !== "unknown") fields.push("funding.type")
   if (draft.funding.monthlyStipend !== null) fields.push("funding.monthlyStipend")
   if (draft.funding.currency !== null) fields.push("funding.currency")
-  if (draft.funding.otherBenefits.length > 0) fields.push("funding.otherBenefits")
+  if (listLength(draft.funding.otherBenefits) > 0) fields.push("funding.otherBenefits")
   draft.cycles.forEach((cycle, index) => {
     for (const field of ["opens", "deadline", "resultsDate", "studyStart"] as const) {
       if (cycle.dates[field] !== null) fields.push(`cycles[${index}].dates.${field}`)
@@ -146,7 +151,17 @@ export function applyVerifierFixes(
 ): ProgramDraft {
   const next = structuredClone(draft)
   for (const [path, value] of Object.entries(fixes)) {
-    if (readPath(next, path) === undefined) continue
+    const current = readPath(next, path)
+    if (current === undefined) continue
+    if (value === null) {
+      // A fix may clear a scalar, but it must never break the draft shape:
+      // an array becomes empty, and an object (a cycle) is kept as it is.
+      if (Array.isArray(current)) {
+        writePath(next, path, [])
+        continue
+      }
+      if (current !== null && typeof current === "object") continue
+    }
     writePath(next, path, value)
   }
   return next
@@ -192,11 +207,6 @@ export async function verifyProgram(deps: VerifyDeps): Promise<VerifyResult> {
     promptsDir: deps.promptsDir,
   })
 
-  const order = verifyRoutingFor(deps.researchProvider)
-  const available = deps.router.available("verify")
-  let provider: ProviderId | null = order.find((id) => available.includes(id)) ?? null
-  let warning: string | null = null
-
   // Verification is a check against page text. With no page read there is
   // nothing to check, so no field can pass.
   if (deps.excerpts.length === 0) {
@@ -205,33 +215,15 @@ export async function verifyProgram(deps: VerifyDeps): Promise<VerifyResult> {
       problems: [],
       fixes: {},
       passedFields: [],
-      provider: provider ?? deps.researchProvider,
+      provider: deps.researchProvider,
       keyLabel: null,
       warning: "no excerpts",
     }
   }
 
-  if (provider === null) {
-    // No independent verifier: use a different key on the research provider.
-    const fallback = deps.router.available("verify", [])
-    provider =
-      fallback.find((id) => id === deps.researchProvider && id !== "groq") ?? null
-    if (provider !== null) warning = "same-provider-key"
-  }
-  if (provider === null) {
-    return {
-      ok: false,
-      problems: [],
-      fixes: {},
-      // No verifier means no field is verified: fail closed, never publish on
-      // the strength of the research model alone.
-      passedFields: [],
-      provider: deps.researchProvider,
-      keyLabel: null,
-      warning: "no-verifier",
-    }
-  }
-
+  // Do not conclude "no verifier" from a busy key: another session may hold
+  // every ready key right now. The scheduler queues this call until one frees
+  // up, so concurrent verifications wait instead of failing closed.
   let draft = deps.draft
   let response
   try {
@@ -241,12 +233,22 @@ export async function verifyProgram(deps: VerifyDeps): Promise<VerifyResult> {
       ok: false,
       problems: [],
       fixes: {},
+      // No verifier means no field is verified: fail closed, never publish on
+      // the strength of the research model alone.
       passedFields: [],
-      provider,
+      provider: deps.researchProvider,
       keyLabel: null,
-      warning: err instanceof Error ? err.message : String(err),
+      warning:
+        err instanceof ProvidersExhaustedError
+          ? "no-verifier"
+          : err instanceof Error
+            ? err.message
+            : String(err),
     }
   }
+  const provider = response.providerId
+  const warning =
+    provider === deps.researchProvider ? "same-provider-key" : null
 
   let answer
   try {

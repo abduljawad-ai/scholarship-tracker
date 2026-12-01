@@ -74,9 +74,13 @@ test('country filter matches the exact country', () => {
   expect(out.map((e) => e.programId)).toEqual(['daad-epos'])
 })
 
-test('partial funding matches the HEC need-based program', () => {
+test('partial funding matches exactly the partially funded programs', () => {
+  const partial = entries
+    .filter((e) => e.fundingType === 'partial')
+    .map((e) => e.programId)
+    .sort()
   const out = filterIndex(entries, { ...baseFilters, currentLevel: 'bachelor', funding: 'partial' }, now)
-  expect(out.map((e) => e.programId)).toEqual(['hec-need-based'])
+  expect(out.map((e) => e.programId).sort()).toEqual(partial)
 })
 
 test('a closed program has lifecycle closed', () => {

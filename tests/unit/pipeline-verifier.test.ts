@@ -8,6 +8,7 @@ import {
   verifyProgram,
   verifyRoutingFor,
 } from '../../scripts/pipeline/verifier'
+import { ProvidersExhaustedError } from '../../scripts/pipeline/router'
 import type { AiResponse, Router } from '../../scripts/pipeline/types'
 
 const PAGE_URL = 'https://www.chevening.org/scholarship/pakistan/'
@@ -56,15 +57,22 @@ const EXCERPTS: Observation[] = [
   { url: PAGE_URL, finalUrl: PAGE_URL, status: 200, title: null, text: 'Applications close on 15 January 2027.', truncated: false },
 ]
 
-function fakeRouter(answer: unknown, available: string[] = ['cloudflare']): Router {
+function fakeRouter(
+  answer: unknown,
+  available: string[] = ['cloudflare'],
+  providerId = 'cloudflare',
+): Router {
   return {
     available: (task) => (task === 'verify' ? (available as never) : []),
-    complete: vi.fn(async (): Promise<AiResponse> => ({
-      text: JSON.stringify(answer),
-      providerId: 'cloudflare',
-      model: 'test',
-      keyLabel: 'cloudflare:1',
-    })),
+    complete: vi.fn(async (): Promise<AiResponse> => {
+      if (available.length === 0) throw new ProvidersExhaustedError('No capacity')
+      return {
+        text: JSON.stringify(answer),
+        providerId: providerId as never,
+        model: 'test',
+        keyLabel: `${providerId}:1`,
+      }
+    }),
   }
 }
 
@@ -112,6 +120,19 @@ describe('applyVerifierFixes', () => {
   test('ignores a fix for a path that does not exist', () => {
     const next = applyVerifierFixes(DRAFT, { 'cycles[9].dates.deadline': '2027-02-01' })
     expect(next.cycles[0]!.dates.deadline).toBe('2027-01-15')
+  })
+
+  test('clears an array fix to empty instead of null', () => {
+    const next = applyVerifierFixes(DRAFT, { fundedLevels: null })
+    expect(next.fundedLevels).toEqual([])
+    // The shape still holds: counting passed fields must not throw.
+    expect(() => structuredFields(next)).not.toThrow()
+    expect(structuredFields(next)).not.toContain('fundedLevels')
+  })
+
+  test('never nulls a whole cycle', () => {
+    const next = applyVerifierFixes(DRAFT, { 'cycles[0]': null })
+    expect(next.cycles).toHaveLength(1)
   })
 })
 
@@ -191,7 +212,7 @@ describe('verifyProgram', () => {
 
   test('falls back to the research provider with a same-provider-key warning', async () => {
     const result = await verifyProgram(
-      deps(fakeRouter({ ok: true, problems: [], fixes: {} }, ['gemini']), {
+      deps(fakeRouter({ ok: true, problems: [], fixes: {} }, ['gemini'], 'gemini'), {
         researchProvider: 'gemini',
       }),
     )
