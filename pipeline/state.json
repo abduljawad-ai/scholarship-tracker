@@ -119,10 +119,10 @@
       "callsByDay": {
         "2026-11-28": 9,
         "2026-11-29": 91,
-        "2026-12-01": 87
+        "2026-12-01": 88
       },
       "tokensByDay": {
-        "2026-12-01": 128458
+        "2026-12-01": 130003
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -147,13 +147,13 @@
           "callsByDay": {
             "2026-11-28": 2,
             "2026-11-29": 12,
-            "2026-12-01": 8
+            "2026-12-01": 9
           },
           "cooldownUntil": "2026-11-29T11:30:17.069Z",
           "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd206ercvn393snxvcjbg` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 3027, Requested 5926. Please try again in 7.1475s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
           "fingerprint": "8dc149e2d574ac29",
           "tokensByDay": {
-            "2026-12-01": 13465
+            "2026-12-01": 15010
           }
         },
         "groq:3": {
@@ -237,10 +237,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 236
+        "2026-12-01": 241
       },
       "tokensByDay": {
-        "2026-12-01": 404867
+        "2026-12-01": 417135
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -288,10 +288,10 @@
         "gemini:2": {
           "callsByDay": {
             "2026-11-29": 1,
-            "2026-12-01": 33
+            "2026-12-01": 36
           },
           "tokensByDay": {
-            "2026-12-01": 50094
+            "2026-12-01": 57608
           },
           "cooldownUntil": "2026-12-01T07:59:59.620Z",
           "lastError": "lease failed",
@@ -300,10 +300,10 @@
         },
         "gemini:1": {
           "callsByDay": {
-            "2026-12-01": 42
+            "2026-12-01": 43
           },
           "tokensByDay": {
-            "2026-12-01": 74429
+            "2026-12-01": 77412
           },
           "cooldownUntil": "2026-12-01T07:59:59.421Z",
           "lastError": "lease failed",
@@ -313,10 +313,10 @@
         },
         "gemini:8": {
           "callsByDay": {
-            "2026-12-01": 161
+            "2026-12-01": 162
           },
           "tokensByDay": {
-            "2026-12-01": 280344
+            "2026-12-01": 282115
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -5379,19 +5379,27 @@
     "sukkur-iba-nthp": {
       "seedId": "sukkur-iba-nthp",
       "programId": null,
-      "status": "researching",
+      "status": "verifying",
       "verification": null,
       "passedFields": [],
       "attempts": 2,
-      "notes": null,
-      "sources": [],
-      "sourceHashes": {},
+      "notes": "The National Talent Hunt Program (NTHP) 2027 at Sukkur IBA University is a fully funded scholarship program for students from selected districts. The application deadline is December 20, 2026, with the test scheduled for January 3, 2027. The program includes a six-month foundation semester followed by undergraduate admission for top performers. The application portal is accessible via the official website.",
+      "sources": [
+        "https://nthp.iba-suk.edu.pk/",
+        "https://nthp.iba-suk.edu.pk/Admission/DatesDeadlines",
+        "https://nthp.iba-suk.edu.pk/Admission/Admission"
+      ],
+      "sourceHashes": {
+        "https://nthp.iba-suk.edu.pk/": "eb15f52c49b3e20e98f73f113b5fd1215fc521f113cdffcb68ad86a9f33e3fe9",
+        "https://nthp.iba-suk.edu.pk/Admission/DatesDeadlines": "2b74ea23ec873b138128fa3adc57ddab12d3b65c1b3930c06980b273085c80d1",
+        "https://nthp.iba-suk.edu.pk/Admission/Admission": "15f1faaf6881118d07cfe8ffe37f9c9c44c9ea04e28313aaca1edf8b6cdd722e"
+      },
       "lastResearchedAt": null,
-      "turns": 0,
-      "fetches": 0,
-      "searches": 0,
-      "inputTokens": 0,
-      "outputTokens": 0,
+      "turns": 6,
+      "fetches": 3,
+      "searches": 2,
+      "inputTokens": 13925,
+      "outputTokens": 2218,
       "lastError": null,
       "updatedAt": "2026-12-01T07:35:37.946Z"
     },
@@ -6431,8 +6439,8 @@
     "uk-chevening-scholarships": {
       "seedId": "uk-chevening-scholarships",
       "programId": null,
-      "status": "verifying",
-      "verification": null,
+      "status": "failed",
+      "verification": "failed",
       "passedFields": [],
       "attempts": 1,
       "notes": "I have confirmed that Chevening is a fully-funded UK government scholarship for master's degrees, open to Pakistani citizens. The official page provides general information but does not currently list a specific deadline for the next cycle, as the application window is not currently open.",
@@ -6448,7 +6456,7 @@
       "searches": 0,
       "inputTokens": 4189,
       "outputTokens": 1252,
-      "lastError": null,
+      "lastError": "no passed fields",
       "updatedAt": "2026-12-01T07:35:37.946Z"
     },
     "commonwealth-masters-scholarships-uk": {
@@ -6499,6 +6507,59 @@
       "searches": 0,
       "inputTokens": 4132,
       "outputTokens": 1392,
+      "lastError": null,
+      "updatedAt": "2026-12-01T07:35:37.946Z"
+    },
+    "commonwealth-shared-scholarships": {
+      "seedId": "commonwealth-shared-scholarships-uk",
+      "programId": "commonwealth-shared-scholarships",
+      "status": "published",
+      "verification": "passed",
+      "passedFields": [
+        "fundedLevels",
+        "applicantStages",
+        "fields",
+        "eligibility.nationalities",
+        "eligibility.other",
+        "funding.type",
+        "funding.otherBenefits",
+        "cycles[0].dates.deadline",
+        "cycles[0].dates.studyStart",
+        "cycles[0].label"
+      ],
+      "attempts": 1,
+      "notes": "The Commonwealth Shared Scholarships are for Master's study in the UK for students from developing Commonwealth countries, including Pakistan. The official page confirms the application deadline for the 2027/28 cycle is December 8, 2026, and the application portal is CSC Central.",
+      "sources": [
+        "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/"
+      ],
+      "sourceHashes": {
+        "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/": "44722ae998120d6bdca78dda720680ffb5579d2c11e569d76f9402b6e3841089"
+      },
+      "lastResearchedAt": "2026-12-01T07:35:37.946Z",
+      "turns": 2,
+      "fetches": 1,
+      "searches": 0,
+      "inputTokens": 4048,
+      "outputTokens": 1587,
+      "lastError": null,
+      "updatedAt": "2026-12-01T07:35:37.946Z"
+    },
+    "australia-awards-pakistan-intake": {
+      "seedId": "australia-awards-pakistan-intake",
+      "programId": null,
+      "status": "researching",
+      "verification": null,
+      "passedFields": [],
+      "attempts": 1,
+      "notes": null,
+      "sources": [],
+      "sourceHashes": {},
+      "lastResearchedAt": null,
+      "turns": 0,
+      "fetches": 0,
+      "searches": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
       "lastError": null,
       "updatedAt": "2026-12-01T07:35:37.946Z"
     }

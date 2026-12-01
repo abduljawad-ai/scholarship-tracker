@@ -1,0 +1,60 @@
+{
+  "programId": "commonwealth-shared-scholarships",
+  "seedId": "commonwealth-shared-scholarships-uk",
+  "researchedAt": "2026-12-01T07:35:37.946Z",
+  "notes": "The Commonwealth Shared Scholarships are for Master's study in the UK for students from developing Commonwealth countries, including Pakistan. The official page confirms the application deadline for the 2027/28 cycle is December 8, 2026, and the application portal is CSC Central.",
+  "sources": [
+    {
+      "url": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/",
+      "title": null,
+      "parentUrl": null,
+      "class": "gov"
+    }
+  ],
+  "support": [
+    {
+      "field": "cycles[0].dates.deadline",
+      "value": "2026-12-08",
+      "sourceUrl": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/",
+      "quote": "The closing date for applications is 16:00 GMT on Tuesday 8 December 2026."
+    },
+    {
+      "field": "cycles[0].dates.studyStart",
+      "value": "2027-09-01",
+      "sourceUrl": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/",
+      "quote": "The scholarships are for study in the UK beginning in September/October 2027."
+    }
+  ],
+  "sectionSources": {
+    "cycles": [
+      "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/"
+    ]
+  },
+  "verifier": {
+    "ok": true,
+    "problems": [],
+    "fixes": {},
+    "passedFields": [
+      "fundedLevels",
+      "applicantStages",
+      "fields",
+      "eligibility.nationalities",
+      "eligibility.other",
+      "funding.type",
+      "funding.otherBenefits",
+      "cycles[0].dates.deadline",
+      "cycles[0].dates.studyStart",
+      "cycles[0].label"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:2",
+    "warning": "same-provider-key"
+  },
+  "usage": {
+    "turns": 2,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 4048,
+    "outputTokens": 1587
+  }
+}
