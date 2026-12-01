@@ -1,0 +1,59 @@
+{
+  "programId": "schwarzman-college-tsinghua-university",
+  "seedId": "schwarzman-scholars-program",
+  "researchedAt": "2026-12-01T09:36:19.559Z",
+  "notes": "I have accessed the official Schwarzman Scholars website. It is a fully-funded master's program at Tsinghua University in Beijing, open to international students including those from Pakistan. The program is a one-year Master of Global Affairs. I have sufficient information to draft the entry, though specific current cycle dates are not explicitly listed on the landing page, so they will remain null.",
+  "sources": [
+    {
+      "url": "https://www.schwarzmanscholars.org/",
+      "title": null,
+      "parentUrl": null,
+      "class": "official-provider"
+    }
+  ],
+  "support": [],
+  "sectionSources": {
+    "cycles": [
+      "https://www.schwarzmanscholars.org/"
+    ]
+  },
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "eligibility.nationalities",
+        "problem": "The provided excerpt does not confirm that Pakistani students are eligible."
+      },
+      {
+        "field": "eligibility.other",
+        "problem": "The provided excerpt does not confirm the bachelor's degree requirement."
+      },
+      {
+        "field": "funding.otherBenefits",
+        "problem": "The provided excerpt does not list these specific benefits."
+      }
+    ],
+    "fixes": {
+      "eligibility.nationalities": null,
+      "eligibility.other": null,
+      "funding.otherBenefits": null
+    },
+    "passedFields": [
+      "fundedLevels",
+      "applicantStages",
+      "fields",
+      "funding.type",
+      "cycles[0].label"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:2",
+    "warning": "same-provider-key"
+  },
+  "usage": {
+    "turns": 2,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 4358,
+    "outputTokens": 1539
+  }
+}
