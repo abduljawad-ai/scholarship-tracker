@@ -1,11 +1,11 @@
 {
   "programId": "united-states-educational-foundation-in-pakistan-usefp-us-de",
-  "seedId": "usefp-community-college-initiative",
+  "seedId": "usefp-tea-program",
   "researchedAt": "2026-12-01T10:45:11.635Z",
-  "notes": "The Community College Initiative Program (CCIP) is a USEFP-managed program for Pakistani professionals with 2-year bachelor's degrees and less than 3 years of work experience. It provides a 1-year non-degree certificate program in the US. The program is currently closed.",
+  "notes": "The Fulbright Teaching Excellence and Achievement (TEA) Program is a professional development program for government school teachers in Pakistan. It is not a degree-granting scholarship for students. The program is currently closed, with a deadline of February 26, 2026.",
   "sources": [
     {
-      "url": "https://www.usefp.org/scholarships/ccip.cfm",
+      "url": "https://www.usefp.org/scholarships/tea.cfm",
       "title": null,
       "parentUrl": null,
       "class": "official-provider"
@@ -14,7 +14,7 @@
   "support": [],
   "sectionSources": {
     "cycles": [
-      "https://www.usefp.org/scholarships/ccip.cfm"
+      "https://www.usefp.org/scholarships/tea.cfm"
     ]
   },
   "verifier": {
@@ -22,21 +22,17 @@
     "problems": [
       {
         "field": "cycles[0].dates.deadline",
-        "problem": "The draft lists the deadline as null, but the source page specifies November 20, 2019."
-      },
-      {
-        "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' as the applicant stage, but the program requires a 2-year Bachelor's degree (14-15 years of education) to apply, which is the minimum degree, not the current stage."
+        "problem": "The draft lists the deadline as null, but the source explicitly states February 26, 2026."
       }
     ],
     "fixes": {
-      "cycles[0].dates.deadline": "2019-11-20",
-      "applicantStages": []
+      "cycles[0].dates.deadline": "2026-02-26"
     },
     "passedFields": [
       "fields",
       "eligibility.minDegree",
       "eligibility.englishTest",
+      "eligibility.experienceYears",
       "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
@@ -45,14 +41,14 @@
       "cycles[0].dates.deadline"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key"
   },
   "usage": {
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 4744,
-    "outputTokens": 1542
+    "inputTokens": 4443,
+    "outputTokens": 1289
   }
 }
