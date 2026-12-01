@@ -1,8 +1,8 @@
 {
   "programId": "chevening-pakistan",
   "seedId": "chevening",
-  "researchedAt": "2026-12-01T07:30:23.162Z",
-  "notes": "The Chevening Scholarship for Pakistan is currently closed for the 2027-2028 cycle. The official page confirms the status as closed and provides no upcoming dates or active application links. All specific date fields are set to null.",
+  "researchedAt": "2026-12-01T09:36:19.559Z",
+  "notes": "The Chevening Scholarship for Pakistan is currently closed for the 2027-2028 cycle. The official page confirms the program is funded by the FCDO and provides full funding for one-year master's degrees. No specific upcoming deadline is currently listed.",
   "sources": [
     {
       "url": "https://www.chevening.org/scholarship/pakistan/",
@@ -22,42 +22,36 @@
     "problems": [
       {
         "field": "eligibility.other",
-        "problem": "The provided excerpt does not contain the specific eligibility requirements listed (undergraduate degree, two years work experience, return to home country)."
+        "problem": "The provided excerpt does not contain information regarding the two-year work experience requirement or the two-year return home requirement."
       },
       {
         "field": "funding.otherBenefits",
-        "problem": "The provided excerpt does not list the specific funding benefits."
-      },
-      {
-        "field": "guide.documents",
-        "problem": "The provided excerpt does not list the required documents."
+        "problem": "The provided excerpt does not list specific benefits like monthly stipend, travel costs, or allowances."
       }
     ],
     "fixes": {
       "eligibility.other": null,
-      "funding.otherBenefits": null,
-      "guide.documents": null
+      "funding.otherBenefits": null
     },
     "passedFields": [
       "fundedLevels",
       "applicantStages",
       "fields",
+      "eligibility.minDegree",
       "eligibility.nationalities",
       "funding.type",
-      "cycles[0].label",
-      "eligibility.other",
-      "funding.otherBenefits",
-      "guide.documents"
+      "funding.currency",
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:1",
     "warning": "same-provider-key"
   },
   "usage": {
-    "turns": 2,
+    "turns": 3,
     "fetches": 1,
-    "searches": 0,
-    "inputTokens": 3740,
-    "outputTokens": 1437
+    "searches": 1,
+    "inputTokens": 7194,
+    "outputTokens": 1143
   }
 }
