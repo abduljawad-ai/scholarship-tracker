@@ -1,0 +1,71 @@
+{
+  "programId": "gates-cambridge-trust-bill-melinda-gates-foundation",
+  "seedId": "gates-cambridge-scholarship",
+  "researchedAt": "2026-12-01T10:45:11.635Z",
+  "notes": "Confirmed Gates Cambridge is open to Pakistani students for postgraduate study (Master's and PhD). The 2027/8 cycle is open. Deadlines for non-US citizens are dependent on the course, typically December 2026 or January 2027.",
+  "sources": [
+    {
+      "url": "https://www.gatescambridge.org/",
+      "title": null,
+      "parentUrl": null,
+      "class": "official-provider"
+    },
+    {
+      "url": "https://www.gatescambridge.org/apply/timeline/",
+      "title": null,
+      "parentUrl": "https://www.gatescambridge.org/",
+      "class": "official-provider"
+    }
+  ],
+  "support": [],
+  "sectionSources": {
+    "cycles": [
+      "https://www.gatescambridge.org/apply/timeline/"
+    ]
+  },
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "applicantStages",
+        "problem": "The draft lists 'master' as an applicant stage for a PhD, but the scholarship is for postgraduate study; applicants typically hold a bachelor's degree."
+      },
+      {
+        "field": "cycles[0].dates.opens",
+        "problem": "The draft lists null, but the source confirms applications opened on 2026-09-11."
+      },
+      {
+        "field": "cycles[0].dates.deadline",
+        "problem": "The draft lists null, but the source provides specific deadlines (2026-12-08 or 2027-01-06 depending on the course)."
+      }
+    ],
+    "fixes": {
+      "applicantStages": [
+        "bachelor"
+      ],
+      "cycles[0].dates.opens": "2026-09-11",
+      "cycles[0].dates.deadline": null
+    },
+    "passedFields": [
+      "fundedLevels",
+      "fields",
+      "eligibility.nationalities",
+      "eligibility.other",
+      "funding.type",
+      "funding.otherBenefits",
+      "cycles[0].label",
+      "applicantStages",
+      "cycles[0].dates.opens"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:8",
+    "warning": "same-provider-key"
+  },
+  "usage": {
+    "turns": 2,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 3871,
+    "outputTokens": 1004
+  }
+}
