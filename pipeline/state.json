@@ -244,10 +244,10 @@
     "gemini": {
       "callsByDay": {
         "2026-11-29": 1,
-        "2026-12-01": 547
+        "2026-12-01": 551
       },
       "tokensByDay": {
-        "2026-12-01": 954097
+        "2026-12-01": 962075
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -295,22 +295,22 @@
         "gemini:2": {
           "callsByDay": {
             "2026-11-29": 1,
-            "2026-12-01": 146
+            "2026-12-01": 148
           },
           "tokensByDay": {
-            "2026-12-01": 258346
+            "2026-12-01": 260382
           },
           "cooldownUntil": "2026-12-01T07:59:59.620Z",
           "lastError": "lease failed",
           "fingerprint": "0a8b332a259b8aa9",
-          "lastFailureKind": "network"
+          "lastFailureKind": "request"
         },
         "gemini:1": {
           "callsByDay": {
-            "2026-12-01": 151
+            "2026-12-01": 153
           },
           "tokensByDay": {
-            "2026-12-01": 261735
+            "2026-12-01": 267677
           },
           "cooldownUntil": "2026-12-01T07:59:59.421Z",
           "lastError": "lease failed",
@@ -9739,27 +9739,37 @@
     "fulbright-pakistan": {
       "seedId": "fulbright",
       "programId": "fulbright-pakistan",
-      "status": "researching",
-      "verification": "failed",
-      "passedFields": [],
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fundedLevels",
+        "fields",
+        "eligibility.englishTest",
+        "eligibility.nationalities",
+        "eligibility.other",
+        "funding.type",
+        "funding.currency",
+        "funding.otherBenefits",
+        "cycles[0].dates.deadline",
+        "cycles[0].label",
+        "applicantStages"
+      ],
       "attempts": 5,
-      "notes": "Confirmed Fulbright Pakistan 2027 cycle is closed. Deadline was April 1, 2027. All necessary information for the draft is available from the official USEFP sources.",
+      "notes": "Read the official Fulbright Pakistan page. Confirmed it is a fully-funded program for Master's and PhD degrees. The deadline for the current cycle is April 1, 2026. The application is online, though the specific portal URL is not explicitly linked as a standalone string, it is managed by USEFP.",
       "sources": [
-        "https://www.usefp.org/scholarships/fulbright-degree.cfm",
-        "https://applications.usefp.org/programs/fulbright/app/index.cfm",
-        "https://newsletter.usefp.org/2026/01/2027-fulbright-program-announced/"
+        "https://www.usefp.org/scholarships/fulbright-degree.cfm"
       ],
       "sourceHashes": {
         "https://www.usefp.org/scholarships/fulbright-degree.cfm": "b10780d329bb38650d46f7ec081c4405935faed6a77823975db487d580e598b6",
         "https://applications.usefp.org/programs/fulbright/app/index.cfm": "252e651eb8ac233151298bdf970b780292160cdd41cfdb2588b18cd964d8d979",
         "https://newsletter.usefp.org/2026/01/2027-fulbright-program-announced/": "f4f090474e979f01d0c30dd4819dd7e631eeea5051635ec772058ae38448be06"
       },
-      "lastResearchedAt": null,
-      "turns": 17,
-      "fetches": 11,
+      "lastResearchedAt": "2026-12-01T09:36:19.559Z",
+      "turns": 19,
+      "fetches": 12,
       "searches": 2,
-      "inputTokens": 34328,
-      "outputTokens": 9123,
+      "inputTokens": 38666,
+      "outputTokens": 10333,
       "lastError": null,
       "updatedAt": "2026-12-01T09:36:19.559Z"
     },
@@ -11285,7 +11295,7 @@
     "sukkur-iba-university": {
       "seedId": "sukkur-iba-nthp",
       "programId": "sukkur-iba-university",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -11298,7 +11308,7 @@
         "fields",
         "cycles[0].status"
       ],
-      "attempts": 3,
+      "attempts": 4,
       "notes": "The OGDC National Talent Hunt Program (NTHP) at Sukkur IBA University is a fully funded scholarship program for undergraduate studies. It involves a six-month foundation semester, after which the top 200 performers are admitted to regular degree programs. The official page confirms the program is open for 2027, but no specific deadline or direct application URL was found on the main page.",
       "sources": [
         "https://nthp.iba-suk.edu.pk/"
@@ -11315,7 +11325,7 @@
       "inputTokens": 20936,
       "outputTokens": 3605,
       "lastError": null,
-      "updatedAt": "2026-12-01T09:00:34.141Z"
+      "updatedAt": "2026-12-01T09:36:19.559Z"
     },
     "higher-education-commission-hec-pakistan-csc-uk": {
       "seedId": "hec-commonwealth-scholarships-nomination",
