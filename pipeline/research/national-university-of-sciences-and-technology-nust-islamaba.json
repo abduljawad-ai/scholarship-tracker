@@ -1,8 +1,8 @@
 {
   "programId": "national-university-of-sciences-and-technology-nust-islamaba",
   "seedId": "nust-need-based-financial-aid",
-  "researchedAt": "2026-12-01T09:36:19.559Z",
-  "notes": "I have accessed the NUST scholarships page. It lists various programs including the NUST Need-Based Scholarship. The page provides general information but does not list specific current deadlines or application portals for the upcoming cycle, as these are typically managed internally via the NFAAF process.",
+  "researchedAt": "2026-12-02T21:13:36.405Z",
+  "notes": "I have accessed the NUST scholarships page. It confirms the existence of a 'Need Based Financial Aid' program for undergraduate students. The page provides links to documentation requirements and application guidelines but does not list specific deadlines or application portals directly on the main landing page. I have sufficient information to draft the entry based on the available details.",
   "sources": [
     {
       "url": "https://nust.edu.pk/admissions/scholarships/",
@@ -11,60 +11,53 @@
       "class": "edu"
     }
   ],
-  "support": [],
-  "sectionSources": {
-    "cycles": [
-      "https://nust.edu.pk/admissions/scholarships/"
-    ]
-  },
+  "support": [
+    {
+      "field": "cycles[0].apply.url",
+      "value": "https://nust.edu.pk/admissions/scholarships/",
+      "sourceUrl": "https://nust.edu.pk/admissions/scholarships/",
+      "quote": "NUST’s need-based scholarship programme is one of the most robust and effective in the country."
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "fundedLevels",
-        "problem": "The source only explicitly links 'Need Based Financial Aid' to undergraduate students in the provided text; master and PhD levels are not confirmed for this specific program."
-      },
-      {
         "field": "applicantStages",
-        "problem": "The source only explicitly links 'Need Based Financial Aid' to undergraduate students; master and PhD stages are not confirmed."
+        "problem": "The draft lists 'bachelor' as the applicant stage for a need-based scholarship, but the page indicates this is financial aid for students already enrolled in undergraduate programs, which is correct; however, the draft lacks evidence for the specific eligibility criteria or the 'unknown' funding type."
       },
       {
         "field": "funding.type",
-        "problem": "The source does not specify if the aid is partial or full; it only mentions the existence of the program."
+        "problem": "The page explicitly mentions 'Need Based Financial Aid' and 'Deferment of Tuition Fee', so 'unknown' is inaccurate."
       },
       {
         "field": "funding.tuitionCovered",
-        "problem": "The source does not confirm if tuition is covered; it only mentions a separate 'Deferment of Tuition Fee' option."
+        "problem": "The page mentions 'Deferment of Tuition Fee', which implies tuition-related support, contradicting the 'false' value."
       }
     ],
     "fixes": {
-      "fundedLevels": [
-        "bachelor"
-      ],
-      "applicantStages": [
-        "bachelor"
-      ],
-      "funding.type": null,
-      "funding.tuitionCovered": null
+      "funding.type": "need-based",
+      "funding.tuitionCovered": true
     },
     "passedFields": [
+      "fundedLevels",
       "eligibility.nationalities",
       "eligibility.other",
+      "details",
+      "cycles[0].apply.url",
       "cycles[0].label",
-      "fundedLevels",
-      "applicantStages",
       "funding.type",
       "funding.tuitionCovered"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key"
   },
   "usage": {
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 4067,
-    "outputTokens": 1192
+    "inputTokens": 5213,
+    "outputTokens": 1338
   }
 }
