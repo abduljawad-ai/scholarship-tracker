@@ -3,7 +3,7 @@ import type { HostClass } from "../provenance"
 import type { FetchLike } from "../http"
 import type { StateStore } from "../state"
 import type { RateLimitScheduler } from "../scheduler"
-import type { Program } from "../../../src/lib/schema"
+import type { DetailBlock, Program } from "../../../src/lib/schema"
 import type {
   AiRequest,
   AiResponse,
