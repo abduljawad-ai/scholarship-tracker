@@ -662,7 +662,7 @@ test('an unverified publish keeps reported dates and apply url despite no passed
 })
 
 test('school-grade phrasings normalise onto study levels', () => {
-  expect(normalizeLevels(['8th grade', 'Grade 5', 'primary', 'middle school'])).toEqual(['matric'])
+  expect(normalizeLevels(['8th grade', 'Grade 5', 'primary', 'middle school'])).toEqual(['school'])
   expect(normalizeLevels(['secondary', 'high school', 'Secondary School'])).toEqual(['matric'])
   expect(normalizeLevels(['higher secondary', 'Higher Secondary'])).toEqual(['intermediate'])
 })

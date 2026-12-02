@@ -29,6 +29,7 @@ test('fundingLabel returns Fully funded', () => {
 
 test('studyLevelLabel returns readable labels for every level', () => {
   expect(STUDY_LEVELS.map(studyLevelLabel)).toEqual([
+    'School (Grade 1–8)',
     'Matric',
     'Intermediate',
     "Bachelor's",
