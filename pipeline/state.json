@@ -301,12 +301,12 @@
         "2026-11-29": 1,
         "2026-12-01": 333,
         "2026-12-02": 401,
-        "2026-12-03": 522
+        "2026-12-03": 525
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
-        "2026-12-03": 1322094
+        "2026-12-03": 1331897
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -356,12 +356,12 @@
             "2026-11-29": 1,
             "2026-12-01": 92,
             "2026-12-02": 122,
-            "2026-12-03": 175
+            "2026-12-03": 177
           },
           "tokensByDay": {
             "2026-12-01": 151993,
             "2026-12-02": 85472,
-            "2026-12-03": 432908
+            "2026-12-03": 438139
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -372,12 +372,12 @@
           "callsByDay": {
             "2026-12-01": 113,
             "2026-12-02": 119,
-            "2026-12-03": 188
+            "2026-12-03": 189
           },
           "tokensByDay": {
             "2026-12-01": 183827,
             "2026-12-02": 71697,
-            "2026-12-03": 490455
+            "2026-12-03": 495027
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -17752,31 +17752,35 @@
     "mastercard-foundation": {
       "seedId": "mastercard-foundation-scholars-program",
       "programId": "mastercard-foundation",
-      "status": "failed",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
         "eligibility.other",
         "funding.type",
+        "funding.otherBenefits",
+        "guide.steps",
+        "details",
         "cycles[0].label",
-        "applicantStages"
+        "applicantStages",
+        "eligibility.nationalities"
       ],
-      "attempts": 9,
-      "notes": "The Mastercard Foundation Scholars Program is explicitly focused on African youth and Indigenous youth in Canada. Pakistan is not an eligible country for this program. As it is not suitable for Pakistani students, I am finishing the research.",
+      "attempts": 10,
+      "notes": "The Mastercard Foundation Scholars Program is a decentralized network of partner universities. It does not have a single application portal or deadline. Applicants must apply directly to the partner institutions. The program focuses on African youth, and the official website does not list Pakistan as a target region for its primary scholarship initiatives.",
       "sources": [
         "https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/"
       ],
       "sourceHashes": {
         "https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/": "2b99d5bcf3cba30d1636e7f79d4be8897506399b00027a6d6f36b8f17d3053a1"
       },
-      "lastResearchedAt": "2026-12-02T15:48:22.868Z",
-      "turns": 20,
-      "fetches": 6,
+      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
+      "turns": 22,
+      "fetches": 7,
       "searches": 7,
-      "inputTokens": 48026,
-      "outputTokens": 7291,
-      "lastError": "empty draft",
-      "updatedAt": "2026-12-02T19:18:54.794Z"
+      "inputTokens": 53791,
+      "outputTokens": 8911,
+      "lastError": null,
+      "updatedAt": "2026-12-02T21:13:36.405Z"
     },
     "university-of-sydney": {
       "seedId": "usyd-international-scholarships",
