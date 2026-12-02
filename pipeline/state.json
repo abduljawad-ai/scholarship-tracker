@@ -298,12 +298,12 @@
         "2026-11-29": 1,
         "2026-12-01": 333,
         "2026-12-02": 401,
-        "2026-12-03": 304
+        "2026-12-03": 307
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
-        "2026-12-03": 683539
+        "2026-12-03": 692924
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -369,12 +369,12 @@
           "callsByDay": {
             "2026-12-01": 113,
             "2026-12-02": 119,
-            "2026-12-03": 110
+            "2026-12-03": 112
           },
           "tokensByDay": {
             "2026-12-01": 183827,
             "2026-12-02": 71697,
-            "2026-12-03": 257839
+            "2026-12-03": 264515
           },
           "cooldownUntil": null,
           "lastError": null,
@@ -386,12 +386,12 @@
           "callsByDay": {
             "2026-12-01": 128,
             "2026-12-02": 160,
-            "2026-12-03": 93
+            "2026-12-03": 94
           },
           "tokensByDay": {
             "2026-12-01": 215195,
             "2026-12-02": 182600,
-            "2026-12-03": 211090
+            "2026-12-03": 213799
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -16496,7 +16496,7 @@
     "provision-of-higher-education-opportunities-for-the-students": {
       "seedId": "hec-balochistan-fata-opportunities",
       "programId": "provision-of-higher-education-opportunities-for-the-students",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -16509,7 +16509,7 @@
         "cycles[0].label",
         "cycles[0].apply.url"
       ],
-      "attempts": 9,
+      "attempts": 10,
       "notes": "The official HEC page for the Balochistan & FATA Phase-III scholarship has been identified. It confirms the deadline is December 14, 2026. The 'Click here to Apply' link is mentioned, but the actual URL is typically the HEC e-portal (eportal.hec.gov.pk). I have sufficient information to construct the draft.",
       "sources": [
         "https://www.hec.gov.pk/english/scholarshipsgrants/BF-III/Pages/default.aspx"
@@ -16526,7 +16526,7 @@
       "inputTokens": 64454,
       "outputTokens": 17020,
       "lastError": null,
-      "updatedAt": "2026-12-02T19:18:54.794Z"
+      "updatedAt": "2026-12-02T21:13:36.405Z"
     },
     "saarc-higher-education-commission-hec-pakistan": {
       "seedId": "hec-saarc-chair-fellowship-scholarship",
@@ -18598,7 +18598,7 @@
     "hec-interim-placement-fresh-phds": {
       "seedId": "hec-interim-placement-fresh-phds",
       "programId": "hec-interim-placement-fresh-phds",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fields",
@@ -18609,24 +18609,25 @@
         "funding.monthlyStipend",
         "funding.currency",
         "funding.otherBenefits",
+        "details",
         "cycles[0].dates.deadline",
         "cycles[0].label",
         "cycles[0].status"
       ],
       "attempts": 2,
-      "notes": "The HEC IPFP is a post-doctoral placement program for fresh PhD graduates in Pakistan, providing a 12-month fellowship with a monthly stipend of PKR 150,000. It is not a traditional student scholarship but a professional development and placement initiative. The program includes the National Faculty Development Program (NFDP) and placement at Higher Education Institutions.",
+      "notes": "The IPFP is a post-doctoral placement program by the HEC for fresh PhD graduates to gain academic experience. It provides a monthly stipend of PKR 150,000 for one year. It is not a traditional scholarship but a professional placement program. I have read the official HEC page.",
       "sources": [
         "https://www.hec.gov.pk/english/scholarshipsgrants/IPFP/Pages/default.aspx"
       ],
       "sourceHashes": {
         "https://www.hec.gov.pk/english/scholarshipsgrants/IPFP/Pages/default.aspx": "3c5440544c865828a640a5d510ae046af190cfce9d4b6d0bd1ea173b65a31322"
       },
-      "lastResearchedAt": "2026-12-01T17:27:35.781Z",
-      "turns": 2,
-      "fetches": 1,
+      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
+      "turns": 4,
+      "fetches": 2,
       "searches": 0,
-      "inputTokens": 3797,
-      "outputTokens": 1482,
+      "inputTokens": 8781,
+      "outputTokens": 3242,
       "lastError": null,
       "updatedAt": "2026-12-02T21:13:36.405Z"
     },

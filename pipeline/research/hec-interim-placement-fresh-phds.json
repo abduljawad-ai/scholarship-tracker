@@ -1,8 +1,8 @@
 {
   "programId": "hec-interim-placement-fresh-phds",
   "seedId": "hec-interim-placement-fresh-phds",
-  "researchedAt": "2026-12-01T17:27:35.781Z",
-  "notes": "The HEC IPFP is a post-doctoral placement program for fresh PhD graduates in Pakistan, providing a 12-month fellowship with a monthly stipend of PKR 150,000. It is not a traditional student scholarship but a professional development and placement initiative. The program includes the National Faculty Development Program (NFDP) and placement at Higher Education Institutions.",
+  "researchedAt": "2026-12-02T21:13:36.405Z",
+  "notes": "The IPFP is a post-doctoral placement program by the HEC for fresh PhD graduates to gain academic experience. It provides a monthly stipend of PKR 150,000 for one year. It is not a traditional scholarship but a professional placement program. I have read the official HEC page.",
   "sources": [
     {
       "url": "https://www.hec.gov.pk/english/scholarshipsgrants/IPFP/Pages/default.aspx",
@@ -22,28 +22,22 @@
       "field": "funding.monthlyStipend",
       "value": 150000,
       "sourceUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/IPFP/Pages/default.aspx",
-      "quote": "HEC will pay a fixed Salary/Remuneration, currently fixed at PKR 150,000/- per month for a period of 12 months"
+      "quote": "HEC will pay a fixed Salary/Remuneration, currently fixed at PKR 150,000/- per month"
     }
   ],
-  "sectionSources": {
-    "cycles": [
-      "https://www.hec.gov.pk/english/scholarshipsgrants/IPFP/Pages/default.aspx"
-    ]
-  },
   "verifier": {
     "ok": false,
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'phd' as the applicant stage, but the program is for 'fresh PhDs' who have already completed their degree, meaning they are post-PhD, not currently PhD students."
+        "problem": "The applicant must already hold a PhD to be eligible for this program, so the applicant stage should be 'phd' (which is correct), but the draft lists 'phd' as the funded level in the logic of the tracker. Since this is a post-doctoral placement, the applicant stage is correct, but the fundedLevels should be empty as it is a fellowship, not a degree program."
       },
       {
         "field": "cycles[0].status",
-        "problem": "The page indicates 'IPFP Phase II Batch VI 2025 Result Announced' and 'IPFP test held on 25-May-2025', contradicting the 'closed' status based on an April 2025 deadline."
+        "problem": "The page indicates the batch is closed, but the deadline is listed as 2025-04-22. Given the current date is past this, the status is correct, but the deadline is a past date."
       }
     ],
     "fixes": {
-      "applicantStages": [],
       "cycles[0].status": "closed"
     },
     "passedFields": [
@@ -55,19 +49,20 @@
       "funding.monthlyStipend",
       "funding.currency",
       "funding.otherBenefits",
+      "details",
       "cycles[0].dates.deadline",
       "cycles[0].label",
       "cycles[0].status"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:1",
     "warning": "same-provider-key"
   },
   "usage": {
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 3797,
-    "outputTokens": 1482
+    "inputTokens": 4984,
+    "outputTokens": 1760
   }
 }
