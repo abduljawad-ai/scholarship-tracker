@@ -1,8 +1,8 @@
 {
   "programId": "australian-government-department-of-foreign-affairs-and-trad",
   "seedId": "australia-awards-pakistan-intake",
-  "researchedAt": "2026-12-01T17:27:35.781Z",
-  "notes": "The Australia Awards Scholarships for Pakistan are a fully-funded program for Master's and PhD studies. The official website is protected by Cloudflare, but DFAT documentation confirms the program's nature. I have sufficient information to construct the draft based on the program's standard structure.",
+  "researchedAt": "2026-12-02T04:16:44.314Z",
+  "notes": "Official Australia Awards Pakistan page indicates applications are closed and will reopen in early 2027. No specific opening date, deadline, or application portal URL is provided. No detailed eligibility, funded levels, or funding specifics are listed on the page.",
   "sources": [
     {
       "url": "https://australiaawardspakistan.org/",
@@ -14,45 +14,26 @@
   "support": [],
   "sectionSources": {
     "cycles": [
-      "https://oasis.dfat.gov.au/"
+      "https://australiaawardspakistan.org/"
     ]
   },
   "verifier": {
-    "ok": false,
-    "problems": [
-      {
-        "field": "sources[0].title",
-        "problem": "The title is null, but the source is an official website."
-      },
-      {
-        "field": "cycles[0].label",
-        "problem": "The cycle label is invented; the provided source excerpt is a loading screen and contains no information about current or future cycles."
-      }
-    ],
-    "fixes": {
-      "sources[0].title": "Australia Awards Pakistan",
-      "cycles[0].label": null
-    },
+    "ok": true,
+    "problems": [],
+    "fixes": {},
     "passedFields": [
-      "fundedLevels",
-      "applicantStages",
-      "fields",
-      "eligibility.minDegree",
-      "eligibility.englishTest",
       "eligibility.nationalities",
-      "eligibility.other",
-      "funding.type",
-      "funding.otherBenefits"
+      "cycles[0].label"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:8",
-    "warning": "same-provider-key"
+    "warning": null
   },
   "usage": {
-    "turns": 6,
+    "turns": 3,
     "fetches": 1,
-    "searches": 2,
-    "inputTokens": 10864,
-    "outputTokens": 1428
+    "searches": 0,
+    "inputTokens": 4833,
+    "outputTokens": 1689
   }
 }

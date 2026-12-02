@@ -120,11 +120,11 @@
         "2026-11-28": 9,
         "2026-11-29": 91,
         "2026-12-01": 74,
-        "2026-12-02": 57
+        "2026-12-02": 58
       },
       "tokensByDay": {
         "2026-12-01": 113911,
-        "2026-12-02": 118061
+        "2026-12-02": 120987
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -152,11 +152,11 @@
             "2026-11-28": 2,
             "2026-11-29": 12,
             "2026-12-01": 8,
-            "2026-12-02": 7
+            "2026-12-02": 8
           },
           "tokensByDay": {
             "2026-12-01": 10260,
-            "2026-12-02": 13211
+            "2026-12-02": 16137
           },
           "cooldownUntil": "2026-12-01T18:01:04.926Z",
           "lastError": "lease failed",
@@ -279,11 +279,11 @@
       "callsByDay": {
         "2026-11-29": 1,
         "2026-12-01": 333,
-        "2026-12-02": 110
+        "2026-12-02": 111
       },
       "tokensByDay": {
         "2026-12-01": 551015,
-        "2026-12-02": 205762
+        "2026-12-02": 207285
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -361,11 +361,11 @@
         "gemini:8": {
           "callsByDay": {
             "2026-12-01": 128,
-            "2026-12-02": 39
+            "2026-12-02": 40
           },
           "tokensByDay": {
             "2026-12-01": 215195,
-            "2026-12-02": 71763
+            "2026-12-02": 73286
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -17188,42 +17188,35 @@
     "australian-government-department-of-foreign-affairs-and-trad": {
       "seedId": "australia-awards-pakistan-intake",
       "programId": "australian-government-department-of-foreign-affairs-and-trad",
-      "status": "researching",
-      "verification": "partial",
+      "status": "published",
+      "verification": "passed",
       "passedFields": [
-        "fundedLevels",
-        "applicantStages",
-        "fields",
-        "eligibility.minDegree",
-        "eligibility.englishTest",
         "eligibility.nationalities",
-        "eligibility.other",
-        "funding.type",
-        "funding.otherBenefits"
+        "cycles[0].label"
       ],
       "attempts": 5,
-      "notes": "The Australia Awards Scholarships for Pakistan are a fully-funded program for Master's and PhD studies. The official website is protected by Cloudflare, but DFAT documentation confirms the program's nature. I have sufficient information to construct the draft based on the program's standard structure.",
+      "notes": "Official Australia Awards Pakistan page indicates applications are closed and will reopen in early 2027. No specific opening date, deadline, or application portal URL is provided. No detailed eligibility, funded levels, or funding specifics are listed on the page.",
       "sources": [
         "https://australiaawardspakistan.org/"
       ],
       "sourceHashes": {
-        "https://australiaawardspakistan.org/": "ec19877dc124a3f17a2543dbb11f50aba62ac4f60f356fcdb3700d387f2148e0",
+        "https://australiaawardspakistan.org/": "c5bc98a4ae44ca7706b9a04d92d70e6bf214748fb01fe42649a8f77f683d55b5",
         "https://australiaawardspakistan.org/application-documentation-for-intake-2027/": "1a1ca38f4685b76c60f108c36f2b6681736aae4b1d5fe108b4fa5dfb9ec5b1b0",
         "https://australiaawardspakistan.org/wp-content/uploads/sites/7/2026/01/Country-Profile-Intake-2027.pdf": "a9b2319d0a90a899f8cac78e15cd033df939a69c345cf0a16ee1e1ae733533de"
       },
-      "lastResearchedAt": "2026-12-01T17:27:35.781Z",
-      "turns": 17,
-      "fetches": 5,
+      "lastResearchedAt": "2026-12-02T04:16:44.314Z",
+      "turns": 20,
+      "fetches": 6,
       "searches": 6,
-      "inputTokens": 31908,
-      "outputTokens": 7164,
+      "inputTokens": 36741,
+      "outputTokens": 8853,
       "lastError": null,
       "updatedAt": "2026-12-02T04:16:44.314Z"
     },
     "european-education-and-culture-executive-agency-eacea": {
       "seedId": "erasmus-mundus-catalogue",
       "programId": "european-education-and-culture-executive-agency-eacea",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -17235,7 +17228,7 @@
         "cycles[0].label",
         "applicantStages"
       ],
-      "attempts": 6,
+      "attempts": 7,
       "notes": "The Erasmus Mundus Joint Masters (EMJM) is a fully funded program for international students, including those from Pakistan. It covers tuition, travel, and living costs. Applications are handled by individual consortia, typically between October and January for the following academic year. The official catalogue is the primary source for program selection.",
       "sources": [
         "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en"
@@ -17251,7 +17244,7 @@
       "inputTokens": 35797,
       "outputTokens": 5942,
       "lastError": null,
-      "updatedAt": "2026-12-01T17:27:35.781Z"
+      "updatedAt": "2026-12-02T04:16:44.314Z"
     },
     "swedish-institute-si-government-of-sweden": {
       "seedId": "swedish-institute-scholarships-global-professionals",
