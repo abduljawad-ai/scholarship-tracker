@@ -1,4 +1,5 @@
 # Scholarship Tracker
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/f1783c7e-882d-41b7-8ab1-25849c0d533c" />
 
 Free, independent scholarship guidance for Pakistani students, focused on Sindh.
 Every listing is a step-by-step guide built from official pages and documents, with
