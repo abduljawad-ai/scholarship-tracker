@@ -1,8 +1,8 @@
 {
   "programId": "aga-khan-university-aku-karachi",
   "seedId": "aku-financial-assistance-programme",
-  "researchedAt": "2026-12-01T10:45:11.635Z",
-  "notes": "Aga Khan University (AKU) offers a needs-based financial assistance program for Pakistani students. It is not a traditional scholarship but a mix of grants and interest-free loans. The program is integrated into the admissions process, and no specific deadline is listed on the official page.",
+  "researchedAt": "2026-12-02T21:13:36.405Z",
+  "notes": "The Aga Khan University (AKU) offers need-based financial assistance for admitted students. The assistance is determined after admission and consists of a combination of grants and interest-free loans. The application procedure is linked from the official page.",
   "sources": [
     {
       "url": "https://www.aku.edu/admissions/fees-and-funding/Pages/financial-assistance-pk.aspx",
@@ -12,31 +12,19 @@
     }
   ],
   "support": [],
-  "sectionSources": {
-    "cycles": [
-      "https://www.aku.edu/admissions/fees-and-funding/Pages/financial-assistance-pk.aspx"
-    ]
-  },
   "verifier": {
     "ok": false,
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the source indicates financial assistance is for students who have already secured admission to University programmes (undergraduate, graduate, doctoral). The draft should reflect the entry requirements for these programs rather than repeating the funded levels."
-      },
-      {
-        "field": "funding.otherBenefits",
-        "problem": "The draft lists 'Interest-free student loan', but the source states the loan has an annual administrative charge of 5%."
+        "problem": "The draft lists bachelor, master, and phd as applicant stages, but these are the levels being funded for students already admitted to the university. The applicant stages should reflect that the student must be admitted to the program, not necessarily hold the degree they are applying for."
       }
     ],
     "fixes": {
       "applicantStages": [
-        "intermediate",
-        "bachelor"
-      ],
-      "funding.otherBenefits": [
-        "Grant-in-aid",
-        "Student loan with 5% annual administrative charge"
+        "bachelor",
+        "master",
+        "phd"
       ]
     },
     "passedFields": [
@@ -44,19 +32,20 @@
       "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
+      "funding.otherBenefits",
+      "details",
       "cycles[0].label",
-      "applicantStages",
-      "funding.otherBenefits"
+      "applicantStages"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key"
   },
   "usage": {
-    "turns": 2,
+    "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 3732,
-    "outputTokens": 1322
+    "inputTokens": 7640,
+    "outputTokens": 1735
   }
 }
