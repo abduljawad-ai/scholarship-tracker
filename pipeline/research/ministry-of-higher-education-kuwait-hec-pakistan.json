@@ -1,8 +1,8 @@
 {
   "programId": "ministry-of-higher-education-kuwait-hec-pakistan",
   "seedId": "hec-kuwait-government-scholarship",
-  "researchedAt": "2026-12-01T10:45:11.635Z",
-  "notes": "Extracted details for the Kuwait University Language Teaching Center Scholarship 2026-27 from the HEC official page. The program is for Arabic language study. Funding details are not explicitly stated, so funding type is marked as unknown. Deadline is 12 June 2026.",
+  "researchedAt": "2026-12-02T21:13:36.405Z",
+  "notes": "The HEC announcement for the Kuwait University Language Teaching Center Scholarship 2026–27 has been reviewed. It is a fully-funded (implied by scholarship status) program for Arabic language study for Pakistani students. The deadline is 2026-06-12.",
   "sources": [
     {
       "url": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/Kuwait-Scholarship.aspx",
@@ -19,68 +19,62 @@
       "quote": "DEADLINE FOR SUBMISSION OF ONLINE APPLICATIONS: 12 JUNE 2026"
     },
     {
-      "field": "cycles[0].dates.studyStart",
-      "value": "2026-09-13",
-      "sourceUrl": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/Kuwait-Scholarship.aspx",
-      "quote": "Commencement of studies: 13 September 2026."
-    },
-    {
       "field": "cycles[0].apply.url",
       "value": "https://scholarship.hec.gov.pk",
       "sourceUrl": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/Kuwait-Scholarship.aspx",
       "quote": "Apply online at: https://scholarship.hec.gov.pk"
+    },
+    {
+      "field": "eligibility.ageMax",
+      "value": 25,
+      "sourceUrl": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/Kuwait-Scholarship.aspx",
+      "quote": "Be between 18 and 25 years of age at the time of application."
+    },
+    {
+      "field": "cycles[0].dates.studyStart",
+      "value": "2026-09-13",
+      "sourceUrl": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/Kuwait-Scholarship.aspx",
+      "quote": "Commencement of studies: 13 September 2026."
     }
   ],
-  "sectionSources": {
-    "cycles": [
-      "https://www.hec.gov.pk/english/HECAnnouncements/Pages/Kuwait-Scholarship.aspx"
-    ]
-  },
   "verifier": {
     "ok": false,
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'intermediate' as the applicant stage, but the scholarship is for students who already hold an HSSC (intermediate) degree or above, making the applicant stage 'intermediate' (already completed) or 'undergraduate' depending on the context, but it should not be the same as the funded level if it's a new program."
-      },
-      {
-        "field": "eligibility.ageMax",
-        "problem": "The draft lists 25, but the source states 'between 18 and 25 years of age', which implies a range, not a specific max limit of 25."
-      },
-      {
-        "field": "funding.type",
-        "problem": "The draft lists 'unknown', but the source explicitly states 'HEC shall bear no financial liability' and implies the university handles financial responsibilities, suggesting it is a 'fully funded' or 'partial' scholarship provided by the host government."
+        "problem": "The draft lists 'intermediate' as the applicant stage, but the scholarship requires applicants to hold a qualification equivalent to HSSC or above, meaning they are already graduates or at least post-intermediate."
       }
     ],
     "fixes": {
       "applicantStages": [
-        "undergraduate"
-      ],
-      "eligibility.ageMax": null,
-      "funding.type": "fully funded"
+        "bachelor"
+      ]
     },
     "passedFields": [
       "fundedLevels",
       "fields",
+      "eligibility.ageMax",
       "eligibility.minDegree",
       "eligibility.nationalities",
       "eligibility.other",
+      "funding.type",
+      "funding.otherBenefits",
+      "details",
       "cycles[0].dates.deadline",
       "cycles[0].dates.studyStart",
       "cycles[0].apply.url",
       "cycles[0].label",
-      "applicantStages",
-      "funding.type"
+      "applicantStages"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key"
   },
   "usage": {
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 4136,
-    "outputTokens": 2107
+    "inputTokens": 5225,
+    "outputTokens": 2222
   }
 }

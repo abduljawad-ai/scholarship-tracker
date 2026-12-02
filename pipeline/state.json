@@ -121,12 +121,12 @@
         "2026-11-29": 91,
         "2026-12-01": 74,
         "2026-12-02": 344,
-        "2026-12-03": 42
+        "2026-12-03": 44
       },
       "tokensByDay": {
         "2026-12-01": 113911,
         "2026-12-02": 816989,
-        "2026-12-03": 104913
+        "2026-12-03": 110394
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -246,12 +246,12 @@
             "2026-11-29": 8,
             "2026-12-01": 8,
             "2026-12-02": 45,
-            "2026-12-03": 2
+            "2026-12-03": 3
           },
           "tokensByDay": {
             "2026-12-01": 9154,
             "2026-12-02": 105760,
-            "2026-12-03": 3695
+            "2026-12-03": 6422
           },
           "cooldownUntil": "2026-12-01T18:02:01.890Z",
           "lastError": "lease failed",
@@ -264,12 +264,12 @@
             "2026-11-29": 8,
             "2026-12-01": 6,
             "2026-12-02": 44,
-            "2026-12-03": 2
+            "2026-12-03": 3
           },
           "tokensByDay": {
             "2026-12-01": 8700,
             "2026-12-02": 95175,
-            "2026-12-03": 3262
+            "2026-12-03": 6016
           },
           "cooldownUntil": "2026-12-01T18:02:44.934Z",
           "lastError": "lease failed",
@@ -301,12 +301,12 @@
         "2026-11-29": 1,
         "2026-12-01": 333,
         "2026-12-02": 401,
-        "2026-12-03": 316
+        "2026-12-03": 320
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
-        "2026-12-03": 717045
+        "2026-12-03": 729914
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -356,12 +356,12 @@
             "2026-11-29": 1,
             "2026-12-01": 92,
             "2026-12-02": 122,
-            "2026-12-03": 106
+            "2026-12-03": 110
           },
           "tokensByDay": {
             "2026-12-01": 151993,
             "2026-12-02": 85472,
-            "2026-12-03": 226948
+            "2026-12-03": 239817
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -18031,32 +18031,35 @@
       "passedFields": [
         "fundedLevels",
         "fields",
+        "eligibility.ageMax",
         "eligibility.minDegree",
         "eligibility.nationalities",
         "eligibility.other",
+        "funding.type",
+        "funding.otherBenefits",
+        "details",
         "cycles[0].dates.deadline",
         "cycles[0].dates.studyStart",
         "cycles[0].apply.url",
         "cycles[0].label",
-        "applicantStages",
-        "funding.type"
+        "applicantStages"
       ],
-      "attempts": 5,
-      "notes": "Extracted details for the Kuwait University Language Teaching Center Scholarship 2026-27 from the HEC official page. The program is for Arabic language study. Funding details are not explicitly stated, so funding type is marked as unknown. Deadline is 12 June 2026.",
+      "attempts": 6,
+      "notes": "The HEC announcement for the Kuwait University Language Teaching Center Scholarship 2026–27 has been reviewed. It is a fully-funded (implied by scholarship status) program for Arabic language study for Pakistani students. The deadline is 2026-06-12.",
       "sources": [
         "https://www.hec.gov.pk/english/HECAnnouncements/Pages/Kuwait-Scholarship.aspx"
       ],
       "sourceHashes": {
         "https://www.hec.gov.pk/english/HECAnnouncements/Pages/Kuwait-Scholarship.aspx": "cc01a161ae5cd90899c94141ed41447cec1a3e176c91473e534d24754c04e15f"
       },
-      "lastResearchedAt": "2026-12-01T10:45:11.635Z",
-      "turns": 8,
-      "fetches": 4,
+      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
+      "turns": 10,
+      "fetches": 5,
       "searches": 0,
-      "inputTokens": 15115,
-      "outputTokens": 7854,
+      "inputTokens": 20340,
+      "outputTokens": 10076,
       "lastError": null,
-      "updatedAt": "2026-12-01T10:45:11.635Z"
+      "updatedAt": "2026-12-02T21:13:36.405Z"
     },
     "dalda-foundation-trust": {
       "seedId": "dalda-foundation-scholarships",
