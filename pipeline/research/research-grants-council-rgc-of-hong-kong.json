@@ -1,78 +1,32 @@
 {
   "programId": "research-grants-council-rgc-of-hong-kong",
   "seedId": "hong-kong-phd-fellowship-scheme",
-  "researchedAt": "2026-12-01T17:27:35.781Z",
-  "notes": "HKPFS is a fully-funded PhD fellowship for international students including Pakistan. It provides an annual stipend of HK$344,400 and a conference/research-related travel allowance of HK$14,600 per year. The application process involves an initial application to the RGC and a subsequent application to the chosen universities. The 2025/26 cycle deadline was 1 December 2024. I have sufficient information to draft the entry.",
+  "researchedAt": "2026-12-02T21:13:36.405Z",
+  "notes": "I have reviewed the official Hong Kong PhD Fellowship Scheme page. It is a prestigious, fully-funded program for international students (including Pakistanis) to pursue PhD studies at eight designated universities in Hong Kong. It provides a stipend and travel allowance. The page does not list a specific deadline for the 2027/28 cycle, so I will leave that null.",
   "sources": [
     {
       "url": "https://cerg1.ugc.edu.hk/hkpfs/index.html",
       "title": null,
       "parentUrl": null,
       "class": "edu"
-    },
-    {
-      "url": "https://www.ugc.edu.hk/eng/rgc/funding_opport/hkpfs/call_letter.html",
-      "title": null,
-      "parentUrl": "https://cerg1.ugc.edu.hk/hkpfs/index.html",
-      "class": "edu"
-    },
-    {
-      "url": "http://www.rgc.edu.hk/hkphd",
-      "title": null,
-      "parentUrl": "https://www.ugc.edu.hk/eng/rgc/funding_opport/hkpfs/call_letter.html",
-      "class": "edu"
     }
   ],
   "support": [],
-  "sectionSources": {
-    "cycles": [
-      "https://cerg1.ugc.edu.hk/hkpfs/index.html"
-    ]
-  },
   "verifier": {
     "ok": false,
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'master' and 'bachelor' as applicant stages, but the program is for new PhD students, meaning applicants are typically at the master's or bachelor's level. However, the draft incorrectly implies these are the only stages; the program is open to anyone meeting admission requirements."
+        "problem": "The draft lists 'master' and 'bachelor' as applicant stages, but the source only specifies that candidates must be seeking admission as new full-time PhD students. It does not define the required prior degree level."
       },
       {
-        "field": "funding.monthlyStipend",
-        "problem": "The draft lists 28,700 HKD, but the source states an annual stipend of 344,400 HKD, which is 28,700 HKD per month. While the math is correct, the source specifies an annual figure."
-      },
-      {
-        "field": "funding.otherBenefits",
-        "problem": "The draft lists the travel allowance as 14,600 HKD, but the source states 14,400 HKD."
-      },
-      {
-        "field": "cycles[0].label",
-        "problem": "The draft labels the cycle as 2025-2026, but the source provides information for the 2027-2028 academic year."
-      },
-      {
-        "field": "cycles[0].status",
-        "problem": "The status is marked as closed, but the source provides specific dates for the 2027/28 call."
-      },
-      {
-        "field": "cycles[0].dates.opens",
-        "problem": "The source specifies the application period starts on 1 September 2026."
-      },
-      {
-        "field": "cycles[0].dates.deadline",
-        "problem": "The source specifies the application deadline is 1 December 2026."
+        "field": "tuitionCovered",
+        "problem": "The source does not explicitly state that tuition is covered, only that a stipend and travel allowance are provided."
       }
     ],
     "fixes": {
-      "applicantStages": [
-        "bachelor",
-        "master"
-      ],
-      "funding.otherBenefits": [
-        "Conference and research-related travel allowance of HK$14,400 per year"
-      ],
-      "cycles[0].label": "2027-2028",
-      "cycles[0].status": "open",
-      "cycles[0].dates.opens": "2026-09-01",
-      "cycles[0].dates.deadline": "2026-12-01"
+      "applicantStages": [],
+      "tuitionCovered": null
     },
     "passedFields": [
       "fundedLevels",
@@ -81,22 +35,19 @@
       "eligibility.other",
       "funding.type",
       "funding.currency",
-      "applicantStages",
       "funding.otherBenefits",
-      "cycles[0].label",
-      "cycles[0].status",
-      "cycles[0].dates.opens",
-      "cycles[0].dates.deadline"
+      "details",
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key"
   },
   "usage": {
-    "turns": 4,
-    "fetches": 2,
-    "searches": 1,
-    "inputTokens": 7236,
-    "outputTokens": 1987
+    "turns": 2,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 4563,
+    "outputTokens": 1690
   }
 }
