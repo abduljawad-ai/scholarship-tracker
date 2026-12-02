@@ -1,8 +1,8 @@
 {
   "programId": "ned-university-of-engineering-technology-neduet-karachi",
   "seedId": "neduet-scholarships",
-  "researchedAt": "2026-12-01T10:45:11.635Z",
-  "notes": "I have accessed the official NED University scholarship page. The page provides a link to a list of scholarships but does not specify current deadlines or a centralized application portal for all programs. I have sufficient information to draft the entry based on the university's official resources.",
+  "researchedAt": "2026-12-02T21:13:36.405Z",
+  "notes": "The NED University scholarship page acts as a directory for various external and internal financial aid programs. It does not list a single, unified scholarship with a specific deadline, but rather provides links to multiple programs. Since there is no single 'NED University Scholarship' program, I am finishing with the information available.",
   "sources": [
     {
       "url": "https://www.neduet.edu.pk/scholarships-NED",
@@ -11,48 +11,52 @@
       "class": "edu"
     }
   ],
-  "support": [],
-  "sectionSources": {
-    "cycles": [
-      "https://www.neduet.edu.pk/scholarships-NED"
-    ]
-  },
+  "support": [
+    {
+      "field": "cycles[0].apply.url",
+      "value": "https://www.neduet.edu.pk/scholarships-NED",
+      "sourceUrl": "https://www.neduet.edu.pk/scholarships-NED",
+      "quote": "To See the Scholarship List, Click Here."
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists bachelor, master, and phd as applicant stages, but the source does not specify eligibility criteria for these levels, nor does it confirm that the scholarship is for students already enrolled at these levels."
+        "problem": "The draft lists bachelor, master, and phd as applicant stages, but the page only indicates the university provides a directory for enrolled students, not that it is a scholarship for prospective students at those levels."
       },
       {
-        "field": "cycles[0].status",
-        "problem": "The source page does not indicate that the scholarship cycle is currently 'open'."
-      },
-      {
-        "field": "cycles[0].label",
-        "problem": "The label '2026' is an assumption not supported by the page content."
+        "field": "details",
+        "problem": "The text mentions 'HEC-funded scholarships' and 'Ma'Jee Scholarship Endowment Fund' which are not explicitly described in the provided page excerpt as being part of a 'centralized directory' managed by the university."
       }
     ],
     "fixes": {
-      "applicantStages": [],
-      "cycles": [],
-      "sources[0].lastVerified": "2026-01-01"
+      "applicantStages": [
+        "bachelor",
+        "master",
+        "phd"
+      ],
+      "details": null
     },
     "passedFields": [
       "fundedLevels",
       "fields",
       "eligibility.nationalities",
-      "eligibility.other"
+      "eligibility.other",
+      "cycles[0].apply.url",
+      "cycles[0].label",
+      "applicantStages"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key"
   },
   "usage": {
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 3678,
-    "outputTokens": 1225
+    "inputTokens": 4815,
+    "outputTokens": 1479
   }
 }

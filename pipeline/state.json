@@ -298,12 +298,12 @@
         "2026-11-29": 1,
         "2026-12-01": 333,
         "2026-12-02": 401,
-        "2026-12-03": 269
+        "2026-12-03": 272
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
-        "2026-12-03": 588443
+        "2026-12-03": 596974
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -353,12 +353,12 @@
             "2026-11-29": 1,
             "2026-12-01": 92,
             "2026-12-02": 122,
-            "2026-12-03": 88
+            "2026-12-03": 89
           },
           "tokensByDay": {
             "2026-12-01": 151993,
             "2026-12-02": 85472,
-            "2026-12-03": 180057
+            "2026-12-03": 182294
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -369,12 +369,12 @@
           "callsByDay": {
             "2026-12-01": 113,
             "2026-12-02": 119,
-            "2026-12-03": 96
+            "2026-12-03": 98
           },
           "tokensByDay": {
             "2026-12-01": 183827,
             "2026-12-02": 71697,
-            "2026-12-03": 212812
+            "2026-12-03": 219106
           },
           "cooldownUntil": null,
           "lastError": null,
@@ -16360,7 +16360,7 @@
     "habib-university-karachi": {
       "seedId": "habib-university-scholarships-aid",
       "programId": "habib-university-karachi",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -16369,7 +16369,7 @@
         "cycles[0].label",
         "funding.type"
       ],
-      "attempts": 3,
+      "attempts": 4,
       "notes": "Habib University offers various undergraduate scholarships (YOHSIN, Excellence, Merit, HUTOPS, HUEOPS) for Pakistani students. The scholarships are awarded at the time of admission based on merit and need. No specific deadline is mentioned on the official page.",
       "sources": [
         "https://habib.edu.pk/admissions/student-finance/"
@@ -16384,7 +16384,7 @@
       "inputTokens": 8552,
       "outputTokens": 2520,
       "lastError": null,
-      "updatedAt": "2026-12-01T09:36:19.559Z"
+      "updatedAt": "2026-12-02T21:13:36.405Z"
     },
     "higher-education-commission-hec-pakistan-bisp": {
       "seedId": "hec-ehsaas-undergraduate-scholarships",
@@ -18118,16 +18118,19 @@
     "ned-university-of-engineering-technology-neduet-karachi": {
       "seedId": "neduet-scholarships",
       "programId": "ned-university-of-engineering-technology-neduet-karachi",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
         "fields",
         "eligibility.nationalities",
-        "eligibility.other"
+        "eligibility.other",
+        "cycles[0].apply.url",
+        "cycles[0].label",
+        "applicantStages"
       ],
       "attempts": 7,
-      "notes": "I have accessed the official NED University scholarship page. The page provides a link to a list of scholarships but does not specify current deadlines or a centralized application portal for all programs. I have sufficient information to draft the entry based on the university's official resources.",
+      "notes": "The NED University scholarship page acts as a directory for various external and internal financial aid programs. It does not list a single, unified scholarship with a specific deadline, but rather provides links to multiple programs. Since there is no single 'NED University Scholarship' program, I am finishing with the information available.",
       "sources": [
         "https://www.neduet.edu.pk/scholarships-NED"
       ],
@@ -18135,12 +18138,12 @@
         "https://www.neduet.edu.pk/scholarships-NED": "8aea0ec0451be2863a51532177c069a8c763e0289cf31d0facfc0616166f268e",
         "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/List%20of%20Scholarship.pdf": "1433feba604324c8649d1e6426400a74838cef2aad11ea41169760772be35c31"
       },
-      "lastResearchedAt": "2026-12-01T10:45:11.635Z",
-      "turns": 55,
-      "fetches": 9,
+      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
+      "turns": 57,
+      "fetches": 10,
       "searches": 9,
-      "inputTokens": 123788,
-      "outputTokens": 16895,
+      "inputTokens": 128603,
+      "outputTokens": 18374,
       "lastError": null,
       "updatedAt": "2026-12-02T21:13:36.405Z"
     },
