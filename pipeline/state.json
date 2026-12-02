@@ -301,12 +301,12 @@
         "2026-11-29": 1,
         "2026-12-01": 333,
         "2026-12-02": 401,
-        "2026-12-03": 336
+        "2026-12-03": 339
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
-        "2026-12-03": 775309
+        "2026-12-03": 784190
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -356,12 +356,12 @@
             "2026-11-29": 1,
             "2026-12-01": 92,
             "2026-12-02": 122,
-            "2026-12-03": 111
+            "2026-12-03": 113
           },
           "tokensByDay": {
             "2026-12-01": 151993,
             "2026-12-02": 85472,
-            "2026-12-03": 242564
+            "2026-12-03": 249401
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -389,12 +389,12 @@
           "callsByDay": {
             "2026-12-01": 128,
             "2026-12-02": 160,
-            "2026-12-03": 101
+            "2026-12-03": 102
           },
           "tokensByDay": {
             "2026-12-01": 215195,
             "2026-12-02": 182600,
-            "2026-12-03": 232827
+            "2026-12-03": 234871
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -17114,7 +17114,7 @@
     "fauji-foundation-pakistan": {
       "seedId": "fauji-foundation-educational-stipends",
       "programId": "fauji-foundation-pakistan",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -17122,25 +17122,26 @@
         "eligibility.nationalities",
         "eligibility.other",
         "funding.type",
+        "details",
         "cycles[0].dates.opens",
-        "cycles[0].apply.url",
         "cycles[0].label",
+        "cycles[0].apply.url",
         "cycles[0].dates.deadline"
       ],
       "attempts": 10,
-      "notes": "The Fauji Foundation Educational Stipend Scheme provides financial support to children of ex-servicemen in Pakistan, covering education from Matric to PhD levels. Applications are processed through regional offices, and no specific deadline is listed on the official page.",
+      "notes": "The Fauji Foundation Educational Stipend Scheme is for children of ex-servicemen. It covers education from school to PhD. Applications are now exclusively online via the official portal. The scheme is open for the 2026-27 session with specific application windows for different groups.",
       "sources": [
         "https://www.fauji.org.pk/stipend.php"
       ],
       "sourceHashes": {
         "https://www.fauji.org.pk/stipend.php": "fa0bf611c6510e36647f1147f057c0fe941db74e93835a475ff3d8986787553a"
       },
-      "lastResearchedAt": "2026-12-01T10:45:11.635Z",
-      "turns": 68,
-      "fetches": 4,
+      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
+      "turns": 70,
+      "fetches": 5,
       "searches": 0,
-      "inputTokens": 100250,
-      "outputTokens": 34371,
+      "inputTokens": 105315,
+      "outputTokens": 36204,
       "lastError": null,
       "updatedAt": "2026-12-02T21:13:36.405Z"
     },
@@ -18062,7 +18063,7 @@
     "dalda-foundation-trust": {
       "seedId": "dalda-foundation-scholarships",
       "programId": "dalda-foundation-trust",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fields",
@@ -18070,7 +18071,7 @@
         "cycles[0].apply.url",
         "cycles[0].label"
       ],
-      "attempts": 9,
+      "attempts": 10,
       "notes": "The Dalda Foundation Trust is a non-profit organization in Pakistan that provides educational scholarships. The application process is annual, running from July 15th to October 30th, and involves a screening process to select candidates.",
       "sources": [
         "https://daldafoundation.pk/"
@@ -18086,7 +18087,7 @@
       "inputTokens": 186901,
       "outputTokens": 43441,
       "lastError": null,
-      "updatedAt": "2026-12-02T19:18:54.794Z"
+      "updatedAt": "2026-12-02T21:13:36.405Z"
     },
     "ministry-for-europe-and-foreign-affairs-campus-france": {
       "seedId": "france-excellence-eiffel-scholarship",
