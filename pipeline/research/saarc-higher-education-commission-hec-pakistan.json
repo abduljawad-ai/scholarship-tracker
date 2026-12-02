@@ -1,8 +1,8 @@
 {
   "programId": "saarc-higher-education-commission-hec-pakistan",
   "seedId": "hec-saarc-chair-fellowship-scholarship",
-  "researchedAt": "2026-12-02T19:18:54.794Z",
-  "notes": "The HEC page provides details for the 2026-27 SAARC scholarship at BUP, Bangladesh. It offers an 80% tuition waiver for Pakistani students. The deadline is 31 December 2026, and classes start 31 January 2027. Applicants must apply directly to BUP.",
+  "researchedAt": "2026-12-02T21:13:36.405Z",
+  "notes": "The HEC page provides details for the 2026-27 SAARC scholarship at BUP, Bangladesh. It specifies an 80% tuition waiver for Pakistani students, lists eligible faculties, and provides contact/application instructions. The deadline is 31 December 2026.",
   "sources": [
     {
       "url": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/SAARC-Scholarship.aspx",
@@ -11,56 +11,63 @@
       "class": "gov"
     }
   ],
-  "support": [],
-  "sectionSources": {
-    "cycles": [
-      "https://www.hec.gov.pk/english/HECAnnouncements/Pages/SAARC-Scholarship.aspx"
-    ]
-  },
+  "support": [
+    {
+      "field": "cycles[0].apply.url",
+      "value": "https://internationalstudents.bup.edu.bd/",
+      "sourceUrl": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/SAARC-Scholarship.aspx",
+      "quote": "https://internationalstudents.bup.edu.bd/"
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
+        "field": "applicantStages",
+        "problem": "The draft lists 'bachelor' as an applicant stage for a scholarship that funds bachelor degrees, which is redundant/incorrect for new applicants."
+      },
+      {
         "field": "cycles[0].dates.deadline",
-        "problem": "The deadline is explicitly stated as 31 December 2026 in the source."
+        "problem": "The deadline is missing from the draft but provided in the source."
       },
       {
         "field": "cycles[0].dates.studyStart",
-        "problem": "The study start date is explicitly stated as 31 January 2027 in the source."
+        "problem": "The study start date is missing from the draft but provided in the source."
       },
       {
-        "field": "cycles[0].apply.url",
-        "problem": "The source provides a specific URL for international student admissions."
+        "field": "details",
+        "problem": "The overview states 'Four seats are available for Pakistani students', but the source specifies 'a maximum of two students from each SAARC country including Pakistan' for the tuition waiver."
       }
     ],
     "fixes": {
+      "applicantStages": [
+        "intermediate"
+      ],
       "cycles[0].dates.deadline": "2026-12-31",
-      "cycles[0].dates.studyStart": "2027-01-31",
-      "cycles[0].apply.url": "https://internationalstudents.bup.edu.bd/"
+      "cycles[0].dates.studyStart": "2027-01-31"
     },
     "passedFields": [
       "fundedLevels",
-      "applicantStages",
       "fields",
       "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
-      "funding.currency",
       "funding.otherBenefits",
+      "cycles[0].apply.url",
       "cycles[0].label",
+      "applicantStages",
       "cycles[0].dates.deadline",
-      "cycles[0].dates.studyStart",
-      "cycles[0].apply.url"
+      "cycles[0].dates.studyStart"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:1",
     "warning": "same-provider-key"
   },
   "usage": {
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 3845,
-    "outputTokens": 1575
+    "inputTokens": 5042,
+    "outputTokens": 1958
   }
 }
