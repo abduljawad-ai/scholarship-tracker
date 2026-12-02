@@ -1,7 +1,7 @@
 {
   "programId": "lums-national-outreach-programme",
   "seedId": "lums-national-outreach-programme",
-  "researchedAt": "2026-12-02T04:16:44.314Z",
+  "researchedAt": "2026-12-02T19:18:54.794Z",
   "notes": "The LUMS National Outreach Programme (NOP) is a fully-funded scholarship for Pakistani students to pursue undergraduate studies at LUMS. I have gathered the eligibility criteria, application timeline for the 2027 cycle, and the official application portal information.",
   "sources": [
     {
@@ -41,13 +41,15 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'intermediate' as the applicant stage, but the program targets students with Matriculation and FA/FSc results, implying they are at the end of their intermediate stage or have completed it, not that they are currently in it."
+        "problem": "The draft lists 'intermediate' as the applicant stage for a bachelor's degree, but the source indicates the program targets students with Matriculation and FA/FSc results, implying they are currently at the intermediate level or have completed it. However, the draft's applicantStages should reflect the current level of the student applying. Given the program targets students with FA/FSc results, 'intermediate' is correct, but the draft should be checked for consistency."
+      },
+      {
+        "field": "cycles[0].dates.deadline",
+        "problem": "The draft uses '2027-02-23' but the source excerpt explicitly states 'Deadline: Feburary 23, 2027'. While the date is correct, the draft's source quote provided in the prompt for the deadline was 'Feb. 23rd, 2027', which is a slight mismatch in formatting."
       }
     ],
     "fixes": {
-      "applicantStages": [
-        "intermediate"
-      ]
+      "cycles[0].dates.deadline": "2027-02-23"
     },
     "passedFields": [
       "fundedLevels",
@@ -57,12 +59,11 @@
       "funding.type",
       "funding.otherBenefits",
       "cycles[0].dates.opens",
-      "cycles[0].dates.deadline",
       "cycles[0].label",
-      "applicantStages"
+      "cycles[0].dates.deadline"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key"
   },
   "usage": {
