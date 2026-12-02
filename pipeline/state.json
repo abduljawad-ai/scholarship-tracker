@@ -121,12 +121,12 @@
         "2026-11-29": 91,
         "2026-12-01": 74,
         "2026-12-02": 344,
-        "2026-12-03": 19
+        "2026-12-03": 36
       },
       "tokensByDay": {
         "2026-12-01": 113911,
         "2026-12-02": 816989,
-        "2026-12-03": 35707
+        "2026-12-03": 88790
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -137,19 +137,19 @@
             "2026-11-29": 17,
             "2026-12-01": 6,
             "2026-12-02": 44,
-            "2026-12-03": 3
+            "2026-12-03": 20
           },
           "tokensByDay": {
             "2026-12-01": 8376,
             "2026-12-02": 102216,
-            "2026-12-03": 5938
+            "2026-12-03": 59021
           },
-          "cooldownUntil": "2026-12-01T18:07:54.640Z",
-          "lastError": "lease failed",
+          "cooldownUntil": null,
+          "lastError": null,
           "fingerprint": "a81dd4922871c964",
           "orgId": "org_01kzrxd3g7ek1a1x7g0gzc3f2n",
           "disabledAt": null,
-          "lastFailureKind": "quota"
+          "lastFailureKind": null
         },
         "groq:2": {
           "callsByDay": {
@@ -298,12 +298,12 @@
         "2026-11-29": 1,
         "2026-12-01": 333,
         "2026-12-02": 401,
-        "2026-12-03": 229
+        "2026-12-03": 235
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
-        "2026-12-03": 465170
+        "2026-12-03": 482020
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -353,12 +353,12 @@
             "2026-11-29": 1,
             "2026-12-01": 92,
             "2026-12-02": 122,
-            "2026-12-03": 79
+            "2026-12-03": 81
           },
           "tokensByDay": {
             "2026-12-01": 151993,
             "2026-12-02": 85472,
-            "2026-12-03": 156663
+            "2026-12-03": 161868
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -369,29 +369,29 @@
           "callsByDay": {
             "2026-12-01": 113,
             "2026-12-02": 119,
-            "2026-12-03": 80
+            "2026-12-03": 83
           },
           "tokensByDay": {
             "2026-12-01": 183827,
             "2026-12-02": 71697,
-            "2026-12-03": 166647
+            "2026-12-03": 173487
           },
-          "cooldownUntil": "2026-12-02T07:59:18.847Z",
-          "lastError": "lease failed",
+          "cooldownUntil": null,
+          "lastError": null,
           "fingerprint": "63c436fd852eb9ba",
           "disabledAt": null,
-          "lastFailureKind": "network"
+          "lastFailureKind": null
         },
         "gemini:8": {
           "callsByDay": {
             "2026-12-01": 128,
             "2026-12-02": 160,
-            "2026-12-03": 70
+            "2026-12-03": 71
           },
           "tokensByDay": {
             "2026-12-01": 215195,
             "2026-12-02": 182600,
-            "2026-12-03": 141860
+            "2026-12-03": 146665
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -16092,16 +16092,15 @@
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
-        "applicantStages",
-        "fields",
         "eligibility.minDegree",
         "eligibility.nationalities",
+        "eligibility.other",
         "funding.type",
-        "funding.currency",
+        "details",
         "cycles[0].label"
       ],
-      "attempts": 3,
-      "notes": "The Chevening Scholarship for Pakistan is currently closed for the 2027-2028 cycle. The official page confirms the program is funded by the FCDO and provides full funding for one-year master's degrees. No specific upcoming deadline is currently listed.",
+      "attempts": 5,
+      "notes": "Chevening Scholarships for Pakistan are fully-funded master's scholarships for Pakistani citizens. Applicants must have an undergraduate degree and at least two years of work experience. The program is currently closed for the 2027-2028 cycle.",
       "sources": [
         "https://www.chevening.org/scholarship/pakistan/"
       ],
@@ -16109,20 +16108,20 @@
         "https://www.chevening.org/scholarship/pakistan/": "1d24d2c14bed0eaba8011e76f43134f6e192d51e063b3190593da6ab6fd5a9db",
         "https://www.chevening.org/apply/": "81a5cde057e9e5d5ca24408996090b5f83b6e71aac2998a054b819efed7a405a"
       },
-      "lastResearchedAt": "2026-12-01T09:36:19.559Z",
-      "turns": 8,
-      "fetches": 4,
-      "searches": 1,
-      "inputTokens": 17496,
-      "outputTokens": 3712,
+      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
+      "turns": 15,
+      "fetches": 6,
+      "searches": 4,
+      "inputTokens": 37384,
+      "outputTokens": 7489,
       "lastError": null,
-      "updatedAt": "2026-12-01T09:36:19.559Z"
+      "updatedAt": "2026-12-02T21:13:36.405Z"
     },
     "fulbright-pakistan": {
       "seedId": "fulbright",
       "programId": "fulbright-pakistan",
-      "status": "published",
-      "verification": "partial",
+      "status": "researching",
+      "verification": "failed",
       "passedFields": [
         "fundedLevels",
         "fields",
@@ -16136,8 +16135,8 @@
         "cycles[0].label",
         "applicantStages"
       ],
-      "attempts": 5,
-      "notes": "Read the official Fulbright Pakistan page. Confirmed it is a fully-funded program for Master's and PhD degrees. The deadline for the current cycle is April 1, 2026. The application is online, though the specific portal URL is not explicitly linked as a standalone string, it is managed by USEFP.",
+      "attempts": 7,
+      "notes": "Fetched official USEFP Fulbright Degree page. Extracted scholarship details: master and PhD fully‑funded awards covering tuition, textbooks, airfare, living stipend and health insurance. Eligible Pakistani citizens with appropriate prior degrees; all academic disciplines except clinical medicine. GRE required, TOEFL required. Application deadline April 1, 2026. Current status closed.",
       "sources": [
         "https://www.usefp.org/scholarships/fulbright-degree.cfm"
       ],
@@ -16147,19 +16146,19 @@
         "https://newsletter.usefp.org/2026/01/2027-fulbright-program-announced/": "f4f090474e979f01d0c30dd4819dd7e631eeea5051635ec772058ae38448be06"
       },
       "lastResearchedAt": "2026-12-01T09:36:19.559Z",
-      "turns": 19,
-      "fetches": 12,
+      "turns": 22,
+      "fetches": 14,
       "searches": 2,
-      "inputTokens": 38666,
-      "outputTokens": 10333,
+      "inputTokens": 46095,
+      "outputTokens": 12040,
       "lastError": null,
-      "updatedAt": "2026-12-01T09:36:19.559Z"
+      "updatedAt": "2026-12-02T21:13:36.405Z"
     },
     "daad-epos": {
       "seedId": "daad",
       "programId": "daad-epos",
-      "status": "paused",
-      "verification": "partial",
+      "status": "failed",
+      "verification": "failed",
       "passedFields": [
         "fundedLevels",
         "fields",
@@ -16174,8 +16173,8 @@
         "cycles[0].label",
         "applicantStages"
       ],
-      "attempts": 8,
-      "notes": "The DAAD EPOS program provides scholarships for postgraduate studies (Master's and PhD) in Germany for candidates from developing countries, including Pakistan. The program covers a monthly stipend, insurance, and travel allowance, with deadlines varying by specific course.",
+      "attempts": 9,
+      "notes": "The DAAD EPOS Development-Related Postgraduate Courses scholarship supports graduates from development and newly industrialised countries with at least two years of professional experience to pursue postgraduate studies (Master's or, exceptionally, PhD) in Germany. It funds individual postgraduate courses, but the exact funding components (stipend, tuition, travel, insurance) are not detailed on the page. Applicants must be foreign graduates with the required experience, and deadlines vary by chosen programme; no specific deadline is listed.",
       "sources": [
         "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=50076777"
       ],
@@ -16184,19 +16183,19 @@
         "https://static.daad.de/media/daad_de/pdfs_nicht_barrierefrei/in-deutschland-studieren-forschen-lehren/daad_epos_deadlines.pdf": "0ff23c1fef3b06f55b56c6915467aa1f4acf43a4d76607b29e3c0aeb75bd9d0b"
       },
       "lastResearchedAt": "2026-12-02T04:16:44.314Z",
-      "turns": 57,
-      "fetches": 8,
+      "turns": 61,
+      "fetches": 10,
       "searches": 1,
-      "inputTokens": 96442,
-      "outputTokens": 31510,
-      "lastError": "budget",
-      "updatedAt": "2026-12-02T19:18:54.794Z"
+      "inputTokens": 106319,
+      "outputTokens": 33683,
+      "lastError": "no passed fields",
+      "updatedAt": "2026-12-02T20:57:21.492Z"
     },
     "erasmus-mundus-joint-masters": {
       "seedId": "erasmus",
       "programId": "erasmus-mundus-joint-masters",
-      "status": "published",
-      "verification": "partial",
+      "status": "failed",
+      "verification": "failed",
       "passedFields": [
         "fundedLevels",
         "applicantStages",
@@ -16208,8 +16207,8 @@
         "funding.otherBenefits",
         "cycles[0].label"
       ],
-      "attempts": 2,
-      "notes": "The Erasmus Mundus Joint Masters is open to students worldwide, including Pakistan. Applicants must hold or be in the final year of a bachelor's degree. Applications are submitted directly to the specific master's programme websites, typically between October and January. No single application portal exists.",
+      "attempts": 3,
+      "notes": "Erasmus Mundus Joint Masters scholarships are fully funded, open to students worldwide, require a bachelor’s degree (or be in the final year), and applications are usually submitted between October and January. No specific deadline or application portal URL is provided; students apply directly to the consortium institution. The programme is a joint master level scholarship funded by the EU (European Commission).",
       "sources": [
         "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters"
       ],
@@ -16217,18 +16216,18 @@
         "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters": "1cc7dbe4a59c751cbf0e8d11772e22329e5948940ad4275412bb56d74d1407c3"
       },
       "lastResearchedAt": "2026-12-01T09:36:19.559Z",
-      "turns": 4,
-      "fetches": 2,
-      "searches": 0,
-      "inputTokens": 7959,
-      "outputTokens": 2347,
-      "lastError": null,
-      "updatedAt": "2026-12-01T09:36:19.559Z"
+      "turns": 7,
+      "fetches": 3,
+      "searches": 1,
+      "inputTokens": 16450,
+      "outputTokens": 4398,
+      "lastError": "no passed fields",
+      "updatedAt": "2026-12-02T20:57:21.492Z"
     },
     "hec-need-based": {
       "seedId": "hec",
       "programId": "hec-need-based",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "eligibility.nationalities",
@@ -16236,7 +16235,7 @@
         "funding.otherBenefits",
         "cycles[0].label"
       ],
-      "attempts": 2,
+      "attempts": 3,
       "notes": "HEC Need-Based Scholarship is for students already enrolled in participating Pakistani universities. Applications are handled internally by university Financial Aid Offices (ISAC). No centralized deadline exists as it is institution-specific. I have sufficient information to conclude the research.",
       "sources": [
         "https://www.hec.gov.pk/english/scholarshipsgrants/NBS/Pages/default.aspx",
@@ -16255,19 +16254,19 @@
       "inputTokens": 15809,
       "outputTokens": 3565,
       "lastError": null,
-      "updatedAt": "2026-12-01T09:36:19.559Z"
+      "updatedAt": "2026-12-02T20:57:21.492Z"
     },
     "sindh-endowment-fund": {
       "seedId": "sindh-endowment",
       "programId": "sindh-endowment-fund",
-      "status": "published",
+      "status": "researching",
       "verification": "passed",
       "passedFields": [
         "eligibility.nationalities",
         "cycles[0].dates.deadline",
         "cycles[0].label"
       ],
-      "attempts": 3,
+      "attempts": 4,
       "notes": "I have confirmed the Sindh Endowment Fund Scholarship (SEEF) details from the official government portal. The deadline for the 2026 cycle is August 31, 2026. I have sufficient information to complete the draft.",
       "sources": [
         "https://seef.sindh.gov.pk/news/apply-online-seef-scholarship-program-2026"
@@ -16283,7 +16282,7 @@
       "inputTokens": 41887,
       "outputTokens": 10446,
       "lastError": null,
-      "updatedAt": "2026-12-01T10:31:41.547Z"
+      "updatedAt": "2026-12-02T20:57:21.492Z"
     },
     "sindh-matric-scholarship": {
       "seedId": "sindh-matric",
