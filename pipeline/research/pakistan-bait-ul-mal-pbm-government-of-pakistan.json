@@ -1,8 +1,8 @@
 {
   "programId": "pakistan-bait-ul-mal-pbm-government-of-pakistan",
   "seedId": "pbm-individual-financial-assistance-education",
-  "researchedAt": "2026-12-01T09:36:19.559Z",
-  "notes": "Pakistan Bait-ul-Mal (PBM) provides Individual Financial Assistance (IFA) for education to deserving students in public-sector institutions. It is an ongoing welfare program with no fixed annual deadline. Eligibility requires being a regular student in a government institute, having a monthly income below Rs. 74,000, and not being a government servant or beneficiary of other government aid. The program covers university fees and boarding charges.",
+  "researchedAt": "2026-12-02T21:13:36.405Z",
+  "notes": "The Individual Financial Assistance (Education) program by Pakistan Bait-ul-Mal is a continuous welfare initiative for needy students in public-sector institutions. It is not a traditional scholarship with a fixed deadline or online portal; applications are processed on a case-by-case basis through PBM offices. I have sufficient information to conclude the draft.",
   "sources": [
     {
       "url": "https://pbm.gov.pk/projects.html",
@@ -19,50 +19,46 @@
       "quote": "Monthly income below Rs. 74,000/-"
     },
     {
-      "field": "funding.tuitionCovered",
-      "value": "true",
+      "field": "guide.documents",
+      "value": "Bonafide certificate (PBM format) signed by Head of Institution",
       "sourceUrl": "https://pbm.gov.pk/projects.html",
-      "quote": "PBM pays university fees (including boarding charges) directly to the institution"
+      "quote": "Bonafide certificate (PBM format) signed by Head of Institution"
     }
   ],
-  "sectionSources": {
-    "cycles": [
-      "https://pbm.gov.pk/projects.html"
-    ]
-  },
   "verifier": {
     "ok": false,
     "problems": [
       {
+        "field": "fundedLevels",
+        "problem": "The source does not specify the exact grade levels (1-8) or degree levels (matric, intermediate, bachelor, master, phd) supported, only that it supports students in public-sector educational and technical institutions."
+      },
+      {
         "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the source indicates the program supports students already enrolled in public-sector institutions. If the program is for current students, the stages should reflect the current enrollment status, but the draft's inclusion of 'bachelor' and 'master' as applicant stages is redundant or potentially misaligned with the 'regular student' requirement."
+        "problem": "The source does not specify the exact grade levels (1-8) or degree levels (matric, intermediate, bachelor, master, phd) supported, only that it supports students in public-sector educational and technical institutions."
       }
     ],
     "fixes": {
-      "applicantStages": [
-        "bachelor",
-        "master"
-      ]
+      "fundedLevels": [],
+      "applicantStages": []
     },
     "passedFields": [
-      "fundedLevels",
       "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
-      "funding.currency",
       "funding.otherBenefits",
-      "cycles[0].label",
-      "applicantStages"
+      "guide.documents",
+      "details",
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:1",
     "warning": "same-provider-key"
   },
   "usage": {
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 4628,
-    "outputTokens": 1499
+    "inputTokens": 5852,
+    "outputTokens": 1904
   }
 }

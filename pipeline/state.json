@@ -301,12 +301,12 @@
         "2026-11-29": 1,
         "2026-12-01": 333,
         "2026-12-02": 401,
-        "2026-12-03": 330
+        "2026-12-03": 333
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
-        "2026-12-03": 757997
+        "2026-12-03": 768447
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -372,12 +372,12 @@
           "callsByDay": {
             "2026-12-01": 113,
             "2026-12-02": 119,
-            "2026-12-03": 120
+            "2026-12-03": 123
           },
           "tokensByDay": {
             "2026-12-01": 183827,
             "2026-12-02": 71697,
-            "2026-12-03": 286809
+            "2026-12-03": 297259
           },
           "cooldownUntil": null,
           "lastError": null,
@@ -16629,34 +16629,33 @@
     "pakistan-bait-ul-mal-pbm-government-of-pakistan": {
       "seedId": "pbm-individual-financial-assistance-education",
       "programId": "pakistan-bait-ul-mal-pbm-government-of-pakistan",
-      "status": "paused",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
-        "fundedLevels",
         "eligibility.nationalities",
         "eligibility.other",
         "funding.type",
-        "funding.currency",
         "funding.otherBenefits",
-        "cycles[0].label",
-        "applicantStages"
+        "guide.documents",
+        "details",
+        "cycles[0].label"
       ],
-      "attempts": 5,
-      "notes": "The Individual Financial Assistance (IFA) program by Pakistan Bait-ul-Mal is an ongoing welfare initiative for needy students. The official page confirms it covers education expenses but does not provide a specific online application portal or fixed annual deadline, as it is a continuous, case-by-case welfare program.",
+      "attempts": 6,
+      "notes": "The Individual Financial Assistance (Education) program by Pakistan Bait-ul-Mal is a continuous welfare initiative for needy students in public-sector institutions. It is not a traditional scholarship with a fixed deadline or online portal; applications are processed on a case-by-case basis through PBM offices. I have sufficient information to conclude the draft.",
       "sources": [
         "https://pbm.gov.pk/projects.html"
       ],
       "sourceHashes": {
         "https://pbm.gov.pk/projects.html": "6f5b31f8e776d100be735d02a8dd50a2f30a58dbda2434afdd5ff027f1fc736e"
       },
-      "lastResearchedAt": "2026-12-01T09:36:19.559Z",
-      "turns": 50,
-      "fetches": 2,
+      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
+      "turns": 52,
+      "fetches": 3,
       "searches": 3,
-      "inputTokens": 85367,
-      "outputTokens": 14623,
-      "lastError": "budget",
-      "updatedAt": "2026-12-02T19:18:54.794Z"
+      "inputTokens": 91219,
+      "outputTokens": 16527,
+      "lastError": null,
+      "updatedAt": "2026-12-02T21:13:36.405Z"
     },
     "professional-education-foundation-pef-pakistan": {
       "seedId": "pef-financial-assistance",
