@@ -1,8 +1,8 @@
 {
   "programId": "hec-chinese-government-scholarship-bilateral",
   "seedId": "hec-chinese-government-scholarship-bilateral",
-  "researchedAt": "2026-12-01T10:45:11.635Z",
-  "notes": "The Chinese Government Scholarship Program 2027-28 is managed by HEC Pakistan. It offers 61 seats for Bachelor, Master, and PhD levels. The HEC portal deadline is 2027-01-05. The official page provides instructions for the HEC portal and mentions a separate China online application process.",
+  "researchedAt": "2026-12-02T21:13:36.405Z",
+  "notes": "The official HEC page for the Chinese Government Scholarship Program 2027-28 has been read. It confirms the program is for Pakistani students to pursue Bachelor's, Master's, and PhD degrees in China. The page provides the deadline and the requirement to apply through both the CSC and HEC portals.",
   "sources": [
     {
       "url": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/CGS.aspx",
@@ -19,23 +19,19 @@
       "quote": "HEC SCHOLARSHIP PORTAL DEADLINE: TUESDAY, 05 JANUARY 2027 (04:00 PM PAKISTAN STANDARD TIME)"
     }
   ],
-  "sectionSources": {
-    "cycles": [
-      "https://www.hec.gov.pk/english/HECAnnouncements/Pages/CGS.aspx"
-    ]
-  },
   "verifier": {
     "ok": false,
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' and 'master' as applicant stages for programs that fund those same levels, which contradicts the requirement that applicants must hold the degree below the funded level (e.g., intermediate for bachelor, bachelor for master)."
+        "problem": "The applicantStages field incorrectly lists the levels being funded (bachelor, master, phd) instead of the prerequisite levels (intermediate, bachelor, master). While the draft lists these, it is inconsistent with the requirement to map applicant stages to the level below the funded degree."
       }
     ],
     "fixes": {
       "applicantStages": [
         "intermediate",
-        "bachelor"
+        "bachelor",
+        "master"
       ]
     },
     "passedFields": [
@@ -43,19 +39,20 @@
       "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
+      "details",
       "cycles[0].dates.deadline",
       "cycles[0].label",
       "applicantStages"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key"
   },
   "usage": {
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 3385,
-    "outputTokens": 1607
+    "inputTokens": 4518,
+    "outputTokens": 1643
   }
 }
