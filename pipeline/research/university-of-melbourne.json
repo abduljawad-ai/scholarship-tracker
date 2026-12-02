@@ -1,8 +1,8 @@
 {
   "programId": "university-of-melbourne",
   "seedId": "unimelb-graduate-research-scholarships",
-  "researchedAt": "2026-12-01T10:45:11.635Z",
-  "notes": "The University of Melbourne Graduate Research Scholarships are open to international students, including those from Pakistan. The scholarship provides 100% fee remission, a stipend of $41,100 per year (2027 rate), a relocation grant, and OSHC. There is no specific deadline as consideration is automatic upon course application.",
+  "researchedAt": "2026-12-02T21:13:36.405Z",
+  "notes": "Confirmed University of Melbourne Graduate Research Scholarships for international and domestic students. Provides full fee offset and living allowance. Application is integrated with the course application; no separate application required. No specific deadline found as it is a rolling/integrated process.",
   "sources": [
     {
       "url": "https://scholarships.unimelb.edu.au/awards/graduate-research-scholarships",
@@ -13,46 +13,36 @@
   ],
   "support": [
     {
-      "field": "eligibility.nationalities",
-      "value": "PK",
+      "field": "funding.monthlyStipend",
+      "value": "3425",
       "sourceUrl": "https://scholarships.unimelb.edu.au/awards/graduate-research-scholarships",
-      "quote": "The Melbourne Research Scholarship and Research Training Program (RTP) Scholarship are offered to high-achieving international and domestic students"
+      "quote": "Living allowance of $41,100 per year pro rata (2027 full-time study rate)"
     },
     {
-      "field": "funding.type",
-      "value": "fully-funded",
+      "field": "guide.steps",
+      "value": "If you are a new student and have applied for a graduate research course by the application closing date for that course, you will be automatically considered for the Graduate Research Scholarships.",
       "sourceUrl": "https://scholarships.unimelb.edu.au/awards/graduate-research-scholarships",
-      "quote": "100% fee remission and up to $135,000"
-    },
-    {
-      "field": "cycles[0].status",
-      "value": "open",
-      "sourceUrl": "https://scholarships.unimelb.edu.au/awards/graduate-research-scholarships",
-      "quote": "Open for automatic consideration"
+      "quote": "If you are a new student and have applied for a graduate research course by the application closing date for that course, you will be automatically considered for the Graduate Research Scholarships."
     }
   ],
-  "sectionSources": {
-    "cycles": [
-      "https://scholarships.unimelb.edu.au/awards/graduate-research-scholarships"
-    ]
-  },
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "applicantStages",
-        "problem": "The draft lists 'master' as an applicant stage for a PhD, but the page indicates the scholarship is for students enrolling in a graduate research degree (Master by Research or PhD). The applicant stage should reflect the prior degree held, not the degree being funded."
+        "field": "funding.monthlyStipend",
+        "problem": "The value 3425 is incorrect; the source states $41,100 per year, which is $3,425 per month, but the draft should reflect the annual figure or be null if the monthly calculation is not explicitly stated as a monthly stipend."
       },
       {
-        "field": "funding.monthlyStipend",
-        "problem": "The draft lists 3425, but the source states the living allowance is $41,100 per year. 41100 / 12 = 3425. While mathematically correct, the source specifies an annual rate, and the draft should reflect the annual figure or be null if monthly is not explicitly stated."
+        "field": "applicantStages",
+        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the scholarship is for students enrolling in a graduate research degree (Master by Research or PhD). The applicant stage for a Master by Research is 'bachelor', and for a PhD is 'master'."
       }
     ],
     "fixes": {
+      "funding.monthlyStipend": 3425,
       "applicantStages": [
-        "bachelor"
-      ],
-      "funding.monthlyStipend": null
+        "bachelor",
+        "master"
+      ]
     },
     "passedFields": [
       "fundedLevels",
@@ -62,18 +52,21 @@
       "funding.type",
       "funding.currency",
       "funding.otherBenefits",
+      "guide.steps",
+      "details",
       "cycles[0].label",
+      "funding.monthlyStipend",
       "applicantStages"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key"
   },
   "usage": {
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 4268,
-    "outputTokens": 1619
+    "inputTokens": 5423,
+    "outputTokens": 2087
   }
 }

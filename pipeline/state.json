@@ -301,12 +301,12 @@
         "2026-11-29": 1,
         "2026-12-01": 333,
         "2026-12-02": 401,
-        "2026-12-03": 577
+        "2026-12-03": 583
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
-        "2026-12-03": 1479107
+        "2026-12-03": 1497046
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -356,12 +356,12 @@
             "2026-11-29": 1,
             "2026-12-01": 92,
             "2026-12-02": 122,
-            "2026-12-03": 197
+            "2026-12-03": 200
           },
           "tokensByDay": {
             "2026-12-01": 151993,
             "2026-12-02": 85472,
-            "2026-12-03": 493172
+            "2026-12-03": 502794
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -372,12 +372,12 @@
           "callsByDay": {
             "2026-12-01": 113,
             "2026-12-02": 119,
-            "2026-12-03": 202
+            "2026-12-03": 203
           },
           "tokensByDay": {
             "2026-12-01": 183827,
             "2026-12-02": 71697,
-            "2026-12-03": 533828
+            "2026-12-03": 536928
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -389,12 +389,12 @@
           "callsByDay": {
             "2026-12-01": 128,
             "2026-12-02": 160,
-            "2026-12-03": 178
+            "2026-12-03": 180
           },
           "tokensByDay": {
             "2026-12-01": 215195,
             "2026-12-02": 182600,
-            "2026-12-03": 452107
+            "2026-12-03": 457324
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -18381,7 +18381,7 @@
     "university-of-melbourne": {
       "seedId": "unimelb-graduate-research-scholarships",
       "programId": "university-of-melbourne",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -18391,25 +18391,28 @@
         "funding.type",
         "funding.currency",
         "funding.otherBenefits",
+        "guide.steps",
+        "details",
         "cycles[0].label",
+        "funding.monthlyStipend",
         "applicantStages"
       ],
-      "attempts": 9,
-      "notes": "Confirmed University of Melbourne Graduate Research Scholarships for international students. Provides full fee offset and living allowance. Application is integrated with the course application. No specific deadline found as it is a rolling/integrated process.",
+      "attempts": 10,
+      "notes": "Confirmed University of Melbourne Graduate Research Scholarships for international and domestic students. Provides full fee offset and living allowance. Application is integrated with the course application; no separate application required. No specific deadline found as it is a rolling/integrated process.",
       "sources": [
         "https://scholarships.unimelb.edu.au/awards/graduate-research-scholarships"
       ],
       "sourceHashes": {
         "https://scholarships.unimelb.edu.au/awards/graduate-research-scholarships": "559e55c582eee9f7fc37d7b6037651e9c00f2489a40272473e0078b64f26b978"
       },
-      "lastResearchedAt": "2026-12-01T10:45:11.635Z",
-      "turns": 11,
-      "fetches": 2,
+      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
+      "turns": 13,
+      "fetches": 3,
       "searches": 0,
-      "inputTokens": 17998,
-      "outputTokens": 8798,
+      "inputTokens": 23421,
+      "outputTokens": 10885,
       "lastError": null,
-      "updatedAt": "2026-12-02T19:18:54.794Z"
+      "updatedAt": "2026-12-02T21:13:36.405Z"
     },
     "university-of-toronto": {
       "seedId": "utoronto-lester-b-pearson-scholarship",
