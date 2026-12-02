@@ -1,8 +1,8 @@
 {
   "programId": "sindh-endowment-fund",
   "seedId": "sindh-endowment",
-  "researchedAt": "2026-12-01T10:31:41.547Z",
-  "notes": "I have confirmed the Sindh Endowment Fund Scholarship (SEEF) details from the official government portal. The deadline for the 2026 cycle is August 31, 2026. I have sufficient information to complete the draft.",
+  "researchedAt": "2026-12-02T21:13:36.405Z",
+  "notes": "I have confirmed the Sindh Endowment Fund Scholarship (SEEF) details from the official government portal. The deadline for the 2026 cycle is August 31, 2026.",
   "sources": [
     {
       "url": "https://seef.sindh.gov.pk/news/apply-online-seef-scholarship-program-2026",
@@ -19,29 +19,37 @@
       "quote": "The last date to apply for the Sindh Education Endowment Fund Scholarship is 31st August 2026."
     }
   ],
-  "sectionSources": {
-    "cycles": [
-      "https://seef.sindh.gov.pk/news/apply-online-seef-scholarship-program-2026"
-    ]
-  },
   "verifier": {
-    "ok": true,
-    "problems": [],
-    "fixes": {},
+    "ok": false,
+    "problems": [
+      {
+        "field": "applicantStages",
+        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the source does not specify the eligibility criteria for the applicant's current academic stage."
+      },
+      {
+        "field": "details",
+        "problem": "The details block claims the fund provides financial assistance to students in Sindh to pursue higher education, but the provided source text only contains the application deadline and contact information, not the program's purpose or scope."
+      }
+    ],
+    "fixes": {
+      "applicantStages": null
+    },
     "passedFields": [
+      "fundedLevels",
       "eligibility.nationalities",
+      "eligibility.other",
       "cycles[0].dates.deadline",
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key"
   },
   "usage": {
-    "turns": 6,
+    "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 12786,
-    "outputTokens": 3389
+    "inputTokens": 4828,
+    "outputTokens": 1621
   }
 }

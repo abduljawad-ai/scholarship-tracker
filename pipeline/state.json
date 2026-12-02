@@ -298,12 +298,12 @@
         "2026-11-29": 1,
         "2026-12-01": 333,
         "2026-12-02": 401,
-        "2026-12-03": 263
+        "2026-12-03": 267
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
-        "2026-12-03": 570625
+        "2026-12-03": 582055
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -353,12 +353,12 @@
             "2026-11-29": 1,
             "2026-12-01": 92,
             "2026-12-02": 122,
-            "2026-12-03": 85
+            "2026-12-03": 87
           },
           "tokensByDay": {
             "2026-12-01": 151993,
             "2026-12-02": 85472,
-            "2026-12-03": 172525
+            "2026-12-03": 177643
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -369,12 +369,12 @@
           "callsByDay": {
             "2026-12-01": 113,
             "2026-12-02": 119,
-            "2026-12-03": 95
+            "2026-12-03": 96
           },
           "tokensByDay": {
             "2026-12-01": 183827,
             "2026-12-02": 71697,
-            "2026-12-03": 209343
+            "2026-12-03": 212812
           },
           "cooldownUntil": null,
           "lastError": null,
@@ -386,12 +386,12 @@
           "callsByDay": {
             "2026-12-01": 128,
             "2026-12-02": 160,
-            "2026-12-03": 83
+            "2026-12-03": 84
           },
           "tokensByDay": {
             "2026-12-01": 215195,
             "2026-12-02": 182600,
-            "2026-12-03": 188757
+            "2026-12-03": 191600
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -16259,15 +16259,17 @@
     "sindh-endowment-fund": {
       "seedId": "sindh-endowment",
       "programId": "sindh-endowment-fund",
-      "status": "researching",
-      "verification": "passed",
+      "status": "published",
+      "verification": "partial",
       "passedFields": [
+        "fundedLevels",
         "eligibility.nationalities",
+        "eligibility.other",
         "cycles[0].dates.deadline",
         "cycles[0].label"
       ],
       "attempts": 5,
-      "notes": "I have confirmed the Sindh Endowment Fund Scholarship (SEEF) details from the official government portal. The deadline for the 2026 cycle is August 31, 2026. I have sufficient information to complete the draft.",
+      "notes": "I have confirmed the Sindh Endowment Fund Scholarship (SEEF) details from the official government portal. The deadline for the 2026 cycle is August 31, 2026.",
       "sources": [
         "https://seef.sindh.gov.pk/news/apply-online-seef-scholarship-program-2026"
       ],
@@ -16275,12 +16277,12 @@
         "https://seef.sindh.gov.pk/news/apply-online-seef-scholarship-program-2026": "2e93615346185118f1abf1261f6c30723eeaa301ef1e285b9f7964ad766d9b25",
         "https://seef.sindh.gov.pk/apply-online-seef-scholarship-program-2026": "1bb45f57f5b650c72ee2275d8ef89900300d82c7f898aa3d0a2c294bc0aea31d"
       },
-      "lastResearchedAt": "2026-12-01T10:31:41.547Z",
-      "turns": 21,
-      "fetches": 9,
+      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
+      "turns": 23,
+      "fetches": 10,
       "searches": 3,
-      "inputTokens": 41887,
-      "outputTokens": 10446,
+      "inputTokens": 46715,
+      "outputTokens": 12067,
       "lastError": null,
       "updatedAt": "2026-12-02T21:13:36.405Z"
     },
@@ -16784,7 +16786,7 @@
     "institute-of-business-administration-iba-karachi": {
       "seedId": "iba-karachi-financial-assistance",
       "programId": "institute-of-business-administration-iba-karachi",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -16795,7 +16797,7 @@
         "cycles[0].label",
         "funding.tuitionCovered"
       ],
-      "attempts": 1,
+      "attempts": 2,
       "notes": "I have reviewed the official IBA Karachi financial assistance page. The institution offers need-based scholarships, Qarz-e-Hasna, and fee installment plans for enrolled and prospective students. The application process is ongoing and managed through an online portal, with specific dates tied to admission cycles rather than a single annual deadline. No specific deadline is listed on the main page.",
       "sources": [
         "https://www.iba.edu.pk/financialassistance/"
@@ -16810,7 +16812,7 @@
       "inputTokens": 4025,
       "outputTokens": 1338,
       "lastError": null,
-      "updatedAt": "2026-12-01T10:45:11.635Z"
+      "updatedAt": "2026-12-02T21:13:36.405Z"
     },
     "commonwealth-scholarship-commission-in-the-uk-csc-uk": {
       "seedId": "commonwealth-phd-scholarships-uk",
