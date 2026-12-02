@@ -301,12 +301,12 @@
         "2026-11-29": 1,
         "2026-12-01": 333,
         "2026-12-02": 401,
-        "2026-12-03": 609
+        "2026-12-03": 613
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
-        "2026-12-03": 1573150
+        "2026-12-03": 1581939
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -356,12 +356,12 @@
             "2026-11-29": 1,
             "2026-12-01": 92,
             "2026-12-02": 122,
-            "2026-12-03": 209
+            "2026-12-03": 210
           },
           "tokensByDay": {
             "2026-12-01": 151993,
             "2026-12-02": 85472,
-            "2026-12-03": 530157
+            "2026-12-03": 534123
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -372,12 +372,12 @@
           "callsByDay": {
             "2026-12-01": 113,
             "2026-12-02": 119,
-            "2026-12-03": 215
+            "2026-12-03": 216
           },
           "tokensByDay": {
             "2026-12-01": 183827,
             "2026-12-02": 71697,
-            "2026-12-03": 571194
+            "2026-12-03": 573493
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -389,12 +389,12 @@
           "callsByDay": {
             "2026-12-01": 128,
             "2026-12-02": 160,
-            "2026-12-03": 185
+            "2026-12-03": 187
           },
           "tokensByDay": {
             "2026-12-01": 215195,
             "2026-12-02": 182600,
-            "2026-12-03": 471799
+            "2026-12-03": 474323
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -19038,25 +19038,6 @@
       "lastError": null,
       "updatedAt": "2026-12-02T21:13:36.405Z"
     },
-    "candidate:post-doctoral-fellowship-sindh-hec-2026": {
-      "seedId": "candidate:post-doctoral-fellowship-sindh-hec-2026",
-      "programId": null,
-      "status": "researching",
-      "verification": null,
-      "passedFields": [],
-      "attempts": 1,
-      "notes": null,
-      "sources": [],
-      "sourceHashes": {},
-      "lastResearchedAt": null,
-      "turns": 0,
-      "fetches": 0,
-      "searches": 0,
-      "inputTokens": 0,
-      "outputTokens": 0,
-      "lastError": null,
-      "updatedAt": "2026-12-02T21:13:36.405Z"
-    },
     "chevening": {
       "seedId": "candidate:chevening-sids-scholarship-2026",
       "programId": "chevening",
@@ -19123,6 +19104,40 @@
       "searches": 1,
       "inputTokens": 12638,
       "outputTokens": 2626,
+      "lastError": null,
+      "updatedAt": "2026-12-02T21:13:36.405Z"
+    },
+    "sindh-hec-grants": {
+      "seedId": "candidate:post-doctoral-fellowship-sindh-hec-2026",
+      "programId": "sindh-hec-grants",
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fundedLevels",
+        "fields",
+        "eligibility.minDegree",
+        "eligibility.nationalities",
+        "eligibility.other",
+        "funding.type",
+        "funding.currency",
+        "funding.otherBenefits",
+        "details",
+        "cycles[0].label"
+      ],
+      "attempts": 1,
+      "notes": "The Sindh HEC Post-Doctoral Fellowship program is an ongoing initiative for faculty and officers in Sindh. The official page provides policy documents and application forms for past phases (National Phase III and International Phase II) but does not currently list an active, open application cycle with a specific deadline.",
+      "sources": [
+        "https://sindhhec.gov.pk/post-doctoral-fellowship/"
+      ],
+      "sourceHashes": {
+        "https://sindhhec.gov.pk/post-doctoral-fellowship/": "555d6865305f7c29731b5a172b8cb4ba0b2f5073a9792eb52f7e9add86d29d28"
+      },
+      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
+      "turns": 2,
+      "fetches": 1,
+      "searches": 0,
+      "inputTokens": 5227,
+      "outputTokens": 1263,
       "lastError": null,
       "updatedAt": "2026-12-02T21:13:36.405Z"
     }
