@@ -1,8 +1,8 @@
 {
   "programId": "eth-zurich-switzerland",
   "seedId": "eth-zurich-excellence-scholarship-esop",
-  "researchedAt": "2026-12-01T10:45:11.635Z",
-  "notes": "The Excellence Scholarship & Opportunity Programme (ESOP) at ETH Zurich is for Master's students. It covers tuition and living costs (CHF 13,500 per semester from HS27). Applications are via eApply. The next window is Nov 1-30, 2026 for HS27 entry. Applicants must be in the top 10% of their Bachelor's degree.",
+  "researchedAt": "2026-12-02T21:13:36.405Z",
+  "notes": "The Excellence Scholarship & Opportunity Programme (ESOP) at ETH Zurich is a master's level scholarship for international students, including Pakistanis. It covers tuition and living expenses. The application window is November 1-30 for the following academic year. Applicants must be in the top 10% of their bachelor's degree and submit a pre-proposal for their master's thesis.",
   "sources": [
     {
       "url": "https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html",
@@ -13,59 +13,68 @@
   ],
   "support": [
     {
+      "field": "cycles[0].dates.deadline",
+      "value": "2026-11-30",
+      "sourceUrl": "https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html",
+      "quote": "November 1 - 30 (11.59 MEZ)"
+    },
+    {
       "field": "cycles[0].dates.opens",
       "value": "2026-11-01",
       "sourceUrl": "https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html",
       "quote": "The next application window is open Nov, 1 - Nov, 30 2026"
     },
     {
-      "field": "cycles[0].dates.deadline",
-      "value": "2026-11-30",
+      "field": "eligibility.other",
+      "value": "Top 10% of Bachelor’s degree programme (grade A)",
       "sourceUrl": "https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html",
-      "quote": "November 1 - 30 (11.59 MEZ)"
+      "quote": "Very good result in Bachelor’s degree programme (top 10% of Bachelor’s degree programme = grade A; this is based on self-assessment)."
     }
   ],
-  "sectionSources": {
-    "cycles": [
-      "https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html"
-    ]
-  },
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' as the applicant stage, but the source indicates that ETH Bachelor students are eligible for a consecutive Master programme, meaning the applicant stage is 'bachelor' (correct) but the draft implies this is the only stage. The source does not restrict this to only Pakistani students; it is open to all students."
+        "field": "funding.otherBenefits",
+        "problem": "The draft states 13,500 CHF per semester from HS27 onwards, but the source text says 12,000 CHF per semester, and 13,500 CHF from HS27 onwards."
       },
       {
-        "field": "eligibility.nationalities",
-        "problem": "The source does not state that the scholarship is restricted to Pakistani students. It is open to all students."
+        "field": "cycles[0].dates.resultsDate",
+        "problem": "The source text states the decision is communicated at the end of March."
       }
     ],
     "fixes": {
-      "eligibility.nationalities": null
+      "funding.otherBenefits": [
+        "Living and study expenses (12,000 CHF per semester, 13,500 CHF from HS27 onwards)",
+        "Mentorship",
+        "Network of the ETH Foundation"
+      ],
+      "cycles[0].dates.resultsDate": "2027-03-31"
     },
     "passedFields": [
       "fundedLevels",
+      "applicantStages",
       "eligibility.minDegree",
-      "eligibility.minMarks",
+      "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
       "funding.currency",
-      "funding.otherBenefits",
+      "details",
       "cycles[0].dates.opens",
       "cycles[0].dates.deadline",
-      "cycles[0].label"
+      "cycles[0].label",
+      "funding.otherBenefits",
+      "cycles[0].dates.resultsDate"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:1",
     "warning": "same-provider-key"
   },
   "usage": {
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 4046,
-    "outputTokens": 1807
+    "inputTokens": 5166,
+    "outputTokens": 2036
   }
 }

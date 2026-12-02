@@ -301,12 +301,12 @@
         "2026-11-29": 1,
         "2026-12-01": 333,
         "2026-12-02": 401,
-        "2026-12-03": 530
+        "2026-12-03": 532
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
-        "2026-12-03": 1348303
+        "2026-12-03": 1351104
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -372,12 +372,12 @@
           "callsByDay": {
             "2026-12-01": 113,
             "2026-12-02": 119,
-            "2026-12-03": 192
+            "2026-12-03": 193
           },
           "tokensByDay": {
             "2026-12-01": 183827,
             "2026-12-02": 71697,
-            "2026-12-03": 504661
+            "2026-12-03": 507462
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -389,7 +389,7 @@
           "callsByDay": {
             "2026-12-01": 128,
             "2026-12-02": 160,
-            "2026-12-03": 159
+            "2026-12-03": 160
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -16960,10 +16960,10 @@
     "slovak-republic-national-scholarship": {
       "seedId": "slovak-republic-national-scholarship",
       "programId": "slovak-republic-national-scholarship",
-      "status": "paused",
+      "status": "researching",
       "verification": null,
       "passedFields": [],
-      "attempts": 9,
+      "attempts": 10,
       "notes": "The National Scholarship Programme of the Slovak Republic is a government-funded program managed by SAIA. It supports international students, PhD students, university teachers, researchers, and artists. I have identified the official website and need to fetch the specific details regarding eligibility and deadlines.",
       "sources": [
         "https://www.stipendia.sk/en/"
@@ -16975,8 +16975,8 @@
       "searches": 6,
       "inputTokens": 132780,
       "outputTokens": 27620,
-      "lastError": "budget",
-      "updatedAt": "2026-12-02T19:18:54.794Z"
+      "lastError": null,
+      "updatedAt": "2026-12-02T21:13:36.405Z"
     },
     "poland-nawa-banach-scholarship": {
       "seedId": "poland-nawa-banach-scholarship",
@@ -17643,19 +17643,22 @@
     "eth-zurich-switzerland": {
       "seedId": "eth-zurich-excellence-scholarship-esop",
       "programId": "eth-zurich-switzerland",
-      "status": "verifying",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
+        "applicantStages",
         "eligibility.minDegree",
-        "eligibility.minMarks",
+        "eligibility.nationalities",
         "eligibility.other",
         "funding.type",
         "funding.currency",
-        "funding.otherBenefits",
+        "details",
         "cycles[0].dates.opens",
         "cycles[0].dates.deadline",
-        "cycles[0].label"
+        "cycles[0].label",
+        "funding.otherBenefits",
+        "cycles[0].dates.resultsDate"
       ],
       "attempts": 6,
       "notes": "The Excellence Scholarship & Opportunity Programme (ESOP) at ETH Zurich is a master's level scholarship for international students, including Pakistanis. It covers tuition and living expenses. The application window is November 1-30 for the following academic year. Applicants must be in the top 10% of their bachelor's degree and submit a pre-proposal for their master's thesis.",
@@ -17667,7 +17670,7 @@
         "https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html": "6cfa9e3459b13630901a90bfa4f5d11acc24522a727e0ea41dfc7f2cf717640b",
         "https://ethz.ch/applications/teaching/en/applications/eapply/msc/mscesop.html": "044e4572cc03151a88ce80afd6af17c020ee1c9eed8b10c5f32e4c9a24cdf3f4"
       },
-      "lastResearchedAt": "2026-12-01T10:45:11.635Z",
+      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
       "turns": 14,
       "fetches": 8,
       "searches": 2,
