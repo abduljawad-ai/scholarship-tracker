@@ -1,7 +1,7 @@
 // tests/unit/data.test.ts
 import { expect, test } from 'vitest'
 import { activePrograms, archivedPrograms, isActive, loadPrograms, nextCycle } from '../../src/lib/data'
-import { deriveCycleStatus } from '../../src/lib/cycle-status'
+import { deriveCycleStatus, todayInPakistan } from '../../src/lib/cycle-status'
 
 test('loads and validates all seed programs', () => {
   const programs = loadPrograms()
@@ -20,8 +20,11 @@ test('every seed cycle status matches its dates when the dates decide', () => {
     for (const cycle of program.cycles) {
       if (cycle.status === 'archived') continue
       // Check each program against the day it was last published; a fixed
-      // calendar date would go stale as soon as a deadline passes.
-      const derived = deriveCycleStatus(cycle.dates, program.lastUpdated.slice(0, 10))
+      // calendar date would go stale as soon as a deadline passes. The
+      // pipeline derives status in Pakistan time, so slicing the UTC
+      // timestamp would be a day behind for runs published after midnight.
+      const publishedOn = todayInPakistan(new Date(program.lastUpdated))
+      const derived = deriveCycleStatus(cycle.dates, publishedOn)
       if (derived === null) continue
       expect(derived, `${program.programId}/${cycle.cycleId}`).toBe(cycle.status)
     }
