@@ -1,8 +1,8 @@
 {
   "programId": "tempus-public-foundation-ministry-of-foreign-affairs-and-tra",
   "seedId": "stipendium-hungaricum-programme",
-  "researchedAt": "2026-12-02T19:18:54.794Z",
-  "notes": "The Stipendium Hungaricum Scholarship is a fully-funded government program for international students, including Pakistan. It covers tuition, monthly stipends, accommodation, and medical insurance. Applications are submitted via the Tempus Public Foundation portal. The deadline for the 2026 cycle is January 15, 2026.",
+  "researchedAt": "2026-12-02T21:13:36.405Z",
+  "notes": "The Stipendium Hungaricum Scholarship Programme is a government-funded scholarship for international students, including Pakistan, to study in Hungary. The official page provides a clear application process, required documents, and a timeline. The program covers bachelor, master, and doctoral levels.",
   "sources": [
     {
       "url": "https://stipendiumhungaricum.hu/apply/",
@@ -19,29 +19,33 @@
       "quote": "All applications shall be submitted through the online application system of Tempus Public Foundation."
     }
   ],
-  "sectionSources": {
-    "cycles": [
-      "https://stipendiumhungaricum.hu/apply/"
-    ]
-  },
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].dates.deadline",
-        "problem": "The draft lists the deadline as null, but the source page explicitly provides the application deadline as 2026-01-15."
+        "field": "applicantStages",
+        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the scholarship is for pursuing these degrees, not for students already enrolled in them. The correct applicant stages for these levels are 'intermediate' and 'bachelor' respectively."
       },
       {
-        "field": "applicantStages",
-        "problem": "The draft incorrectly lists 'bachelor' and 'master' as applicant stages for programs that fund those same levels; for a scholarship to pursue a higher degree, the applicant stage should be the level already held (e.g., intermediate for bachelor, bachelor for master)."
+        "field": "cycles[0].dates.deadline",
+        "problem": "The deadline is missing from the draft."
+      },
+      {
+        "field": "cycles[0].dates.opens",
+        "problem": "The opening date is missing from the draft."
+      },
+      {
+        "field": "cycles[0].dates.resultsDate",
+        "problem": "The results date is missing from the draft."
       }
     ],
     "fixes": {
-      "cycles[0].dates.deadline": "2026-01-15",
       "applicantStages": [
         "intermediate",
         "bachelor"
-      ]
+      ],
+      "cycles[0].dates.deadline": "2026-01-15",
+      "cycles[0].dates.resultsDate": "2026-06-30"
     },
     "passedFields": [
       "fundedLevels",
@@ -50,10 +54,12 @@
       "eligibility.other",
       "funding.type",
       "funding.otherBenefits",
+      "details",
       "cycles[0].apply.url",
       "cycles[0].label",
+      "applicantStages",
       "cycles[0].dates.deadline",
-      "applicantStages"
+      "cycles[0].dates.resultsDate"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:8",
@@ -63,7 +69,7 @@
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 5043,
-    "outputTokens": 1631
+    "inputTokens": 6195,
+    "outputTokens": 2157
   }
 }
