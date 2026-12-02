@@ -1,7 +1,13 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
-const paths = ['/', '/listing/chevening-pakistan/', '/archive/', '/my-applications/']
+const paths = [
+  '/',
+  '/listing/chevening-pakistan/',
+  '/listing/knight-hennessy-scholars-stanford/',
+  '/archive/',
+  '/my-applications/',
+]
 
 for (const path of paths) {
   test(`no serious axe violations on ${path}`, async ({ page }) => {

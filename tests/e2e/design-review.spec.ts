@@ -5,6 +5,8 @@ import { expect, test } from '@playwright/test'
 const routes = [
   { path: '/', name: 'home' },
   { path: '/listing/chevening-pakistan/', name: 'listing' },
+  { path: '/listing/knight-hennessy-scholars-stanford/', name: 'listing-sparse' },
+  { path: '/listing/daad-epos/', name: 'listing-rich' },
   { path: '/archive/', name: 'archive' },
   { path: '/leads/', name: 'leads' },
   { path: '/my-applications/', name: 'my-applications' },
