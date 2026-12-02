@@ -1,8 +1,8 @@
 {
   "programId": "university-of-british-columbia-ubc",
   "seedId": "ubc-international-scholars-program",
-  "researchedAt": "2026-12-02T19:18:54.794Z",
-  "notes": "The UBC International Scholars Program is a university-funded award for international students (including Pakistan) pursuing their first undergraduate degree. It covers significant financial need, including tuition and living costs. Applicants must apply for admission to UBC and submit a separate program application. The deadline for the 2027 Winter session is December 2, 2026.",
+  "researchedAt": "2026-12-02T21:13:36.405Z",
+  "notes": "The UBC International Scholars Program is a university-funded, need-based award for international students (including Pakistanis) entering their first undergraduate degree at UBC. It covers tuition and living costs. The application process involves nomination by a school official, essays, and financial documentation. The deadline for the 2027 intake is not explicitly stated as a single date on the page, but the application is open.",
   "sources": [
     {
       "url": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/",
@@ -11,50 +11,39 @@
       "class": "official-provider"
     }
   ],
-  "support": [
-    {
-      "field": "cycles[0].dates.deadline",
-      "value": "2026-12-02",
-      "sourceUrl": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/",
-      "quote": "We have extended the deadline to apply, and you now have until December 2nd, 2026, at 12:00PM PCT (Pacific Time) to apply to UBC and submit your International Scholars Program application."
-    }
-  ],
-  "sectionSources": {
-    "cycles": [
-      "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/"
-    ]
-  },
+  "support": [],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].status",
-        "problem": "The status is marked as 'open', but the deadline of 2026-12-02 has passed relative to the current date (2026-12-03)."
+        "field": "applicantStages",
+        "problem": "The draft lists 'intermediate' as the applicant stage for a bachelor's degree, but the source does not specify the applicant's current academic stage, only that they must be entering from an accredited secondary school."
+      },
+      {
+        "field": "details",
+        "problem": "The 'Ineligible Degrees' section contains information not present in the provided source text."
       }
     ],
     "fixes": {
-      "cycles[0].status": "closed"
+      "applicantStages": []
     },
     "passedFields": [
       "fundedLevels",
-      "applicantStages",
       "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
       "funding.otherBenefits",
-      "cycles[0].dates.deadline",
-      "cycles[0].label",
-      "cycles[0].status"
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key"
   },
   "usage": {
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 4541,
-    "outputTokens": 1583
+    "inputTokens": 5647,
+    "outputTokens": 1770
   }
 }
