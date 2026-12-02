@@ -1,8 +1,8 @@
 {
   "programId": "australian-government-department-of-foreign-affairs-and-trad",
   "seedId": "australia-awards-pakistan-intake",
-  "researchedAt": "2026-12-02T04:16:44.314Z",
-  "notes": "Official Australia Awards Pakistan page indicates applications are closed and will reopen in early 2027. No specific opening date, deadline, or application portal URL is provided. No detailed eligibility, funded levels, or funding specifics are listed on the page.",
+  "researchedAt": "2026-12-02T21:13:36.405Z",
+  "notes": "The Australia Awards Scholarships for Pakistan are managed by the Australian Government. The program supports postgraduate studies (Master's and PhD) in Australia. Applications are currently closed and are expected to reopen in early 2027.",
   "sources": [
     {
       "url": "https://australiaawardspakistan.org/",
@@ -11,29 +11,55 @@
       "class": "official-provider"
     }
   ],
-  "support": [],
-  "sectionSources": {
-    "cycles": [
-      "https://australiaawardspakistan.org/"
-    ]
-  },
+  "support": [
+    {
+      "field": "cycles[0].status",
+      "value": "upcoming",
+      "sourceUrl": "https://australiaawardspakistan.org/",
+      "quote": "Applications for Australia Awards Scholarships will reopen in early 2027"
+    }
+  ],
   "verifier": {
-    "ok": true,
-    "problems": [],
-    "fixes": {},
+    "ok": false,
+    "problems": [
+      {
+        "field": "applicantStages",
+        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the program supports undergraduate (bachelor) and postgraduate (master/PhD) study. Applicants for undergraduate study are typically at the intermediate level, not bachelor."
+      },
+      {
+        "field": "details",
+        "problem": "The details block mentions undergraduate study, but the 'fundedLevels' field in the draft excludes 'bachelor', creating a contradiction."
+      }
+    ],
+    "fixes": {
+      "applicantStages": [
+        "intermediate",
+        "bachelor"
+      ],
+      "fundedLevels": [
+        "bachelor",
+        "master",
+        "phd"
+      ]
+    },
     "passedFields": [
+      "fundedLevels",
       "eligibility.nationalities",
-      "cycles[0].label"
+      "eligibility.other",
+      "funding.type",
+      "funding.otherBenefits",
+      "cycles[0].label",
+      "applicantStages"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:8",
-    "warning": null
+    "warning": "same-provider-key"
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 4833,
-    "outputTokens": 1689
+    "inputTokens": 6629,
+    "outputTokens": 1524
   }
 }

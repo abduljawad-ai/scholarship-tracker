@@ -301,12 +301,12 @@
         "2026-11-29": 1,
         "2026-12-01": 333,
         "2026-12-02": 401,
-        "2026-12-03": 441
+        "2026-12-03": 444
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
-        "2026-12-03": 1085545
+        "2026-12-03": 1093822
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -356,12 +356,12 @@
             "2026-11-29": 1,
             "2026-12-01": 92,
             "2026-12-02": 122,
-            "2026-12-03": 147
+            "2026-12-03": 148
           },
           "tokensByDay": {
             "2026-12-01": 151993,
             "2026-12-02": 85472,
-            "2026-12-03": 350551
+            "2026-12-03": 353520
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -372,12 +372,12 @@
           "callsByDay": {
             "2026-12-01": 113,
             "2026-12-02": 119,
-            "2026-12-03": 156
+            "2026-12-03": 157
           },
           "tokensByDay": {
             "2026-12-01": 183827,
             "2026-12-02": 71697,
-            "2026-12-03": 395339
+            "2026-12-03": 398627
           },
           "cooldownUntil": null,
           "lastError": null,
@@ -389,12 +389,12 @@
           "callsByDay": {
             "2026-12-01": 128,
             "2026-12-02": 160,
-            "2026-12-03": 138
+            "2026-12-03": 139
           },
           "tokensByDay": {
             "2026-12-01": 215195,
             "2026-12-02": 182600,
-            "2026-12-03": 339655
+            "2026-12-03": 341675
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -17279,14 +17279,19 @@
     "australian-government-department-of-foreign-affairs-and-trad": {
       "seedId": "australia-awards-pakistan-intake",
       "programId": "australian-government-department-of-foreign-affairs-and-trad",
-      "status": "researching",
-      "verification": "passed",
+      "status": "published",
+      "verification": "partial",
       "passedFields": [
+        "fundedLevels",
         "eligibility.nationalities",
-        "cycles[0].label"
+        "eligibility.other",
+        "funding.type",
+        "funding.otherBenefits",
+        "cycles[0].label",
+        "applicantStages"
       ],
       "attempts": 6,
-      "notes": "Official Australia Awards Pakistan page indicates applications are closed and will reopen in early 2027. No specific opening date, deadline, or application portal URL is provided. No detailed eligibility, funded levels, or funding specifics are listed on the page.",
+      "notes": "The Australia Awards Scholarships for Pakistan are managed by the Australian Government. The program supports postgraduate studies (Master's and PhD) in Australia. Applications are currently closed and are expected to reopen in early 2027.",
       "sources": [
         "https://australiaawardspakistan.org/"
       ],
@@ -17295,12 +17300,12 @@
         "https://australiaawardspakistan.org/application-documentation-for-intake-2027/": "1a1ca38f4685b76c60f108c36f2b6681736aae4b1d5fe108b4fa5dfb9ec5b1b0",
         "https://australiaawardspakistan.org/wp-content/uploads/sites/7/2026/01/Country-Profile-Intake-2027.pdf": "a9b2319d0a90a899f8cac78e15cd033df939a69c345cf0a16ee1e1ae733533de"
       },
-      "lastResearchedAt": "2026-12-02T04:16:44.314Z",
-      "turns": 20,
-      "fetches": 6,
+      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
+      "turns": 23,
+      "fetches": 7,
       "searches": 6,
-      "inputTokens": 36741,
-      "outputTokens": 8853,
+      "inputTokens": 43370,
+      "outputTokens": 10377,
       "lastError": null,
       "updatedAt": "2026-12-02T21:13:36.405Z"
     },
@@ -18105,7 +18110,7 @@
     "ministry-for-europe-and-foreign-affairs-campus-france": {
       "seedId": "france-excellence-eiffel-scholarship",
       "programId": "ministry-for-europe-and-foreign-affairs-campus-france",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -18122,7 +18127,7 @@
         "applicantStages",
         "funding.tuitionCovered"
       ],
-      "attempts": 8,
+      "attempts": 9,
       "notes": "The France Excellence Eiffel Scholarship is a government-funded program for international students at Master's and PhD levels. It is open to Pakistani students. The application process is handled by French higher education institutions, not directly by the students. The 2027 campaign is currently open, with a deadline of January 6, 2027.",
       "sources": [
         "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program"
@@ -18137,7 +18142,7 @@
       "inputTokens": 76746,
       "outputTokens": 16156,
       "lastError": null,
-      "updatedAt": "2026-12-02T19:18:54.794Z"
+      "updatedAt": "2026-12-02T21:13:36.405Z"
     },
     "ned-university-of-engineering-technology-neduet-karachi": {
       "seedId": "neduet-scholarships",
