@@ -301,12 +301,12 @@
         "2026-11-29": 1,
         "2026-12-01": 333,
         "2026-12-02": 401,
-        "2026-12-03": 418
+        "2026-12-03": 423
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
-        "2026-12-03": 1010163
+        "2026-12-03": 1027605
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -356,12 +356,12 @@
             "2026-11-29": 1,
             "2026-12-01": 92,
             "2026-12-02": 122,
-            "2026-12-03": 140
+            "2026-12-03": 141
           },
           "tokensByDay": {
             "2026-12-01": 151993,
             "2026-12-02": 85472,
-            "2026-12-03": 325954
+            "2026-12-03": 330852
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -372,12 +372,12 @@
           "callsByDay": {
             "2026-12-01": 113,
             "2026-12-02": 119,
-            "2026-12-03": 148
+            "2026-12-03": 150
           },
           "tokensByDay": {
             "2026-12-01": 183827,
             "2026-12-02": 71697,
-            "2026-12-03": 365832
+            "2026-12-03": 373118
           },
           "cooldownUntil": null,
           "lastError": null,
@@ -389,12 +389,12 @@
           "callsByDay": {
             "2026-12-01": 128,
             "2026-12-02": 160,
-            "2026-12-03": 130
+            "2026-12-03": 132
           },
           "tokensByDay": {
             "2026-12-01": 215195,
             "2026-12-02": 182600,
-            "2026-12-03": 318377
+            "2026-12-03": 323635
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -16762,33 +16762,31 @@
     "united-states-educational-foundation-in-pakistan-usefp-us-de": {
       "seedId": "usefp-flta-program",
       "programId": "united-states-educational-foundation-in-pakistan-usefp-us-de",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fields",
-        "eligibility.minDegree",
         "eligibility.nationalities",
         "eligibility.other",
         "funding.type",
         "funding.otherBenefits",
-        "cycles[0].dates.deadline",
         "cycles[0].label",
-        "applicantStages"
+        "cycles[0].dates.deadline"
       ],
       "attempts": 3,
-      "notes": "The Fulbright Foreign Language Teaching Assistant (FLTA) program is a non-degree, 9-10 month program for early-career English teachers in Pakistan. It is fully funded by the U.S. Department of State and administered by USEFP. The program covers tuition, airfare, textbooks, a living stipend, and health insurance. The current cycle is closed with a deadline of May 13, 2026.",
+      "notes": "The Fulbright FLTA program is a non-degree, nine-month program for early-career English teachers. It is fully funded by the US Department of State. The official page lists a deadline of May 13, 2026, for the current cycle. The program is for teachers of English or related fields at the college/university level or technical/vocational institutions.",
       "sources": [
         "https://www.usefp.org/scholarships/flta.cfm"
       ],
       "sourceHashes": {
         "https://www.usefp.org/scholarships/flta.cfm": "3195d98043a6826a57f23c0275116ab785fce015ff21dba651ea519a5946fd03"
       },
-      "lastResearchedAt": "2026-12-01T10:45:11.635Z",
-      "turns": 2,
-      "fetches": 1,
+      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
+      "turns": 4,
+      "fetches": 2,
       "searches": 0,
-      "inputTokens": 4284,
-      "outputTokens": 1492,
+      "inputTokens": 9765,
+      "outputTokens": 3297,
       "lastError": null,
       "updatedAt": "2026-12-02T21:13:36.405Z"
     },
@@ -18861,7 +18859,7 @@
     "usefp-community-college-initiative": {
       "seedId": "usefp-community-college-initiative",
       "programId": "usefp-community-college-initiative",
-      "status": "published",
+      "status": "verifying",
       "verification": "partial",
       "passedFields": [
         "fields",
@@ -18874,8 +18872,8 @@
         "cycles[0].label",
         "applicantStages"
       ],
-      "attempts": 1,
-      "notes": "The Community College Initiative Program (CCIP) is a non-degree program for Pakistani professionals. The official page confirms it is currently closed. It targets individuals with 2-3 years of post-secondary education (14-15 years total) who are currently employed in specific fields. The program covers tuition, airfare, stipend, and insurance.",
+      "attempts": 2,
+      "notes": "The Community College Initiative Program (CCIP) is a non-degree program for Pakistani young professionals with 2-year bachelor's degrees and less than 3 years of work experience. It covers tuition, housing, living expenses, and airfare. The program is currently closed, with the last mentioned deadline being November 20, 2019.",
       "sources": [
         "https://www.usefp.org/scholarships/ccip.cfm"
       ],
@@ -18883,13 +18881,13 @@
         "https://www.usefp.org/scholarships/ccip.cfm": "7f4c3ab6c7392218f0aac2679aad68063b51e182cbd833822f49ed1d5077ca16"
       },
       "lastResearchedAt": "2026-12-01T17:27:35.781Z",
-      "turns": 2,
-      "fetches": 1,
+      "turns": 4,
+      "fetches": 2,
       "searches": 0,
-      "inputTokens": 4639,
-      "outputTokens": 1448,
+      "inputTokens": 10467,
+      "outputTokens": 3330,
       "lastError": null,
-      "updatedAt": "2026-12-01T17:27:35.781Z"
+      "updatedAt": "2026-12-02T21:13:36.405Z"
     },
     "usefp-tea-program": {
       "seedId": "usefp-tea-program",

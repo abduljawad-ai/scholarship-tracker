@@ -1,8 +1,8 @@
 {
   "programId": "united-states-educational-foundation-in-pakistan-usefp-us-de",
   "seedId": "usefp-flta-program",
-  "researchedAt": "2026-12-01T10:45:11.635Z",
-  "notes": "The Fulbright Foreign Language Teaching Assistant (FLTA) program is a non-degree, 9-10 month program for early-career English teachers in Pakistan. It is fully funded by the U.S. Department of State and administered by USEFP. The program covers tuition, airfare, textbooks, a living stipend, and health insurance. The current cycle is closed with a deadline of May 13, 2026.",
+  "researchedAt": "2026-12-02T21:13:36.405Z",
+  "notes": "The Fulbright FLTA program is a non-degree, nine-month program for early-career English teachers. It is fully funded by the US Department of State. The official page lists a deadline of May 13, 2026, for the current cycle. The program is for teachers of English or related fields at the college/university level or technical/vocational institutions.",
   "sources": [
     {
       "url": "https://www.usefp.org/scholarships/flta.cfm",
@@ -11,52 +11,40 @@
       "class": "official-provider"
     }
   ],
-  "support": [
-    {
-      "field": "cycles[0].dates.deadline",
-      "value": "2026-05-13",
-      "sourceUrl": "https://www.usefp.org/scholarships/flta.cfm",
-      "quote": "Deadline\nMay 13, 2026"
-    }
-  ],
-  "sectionSources": {
-    "cycles": [
-      "https://www.usefp.org/scholarships/flta.cfm"
-    ]
-  },
+  "support": [],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' as the applicant stage, but the program requires 16 years of formal education, which implies the applicant must already hold a bachelor's degree."
+        "field": "cycles[0].dates.deadline",
+        "problem": "The deadline is explicitly stated as May 13, 2026, but the draft has it as null."
+      },
+      {
+        "field": "details",
+        "problem": "The selection process steps listed in the details section are not mentioned in the provided source text."
       }
     ],
     "fixes": {
-      "applicantStages": [
-        "master"
-      ]
+      "cycles[0].dates.deadline": "2026-05-13"
     },
     "passedFields": [
       "fields",
-      "eligibility.minDegree",
       "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
       "funding.otherBenefits",
-      "cycles[0].dates.deadline",
       "cycles[0].label",
-      "applicantStages"
+      "cycles[0].dates.deadline"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key"
   },
   "usage": {
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 4284,
-    "outputTokens": 1492
+    "inputTokens": 5481,
+    "outputTokens": 1805
   }
 }
