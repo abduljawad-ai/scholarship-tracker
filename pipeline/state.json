@@ -298,12 +298,12 @@
         "2026-11-29": 1,
         "2026-12-01": 333,
         "2026-12-02": 401,
-        "2026-12-03": 235
+        "2026-12-03": 239
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
-        "2026-12-03": 482020
+        "2026-12-03": 497221
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -353,12 +353,12 @@
             "2026-11-29": 1,
             "2026-12-01": 92,
             "2026-12-02": 122,
-            "2026-12-03": 81
+            "2026-12-03": 82
           },
           "tokensByDay": {
             "2026-12-01": 151993,
             "2026-12-02": 85472,
-            "2026-12-03": 161868
+            "2026-12-03": 166665
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -369,12 +369,12 @@
           "callsByDay": {
             "2026-12-01": 113,
             "2026-12-02": 119,
-            "2026-12-03": 83
+            "2026-12-03": 84
           },
           "tokensByDay": {
             "2026-12-01": 183827,
             "2026-12-02": 71697,
-            "2026-12-03": 173487
+            "2026-12-03": 176469
           },
           "cooldownUntil": null,
           "lastError": null,
@@ -386,12 +386,12 @@
           "callsByDay": {
             "2026-12-01": 128,
             "2026-12-02": 160,
-            "2026-12-03": 71
+            "2026-12-03": 73
           },
           "tokensByDay": {
             "2026-12-01": 215195,
             "2026-12-02": 182600,
-            "2026-12-03": 146665
+            "2026-12-03": 154087
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -16120,8 +16120,8 @@
     "fulbright-pakistan": {
       "seedId": "fulbright",
       "programId": "fulbright-pakistan",
-      "status": "researching",
-      "verification": "failed",
+      "status": "published",
+      "verification": "partial",
       "passedFields": [
         "fundedLevels",
         "fields",
@@ -16129,14 +16129,12 @@
         "eligibility.nationalities",
         "eligibility.other",
         "funding.type",
-        "funding.currency",
         "funding.otherBenefits",
-        "cycles[0].dates.deadline",
         "cycles[0].label",
-        "applicantStages"
+        "cycles[0].dates.deadline"
       ],
       "attempts": 7,
-      "notes": "Fetched official USEFP Fulbright Degree page. Extracted scholarship details: master and PhD fully‑funded awards covering tuition, textbooks, airfare, living stipend and health insurance. Eligible Pakistani citizens with appropriate prior degrees; all academic disciplines except clinical medicine. GRE required, TOEFL required. Application deadline April 1, 2026. Current status closed.",
+      "notes": "The Fulbright Program (Pakistan) is a fully funded scholarship for Master's and PhD degrees in the U.S. It is managed by USEFP. Applicants must be Pakistani citizens residing in Pakistan. The program requires a GRE score and proficiency in English (TOEFL). Clinical medicine is excluded. The application process is online and includes reference letters and transcripts. The current cycle is closed with a deadline of April 1, 2026.",
       "sources": [
         "https://www.usefp.org/scholarships/fulbright-degree.cfm"
       ],
@@ -16145,19 +16143,19 @@
         "https://applications.usefp.org/programs/fulbright/app/index.cfm": "252e651eb8ac233151298bdf970b780292160cdd41cfdb2588b18cd964d8d979",
         "https://newsletter.usefp.org/2026/01/2027-fulbright-program-announced/": "f4f090474e979f01d0c30dd4819dd7e631eeea5051635ec772058ae38448be06"
       },
-      "lastResearchedAt": "2026-12-01T09:36:19.559Z",
-      "turns": 22,
-      "fetches": 14,
+      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
+      "turns": 25,
+      "fetches": 15,
       "searches": 2,
-      "inputTokens": 46095,
-      "outputTokens": 12040,
+      "inputTokens": 55493,
+      "outputTokens": 15111,
       "lastError": null,
       "updatedAt": "2026-12-02T21:13:36.405Z"
     },
     "daad-epos": {
       "seedId": "daad",
       "programId": "daad-epos",
-      "status": "failed",
+      "status": "verifying",
       "verification": "failed",
       "passedFields": [
         "fundedLevels",
@@ -16173,8 +16171,8 @@
         "cycles[0].label",
         "applicantStages"
       ],
-      "attempts": 9,
-      "notes": "The DAAD EPOS Development-Related Postgraduate Courses scholarship supports graduates from development and newly industrialised countries with at least two years of professional experience to pursue postgraduate studies (Master's or, exceptionally, PhD) in Germany. It funds individual postgraduate courses, but the exact funding components (stipend, tuition, travel, insurance) are not detailed on the page. Applicants must be foreign graduates with the required experience, and deadlines vary by chosen programme; no specific deadline is listed.",
+      "attempts": 10,
+      "notes": "The DAAD EPOS scholarship is for postgraduate/master's studies in Germany for students from developing countries (including Pakistan). It requires a bachelor's degree and at least two years of professional experience. Deadlines are course-specific and managed by the individual universities, not the DAAD directly.",
       "sources": [
         "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=50076777"
       ],
@@ -16183,13 +16181,13 @@
         "https://static.daad.de/media/daad_de/pdfs_nicht_barrierefrei/in-deutschland-studieren-forschen-lehren/daad_epos_deadlines.pdf": "0ff23c1fef3b06f55b56c6915467aa1f4acf43a4d76607b29e3c0aeb75bd9d0b"
       },
       "lastResearchedAt": "2026-12-02T04:16:44.314Z",
-      "turns": 61,
-      "fetches": 10,
+      "turns": 63,
+      "fetches": 11,
       "searches": 1,
-      "inputTokens": 106319,
-      "outputTokens": 33683,
-      "lastError": "no passed fields",
-      "updatedAt": "2026-12-02T20:57:21.492Z"
+      "inputTokens": 112050,
+      "outputTokens": 35731,
+      "lastError": null,
+      "updatedAt": "2026-12-02T21:13:36.405Z"
     },
     "erasmus-mundus-joint-masters": {
       "seedId": "erasmus",

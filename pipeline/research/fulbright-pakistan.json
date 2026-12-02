@@ -1,8 +1,8 @@
 {
   "programId": "fulbright-pakistan",
   "seedId": "fulbright",
-  "researchedAt": "2026-12-01T09:36:19.559Z",
-  "notes": "Read the official Fulbright Pakistan page. Confirmed it is a fully-funded program for Master's and PhD degrees. The deadline for the current cycle is April 1, 2026. The application is online, though the specific portal URL is not explicitly linked as a standalone string, it is managed by USEFP.",
+  "researchedAt": "2026-12-02T21:13:36.405Z",
+  "notes": "The Fulbright Program (Pakistan) is a fully funded scholarship for Master's and PhD degrees in the U.S. It is managed by USEFP. Applicants must be Pakistani citizens residing in Pakistan. The program requires a GRE score and proficiency in English (TOEFL). Clinical medicine is excluded. The application process is online and includes reference letters and transcripts. The current cycle is closed with a deadline of April 1, 2026.",
   "sources": [
     {
       "url": "https://www.usefp.org/scholarships/fulbright-degree.cfm",
@@ -11,32 +11,26 @@
       "class": "official-provider"
     }
   ],
-  "support": [
-    {
-      "field": "cycles[0].dates.deadline",
-      "value": "2026-04-01",
-      "sourceUrl": "https://www.usefp.org/scholarships/fulbright-degree.cfm",
-      "quote": "Deadline\nApril 1, 2026"
-    }
-  ],
-  "sectionSources": {
-    "cycles": [
-      "https://www.usefp.org/scholarships/fulbright-degree.cfm"
-    ]
-  },
+  "support": [],
   "verifier": {
     "ok": false,
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'master' as an applicant stage for a PhD program, but the source indicates applicants for PhD must already hold a Master's or equivalent degree, and applicants for Master's must hold a Bachelor's degree. The applicant stages should reflect the prerequisite degrees."
+        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the page indicates applicants must already hold these degrees to apply for the respective programs (e.g., 16 years of education for Master's, 18 years for PhD)."
+      },
+      {
+        "field": "cycles[0].dates.deadline",
+        "problem": "The draft has a null deadline, but the source page explicitly states the deadline is April 1, 2026."
+      },
+      {
+        "field": "details",
+        "problem": "The 'Ineligibility' section contains information not present in the provided excerpt, such as specific exclusions for employees of the U.S. Department of State or USAID."
       }
     ],
     "fixes": {
-      "applicantStages": [
-        "bachelor",
-        "master"
-      ]
+      "applicantStages": [],
+      "cycles[0].dates.deadline": "2026-04-01"
     },
     "passedFields": [
       "fundedLevels",
@@ -45,21 +39,19 @@
       "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
-      "funding.currency",
       "funding.otherBenefits",
-      "cycles[0].dates.deadline",
       "cycles[0].label",
-      "applicantStages"
+      "cycles[0].dates.deadline"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key"
   },
   "usage": {
-    "turns": 2,
+    "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 4338,
-    "outputTokens": 1210
+    "inputTokens": 9398,
+    "outputTokens": 3071
   }
 }
