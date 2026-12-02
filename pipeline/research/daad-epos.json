@@ -1,8 +1,8 @@
 {
   "programId": "daad-epos",
   "seedId": "daad",
-  "researchedAt": "2026-12-01T10:45:11.635Z",
-  "notes": "I have read the official DAAD EPOS page. The scholarship is for postgraduate studies (Master's/PhD) for graduates from developing countries (including Pakistan) with at least two years of professional experience. The application process is decentralized; applicants must apply directly to the chosen study programs, which have varying deadlines. No single application URL exists.",
+  "researchedAt": "2026-12-02T04:16:44.314Z",
+  "notes": "DAAD EPOS is a fully-funded scholarship for postgraduate studies (Master/PhD) for candidates from developing countries, including Pakistan. It requires at least two years of professional experience. Applicants apply directly to the chosen university. Deadlines vary by course.",
   "sources": [
     {
       "url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=50076777",
@@ -11,7 +11,20 @@
       "class": "official-provider"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "eligibility.experienceYears",
+      "value": 2,
+      "sourceUrl": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=50076777",
+      "quote": "has completed an academic degree with far above average results (upper third) and at least two years of related professional experience after the first degree (bachelor) at the time of application."
+    },
+    {
+      "field": "funding.monthlyStipend",
+      "value": 992,
+      "sourceUrl": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=50076777",
+      "quote": "Depending on academic level, monthly payments of 992 euros for graduates"
+    }
+  ],
   "sectionSources": {
     "cycles": [
       "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=50076777"
@@ -22,11 +35,11 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'master' as an applicant stage, but the program requires a bachelor's degree to apply for postgraduate/master's courses."
+        "problem": "The draft lists 'master' as an applicant stage, but the program requires a bachelor's degree to apply for postgraduate/master's studies."
       },
       {
         "field": "funding.monthlyStipend",
-        "problem": "The stipend is 992 EUR for graduates but 1,300-1,400 EUR for doctoral candidates; a single value is inaccurate."
+        "problem": "The draft lists a single value of 992 EUR, but the source indicates 992 EUR for graduates and 1,300-1,400 EUR for doctoral candidates."
       }
     ],
     "fixes": {
@@ -39,6 +52,7 @@
       "fundedLevels",
       "fields",
       "eligibility.minDegree",
+      "eligibility.englishTest",
       "eligibility.experienceYears",
       "eligibility.nationalities",
       "eligibility.other",
@@ -49,14 +63,14 @@
       "applicantStages"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key"
   },
   "usage": {
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 4492,
-    "outputTokens": 1224
+    "inputTokens": 4607,
+    "outputTokens": 1887
   }
 }
