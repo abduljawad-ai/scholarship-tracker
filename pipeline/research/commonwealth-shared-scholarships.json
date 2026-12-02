@@ -1,8 +1,8 @@
 {
   "programId": "commonwealth-shared-scholarships",
   "seedId": "commonwealth-shared-scholarships-uk",
-  "researchedAt": "2026-12-02T04:16:44.314Z",
-  "notes": "The Commonwealth Shared Scholarships are for Master's study in the UK for citizens of eligible Commonwealth countries including Pakistan. Applicants must hold a 2:1 degree or equivalent. The program requires applying to both the university and the CSC system. The official page confirms the 2027 cycle is active but does not provide a specific calendar deadline, noting only that universities nominate candidates in March 2027.",
+  "researchedAt": "2026-12-02T19:18:54.794Z",
+  "notes": "The Commonwealth Shared Scholarships are for Master's study in the UK for students from developing Commonwealth countries, including Pakistan. The 2027/28 cycle is currently open with a deadline of December 8, 2026.",
   "sources": [
     {
       "url": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/",
@@ -13,10 +13,16 @@
   ],
   "support": [
     {
+      "field": "cycles[0].dates.deadline",
+      "value": "2026-12-08",
+      "sourceUrl": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/",
+      "quote": "The closing date for applications is 16:00 GMT on Tuesday 8 December 2026."
+    },
+    {
       "field": "cycles[0].dates.studyStart",
       "value": "2027-09-01",
       "sourceUrl": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/",
-      "quote": "Be available to start academic studies in the UK by the start of the UK academic year in September 2027."
+      "quote": "The scholarships are for study in the UK beginning in September/October 2027."
     }
   ],
   "sectionSources": {
@@ -29,30 +35,35 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' as the applicant stage for a Master's scholarship, but the source does not explicitly state the current academic status of the applicant, only that they must hold a degree to apply for a Master's."
+        "problem": "The draft lists 'bachelor' as the applicant stage, but the scholarship is for Master's study. The applicant must already hold a bachelor's degree to apply for a Master's program."
       }
     ],
     "fixes": {
-      "applicantStages": null
+      "applicantStages": [
+        "bachelor"
+      ]
     },
     "passedFields": [
       "fundedLevels",
-      "eligibility.minDegree",
+      "fields",
       "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
+      "funding.otherBenefits",
+      "cycles[0].dates.deadline",
       "cycles[0].dates.studyStart",
-      "cycles[0].label"
+      "cycles[0].label",
+      "applicantStages"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:1",
     "warning": "same-provider-key"
   },
   "usage": {
-    "turns": 4,
+    "turns": 2,
     "fetches": 1,
-    "searches": 2,
-    "inputTokens": 11421,
-    "outputTokens": 2215
+    "searches": 0,
+    "inputTokens": 4447,
+    "outputTokens": 1528
   }
 }

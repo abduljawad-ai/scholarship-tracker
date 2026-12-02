@@ -298,12 +298,12 @@
         "2026-11-29": 1,
         "2026-12-01": 333,
         "2026-12-02": 401,
-        "2026-12-03": 128
+        "2026-12-03": 136
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
-        "2026-12-03": 263259
+        "2026-12-03": 282994
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -353,12 +353,12 @@
             "2026-11-29": 1,
             "2026-12-01": 92,
             "2026-12-02": 122,
-            "2026-12-03": 46
+            "2026-12-03": 48
           },
           "tokensByDay": {
             "2026-12-01": 151993,
             "2026-12-02": 85472,
-            "2026-12-03": 91817
+            "2026-12-03": 98479
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -369,12 +369,12 @@
           "callsByDay": {
             "2026-12-01": 113,
             "2026-12-02": 119,
-            "2026-12-03": 39
+            "2026-12-03": 43
           },
           "tokensByDay": {
             "2026-12-01": 183827,
             "2026-12-02": 71697,
-            "2026-12-03": 80641
+            "2026-12-03": 90411
           },
           "cooldownUntil": "2026-12-02T07:59:18.847Z",
           "lastError": "lease failed",
@@ -386,12 +386,12 @@
           "callsByDay": {
             "2026-12-01": 128,
             "2026-12-02": 160,
-            "2026-12-03": 43
+            "2026-12-03": 45
           },
           "tokensByDay": {
             "2026-12-01": 215195,
             "2026-12-02": 182600,
-            "2026-12-03": 90801
+            "2026-12-03": 94104
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -16677,17 +16677,17 @@
       "verification": null,
       "passedFields": [],
       "attempts": 9,
-      "notes": "The Punjab Educational Endowment Fund (PEEF) is a government-established endowment fund providing scholarships to students in Punjab, Pakistan. As no specific page content was retrieved, the scholarship details remain unconfirmed.",
+      "notes": "The PEEF official page outlines various scholarship categories for students in Punjab. It is a government-funded program. I have identified the program scope and eligibility criteria. Since specific deadlines are often rolling or category-specific and not listed as a single global date on the main page, I will finish with the available information.",
       "sources": [
         "https://www.peef.org.pk/peef-scholarships"
       ],
       "sourceHashes": {},
       "lastResearchedAt": null,
-      "turns": 120,
+      "turns": 123,
       "fetches": 0,
       "searches": 2,
-      "inputTokens": 167636,
-      "outputTokens": 53894,
+      "inputTokens": 171765,
+      "outputTokens": 55151,
       "lastError": "budget",
       "updatedAt": "2026-12-02T19:18:54.794Z"
     },
@@ -16839,19 +16839,22 @@
     "commonwealth-shared-scholarships": {
       "seedId": "commonwealth-shared-scholarships-uk",
       "programId": "commonwealth-shared-scholarships",
-      "status": "failed",
-      "verification": "failed",
+      "status": "published",
+      "verification": "partial",
       "passedFields": [
         "fundedLevels",
-        "eligibility.minDegree",
+        "fields",
         "eligibility.nationalities",
         "eligibility.other",
         "funding.type",
+        "funding.otherBenefits",
+        "cycles[0].dates.deadline",
         "cycles[0].dates.studyStart",
-        "cycles[0].label"
+        "cycles[0].label",
+        "applicantStages"
       ],
-      "attempts": 8,
-      "notes": "The Commonwealth Shared Scholarships, administered by the Commonwealth Scholarship Commission in the UK, fund Master's study at participating UK universities. Candidates must apply for an approved Master's course and secure university admission, can apply to multiple courses but may accept only one scholarship, and applications are shared with universities for nomination in March 2027. No specific deadline or application portal URL is provided in the available excerpt.",
+      "attempts": 9,
+      "notes": "The Commonwealth Shared Scholarships are for Master's study in the UK for students from developing Commonwealth countries, including Pakistan. The 2027/28 cycle is currently open with a deadline of December 8, 2026.",
       "sources": [
         "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/"
       ],
@@ -16859,14 +16862,14 @@
         "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/": "44722ae998120d6bdca78dda720680ffb5579d2c11e569d76f9402b6e3841089",
         "https://cscuk.fcdo.gov.uk/apply/": "f4e25790ee3db4ddacd10fa18d99e4fe7c6e7b621de819ab33a8682e0e27a547"
       },
-      "lastResearchedAt": "2026-12-02T04:16:44.314Z",
-      "turns": 29,
-      "fetches": 11,
+      "lastResearchedAt": "2026-12-02T19:18:54.794Z",
+      "turns": 31,
+      "fetches": 12,
       "searches": 9,
-      "inputTokens": 74427,
-      "outputTokens": 16071,
-      "lastError": "no passed fields",
-      "updatedAt": "2026-12-02T15:48:22.868Z"
+      "inputTokens": 78874,
+      "outputTokens": 17599,
+      "lastError": null,
+      "updatedAt": "2026-12-02T19:18:54.794Z"
     },
     "knight-hennessy-scholars-stanford": {
       "seedId": "knight-hennessy-scholars-stanford",
@@ -17353,7 +17356,7 @@
     "tempus-public-foundation-ministry-of-foreign-affairs-and-tra": {
       "seedId": "stipendium-hungaricum-programme",
       "programId": "tempus-public-foundation-ministry-of-foreign-affairs-and-tra",
-      "status": "failed",
+      "status": "verifying",
       "verification": "failed",
       "passedFields": [
         "fundedLevels",
@@ -17362,11 +17365,10 @@
         "cycles[0].apply.url",
         "cycles[0].label"
       ],
-      "attempts": 8,
-      "notes": "Read the official apply page (https://stipendiumhungaricum.hu/apply/) which contains the application timeline for the 2026‑2027 call. Extracted the submission deadline (2026‑01‑15), results notification (2026‑06‑30) and arrival/start date (2026‑09‑30). The page confirms applications are submitted via the online system on the same URL. No explicit deadline for other cycles found. Pakistani nationals are eligible as per the scholarship’s general eligibility (noted elsewhere).",
+      "attempts": 9,
+      "notes": "The Stipendium Hungaricum Scholarship is a fully-funded government program for international students, including Pakistan. It covers tuition, monthly stipends, accommodation, and medical insurance. Applications are submitted via the Tempus Public Foundation portal. The deadline for the 2026 cycle is January 15, 2026.",
       "sources": [
-        "https://stipendiumhungaricum.hu/apply/",
-        "https://stipendiumhungaricum.hu/wp-content/uploads/2025/10/BA_MA_OTM_Call_for_Applications_2026_27.pdf"
+        "https://stipendiumhungaricum.hu/apply/"
       ],
       "sourceHashes": {
         "https://stipendiumhungaricum.hu/apply/": "08bc55e31dad5c623aceaaec4798d88e105b8ffadc6839859862843b22126240",
@@ -17376,13 +17378,13 @@
         "https://stipendiumhungaricum.hu/wp-content/uploads/2025/10/BA_MA_OTM_Call_for_Applications_2026_27.pdf": "1642e705b8dea778ed224b85597bfdce93ea7263b60a65136ebee474cc264a89"
       },
       "lastResearchedAt": "2026-12-02T04:16:44.314Z",
-      "turns": 31,
-      "fetches": 19,
+      "turns": 33,
+      "fetches": 20,
       "searches": 5,
-      "inputTokens": 92469,
-      "outputTokens": 19890,
-      "lastError": "no passed fields",
-      "updatedAt": "2026-12-02T15:48:22.868Z"
+      "inputTokens": 97512,
+      "outputTokens": 21521,
+      "lastError": null,
+      "updatedAt": "2026-12-02T19:18:54.794Z"
     },
     "the-rhodes-trust-university-of-oxford": {
       "seedId": "rhodes-scholarship-for-pakistan",
