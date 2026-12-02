@@ -298,12 +298,12 @@
         "2026-11-29": 1,
         "2026-12-01": 333,
         "2026-12-02": 401,
-        "2026-12-03": 245
+        "2026-12-03": 246
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
-        "2026-12-03": 515867
+        "2026-12-03": 517448
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -369,12 +369,12 @@
           "callsByDay": {
             "2026-12-01": 113,
             "2026-12-02": 119,
-            "2026-12-03": 86
+            "2026-12-03": 87
           },
           "tokensByDay": {
             "2026-12-01": 183827,
             "2026-12-02": 71697,
-            "2026-12-03": 183551
+            "2026-12-03": 185132
           },
           "cooldownUntil": null,
           "lastError": null,
@@ -16227,12 +16227,14 @@
     "hec-need-based": {
       "seedId": "hec",
       "programId": "hec-need-based",
-      "status": "verifying",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "eligibility.nationalities",
         "eligibility.other",
+        "funding.type",
         "funding.otherBenefits",
+        "details",
         "cycles[0].label"
       ],
       "attempts": 4,
@@ -16245,7 +16247,7 @@
         "https://www.hec.gov.pk/english/scholarshipsgrants/NBS/Pages/How-To-Apply.aspx": "7768006cd504e4819502340b9eb9a3a822fb550352f52d7e57a545640505e506",
         "https://www.hec.gov.pk/english/scholarshipsgrants/NBS/Pages/Scholarship-Award-Process.aspx": "33ec5d18b91d33d1e501a1482bb31ffcde87d8ec6d055a0f924267e3cfe14eef"
       },
-      "lastResearchedAt": "2026-12-01T09:36:19.559Z",
+      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
       "turns": 11,
       "fetches": 5,
       "searches": 3,
@@ -16264,7 +16266,7 @@
         "cycles[0].dates.deadline",
         "cycles[0].label"
       ],
-      "attempts": 4,
+      "attempts": 5,
       "notes": "I have confirmed the Sindh Endowment Fund Scholarship (SEEF) details from the official government portal. The deadline for the 2026 cycle is August 31, 2026. I have sufficient information to complete the draft.",
       "sources": [
         "https://seef.sindh.gov.pk/news/apply-online-seef-scholarship-program-2026"
@@ -16280,7 +16282,7 @@
       "inputTokens": 41887,
       "outputTokens": 10446,
       "lastError": null,
-      "updatedAt": "2026-12-02T20:57:21.492Z"
+      "updatedAt": "2026-12-02T21:13:36.405Z"
     },
     "sindh-matric-scholarship": {
       "seedId": "sindh-matric",

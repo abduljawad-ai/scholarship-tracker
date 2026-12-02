@@ -1,44 +1,27 @@
 {
   "programId": "hec-need-based",
   "seedId": "hec",
-  "researchedAt": "2026-12-01T09:36:19.559Z",
-  "notes": "HEC Need-Based Scholarship is for students already enrolled in participating Pakistani universities. Applications are handled internally by university Financial Aid Offices (ISAC). No centralized deadline exists as it is institution-specific. I have sufficient information to conclude the research.",
+  "researchedAt": "2026-12-02T21:13:36.405Z",
+  "notes": "The HEC Need-Based Scholarship is a program for financially disadvantaged students enrolled in participating public sector universities in Pakistan. Applications are handled internally by the university's Financial Aid Office (FAO). There is no centralized application portal or deadline.",
   "sources": [
     {
       "url": "https://www.hec.gov.pk/english/scholarshipsgrants/NBS/Pages/default.aspx",
       "title": null,
       "parentUrl": null,
       "class": "gov"
-    },
-    {
-      "url": "https://www.hec.gov.pk/english/scholarshipsgrants/NBS/Pages/How-To-Apply.aspx",
-      "title": null,
-      "parentUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/NBS/Pages/default.aspx",
-      "class": "gov"
-    },
-    {
-      "url": "https://www.hec.gov.pk/english/scholarshipsgrants/NBS/Pages/Scholarship-Award-Process.aspx",
-      "title": null,
-      "parentUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/NBS/Pages/How-To-Apply.aspx",
-      "class": "gov"
     }
   ],
   "support": [],
-  "sectionSources": {
-    "cycles": [
-      "https://www.hec.gov.pk/english/scholarshipsgrants/NBS/Pages/How-To-Apply.aspx"
-    ]
-  },
   "verifier": {
     "ok": false,
     "problems": [
       {
         "field": "fundedLevels",
-        "problem": "The source does not specify the degree levels (bachelor/master) covered, only that it is for 'higher education' at participating public sector universities."
+        "problem": "The page does not specify the degree levels (bachelor/master) covered by the scholarship."
       },
       {
         "field": "applicantStages",
-        "problem": "The source does not specify the applicant stages; it only mentions students enrolled in participating universities."
+        "problem": "The page does not specify the applicant stages."
       }
     ],
     "fixes": {
@@ -48,18 +31,20 @@
     "passedFields": [
       "eligibility.nationalities",
       "eligibility.other",
+      "funding.type",
       "funding.otherBenefits",
+      "details",
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:1",
     "warning": "same-provider-key"
   },
   "usage": {
-    "turns": 7,
-    "fetches": 3,
-    "searches": 3,
-    "inputTokens": 13033,
-    "outputTokens": 2324
+    "turns": 2,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 4403,
+    "outputTokens": 1590
   }
 }
