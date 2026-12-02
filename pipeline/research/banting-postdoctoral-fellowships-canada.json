@@ -1,8 +1,8 @@
 {
   "programId": "banting-postdoctoral-fellowships-canada",
   "seedId": "banting-postdoctoral-fellowships-canada",
-  "researchedAt": "2026-12-01T17:27:35.781Z",
-  "notes": "The Banting Postdoctoral Fellowships program is a government-funded initiative for postdoctoral researchers. It offers $70,000 per year for 2 years. The 2024 cycle deadline was September 17, 2024. The program is open to international applicants, including those from Pakistan. I have sufficient information to draft the entry.",
+  "researchedAt": "2026-12-02T21:13:36.405Z",
+  "notes": "The Banting Postdoctoral Fellowships program is a Canadian government initiative for postdoctoral researchers. The official website states that the program is currently archived and no longer accepting applications, directing users to the new Canada Postdoctoral Research Award program. I have confirmed eligibility criteria for international applicants (including Pakistan) and the nature of the fellowship.",
   "sources": [
     {
       "url": "https://banting.fellowships-bourses.gc.ca/en/home-accueil.html",
@@ -11,64 +11,59 @@
       "class": "official-provider"
     },
     {
-      "url": "https://banting.fellowships-bourses.gc.ca/en/app-dem_overview-apercu.html",
+      "url": "https://banting.fellowships-bourses.gc.ca/en/app-dem_elig-adm.html",
       "title": null,
       "parentUrl": "https://banting.fellowships-bourses.gc.ca/en/home-accueil.html",
       "class": "official-provider"
     }
   ],
-  "support": [],
-  "sectionSources": {
-    "cycles": [
-      "https://banting.fellowships-bourses.gc.ca/en/app-dem_overview-apercu.html"
-    ]
-  },
+  "support": [
+    {
+      "field": "eligibility.nationalities",
+      "value": "PK",
+      "sourceUrl": "https://banting.fellowships-bourses.gc.ca/en/app-dem_elig-adm.html",
+      "quote": "Canadian citizens, permanent residents of Canada and foreign citizens are eligible to apply"
+    },
+    {
+      "field": "eligibility.other",
+      "value": "Must not hold a tenure-track or tenured faculty position",
+      "sourceUrl": "https://banting.fellowships-bourses.gc.ca/en/app-dem_elig-adm.html",
+      "quote": "Applicants must not hold a tenure-track or tenured faculty position, nor can they be on leave from such a position."
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicant must be a postdoctoral researcher, not a PhD student. The current stage should be 'phd' (as they must hold a PhD) but the funded level is 'postdoc' (which is not in the allowed list, so it should be mapped to the highest available level or corrected)."
+        "problem": "The draft lists 'phd' as the applicant stage, but the program is for postdoctoral researchers who have already completed their PhD."
       },
       {
-        "field": "cycles[0].dates.deadline",
-        "problem": "The deadline is explicitly stated as 2024-09-17 in the source."
-      },
-      {
-        "field": "cycles[0].dates.resultsDate",
-        "problem": "The source provides an anticipated notification date of mid-February 2025."
+        "field": "eligibility.nationalities",
+        "problem": "The draft restricts eligibility to 'PK' (Pakistan), but the source states that citizens of any country are eligible."
       }
     ],
     "fixes": {
-      "applicantStages": [
-        "phd"
-      ],
-      "cycles[0].dates.deadline": "2024-09-17",
-      "cycles[0].dates.resultsDate": "2025-02-15"
+      "applicantStages": [],
+      "eligibility.nationalities": []
     },
     "passedFields": [
       "fundedLevels",
-      "fields",
       "eligibility.minDegree",
-      "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
-      "funding.currency",
-      "funding.otherBenefits",
-      "cycles[0].label",
-      "applicantStages",
-      "cycles[0].dates.deadline",
-      "cycles[0].dates.resultsDate"
+      "details",
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:1",
     "warning": "same-provider-key"
   },
   "usage": {
-    "turns": 11,
+    "turns": 3,
     "fetches": 1,
     "searches": 1,
-    "inputTokens": 17585,
-    "outputTokens": 2897
+    "inputTokens": 8275,
+    "outputTokens": 1063
   }
 }
