@@ -301,12 +301,12 @@
         "2026-11-29": 1,
         "2026-12-01": 333,
         "2026-12-02": 401,
-        "2026-12-03": 598
+        "2026-12-03": 601
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
-        "2026-12-03": 1538610
+        "2026-12-03": 1548492
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -356,12 +356,12 @@
             "2026-11-29": 1,
             "2026-12-01": 92,
             "2026-12-02": 122,
-            "2026-12-03": 204
+            "2026-12-03": 205
           },
           "tokensByDay": {
             "2026-12-01": 151993,
             "2026-12-02": 85472,
-            "2026-12-03": 513920
+            "2026-12-03": 516420
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -372,12 +372,12 @@
           "callsByDay": {
             "2026-12-01": 113,
             "2026-12-02": 119,
-            "2026-12-03": 209
+            "2026-12-03": 211
           },
           "tokensByDay": {
             "2026-12-01": 183827,
             "2026-12-02": 71697,
-            "2026-12-03": 552891
+            "2026-12-03": 560273
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -17053,19 +17053,20 @@
     "unsw-international-scholarships": {
       "seedId": "unsw-international-scholarships",
       "programId": "unsw-international-scholarships",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
-        "fields",
+        "eligibility.nationalities",
         "eligibility.other",
         "funding.type",
         "funding.otherBenefits",
+        "details",
         "cycles[0].label",
         "applicantStages"
       ],
       "attempts": 8,
-      "notes": "The UNSW International Student Award provides a 20% tuition reduction for new international students (including Pakistani citizens) starting in 2026 or 2027. It applies to Diploma, Undergraduate, and Postgraduate coursework programs. Application is via the UNSW Applicant Portal by submitting a 500-word personal statement. No specific deadline is listed; it is an ongoing assessment for new applicants.",
+      "notes": "The UNSW International Student Award is a tuition-based scholarship for international students, including those from Pakistan. It provides a 20% contribution towards tuition fees for students commencing in 2026 and 2027. The application requires a personal statement of up to 500 words submitted via the UNSW Applicant Portal. The award is not deferrable and cannot be combined with certain other tuition arrangements.",
       "sources": [
         "https://www.scholarships.unsw.edu.au/",
         "https://www.scholarships.unsw.edu.au/international-student-award"
@@ -17076,12 +17077,12 @@
         "https://www.scholarships.unsw.edu.au/": "98dd73f6d1b203dfae6190403d23fc5a047dd7aae50ed90de90d6227d62a0b03",
         "https://www.scholarships.unsw.edu.au/international-student-award#apply": "666c4edcc198b67943b32bd21892a8d29d428de2a3349be1d0e5307e5f475322"
       },
-      "lastResearchedAt": "2026-12-02T04:16:44.314Z",
-      "turns": 21,
-      "fetches": 8,
-      "searches": 9,
-      "inputTokens": 53253,
-      "outputTokens": 7449,
+      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
+      "turns": 24,
+      "fetches": 9,
+      "searches": 10,
+      "inputTokens": 61291,
+      "outputTokens": 8801,
       "lastError": null,
       "updatedAt": "2026-12-02T21:13:36.405Z"
     },
@@ -19034,6 +19035,25 @@
       "searches": 0,
       "inputTokens": 6010,
       "outputTokens": 1565,
+      "lastError": null,
+      "updatedAt": "2026-12-02T21:13:36.405Z"
+    },
+    "candidate:chevening-sids-scholarship-2026": {
+      "seedId": "candidate:chevening-sids-scholarship-2026",
+      "programId": null,
+      "status": "researching",
+      "verification": null,
+      "passedFields": [],
+      "attempts": 1,
+      "notes": null,
+      "sources": [],
+      "sourceHashes": {},
+      "lastResearchedAt": null,
+      "turns": 0,
+      "fetches": 0,
+      "searches": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
       "lastError": null,
       "updatedAt": "2026-12-02T21:13:36.405Z"
     }
