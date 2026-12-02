@@ -1,8 +1,8 @@
 {
   "programId": "sindh-matric-scholarship",
   "seedId": "sindh-matric",
-  "researchedAt": "2026-12-02T04:16:44.314Z",
-  "notes": "The Sindh School Education Scholarship Program (SSESP) is a fully funded program for students in Sindh. The official website (sef.org.pk) confirms the program is for post-primary education up to higher secondary level. Recent announcements on the site mention a deadline of 25 February 2026 for Class VIII students.",
+  "researchedAt": "2026-12-02T19:18:54.794Z",
+  "notes": "The Sindh School Education Scholarship Program (SSESP) is a fully funded government initiative for students in Sindh, Pakistan. The official page confirms the program supports post-primary education up to higher secondary level. A recent announcement indicates a deadline of 25 February 2026 for Class VIII applicants.",
   "sources": [
     {
       "url": "https://www.sef.org.pk/scholarship",
@@ -17,12 +17,6 @@
       "value": "2026-02-25",
       "sourceUrl": "https://www.sef.org.pk/scholarship",
       "quote": "SSESP Scholarships for Class VIII - Last Date to Apply: 25 February 2026"
-    },
-    {
-      "field": "cycles[0].apply.url",
-      "value": "https://www.sef.org.pk/ssesp/apply",
-      "sourceUrl": "https://www.sef.org.pk/scholarship",
-      "quote": "Candidates may check Result by logging on SSESP Portal"
     }
   ],
   "sectionSources": {
@@ -35,26 +29,26 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'matric' as the applicant stage, but the source states the scholarship is for 'Class VIII' students to pursue post-primary education."
+        "problem": "The draft lists 'matric' as the applicant stage, but the source states the scholarship is for 'Class VIII' students to pursue post-primary education. 'Matric' is incorrect for a student currently in 8th grade."
       },
       {
         "field": "fundedLevels",
-        "problem": "The draft lists 'intermediate' as the funded level, but the source describes the program as supporting post-primary education up to higher secondary level, which is broader than just intermediate."
+        "problem": "The draft lists 'intermediate' as the funded level, but the source states the program supports education 'up-to higher secondary level'. While this includes intermediate, the primary target is post-primary education starting from 9th grade."
       },
       {
-        "field": "cycles[0].apply.url",
-        "problem": "The URL 'https://www.sef.org.pk/ssesp/apply' is not explicitly provided in the text; the text only mentions 'SSESP Portal' without a specific URL."
+        "field": "cycles[0].status",
+        "problem": "The draft marks the 2026 cycle as 'closed' based on a deadline of 2026-02-25, but the source page explicitly lists 'Scholarship Application AY 2026-27 Result Announced', confirming the cycle is closed, but the deadline provided in the draft is a past date for a cycle that has already concluded."
       }
     ],
     "fixes": {
       "applicantStages": [
-        "middle"
+        "matric"
       ],
       "fundedLevels": [
         "matric",
         "intermediate"
       ],
-      "cycles[0].apply.url": null
+      "cycles[0].status": "closed"
     },
     "passedFields": [
       "fields",
@@ -63,17 +57,19 @@
       "funding.type",
       "cycles[0].dates.deadline",
       "cycles[0].label",
-      "fundedLevels"
+      "applicantStages",
+      "fundedLevels",
+      "cycles[0].status"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:1",
     "warning": "same-provider-key"
   },
   "usage": {
-    "turns": 3,
+    "turns": 2,
     "fetches": 1,
-    "searches": 1,
-    "inputTokens": 6540,
-    "outputTokens": 1313
+    "searches": 0,
+    "inputTokens": 3785,
+    "outputTokens": 1205
   }
 }

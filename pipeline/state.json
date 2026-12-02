@@ -286,12 +286,12 @@
         "2026-11-29": 1,
         "2026-12-01": 333,
         "2026-12-02": 401,
-        "2026-12-03": 11
+        "2026-12-03": 17
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
-        "2026-12-03": 23023
+        "2026-12-03": 35385
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -341,12 +341,12 @@
             "2026-11-29": 1,
             "2026-12-01": 92,
             "2026-12-02": 122,
-            "2026-12-03": 3
+            "2026-12-03": 6
           },
           "tokensByDay": {
             "2026-12-01": 151993,
             "2026-12-02": 85472,
-            "2026-12-03": 6580
+            "2026-12-03": 11201
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -357,12 +357,12 @@
           "callsByDay": {
             "2026-12-01": 113,
             "2026-12-02": 119,
-            "2026-12-03": 3
+            "2026-12-03": 4
           },
           "tokensByDay": {
             "2026-12-01": 183827,
             "2026-12-02": 71697,
-            "2026-12-03": 6257
+            "2026-12-03": 8578
           },
           "cooldownUntil": "2026-12-02T07:59:18.847Z",
           "lastError": "lease failed",
@@ -374,12 +374,12 @@
           "callsByDay": {
             "2026-12-01": 128,
             "2026-12-02": 160,
-            "2026-12-03": 5
+            "2026-12-03": 7
           },
           "tokensByDay": {
             "2026-12-01": 215195,
             "2026-12-02": 182600,
-            "2026-12-03": 10186
+            "2026-12-03": 15606
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -16270,8 +16270,8 @@
     "sindh-matric-scholarship": {
       "seedId": "sindh-matric",
       "programId": "sindh-matric-scholarship",
-      "status": "verifying",
-      "verification": "failed",
+      "status": "published",
+      "verification": "partial",
       "passedFields": [
         "fields",
         "eligibility.nationalities",
@@ -16279,7 +16279,9 @@
         "funding.type",
         "cycles[0].dates.deadline",
         "cycles[0].label",
-        "fundedLevels"
+        "applicantStages",
+        "fundedLevels",
+        "cycles[0].status"
       ],
       "attempts": 11,
       "notes": "The Sindh School Education Scholarship Program (SSESP) is a fully funded government initiative for students in Sindh, Pakistan. The official page confirms the program supports post-primary education up to higher secondary level. A recent announcement indicates a deadline of 25 February 2026 for Class VIII applicants.",
@@ -16290,7 +16292,7 @@
         "https://www.sef.org.pk/scholarship": "be3b076b74e409be74a7d18dde9bf9d498d2ea91f109a125fd65ec6bf359a773",
         "https://sef.org.pk/ssesp/apply": "16be4378975976dbeb73edb018940d71694f203d5bf36b8f1efed3703c7a3c0b"
       },
-      "lastResearchedAt": "2026-12-02T04:16:44.314Z",
+      "lastResearchedAt": "2026-12-02T19:18:54.794Z",
       "turns": 39,
       "fetches": 12,
       "searches": 14,
@@ -16503,7 +16505,7 @@
     "saarc-higher-education-commission-hec-pakistan": {
       "seedId": "hec-saarc-chair-fellowship-scholarship",
       "programId": "saarc-higher-education-commission-hec-pakistan",
-      "status": "failed",
+      "status": "verifying",
       "verification": "failed",
       "passedFields": [
         "fundedLevels",
@@ -16518,8 +16520,8 @@
         "cycles[0].dates.deadline",
         "cycles[0].dates.studyStart"
       ],
-      "attempts": 8,
-      "notes": "Read HEC announcement page for SAARC scholarship at Bangladesh University of Professionals (BUP) 2026‑27. It offers four seats for Pakistan with 80% tuition waiver (US$180/semester) and mentions accommodation costs. Important dates: last date to apply 31 December 2026, classes commence 31 January 2027. Application is to be made directly to BUP; further info on BUP International Students website.",
+      "attempts": 9,
+      "notes": "The HEC page provides details for the 2026-27 SAARC scholarship at BUP, Bangladesh. It offers an 80% tuition waiver for Pakistani students. The deadline is 31 December 2026, and classes start 31 January 2027. Applicants must apply directly to BUP.",
       "sources": [
         "https://www.hec.gov.pk/english/HECAnnouncements/Pages/SAARC-Scholarship.aspx"
       ],
@@ -16527,13 +16529,13 @@
         "https://www.hec.gov.pk/english/HECAnnouncements/Pages/SAARC-Scholarship.aspx": "0ca6f529b9a9b76912d53b83987de310c2d71b33cbd7c706d5c8dbe23fc81780"
       },
       "lastResearchedAt": "2026-12-02T04:16:44.314Z",
-      "turns": 15,
-      "fetches": 8,
+      "turns": 17,
+      "fetches": 9,
       "searches": 0,
-      "inputTokens": 27225,
-      "outputTokens": 10858,
-      "lastError": "no passed fields",
-      "updatedAt": "2026-12-02T15:48:22.868Z"
+      "inputTokens": 31070,
+      "outputTokens": 12433,
+      "lastError": null,
+      "updatedAt": "2026-12-02T19:18:54.794Z"
     },
     "higher-education-commission-hec-pakistan-campus-france": {
       "seedId": "hec-pak-france-peridot-research-program",
