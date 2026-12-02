@@ -1,8 +1,8 @@
 {
   "programId": "hec-law-graduates-scholarship-program",
   "seedId": "hec-law-graduates-scholarship-program",
-  "researchedAt": "2026-12-02T04:16:44.314Z",
-  "notes": "I have read the HEC Law Graduates Scholarship Program for Balochistan for Study Abroad page. It provides background and mentions batches, but does not currently list an active application deadline or a specific application portal URL. I have sufficient information to conclude the research as no further specific dates are provided on the official page.",
+  "researchedAt": "2026-12-02T21:13:36.405Z",
+  "notes": "The Law Graduates Scholarship Program for Balochistan for Study Abroad is a government-funded initiative by the HEC. The program is currently inactive, with no open cycles or deadlines listed on the official page. The project was approved in 2018 for a five-year duration to award 100 scholarships in batches.",
   "sources": [
     {
       "url": "https://www.hec.gov.pk/english/scholarshipsgrants/LGSP/Pages/default.aspx",
@@ -12,23 +12,23 @@
     }
   ],
   "support": [],
-  "sectionSources": {
-    "cycles": [
-      "https://www.hec.gov.pk/english/scholarshipsgrants/LGSP/Pages/default.aspx"
-    ]
-  },
   "verifier": {
     "ok": false,
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' as the applicant stage, but the program is for 'Law Graduates', implying they already hold a bachelor's degree in Law."
+        "problem": "The draft lists 'bachelor' as the applicant stage, but the page states the program is for 'Law students' and 'Law graduates', which implies the applicant must hold a law degree (bachelor of law) to pursue higher education."
+      },
+      {
+        "field": "sources[0].lastVerified",
+        "problem": "The date 2026-12-03 is in the future and cannot be a valid verification date."
       }
     ],
     "fixes": {
       "applicantStages": [
-        "master"
-      ]
+        "bachelor"
+      ],
+      "sources[0].lastVerified": null
     },
     "passedFields": [
       "fundedLevels",
@@ -36,19 +36,19 @@
       "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
-      "funding.otherBenefits",
+      "details",
       "cycles[0].label",
       "applicantStages"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key"
   },
   "usage": {
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 3193,
-    "outputTokens": 871
+    "inputTokens": 4425,
+    "outputTokens": 1184
   }
 }
