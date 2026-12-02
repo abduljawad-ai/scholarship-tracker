@@ -301,12 +301,12 @@
         "2026-11-29": 1,
         "2026-12-01": 333,
         "2026-12-02": 401,
-        "2026-12-03": 430
+        "2026-12-03": 435
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
-        "2026-12-03": 1050116
+        "2026-12-03": 1067327
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -356,12 +356,12 @@
             "2026-11-29": 1,
             "2026-12-01": 92,
             "2026-12-02": 122,
-            "2026-12-03": 143
+            "2026-12-03": 145
           },
           "tokensByDay": {
             "2026-12-01": 151993,
             "2026-12-02": 85472,
-            "2026-12-03": 338312
+            "2026-12-03": 345686
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -372,12 +372,12 @@
           "callsByDay": {
             "2026-12-01": 113,
             "2026-12-02": 119,
-            "2026-12-03": 153
+            "2026-12-03": 154
           },
           "tokensByDay": {
             "2026-12-01": 183827,
             "2026-12-02": 71697,
-            "2026-12-03": 382786
+            "2026-12-03": 387421
           },
           "cooldownUntil": null,
           "lastError": null,
@@ -389,12 +389,12 @@
           "callsByDay": {
             "2026-12-01": 128,
             "2026-12-02": 160,
-            "2026-12-03": 134
+            "2026-12-03": 136
           },
           "tokensByDay": {
             "2026-12-01": 215195,
             "2026-12-02": 182600,
-            "2026-12-03": 329018
+            "2026-12-03": 334220
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -16824,19 +16824,18 @@
     "commonwealth-scholarship-commission-in-the-uk-csc-uk": {
       "seedId": "commonwealth-phd-scholarships-uk",
       "programId": "commonwealth-scholarship-commission-in-the-uk-csc-uk",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
         "eligibility.other",
         "funding.type",
+        "details",
         "cycles[0].dates.deadline",
-        "cycles[0].dates.studyStart",
-        "cycles[0].label",
-        "applicantStages"
+        "cycles[0].label"
       ],
       "attempts": 4,
-      "notes": "The Commonwealth PhD Scholarship for least developed countries and vulnerable states is for full-time doctoral study in the UK. Pakistan is not currently listed as a least developed country or vulnerable state under the OECD DAC classification used for this specific scheme. The application cycle for 2027/28 is closed.",
+      "notes": "The Commonwealth PhD Scholarships for Least Developed Countries and Vulnerable States are restricted to specific countries classified by the OECD DAC. Pakistan is not included in this list, making Pakistani students ineligible for this specific scholarship scheme.",
       "sources": [
         "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-phd-scholarships-for-least-developed-countries-and-vulnerable-states/"
       ],
@@ -16844,19 +16843,19 @@
         "https://www.hec.gov.pk/english/HECAnnouncements/Pages/CW-Scholarship.aspx": "02b83981883c24f444e54a1f25e200169e2f511723b1eb3d57ebeb5bc9bede23",
         "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-phd-scholarships-for-least-developed-countries-and-vulnerable-states/": "c2ec98db5fc7ced933d10ec0b39f11ba68e0deb5f7db1c624df1f8d08d7920e8"
       },
-      "lastResearchedAt": "2026-12-01T17:27:35.781Z",
-      "turns": 6,
-      "fetches": 2,
+      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
+      "turns": 8,
+      "fetches": 3,
       "searches": 2,
-      "inputTokens": 13376,
-      "outputTokens": 2873,
+      "inputTokens": 19108,
+      "outputTokens": 4489,
       "lastError": null,
       "updatedAt": "2026-12-02T21:13:36.405Z"
     },
     "commonwealth-shared-scholarships": {
       "seedId": "commonwealth-shared-scholarships-uk",
       "programId": "commonwealth-shared-scholarships",
-      "status": "published",
+      "status": "verifying",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -16870,8 +16869,8 @@
         "cycles[0].label",
         "applicantStages"
       ],
-      "attempts": 9,
-      "notes": "The Commonwealth Shared Scholarships are for Master's study in the UK for students from developing Commonwealth countries, including Pakistan. The 2027/28 cycle is currently open with a deadline of December 8, 2026.",
+      "attempts": 10,
+      "notes": "I have read the official Commonwealth Shared Scholarships page. It is a Master's program for students from developing Commonwealth countries (including Pakistan). It is fully funded, covering tuition and living costs. The application process involves applying to both the university and the CSC Central portal. The deadline for the 2027/28 cycle is December 8, 2026.",
       "sources": [
         "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/"
       ],
@@ -16880,13 +16879,13 @@
         "https://cscuk.fcdo.gov.uk/apply/": "f4e25790ee3db4ddacd10fa18d99e4fe7c6e7b621de819ab33a8682e0e27a547"
       },
       "lastResearchedAt": "2026-12-02T19:18:54.794Z",
-      "turns": 31,
-      "fetches": 12,
+      "turns": 33,
+      "fetches": 13,
       "searches": 9,
-      "inputTokens": 78874,
-      "outputTokens": 17599,
+      "inputTokens": 84500,
+      "outputTokens": 19393,
       "lastError": null,
-      "updatedAt": "2026-12-02T19:18:54.794Z"
+      "updatedAt": "2026-12-02T21:13:36.405Z"
     },
     "knight-hennessy-scholars-stanford": {
       "seedId": "knight-hennessy-scholars-stanford",
