@@ -1,52 +1,82 @@
 {
   "programId": "provision-of-higher-education-opportunities-for-the-students",
   "seedId": "hec-balochistan-fata-opportunities",
-  "researchedAt": "2026-12-01T17:27:35.781Z",
-  "notes": "The scholarship is for students from Balochistan and erstwhile FATA to pursue undergraduate studies. The official HEC page confirms the deadline for the current batch (Batch-V) is December 14, 2026.",
+  "researchedAt": "2026-12-02T04:16:44.314Z",
+  "notes": "Identified the scholarship program for Balochistan and FATA students. The application portal is https://www.scholarship.hec.gov.pk. The deadline is December 14, 2026. All necessary information for the draft has been gathered.",
   "sources": [
     {
       "url": "https://www.hec.gov.pk/english/scholarshipsgrants/BF-III/Pages/default.aspx",
       "title": null,
       "parentUrl": null,
       "class": "gov"
+    },
+    {
+      "url": "https://www.hec.gov.pk/english/scholarshipsgrants/BF-III/Pages/How-to-Apply.aspx",
+      "title": null,
+      "parentUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/BF-III/Pages/default.aspx",
+      "class": "gov"
     }
   ],
   "support": [
     {
-      "field": "cycles[0].dates.deadline",
-      "value": "2026-12-14",
-      "sourceUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/BF-III/Pages/default.aspx",
-      "quote": "The deadline for submission of online applications is Monday, December 14, 2026."
+      "field": "cycles[0].apply.url",
+      "value": "https://www.scholarship.hec.gov.pk",
+      "sourceUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/BF-III/Pages/How-to-Apply.aspx",
+      "quote": "Applicants are required to submit their applications online through the HEC website at https://www.hec.gov.pk/site/bf3​ or www.scholarship.hec.gov.pk"
     }
   ],
   "sectionSources": {
     "cycles": [
-      "https://www.hec.gov.pk/english/scholarshipsgrants/BF-III/Pages/default.aspx"
+      "https://www.hec.gov.pk/english/scholarshipsgrants/BF-III/Pages/default.aspx",
+      "https://www.hec.gov.pk/english/scholarshipsgrants/BF-III/Pages/How-to-Apply.aspx"
     ]
   },
   "verifier": {
-    "ok": true,
-    "problems": [],
-    "fixes": {},
+    "ok": false,
+    "problems": [
+      {
+        "field": "applicantStages",
+        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the scholarship is specifically for 'Undergraduate Scholarships' for students holding a domicile/local certificate, implying they are at the intermediate level."
+      },
+      {
+        "field": "fundedLevels",
+        "problem": "The draft lists 'master' and 'phd' as funded levels, but the source explicitly states this is for 'Undergraduate Scholarships'."
+      },
+      {
+        "field": "cycles[0].dates.deadline",
+        "problem": "The deadline is missing from the draft but is explicitly stated in the source as December 14, 2026."
+      }
+    ],
+    "fixes": {
+      "applicantStages": [
+        "intermediate"
+      ],
+      "fundedLevels": [
+        "bachelor"
+      ],
+      "cycles[0].dates.deadline": "2026-12-14"
+    },
     "passedFields": [
-      "fundedLevels",
-      "applicantStages",
       "fields",
       "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
-      "cycles[0].dates.deadline",
-      "cycles[0].label"
+      "funding.otherBenefits",
+      "cycles[0].apply.url",
+      "cycles[0].label",
+      "applicantStages",
+      "fundedLevels",
+      "cycles[0].dates.deadline"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key"
   },
   "usage": {
-    "turns": 2,
-    "fetches": 1,
-    "searches": 0,
-    "inputTokens": 3634,
-    "outputTokens": 1374
+    "turns": 6,
+    "fetches": 3,
+    "searches": 2,
+    "inputTokens": 13663,
+    "outputTokens": 2797
   }
 }

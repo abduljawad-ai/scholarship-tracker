@@ -120,11 +120,11 @@
         "2026-11-28": 9,
         "2026-11-29": 91,
         "2026-12-01": 74,
-        "2026-12-02": 8
+        "2026-12-02": 9
       },
       "tokensByDay": {
         "2026-12-01": 113911,
-        "2026-12-02": 18835
+        "2026-12-02": 20923
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -134,11 +134,11 @@
             "2026-11-28": 2,
             "2026-11-29": 17,
             "2026-12-01": 6,
-            "2026-12-02": 1
+            "2026-12-02": 2
           },
           "tokensByDay": {
             "2026-12-01": 8376,
-            "2026-12-02": 1722
+            "2026-12-02": 3810
           },
           "cooldownUntil": "2026-12-01T18:07:54.640Z",
           "lastError": "lease failed",
@@ -279,11 +279,11 @@
       "callsByDay": {
         "2026-11-29": 1,
         "2026-12-01": 333,
-        "2026-12-02": 8
+        "2026-12-02": 10
       },
       "tokensByDay": {
         "2026-12-01": 551015,
-        "2026-12-02": 20749
+        "2026-12-02": 27563
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -332,11 +332,11 @@
           "callsByDay": {
             "2026-11-29": 1,
             "2026-12-01": 92,
-            "2026-12-02": 6
+            "2026-12-02": 8
           },
           "tokensByDay": {
             "2026-12-01": 151993,
-            "2026-12-02": 16355
+            "2026-12-02": 23169
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -16222,32 +16222,36 @@
     "provision-of-higher-education-opportunities-for-the-students": {
       "seedId": "hec-balochistan-fata-opportunities",
       "programId": "provision-of-higher-education-opportunities-for-the-students",
-      "status": "researching",
-      "verification": "passed",
+      "status": "published",
+      "verification": "partial",
       "passedFields": [
-        "fundedLevels",
-        "applicantStages",
         "fields",
         "eligibility.nationalities",
         "eligibility.other",
         "funding.type",
-        "cycles[0].dates.deadline",
-        "cycles[0].label"
+        "funding.otherBenefits",
+        "cycles[0].apply.url",
+        "cycles[0].label",
+        "applicantStages",
+        "fundedLevels",
+        "cycles[0].dates.deadline"
       ],
       "attempts": 7,
-      "notes": "The scholarship is for students from Balochistan and erstwhile FATA to pursue undergraduate studies. The official HEC page confirms the deadline for the current batch (Batch-V) is December 14, 2026.",
+      "notes": "Identified the scholarship program for Balochistan and FATA students. The application portal is https://www.scholarship.hec.gov.pk. The deadline is December 14, 2026. All necessary information for the draft has been gathered.",
       "sources": [
-        "https://www.hec.gov.pk/english/scholarshipsgrants/BF-III/Pages/default.aspx"
+        "https://www.hec.gov.pk/english/scholarshipsgrants/BF-III/Pages/default.aspx",
+        "https://www.hec.gov.pk/english/scholarshipsgrants/BF-III/Pages/How-to-Apply.aspx"
       ],
       "sourceHashes": {
-        "https://www.hec.gov.pk/english/scholarshipsgrants/BF-III/Pages/default.aspx": "d1d3e2054daa07ae12cb3162297a1ac20d86147c971ac24b5e2d8747ef81d2da"
+        "https://www.hec.gov.pk/english/scholarshipsgrants/BF-III/Pages/default.aspx": "d1d3e2054daa07ae12cb3162297a1ac20d86147c971ac24b5e2d8747ef81d2da",
+        "https://www.hec.gov.pk/english/scholarshipsgrants/BF-III/Pages/How-to-Apply.aspx": "048cdea3fcee85383be8674ea6b22365dbe2d04a0f997b968920fe182ad115f9"
       },
-      "lastResearchedAt": "2026-12-01T17:27:35.781Z",
-      "turns": 12,
-      "fetches": 6,
-      "searches": 0,
-      "inputTokens": 20361,
-      "outputTokens": 7767,
+      "lastResearchedAt": "2026-12-02T04:16:44.314Z",
+      "turns": 18,
+      "fetches": 9,
+      "searches": 2,
+      "inputTokens": 34024,
+      "outputTokens": 10564,
       "lastError": null,
       "updatedAt": "2026-12-02T04:16:44.314Z"
     },
@@ -18376,10 +18380,10 @@
     "hec-allama-iqbal-afghan-scholarships": {
       "seedId": "hec-allama-iqbal-afghan-scholarships",
       "programId": "hec-allama-iqbal-afghan-scholarships",
-      "status": "failed",
+      "status": "researching",
       "verification": null,
       "passedFields": [],
-      "attempts": 1,
+      "attempts": 2,
       "notes": "The Allama Muhammad Iqbal Scholarships for Afghan Students (Phase-III) is exclusively for Afghan nationals, not Pakistani students. No other scholarship programs for Pakistani students were found on this specific HEC page.",
       "sources": [
         "https://www.hec.gov.pk/english/scholarshipsgrants/amisp/Pages/default.aspx"
@@ -18393,8 +18397,8 @@
       "searches": 0,
       "inputTokens": 3263,
       "outputTokens": 704,
-      "lastError": "empty draft",
-      "updatedAt": "2026-12-01T17:27:35.781Z"
+      "lastError": null,
+      "updatedAt": "2026-12-02T04:16:44.314Z"
     },
     "lums-national-outreach-programme": {
       "seedId": "lums-national-outreach-programme",
