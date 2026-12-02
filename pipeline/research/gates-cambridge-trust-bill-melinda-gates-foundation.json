@@ -1,8 +1,8 @@
 {
   "programId": "gates-cambridge-trust-bill-melinda-gates-foundation",
   "seedId": "gates-cambridge-scholarship",
-  "researchedAt": "2026-12-02T19:18:54.794Z",
-  "notes": "The Gates Cambridge Scholarship is a fully-funded postgraduate program for international students (including Pakistanis) at the University of Cambridge. I have confirmed the eligibility, the application timeline for the 2027/8 cycle, and the fact that it covers PhD, MSc/MLitt, and one-year postgraduate courses. I have sufficient information to finish.",
+  "researchedAt": "2026-12-02T21:13:36.405Z",
+  "notes": "The Gates Cambridge Scholarship is a fully-funded postgraduate scholarship for international students (including Pakistanis) to study at the University of Cambridge. It covers PhD, MSc/MLitt, and one-year postgraduate courses. The application process is integrated into the University's Graduate Application Portal. I have identified the application requirements, including the four selection criteria questions, the need for a specific Gates Cambridge reference, and the requirement for a research proposal for PhD applicants. The timeline for 2027/8 entry is available.",
   "sources": [
     {
       "url": "https://www.gatescambridge.org/",
@@ -11,7 +11,7 @@
       "class": "official-provider"
     },
     {
-      "url": "https://www.gatescambridge.org/apply/",
+      "url": "https://www.gatescambridge.org/apply/how-to-apply/",
       "title": null,
       "parentUrl": "https://www.gatescambridge.org/",
       "class": "official-provider"
@@ -19,33 +19,33 @@
     {
       "url": "https://www.gatescambridge.org/apply/timeline/",
       "title": null,
-      "parentUrl": "https://www.gatescambridge.org/",
+      "parentUrl": "https://www.gatescambridge.org/apply/how-to-apply/",
       "class": "official-provider"
     }
   ],
   "support": [],
-  "sectionSources": {
-    "cycles": [
-      "https://www.gatescambridge.org/apply/timeline/"
-    ]
-  },
   "verifier": {
     "ok": false,
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'master' as an applicant stage, but the scholarship is for postgraduate study (PhD, MSc/MLitt). Applicants must typically hold a bachelor's degree to apply for these programs."
+        "problem": "The draft lists 'bachelor' as the applicant stage for a postgraduate scholarship, but the source indicates applicants must be applying for postgraduate admission, implying they already hold or are completing a bachelor's degree."
+      },
+      {
+        "field": "cycles[0].status",
+        "problem": "The status is marked as 'open', but the provided timeline shows the application deadlines for the 2027/8 cycle have passed (December 2026/January 2027)."
       },
       {
         "field": "cycles[0].dates.deadline",
-        "problem": "The draft lists the deadline as null, but the source provides specific deadlines for the 2027/8 academic year (December 8, 2026, or January 6, 2027, depending on the course)."
+        "problem": "The deadline is null, but the source provides specific dates (October 2026, December 2026, and January 2027)."
       }
     ],
     "fixes": {
       "applicantStages": [
         "bachelor"
       ],
-      "cycles[0].dates.deadline": "2027-01-06"
+      "cycles[0].status": "closed",
+      "cycles[0].dates.deadline": null
     },
     "passedFields": [
       "fundedLevels",
@@ -54,19 +54,20 @@
       "eligibility.other",
       "funding.type",
       "funding.otherBenefits",
+      "details",
       "cycles[0].label",
       "applicantStages",
-      "cycles[0].dates.deadline"
+      "cycles[0].status"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key"
   },
   "usage": {
     "turns": 4,
     "fetches": 2,
-    "searches": 0,
-    "inputTokens": 7500,
-    "outputTokens": 1355
+    "searches": 1,
+    "inputTokens": 12642,
+    "outputTokens": 1574
   }
 }
