@@ -301,12 +301,12 @@
         "2026-11-29": 1,
         "2026-12-01": 333,
         "2026-12-02": 401,
-        "2026-12-03": 491
+        "2026-12-03": 495
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
-        "2026-12-03": 1231309
+        "2026-12-03": 1245322
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -356,12 +356,12 @@
             "2026-11-29": 1,
             "2026-12-01": 92,
             "2026-12-02": 122,
-            "2026-12-03": 163
+            "2026-12-03": 165
           },
           "tokensByDay": {
             "2026-12-01": 151993,
             "2026-12-02": 85472,
-            "2026-12-03": 398726
+            "2026-12-03": 403476
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -372,12 +372,12 @@
           "callsByDay": {
             "2026-12-01": 113,
             "2026-12-02": 119,
-            "2026-12-03": 175
+            "2026-12-03": 176
           },
           "tokensByDay": {
             "2026-12-01": 183827,
             "2026-12-02": 71697,
-            "2026-12-03": 451573
+            "2026-12-03": 456528
           },
           "cooldownUntil": null,
           "lastError": null,
@@ -389,12 +389,12 @@
           "callsByDay": {
             "2026-12-01": 128,
             "2026-12-02": 160,
-            "2026-12-03": 153
+            "2026-12-03": 154
           },
           "tokensByDay": {
             "2026-12-01": 215195,
             "2026-12-02": 182600,
-            "2026-12-03": 381010
+            "2026-12-03": 385318
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -17507,7 +17507,7 @@
     "aga-khan-development-network-akdn": {
       "seedId": "akf-international-scholarship-programme",
       "programId": "aga-khan-development-network-akdn",
-      "status": "researching",
+      "status": "verifying",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -17521,7 +17521,7 @@
         "applicantStages"
       ],
       "attempts": 4,
-      "notes": "The Aga Khan Foundation International Scholarship Programme (AKF ISP) is a cost-sharing (50% grant, 50% loan) program for postgraduate studies (Master's and PhD). It is open to Pakistani students. The 2026-2027 cycle is closed; the next cycle opens in early 2027. Applications are handled by local country contacts.",
+      "notes": "The Aga Khan Foundation International Scholarship Programme (AKF ISP) provides 50% grant and 50% loan for postgraduate studies (Master's and PhD) to students from select countries, including Pakistan. The application process is decentralized through local AKF offices. The 2026-2027 cycle is closed; the next cycle opens in early 2027.",
       "sources": [
         "https://the.akdn/en/what-we-do/developing-human-capacity/education/international-scholarships"
       ],
@@ -17529,11 +17529,11 @@
         "https://the.akdn/en/what-we-do/developing-human-capacity/education/international-scholarships": "b3cfb0009023853a7e2496950cb6597227a7323be9686feca3dc332b52fa81a0"
       },
       "lastResearchedAt": "2026-12-01T09:36:19.559Z",
-      "turns": 4,
-      "fetches": 2,
+      "turns": 6,
+      "fetches": 3,
       "searches": 0,
-      "inputTokens": 7807,
-      "outputTokens": 3180,
+      "inputTokens": 13079,
+      "outputTokens": 4997,
       "lastError": null,
       "updatedAt": "2026-12-02T21:13:36.405Z"
     },
@@ -17916,13 +17916,24 @@
         "fundedLevels",
         "applicantStages",
         "fields",
+        "eligibility.ageMax",
+        "eligibility.minDegree",
+        "eligibility.englishTest",
+        "eligibility.nationalities",
+        "eligibility.other",
         "funding.type",
-        "cycles[0].label"
+        "funding.otherBenefits",
+        "details",
+        "cycles[0].dates.opens",
+        "cycles[0].dates.studyStart",
+        "cycles[0].label",
+        "cycles[0].dates.deadline"
       ],
-      "attempts": 9,
-      "notes": "The Schwarzman Scholars Program is a fully funded master's degree in Global Affairs at Tsinghua University. It is open to international students, including Pakistanis. The program covers tuition, room and board, travel, and provides a stipend. Specific cycle dates are not currently listed on the main page, so they are left as null.",
+      "attempts": 10,
+      "notes": "Schwarzman Scholars is a one-year master's program at Tsinghua University, Beijing. It is open to international students, including Pakistanis. The program is fully funded. Applicants must hold an undergraduate degree and be between 18-28 years old. The application process includes a resume, two essays, transcripts, three letters of recommendation, and a video introduction. The current cycle for the class of 2028-2029 is upcoming (April 2027 - September 2027).",
       "sources": [
-        "https://www.schwarzmanscholars.org/"
+        "https://www.schwarzmanscholars.org/",
+        "https://www.schwarzmanscholars.org/admissions/"
       ],
       "sourceHashes": {
         "https://www.schwarzmanscholars.org/": "12eb0f4fafe499df6e1c27ce467462f69c717fdeac0f093859717802280613a2",
@@ -17930,14 +17941,14 @@
         "https://www.schwarzmanscholars.org/admissions/": "29b73ea7e725de6eb50046a8e4db235ec587b3b996736965e8b884f39c06717d",
         "https://connect.schwarzmanscholars.org/apply/": "61a0a7a5dc1430b685a997efdc4ad34286e4e97c15f42e2a795efd65523c5d21"
       },
-      "lastResearchedAt": "2026-12-02T19:18:54.794Z",
-      "turns": 31,
-      "fetches": 11,
+      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
+      "turns": 33,
+      "fetches": 12,
       "searches": 5,
-      "inputTokens": 64722,
-      "outputTokens": 16030,
+      "inputTokens": 70407,
+      "outputTokens": 17403,
       "lastError": null,
-      "updatedAt": "2026-12-02T19:18:54.794Z"
+      "updatedAt": "2026-12-02T21:13:36.405Z"
     },
     "international-cooperation-and-development-fund-taiwanicdf": {
       "seedId": "taiwan-icdf-higher-education-scholarship",

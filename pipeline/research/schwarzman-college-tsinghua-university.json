@@ -1,49 +1,69 @@
 {
   "programId": "schwarzman-college-tsinghua-university",
   "seedId": "schwarzman-scholars-program",
-  "researchedAt": "2026-12-02T19:18:54.794Z",
-  "notes": "The Schwarzman Scholars Program is a fully funded master's degree in Global Affairs at Tsinghua University. It is open to international students, including Pakistanis. The program covers tuition, room and board, travel, and provides a stipend. Specific cycle dates are not currently listed on the main page, so they are left as null.",
+  "researchedAt": "2026-12-02T21:13:36.405Z",
+  "notes": "Schwarzman Scholars is a one-year master's program at Tsinghua University, Beijing. It is open to international students, including Pakistanis. The program is fully funded. Applicants must hold an undergraduate degree and be between 18-28 years old. The application process includes a resume, two essays, transcripts, three letters of recommendation, and a video introduction. The current cycle for the class of 2028-2029 is upcoming (April 2027 - September 2027).",
   "sources": [
     {
       "url": "https://www.schwarzmanscholars.org/",
       "title": null,
       "parentUrl": null,
       "class": "official-provider"
+    },
+    {
+      "url": "https://www.schwarzmanscholars.org/admissions/",
+      "title": null,
+      "parentUrl": "https://www.schwarzmanscholars.org/",
+      "class": "official-provider"
     }
   ],
-  "support": [],
-  "sectionSources": {
-    "cycles": [
-      "https://www.schwarzmanscholars.org/"
-    ]
-  },
+  "support": [
+    {
+      "field": "eligibility.ageMax",
+      "value": 28,
+      "sourceUrl": "https://www.schwarzmanscholars.org/admissions/",
+      "quote": "Candidates must be at least 18 but not yet 29 years of age as of August 1 of their Schwarzman Scholars enrollment year"
+    },
+    {
+      "field": "cycles[0].dates.opens",
+      "value": "2027-04-01",
+      "sourceUrl": "https://www.schwarzmanscholars.org/admissions/",
+      "quote": "The U.S. and Global application for the class of 2028-2029 will be open from April 2027 to September 2027."
+    },
+    {
+      "field": "cycles[0].dates.studyStart",
+      "value": "2028-08-01",
+      "sourceUrl": "https://www.schwarzmanscholars.org/admissions/",
+      "quote": "Program Begins: Aug 2028"
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "eligibility.nationalities",
-        "problem": "The provided excerpt does not confirm that Pakistani students are eligible."
-      },
-      {
-        "field": "eligibility.other",
-        "problem": "The provided excerpt does not confirm the bachelor's degree requirement."
-      },
-      {
-        "field": "funding.otherBenefits",
-        "problem": "The provided excerpt does not confirm the specific list of benefits."
+        "field": "cycles[0].dates.deadline",
+        "problem": "The draft has null for the deadline, but the source indicates the application period ends in September 2027."
       }
     ],
     "fixes": {
-      "eligibility.nationalities": null,
-      "eligibility.other": null,
-      "funding.otherBenefits": null
+      "cycles[0].dates.deadline": "2027-09-30"
     },
     "passedFields": [
       "fundedLevels",
       "applicantStages",
       "fields",
+      "eligibility.ageMax",
+      "eligibility.minDegree",
+      "eligibility.englishTest",
+      "eligibility.nationalities",
+      "eligibility.other",
       "funding.type",
-      "cycles[0].label"
+      "funding.otherBenefits",
+      "details",
+      "cycles[0].dates.opens",
+      "cycles[0].dates.studyStart",
+      "cycles[0].label",
+      "cycles[0].dates.deadline"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:2",
@@ -53,7 +73,7 @@
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 4416,
-    "outputTokens": 1400
+    "inputTokens": 5685,
+    "outputTokens": 1373
   }
 }
