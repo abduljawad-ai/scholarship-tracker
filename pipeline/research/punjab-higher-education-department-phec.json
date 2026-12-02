@@ -1,8 +1,8 @@
 {
   "programId": "punjab-higher-education-department-phec",
   "seedId": "punjab-honhaar-undergraduate-scholarship",
-  "researchedAt": "2026-12-01T10:45:11.635Z",
-  "notes": "The CM Punjab Honhaar Scholarship Program is a government-funded initiative providing 100% tuition fee coverage for undergraduate students in Punjab. It covers 70 selected disciplines across public, partner private, and federal institutions. Eligibility requires Punjab domicile, specific family income thresholds, and enrollment in selected disciplines. The deadline for Phase-IV is November 09, 2026.",
+  "researchedAt": "2026-12-02T21:13:36.405Z",
+  "notes": "Accessed the official CM Punjab Honhaar Scholarship Program portal. The program provides 100% tuition fee coverage for students in selected disciplines at public and partner private/federal institutions in Punjab. Eligibility is based on merit, domicile, and family income thresholds. The portal is currently closed, with the last deadline for Phase-IV being November 09, 2026.",
   "sources": [
     {
       "url": "https://honhaarscholarship.punjabhec.gov.pk/",
@@ -19,46 +19,42 @@
       "quote": "The last date for submission of online applications is November 09, 2026."
     }
   ],
-  "sectionSources": {
-    "cycles": [
-      "https://honhaarscholarship.punjabhec.gov.pk/"
-    ]
-  },
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].status",
-        "problem": "The page explicitly states 'Portal Closed', but the draft lists the status as 'open'."
+        "field": "applicantStages",
+        "problem": "The draft includes 'bachelor' as an applicant stage, but the program is for students enrolled in the 1st semester/year or 2nd semester/year onward of their degree, meaning they are currently at the bachelor level while studying, not applying from a lower stage."
       },
       {
-        "field": "cycles[0].dates.deadline",
-        "problem": "The provided source text does not contain the date 2026-11-09; the page excerpt does not mention a specific deadline date."
+        "field": "cycles[0].label",
+        "problem": "The excerpt mentions Phase-IV, but the draft does not provide a specific date for the opening of this phase, and the portal is currently closed."
       }
     ],
     "fixes": {
-      "cycles[0].status": "closed",
-      "cycles[0].dates.deadline": null
+      "applicantStages": [
+        "intermediate"
+      ]
     },
     "passedFields": [
       "fundedLevels",
-      "applicantStages",
       "fields",
       "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
-      "cycles[0].label",
-      "cycles[0].status"
+      "details",
+      "cycles[0].dates.deadline",
+      "applicantStages"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:1",
     "warning": "same-provider-key"
   },
   "usage": {
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 4366,
-    "outputTokens": 2082
+    "inputTokens": 5476,
+    "outputTokens": 2008
   }
 }
