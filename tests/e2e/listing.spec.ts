@@ -1,4 +1,22 @@
 import { expect, test } from '@playwright/test'
+import { readFileSync } from 'node:fs'
+import path from 'node:path'
+import { formatDate } from '../../src/lib/format'
+
+interface SeedProgram {
+  eligibility: { other: string[] }
+  cycles: Array<{ label: string; dates: { deadline: string | null } }>
+}
+
+/**
+ * Read the same published data the page renders, so a data refresh cannot turn
+ * a UI assertion into a false failure.
+ */
+function seed(programId: string): SeedProgram {
+  return JSON.parse(
+    readFileSync(path.join(process.cwd(), 'src/data/programs', `${programId}.json`), 'utf8'),
+  ) as SeedProgram
+}
 
 test('a listing with no application link shows no Apply button', async ({ page }) => {
   await page.goto('/listing/commonwealth-shared-scholarships/')
@@ -164,10 +182,13 @@ test('a cycle with no dates shows one honest deadline cell, not four empty ones'
 test('other requirements render as separate rows, never a run-on paragraph', async ({
   page,
 }) => {
+  const requirements = seed('daad-epos').eligibility.other
   await page.goto('/listing/daad-epos/')
   const rows = page.locator('.requirement-list > li')
-  await expect(rows).toHaveCount(3)
-  await expect(rows.first()).toContainText('development or newly industrialised country')
+  await expect(rows).toHaveCount(requirements.length)
+  for (const [index, requirement] of requirements.entries()) {
+    await expect(rows.nth(index)).toHaveText(requirement)
+  }
 })
 
 test('the provider timeline appears when it exists', async ({ page }) => {
@@ -215,15 +236,21 @@ test('changing cycle updates the summary and keeps panels readable without JS', 
   page,
   browser,
 }) => {
+  const [current, next] = seed('iba-karachi-nthp').cycles
+  expect(current?.dates.deadline).not.toBeNull()
+  expect(next?.dates.deadline).not.toBeNull()
+  const currentDeadline = formatDate(current!.dates.deadline!)
+  const nextDeadline = formatDate(next!.dates.deadline!)
+
   await page.goto('/listing/iba-karachi-nthp/')
-  await page.getByRole('tab', { name: '2028' }).click()
-  await expect(page.locator('[data-summary-deadline]').first()).toHaveText('01 Feb 2027')
+  await page.getByRole('tab', { name: next!.label }).click()
+  await expect(page.locator('[data-summary-deadline]').first()).toHaveText(nextDeadline)
 
   const noJs = await browser.newContext({ javaScriptEnabled: false })
   const noJsPage = await noJs.newPage()
   await noJsPage.goto('/listing/iba-karachi-nthp/')
-  await expect(noJsPage.getByText('15 Dec 2026').first()).toBeVisible()
-  await expect(noJsPage.getByText('01 Feb 2027').first()).toBeVisible()
+  await expect(noJsPage.getByText(currentDeadline).first()).toBeVisible()
+  await expect(noJsPage.getByText(nextDeadline).first()).toBeVisible()
   await noJs.close()
 })
 
