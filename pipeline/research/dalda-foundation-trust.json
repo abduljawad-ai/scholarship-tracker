@@ -1,8 +1,8 @@
 {
   "programId": "dalda-foundation-trust",
   "seedId": "dalda-foundation-scholarships",
-  "researchedAt": "2026-12-01T17:27:35.781Z",
-  "notes": "The Dalda Foundation Trust is a non-profit organization in Pakistan that supports education through an annual scholarship program. The application process is conducted annually from July 15th to October 30th, with a focus on ease and accessibility for applicants.",
+  "researchedAt": "2026-12-02T04:16:44.314Z",
+  "notes": "The Dalda Foundation Trust provides scholarships for students in Pakistan. The official website states the application process is annual, running from July 15th to October 30th. I have sufficient information to draft the scholarship details.",
   "sources": [
     {
       "url": "https://daldafoundation.pk/",
@@ -14,13 +14,13 @@
   "support": [
     {
       "field": "cycles[0].dates.opens",
-      "value": "2025-07-15",
+      "value": "2024-07-15",
       "sourceUrl": "https://daldafoundation.pk/",
       "quote": "It is an annual process beginning from 15th July to 30th October."
     },
     {
       "field": "cycles[0].dates.deadline",
-      "value": "2025-10-30",
+      "value": "2024-10-30",
       "sourceUrl": "https://daldafoundation.pk/",
       "quote": "It is an annual process beginning from 15th July to 30th October."
     }
@@ -34,32 +34,39 @@
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].dates.opens",
-        "problem": "The source text states the process is annual from 15th July to 30th October, but does not specify the year 2025."
+        "field": "fundedLevels",
+        "problem": "The source does not specify the funded levels (matric, intermediate, bachelor). It only mentions supporting students in educational pursuits."
       },
       {
-        "field": "cycles[0].dates.deadline",
-        "problem": "The source text states the process is annual from 15th July to 30th October, but does not specify the year 2025."
+        "field": "applicantStages",
+        "problem": "The source does not specify the applicant stages. The draft lists matric and intermediate without evidence."
+      },
+      {
+        "field": "cycles[0].status",
+        "problem": "The status 'upcoming' is an assumption; the source describes an annual process without specifying the current cycle status."
       }
     ],
     "fixes": {
-      "cycles[0].dates.opens": null,
-      "cycles[0].dates.deadline": null
+      "fundedLevels": [],
+      "applicantStages": [],
+      "cycles[0].status": null
     },
     "passedFields": [
-      "fields",
       "eligibility.nationalities",
+      "eligibility.other",
+      "cycles[0].dates.opens",
+      "cycles[0].dates.deadline",
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key"
   },
   "usage": {
-    "turns": 14,
+    "turns": 11,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 42512,
-    "outputTokens": 9355
+    "inputTokens": 34692,
+    "outputTokens": 7195
   }
 }
