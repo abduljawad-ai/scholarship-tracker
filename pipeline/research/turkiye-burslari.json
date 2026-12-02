@@ -1,8 +1,8 @@
 {
   "programId": "turkiye-burslari",
   "seedId": "turkiye",
-  "researchedAt": "2026-12-01T10:45:11.635Z",
-  "notes": "The Türkiye Scholarships 2026 application cycle has concluded (deadline 20 February 2026). The program is fully funded and open to international students, including Pakistanis, for associate, bachelor's, master's, and doctoral degrees.",
+  "researchedAt": "2026-12-02T21:13:36.405Z",
+  "notes": "The official Türkiye Scholarships 2026 announcement page has been read. It confirms the program is fully funded, covers bachelor, master, and PhD levels, and is open to international students including Pakistanis. The application period is 10 January – 20 February 2026.",
   "sources": [
     {
       "url": "https://www.turkiyeburslari.gov.tr/announcements/turkiye-scholarships-2026-applications-121",
@@ -25,46 +25,51 @@
       "quote": "Application Dates: 10 January – 20 February 2026"
     }
   ],
-  "sectionSources": {
-    "cycles": [
-      "https://www.turkiyeburslari.gov.tr/announcements/turkiye-scholarships-2026-applications-121"
-    ]
-  },
   "verifier": {
     "ok": false,
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the source indicates applications are open for those wishing to pursue these degrees, not that they are currently at those stages. Additionally, 'intermediate' is not explicitly mentioned as a requirement in the provided text."
+        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the source indicates applications are open for those wishing to pursue these degrees, implying the applicant must hold the preceding level (e.g., intermediate for bachelor, bachelor for master)."
       },
       {
-        "field": "cycles[0].status",
-        "problem": "The current date is 2026-12-01, and the deadline was 2026-02-20. The status should be 'closed', but the draft lacks evidence for the current date context or verification of the status relative to the current date."
+        "field": "fundedLevels",
+        "problem": "The source explicitly mentions 'associate' degrees as a funded level, which is missing from the draft."
       }
     ],
     "fixes": {
-      "applicantStages": null
+      "applicantStages": [
+        "intermediate",
+        "bachelor"
+      ],
+      "fundedLevels": [
+        "associate",
+        "bachelor",
+        "master",
+        "phd"
+      ]
     },
     "passedFields": [
-      "fundedLevels",
-      "fields",
       "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
       "funding.otherBenefits",
+      "details",
       "cycles[0].dates.opens",
       "cycles[0].dates.deadline",
-      "cycles[0].label"
+      "cycles[0].label",
+      "applicantStages",
+      "fundedLevels"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key"
   },
   "usage": {
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 3781,
-    "outputTokens": 1536
+    "inputTokens": 4920,
+    "outputTokens": 1756
   }
 }
