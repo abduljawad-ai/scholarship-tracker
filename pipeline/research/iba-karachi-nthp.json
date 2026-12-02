@@ -1,8 +1,8 @@
 {
   "programId": "iba-karachi-nthp",
   "seedId": "iba-karachi-nthp",
-  "researchedAt": "2026-12-02T04:16:44.314Z",
-  "notes": "The National Talent Hunt Program (NTHP) is an orientation and aptitude test preparation program by IBA Karachi for students who have completed their HSSC-I. It is not a degree program itself but prepares students for the IBA undergraduate admission process. It provides free training, study materials, and resources. Eligibility requires 80% or above in HSSC-I and financial need.",
+  "researchedAt": "2026-12-02T21:13:36.405Z",
+  "notes": "The National Talent Hunt Program (NTHP) is an orientation and aptitude test preparation program by IBA Karachi for financially deserving students who have completed their HSSC-I (Intermediate). It is not a degree program itself but prepares students for the IBA undergraduate admission process. It covers training, study materials, and mock tests. The program is open to students who have obtained 80% or above in HSSC-I.",
   "sources": [
     {
       "url": "https://nthp.iba.edu.pk/",
@@ -13,55 +13,40 @@
   ],
   "support": [
     {
-      "field": "cycles[0].dates.opens",
-      "value": "2026-10-07",
+      "field": "eligibility.minMarks",
+      "value": "80%",
       "sourceUrl": "https://nthp.iba.edu.pk/",
-      "quote": "The Stage 1 One-page Pre-Application Form will be open from 7 October 2026 to 15 December 2027."
+      "quote": "Have obtained 80% or above marks in the HSSC-I examination from any Board of Secondary Education in Pakistan in the year 2026."
     },
     {
       "field": "cycles[0].dates.deadline",
       "value": "2027-12-15",
       "sourceUrl": "https://nthp.iba.edu.pk/",
       "quote": "The Stage 1 One-page Pre-Application Form will be open from 7 October 2026 to 15 December 2027."
-    },
-    {
-      "field": "cycles[0].dates.resultsDate",
-      "value": "2027-02-01",
-      "sourceUrl": "https://nthp.iba.edu.pk/",
-      "quote": "Only selected students will be notified via email by 1 February 2027."
-    },
-    {
-      "field": "eligibility.minMarks",
-      "value": "80%",
-      "sourceUrl": "https://nthp.iba.edu.pk/",
-      "quote": "Have obtained 80% or above marks in the HSSC-I examination from any Board of Secondary Education in Pakistan in the year 2026."
     }
   ],
-  "sectionSources": {
-    "cycles": [
-      "https://nthp.iba.edu.pk/"
-    ]
-  },
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "fields",
-        "problem": "The fields listed (Business Administration, Computer Science, etc.) are not supported by the provided text, which specifies the program focuses on English Grammar & Composition and Mathematics."
+        "field": "applicantStages",
+        "problem": "The draft lists 'intermediate' as the applicant stage, but the program is for students who have completed HSSC-I (Intermediate) to prepare for undergraduate admission."
       },
       {
-        "field": "applicantStages",
-        "problem": "The draft lists 'intermediate' as the applicant stage, but the program is for students who have completed HSSC-I (which is the first year of intermediate), not those who have completed the full intermediate level."
+        "field": "fields",
+        "problem": "The provided source does not list specific fields of study like Business Administration or Computer Science; it describes a general aptitude test preparation program."
+      },
+      {
+        "field": "details",
+        "problem": "The details block mentions a 'three-week' duration which is not supported by the provided source text."
       }
     ],
     "fixes": {
-      "fields": [
-        "English Grammar & Composition",
-        "Mathematics"
-      ],
       "applicantStages": [
-        "matric"
-      ]
+        "intermediate"
+      ],
+      "fields": [],
+      "details": null
     },
     "passedFields": [
       "fundedLevels",
@@ -71,11 +56,8 @@
       "eligibility.other",
       "funding.type",
       "funding.otherBenefits",
-      "cycles[0].dates.opens",
       "cycles[0].dates.deadline",
-      "cycles[0].dates.resultsDate",
       "cycles[0].label",
-      "fields",
       "applicantStages"
     ],
     "provider": "gemini",
@@ -86,7 +68,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 7537,
-    "outputTokens": 2875
+    "inputTokens": 9331,
+    "outputTokens": 3125
   }
 }
