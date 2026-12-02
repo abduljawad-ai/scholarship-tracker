@@ -1,80 +1,61 @@
 {
   "programId": "higher-education-commission-hec-pakistan-usaid",
   "seedId": "hec-pak-usaid-needs-based-scholarship",
-  "researchedAt": "2026-12-01T09:36:19.559Z",
-  "notes": "The USAID-funded Merit and Needs-Based Scholarship Program (MNBSP) is officially stated as closed for new scholarship intake on the HEC website. The program previously supported undergraduate studies in various fields across 30 partner universities. Since the program is closed, no active cycle or deadline exists.",
+  "researchedAt": "2026-12-02T21:13:36.405Z",
+  "notes": "The USAID-funded Merit and Needs-Based Scholarship Program (MNBSP) is a closed program managed by the HEC. The official page explicitly states that the program is closed for new scholarship intake. I have sufficient information to conclude the draft.",
   "sources": [
     {
       "url": "https://www.hec.gov.pk/english/scholarshipsgrants/USAID-NeedsBased/Pages/default.aspx",
       "title": null,
       "parentUrl": null,
       "class": "gov"
-    },
-    {
-      "url": "https://www.hec.gov.pk/english/scholarshipsgrants/USAID-NeedsBased/Pages/EligibilityCriteria.aspx",
-      "title": null,
-      "parentUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/USAID-NeedsBased/Pages/default.aspx",
-      "class": "gov"
-    },
-    {
-      "url": "https://www.hec.gov.pk/english/scholarshipsgrants/USAID-NeedsBased/Pages/HowToApply.aspx",
-      "title": null,
-      "parentUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/USAID-NeedsBased/Pages/EligibilityCriteria.aspx",
-      "class": "gov"
     }
   ],
-  "support": [
-    {
-      "field": "cycles[0].status",
-      "value": "closed",
-      "sourceUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/USAID-NeedsBased/Pages/default.aspx",
-      "quote": "The Program is closed for new scholarship intake."
-    }
-  ],
-  "sectionSources": {
-    "cycles": [
-      "https://www.hec.gov.pk/english/scholarshipsgrants/USAID-NeedsBased/Pages/default.aspx"
-    ]
-  },
+  "support": [],
   "verifier": {
     "ok": false,
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'intermediate' as the applicant stage, but the program supports Master's/MBA/MS/MPhil degrees, meaning the applicant stage should be 'bachelor'."
+        "problem": "The draft lists 'intermediate' as the applicant stage, but the program supports students pursuing higher education (bachelor's degree), meaning the applicant stage should be 'intermediate' only if they are entering the bachelor's program. However, the program also supports students already enrolled in universities, making 'bachelor' a valid applicant stage as well."
       },
       {
-        "field": "fundedLevels",
-        "problem": "The draft lists 'bachelor' as the funded level, but the eligibility page explicitly states the program is for Master's/MBA/MS/MPhil degree programs."
+        "field": "fields",
+        "problem": "The draft includes 'Agriculture' and 'Business' which were only part of Phase-I. The current program (Phase-II) includes Engineering and Technology, Medicine, Nursing, and Social Sciences, but the excerpt does not explicitly state that Agriculture and Business are still included in Phase-II."
       }
     ],
     "fixes": {
       "applicantStages": [
+        "intermediate",
         "bachelor"
       ],
-      "fundedLevels": [
-        "master"
+      "fields": [
+        "Engineering and Technology",
+        "Medicine",
+        "Nursing",
+        "Social Sciences"
       ]
     },
     "passedFields": [
-      "fields",
+      "fundedLevels",
       "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
       "funding.otherBenefits",
+      "details",
       "cycles[0].label",
       "applicantStages",
-      "fundedLevels"
+      "fields"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key"
   },
   "usage": {
-    "turns": 5,
-    "fetches": 4,
+    "turns": 2,
+    "fetches": 1,
     "searches": 0,
-    "inputTokens": 9344,
-    "outputTokens": 1890
+    "inputTokens": 4804,
+    "outputTokens": 1364
   }
 }

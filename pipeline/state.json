@@ -298,12 +298,12 @@
         "2026-11-29": 1,
         "2026-12-01": 333,
         "2026-12-02": 401,
-        "2026-12-03": 295
+        "2026-12-03": 298
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
-        "2026-12-03": 659460
+        "2026-12-03": 667662
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -353,12 +353,12 @@
             "2026-11-29": 1,
             "2026-12-01": 92,
             "2026-12-02": 122,
-            "2026-12-03": 98
+            "2026-12-03": 99
           },
           "tokensByDay": {
             "2026-12-01": 151993,
             "2026-12-02": 85472,
-            "2026-12-03": 206716
+            "2026-12-03": 209319
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -369,12 +369,12 @@
           "callsByDay": {
             "2026-12-01": 113,
             "2026-12-02": 119,
-            "2026-12-03": 107
+            "2026-12-03": 108
           },
           "tokensByDay": {
             "2026-12-01": 183827,
             "2026-12-02": 71697,
-            "2026-12-03": 247727
+            "2026-12-03": 251147
           },
           "cooldownUntil": null,
           "lastError": null,
@@ -386,12 +386,12 @@
           "callsByDay": {
             "2026-12-01": 128,
             "2026-12-02": 160,
-            "2026-12-03": 90
+            "2026-12-03": 91
           },
           "tokensByDay": {
             "2026-12-01": 215195,
             "2026-12-02": 182600,
-            "2026-12-03": 205017
+            "2026-12-03": 207196
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -16461,36 +16461,35 @@
     "higher-education-commission-hec-pakistan-usaid": {
       "seedId": "hec-pak-usaid-needs-based-scholarship",
       "programId": "higher-education-commission-hec-pakistan-usaid",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
-        "fields",
+        "fundedLevels",
         "eligibility.nationalities",
         "eligibility.other",
         "funding.type",
         "funding.otherBenefits",
+        "details",
         "cycles[0].label",
         "applicantStages",
-        "fundedLevels"
+        "fields"
       ],
       "attempts": 3,
-      "notes": "The USAID-funded Merit and Needs-Based Scholarship Program (MNBSP) is officially stated as closed for new scholarship intake on the HEC website. The program previously supported undergraduate studies in various fields across 30 partner universities. Since the program is closed, no active cycle or deadline exists.",
+      "notes": "The USAID-funded Merit and Needs-Based Scholarship Program (MNBSP) is a closed program managed by the HEC. The official page explicitly states that the program is closed for new scholarship intake. I have sufficient information to conclude the draft.",
       "sources": [
-        "https://www.hec.gov.pk/english/scholarshipsgrants/USAID-NeedsBased/Pages/default.aspx",
-        "https://www.hec.gov.pk/english/scholarshipsgrants/USAID-NeedsBased/Pages/EligibilityCriteria.aspx",
-        "https://www.hec.gov.pk/english/scholarshipsgrants/USAID-NeedsBased/Pages/HowToApply.aspx"
+        "https://www.hec.gov.pk/english/scholarshipsgrants/USAID-NeedsBased/Pages/default.aspx"
       ],
       "sourceHashes": {
         "https://www.hec.gov.pk/english/scholarshipsgrants/USAID-NeedsBased/Pages/default.aspx": "af66a7e254d79388b6ad72c0e48bf4a34a222740c180df89e9aa51845b1e003e",
         "https://www.hec.gov.pk/english/scholarshipsgrants/USAID-NeedsBased/Pages/EligibilityCriteria.aspx": "5c3f09e5de5fd5bfad979ac3a63ebbec5da1d51027b4ab929af7252b70724080",
         "https://www.hec.gov.pk/english/scholarshipsgrants/USAID-NeedsBased/Pages/HowToApply.aspx": "3c7c2d4a43f3ceb6a3470d5df2009fe265ff92d4ddc571743e5853268bbcb22e"
       },
-      "lastResearchedAt": "2026-12-01T09:36:19.559Z",
-      "turns": 7,
-      "fetches": 5,
+      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
+      "turns": 9,
+      "fetches": 6,
       "searches": 0,
-      "inputTokens": 12538,
-      "outputTokens": 3195,
+      "inputTokens": 17342,
+      "outputTokens": 4559,
       "lastError": null,
       "updatedAt": "2026-12-02T21:13:36.405Z"
     },
@@ -17815,7 +17814,7 @@
     "hec-law-graduates-scholarship-program": {
       "seedId": "hec-law-graduates-scholarship-program",
       "programId": "hec-law-graduates-scholarship-program",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -17827,7 +17826,7 @@
         "cycles[0].label",
         "applicantStages"
       ],
-      "attempts": 5,
+      "attempts": 6,
       "notes": "I have read the HEC Law Graduates Scholarship Program for Balochistan for Study Abroad page. It provides background and mentions batches, but does not currently list an active application deadline or a specific application portal URL. I have sufficient information to conclude the research as no further specific dates are provided on the official page.",
       "sources": [
         "https://www.hec.gov.pk/english/scholarshipsgrants/LGSP/Pages/default.aspx"
@@ -17842,7 +17841,7 @@
       "inputTokens": 16096,
       "outputTokens": 5049,
       "lastError": null,
-      "updatedAt": "2026-12-02T04:16:44.314Z"
+      "updatedAt": "2026-12-02T21:13:36.405Z"
     },
     "ihsan-trust-pakistan": {
       "seedId": "ihsan-trust-student-financial-assistance",
