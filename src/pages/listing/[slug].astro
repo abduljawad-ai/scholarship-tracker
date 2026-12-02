@@ -530,6 +530,11 @@ const headApplyNote = headClosed
                 </SectionCard>
               )}
 
+              <DetailBlocks
+                blocks={program.details}
+                sectionId={`${panelId}-details-title`}
+              />
+
               <div class="detail-actions">
                 <ShareButton title={program.title} />
                 <ReportIssueLink program={program} cycle={cycle} />
@@ -560,8 +565,6 @@ const headApplyNote = headClosed
       </section>
     )
   })}
-
-  <DetailBlocks blocks={program.details} />
   </article>
 
   <script>

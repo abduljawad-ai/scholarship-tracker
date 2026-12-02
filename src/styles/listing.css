@@ -714,6 +714,163 @@
   }
 }
 
+/* --------------------------------------------------------------------------
+   Flexible body for new AI facts
+   -------------------------------------------------------------------------- */
+
+/* Inside the sheet this is a section, not a second card. */
+.listing-page .detail-more.details-body {
+  margin: 26px 0 0;
+  padding: 26px 0 0;
+  border: 0;
+  border-top: 1px solid var(--lp-line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.listing-page .detail-more .details-body__head {
+  padding-bottom: 16px;
+  border-bottom-color: var(--lp-line);
+}
+
+.listing-page .detail-more .details-body__kicker {
+  margin: 0 0 6px;
+  color: var(--lp-green);
+  font-size: 10.5px;
+  letter-spacing: 0.075em;
+}
+
+.listing-page .detail-more .details-body__title {
+  margin: 0;
+  color: var(--lp-navy);
+  font-size: 21px;
+  font-weight: 750;
+  letter-spacing: -0.025em;
+}
+
+.listing-page .detail-more .details-body__caption {
+  margin-top: 8px;
+  color: var(--lp-note);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.listing-page .detail-more .details-body__blocks {
+  gap: 22px;
+  margin-top: 20px;
+}
+
+.listing-page .detail-more .details-body__heading {
+  margin-top: 4px;
+  padding-bottom: 8px;
+  border-bottom-color: var(--lp-line);
+  color: var(--lp-navy);
+  font-size: 18px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+.listing-page .detail-more .details-body__subhead {
+  margin: 0 0 8px;
+  color: var(--lp-ink);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.listing-page .detail-more .details-body__list {
+  max-width: 68ch;
+  color: var(--lp-ink);
+  font-size: 16px;
+  line-height: 1.6;
+  list-style-position: outside;
+  padding-inline-start: 24px;
+  overflow-wrap: anywhere;
+}
+
+/* Tailwind's preflight removes list markers; this body is prose and needs them. */
+.listing-page .detail-more ul.details-body__list {
+  list-style-type: disc;
+}
+
+.listing-page .detail-more ol.details-body__list {
+  list-style-type: decimal;
+}
+
+.listing-page .detail-more .details-body__block p {
+  max-width: 68ch;
+  color: var(--lp-ink);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.listing-page .detail-more .details-body__list li::marker {
+  color: var(--lp-green);
+  font-weight: 700;
+}
+
+.listing-page .detail-more .details-body__kv {
+  max-width: 68ch;
+}
+
+.listing-page .detail-more .details-body__kv-row {
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom-color: var(--lp-line);
+}
+
+.listing-page .detail-more .details-body__kv-row dt {
+  color: var(--lp-note);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.listing-page .detail-more .details-body__kv-row dd {
+  color: var(--lp-ink);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.listing-page .detail-more .details-body__table-scroll {
+  border-color: var(--lp-line);
+  border-radius: 12px;
+}
+
+.listing-page .detail-more .details-body__table-scroll:focus-visible {
+  outline-color: var(--lp-green);
+}
+
+.listing-page .detail-more .details-body__table {
+  width: max-content;
+  min-width: 100%;
+}
+
+.listing-page .detail-more .details-body__table th,
+.listing-page .detail-more .details-body__table td {
+  border-bottom-color: var(--lp-line);
+  color: var(--lp-ink);
+}
+
+.listing-page .detail-more .details-body__table th {
+  background: var(--lp-surface-soft);
+  color: var(--lp-note);
+}
+
+.listing-page .detail-more .details-body__hint {
+  display: block;
+  margin-top: 6px;
+  color: var(--lp-note);
+}
+
+@media (max-width: 39.99rem) {
+  .listing-page .detail-more .details-body__kv-row {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .listing-page {
     scroll-behavior: auto;
