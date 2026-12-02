@@ -1,8 +1,8 @@
 {
   "programId": "king-abdullah-university-of-science-and-technology-kaust",
   "seedId": "kaust-fellowship-saudi-arabia",
-  "researchedAt": "2026-12-01T10:45:11.635Z",
-  "notes": "KAUST Fellowship is fully funded for MS, MS/PhD, and PhD students. Pakistani students are eligible. Benefits include full tuition, monthly stipend ($20k-$30k/year), accommodation, health insurance, and relocation support. Admission timelines for Fall 2027 are confirmed: Round 2 deadline is 2027-01-03.",
+  "researchedAt": "2026-12-02T21:13:36.405Z",
+  "notes": "KAUST Fellowship is a fully-funded program for all admitted Master's and PhD students. It covers tuition, monthly stipend, accommodation, health insurance, and relocation. The official page does not list a specific deadline, as admissions are processed on a rolling basis or per program cycle.",
   "sources": [
     {
       "url": "https://www.kaust.edu.sa/en/study/fellowship",
@@ -13,51 +13,43 @@
     {
       "url": "https://admissions.kaust.edu.sa/fees-funding",
       "title": null,
-      "parentUrl": "https://www.kaust.edu.sa/en/study/fellowship",
-      "class": "edu"
-    },
-    {
-      "url": "https://admissions.kaust.edu.sa/how-to-apply/admission-timelines",
-      "title": null,
-      "parentUrl": "https://admissions.kaust.edu.sa/fees-funding",
+      "parentUrl": null,
       "class": "edu"
     }
   ],
-  "support": [],
-  "sectionSources": {
-    "cycles": [
-      "https://admissions.kaust.edu.sa/how-to-apply/admission-timelines"
-    ]
-  },
+  "support": [
+    {
+      "field": "funding.otherBenefits",
+      "value": "Full tuition and bench fee coverage",
+      "sourceUrl": "https://admissions.kaust.edu.sa/fees-funding",
+      "quote": "Full tuition and bench fee coverage (worth up to USD $35,000 per year)"
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].label",
-        "problem": "The draft lists 2027-2028, but the source explicitly provides dates for the 2026-2027 cycle and Fall 2027 entry."
+        "field": "applicantStages",
+        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but KAUST is a graduate research university requiring a bachelor's degree for M.S. programs and a master's degree for Ph.D. programs. The applicant stages should reflect the degree already held."
       },
       {
         "field": "cycles[0].status",
-        "problem": "The status is set to 'open' without a specific deadline or current context provided in the draft."
+        "problem": "The status is set to 'open', but the provided excerpts do not confirm the current application status."
       },
       {
-        "field": "cycles[0].dates.deadline",
-        "problem": "The deadline for Fall 2027 admission is explicitly stated as 3 January 2027."
-      },
-      {
-        "field": "cycles[0].dates.studyStart",
-        "problem": "The study start date for Fall 2027 is 29 August 2027."
+        "field": "details",
+        "problem": "The details block contains specific dollar amounts for stipends that are not explicitly stated in the provided text (the text mentions $20k for M.S. and $25k-$30k for Ph.D., but the draft includes a specific $20k figure for M.S. and a range for Ph.D. that matches, yet the draft also includes a $35k bench fee figure which is supported, but the overall structure is redundant with the funding object)."
       }
     ],
     "fixes": {
-      "cycles[0].label": "2027",
-      "cycles[0].status": "open",
-      "cycles[0].dates.deadline": "2027-01-03",
-      "cycles[0].dates.studyStart": "2027-08-29"
+      "applicantStages": [
+        "bachelor",
+        "master"
+      ],
+      "cycles[0].status": null
     },
     "passedFields": [
       "fundedLevels",
-      "applicantStages",
       "fields",
       "eligibility.nationalities",
       "eligibility.other",
@@ -65,19 +57,17 @@
       "funding.currency",
       "funding.otherBenefits",
       "cycles[0].label",
-      "cycles[0].status",
-      "cycles[0].dates.deadline",
-      "cycles[0].dates.studyStart"
+      "applicantStages"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:1",
     "warning": "same-provider-key"
   },
   "usage": {
-    "turns": 5,
+    "turns": 4,
     "fetches": 2,
-    "searches": 2,
-    "inputTokens": 10104,
-    "outputTokens": 1586
+    "searches": 1,
+    "inputTokens": 11036,
+    "outputTokens": 1982
   }
 }
