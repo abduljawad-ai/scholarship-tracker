@@ -1,8 +1,8 @@
 {
   "programId": "mastercard-foundation",
   "seedId": "mastercard-foundation-scholars-program",
-  "researchedAt": "2026-12-01T09:00:34.141Z",
-  "notes": "The Mastercard Foundation Scholars Program is a network of partner universities and NGOs, not a single scholarship with a centralized tracker. It does not provide a free tracker for Pakistani students. Since the user specifically requested a scholarship that provides a free tracker, and no such 'scholarship' exists (trackers are platforms, not scholarships), I will finish by reporting the findings on the Mastercard Foundation program as the primary research target.",
+  "researchedAt": "2026-12-02T15:48:22.868Z",
+  "notes": "The Mastercard Foundation Scholars Program is a decentralized scholarship program managed by individual partner institutions. It supports secondary, undergraduate, and master's levels. It is not a single application process; applicants must apply directly to partner institutions. No specific eligibility for Pakistani students is mentioned; the program focuses primarily on Africa and Indigenous youth in Canada.",
   "sources": [
     {
       "url": "https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/",
@@ -21,31 +21,36 @@
     "ok": false,
     "problems": [
       {
-        "field": "eligibility.nationalities",
-        "problem": "The source does not state that the program is open to Pakistani students; it mentions a focus on underrepresented backgrounds and Africa-based universities."
+        "field": "applicantStages",
+        "problem": "The draft lists 'bachelor' as an applicant stage for a program that funds bachelor degrees, which is inconsistent with the definition of applicant stage (the level prior to the funded level)."
+      },
+      {
+        "field": "funding.otherBenefits",
+        "problem": "The cited page does not mention accommodation, books, mentoring, counselling, leadership development, or return air tickets."
       }
     ],
     "fixes": {
-      "eligibility.nationalities": null
+      "applicantStages": [
+        "intermediate"
+      ],
+      "funding.otherBenefits": []
     },
     "passedFields": [
       "fundedLevels",
-      "applicantStages",
       "eligibility.other",
       "funding.type",
-      "funding.otherBenefits",
       "cycles[0].label",
-      "eligibility.nationalities"
+      "applicantStages"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key"
   },
   "usage": {
-    "turns": 7,
+    "turns": 2,
     "fetches": 1,
-    "searches": 4,
-    "inputTokens": 19255,
-    "outputTokens": 2254
+    "searches": 0,
+    "inputTokens": 4378,
+    "outputTokens": 1020
   }
 }
