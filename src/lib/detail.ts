@@ -50,6 +50,35 @@ export function summarizeFields(
   }
 }
 
+/**
+ * Eligibility data stores nationalities as ISO codes ("PK"). A student should
+ * read the country, not the code, so decode two-letter values where possible.
+ */
+export function nationalityLabel(value: string): string {
+  const trimmed = value.trim()
+  if (trimmed === '') return ''
+  if (trimmed.toLowerCase() === 'any') return 'Any nationality'
+  if (/^[a-z]{2}$/i.test(trimmed)) {
+    try {
+      return (
+        new Intl.DisplayNames(['en'], { type: 'region' }).of(trimmed.toUpperCase()) ?? trimmed
+      )
+    } catch {
+      return trimmed
+    }
+  }
+  return trimmed
+}
+
+/** Read a stored field list item as a student would. */
+export function fieldLabel(value: string): string {
+  const trimmed = value.trim()
+  const lower = trimmed.toLowerCase()
+  if (lower === 'all') return 'All fields'
+  if (lower === 'various') return 'Various fields'
+  return trimmed
+}
+
 /** Whether any part of the guide has something to render. */
 export function hasGuideContent(guide: Program['guide']): boolean {
   return (

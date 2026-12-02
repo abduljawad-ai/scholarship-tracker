@@ -118,7 +118,10 @@ test('a rich listing renders the permanent reading sections', async ({ page }) =
   for (const name of [/key dates/i, /funding/i, /eligibility/i, /documents/i, /how to apply/i]) {
     await expect(page.getByRole('heading', { name })).toBeVisible()
   }
-  await expect(page.getByText('What is covered')).toBeVisible()
+  await expect(page.locator('.funding-panel__value')).toHaveText('€992')
+  await expect(page.getByText('€992 a month')).toBeVisible()
+  await expect(page.getByText('Tuition fees covered')).toBeVisible()
+  await expect(page.getByText('Travel allowance')).toBeVisible()
   await expect(page.getByText('Good to know')).toBeVisible()
 })
 
@@ -141,6 +144,32 @@ test('eligibility omits missing facts instead of printing Not listed rows', asyn
   await expect(page.getByText(/Eligibility is decided by the provider/i)).toBeVisible()
 })
 
+test('eligibility names the country, not the stored ISO code', async ({ page }) => {
+  await page.goto('/listing/daad-epos/')
+  const openTo = page.locator('.elig-meta__item', { hasText: 'Open to' }).locator('.elig-meta__value')
+  await expect(openTo).toHaveText('Pakistan')
+})
+
+test('a cycle with no dates shows one honest deadline cell, not four empty ones', async ({
+  page,
+}) => {
+  await page.goto('/listing/daad-epos/')
+  const cells = page.locator('.timeline-list > div')
+  await expect(cells).toHaveCount(1)
+  await expect(cells.first()).toContainText('Deadline')
+  await expect(cells.first()).toContainText('Not listed')
+  await expect(page.getByText('No other dates are listed for this cycle.')).toBeVisible()
+})
+
+test('other requirements render as separate rows, never a run-on paragraph', async ({
+  page,
+}) => {
+  await page.goto('/listing/daad-epos/')
+  const rows = page.locator('.requirement-list > li')
+  await expect(rows).toHaveCount(3)
+  await expect(rows.first()).toContainText('development or newly industrialised country')
+})
+
 test('the provider timeline appears when it exists', async ({ page }) => {
   await page.goto('/listing/tempus-public-foundation-ministry-of-foreign-affairs-and-tra/')
   await expect(page.getByText('What happens next')).toBeVisible()
@@ -153,4 +182,56 @@ test('a 74-field list does not overflow at 360px', async ({ page }) => {
   await expect(page.getByText(/Fields of study/i)).toBeVisible()
   const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth)
   expect(scrollWidth).toBeLessThanOrEqual(360)
+})
+
+test('the reading rail and jump links only point at rendered sections', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/listing/knight-hennessy-scholars-stanford/')
+
+  const links = page.locator('.detail-toc a')
+  expect(await links.count()).toBeGreaterThan(0)
+  for (const href of await links.evaluateAll((els) =>
+    els.map((el) => (el as HTMLAnchorElement).getAttribute('href') ?? ''),
+  )) {
+    expect(href.startsWith('#')).toBe(true)
+    await expect(page.locator(href)).toHaveCount(1)
+  }
+
+  const rail = await page.locator('.detail-rail').evaluate((el) => getComputedStyle(el).position)
+  expect(rail).toBe('sticky')
+})
+
+test('the mobile jump list appears and the rail follows the reading sheet', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/listing/chevening-pakistan/')
+
+  await expect(page.locator('.detail-jump')).toBeVisible()
+  const sheet = await page.locator('.detail-sheet').boundingBox()
+  const rail = await page.locator('.detail-rail').boundingBox()
+  expect(sheet!.y).toBeLessThan(rail!.y)
+})
+
+test('changing cycle updates the summary and keeps panels readable without JS', async ({
+  page,
+  browser,
+}) => {
+  await page.goto('/listing/iba-karachi-nthp/')
+  await page.getByRole('tab', { name: '2028' }).click()
+  await expect(page.locator('[data-summary-deadline]').first()).toHaveText('01 Feb 2027')
+
+  const noJs = await browser.newContext({ javaScriptEnabled: false })
+  const noJsPage = await noJs.newPage()
+  await noJsPage.goto('/listing/iba-karachi-nthp/')
+  await expect(noJsPage.getByText('15 Dec 2026').first()).toBeVisible()
+  await expect(noJsPage.getByText('01 Feb 2027').first()).toBeVisible()
+  await noJs.close()
+})
+
+test('an open cycle with a real URL shows one primary Apply action', async ({ page }) => {
+  await page.goto('/listing/fauji-foundation-pakistan/')
+  await expect(page.getByRole('link', { name: /^Apply/i })).toBeVisible()
+  const visiblePrimary = await page.locator('.button--primary').evaluateAll((els) =>
+    els.filter((el) => el.getClientRects().length > 0).length,
+  )
+  expect(visiblePrimary).toBe(1)
 })

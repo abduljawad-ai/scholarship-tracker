@@ -1,5 +1,11 @@
 import { describe, expect, test } from 'vitest'
-import { buildEligibilityRows, hasGuideContent, summarizeFields } from '../../src/lib/detail'
+import {
+  buildEligibilityRows,
+  fieldLabel,
+  hasGuideContent,
+  nationalityLabel,
+  summarizeFields,
+} from '../../src/lib/detail'
 
 describe('buildEligibilityRows', () => {
   test('keeps only the requirement facts that exist, in reading order', () => {
@@ -52,6 +58,26 @@ describe('buildEligibilityRows', () => {
         other: [],
       }),
     ).toEqual([])
+  })
+})
+
+describe('nationalityLabel', () => {
+  test('turns an ISO code into the country a student recognises', () => {
+    expect(nationalityLabel('PK')).toBe('Pakistan')
+    expect(nationalityLabel('us')).toBe('United States')
+  })
+
+  test('keeps a written label and names the open-to-any case', () => {
+    expect(nationalityLabel('Pakistan')).toBe('Pakistan')
+    expect(nationalityLabel('any')).toBe('Any nationality')
+  })
+})
+
+describe('fieldLabel', () => {
+  test('expands the short all/various values into a readable phrase', () => {
+    expect(fieldLabel('all')).toBe('All fields')
+    expect(fieldLabel('Various')).toBe('Various fields')
+    expect(fieldLabel('Engineering')).toBe('Engineering')
   })
 })
 

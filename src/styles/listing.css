@@ -68,6 +68,14 @@
   font-size: 10.5px;
 }
 
+.listing-page .status-badge__icon {
+  display: inline-flex;
+}
+
+.listing-page .status-badge__icon[hidden] {
+  display: none;
+}
+
 .listing-page .detail-summary__place {
   display: inline-flex;
   align-items: center;
@@ -144,10 +152,6 @@
   max-width: 100%;
   white-space: normal;
   overflow-wrap: anywhere;
-}
-
-.listing-page .detail-summary__country-tag {
-  gap: 6px;
 }
 
 /* The three answers are one segmented strip, not three floating cards. */
@@ -423,37 +427,8 @@
 }
 
 /* --------------------------------------------------------------------------
-   Facts, lists and steps
+   Lists and steps
    -------------------------------------------------------------------------- */
-
-.listing-page .detail-facts {
-  gap: 0;
-}
-
-.listing-page .detail-facts + .detail-facts {
-  margin-top: 18px;
-  padding-top: 6px;
-  border-top: 1px solid var(--lp-line);
-}
-
-.listing-page .detail-facts > div {
-  grid-template-columns: minmax(0, 1fr);
-  gap: 3px;
-  padding: 11px 0;
-  border-bottom-color: var(--lp-line);
-}
-
-.listing-page .detail-facts dt {
-  color: var(--lp-note);
-  font-size: 10.5px;
-  letter-spacing: 0.075em;
-}
-
-.listing-page .detail-facts dd {
-  color: var(--lp-ink);
-  font-size: 15px;
-  line-height: 1.5;
-}
 
 .listing-page .detail-fields-more {
   margin-top: 6px;
@@ -572,21 +547,11 @@
   line-height: 1.3;
 }
 
-/* --------------------------------------------------------------------------
-   Funding badge
-   -------------------------------------------------------------------------- */
-
-.listing-page .funding-badges {
-  margin: 0 0 14px;
-}
-
-.listing-page .funding-badges .badge--funding {
-  padding: 5px 11px;
-  border: 1px solid var(--lp-tag-border);
-  border-radius: var(--radius-pill);
-  background: var(--lp-tag-bg);
-  color: var(--lp-tag-text);
-  font-size: 11.5px;
+.listing-page .timeline-note {
+  margin: 10px 0 0;
+  color: var(--lp-note);
+  font-size: 12.5px;
+  line-height: 1.5;
 }
 
 /* --------------------------------------------------------------------------
@@ -670,6 +635,9 @@
 }
 
 .listing-page .status-panel__official a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   color: var(--lp-green);
 }
 
@@ -693,14 +661,6 @@
   color: var(--lp-note);
 }
 
-@media (min-width: 600px) {
-  .listing-page .detail-facts > div {
-    grid-template-columns: minmax(0, 12rem) minmax(0, 1fr);
-    align-items: baseline;
-    gap: 16px;
-  }
-}
-
 @media (min-width: 1024px) {
   .listing-page .dossier {
     grid-template-columns: minmax(0, 1fr) 320px;
@@ -712,6 +672,259 @@
     top: 24px;
     align-self: start;
   }
+}
+
+/* --------------------------------------------------------------------------
+   Funding: the award is a panel, not a row
+   -------------------------------------------------------------------------- */
+
+.listing-page .funding-panel {
+  display: grid;
+  gap: 16px;
+  padding: 18px;
+  border: 1px solid var(--lp-pill-border);
+  border-radius: 18px;
+  background: var(--lp-pill-bg);
+}
+
+.listing-page .funding-panel__primary {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--lp-line);
+  min-width: 0;
+}
+
+.listing-page .funding-panel__label {
+  color: var(--lp-note);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+}
+
+.listing-page .funding-panel__value {
+  color: var(--lp-green-deep);
+  font-size: clamp(27px, 3.2vw, 34px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.listing-page .funding-panel__note {
+  color: var(--lp-note);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.listing-page .funding-panel__type {
+  align-self: start;
+  justify-self: start;
+  margin-top: 4px;
+  padding: 3px 9px;
+  border: 1px solid var(--lp-pill-border);
+  border-radius: var(--radius-pill);
+  background: var(--lp-mint);
+  color: var(--lp-green-deep);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+}
+
+.listing-page .funding-panel__facts {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.listing-page .funding-panel__facts li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--lp-ink);
+  font-size: 14px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.listing-page .funding-panel__facts svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--lp-green);
+}
+
+@media (min-width: 600px) {
+  .listing-page .funding-panel {
+    grid-template-columns: minmax(11rem, 0.85fr) minmax(0, 1.25fr);
+    gap: 22px;
+    padding: 20px;
+  }
+
+  .listing-page .funding-panel__primary {
+    padding: 2px 20px 2px 2px;
+    border-right: 1px solid var(--lp-line);
+    border-bottom: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Eligibility: who it is for, then only the requirements that exist
+   -------------------------------------------------------------------------- */
+
+.listing-page .elig-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8.75rem, 1fr));
+  gap: 8px;
+  margin: 0 0 16px;
+}
+
+.listing-page .elig-meta__item {
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--lp-line);
+  border-radius: 12px;
+  background: var(--lp-surface-soft);
+}
+
+.listing-page .elig-meta__label {
+  display: block;
+  color: var(--lp-note);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+}
+
+.listing-page .elig-meta__value {
+  display: block;
+  margin-top: 2px;
+  color: var(--lp-ink);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.listing-page .requirement-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.listing-page .requirement {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--lp-line);
+  border-radius: 12px;
+  background: var(--lp-card);
+}
+
+.listing-page .requirement__icon {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--lp-mint);
+  color: var(--lp-green);
+}
+
+.listing-page .requirement__body {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.listing-page .requirement__label {
+  color: var(--lp-note);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+}
+
+.listing-page .requirement__value {
+  color: var(--lp-ink);
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.listing-page .requirement-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.listing-page .requirement-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--lp-line);
+  border-radius: 12px;
+  background: var(--lp-card);
+  color: var(--lp-ink);
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.listing-page .requirement-list .requirement__icon {
+  width: 24px;
+  height: 24px;
+  margin-top: 1px;
+}
+
+@media (min-width: 600px) {
+  .listing-page .requirement-grid {
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  }
+
+  .listing-page .document-checklist {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Steps: a real sequence, so the numbers are joined by a line
+   -------------------------------------------------------------------------- */
+
+.listing-page .guide-steps {
+  position: relative;
+}
+
+/* Join the numbers, but stop at the last one: a line must never dangle below
+   the final step. Each item draws the segment down to the next item. */
+.listing-page .guide-steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 13px;
+  top: 28px;
+  bottom: -14px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--lp-mint);
+}
+
+.listing-page .guide-steps li::before {
+  z-index: 1;
 }
 
 /* --------------------------------------------------------------------------
@@ -868,6 +1081,175 @@
   .listing-page .detail-more .details-body__kv-row {
     grid-template-columns: 1fr;
     gap: 3px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Jump list (phones) and on-this-page rail (desktop)
+   -------------------------------------------------------------------------- */
+
+.listing-page .detail-jump {
+  padding: 0;
+  border: 1px solid var(--lp-card-border);
+  border-radius: 16px;
+  background: var(--lp-card);
+  box-shadow: var(--lp-card-shadow);
+  overflow: hidden;
+}
+
+.listing-page .detail-jump__summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 50px;
+  padding: 0 16px;
+  color: var(--lp-ink);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.listing-page .detail-jump__summary::-webkit-details-marker {
+  display: none;
+}
+
+.listing-page .detail-jump__summary::after {
+  content: "+";
+  margin-left: auto;
+  color: var(--lp-green);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.listing-page .detail-jump[open] .detail-jump__summary::after {
+  content: "\2212";
+}
+
+.listing-page .detail-jump__nav {
+  padding: 0 16px 10px;
+}
+
+.listing-page .detail-jump__list {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.listing-page .detail-jump__list li + li {
+  border-top: 1px solid var(--lp-line);
+}
+
+.listing-page .detail-jump__list a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--lp-ink);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.listing-page .detail-jump__list a:hover {
+  color: var(--lp-green);
+}
+
+.listing-page .detail-toc {
+  padding: 18px 18px 10px;
+  border: 1px solid var(--lp-card-border);
+  border-radius: 20px;
+  background: var(--lp-card);
+  box-shadow: var(--lp-card-shadow);
+}
+
+.listing-page .detail-toc__title {
+  margin: 0 0 4px;
+  color: var(--lp-note);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+}
+
+.listing-page .detail-toc__list {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.listing-page .detail-toc__list li + li {
+  border-top: 1px solid var(--lp-line);
+}
+
+.listing-page .detail-toc__list a {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  color: var(--lp-ink);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.listing-page .detail-toc__list a:hover {
+  color: var(--lp-green);
+}
+
+.listing-page .detail-rail {
+  gap: 16px;
+}
+
+/* --------------------------------------------------------------------------
+   Apply bar: the one saturated action, on the home button gradient
+   -------------------------------------------------------------------------- */
+
+.listing-page .apply-bar {
+  bottom: 12px;
+  margin-top: 20px;
+  border: 1px solid var(--lp-card-border);
+  border-radius: 18px;
+  background: var(--lp-card);
+  box-shadow: var(--lp-panel-shadow);
+}
+
+.listing-page .apply-bar__inner {
+  padding: 12px 14px;
+}
+
+.listing-page .apply-bar .button--primary {
+  border-radius: var(--radius-pill);
+  background: var(--lp-btn-bg);
+  color: var(--lp-btn-text);
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: var(--lp-btn-shadow);
+}
+
+.listing-page .apply-bar .button--primary:hover {
+  background: var(--lp-btn-bg-soft);
+  color: var(--lp-btn-text);
+  box-shadow: var(--lp-btn-shadow-hover);
+}
+
+.listing-page .apply-bar .apply-bar__official {
+  color: var(--lp-green);
+  padding-inline: 4px;
+}
+
+@media (min-width: 1024px) {
+  .listing-page .detail-jump {
+    display: none;
+  }
+}
+
+@media (max-width: 1023.98px) {
+  .listing-page .detail-toc {
+    display: none;
   }
 }
 
