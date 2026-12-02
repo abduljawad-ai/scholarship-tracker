@@ -1,8 +1,8 @@
 {
   "programId": "dutch-ministry-of-education-culture-and-science-nuffic",
   "seedId": "netherlands-nl-scholarship",
-  "researchedAt": "2026-12-01T10:45:11.635Z",
-  "notes": "The NL Scholarship is a government-funded partial scholarship for non-EEA students (including Pakistanis) pursuing bachelor's or master's degrees at participating Dutch institutions. It provides €5,000 in the first year. Application is handled directly by the participating institutions, and deadlines vary by institution.",
+  "researchedAt": "2026-12-02T21:13:36.405Z",
+  "notes": "The NL Scholarship is a partial scholarship (€5,000) for non-EEA students (including Pakistanis) pursuing bachelor's or master's degrees in the Netherlands. It is not a full-tuition scholarship. Applications are managed by individual participating institutions, not a central portal. The 2027-2028 cycle is open, but specific deadlines vary by institution.",
   "sources": [
     {
       "url": "https://www.studyinnl.org/finances/nl-scholarship",
@@ -13,29 +13,28 @@
   ],
   "support": [
     {
-      "field": "funding.otherBenefits",
-      "value": "€5,000 in the first year",
+      "field": "eligibility.nationalities",
+      "value": "PK",
       "sourceUrl": "https://www.studyinnl.org/finances/nl-scholarship",
-      "quote": "The scholarship amounts to € 5,000. You will receive this in the first year of your studies."
+      "quote": "The NL Scholarship is meant for international students from outside the European Economic Area (EEA)"
     },
     {
-      "field": "cycles[0].status",
-      "value": "open",
+      "field": "funding.otherBenefits",
+      "value": "€ 5,000 scholarship amount for the first year of studies",
       "sourceUrl": "https://www.studyinnl.org/finances/nl-scholarship",
-      "quote": "The application period for the 2027-2028 academic year is currently open."
+      "quote": "The scholarship amounts to € 5,000. You will receive this in the first year of your studies."
     }
   ],
-  "sectionSources": {
-    "cycles": [
-      "https://www.studyinnl.org/finances/nl-scholarship"
-    ]
-  },
   "verifier": {
     "ok": false,
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' as an applicant stage for a scholarship that funds bachelor's degrees; applicants for a bachelor's program are typically at the intermediate/secondary school level."
+        "problem": "The draft lists 'bachelor' as an applicant stage for a scholarship that funds bachelor's degrees, which contradicts the requirement that applicants must be prospective students (not currently enrolled in the degree they are applying for)."
+      },
+      {
+        "field": "cycles[0].status",
+        "problem": "The draft marks the status as 'open' but provides no specific deadline or opening date, which is inconsistent with the page stating the application period is open."
       }
     ],
     "fixes": {
@@ -50,18 +49,19 @@
       "funding.type",
       "funding.currency",
       "funding.otherBenefits",
+      "details",
       "cycles[0].label",
       "applicantStages"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key"
   },
   "usage": {
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 4062,
-    "outputTokens": 1393
+    "inputTokens": 5151,
+    "outputTokens": 1770
   }
 }
