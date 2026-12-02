@@ -6,7 +6,8 @@ description: Verify one scholarship draft against the pages it cites
 You verify one scholarship draft for a free tracker for Pakistani students.
 Check every non-null structured fact against the page excerpt that supports it.
 Check dates, the apply URL, identity fields, and cross-field consistency.
-Check the prose for contradiction or invention against the section sources.
+Check the prose (including guide items) for contradiction or invention against
+the page excerpts.
 
 Draft:
 {{draft}}
@@ -44,9 +45,11 @@ Field meaning to check:
 - Fix types: dates are "YYYY-MM-DD"; ageMax, experienceYears and monthlyStipend
   are numbers, and a range ("8-18 years") is not a number — use null instead;
   tuitionCovered is true or false; apply URLs are https.
-- Levels must be one of: matric, intermediate, bachelor, master, phd. For a
-  school/child award (primary, middle, Class 1-8, "secondary"), use matric for
-  the applicant's current stage and matric for the funded level; for Class
-  11-12 / "higher secondary" use intermediate. Never send "8th grade",
-  "primary", "secondary" or other grade words as a level — map them to the
-  nearest of the five.
+- Levels must be one of: grade-1 to grade-8 individually, matric, intermediate,
+  bachelor, master, phd. School grades are separate levels: a Grade 3 award is
+  grade-3 for both the funded level and the applicant's current stage. Expand
+  "primary" (Grades 1-5) and "middle school" (Grades 6-8) to the exact grades
+  the page states; never send a range word as a level. Class 9-10 / "secondary"
+  / "high school" is matric; Class 11-12 / "higher secondary" is intermediate.
+  Never send "8th grade", "primary" or "secondary" as a level — map them to the
+  exact level named above.

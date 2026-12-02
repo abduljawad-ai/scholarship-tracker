@@ -22,7 +22,8 @@ Do not use outside knowledge. Never guess or infer a value.
 - If the image is a photo of a form or a blank template with no scholarship
   details, return `pageKind: "unknown"` with empty cycles.
 - Do not invent eligibility, funding, or provider names.
-- The top-level object has exactly three keys: `pageKind`, `cycles`, `guide`.
+- The top-level object has these keys: `pageKind`, `cycles`, `guide`, and
+  optionally `details`. No other keys.
 - Return no markdown fences, no commentary, no extra keys.
 
 ## JSON shape

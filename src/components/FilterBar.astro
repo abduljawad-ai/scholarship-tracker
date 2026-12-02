@@ -1,5 +1,5 @@
 ---
-import { STUDY_LEVELS } from '../lib/constants'
+import { STUDY_LEVELS, STUDY_LEVEL_GROUPS } from '../lib/constants'
 import { studyLevelLabel } from '../lib/format'
 
 interface Props {
@@ -57,8 +57,12 @@ const archived = mode === 'archived'
       <label class="field-label" for="current-level">I'm currently in</label>
       <select id="current-level" data-filter="current">
         <option value="none" selected>None (show all)</option>
-        {STUDY_LEVELS.map((level) => (
-          <option value={level}>{studyLevelLabel(level)}</option>
+        {STUDY_LEVEL_GROUPS.map((group) => (
+          <optgroup label={group.label}>
+            {group.levels.map((level) => (
+              <option value={level}>{studyLevelLabel(level)}</option>
+            ))}
+          </optgroup>
         ))}
       </select>
     </div>

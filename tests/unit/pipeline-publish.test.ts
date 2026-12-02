@@ -661,8 +661,18 @@ test('an unverified publish keeps reported dates and apply url despite no passed
   expect(program.funding.type).toBe('partial')
 })
 
-test('school-grade phrasings normalise onto study levels', () => {
-  expect(normalizeLevels(['8th grade', 'Grade 5', 'primary', 'middle school'])).toEqual(['school'])
+test('school-grade phrasings normalise onto their own grade level', () => {
+  expect(normalizeLevels(['Grade 5'])).toEqual(['grade-5'])
+  expect(normalizeLevels(['8th grade'])).toEqual(['grade-8'])
+  expect(normalizeLevels(['Class 3'])).toEqual(['grade-3'])
+  expect(normalizeLevels(['primary'])).toEqual([
+    'grade-1',
+    'grade-2',
+    'grade-3',
+    'grade-4',
+    'grade-5',
+  ])
+  expect(normalizeLevels(['middle school'])).toEqual(['grade-6', 'grade-7', 'grade-8'])
   expect(normalizeLevels(['secondary', 'high school', 'Secondary School'])).toEqual(['matric'])
   expect(normalizeLevels(['higher secondary', 'Higher Secondary'])).toEqual(['intermediate'])
 })

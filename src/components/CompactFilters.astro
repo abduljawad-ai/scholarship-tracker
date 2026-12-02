@@ -4,7 +4,7 @@
 // option is a native select, so the filters work with assistive tech and
 // degrade to a plain form without JavaScript.
 import Icon from './Icon.astro'
-import { STUDY_LEVELS } from '../lib/constants'
+import { STUDY_LEVEL_GROUPS } from '../lib/constants'
 import { studyLevelLabel } from '../lib/format'
 
 interface Props {
@@ -36,8 +36,12 @@ const { countries } = Astro.props
       <label class="sr-only" for="level-select">Study level</label>
       <select id="level-select" data-filter="level">
         <option value="all" selected>All levels</option>
-        {STUDY_LEVELS.map((level) => (
-          <option value={level}>{studyLevelLabel(level)}</option>
+        {STUDY_LEVEL_GROUPS.map((group) => (
+          <optgroup label={group.label}>
+            {group.levels.map((level) => (
+              <option value={level}>{studyLevelLabel(level)}</option>
+            ))}
+          </optgroup>
         ))}
       </select>
     </div>

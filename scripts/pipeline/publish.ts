@@ -4,7 +4,13 @@
 import { mkdirSync, renameSync, writeFileSync } from "node:fs"
 import path from "node:path"
 import { deriveCycleStatus } from "../../src/lib/cycle-status"
-import type { FundingType, StudyLevel } from "../../src/lib/constants"
+import {
+  MIDDLE_GRADES,
+  PRIMARY_GRADES,
+  SCHOOL_GRADES,
+  type FundingType,
+  type StudyLevel,
+} from "../../src/lib/constants"
 import { parseProgram, type Cycle, type Program, type ProgramSource } from "../../src/lib/schema"
 import type { ExtractedCycle, Extraction, SourceConfig } from "./types"
 import type { PipelineConfig } from "./types"
@@ -257,71 +263,85 @@ import type { ProgramDraft, SourceNote } from "./agent/types"
 // Models use their own vocabulary for study levels and funding. Map the
 // common synonyms onto the published enums; an unknown value is dropped
 // rather than guessed, because a wrong level is worse than a missing one.
-const LEVEL_ALIASES: Record<string, StudyLevel> = {
-  matric: "matric",
-  matriculation: "matric",
-  "matriculation-level": "matric",
-  "class-8": "school",
-  "class-9": "matric",
-  "class-10": "matric",
-  "grade-9": "matric",
-  "grade-10": "matric",
-  // Pre-matric awards (grades 1–8) get their own level so a parent looking
-  // for a primary or middle-school scholarship can find it directly.
-  "grade-1": "school",
-  "grade-2": "school",
-  "grade-3": "school",
-  "grade-4": "school",
-  "grade-5": "school",
-  "grade-6": "school",
-  "grade-7": "school",
-  "grade-8": "school",
-  "8th-grade": "school",
-  "7th-grade": "school",
-  "6th-grade": "school",
-  "5th-grade": "school",
-  primary: "school",
-  "primary-school": "school",
-  "middle-school": "school",
-  secondary: "matric",
-  "secondary-school": "matric",
-  "high-school": "matric",
-  intermediate: "intermediate",
-  "intermediate-level": "intermediate",
-  fsc: "intermediate",
-  "f-sc": "intermediate",
-  fa: "intermediate",
-  hssc: "intermediate",
-  "higher-secondary": "intermediate",
-  "a-level": "intermediate",
-  "a-levels": "intermediate",
-  "grade-11": "intermediate",
-  "grade-12": "intermediate",
-  "twelfth-grade": "intermediate",
-  bachelor: "bachelor",
-  bachelors: "bachelor",
-  "bachelor-s": "bachelor",
-  undergraduate: "bachelor",
-  undergrad: "bachelor",
-  bs: "bachelor",
-  bsc: "bachelor",
-  ba: "bachelor",
-  bcom: "bachelor",
-  llb: "bachelor",
-  master: "master",
-  masters: "master",
-  "master-s": "master",
-  postgraduate: "master",
-  graduate: "master",
-  ms: "master",
-  msc: "master",
-  mphil: "master",
-  mba: "master",
-  phd: "phd",
-  doctorate: "phd",
-  doctoral: "phd",
-  dphil: "phd",
-  "doctor-of-philosophy": "phd",
+//
+// School grades are individual levels (grade-1 ... grade-8). A range word
+// expands to every grade it covers, so a "primary school" award can still be
+// found when a parent filters for Grade 2.
+function gradeAliases(): Record<string, readonly StudyLevel[]> {
+  const roman = ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii"]
+  const ordinal = ["1st", "2nd", "3rd", "4th", "5th", "6th", "7th", "8th"]
+  const aliases: Record<string, readonly StudyLevel[]> = {}
+  for (let grade = 1; grade <= 8; grade += 1) {
+    const level = `grade-${grade}` as StudyLevel
+    for (const key of [
+      `grade-${grade}`,
+      `class-${grade}`,
+      `${ordinal[grade - 1]}-grade`,
+      `${ordinal[grade - 1]}-class`,
+      `grade-${roman[grade - 1]}`,
+      `class-${roman[grade - 1]}`,
+    ]) {
+      aliases[key] = [level]
+    }
+  }
+  return aliases
+}
+
+const LEVEL_ALIASES: Record<string, readonly StudyLevel[]> = {
+  ...gradeAliases(),
+  primary: PRIMARY_GRADES,
+  "primary-school": PRIMARY_GRADES,
+  elementary: PRIMARY_GRADES,
+  "middle-school": MIDDLE_GRADES,
+  middle: MIDDLE_GRADES,
+  school: SCHOOL_GRADES,
+  "school-level": SCHOOL_GRADES,
+  matric: ["matric"],
+  matriculation: ["matric"],
+  "matriculation-level": ["matric"],
+  "class-9": ["matric"],
+  "class-10": ["matric"],
+  "grade-9": ["matric"],
+  "grade-10": ["matric"],
+  secondary: ["matric"],
+  "secondary-school": ["matric"],
+  "high-school": ["matric"],
+  intermediate: ["intermediate"],
+  "intermediate-level": ["intermediate"],
+  fsc: ["intermediate"],
+  "f-sc": ["intermediate"],
+  fa: ["intermediate"],
+  hssc: ["intermediate"],
+  "higher-secondary": ["intermediate"],
+  "a-level": ["intermediate"],
+  "a-levels": ["intermediate"],
+  "grade-11": ["intermediate"],
+  "grade-12": ["intermediate"],
+  "twelfth-grade": ["intermediate"],
+  bachelor: ["bachelor"],
+  bachelors: ["bachelor"],
+  "bachelor-s": ["bachelor"],
+  undergraduate: ["bachelor"],
+  undergrad: ["bachelor"],
+  bs: ["bachelor"],
+  bsc: ["bachelor"],
+  ba: ["bachelor"],
+  bcom: ["bachelor"],
+  llb: ["bachelor"],
+  master: ["master"],
+  masters: ["master"],
+  "master-s": ["master"],
+  postgraduate: ["master"],
+  graduate: ["master"],
+  ms: ["master"],
+  msc: ["master"],
+  mphil: ["master"],
+  mba: ["master"],
+  phd: ["phd"],
+  doctorate: ["phd"],
+  doctoral: ["phd"],
+  dphil: ["phd"],
+  "doctor-of-philosophy": ["phd"],
 }
 
 const FUNDING_ALIASES: Record<string, FundingType> = {
@@ -357,15 +377,18 @@ function levelKey(value: string): string {
 export function normalizeLevels(values: readonly string[]): StudyLevel[] {
   const levels: StudyLevel[] = []
   for (const value of values) {
-    const level = LEVEL_ALIASES[levelKey(value)]
-    if (level !== undefined && !levels.includes(level)) levels.push(level)
+    const mapped = LEVEL_ALIASES[levelKey(value)]
+    if (mapped === undefined) continue
+    for (const level of mapped) {
+      if (!levels.includes(level)) levels.push(level)
+    }
   }
   return levels
 }
 
 export function normalizeLevel(value: string | null): StudyLevel | null {
   if (value === null) return null
-  return LEVEL_ALIASES[levelKey(value)] ?? null
+  return LEVEL_ALIASES[levelKey(value)]?.[0] ?? null
 }
 
 export function normalizeFundingType(value: string | null): FundingType {

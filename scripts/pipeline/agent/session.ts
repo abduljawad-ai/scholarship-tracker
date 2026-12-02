@@ -190,7 +190,7 @@ export async function runResearchSession(deps: ResearchSessionDeps): Promise<Res
             lastError,
             promptsDir: deps.config.promptsDir,
           })
-      const maxOutputTokens = mustFinish ? 2_048 : 4_096
+      const maxOutputTokens = 4_096
 
       let lease: KeyLease
       try {

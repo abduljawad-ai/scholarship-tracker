@@ -99,6 +99,16 @@ test('loadPrompt reads a prompt file with or without the extension', () => {
   expect(loadPrompt('verify.md', dir)).toBe('hello')
 })
 
+test('loadPrompt strips YAML frontmatter before sending a prompt', () => {
+  const dir = mkdtempSync(path.join(tmpdir(), 'prompts-'))
+  writeFileSync(
+    path.join(dir, 'agent.md'),
+    '---\nname: agent\ndescription: one research turn\n---\n\nBody text\n',
+  )
+
+  expect(loadPrompt('agent', dir)).toBe('\nBody text\n')
+})
+
 test('parseExtraction accepts JSON and strips json fences', () => {
   const raw = `\`\`\`json\n${JSON.stringify(validExtraction())}\n\`\`\``
   expect(parseExtraction(raw)).toEqual(validExtraction())

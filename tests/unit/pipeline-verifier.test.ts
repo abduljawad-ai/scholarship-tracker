@@ -101,6 +101,17 @@ describe('verifyRoutingFor', () => {
 })
 
 describe('structuredFields', () => {
+  test('lists non-empty guide lists', () => {
+    const withGuide = {
+      ...DRAFT,
+      guide: { ...DRAFT.guide, steps: ['Apply online'], tips: ['Keep the receipt'] },
+    }
+    const fields = structuredFields(withGuide)
+    expect(fields).toContain('guide.steps')
+    expect(fields).toContain('guide.tips')
+    expect(fields).not.toContain('guide.documents')
+  })
+
   test('lists every non-null structured field', () => {
     const fields = structuredFields(DRAFT)
     expect(fields).toContain('cycles[0].dates.deadline')

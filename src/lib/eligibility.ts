@@ -3,7 +3,14 @@ import type { StudyLevel } from "./constants"
 import type { Cycle, Program } from "./schema"
 
 const NEXT_LEVEL: Record<StudyLevel, StudyLevel[]> = {
-  school: ["matric"],
+  "grade-1": ["grade-2"],
+  "grade-2": ["grade-3"],
+  "grade-3": ["grade-4"],
+  "grade-4": ["grade-5"],
+  "grade-5": ["grade-6"],
+  "grade-6": ["grade-7"],
+  "grade-7": ["grade-8"],
+  "grade-8": ["matric"],
   matric: ["intermediate"],
   intermediate: ["bachelor"],
   bachelor: ["master"],

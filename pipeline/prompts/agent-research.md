@@ -48,8 +48,8 @@ The draft has exactly this shape. No extra keys, no markdown.
   "provider": "string",
   "providerType": "gov" | "university" | "foundation" | "org",
   "country": "string",
-  "fundedLevels": ["matric" | "intermediate" | "bachelor" | "master" | "phd"],
-  "applicantStages": ["matric" | "intermediate" | "bachelor" | "master" | "phd"],
+  "fundedLevels": ["grade-1" | "grade-2" | "grade-3" | "grade-4" | "grade-5" | "grade-6" | "grade-7" | "grade-8" | "matric" | "intermediate" | "bachelor" | "master" | "phd"],
+  "applicantStages": ["grade-1" | "grade-2" | "grade-3" | "grade-4" | "grade-5" | "grade-6" | "grade-7" | "grade-8" | "matric" | "intermediate" | "bachelor" | "master" | "phd"],
   "fields": ["string"],
   "eligibility": {
     "nationalities": ["PK"],
@@ -86,6 +86,15 @@ Field meaning — these two arrays are not the same thing:
   taken after intermediate is ["intermediate"]. Financial aid for students already
   enrolled in a level uses that level. Never copy fundedLevels into applicantStages
   without checking who the page says may apply.
+- School grades are individual levels: a Grade 3 award is ["grade-3"]. A range
+  such as "primary" (Grades 1-5) expands to every grade it covers, and "middle
+  school" (Grades 6-8) likewise. Grade 9-10 is matric; Grade 11-12 is
+  intermediate. Never use a range word itself as the level.
+- guide: when the official page states how to apply, which documents are
+  required, useful tips, or a timeline, copy them into guide.steps,
+  guide.documents, guide.tips and guide.timeline. Use the page's own
+  requirements, not generic advice. Leave a list empty when the page does not
+  state it, and add a support fact for every non-empty guide list.
 
 Types: dates are "YYYY-MM-DD" or null. ageMax, experienceYears and monthlyStipend are
 numbers or null; a range such as "8-18 years" is not a number, so use null. tuitionCovered
@@ -97,6 +106,7 @@ A "field" in support is a dotted path into that draft, using exactly one of:
   eligibility.minDegree, eligibility.minMarks, eligibility.englishTest,
   eligibility.experienceYears
 - funding.type, funding.monthlyStipend, funding.currency, funding.otherBenefits
+- guide.steps, guide.documents, guide.tips, guide.timeline
 - cycles[N].label, cycles[N].apply.url, cycles[N].dates.opens,
   cycles[N].dates.deadline, cycles[N].dates.resultsDate, cycles[N].dates.studyStart
 
@@ -106,11 +116,12 @@ Rules:
 - Do not spend more than 2 searches in a row without fetching a page.
 - When the budget line says LAST TURN, reply with action "finish" and the best
   draft you can build from the pages already read. Do not fetch or search again.
-- Finish as soon as you have read the official page and know the deadline and the
-  apply page. Unknown facts are fine: leave them null. Do not search for values you
-  cannot verify.
+- Finish once you have read the official page and know the deadline, the apply
+  page, and any guide details it states. Unknown facts are fine: leave them null.
+  Do not search for values you cannot verify.
 - Every non-null date and every apply URL needs a support fact with a quote
   copied exactly from that page. A date without support is dropped.
 - Never guess a deadline. If the page does not state one, use null.
-- A fact with no support entry is dropped; the verifier also reads these facts.
+- A date or apply URL with no support entry is dropped; the verifier also
+  checks the other facts against the support entries.
 - Finish only when the official page has been read or the budget is spent.

@@ -39,7 +39,14 @@ export function fundingLabel(type: FundingType): string {
 }
 
 const STUDY_LEVEL_LABELS: Record<StudyLevel, string> = {
-  school: "School (Grade 1–8)",
+  "grade-1": "Grade 1",
+  "grade-2": "Grade 2",
+  "grade-3": "Grade 3",
+  "grade-4": "Grade 4",
+  "grade-5": "Grade 5",
+  "grade-6": "Grade 6",
+  "grade-7": "Grade 7",
+  "grade-8": "Grade 8",
   matric: "Matric",
   intermediate: "Intermediate",
   bachelor: "Bachelor's",

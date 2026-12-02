@@ -10,9 +10,9 @@ listed below, then return the complete corrected JSON object.
 ## Correction rules
 
 - Change only what the problems require. Keep every other value and quote.
-- The top-level object has exactly three keys: `pageKind`, `cycles`, `guide`.
-  Do not add `sourceUrl`, `evidence`, or any other key at the top level.
-  Evidence belongs inside each cycle's `evidence` array.
+- The top-level object has these keys: `pageKind`, `cycles`, `guide`, and
+  optionally `details`. Do not add `sourceUrl`, `evidence`, or any other key at
+  the top level. Evidence belongs inside each cycle's `evidence` array.
 - Copy every `quote` character for character from the page text in this prompt.
   Do not paraphrase, shorten, join separate list items, or use an ellipsis
   (`...`). If a list item is the evidence, quote that item exactly.
