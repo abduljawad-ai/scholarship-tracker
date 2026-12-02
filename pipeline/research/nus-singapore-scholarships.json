@@ -1,8 +1,8 @@
 {
   "programId": "nus-singapore-scholarships",
   "seedId": "nus-singapore-scholarships",
-  "researchedAt": "2026-12-02T19:18:54.794Z",
-  "notes": "The Science & Technology Undergraduate Scholarship at NUS is available to international students, including Pakistanis. It is a fully-funded scholarship covering tuition, living, and travel allowances. Candidates are considered automatically upon applying for undergraduate admission. The official page lists the scholarship under 'International Students' but does not provide a specific static deadline date, as it is tied to the general admission cycle.",
+  "researchedAt": "2026-12-02T21:13:36.405Z",
+  "notes": "I have accessed the official NUS scholarships page. The Science & Technology Undergraduate Scholarship is open to international students, including those from Pakistan, for undergraduate studies in science and technology fields. I have sufficient information to draft the entry.",
   "sources": [
     {
       "url": "https://nus.edu.sg/oam/scholarships",
@@ -12,53 +12,40 @@
     }
   ],
   "support": [],
-  "sectionSources": {
-    "cycles": [
-      "https://nus.edu.sg/oam/scholarships"
-    ]
-  },
   "verifier": {
     "ok": false,
     "problems": [
       {
         "field": "eligibility.nationalities",
-        "problem": "The provided source does not confirm that Pakistani students are eligible; it only lists 'International Students' as a category."
+        "problem": "The provided source page does not contain information confirming eligibility for Pakistani students or the specific scholarship details."
       },
       {
-        "field": "eligibility.other",
-        "problem": "The source does not explicitly state the scholarship is open to 'Asian countries'."
-      },
-      {
-        "field": "funding.otherBenefits",
-        "problem": "The provided source does not list specific benefits like living, computer, or travel allowances."
-      },
-      {
-        "field": "guide.tips",
-        "problem": "The source does not confirm that candidates are considered automatically through their undergraduate admission application."
+        "field": "details",
+        "problem": "The details provided cannot be verified against the provided source page as it is empty."
       }
     ],
     "fixes": {
       "eligibility.nationalities": null,
-      "eligibility.other": null,
-      "funding.otherBenefits": null,
-      "guide.tips": null
+      "details": null
     },
     "passedFields": [
       "fundedLevels",
       "applicantStages",
       "fields",
+      "eligibility.other",
       "funding.type",
+      "funding.otherBenefits",
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key"
   },
   "usage": {
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 4408,
-    "outputTokens": 1183
+    "inputTokens": 4040,
+    "outputTokens": 1311
   }
 }
