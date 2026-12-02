@@ -1,0 +1,319 @@
+/* --------------------------------------------------------------------------
+   Scholarship detail page. Every rule is scoped to `.listing-page`; the home
+   tokens and DM Sans come from landing.css, so this file only describes the
+   reading page. Never add raw colours here — use the landing tokens.
+   -------------------------------------------------------------------------- */
+
+.listing-page {
+  scroll-behavior: smooth;
+}
+
+.listing-page .detail-page {
+  padding-block: 12px 40px;
+}
+
+/* --------------------------------------------------------------------------
+   Back link
+   -------------------------------------------------------------------------- */
+
+.listing-page .detail-back {
+  margin: 0 0 10px;
+}
+
+.listing-page .detail-back a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  color: var(--lp-muted);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.listing-page .detail-back a:hover {
+  color: var(--lp-green);
+}
+
+.listing-page .detail-back svg {
+  flex: none;
+}
+
+/* --------------------------------------------------------------------------
+   Summary card
+   -------------------------------------------------------------------------- */
+
+.listing-page .detail-summary {
+  position: relative;
+  min-width: 0;
+  padding: 26px clamp(20px, 3.6vw, 38px) 24px;
+  border: 1px solid var(--lp-card-border);
+  border-radius: 28px;
+  background:
+    linear-gradient(180deg, var(--lp-mint) 0%, var(--lp-card) 42%);
+  box-shadow: var(--lp-card-shadow);
+  overflow: hidden;
+}
+
+.listing-page .detail-summary__badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.listing-page .detail-summary__badges .status-badge {
+  padding: 4px 10px;
+  font-size: 10.5px;
+}
+
+.listing-page .detail-summary__place {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--lp-place);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.listing-page .detail-summary__flag {
+  width: 18px;
+  height: 13px;
+  flex: none;
+  border-radius: 2px;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px var(--color-border);
+}
+
+.listing-page .detail-summary__checked {
+  margin-left: auto;
+  color: var(--lp-note);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.listing-page .detail-summary__checked time {
+  font-weight: 600;
+}
+
+.listing-page .detail-summary .unverified-banner {
+  margin: 0 0 18px;
+  border-radius: 12px;
+}
+
+.listing-page .detail-summary__eyebrow {
+  color: var(--lp-green);
+  font-size: 11.5px;
+  letter-spacing: 0.07em;
+}
+
+.listing-page .detail-summary__title {
+  max-width: 30ch;
+  margin: 10px 0 8px;
+  color: var(--lp-navy);
+  font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+  font-size: clamp(30px, 4.2vw, 46px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.listing-page .detail-summary__provider {
+  margin: 0;
+  max-width: 68ch;
+  color: var(--lp-provider);
+  font-size: 15px;
+  line-height: 1.45;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.listing-page .detail-summary__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.listing-page .detail-summary__chips .lp-tag {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.listing-page .detail-summary__country-tag {
+  gap: 6px;
+}
+
+/* The three answers are one segmented strip, not three floating cards. */
+.listing-page .detail-summary__answers {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1px;
+  margin: 24px 0 0;
+  border: 1px solid var(--lp-line);
+  border-radius: 18px;
+  background: var(--lp-line);
+  overflow: hidden;
+}
+
+.listing-page .detail-answer {
+  min-width: 0;
+  padding: 15px 17px 16px;
+  background: var(--lp-card);
+}
+
+.listing-page .detail-answer dt {
+  margin: 0 0 5px;
+  color: var(--lp-deadline-label);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.075em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.listing-page .detail-answer dd {
+  display: grid;
+  gap: 3px;
+  margin: 0;
+}
+
+.listing-page .detail-answer__value {
+  color: var(--lp-navy);
+  font-size: 20px;
+  font-weight: 750;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.listing-page .detail-answer__note {
+  color: var(--lp-note);
+  font-size: 12px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.listing-page .detail-answer--muted .detail-answer__value {
+  color: var(--lp-muted);
+}
+
+.listing-page .detail-answer--apply .detail-answer__value {
+  color: var(--lp-green);
+}
+
+.listing-page .detail-summary__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--lp-line);
+  color: var(--lp-note);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.listing-page .detail-summary__official {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  margin-left: auto;
+  color: var(--lp-green);
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.listing-page .detail-summary__official:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.listing-page .detail-summary__official svg {
+  flex: none;
+}
+
+@media (min-width: 720px) {
+  .listing-page .detail-summary__answers {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .listing-page .detail-answer {
+    padding: 18px 20px 19px;
+  }
+}
+
+@media (min-width: 960px) {
+  .listing-page .detail-page {
+    padding-block: 18px 64px;
+  }
+
+  .listing-page .detail-summary {
+    padding: 32px clamp(28px, 4vw, 46px) 28px;
+  }
+
+  .listing-page .detail-summary__badges {
+    margin-bottom: 22px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Sources disclosure: same proof, landing surface
+   -------------------------------------------------------------------------- */
+
+.listing-page .sources-panel.sources-panel {
+  margin: 16px 0 24px;
+  border-color: var(--lp-card-border);
+  border-radius: 18px;
+  background: var(--lp-card);
+  box-shadow: var(--lp-card-shadow);
+}
+
+.listing-page .sources-panel .sources-panel__summary {
+  min-height: 52px;
+  padding: 12px 20px;
+  border-radius: 18px;
+  color: var(--lp-ink);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.listing-page .sources-panel .sources-panel__summary:hover {
+  color: var(--lp-green);
+}
+
+.listing-page .sources-panel .sources-panel__label {
+  gap: 8px;
+}
+
+.listing-page .sources-panel .sources-panel__chevron {
+  color: var(--lp-green);
+}
+
+.listing-page .sources-panel .sources-panel__list {
+  border-block-start-color: var(--lp-line);
+}
+
+.listing-page .sources-panel .sources-panel__link:hover {
+  background: var(--lp-surface-soft);
+}
+
+.listing-page .sources-panel .sources-panel__meta {
+  color: var(--lp-note);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .listing-page {
+    scroll-behavior: auto;
+  }
+}

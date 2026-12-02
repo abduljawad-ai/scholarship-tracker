@@ -97,3 +97,18 @@ test('share link is hydrated in every cycle panel', async ({ page }) => {
     expect(href).toContain('erasmus-mundus-joint-masters')
   }
 })
+
+test('the detail page uses the landing shell and answer-first summary', async ({ page }) => {
+  await page.goto('/listing/chevening-pakistan/')
+
+  await expect(page.locator('body')).toHaveClass(/landing-page/)
+  await expect(page.locator('body')).toHaveClass(/listing-page/)
+  await expect(page.locator('.site-header')).toHaveClass(/site-header--landing/)
+  await expect(page.locator('.detail-summary__title')).toHaveText(/Chevening/)
+  await expect(page.locator('.detail-answer')).toHaveCount(3)
+  await expect(page.locator('.detail-summary__flag')).toBeVisible()
+  await expect(page.locator('.sources-panel')).toBeVisible()
+
+  const family = await page.locator('body').evaluate((el) => getComputedStyle(el).fontFamily)
+  expect(family).toContain('DM Sans')
+})
