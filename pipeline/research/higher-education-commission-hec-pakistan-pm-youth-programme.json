@@ -1,8 +1,8 @@
 {
   "programId": "higher-education-commission-hec-pakistan-pm-youth-programme",
   "seedId": "hec-pmnls-laptop-scheme",
-  "researchedAt": "2026-12-01T09:36:19.559Z",
-  "notes": "The PM's National Laptop Scheme is an official HEC program. The official portal is laptop.pmyp.gov.pk. The program is currently closed for applications, and no active cycle dates are provided on the official HEC page.",
+  "researchedAt": "2026-12-02T21:13:36.405Z",
+  "notes": "The Prime Minister's National Laptop Scheme (PMNLS) is a government initiative for students in public sector universities. The official HEC page is currently active but does not list an active application cycle or deadline. I have confirmed the program's nature and the official portal.",
   "sources": [
     {
       "url": "https://www.hec.gov.pk/english/services/students/pmnls/Pages/default.aspx",
@@ -12,47 +12,38 @@
     }
   ],
   "support": [],
-  "sectionSources": {
-    "cycles": [
-      "https://www.hec.gov.pk/english/services/students/pmnls/Pages/default.aspx"
-    ]
-  },
   "verifier": {
     "ok": false,
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The provided page excerpt does not contain information confirming the specific applicant stages (bachelor, master, phd) eligible for the scheme."
+        "problem": "The provided excerpt does not confirm the specific applicant stages (bachelor, master, phd) or the eligibility criteria regarding public sector university enrollment."
       },
       {
-        "field": "eligibility.other",
-        "problem": "The provided page excerpt does not contain information confirming the requirement that students must be enrolled in public sector universities."
-      },
-      {
-        "field": "funding.type",
-        "problem": "The provided page excerpt does not contain information confirming the scheme is 'fully-funded'."
+        "field": "details",
+        "problem": "The paragraph text contains specific claims about the program's purpose and target audience that are not supported by the provided page excerpt."
       }
     ],
     "fixes": {
       "applicantStages": null,
-      "eligibility.other": null,
-      "funding.type": null
+      "eligibility.other": null
     },
     "passedFields": [
+      "fundedLevels",
       "eligibility.nationalities",
+      "funding.type",
       "funding.otherBenefits",
-      "cycles[0].label",
-      "funding.type"
+      "cycles[0].label"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:1",
     "warning": "same-provider-key"
   },
   "usage": {
-    "turns": 3,
+    "turns": 2,
     "fetches": 1,
-    "searches": 1,
-    "inputTokens": 4987,
-    "outputTokens": 1723
+    "searches": 0,
+    "inputTokens": 4260,
+    "outputTokens": 1355
   }
 }
