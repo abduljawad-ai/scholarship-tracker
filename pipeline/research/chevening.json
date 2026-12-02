@@ -1,0 +1,46 @@
+{
+  "programId": "chevening",
+  "seedId": "candidate:chevening-sids-scholarship-2026",
+  "researchedAt": "2026-12-02T21:13:36.405Z",
+  "notes": "The Chevening SIDS Scholarship is exclusively for citizens of Small Island Developing States (SIDS). Pakistan is not a SIDS country, therefore Pakistani students are ineligible for this specific scholarship.",
+  "sources": [
+    {
+      "url": "https://www.chevening.org/sids-chevening-scholarship/",
+      "title": null,
+      "parentUrl": null,
+      "class": "official-provider"
+    }
+  ],
+  "support": [],
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "details",
+        "problem": "The details block contains a statement about Pakistan not being a SIDS country which is not mentioned in the provided source text."
+      }
+    ],
+    "fixes": {
+      "details": null
+    },
+    "passedFields": [
+      "fundedLevels",
+      "applicantStages",
+      "fields",
+      "eligibility.other",
+      "funding.type",
+      "funding.otherBenefits",
+      "cycles[0].label"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:1",
+    "warning": "same-provider-key"
+  },
+  "usage": {
+    "turns": 2,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 5219,
+    "outputTokens": 1178
+  }
+}
