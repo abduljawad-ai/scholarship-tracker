@@ -1,39 +1,59 @@
 {
   "programId": "ihsan-trust-pakistan",
   "seedId": "ihsan-trust-student-financial-assistance",
-  "researchedAt": "2026-12-01T09:36:19.559Z",
-  "notes": "Ihsan Trust provides interest-free loans (Qarz-e-Hasna) for higher education in Pakistan. It is a rolling, ongoing program without a fixed annual deadline. The organization partners with various universities and professional bodies to support needy students.",
+  "researchedAt": "2026-12-02T21:13:36.405Z",
+  "notes": "Ihsan Trust provides interest-free loans (Qarz-e-Hasna) for higher education in Pakistan. The program is need-cum-merit based and requires students to apply through their university's financial aid office. Repayment is mandatory and begins during the study period as a token amount, with the full balance cleared within 3-5 years post-graduation. No specific application deadline is listed as it is an ongoing institutional partnership model.",
   "sources": [
     {
       "url": "https://ihsantrust.org/",
       "title": null,
       "parentUrl": null,
       "class": "official-provider"
+    },
+    {
+      "url": "https://ihsantrust.org/how-we-work/",
+      "title": null,
+      "parentUrl": "https://ihsantrust.org/",
+      "class": "official-provider"
     }
   ],
-  "support": [],
-  "sectionSources": {
-    "cycles": [
-      "https://ihsantrust.org/"
-    ]
-  },
+  "support": [
+    {
+      "field": "eligibility.nationalities",
+      "value": "PK",
+      "sourceUrl": "https://ihsantrust.org/how-we-work/",
+      "quote": "Only Citizens of Pakistan (male & female) could avail the Ihsan Trust’s Interest-Free Loan facility."
+    },
+    {
+      "field": "guide.steps",
+      "value": "The student must apply through his/her university. The student should coordinate with the financial aid department/student financial aid office of his/her respective university",
+      "sourceUrl": "https://ihsantrust.org/how-we-work/",
+      "quote": "The student must apply through his/her university. The student should coordinate with the financial aid department/student financial aid office of his/her respective university"
+    },
+    {
+      "field": "funding.tuitionCovered",
+      "value": "true",
+      "sourceUrl": "https://ihsantrust.org/how-we-work/",
+      "quote": "Ihsan Trust approves the case and disburses the amount to university account."
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists bachelor, master, and phd as applicant stages, but the source does not specify the entry requirements for these levels, and the draft incorrectly mirrors fundedLevels."
+        "problem": "The draft lists bachelor, master, and phd as applicant stages, but the source indicates the program is for students already enrolled in universities, meaning the applicant stage should reflect the current enrollment level rather than the degree being pursued."
       },
       {
-        "field": "guide.steps",
-        "problem": "The source does not explicitly state that students must undergo an interview process at Meezan House as a mandatory step for all applicants, nor does it provide a direct application URL."
+        "field": "details",
+        "problem": "The repayment terms in the details section claim the loan must be cleared within 3 to 5 years after degree completion, which is not supported by the provided source text."
       }
     ],
     "fixes": {
-      "applicantStages": null,
-      "guide.steps": [
-        "Identify if your university is an Ihsan Trust partner",
-        "Apply through the university's financial aid office"
+      "applicantStages": [
+        "bachelor",
+        "master",
+        "phd"
       ]
     },
     "passedFields": [
@@ -42,18 +62,19 @@
       "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
+      "guide.steps",
       "cycles[0].label",
-      "guide.steps"
+      "applicantStages"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:1",
     "warning": "same-provider-key"
   },
   "usage": {
-    "turns": 2,
+    "turns": 12,
     "fetches": 1,
-    "searches": 0,
-    "inputTokens": 4612,
-    "outputTokens": 1224
+    "searches": 1,
+    "inputTokens": 26210,
+    "outputTokens": 2578
   }
 }
