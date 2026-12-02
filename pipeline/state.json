@@ -301,12 +301,12 @@
         "2026-11-29": 1,
         "2026-12-01": 333,
         "2026-12-02": 401,
-        "2026-12-03": 429
+        "2026-12-03": 430
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
-        "2026-12-03": 1047647
+        "2026-12-03": 1050116
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -372,12 +372,12 @@
           "callsByDay": {
             "2026-12-01": 113,
             "2026-12-02": 119,
-            "2026-12-03": 152
+            "2026-12-03": 153
           },
           "tokensByDay": {
             "2026-12-01": 183827,
             "2026-12-02": 71697,
-            "2026-12-03": 380317
+            "2026-12-03": 382786
           },
           "cooldownUntil": null,
           "lastError": null,
@@ -16824,7 +16824,7 @@
     "commonwealth-scholarship-commission-in-the-uk-csc-uk": {
       "seedId": "commonwealth-phd-scholarships-uk",
       "programId": "commonwealth-scholarship-commission-in-the-uk-csc-uk",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -16835,7 +16835,7 @@
         "cycles[0].label",
         "applicantStages"
       ],
-      "attempts": 3,
+      "attempts": 4,
       "notes": "The Commonwealth PhD Scholarship for least developed countries and vulnerable states is for full-time doctoral study in the UK. Pakistan is not currently listed as a least developed country or vulnerable state under the OECD DAC classification used for this specific scheme. The application cycle for 2027/28 is closed.",
       "sources": [
         "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-phd-scholarships-for-least-developed-countries-and-vulnerable-states/"
@@ -16851,7 +16851,7 @@
       "inputTokens": 13376,
       "outputTokens": 2873,
       "lastError": null,
-      "updatedAt": "2026-12-01T17:27:35.781Z"
+      "updatedAt": "2026-12-02T21:13:36.405Z"
     },
     "commonwealth-shared-scholarships": {
       "seedId": "commonwealth-shared-scholarships-uk",
@@ -18927,18 +18927,19 @@
     "commonwealth-masters-scholarships-uk": {
       "seedId": "commonwealth-masters-scholarships-uk",
       "programId": "commonwealth-masters-scholarships-uk",
-      "status": "verifying",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
         "applicantStages",
-        "fields",
         "eligibility.nationalities",
         "eligibility.other",
         "funding.type",
         "funding.otherBenefits",
-        "cycles[0].dates.deadline",
-        "cycles[0].label"
+        "details",
+        "cycles[0].apply.url",
+        "cycles[0].label",
+        "cycles[0].dates.deadline"
       ],
       "attempts": 2,
       "notes": "I have read the official Commonwealth Master’s Scholarships page. It confirms eligibility for Pakistani citizens, the funding type, and the application process via the CSC's online application system. The 2027/28 cycle is closed.",
@@ -18948,7 +18949,7 @@
       "sourceHashes": {
         "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/": "e928828c2cbcdd380a5fd432420d0466db8652263efe06929a4c9da87878a560"
       },
-      "lastResearchedAt": "2026-12-01T17:27:35.781Z",
+      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
       "turns": 4,
       "fetches": 2,
       "searches": 0,

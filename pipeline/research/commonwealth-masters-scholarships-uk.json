@@ -1,8 +1,8 @@
 {
   "programId": "commonwealth-masters-scholarships-uk",
   "seedId": "commonwealth-masters-scholarships-uk",
-  "researchedAt": "2026-12-01T17:27:35.781Z",
-  "notes": "The Commonwealth Master’s Scholarship is a fully-funded UK government program for citizens of developing Commonwealth countries, including Pakistan. It requires nomination by a national nominating agency or NGO. The 2027/28 cycle is closed, with a deadline of October 20, 2026.",
+  "researchedAt": "2026-12-02T21:13:36.405Z",
+  "notes": "I have read the official Commonwealth Master’s Scholarships page. It confirms eligibility for Pakistani citizens, the funding type, and the application process via the CSC's online application system. The 2027/28 cycle is closed.",
   "sources": [
     {
       "url": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/",
@@ -19,38 +19,34 @@
       "quote": "The closing date for applications was 16:00 BST on Tuesday 20 October."
     },
     {
-      "field": "cycles[0].dates.resultsDate",
-      "value": "2027-07-01",
+      "field": "cycles[0].apply.url",
+      "value": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/",
       "sourceUrl": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/",
-      "quote": "Applicants can expect to hear the outcome of their applications by July 2027."
+      "quote": "Applications to the CSC are made using the application system, CSC Central."
     }
   ],
-  "sectionSources": {
-    "cycles": [
-      "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/"
-    ]
-  },
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].dates.resultsDate",
-        "problem": "The source states 'by July 2027', which does not confirm a specific date of 2027-07-01."
+        "field": "cycles[0].dates.deadline",
+        "problem": "The draft lists 2026-10-20, but the source text states the deadline was Tuesday 20 October for the 2027/28 cycle, which implies the year 2026. However, the draft label is 2027-2028, and the deadline year must be consistent with the cycle. The source text confirms the deadline was 20 October."
       }
     ],
     "fixes": {
-      "cycles[0].dates.resultsDate": null
+      "cycles[0].dates.deadline": "2026-10-20"
     },
     "passedFields": [
       "fundedLevels",
       "applicantStages",
-      "fields",
       "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
       "funding.otherBenefits",
-      "cycles[0].dates.deadline",
-      "cycles[0].label"
+      "details",
+      "cycles[0].apply.url",
+      "cycles[0].label",
+      "cycles[0].dates.deadline"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:1",
@@ -60,7 +56,7 @@
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 4464,
-    "outputTokens": 1488
+    "inputTokens": 5629,
+    "outputTokens": 1959
   }
 }
