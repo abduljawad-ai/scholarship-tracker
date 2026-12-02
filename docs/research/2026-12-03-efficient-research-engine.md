@@ -81,6 +81,8 @@ Assumptions: 2,100 input and 570 output tokens per call; a 2,000-token pack atta
 - Groq's 8,000 TPM binds only when Gemini fails and Groq serves extraction. At 4,670 tokens per packed call that is 1.7 calls per minute; the scheduler enforces this already. With Gemini primary, the 8,000-character pack cap is no longer a Groq requirement.
 - The pipeline's own `dailyCallLimit` is tighter than either provider at its default: 384 calls is 2.1 days at 180 (`steady`), 1.3 days at 300 (`boost`). Raising it for a backfill is a config change; the 2026-12-02 run did exactly that with `PIPELINE_DAILY_CALL_LIMIT=2000` [22].
 
+Two run shapes. The scheduled run checks every published program but researches only the ones whose pages changed or whose recheck window expired (`recheckDays` 7, `recheckClosedDays` 30), so a typical day researches roughly 13 of the 89 unique programs: **39 calls and ~0.16M tokens** under this design, and zero calls on a day when nothing changed. A forced full pass over today's 89 unique programs is **267 calls and 1.07M tokens**, inside the `boost` cap of 300; the 128-row registry is a ceiling of 384 calls and 1.54M tokens. The last full pass measured 660 calls and 1.70M tokens for the same 89 programs. The daily figures exclude discovery; the scheduled workflow runs with discovery off.
+
 ## 4. Where the tokens actually go, and why caching barely helps
 
 - Across the clean run, input is 754k of 940k research tokens (80%); output is 186k. Most input is transcript that was already sent on the previous turn.
