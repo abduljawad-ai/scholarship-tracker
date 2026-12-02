@@ -1,8 +1,8 @@
 {
   "programId": "schwarzman-college-tsinghua-university",
   "seedId": "schwarzman-scholars-program",
-  "researchedAt": "2026-12-01T17:27:35.781Z",
-  "notes": "Schwarzman Scholars is a fully funded master's program at Tsinghua University. It is open to international students, including Pakistanis. The application process is online, requiring a CV, biographical profile, and optional video. The current cycle is closed; the next cycle (Class of 2028-2029) opens in April 2027.",
+  "researchedAt": "2026-12-02T04:16:44.314Z",
+  "notes": "The Schwarzman Scholars program is a master's degree program in China. The current application cycle for the Class of 2027-2028 is closed. The next cycle for the Class of 2028-2029 opens in April 2027. Eligibility includes holding an undergraduate degree, being 18-28 years old, and English proficiency.",
   "sources": [
     {
       "url": "https://www.schwarzmanscholars.org/",
@@ -11,7 +11,7 @@
       "class": "official-provider"
     },
     {
-      "url": "https://www.schwarzmanscholars.org/admissions/application-instructions/",
+      "url": "https://www.schwarzmanscholars.org/admissions/",
       "title": null,
       "parentUrl": "https://www.schwarzmanscholars.org/",
       "class": "official-provider"
@@ -21,13 +21,19 @@
     {
       "field": "cycles[0].dates.opens",
       "value": "2027-04-01",
-      "sourceUrl": "https://www.schwarzmanscholars.org/admissions/application-instructions/",
+      "sourceUrl": "https://www.schwarzmanscholars.org/admissions/",
       "quote": "The U.S. and Global application for the class of 2028-2029 will be open from April 2027 to September 2027."
+    },
+    {
+      "field": "cycles[0].dates.studyStart",
+      "value": "2028-08-01",
+      "sourceUrl": "https://www.schwarzmanscholars.org/admissions/",
+      "quote": "Program Begins: Aug 2028"
     }
   ],
   "sectionSources": {
     "cycles": [
-      "https://www.schwarzmanscholars.org/admissions/application-instructions/"
+      "https://www.schwarzmanscholars.org/admissions/"
     ]
   },
   "verifier": {
@@ -35,7 +41,7 @@
     "problems": [
       {
         "field": "cycles[0].dates.deadline",
-        "problem": "The draft lists the deadline as null, but the source states the application window is from April 2027 to September 2027, implying a September 2027 deadline."
+        "problem": "The deadline is missing but the source specifies the application period ends in September 2027."
       }
     ],
     "fixes": {
@@ -45,23 +51,27 @@
       "fundedLevels",
       "applicantStages",
       "fields",
+      "eligibility.ageMax",
+      "eligibility.minDegree",
+      "eligibility.englishTest",
       "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
       "funding.otherBenefits",
       "cycles[0].dates.opens",
+      "cycles[0].dates.studyStart",
       "cycles[0].label",
       "cycles[0].dates.deadline"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key"
   },
   "usage": {
-    "turns": 3,
-    "fetches": 2,
+    "turns": 5,
+    "fetches": 1,
     "searches": 0,
-    "inputTokens": 7429,
-    "outputTokens": 1291
+    "inputTokens": 8673,
+    "outputTokens": 2423
   }
 }
