@@ -1,42 +1,35 @@
 {
   "programId": "oead-austrian-agency-for-education-and-internationalisation",
   "seedId": "austrian-development-cooperation-scholarships",
-  "researchedAt": "2026-12-01T10:45:11.635Z",
-  "notes": "The OeAD (Austrian Agency for Education and Internationalisation) operates the grants.at portal, which serves as a comprehensive database for scholarships and research grants in Austria. As the provided excerpt functions as a landing page for the database rather than a specific scholarship program, no individual program details, eligibility criteria, or deadlines are available to populate specific fields.",
+  "researchedAt": "2026-12-02T21:13:36.405Z",
+  "notes": "The OeAD (Austrian Agency for Education and Internationalisation) manages the grants.at database, which serves as the central repository for scholarships and research grants in Austria. While the database is accessible, specific program details for the 'Ernst Mach Grant - worldwide' were not extractable from the provided landing page excerpt, which focuses on the general organizational structure and navigation of the OeAD portal.",
   "sources": [
     {
       "url": "https://grants.at/en",
       "title": null,
       "parentUrl": null,
       "class": "official-provider"
-    }
-  ],
-  "support": [
+    },
     {
-      "field": "cycles[0].apply.url",
-      "value": "https://grants.at/en",
-      "sourceUrl": "https://grants.at/en",
-      "quote": "grants.at - Austrian Database for Scholarships and Research Grants"
+      "url": "https://grants.at/en/?m=1&s=1&q=Ernst%20Mach%20Grant%20worldwide",
+      "title": null,
+      "parentUrl": "https://grants.at/en",
+      "class": "official-provider"
     }
   ],
-  "sectionSources": {
-    "cycles": [
-      "https://grants.at/en"
-    ]
-  },
+  "support": [],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "sources[0].lastVerified",
-        "problem": "The date 2026-12-01 is in the future and cannot be verified."
+        "field": "details",
+        "problem": "The provided excerpts do not contain information about the Ernst Mach Grant specifically, only general information about the OeAD."
       }
     ],
     "fixes": {
-      "sources[0].lastVerified": null
+      "details": null
     },
     "passedFields": [
-      "cycles[0].apply.url",
       "cycles[0].label"
     ],
     "provider": "gemini",
@@ -44,10 +37,10 @@
     "warning": "same-provider-key"
   },
   "usage": {
-    "turns": 8,
+    "turns": 14,
     "fetches": 1,
-    "searches": 5,
-    "inputTokens": 13004,
-    "outputTokens": 1648
+    "searches": 3,
+    "inputTokens": 35339,
+    "outputTokens": 10198
   }
 }
