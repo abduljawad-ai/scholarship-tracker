@@ -1,8 +1,8 @@
 {
   "programId": "dalda-foundation-trust",
   "seedId": "dalda-foundation-scholarships",
-  "researchedAt": "2026-12-02T04:16:44.314Z",
-  "notes": "The Dalda Foundation Trust provides scholarships for students in Pakistan. The official website states the application process is annual, running from July 15th to October 30th. I have sufficient information to draft the scholarship details.",
+  "researchedAt": "2026-12-02T19:18:54.794Z",
+  "notes": "The Dalda Foundation Trust is a non-profit organization in Pakistan that provides educational scholarships. The application process is annual, running from July 15th to October 30th, and involves a screening process to select candidates.",
   "sources": [
     {
       "url": "https://daldafoundation.pk/",
@@ -14,15 +14,21 @@
   "support": [
     {
       "field": "cycles[0].dates.opens",
-      "value": "2024-07-15",
+      "value": "2025-07-15",
       "sourceUrl": "https://daldafoundation.pk/",
       "quote": "It is an annual process beginning from 15th July to 30th October."
     },
     {
       "field": "cycles[0].dates.deadline",
-      "value": "2024-10-30",
+      "value": "2025-10-30",
       "sourceUrl": "https://daldafoundation.pk/",
       "quote": "It is an annual process beginning from 15th July to 30th October."
+    },
+    {
+      "field": "cycles[0].apply.url",
+      "value": "https://daldafoundation.pk/",
+      "sourceUrl": "https://daldafoundation.pk/",
+      "quote": "The Dalda Foundation Trust (DFT) is an independent, non-profit organization who support and initiate projects related to health and education."
     }
   ],
   "sectionSources": {
@@ -34,39 +40,33 @@
     "ok": false,
     "problems": [
       {
-        "field": "fundedLevels",
-        "problem": "The source does not specify the funded levels (matric, intermediate, bachelor). It only mentions supporting students in educational pursuits."
+        "field": "cycles[0].dates.opens",
+        "problem": "The year 2025 is an assumption not supported by the text, which only specifies the month and day range."
       },
       {
-        "field": "applicantStages",
-        "problem": "The source does not specify the applicant stages. The draft lists matric and intermediate without evidence."
-      },
-      {
-        "field": "cycles[0].status",
-        "problem": "The status 'upcoming' is an assumption; the source describes an annual process without specifying the current cycle status."
+        "field": "cycles[0].dates.deadline",
+        "problem": "The year 2025 is an assumption not supported by the text, which only specifies the month and day range."
       }
     ],
     "fixes": {
-      "fundedLevels": [],
-      "applicantStages": [],
-      "cycles[0].status": null
+      "cycles[0].dates.opens": null,
+      "cycles[0].dates.deadline": null
     },
     "passedFields": [
+      "fields",
       "eligibility.nationalities",
-      "eligibility.other",
-      "cycles[0].dates.opens",
-      "cycles[0].dates.deadline",
+      "cycles[0].apply.url",
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:1",
     "warning": "same-provider-key"
   },
   "usage": {
-    "turns": 11,
+    "turns": 14,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 34692,
-    "outputTokens": 7195
+    "inputTokens": 43270,
+    "outputTokens": 9424
   }
 }

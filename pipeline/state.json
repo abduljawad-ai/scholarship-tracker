@@ -121,12 +121,12 @@
         "2026-11-29": 91,
         "2026-12-01": 74,
         "2026-12-02": 344,
-        "2026-12-03": 7
+        "2026-12-03": 9
       },
       "tokensByDay": {
         "2026-12-01": 113911,
         "2026-12-02": 816989,
-        "2026-12-03": 14716
+        "2026-12-03": 19137
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -137,12 +137,12 @@
             "2026-11-29": 17,
             "2026-12-01": 6,
             "2026-12-02": 44,
-            "2026-12-03": 1
+            "2026-12-03": 2
           },
           "tokensByDay": {
             "2026-12-01": 8376,
             "2026-12-02": 102216,
-            "2026-12-03": 2071
+            "2026-12-03": 4250
           },
           "cooldownUntil": "2026-12-01T18:07:54.640Z",
           "lastError": "lease failed",
@@ -277,11 +277,13 @@
         "groq:9": {
           "callsByDay": {
             "2026-12-01": 27,
-            "2026-12-02": 39
+            "2026-12-02": 39,
+            "2026-12-03": 1
           },
           "tokensByDay": {
             "2026-12-01": 52119,
-            "2026-12-02": 100883
+            "2026-12-02": 100883,
+            "2026-12-03": 2242
           },
           "cooldownUntil": "2026-12-01T18:02:37.848Z",
           "lastError": "lease failed",
@@ -296,12 +298,12 @@
         "2026-11-29": 1,
         "2026-12-01": 333,
         "2026-12-02": 401,
-        "2026-12-03": 55
+        "2026-12-03": 81
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
-        "2026-12-03": 111363
+        "2026-12-03": 181823
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -351,12 +353,12 @@
             "2026-11-29": 1,
             "2026-12-01": 92,
             "2026-12-02": 122,
-            "2026-12-03": 19
+            "2026-12-03": 28
           },
           "tokensByDay": {
             "2026-12-01": 151993,
             "2026-12-02": 85472,
-            "2026-12-03": 36909
+            "2026-12-03": 59527
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -367,29 +369,29 @@
           "callsByDay": {
             "2026-12-01": 113,
             "2026-12-02": 119,
-            "2026-12-03": 17
+            "2026-12-03": 25
           },
           "tokensByDay": {
             "2026-12-01": 183827,
             "2026-12-02": 71697,
-            "2026-12-03": 32512
+            "2026-12-03": 59369
           },
           "cooldownUntil": "2026-12-02T07:59:18.847Z",
           "lastError": "lease failed",
           "fingerprint": "63c436fd852eb9ba",
           "disabledAt": null,
-          "lastFailureKind": "request"
+          "lastFailureKind": "network"
         },
         "gemini:8": {
           "callsByDay": {
             "2026-12-01": 128,
             "2026-12-02": 160,
-            "2026-12-03": 19
+            "2026-12-03": 28
           },
           "tokensByDay": {
             "2026-12-01": 215195,
             "2026-12-02": 182600,
-            "2026-12-03": 41942
+            "2026-12-03": 62927
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -16671,10 +16673,10 @@
     "peef-master-level-scholarships": {
       "seedId": "peef-master-level-scholarships",
       "programId": "peef-master-level-scholarships",
-      "status": "paused",
+      "status": "researching",
       "verification": null,
       "passedFields": [],
-      "attempts": 8,
+      "attempts": 9,
       "notes": "The PEEF scholarships page lists categories for Matric, Intermediate, Bachelor and Master levels but provides no specific application deadlines, no direct application portal URL, and no detailed eligibility beyond Pakistani nationality. Funding details and dates are not given.",
       "sources": [
         "https://www.peef.org.pk/peef-scholarships"
@@ -16686,8 +16688,8 @@
       "searches": 2,
       "inputTokens": 147527,
       "outputTokens": 46130,
-      "lastError": "budget",
-      "updatedAt": "2026-12-02T15:48:22.868Z"
+      "lastError": null,
+      "updatedAt": "2026-12-02T19:18:54.794Z"
     },
     "peef-chief-minister-merit-scholarship": {
       "seedId": "peef-chief-minister-merit-scholarship",
@@ -18044,31 +18046,29 @@
     "dalda-foundation-trust": {
       "seedId": "dalda-foundation-scholarships",
       "programId": "dalda-foundation-trust",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
+        "fields",
         "eligibility.nationalities",
-        "eligibility.other",
-        "cycles[0].dates.opens",
-        "cycles[0].dates.deadline",
+        "cycles[0].apply.url",
         "cycles[0].label"
       ],
       "attempts": 9,
-      "notes": "Read the Dalda Foundation homepage; it does not contain scholarship deadline or application URL. Need to locate those details on another official page.",
+      "notes": "The Dalda Foundation Trust is a non-profit organization in Pakistan that provides educational scholarships. The application process is annual, running from July 15th to October 30th, and involves a screening process to select candidates.",
       "sources": [
-        "https://daldafoundation.pk/",
-        "https://daldafoundation.pk/process-to-apply"
+        "https://daldafoundation.pk/"
       ],
       "sourceHashes": {
         "https://daldafoundation.pk/process-to-apply": "4431927f1c6ac44eb4b3c9a219a367039efe8ae2875abfee2e5b42f062daaa92",
-        "https://daldafoundation.pk/": "3d1cb18cdc40b5ed27a2afc26c6c3cb5a65a879bdf10a597923114c11218c14e"
+        "https://daldafoundation.pk/": "1b54be100b30d351203c4b8b66bc6b547a09ff105bcb88d5903dceda6a0f24cf"
       },
-      "lastResearchedAt": "2026-12-02T04:16:44.314Z",
-      "turns": 54,
-      "fetches": 9,
+      "lastResearchedAt": "2026-12-02T19:18:54.794Z",
+      "turns": 68,
+      "fetches": 10,
       "searches": 2,
-      "inputTokens": 143631,
-      "outputTokens": 34017,
+      "inputTokens": 186901,
+      "outputTokens": 43441,
       "lastError": null,
       "updatedAt": "2026-12-02T19:18:54.794Z"
     },
