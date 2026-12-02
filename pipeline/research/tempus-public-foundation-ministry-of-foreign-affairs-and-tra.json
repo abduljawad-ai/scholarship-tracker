@@ -1,13 +1,19 @@
 {
   "programId": "tempus-public-foundation-ministry-of-foreign-affairs-and-tra",
   "seedId": "stipendium-hungaricum-programme",
-  "researchedAt": "2026-12-01T17:27:35.781Z",
-  "notes": "The Stipendium Hungaricum Scholarship Programme is a government-funded scholarship for international students, including Pakistanis. The official application page provides a timeline for the 2026 cycle, with a submission deadline of 2026-01-15. The application portal is the online system of the Tempus Public Foundation.",
+  "researchedAt": "2026-12-02T04:16:44.314Z",
+  "notes": "Fetched official apply page; extracted application deadline 2026-01-15, results notification 2026-06-30, arrival date 2026-09-30, and apply portal URL https://apply.stipendiumhungaricum.hu/. Scholarship is fully funded for bachelor, master and PhD levels, offered by Tempus Public Foundation (foundation) in Hungary, open to Pakistani nationals.",
   "sources": [
     {
       "url": "https://stipendiumhungaricum.hu/apply/",
       "title": null,
       "parentUrl": null,
+      "class": "official-provider"
+    },
+    {
+      "url": "https://apply.stipendiumhungaricum.hu/",
+      "title": null,
+      "parentUrl": "https://stipendiumhungaricum.hu/apply/",
       "class": "official-provider"
     }
   ],
@@ -16,19 +22,13 @@
       "field": "cycles[0].dates.deadline",
       "value": "2026-01-15",
       "sourceUrl": "https://stipendiumhungaricum.hu/apply/",
-      "quote": "2026-01-15\nSubmitting application: to TPF and to Sendiong partner"
-    },
-    {
-      "field": "cycles[0].dates.resultsDate",
-      "value": "2026-06-30",
-      "sourceUrl": "https://stipendiumhungaricum.hu/apply/",
-      "quote": "2026-06-30\nNotification about selection results"
+      "quote": "2026-01-15"
     },
     {
       "field": "cycles[0].apply.url",
-      "value": "https://stipendiumhungaricum.hu/apply/",
+      "value": "https://apply.stipendiumhungaricum.hu/",
       "sourceUrl": "https://stipendiumhungaricum.hu/apply/",
-      "quote": "All applications shall be submitted through the online application system of Tempus Public Foundation."
+      "quote": "Click here to visit the online registration interface."
     }
   ],
   "sectionSources": {
@@ -40,47 +40,29 @@
     "ok": false,
     "problems": [
       {
-        "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, which are the same as the funded levels. Applicants for bachelor programs are typically at the 'intermediate' stage, and applicants for master programs are at the 'bachelor' stage."
-      },
-      {
-        "field": "guide.timeline",
-        "problem": "The timeline includes dates (2026-02-28, 2026-05-23) that are not reflected in the cycles object, and the timeline entries are missing the 2026-03-15 milestone mentioned in the source."
+        "field": "eligibility.nationalities",
+        "problem": "The draft lists 'PK' as the only nationality, but the provided text does not explicitly confirm that Pakistani students are eligible."
       }
     ],
     "fixes": {
-      "applicantStages": [
-        "intermediate",
-        "bachelor"
-      ],
-      "guide.timeline": [
-        "2026-01-15: Submitting application",
-        "2026-02-28: First selection point",
-        "2026-03-15: Statement of the Supervisor",
-        "2026-05-23: Second selection point",
-        "2026-06-30: Notification about selection results"
-      ]
+      "eligibility.nationalities": null
     },
     "passedFields": [
       "fundedLevels",
-      "eligibility.nationalities",
       "funding.type",
       "cycles[0].dates.deadline",
-      "cycles[0].dates.resultsDate",
       "cycles[0].apply.url",
-      "cycles[0].label",
-      "applicantStages",
-      "guide.timeline"
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
-    "warning": "same-provider-key"
+    "keyLabel": "gemini:8",
+    "warning": null
   },
   "usage": {
-    "turns": 2,
-    "fetches": 1,
-    "searches": 0,
-    "inputTokens": 5133,
-    "outputTokens": 1372
+    "turns": 6,
+    "fetches": 4,
+    "searches": 1,
+    "inputTokens": 19208,
+    "outputTokens": 3534
   }
 }
