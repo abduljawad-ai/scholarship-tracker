@@ -121,12 +121,12 @@
         "2026-11-29": 91,
         "2026-12-01": 74,
         "2026-12-02": 344,
-        "2026-12-03": 13
+        "2026-12-03": 14
       },
       "tokensByDay": {
         "2026-12-01": 113911,
         "2026-12-02": 816989,
-        "2026-12-03": 25977
+        "2026-12-03": 27671
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -243,12 +243,12 @@
             "2026-11-29": 8,
             "2026-12-01": 8,
             "2026-12-02": 45,
-            "2026-12-03": 1
+            "2026-12-03": 2
           },
           "tokensByDay": {
             "2026-12-01": 9154,
             "2026-12-02": 105760,
-            "2026-12-03": 2001
+            "2026-12-03": 3695
           },
           "cooldownUntil": "2026-12-01T18:02:01.890Z",
           "lastError": "lease failed",
@@ -298,12 +298,12 @@
         "2026-11-29": 1,
         "2026-12-01": 333,
         "2026-12-02": 401,
-        "2026-12-03": 142
+        "2026-12-03": 157
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
-        "2026-12-03": 300947
+        "2026-12-03": 325705
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -353,28 +353,28 @@
             "2026-11-29": 1,
             "2026-12-01": 92,
             "2026-12-02": 122,
-            "2026-12-03": 48
+            "2026-12-03": 53
           },
           "tokensByDay": {
             "2026-12-01": 151993,
             "2026-12-02": 85472,
-            "2026-12-03": 98479
+            "2026-12-03": 106233
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
           "fingerprint": "0a8b332a259b8aa9",
-          "lastFailureKind": "request"
+          "lastFailureKind": "network"
         },
         "gemini:1": {
           "callsByDay": {
             "2026-12-01": 113,
             "2026-12-02": 119,
-            "2026-12-03": 46
+            "2026-12-03": 55
           },
           "tokensByDay": {
             "2026-12-01": 183827,
             "2026-12-02": 71697,
-            "2026-12-03": 99519
+            "2026-12-03": 116523
           },
           "cooldownUntil": "2026-12-02T07:59:18.847Z",
           "lastError": "lease failed",
@@ -386,7 +386,7 @@
           "callsByDay": {
             "2026-12-01": 128,
             "2026-12-02": 160,
-            "2026-12-03": 48
+            "2026-12-03": 49
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -17287,11 +17287,11 @@
     "european-education-and-culture-executive-agency-eacea": {
       "seedId": "erasmus-mundus-catalogue",
       "programId": "european-education-and-culture-executive-agency-eacea",
-      "status": "verifying",
-      "verification": "failed",
+      "status": "published",
+      "verification": "partial",
       "passedFields": [
         "fundedLevels",
-        "eligibility.minDegree",
+        "fields",
         "eligibility.nationalities",
         "eligibility.other",
         "funding.type",
@@ -17309,7 +17309,7 @@
         "https://www.intermaths.eu/home/news/applications-open-erasmus-mundus-emjm-intermaths-2025": "4be4d0e208fc3765fbb5a1ec0748fcdef8e56dd07b172d74aab81379ae96a44f",
         "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters": "1cc7dbe4a59c751cbf0e8d11772e22329e5948940ad4275412bb56d74d1407c3"
       },
-      "lastResearchedAt": "2026-12-02T04:16:44.314Z",
+      "lastResearchedAt": "2026-12-02T19:18:54.794Z",
       "turns": 21,
       "fetches": 8,
       "searches": 6,
@@ -17426,7 +17426,7 @@
     "ministry-of-foreign-affairs-mae-romania": {
       "seedId": "romanian-government-scholarships",
       "programId": "ministry-of-foreign-affairs-mae-romania",
-      "status": "failed",
+      "status": "researching",
       "verification": "failed",
       "passedFields": [
         "fundedLevels",
@@ -17442,7 +17442,7 @@
         "applicantStages",
         "eligibility.minMarks"
       ],
-      "attempts": 8,
+      "attempts": 9,
       "notes": "Fetched the FAQ page on the Study in Romania portal. It states the application window opens on 16 February 2026 and closes on 31 March 2026. Applications are submitted online via https://www.studyinromania.gov.ro/ in the 'Apply for MFA scholarships' section. Eligibility includes foreign citizens from non‑EU countries (including Pakistan). The scholarship covers tuition, accommodation and a monthly stipend for Bachelor, Master and PhD studies (preparatory year for Romanian language).",
       "sources": [
         "https://scholarships.studyinromania.gov.ro/",
@@ -17461,8 +17461,8 @@
       "searches": 8,
       "inputTokens": 83891,
       "outputTokens": 19350,
-      "lastError": "no passed fields",
-      "updatedAt": "2026-12-02T15:48:22.868Z"
+      "lastError": null,
+      "updatedAt": "2026-12-02T19:18:54.794Z"
     },
     "aga-khan-development-network-akdn": {
       "seedId": "akf-international-scholarship-programme",

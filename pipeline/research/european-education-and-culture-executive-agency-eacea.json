@@ -1,8 +1,8 @@
 {
   "programId": "european-education-and-culture-executive-agency-eacea",
   "seedId": "erasmus-mundus-catalogue",
-  "researchedAt": "2026-12-02T04:16:44.314Z",
-  "notes": "The Erasmus Mundus Joint Masters (EMJM) is a global scholarship program for master's students. The official catalogue page confirms that applications are typically submitted between October and January for the following academic year, but specific deadlines vary by program consortium. Students must apply directly to the chosen consortium's website.",
+  "researchedAt": "2026-12-02T19:18:54.794Z",
+  "notes": "The Erasmus Mundus Joint Masters (EMJM) is a fully funded program for international students, including those from Pakistan. It covers tuition, travel, and living costs. Applications are handled by individual consortia, typically between October and January for the following academic year. The official catalogue is the primary source for program selection.",
   "sources": [
     {
       "url": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
@@ -25,19 +25,19 @@
         "problem": "The draft lists 'bachelor' as the applicant stage, but the source states 'Master's level students from all over the world can apply', implying they are already at the master's level or applying for a master's program."
       },
       {
-        "field": "cycles[0].dates.deadline",
-        "problem": "The draft lists the deadline as null, but the source provides a specific timeframe: 'between October and January'."
+        "field": "cycles[0].status",
+        "problem": "The status 'upcoming' is an assumption; the source does not provide specific cycle information."
       }
     ],
     "fixes": {
       "applicantStages": [
         "bachelor"
       ],
-      "cycles[0].dates.deadline": null
+      "cycles[0].status": null
     },
     "passedFields": [
       "fundedLevels",
-      "eligibility.minDegree",
+      "fields",
       "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
@@ -46,14 +46,14 @@
       "applicantStages"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:1",
     "warning": "same-provider-key"
   },
   "usage": {
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 5175,
-    "outputTokens": 821
+    "inputTokens": 5243,
+    "outputTokens": 1315
   }
 }
