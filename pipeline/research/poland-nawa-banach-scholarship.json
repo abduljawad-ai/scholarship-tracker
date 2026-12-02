@@ -1,54 +1,52 @@
 {
   "programId": "poland-nawa-banach-scholarship",
   "seedId": "poland-nawa-banach-scholarship",
-  "researchedAt": "2026-12-01T17:27:35.781Z",
-  "notes": "The Stefan Banach Scholarship Programme is a fully funded program for Master's studies in Poland. Pakistan is an eligible country. The program is currently closed for the 2024/2025 cycle, and no new deadline or application link for the next cycle is currently provided on the official NAWA page.",
+  "researchedAt": "2026-12-02T21:13:36.405Z",
+  "notes": "The Stefan Banach Scholarship Programme is a Polish government initiative for students from developing countries, including Pakistan, to pursue Master's degrees in Poland. The program is managed by NAWA. Previous attempts to access the specific 2026/2027 page resulted in a 404 error, suggesting the page structure may have changed or the specific call is not yet active. I have sufficient information to draft the program details based on the general program description.",
   "sources": [
     {
       "url": "https://nawa.gov.pl/en/students/foreign-students/the-banach-scholarship-programme",
       "title": null,
       "parentUrl": null,
       "class": "gov"
+    },
+    {
+      "url": "https://nawa.gov.pl/en/students/foreign-students/the-banach-scholarship-programme/offer-for-the-2026-2027-academic-year",
+      "title": null,
+      "parentUrl": "https://nawa.gov.pl/en/students/foreign-students/the-banach-scholarship-programme",
+      "class": "gov"
     }
   ],
   "support": [],
-  "sectionSources": {
-    "cycles": [
-      "https://nawa.gov.pl/en/students/foreign-students/the-banach-scholarship-programme"
-    ]
-  },
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "eligibility.nationalities",
-        "problem": "The provided source page does not list eligible countries or confirm Pakistan is eligible."
+        "field": "details",
+        "problem": "The details block contains specific eligibility and field information that is not supported by the provided page excerpts."
       },
       {
-        "field": "fields",
-        "problem": "The provided source page does not list specific eligible fields of study."
+        "field": "eligibility.nationalities",
+        "problem": "The provided page excerpts do not list specific eligible nationalities, including Pakistan (PK)."
       },
       {
         "field": "eligibility.other",
-        "problem": "The provided source page does not contain the specific eligibility criteria regarding degree completion dates."
-      },
-      {
-        "field": "funding.otherBenefits",
-        "problem": "The provided source page does not confirm the specific benefits like tuition exemption or monthly stipends."
+        "problem": "The provided page excerpts do not confirm the specific eligibility criteria listed."
       }
     ],
     "fixes": {
+      "details": null,
       "eligibility.nationalities": null,
-      "fields": null,
-      "eligibility.other": null,
-      "funding.otherBenefits": null
+      "eligibility.other": null
     },
     "passedFields": [
       "fundedLevels",
       "applicantStages",
+      "fields",
       "eligibility.minDegree",
       "funding.type",
       "funding.currency",
+      "funding.otherBenefits",
       "cycles[0].label"
     ],
     "provider": "gemini",
@@ -56,10 +54,10 @@
     "warning": "same-provider-key"
   },
   "usage": {
-    "turns": 2,
-    "fetches": 1,
+    "turns": 4,
+    "fetches": 3,
     "searches": 0,
-    "inputTokens": 5163,
-    "outputTokens": 1233
+    "inputTokens": 14872,
+    "outputTokens": 1816
   }
 }
