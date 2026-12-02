@@ -1,8 +1,8 @@
 {
   "programId": "european-education-and-culture-executive-agency-eacea",
   "seedId": "erasmus-mundus-catalogue",
-  "researchedAt": "2026-12-01T17:27:35.781Z",
-  "notes": "The Erasmus Mundus Joint Masters (EMJM) is a fully funded program for international students, including those from Pakistan. It covers tuition, travel, and living costs. Applications are handled by individual consortia, typically between October and January for the following academic year. The official catalogue is the primary source for program selection.",
+  "researchedAt": "2026-12-02T04:16:44.314Z",
+  "notes": "The Erasmus Mundus Joint Masters (EMJM) is a global scholarship program for master's students. The official catalogue page confirms that applications are typically submitted between October and January for the following academic year, but specific deadlines vary by program consortium. Students must apply directly to the chosen consortium's website.",
   "sources": [
     {
       "url": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
@@ -22,22 +22,22 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' as the applicant stage, but the source states 'Master's level students from all over the world can apply', implying the applicant must already be at the master's level or hold a bachelor's degree to apply for a master's program. Given the context of EMJM, the applicant stage is typically a bachelor's degree holder."
+        "problem": "The draft lists 'bachelor' as the applicant stage, but the source states 'Master's level students from all over the world can apply', implying they are already at the master's level or applying for a master's program."
       },
       {
-        "field": "sources[0].lastVerified",
-        "problem": "The date 2026-12-01 is in the future and cannot be a valid verification date."
+        "field": "cycles[0].dates.deadline",
+        "problem": "The draft lists the deadline as null, but the source provides a specific timeframe: 'between October and January'."
       }
     ],
     "fixes": {
       "applicantStages": [
         "bachelor"
       ],
-      "sources[0].lastVerified": null
+      "cycles[0].dates.deadline": null
     },
     "passedFields": [
       "fundedLevels",
-      "fields",
+      "eligibility.minDegree",
       "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
@@ -46,14 +46,14 @@
       "applicantStages"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key"
   },
   "usage": {
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 5243,
-    "outputTokens": 1315
+    "inputTokens": 5175,
+    "outputTokens": 821
   }
 }
