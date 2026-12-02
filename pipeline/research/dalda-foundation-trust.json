@@ -1,8 +1,8 @@
 {
   "programId": "dalda-foundation-trust",
   "seedId": "dalda-foundation-scholarships",
-  "researchedAt": "2026-12-02T19:18:54.794Z",
-  "notes": "The Dalda Foundation Trust is a non-profit organization in Pakistan that provides educational scholarships. The application process is annual, running from July 15th to October 30th, and involves a screening process to select candidates.",
+  "researchedAt": "2026-12-02T21:13:36.405Z",
+  "notes": "The Dalda Foundation Trust provides scholarships for students in Pakistan. The application process is annual, running from July 15th to October 30th. The website mentions a screening process and that they support students faced with economic challenges.",
   "sources": [
     {
       "url": "https://daldafoundation.pk/",
@@ -14,13 +14,13 @@
   "support": [
     {
       "field": "cycles[0].dates.opens",
-      "value": "2025-07-15",
+      "value": "2024-07-15",
       "sourceUrl": "https://daldafoundation.pk/",
       "quote": "It is an annual process beginning from 15th July to 30th October."
     },
     {
       "field": "cycles[0].dates.deadline",
-      "value": "2025-10-30",
+      "value": "2024-10-30",
       "sourceUrl": "https://daldafoundation.pk/",
       "quote": "It is an annual process beginning from 15th July to 30th October."
     },
@@ -31,42 +31,35 @@
       "quote": "The Dalda Foundation Trust (DFT) is an independent, non-profit organization who support and initiate projects related to health and education."
     }
   ],
-  "sectionSources": {
-    "cycles": [
-      "https://daldafoundation.pk/"
-    ]
-  },
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].dates.opens",
-        "problem": "The year 2025 is an assumption not supported by the text, which only specifies the month and day range."
-      },
-      {
-        "field": "cycles[0].dates.deadline",
-        "problem": "The year 2025 is an assumption not supported by the text, which only specifies the month and day range."
+        "field": "sources[0].lastVerified",
+        "problem": "The date 2026-12-03 is in the future and cannot be a verification date."
       }
     ],
     "fixes": {
-      "cycles[0].dates.opens": null,
-      "cycles[0].dates.deadline": null
+      "sources[0].lastVerified": null
     },
     "passedFields": [
-      "fields",
       "eligibility.nationalities",
+      "eligibility.other",
+      "details",
+      "cycles[0].dates.opens",
+      "cycles[0].dates.deadline",
       "cycles[0].apply.url",
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key"
   },
   "usage": {
-    "turns": 14,
+    "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 43270,
-    "outputTokens": 9424
+    "inputTokens": 9545,
+    "outputTokens": 1801
   }
 }

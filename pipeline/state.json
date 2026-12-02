@@ -301,12 +301,12 @@
         "2026-11-29": 1,
         "2026-12-01": 333,
         "2026-12-02": 401,
-        "2026-12-03": 343
+        "2026-12-03": 346
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
-        "2026-12-03": 797895
+        "2026-12-03": 807213
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -356,12 +356,12 @@
             "2026-11-29": 1,
             "2026-12-01": 92,
             "2026-12-02": 122,
-            "2026-12-03": 114
+            "2026-12-03": 116
           },
           "tokensByDay": {
             "2026-12-01": 151993,
             "2026-12-02": 85472,
-            "2026-12-03": 253922
+            "2026-12-03": 261135
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -389,12 +389,12 @@
           "callsByDay": {
             "2026-12-01": 128,
             "2026-12-02": 160,
-            "2026-12-03": 105
+            "2026-12-03": 106
           },
           "tokensByDay": {
             "2026-12-01": 215195,
             "2026-12-02": 182600,
-            "2026-12-03": 244055
+            "2026-12-03": 246160
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -17850,7 +17850,7 @@
     "ihsan-trust-pakistan": {
       "seedId": "ihsan-trust-student-financial-assistance",
       "programId": "ihsan-trust-pakistan",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -17861,7 +17861,7 @@
         "cycles[0].label",
         "guide.steps"
       ],
-      "attempts": 3,
+      "attempts": 4,
       "notes": "Ihsan Trust provides interest-free loans (Qarz-e-Hasna) for higher education in Pakistan. It is a rolling, ongoing program without a fixed annual deadline. The organization partners with various universities and professional bodies to support needy students.",
       "sources": [
         "https://ihsantrust.org/"
@@ -17877,7 +17877,7 @@
       "inputTokens": 18206,
       "outputTokens": 3518,
       "lastError": null,
-      "updatedAt": "2026-12-01T09:36:19.559Z"
+      "updatedAt": "2026-12-02T21:13:36.405Z"
     },
     "schwarzman-college-tsinghua-university": {
       "seedId": "schwarzman-scholars-program",
@@ -18064,29 +18064,32 @@
     "dalda-foundation-trust": {
       "seedId": "dalda-foundation-scholarships",
       "programId": "dalda-foundation-trust",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
-        "fields",
         "eligibility.nationalities",
+        "eligibility.other",
+        "details",
+        "cycles[0].dates.opens",
+        "cycles[0].dates.deadline",
         "cycles[0].apply.url",
         "cycles[0].label"
       ],
       "attempts": 10,
-      "notes": "The Dalda Foundation Trust is a non-profit organization in Pakistan that provides educational scholarships. The application process is annual, running from July 15th to October 30th, and involves a screening process to select candidates.",
+      "notes": "The Dalda Foundation Trust provides scholarships for students in Pakistan. The application process is annual, running from July 15th to October 30th. The website mentions a screening process and that they support students faced with economic challenges.",
       "sources": [
         "https://daldafoundation.pk/"
       ],
       "sourceHashes": {
         "https://daldafoundation.pk/process-to-apply": "4431927f1c6ac44eb4b3c9a219a367039efe8ae2875abfee2e5b42f062daaa92",
-        "https://daldafoundation.pk/": "1b54be100b30d351203c4b8b66bc6b547a09ff105bcb88d5903dceda6a0f24cf"
+        "https://daldafoundation.pk/": "287bf159101a869b3ac2790e4bf54c8e51e56945415a2d68e404cc67d5969175"
       },
-      "lastResearchedAt": "2026-12-02T19:18:54.794Z",
-      "turns": 68,
-      "fetches": 10,
+      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
+      "turns": 71,
+      "fetches": 11,
       "searches": 2,
-      "inputTokens": 186901,
-      "outputTokens": 43441,
+      "inputTokens": 196446,
+      "outputTokens": 45242,
       "lastError": null,
       "updatedAt": "2026-12-02T21:13:36.405Z"
     },
