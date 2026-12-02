@@ -1,8 +1,8 @@
 {
   "programId": "international-cooperation-and-development-fund-taiwanicdf",
   "seedId": "taiwan-icdf-higher-education-scholarship",
-  "researchedAt": "2026-12-01T17:27:35.781Z",
-  "notes": "The TaiwanICDF scholarship 2027 program catalogue has been retrieved. It lists 35 programs across PhD, Master's, and Bachelor's levels with varying deadlines ranging from February to March 2027. The scholarship is fully funded. I have sufficient information to draft the entry.",
+  "researchedAt": "2026-12-02T04:16:44.314Z",
+  "notes": "I have confirmed the 2027 TaiwanICDF Scholarship application period is from December 1, 2026, to March 15, 2027. I have the official eligibility page and the guidebook download links. I have sufficient information to draft the scholarship entry.",
   "sources": [
     {
       "url": "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2",
@@ -11,69 +11,63 @@
       "class": "official-provider"
     },
     {
-      "url": "https://www.icdf.org.tw/wSite/ct?xItem=12505&ctNode=31561&mp=2",
+      "url": "https://www.icdf.org.tw/wSite/np?BaseDSD=7&ctNode=31563&CtUnit=365&mp=2",
       "title": null,
       "parentUrl": "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2",
-      "class": "official-provider"
-    },
-    {
-      "url": "https://www.icdf.org.tw/wSite/DownloadFile?file=f1796031010137.pdf&realname=Programs+Available+for+Application+in+2027.pdf&type=attach",
-      "title": null,
-      "parentUrl": "https://www.icdf.org.tw/wSite/ct?xItem=12505&ctNode=31561&mp=2",
       "class": "official-provider"
     }
   ],
   "support": [
     {
       "field": "cycles[0].dates.deadline",
-      "value": "2027-02-25",
-      "sourceUrl": "https://www.icdf.org.tw/wSite/DownloadFile?file=f1796031010137.pdf&realname=Programs+Available+for+Application+in+2027.pdf&type=attach",
-      "quote": "25 Feb 2027 Apply"
+      "value": "2027-03-15",
+      "sourceUrl": "https://www.icdf.org.tw/wSite/ct?xItem=69337&ctNode=31563&mp=2",
+      "quote": "to March 15, 2027!"
     }
   ],
   "sectionSources": {
     "cycles": [
-      "https://www.icdf.org.tw/wSite/DownloadFile?file=f1796031010137.pdf&realname=Programs+Available+for+Application+in+2027.pdf&type=attach"
+      "https://www.icdf.org.tw/wSite/ct?xItem=69337&ctNode=31563&mp=2"
     ]
   },
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].dates.deadline",
-        "problem": "The deadline is not a single date; the program catalogue lists multiple deadlines ranging from February 25 to March 31, 2027, depending on the specific program."
+        "field": "eligibility.nationalities",
+        "problem": "The draft lists Pakistan (PK) as an eligible nationality, but the provided source pages do not list Pakistan as an eligible country."
       },
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, which are the same as the funded levels. Applicants for these programs must already hold the prerequisite degree (e.g., a bachelor's degree to apply for a master's program)."
+        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, which contradicts the standard requirement of holding the degree below the level being applied for."
       }
     ],
     "fixes": {
-      "cycles[0].dates.deadline": null,
+      "eligibility.nationalities": [],
       "applicantStages": [
-        "bachelor",
-        "master"
+        "intermediate",
+        "bachelor"
       ]
     },
     "passedFields": [
       "fundedLevels",
       "fields",
-      "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
       "funding.otherBenefits",
+      "cycles[0].dates.deadline",
       "cycles[0].label",
       "applicantStages"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key"
   },
   "usage": {
     "turns": 4,
     "fetches": 2,
     "searches": 1,
-    "inputTokens": 8929,
-    "outputTokens": 1650
+    "inputTokens": 8991,
+    "outputTokens": 2034
   }
 }
