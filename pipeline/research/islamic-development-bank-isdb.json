@@ -1,58 +1,50 @@
 {
   "programId": "islamic-development-bank-isdb",
   "seedId": "isdb-scholarship-programmes",
-  "researchedAt": "2026-12-01T17:27:35.781Z",
-  "notes": "The IsDB Scholarship Programs cover various levels including undergraduate, master's, PhD, and post-doctoral research. Pakistan is an IsDB member country. The official page indicates the program is currently in a cycle for 2027-2028, but no specific application deadlines or active portals are currently provided on the landing page.",
+  "researchedAt": "2026-12-02T04:16:44.314Z",
+  "notes": "Research identified the generic IsDB Scholarship Programs page, a Pakistan regional hub page, and a generic Call for Applicants page, but none provided specific eligibility criteria, application deadlines, funding details, or Pakistan‑specific information, leaving most fields undefined.",
   "sources": [
     {
       "url": "https://www.isdb.org/scholarships",
       "title": null,
       "parentUrl": null,
       "class": "official-provider"
+    },
+    {
+      "url": "https://www.isdb.org/islamic-republic-of-pakistan",
+      "title": null,
+      "parentUrl": "https://www.isdb.org/scholarships",
+      "class": "official-provider"
+    },
+    {
+      "url": "https://www.isdb.org/scholarships/call-for-applicants",
+      "title": null,
+      "parentUrl": "https://www.isdb.org/islamic-republic-of-pakistan",
+      "class": "official-provider"
     }
   ],
   "support": [],
   "sectionSources": {
     "cycles": [
-      "https://www.isdb.org/scholarships"
+      "https://www.isdb.org/scholarships/call-for-applicants"
     ]
   },
   "verifier": {
-    "ok": false,
-    "problems": [
-      {
-        "field": "fundedLevels",
-        "problem": "The draft lists bachelor, master, and phd, but the provided text describes specific programs (SPMC, MSP, M.Sc., ICF) with distinct eligibility criteria rather than a single unified program covering all these levels for all applicants."
-      },
-      {
-        "field": "applicantStages",
-        "problem": "The draft lists intermediate, bachelor, and master, which are not explicitly defined as the required applicant stages in the provided text."
-      },
-      {
-        "field": "fields",
-        "problem": "The text mentions 'applied sciences and high technology' only in the context of the Merit Scholarship Program (MSP), not as a universal requirement for all IsDB scholarships."
-      }
-    ],
-    "fixes": {
-      "fundedLevels": null,
-      "applicantStages": null,
-      "fields": null
-    },
+    "ok": true,
+    "problems": [],
+    "fixes": {},
     "passedFields": [
-      "eligibility.nationalities",
-      "eligibility.other",
-      "funding.type",
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
-    "warning": "same-provider-key"
+    "keyLabel": "gemini:8",
+    "warning": null
   },
   "usage": {
-    "turns": 2,
-    "fetches": 1,
-    "searches": 0,
-    "inputTokens": 3725,
-    "outputTokens": 1151
+    "turns": 10,
+    "fetches": 3,
+    "searches": 5,
+    "inputTokens": 23859,
+    "outputTokens": 3544
   }
 }
