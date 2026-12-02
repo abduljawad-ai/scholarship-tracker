@@ -120,11 +120,11 @@
         "2026-11-28": 9,
         "2026-11-29": 91,
         "2026-12-01": 74,
-        "2026-12-02": 109
+        "2026-12-02": 111
       },
       "tokensByDay": {
         "2026-12-01": 113911,
-        "2026-12-02": 232574
+        "2026-12-02": 236519
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -197,11 +197,11 @@
             "2026-11-28": 1,
             "2026-11-29": 12,
             "2026-12-01": 7,
-            "2026-12-02": 13
+            "2026-12-02": 14
           },
           "tokensByDay": {
             "2026-12-01": 9462,
-            "2026-12-02": 25444
+            "2026-12-02": 27734
           },
           "cooldownUntil": "2026-12-01T18:11:25.768Z",
           "lastError": "lease failed",
@@ -214,11 +214,11 @@
             "2026-11-28": 1,
             "2026-11-29": 9,
             "2026-12-01": 6,
-            "2026-12-02": 13
+            "2026-12-02": 14
           },
           "tokensByDay": {
             "2026-12-01": 9120,
-            "2026-12-02": 27198
+            "2026-12-02": 28853
           },
           "cooldownUntil": "2026-12-01T18:03:08.814Z",
           "lastError": "lease failed",
@@ -279,11 +279,11 @@
       "callsByDay": {
         "2026-11-29": 1,
         "2026-12-01": 333,
-        "2026-12-02": 138
+        "2026-12-02": 141
       },
       "tokensByDay": {
         "2026-12-01": 551015,
-        "2026-12-02": 273242
+        "2026-12-02": 282335
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -361,11 +361,11 @@
         "gemini:8": {
           "callsByDay": {
             "2026-12-01": 128,
-            "2026-12-02": 67
+            "2026-12-02": 70
           },
           "tokensByDay": {
             "2026-12-01": 215195,
-            "2026-12-02": 139243
+            "2026-12-02": 148336
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -16942,17 +16942,17 @@
       "verification": null,
       "passedFields": [],
       "attempts": 7,
-      "notes": "No page content was examined, so no specific eligibility, funding, deadline, or application details are available for the Slovak Ministry of Education, Research, Development and Youth (SAIA) scholarship.",
+      "notes": "No specific scholarship details were found on stipendia.sk for Pakistani students; therefore the draft contains only placeholder fields with unknown values.",
       "sources": [
         "https://www.stipendia.sk/en/"
       ],
       "sourceHashes": {},
       "lastResearchedAt": null,
-      "turns": 48,
+      "turns": 51,
       "fetches": 0,
       "searches": 3,
-      "inputTokens": 74610,
-      "outputTokens": 17781,
+      "inputTokens": 78702,
+      "outputTokens": 19579,
       "lastError": "budget",
       "updatedAt": "2026-12-02T04:16:44.314Z"
     },
@@ -16991,43 +16991,45 @@
     "nus-singapore-scholarships": {
       "seedId": "nus-singapore-scholarships",
       "programId": "nus-singapore-scholarships",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
-        "eligibility.minDegree",
-        "eligibility.other",
+        "applicantStages",
+        "fields",
+        "eligibility.nationalities",
+        "funding.type",
         "funding.currency",
         "cycles[0].label",
-        "funding.type",
-        "funding.tuitionCovered"
+        "eligibility.other"
       ],
       "attempts": 7,
-      "notes": "I have confirmed that NUS offers scholarships for international students, including those from Pakistan. The 'Science & Technology Undergraduate Scholarship' and 'ASEAN Undergraduate Scholarship' are key programs. I have enough information to draft the entry based on the official NUS scholarship portal.",
+      "notes": "The Science & Technology Undergraduate Scholarship at NUS is open to Asian students, including Pakistanis. It covers tuition, living allowance, computer allowance, settling-in allowance, accommodation, and travel. Candidates are considered automatically through their undergraduate admission application. The deadline is not explicitly stated on the page, but it is tied to the undergraduate admission cycle.",
       "sources": [
         "https://nus.edu.sg/oam/scholarships",
-        "https://nus.edu.sg/oam/scholarships/scholarships-for-freshmen-international-students"
+        "https://nus.edu.sg/oam/scholarships/scholarships-for-freshmen-singapore-permanent-residents/science-technology-undergraduate-scholarship"
       ],
       "sourceHashes": {
-        "https://nus.edu.sg/oam/scholarships": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "https://nus.edu.sg/oam/scholarships": "bc41cb1075d237f74f6245bd41c633edd9f37e82dc643a1f5e651cf08ec2233e",
         "https://nus.edu.sg/oam/docs/default-source/nus-publications/scholarshipfinancialaid.pdf": "2df5968241d7425c24dc5659c5acba9fec401523eb082e2cfe3fbf3a17c55495",
         "https://nus.edu.sg/oam/scholarships/freshmen-international-qualifications": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "https://nus.edu.sg/oam/scholarships/scholarships-for-freshmen-singapore-permanent-residents/nus-international-undergraduate-scholarship": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "https://nus.edu.sg/oam/scholarships/scholarships-for-freshmen-international-students": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        "https://nus.edu.sg/oam/scholarships/scholarships-for-freshmen-international-students": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "https://nus.edu.sg/oam/scholarships/scholarships-for-freshmen-singapore-permanent-residents/science-technology-undergraduate-scholarship": "1636db5575b3c7cf4ebb4509bba169dc78e120c5ff2c084a2cc68b6f592f9f71"
       },
-      "lastResearchedAt": "2026-12-01T17:27:35.781Z",
-      "turns": 17,
-      "fetches": 11,
-      "searches": 3,
-      "inputTokens": 26406,
-      "outputTokens": 5611,
+      "lastResearchedAt": "2026-12-02T04:16:44.314Z",
+      "turns": 21,
+      "fetches": 13,
+      "searches": 4,
+      "inputTokens": 36820,
+      "outputTokens": 7176,
       "lastError": null,
       "updatedAt": "2026-12-02T04:16:44.314Z"
     },
     "unsw-international-scholarships": {
       "seedId": "unsw-international-scholarships",
       "programId": "unsw-international-scholarships",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -17039,7 +17041,7 @@
         "applicantStages",
         "funding.tuitionCovered"
       ],
-      "attempts": 6,
+      "attempts": 7,
       "notes": "I have identified the 'International Student Award' at UNSW, which provides a 20% tuition fee contribution for international students starting in 2026 or 2027. The award requires a personal statement and is open to undergraduate and postgraduate coursework students. I have sufficient information to draft the scholarship entry.",
       "sources": [
         "https://www.scholarships.unsw.edu.au/",
@@ -17056,7 +17058,7 @@
       "inputTokens": 32515,
       "outputTokens": 4977,
       "lastError": null,
-      "updatedAt": "2026-12-01T17:27:35.781Z"
+      "updatedAt": "2026-12-02T04:16:44.314Z"
     },
     "sukkur-iba-university": {
       "seedId": "sukkur-iba-nthp",
@@ -18311,7 +18313,7 @@
     "university-of-melbourne": {
       "seedId": "unimelb-graduate-research-scholarships",
       "programId": "university-of-melbourne",
-      "status": "paused",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -18324,7 +18326,7 @@
         "cycles[0].label",
         "applicantStages"
       ],
-      "attempts": 6,
+      "attempts": 7,
       "notes": "Confirmed University of Melbourne Graduate Research Scholarships for international students. Provides full fee offset and living allowance. Application is integrated with the course application. No specific deadline found as it is a rolling/integrated process.",
       "sources": [
         "https://scholarships.unimelb.edu.au/awards/graduate-research-scholarships"
@@ -18338,8 +18340,8 @@
       "searches": 0,
       "inputTokens": 17998,
       "outputTokens": 8798,
-      "lastError": "no-capacity",
-      "updatedAt": "2026-12-01T17:27:35.781Z"
+      "lastError": null,
+      "updatedAt": "2026-12-02T04:16:44.314Z"
     },
     "university-of-toronto": {
       "seedId": "utoronto-lester-b-pearson-scholarship",
