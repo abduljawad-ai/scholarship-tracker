@@ -298,12 +298,12 @@
         "2026-11-29": 1,
         "2026-12-01": 333,
         "2026-12-02": 401,
-        "2026-12-03": 307
+        "2026-12-03": 310
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
-        "2026-12-03": 692924
+        "2026-12-03": 701681
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -369,12 +369,12 @@
           "callsByDay": {
             "2026-12-01": 113,
             "2026-12-02": 119,
-            "2026-12-03": 112
+            "2026-12-03": 113
           },
           "tokensByDay": {
             "2026-12-01": 183827,
             "2026-12-02": 71697,
-            "2026-12-03": 264515
+            "2026-12-03": 267139
           },
           "cooldownUntil": null,
           "lastError": null,
@@ -386,12 +386,12 @@
           "callsByDay": {
             "2026-12-01": 128,
             "2026-12-02": 160,
-            "2026-12-03": 94
+            "2026-12-03": 96
           },
           "tokensByDay": {
             "2026-12-01": 215195,
             "2026-12-02": 182600,
-            "2026-12-03": 213799
+            "2026-12-03": 219932
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -16496,7 +16496,7 @@
     "provision-of-higher-education-opportunities-for-the-students": {
       "seedId": "hec-balochistan-fata-opportunities",
       "programId": "provision-of-higher-education-opportunities-for-the-students",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -16505,12 +16505,13 @@
         "eligibility.nationalities",
         "eligibility.other",
         "funding.type",
+        "details",
         "cycles[0].dates.deadline",
         "cycles[0].label",
         "cycles[0].apply.url"
       ],
       "attempts": 10,
-      "notes": "The official HEC page for the Balochistan & FATA Phase-III scholarship has been identified. It confirms the deadline is December 14, 2026. The 'Click here to Apply' link is mentioned, but the actual URL is typically the HEC e-portal (eportal.hec.gov.pk). I have sufficient information to construct the draft.",
+      "notes": "The HEC scholarship for Balochistan and FATA (Phase-III) is currently open for Batch-V undergraduate applications. The program covers undergraduate studies at HEC-recognized institutions. The deadline is December 14, 2026.",
       "sources": [
         "https://www.hec.gov.pk/english/scholarshipsgrants/BF-III/Pages/default.aspx"
       ],
@@ -16519,12 +16520,12 @@
         "https://www.hec.gov.pk/english/scholarshipsgrants/BF-III/Pages/How-to-Apply.aspx": "048cdea3fcee85383be8674ea6b22365dbe2d04a0f997b968920fe182ad115f9",
         "https://www.hec.gov.pk/site/bf3": "0f4168490e38b8447e11ba4bd656aa11b925bd22af30bac464bc153fdb608501"
       },
-      "lastResearchedAt": "2026-12-02T19:18:54.794Z",
-      "turns": 33,
-      "fetches": 21,
+      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
+      "turns": 35,
+      "fetches": 22,
       "searches": 4,
-      "inputTokens": 64454,
-      "outputTokens": 17020,
+      "inputTokens": 69278,
+      "outputTokens": 18734,
       "lastError": null,
       "updatedAt": "2026-12-02T21:13:36.405Z"
     },
@@ -18634,7 +18635,7 @@
     "hec-gwadar-undergraduate-scholarships": {
       "seedId": "hec-gwadar-undergraduate-scholarships",
       "programId": "hec-gwadar-undergraduate-scholarships",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -18646,7 +18647,7 @@
         "funding.type",
         "funding.tuitionCovered"
       ],
-      "attempts": 1,
+      "attempts": 2,
       "notes": "The HEC page for the 'Award of scholarships to students from Gwadar' was fetched. The program is specifically for students from Gwadar pursuing undergraduate studies. The page does not provide a current deadline or active cycle information, as it references past sessions (Fall-2022, Spring-2023, Fall-2023).",
       "sources": [
         "https://www.hec.gov.pk/english/scholarshipsgrants/GUSP/Pages/default.aspx"
@@ -18661,7 +18662,7 @@
       "inputTokens": 3163,
       "outputTokens": 1355,
       "lastError": null,
-      "updatedAt": "2026-12-01T17:27:35.781Z"
+      "updatedAt": "2026-12-02T21:13:36.405Z"
     },
     "hec-allama-iqbal-afghan-scholarships": {
       "seedId": "hec-allama-iqbal-afghan-scholarships",

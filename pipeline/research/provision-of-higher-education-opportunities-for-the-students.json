@@ -1,8 +1,8 @@
 {
   "programId": "provision-of-higher-education-opportunities-for-the-students",
   "seedId": "hec-balochistan-fata-opportunities",
-  "researchedAt": "2026-12-02T19:18:54.794Z",
-  "notes": "The official HEC page for the Balochistan & FATA Phase-III scholarship has been identified. It confirms the deadline is December 14, 2026. The 'Click here to Apply' link is mentioned, but the actual URL is typically the HEC e-portal (eportal.hec.gov.pk). I have sufficient information to construct the draft.",
+  "researchedAt": "2026-12-02T21:13:36.405Z",
+  "notes": "The HEC scholarship for Balochistan and FATA (Phase-III) is currently open for Batch-V undergraduate applications. The program covers undergraduate studies at HEC-recognized institutions. The deadline is December 14, 2026.",
   "sources": [
     {
       "url": "https://www.hec.gov.pk/english/scholarshipsgrants/BF-III/Pages/default.aspx",
@@ -17,23 +17,24 @@
       "value": "2026-12-14",
       "sourceUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/BF-III/Pages/default.aspx",
       "quote": "The deadline for submission of online applications is Monday, December 14, 2026."
+    },
+    {
+      "field": "eligibility.other",
+      "value": "Valid Domicile/Local Certificate of Balochistan or Erstwhile FATA",
+      "sourceUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/BF-III/Pages/default.aspx",
+      "quote": "Applications are invited from outstanding candidates holding a valid Domicile/Local Certificate of Balochistan or Erstwhile FATA"
     }
   ],
-  "sectionSources": {
-    "cycles": [
-      "https://www.hec.gov.pk/english/scholarshipsgrants/BF-III/Pages/default.aspx"
-    ]
-  },
   "verifier": {
     "ok": false,
     "problems": [
       {
         "field": "cycles[0].apply.url",
-        "problem": "The URL is missing despite the page providing a link to apply."
+        "problem": "The apply URL is missing from the draft but is available on the page via the 'Click here to Apply' link."
       }
     ],
     "fixes": {
-      "cycles[0].apply.url": "https://scholarships.hec.gov.pk/"
+      "cycles[0].apply.url": "https://scholarship.hec.gov.pk/"
     },
     "passedFields": [
       "fundedLevels",
@@ -42,6 +43,7 @@
       "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
+      "details",
       "cycles[0].dates.deadline",
       "cycles[0].label",
       "cycles[0].apply.url"
@@ -51,10 +53,10 @@
     "warning": "same-provider-key"
   },
   "usage": {
-    "turns": 3,
+    "turns": 2,
     "fetches": 1,
-    "searches": 1,
-    "inputTokens": 6394,
-    "outputTokens": 2007
+    "searches": 0,
+    "inputTokens": 4824,
+    "outputTokens": 1714
   }
 }
