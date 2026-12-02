@@ -1,8 +1,8 @@
 {
   "programId": "european-education-and-culture-executive-agency-eacea",
   "seedId": "erasmus-mundus-catalogue",
-  "researchedAt": "2026-12-02T19:18:54.794Z",
-  "notes": "The Erasmus Mundus Joint Masters (EMJM) is a fully funded program for international students, including those from Pakistan. It covers tuition, travel, and living costs. Applications are handled by individual consortia, typically between October and January for the following academic year. The official catalogue is the primary source for program selection.",
+  "researchedAt": "2026-12-02T21:13:36.405Z",
+  "notes": "The Erasmus Mundus Joint Masters (EMJM) is a fully-funded scholarship program for international students, including Pakistanis, to pursue master's degrees in Europe. The program is managed by the EACEA. The official catalogue lists available programs, and applications are typically submitted between October and January for the following academic year.",
   "sources": [
     {
       "url": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
@@ -11,49 +11,46 @@
       "class": "official-provider"
     }
   ],
-  "support": [],
-  "sectionSources": {
-    "cycles": [
-      "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en"
-    ]
-  },
+  "support": [
+    {
+      "field": "guide.tips",
+      "value": "Most master’s programmes require applications to be submitted between October and January for courses commencing the following academic year.",
+      "sourceUrl": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
+      "quote": "Most master’s programmes require applications to be submitted between October and January for courses commencing the following academic year."
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
         "field": "applicantStages",
         "problem": "The draft lists 'bachelor' as the applicant stage, but the source states 'Master's level students from all over the world can apply', implying they are already at the master's level or applying for a master's program."
-      },
-      {
-        "field": "cycles[0].status",
-        "problem": "The status 'upcoming' is an assumption; the source does not provide specific cycle information."
       }
     ],
     "fixes": {
       "applicantStages": [
         "bachelor"
-      ],
-      "cycles[0].status": null
+      ]
     },
     "passedFields": [
       "fundedLevels",
-      "fields",
       "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
-      "funding.otherBenefits",
+      "guide.tips",
+      "details",
       "cycles[0].label",
       "applicantStages"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key"
   },
   "usage": {
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 5243,
-    "outputTokens": 1315
+    "inputTokens": 6425,
+    "outputTokens": 1509
   }
 }
