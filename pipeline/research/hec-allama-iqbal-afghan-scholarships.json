@@ -1,0 +1,55 @@
+{
+  "programId": "hec-allama-iqbal-afghan-scholarships",
+  "seedId": "hec-allama-iqbal-afghan-scholarships",
+  "researchedAt": "2026-12-02T04:16:44.314Z",
+  "notes": "The Allama Muhammad Iqbal Scholarship is for Afghan students, not Pakistani students. The HEC page confirms it is for Afghan youth to study in Pakistan. Since the user requested a scholarship for Pakistani students, this scholarship is not applicable. I have sufficient information to conclude this research.",
+  "sources": [
+    {
+      "url": "https://www.hec.gov.pk/english/scholarshipsgrants/amisp/Pages/default.aspx",
+      "title": null,
+      "parentUrl": null,
+      "class": "gov"
+    }
+  ],
+  "support": [],
+  "sectionSources": {
+    "cycles": [
+      "https://www.hec.gov.pk/english/scholarshipsgrants/amisp/Pages/default.aspx"
+    ]
+  },
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "applicantStages",
+        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the scholarship is for students to pursue these degrees, not for those who already hold them. The applicant stages should reflect the prerequisite levels (e.g., intermediate for bachelor, bachelor for master)."
+      }
+    ],
+    "fixes": {
+      "applicantStages": [
+        "intermediate",
+        "bachelor"
+      ]
+    },
+    "passedFields": [
+      "fundedLevels",
+      "fields",
+      "eligibility.nationalities",
+      "eligibility.other",
+      "funding.type",
+      "funding.otherBenefits",
+      "cycles[0].label",
+      "applicantStages"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:2",
+    "warning": "same-provider-key"
+  },
+  "usage": {
+    "turns": 2,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 3224,
+    "outputTokens": 1310
+  }
+}

@@ -279,11 +279,11 @@
       "callsByDay": {
         "2026-11-29": 1,
         "2026-12-01": 333,
-        "2026-12-02": 10
+        "2026-12-02": 12
       },
       "tokensByDay": {
         "2026-12-01": 551015,
-        "2026-12-02": 27563
+        "2026-12-02": 31562
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -332,11 +332,11 @@
           "callsByDay": {
             "2026-11-29": 1,
             "2026-12-01": 92,
-            "2026-12-02": 8
+            "2026-12-02": 10
           },
           "tokensByDay": {
             "2026-12-01": 151993,
-            "2026-12-02": 23169
+            "2026-12-02": 27168
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -18380,23 +18380,32 @@
     "hec-allama-iqbal-afghan-scholarships": {
       "seedId": "hec-allama-iqbal-afghan-scholarships",
       "programId": "hec-allama-iqbal-afghan-scholarships",
-      "status": "researching",
-      "verification": null,
-      "passedFields": [],
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fundedLevels",
+        "fields",
+        "eligibility.nationalities",
+        "eligibility.other",
+        "funding.type",
+        "funding.otherBenefits",
+        "cycles[0].label",
+        "applicantStages"
+      ],
       "attempts": 2,
-      "notes": "The Allama Muhammad Iqbal Scholarships for Afghan Students (Phase-III) is exclusively for Afghan nationals, not Pakistani students. No other scholarship programs for Pakistani students were found on this specific HEC page.",
+      "notes": "The Allama Muhammad Iqbal Scholarship is for Afghan students, not Pakistani students. The HEC page confirms it is for Afghan youth to study in Pakistan. Since the user requested a scholarship for Pakistani students, this scholarship is not applicable. I have sufficient information to conclude this research.",
       "sources": [
         "https://www.hec.gov.pk/english/scholarshipsgrants/amisp/Pages/default.aspx"
       ],
       "sourceHashes": {
         "https://www.hec.gov.pk/english/scholarshipsgrants/amisp/Pages/default.aspx": "e797d1ec3463f2175ae34bfa9c8be19db82e08a848cd08bebb16ff70ffe04f10"
       },
-      "lastResearchedAt": null,
-      "turns": 2,
-      "fetches": 1,
+      "lastResearchedAt": "2026-12-02T04:16:44.314Z",
+      "turns": 4,
+      "fetches": 2,
       "searches": 0,
-      "inputTokens": 3263,
-      "outputTokens": 704,
+      "inputTokens": 6487,
+      "outputTokens": 2014,
       "lastError": null,
       "updatedAt": "2026-12-02T04:16:44.314Z"
     },
