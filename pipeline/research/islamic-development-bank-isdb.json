@@ -1,8 +1,8 @@
 {
   "programId": "islamic-development-bank-isdb",
   "seedId": "isdb-scholarship-programmes",
-  "researchedAt": "2026-12-02T19:18:54.794Z",
-  "notes": "The IsDB Scholarship Programs 2027-2028 page is live but currently lacks specific application deadlines or an active portal for the 2027-2028 cycle. Pakistan is a member country, making its citizens eligible for various programs including Merit Scholarship (PhD/Post-doc) and M.Sc. programs. No further information is available on the official site at this time.",
+  "researchedAt": "2026-12-02T21:13:36.405Z",
+  "notes": "The IsDB scholarship program covers various levels including Undergraduate, Master, PhD, and Post-Doctoral research. It is open to citizens of IsDB member countries, including Pakistan. The official page confirms the program exists but does not currently provide an active application link or deadline for the 2027-2028 cycle.",
   "sources": [
     {
       "url": "https://www.isdb.org/scholarships",
@@ -12,48 +12,32 @@
     }
   ],
   "support": [],
-  "sectionSources": {
-    "cycles": [
-      "https://www.isdb.org/scholarships"
-    ]
-  },
   "verifier": {
     "ok": false,
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the source text describes specific programs (SPMC, MSP, M.Sc.) with distinct eligibility requirements that do not support these broad categories as current applicant stages."
+        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the source indicates the programs are for specific categories (e.g., SPMC for non-member countries, M.Sc. for Least Developed Member Countries) and does not support these as general applicant stages for Pakistani students."
       },
       {
-        "field": "fields",
-        "problem": "The source text mentions 'applied sciences and high technology' for the Merit Scholarship Program, but does not explicitly list 'Engineering' as a field for all programs."
+        "field": "eligibility.nationalities",
+        "problem": "Pakistan is a member country of the IsDB, but the source text explicitly links the SPMC program to 'non-Member Countries' and the M.Sc. program to 'Least Developed Member Countries'. The draft incorrectly implies general eligibility for Pakistan."
       },
       {
-        "field": "funding.type",
-        "problem": "The source text does not explicitly state the scholarship is 'fully-funded'."
-      },
-      {
-        "field": "funding.tuitionCovered",
-        "problem": "The source text does not explicitly confirm tuition is covered."
+        "field": "details",
+        "problem": "The details block mentions the SPMC program, which the source explicitly states is for 'Muslim Communities in Non-Member Countries'. Since Pakistan is a member country, this information is misleading or contradictory in the context of the draft."
       }
     ],
     "fixes": {
       "applicantStages": [],
-      "fields": [
-        "Applied Sciences",
-        "Technology"
-      ],
-      "funding.type": null,
-      "funding.tuitionCovered": null
+      "eligibility.nationalities": []
     },
     "passedFields": [
       "fundedLevels",
-      "eligibility.nationalities",
-      "eligibility.other",
-      "cycles[0].label",
       "fields",
+      "eligibility.other",
       "funding.type",
-      "funding.tuitionCovered"
+      "cycles[0].label"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:1",
@@ -63,7 +47,7 @@
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 3773,
-    "outputTokens": 1211
+    "inputTokens": 4968,
+    "outputTokens": 1310
   }
 }

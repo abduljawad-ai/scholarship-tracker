@@ -301,12 +301,12 @@
         "2026-11-29": 1,
         "2026-12-01": 333,
         "2026-12-02": 401,
-        "2026-12-03": 480
+        "2026-12-03": 491
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
-        "2026-12-03": 1205267
+        "2026-12-03": 1231309
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -356,12 +356,12 @@
             "2026-11-29": 1,
             "2026-12-01": 92,
             "2026-12-02": 122,
-            "2026-12-03": 158
+            "2026-12-03": 163
           },
           "tokensByDay": {
             "2026-12-01": 151993,
             "2026-12-02": 85472,
-            "2026-12-03": 386773
+            "2026-12-03": 398726
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -372,12 +372,12 @@
           "callsByDay": {
             "2026-12-01": 113,
             "2026-12-02": 119,
-            "2026-12-03": 170
+            "2026-12-03": 175
           },
           "tokensByDay": {
             "2026-12-01": 183827,
             "2026-12-02": 71697,
-            "2026-12-03": 437484
+            "2026-12-03": 451573
           },
           "cooldownUntil": null,
           "lastError": null,
@@ -389,7 +389,7 @@
           "callsByDay": {
             "2026-12-01": 128,
             "2026-12-02": 160,
-            "2026-12-03": 152
+            "2026-12-03": 153
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -17466,7 +17466,7 @@
     "ministry-of-foreign-affairs-mae-romania": {
       "seedId": "romanian-government-scholarships",
       "programId": "ministry-of-foreign-affairs-mae-romania",
-      "status": "researching",
+      "status": "paused",
       "verification": "failed",
       "passedFields": [
         "fundedLevels",
@@ -17483,30 +17483,31 @@
         "eligibility.minMarks"
       ],
       "attempts": 10,
-      "notes": "Identified the Ministry of Foreign Affairs (MAE) Scholarships for non-EU citizens. The program is open to Pakistani citizens. Need to fetch the 'About the programme' page to extract specific eligibility criteria, deadlines, and application details.",
+      "notes": "The Ministry of Foreign Affairs (MAE) Romania scholarship is for non-EU citizens. I have identified the official portal and need to fetch the 'About the programme' page to extract specific eligibility, documents, and cycle details.",
       "sources": [
         "https://scholarships.studyinromania.gov.ro/"
       ],
       "sourceHashes": {
-        "https://scholarships.studyinromania.gov.ro/": "4ff05b88200905f180f1100d4d7aeaf967888c2477ec4501758b3e7cd0f2b744",
+        "https://scholarships.studyinromania.gov.ro/": "cee5e717d3f0bd2d1ae58cf895353d3378f4f534dd77ce8443ff5869297c9e9a",
         "https://studyinromania.gov.ro/mfa_2026-2027": "6cffaa97678a7266ff7d3f9a000a71f0eb9bda3b3cada011beb73283477dc97d",
         "https://scholarships.studyinromania.gov.ro/?page=about-the-programme": "bc34cafd4f444dfa8724656af2e06786f35a2f19849a67425fb9ef9670115f89",
         "https://scholarships.studyinromania.gov.ro/scholarship-auth": "a7c66b913f2a868630c096ef737e8bfe82eb0f410aaf98929f9ca92f86b9563b",
-        "https://scholarships.studyinromania.gov.ro/scholarship-faq": "94aebfde4d42be57f41644c2bd61cf69c134ed66c5662b90993efc87a3bb9145"
+        "https://scholarships.studyinromania.gov.ro/scholarship-faq": "94aebfde4d42be57f41644c2bd61cf69c134ed66c5662b90993efc87a3bb9145",
+        "https://scholarships.studyinromania.gov.ro/scholarship-about": "32277fcc1798dac5fab08ffb26142eec0a4a283886253b9d58a8c43c2608f370"
       },
       "lastResearchedAt": "2026-12-02T04:16:44.314Z",
-      "turns": 59,
-      "fetches": 22,
-      "searches": 8,
-      "inputTokens": 114428,
-      "outputTokens": 24091,
-      "lastError": null,
+      "turns": 76,
+      "fetches": 25,
+      "searches": 9,
+      "inputTokens": 155601,
+      "outputTokens": 28559,
+      "lastError": "budget",
       "updatedAt": "2026-12-02T21:13:36.405Z"
     },
     "aga-khan-development-network-akdn": {
       "seedId": "akf-international-scholarship-programme",
       "programId": "aga-khan-development-network-akdn",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -17519,7 +17520,7 @@
         "cycles[0].label",
         "applicantStages"
       ],
-      "attempts": 3,
+      "attempts": 4,
       "notes": "The Aga Khan Foundation International Scholarship Programme (AKF ISP) is a cost-sharing (50% grant, 50% loan) program for postgraduate studies (Master's and PhD). It is open to Pakistani students. The 2026-2027 cycle is closed; the next cycle opens in early 2027. Applications are handled by local country contacts.",
       "sources": [
         "https://the.akdn/en/what-we-do/developing-human-capacity/education/international-scholarships"
@@ -17534,7 +17535,7 @@
       "inputTokens": 7807,
       "outputTokens": 3180,
       "lastError": null,
-      "updatedAt": "2026-12-01T09:36:19.559Z"
+      "updatedAt": "2026-12-02T21:13:36.405Z"
     },
     "state-secretariat-for-education-research-and-innovation-seri": {
       "seedId": "swiss-government-excellence-scholarships",
@@ -18020,15 +18021,13 @@
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
-        "eligibility.nationalities",
-        "eligibility.other",
-        "cycles[0].label",
         "fields",
+        "eligibility.other",
         "funding.type",
-        "funding.tuitionCovered"
+        "cycles[0].label"
       ],
-      "attempts": 9,
-      "notes": "The IsDB Scholarship Programs 2027-2028 page is live but currently lacks specific application deadlines or an active portal for the 2027-2028 cycle. Pakistan is a member country, making its citizens eligible for various programs including Merit Scholarship (PhD/Post-doc) and M.Sc. programs. No further information is available on the official site at this time.",
+      "attempts": 10,
+      "notes": "The IsDB scholarship program covers various levels including Undergraduate, Master, PhD, and Post-Doctoral research. It is open to citizens of IsDB member countries, including Pakistan. The official page confirms the program exists but does not currently provide an active application link or deadline for the 2027-2028 cycle.",
       "sources": [
         "https://www.isdb.org/scholarships"
       ],
@@ -18041,14 +18040,14 @@
         "https://www.isdb.org/islamic-republic-of-pakistan": "025a4a88b31d3f30d9693ebc2995dd45b3cb57cf2828e9ffd322abc5432de280",
         "https://www.isdb.org/scholarships/call-for-applicants": "5e75b2f2c3523ea7d7e1bbc66d9531fa7a5d0ea2650a1f886bdd3e5b9a90cf1c"
       },
-      "lastResearchedAt": "2026-12-02T19:18:54.794Z",
-      "turns": 48,
-      "fetches": 16,
+      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
+      "turns": 50,
+      "fetches": 17,
       "searches": 21,
-      "inputTokens": 110415,
-      "outputTokens": 19547,
+      "inputTokens": 115383,
+      "outputTokens": 20857,
       "lastError": null,
-      "updatedAt": "2026-12-02T19:18:54.794Z"
+      "updatedAt": "2026-12-02T21:13:36.405Z"
     },
     "ministry-of-higher-education-kuwait-hec-pakistan": {
       "seedId": "hec-kuwait-government-scholarship",
