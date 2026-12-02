@@ -121,12 +121,12 @@
         "2026-11-29": 91,
         "2026-12-01": 74,
         "2026-12-02": 344,
-        "2026-12-03": 16
+        "2026-12-03": 17
       },
       "tokensByDay": {
         "2026-12-01": 113911,
         "2026-12-02": 816989,
-        "2026-12-03": 30849
+        "2026-12-03": 32537
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -137,12 +137,12 @@
             "2026-11-29": 17,
             "2026-12-01": 6,
             "2026-12-02": 44,
-            "2026-12-03": 2
+            "2026-12-03": 3
           },
           "tokensByDay": {
             "2026-12-01": 8376,
             "2026-12-02": 102216,
-            "2026-12-03": 4250
+            "2026-12-03": 5938
           },
           "cooldownUntil": "2026-12-01T18:07:54.640Z",
           "lastError": "lease failed",
@@ -298,12 +298,12 @@
         "2026-11-29": 1,
         "2026-12-01": 333,
         "2026-12-02": 401,
-        "2026-12-03": 167
+        "2026-12-03": 178
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
-        "2026-12-03": 343874
+        "2026-12-03": 366533
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -353,12 +353,12 @@
             "2026-11-29": 1,
             "2026-12-01": 92,
             "2026-12-02": 122,
-            "2026-12-03": 53
+            "2026-12-03": 57
           },
           "tokensByDay": {
             "2026-12-01": 151993,
             "2026-12-02": 85472,
-            "2026-12-03": 106233
+            "2026-12-03": 111634
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -369,12 +369,12 @@
           "callsByDay": {
             "2026-12-01": 113,
             "2026-12-02": 119,
-            "2026-12-03": 61
+            "2026-12-03": 64
           },
           "tokensByDay": {
             "2026-12-01": 183827,
             "2026-12-02": 71697,
-            "2026-12-03": 128514
+            "2026-12-03": 135678
           },
           "cooldownUntil": "2026-12-02T07:59:18.847Z",
           "lastError": "lease failed",
@@ -386,12 +386,12 @@
           "callsByDay": {
             "2026-12-01": 128,
             "2026-12-02": 160,
-            "2026-12-03": 53
+            "2026-12-03": 57
           },
           "tokensByDay": {
             "2026-12-01": 215195,
             "2026-12-02": 182600,
-            "2026-12-03": 109127
+            "2026-12-03": 119221
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -17426,7 +17426,7 @@
     "ministry-of-foreign-affairs-mae-romania": {
       "seedId": "romanian-government-scholarships",
       "programId": "ministry-of-foreign-affairs-mae-romania",
-      "status": "researching",
+      "status": "paused",
       "verification": "failed",
       "passedFields": [
         "fundedLevels",
@@ -17443,25 +17443,24 @@
         "eligibility.minMarks"
       ],
       "attempts": 9,
-      "notes": "Fetched the FAQ page on the Study in Romania portal. It states the application window opens on 16 February 2026 and closes on 31 March 2026. Applications are submitted online via https://www.studyinromania.gov.ro/ in the 'Apply for MFA scholarships' section. Eligibility includes foreign citizens from non‑EU countries (including Pakistan). The scholarship covers tuition, accommodation and a monthly stipend for Bachelor, Master and PhD studies (preparatory year for Romanian language).",
+      "notes": "Identified the Ministry of Foreign Affairs (MAE) Scholarships for non-EU citizens. The program is open to Pakistani citizens. Need to fetch the 'About the programme' page to extract specific eligibility criteria, deadlines, and application details.",
       "sources": [
-        "https://scholarships.studyinromania.gov.ro/",
-        "https://scholarships.studyinromania.gov.ro/scholarship-faq"
+        "https://scholarships.studyinromania.gov.ro/"
       ],
       "sourceHashes": {
-        "https://scholarships.studyinromania.gov.ro/": "f1fc5288eac9f6380da6abf73b7bcf7909e1ebc13148d585361ad879f619cdf5",
+        "https://scholarships.studyinromania.gov.ro/": "4ff05b88200905f180f1100d4d7aeaf967888c2477ec4501758b3e7cd0f2b744",
         "https://studyinromania.gov.ro/mfa_2026-2027": "6cffaa97678a7266ff7d3f9a000a71f0eb9bda3b3cada011beb73283477dc97d",
         "https://scholarships.studyinromania.gov.ro/?page=about-the-programme": "bc34cafd4f444dfa8724656af2e06786f35a2f19849a67425fb9ef9670115f89",
         "https://scholarships.studyinromania.gov.ro/scholarship-auth": "a7c66b913f2a868630c096ef737e8bfe82eb0f410aaf98929f9ca92f86b9563b",
         "https://scholarships.studyinromania.gov.ro/scholarship-faq": "94aebfde4d42be57f41644c2bd61cf69c134ed66c5662b90993efc87a3bb9145"
       },
       "lastResearchedAt": "2026-12-02T04:16:44.314Z",
-      "turns": 42,
-      "fetches": 20,
+      "turns": 59,
+      "fetches": 22,
       "searches": 8,
-      "inputTokens": 83891,
-      "outputTokens": 19350,
-      "lastError": null,
+      "inputTokens": 114428,
+      "outputTokens": 24091,
+      "lastError": "budget",
       "updatedAt": "2026-12-02T19:18:54.794Z"
     },
     "aga-khan-development-network-akdn": {
@@ -17867,7 +17866,7 @@
     "schwarzman-college-tsinghua-university": {
       "seedId": "schwarzman-scholars-program",
       "programId": "schwarzman-college-tsinghua-university",
-      "status": "paused",
+      "status": "verifying",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -17885,8 +17884,8 @@
         "cycles[0].label",
         "cycles[0].dates.deadline"
       ],
-      "attempts": 8,
-      "notes": "Read official Schwarzman Scholars page; it lists deadline Sep 9, 2026 for the current cycle (class 2026-2027). No information yet on deadline for the 2027-2028 cycle.",
+      "attempts": 9,
+      "notes": "The Schwarzman Scholars Program is a fully funded master's degree in Global Affairs at Tsinghua University. It is open to international students, including Pakistanis. The program covers tuition, room and board, travel, and provides a stipend. Specific cycle dates are not currently listed on the main page, so they are left as null.",
       "sources": [
         "https://www.schwarzmanscholars.org/"
       ],
@@ -17897,13 +17896,13 @@
         "https://connect.schwarzmanscholars.org/apply/": "61a0a7a5dc1430b685a997efdc4ad34286e4e97c15f42e2a795efd65523c5d21"
       },
       "lastResearchedAt": "2026-12-02T04:16:44.314Z",
-      "turns": 29,
-      "fetches": 10,
+      "turns": 31,
+      "fetches": 11,
       "searches": 5,
-      "inputTokens": 60306,
-      "outputTokens": 14630,
-      "lastError": "budget",
-      "updatedAt": "2026-12-02T15:48:22.868Z"
+      "inputTokens": 64722,
+      "outputTokens": 16030,
+      "lastError": null,
+      "updatedAt": "2026-12-02T19:18:54.794Z"
     },
     "international-cooperation-and-development-fund-taiwanicdf": {
       "seedId": "taiwan-icdf-higher-education-scholarship",
@@ -17985,16 +17984,21 @@
     "islamic-development-bank-isdb": {
       "seedId": "isdb-scholarship-programmes",
       "programId": "islamic-development-bank-isdb",
-      "status": "failed",
-      "verification": "failed",
+      "status": "published",
+      "verification": "partial",
       "passedFields": [
-        "cycles[0].label"
+        "fundedLevels",
+        "eligibility.nationalities",
+        "eligibility.other",
+        "cycles[0].label",
+        "fields",
+        "funding.type",
+        "funding.tuitionCovered"
       ],
-      "attempts": 8,
-      "notes": "The IsDB scholarships overview and Call for Applicants pages list regional hubs and member countries (including Pakistan) but provide no specific cycle dates, deadlines, eligibility details, or application URLs for the 2027-2028 cycle.",
+      "attempts": 9,
+      "notes": "The IsDB Scholarship Programs 2027-2028 page is live but currently lacks specific application deadlines or an active portal for the 2027-2028 cycle. Pakistan is a member country, making its citizens eligible for various programs including Merit Scholarship (PhD/Post-doc) and M.Sc. programs. No further information is available on the official site at this time.",
       "sources": [
-        "https://www.isdb.org/scholarships",
-        "https://www.isdb.org/scholarships/call-for-applicants"
+        "https://www.isdb.org/scholarships"
       ],
       "sourceHashes": {
         "https://www.isdb.org/scholarships": "4b554637eaabb51f5e5b764775e5cb344fb308ba9f608fe2c1043dae78ff41ab",
@@ -18005,14 +18009,14 @@
         "https://www.isdb.org/islamic-republic-of-pakistan": "025a4a88b31d3f30d9693ebc2995dd45b3cb57cf2828e9ffd322abc5432de280",
         "https://www.isdb.org/scholarships/call-for-applicants": "5e75b2f2c3523ea7d7e1bbc66d9531fa7a5d0ea2650a1f886bdd3e5b9a90cf1c"
       },
-      "lastResearchedAt": "2026-12-02T04:16:44.314Z",
-      "turns": 46,
-      "fetches": 15,
+      "lastResearchedAt": "2026-12-02T19:18:54.794Z",
+      "turns": 48,
+      "fetches": 16,
       "searches": 21,
-      "inputTokens": 106642,
-      "outputTokens": 18336,
-      "lastError": "no passed fields",
-      "updatedAt": "2026-12-02T15:48:22.868Z"
+      "inputTokens": 110415,
+      "outputTokens": 19547,
+      "lastError": null,
+      "updatedAt": "2026-12-02T19:18:54.794Z"
     },
     "ministry-of-higher-education-kuwait-hec-pakistan": {
       "seedId": "hec-kuwait-government-scholarship",

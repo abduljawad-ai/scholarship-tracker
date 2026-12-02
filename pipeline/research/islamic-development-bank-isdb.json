@@ -1,50 +1,69 @@
 {
   "programId": "islamic-development-bank-isdb",
   "seedId": "isdb-scholarship-programmes",
-  "researchedAt": "2026-12-02T04:16:44.314Z",
-  "notes": "Research identified the generic IsDB Scholarship Programs page, a Pakistan regional hub page, and a generic Call for Applicants page, but none provided specific eligibility criteria, application deadlines, funding details, or Pakistan‑specific information, leaving most fields undefined.",
+  "researchedAt": "2026-12-02T19:18:54.794Z",
+  "notes": "The IsDB Scholarship Programs 2027-2028 page is live but currently lacks specific application deadlines or an active portal for the 2027-2028 cycle. Pakistan is a member country, making its citizens eligible for various programs including Merit Scholarship (PhD/Post-doc) and M.Sc. programs. No further information is available on the official site at this time.",
   "sources": [
     {
       "url": "https://www.isdb.org/scholarships",
       "title": null,
       "parentUrl": null,
       "class": "official-provider"
-    },
-    {
-      "url": "https://www.isdb.org/islamic-republic-of-pakistan",
-      "title": null,
-      "parentUrl": "https://www.isdb.org/scholarships",
-      "class": "official-provider"
-    },
-    {
-      "url": "https://www.isdb.org/scholarships/call-for-applicants",
-      "title": null,
-      "parentUrl": "https://www.isdb.org/islamic-republic-of-pakistan",
-      "class": "official-provider"
     }
   ],
   "support": [],
   "sectionSources": {
     "cycles": [
-      "https://www.isdb.org/scholarships/call-for-applicants"
+      "https://www.isdb.org/scholarships"
     ]
   },
   "verifier": {
-    "ok": true,
-    "problems": [],
-    "fixes": {},
+    "ok": false,
+    "problems": [
+      {
+        "field": "applicantStages",
+        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the source text describes specific programs (SPMC, MSP, M.Sc.) with distinct eligibility requirements that do not support these broad categories as current applicant stages."
+      },
+      {
+        "field": "fields",
+        "problem": "The source text mentions 'applied sciences and high technology' for the Merit Scholarship Program, but does not explicitly list 'Engineering' as a field for all programs."
+      },
+      {
+        "field": "funding.type",
+        "problem": "The source text does not explicitly state the scholarship is 'fully-funded'."
+      },
+      {
+        "field": "funding.tuitionCovered",
+        "problem": "The source text does not explicitly confirm tuition is covered."
+      }
+    ],
+    "fixes": {
+      "applicantStages": [],
+      "fields": [
+        "Applied Sciences",
+        "Technology"
+      ],
+      "funding.type": null,
+      "funding.tuitionCovered": null
+    },
     "passedFields": [
-      "cycles[0].label"
+      "fundedLevels",
+      "eligibility.nationalities",
+      "eligibility.other",
+      "cycles[0].label",
+      "fields",
+      "funding.type",
+      "funding.tuitionCovered"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
-    "warning": null
+    "keyLabel": "gemini:1",
+    "warning": "same-provider-key"
   },
   "usage": {
-    "turns": 10,
-    "fetches": 3,
-    "searches": 5,
-    "inputTokens": 23859,
-    "outputTokens": 3544
+    "turns": 2,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 3773,
+    "outputTokens": 1211
   }
 }
