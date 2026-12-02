@@ -1,8 +1,8 @@
 {
   "programId": "aga-khan-development-network-akdn",
   "seedId": "akf-international-scholarship-programme",
-  "researchedAt": "2026-12-01T09:36:19.559Z",
-  "notes": "The Aga Khan Foundation International Scholarship Programme (AKF ISP) is a cost-sharing (50% grant, 50% loan) program for postgraduate studies (Master's and PhD). It is open to Pakistani students. The 2026-2027 cycle is closed; the next cycle opens in early 2027. Applications are handled by local country contacts.",
+  "researchedAt": "2026-12-02T21:13:36.405Z",
+  "notes": "The Aga Khan Foundation International Scholarship Programme (AKF ISP) provides 50% grant and 50% loan for postgraduate studies (Master's and PhD) to students from select countries, including Pakistan. The application process is decentralized through local AKF offices. The 2026-2027 cycle is closed; the next cycle opens in early 2027.",
   "sources": [
     {
       "url": "https://the.akdn/en/what-we-do/developing-human-capacity/education/international-scholarships",
@@ -13,61 +13,39 @@
   ],
   "support": [
     {
-      "field": "eligibility.nationalities",
-      "value": "PK",
-      "sourceUrl": "https://the.akdn/en/what-we-do/developing-human-capacity/education/international-scholarships",
-      "quote": "For example, the AKF ISP is available in Afghanistan, Australia, Bangladesh, Egypt, India, Kenya, the Kyrgyz Republic, Madagascar, Mozambique, New Zealand, Pakistan, Syria, Tajikistan, Tanzania and Uganda."
-    },
-    {
       "field": "eligibility.ageMax",
-      "value": 30,
+      "value": "30",
       "sourceUrl": "https://the.akdn/en/what-we-do/developing-human-capacity/education/international-scholarships",
       "quote": "Note: preference is given to young professionals under 30 years of age."
     },
     {
-      "field": "cycles[0].dates.opens",
-      "value": "2027-01-01",
+      "field": "cycles[0].label",
+      "value": "2026-2027",
       "sourceUrl": "https://the.akdn/en/what-we-do/developing-human-capacity/education/international-scholarships",
-      "quote": "The next cycle will open in early 2027."
+      "quote": "The 2026-2027 application cycle is now closed."
     }
   ],
-  "sectionSources": {
-    "cycles": [
-      "https://the.akdn/en/what-we-do/developing-human-capacity/education/international-scholarships"
-    ]
-  },
   "verifier": {
     "ok": false,
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'master' as an applicant stage, but the source states applicants must hold a Bachelor's degree and be entering the first year of a postgraduate programme. 'Master' is a funded level, not an applicant stage."
-      },
-      {
-        "field": "funding.type",
-        "problem": "The source states the award is structured as half grant and half loan, which is a 'loan-grant' or 'partial' model, but the draft does not specify the loan component."
-      },
-      {
-        "field": "cycles[0].dates.opens",
-        "problem": "The source states the cycle opens in 'early 2027', which is not a specific date like 2027-01-01."
+        "problem": "The draft lists 'bachelor' as the applicant stage for a Master's/PhD scholarship, but the source states applicants must hold a Bachelor's degree to be eligible, meaning they are graduates, not current bachelor students."
       }
     ],
     "fixes": {
-      "applicantStages": [
-        "bachelor"
-      ],
-      "cycles[0].dates.opens": null
+      "applicantStages": []
     },
     "passedFields": [
       "fundedLevels",
-      "fields",
       "eligibility.ageMax",
       "eligibility.minDegree",
       "eligibility.nationalities",
       "eligibility.other",
+      "funding.type",
       "funding.otherBenefits",
-      "cycles[0].label",
-      "applicantStages"
+      "details",
+      "cycles[0].label"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:2",
@@ -77,7 +55,7 @@
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 4099,
-    "outputTokens": 1624
+    "inputTokens": 5272,
+    "outputTokens": 1817
   }
 }
