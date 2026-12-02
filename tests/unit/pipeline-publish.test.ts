@@ -13,6 +13,7 @@ import {
   normalizeNumber,
   publishDraft,
   refreshProgramSources,
+  type PublishDraftInput,
   setRunStatusLive,
   writeProgramFile,
   type MergeOptions,
@@ -457,6 +458,87 @@ test('publishDraft only publishes fields the verifier passed', () => {
   expect(program.cycles[0]!.dates.deadline).toBeNull()
   expect(program.cycles[0]!.apply.url).toBeNull()
   expect(parseProgram(program).programId).toBe('test-scholarship')
+})
+
+test('publishDraft publishes details only when the verifier passed them', () => {
+  const seed: ResearchSeed = {
+    seedId: 'test-seed',
+    programId: null,
+    title: 'Test Scholarship',
+    provider: 'Test Provider',
+    country: 'Pakistan',
+    officialUrl: 'https://example.org/',
+    officialHosts: ['example.org'],
+  }
+  const draft: ProgramDraft = {
+    title: 'Test Scholarship',
+    provider: 'Test Provider',
+    providerType: 'gov',
+    country: 'Pakistan',
+    fundedLevels: ['master'],
+    applicantStages: ['bachelor'],
+    fields: ['All subjects'],
+    eligibility: {
+      nationalities: ['PK'],
+      ageMax: null,
+      minDegree: null,
+      minMarks: null,
+      englishTest: null,
+      experienceYears: null,
+      other: [],
+    },
+    funding: {
+      type: 'unknown',
+      tuitionCovered: false,
+      monthlyStipend: null,
+      currency: null,
+      otherBenefits: [],
+    },
+    guide: { steps: [], documents: [], tips: [], timeline: [] },
+    details: [
+      { type: 'bullets', heading: 'Documents', items: ['CNIC', 'Transcript'] },
+      { type: 'table', columns: ['Criterion', 'Weight'], rows: [['Marks', '40%']] },
+    ],
+    cycles: [
+      {
+        label: '2027',
+        status: 'upcoming',
+        dates: { opens: null, deadline: null, resultsDate: null, studyStart: null },
+        apply: { url: null, portalName: null, fee: null },
+      },
+    ],
+    sources: [],
+  }
+  const config = loadConfig({ GEMINI_API_KEY: 'g' }, '/srv/app')
+  const input: Omit<PublishDraftInput, 'passedFields'> = {
+    seed,
+    draft,
+    sources: [{ url: 'https://example.org/', title: null, parentUrl: null, class: 'official-provider' }],
+    existing: null,
+    config,
+    today: '2026-12-01',
+    now: new Date('2026-12-01T00:00:00Z'),
+  }
+
+  const passed = publishDraft({ ...input, passedFields: ['details'] })
+  expect(passed.details).toEqual(draft.details)
+
+  const dropped = publishDraft({ ...input, passedFields: [] })
+  expect(dropped.details).toBeUndefined()
+
+  // A later unverified run that reports no details must not erase the ones an
+  // earlier verified run published.
+  const stored = [{ type: 'paragraph' as const, text: 'Stored detail' }]
+  const withoutDetails: ProgramDraft = { ...draft }
+  delete withoutDetails.details
+  const kept = publishDraft({
+    ...input,
+    draft: withoutDetails,
+    existing: { ...baseProgram(), details: stored },
+    verification: 'unverified',
+    passedFields: [],
+  })
+  expect(kept.details).toEqual(stored)
 })
 
 test('publishDraft closes a cycle whose kept dates have passed', () => {

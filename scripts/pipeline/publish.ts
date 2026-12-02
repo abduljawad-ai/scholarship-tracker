@@ -11,7 +11,14 @@ import {
   type FundingType,
   type StudyLevel,
 } from "../../src/lib/constants"
-import { parseProgram, type Cycle, type Program, type ProgramSource } from "../../src/lib/schema"
+import {
+  DetailBlockSchema,
+  parseProgram,
+  type Cycle,
+  type DetailBlock,
+  type Program,
+  type ProgramSource,
+} from "../../src/lib/schema"
 import type { ExtractedCycle, Extraction, SourceConfig } from "./types"
 import type { PipelineConfig } from "./types"
 
@@ -478,6 +485,17 @@ export function normalizeTextList(value: unknown): string[] {
     .filter((entry) => entry.length > 0)
 }
 
+/** Keep only detail blocks that match the published shape; drop the rest. */
+export function normalizeDetails(value: unknown): DetailBlock[] | undefined {
+  if (!Array.isArray(value)) return undefined
+  const kept: DetailBlock[] = []
+  for (const block of value) {
+    const parsed = DetailBlockSchema.safeParse(block)
+    if (parsed.success) kept.push(parsed.data)
+  }
+  return kept.length > 0 ? kept : undefined
+}
+
 /** Only https apply links are published; anything else stays unlinked. */
 export function normalizeApplyUrl(value: unknown): string | null {
   const text = normalizeText(value)
@@ -646,7 +664,9 @@ export function publishDraft(input: PublishDraftInput): Program {
     eligibility,
     funding,
     guide,
-    details: draft.details as Program["details"],
+    // An empty draft never erases details already published from an earlier
+    // verified run; only real blocks replace the stored list.
+    details: (keep("details") ? normalizeDetails(draft.details) : undefined) ?? base.details,
     cycles: mergedCycles,
     sources: refreshProgramSources(base.sources, sourceUrls, today),
     verification: input.verification ?? base.verification,

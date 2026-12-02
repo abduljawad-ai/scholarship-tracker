@@ -29,7 +29,6 @@ function configWithKeys(provider: ProviderId, labels: string[], limits: Partial<
     'extract-long': [provider],
     'extract-image': [provider],
     verify: [provider],
-    'verify-image': [provider],
     discover: [provider],
   }
   void limits

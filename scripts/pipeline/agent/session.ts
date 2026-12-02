@@ -30,7 +30,6 @@ function emptyResult(deps: ResearchSessionDeps): ResearchResult {
     sourceHashes: {},
     draft: null,
     support: [],
-    sectionSources: {},
     // A retry gets its own bounded budget; the report accumulates attempts.
     turns: 0,
     fetches: 0,
@@ -44,8 +43,12 @@ function emptyResult(deps: ResearchSessionDeps): ResearchResult {
   }
 }
 
-const EVIDENCE_PACK_LIMIT = 6_000
-const EVIDENCE_PAGE_LIMIT = 1_200
+// Finalize runs on the research provider, whose tightest budget is Groq at
+// 8k TPM. These limits keep the input well under it while showing more of each
+// page than the old 1,200-char slice, which often cut off the eligibility and
+// fee sections. The verifier sees up to 4,000 chars per page separately.
+const EVIDENCE_PACK_LIMIT = 8_000
+const EVIDENCE_PAGE_LIMIT = 2_000
 
 /**
  * A compact evidence pack for the finalize turn. The page that mentions a
@@ -100,7 +103,14 @@ function stripUnsupported(draft: ProgramDraft, support: SupportFact[]): ProgramD
     }
     return { ...cycle, dates, apply }
   })
-  return { ...draft, cycles }
+  // A guide list survives only when the model supplied a support fact for it.
+  // The prompt asks for one per non-empty list; this makes the rule structural
+  // instead of trusting the model to remember it.
+  const guide = { ...draft.guide }
+  for (const key of ["steps", "documents", "tips", "timeline"] as const) {
+    if (guide[key].length > 0 && !supported.has(`guide.${key}`)) guide[key] = []
+  }
+  return { ...draft, cycles, guide }
 }
 
 export async function runResearchSession(deps: ResearchSessionDeps): Promise<ResearchResult> {
@@ -352,7 +362,6 @@ export async function runResearchSession(deps: ResearchSessionDeps): Promise<Res
       }
       const support = supportedFacts(parsed.support ?? [], pages)
       result.support = support
-      result.sectionSources = parsed.sectionSources ?? {}
       result.sources = tools.sources()
       result.pages = [...pages.values()]
       result.sourceHashes = tools.hashes()

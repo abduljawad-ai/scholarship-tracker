@@ -243,7 +243,6 @@ export function loadConfig(
     // when an explicit vision model is set.
     "extract-image": ["gemini", "cloudflare"],
     verify: ["gemini", "cloudflare"],
-    "verify-image": ["gemini", "cloudflare"],
     discover: ["groq", "gemini"],
   }
 

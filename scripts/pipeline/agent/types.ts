@@ -76,7 +76,7 @@ export interface ProgramDraft {
     dates: { opens: string | null; deadline: string | null; resultsDate: string | null; studyStart: string | null }
     apply: { url: string | null; portalName: string | null; fee: string | null }
   }>
-  details?: unknown[]
+  details?: DetailBlock[]
   sources: Array<{ url: string; title: string | null; lastVerified: string }>
 }
 
@@ -111,7 +111,6 @@ export interface AgentTurnResponse {
   next: AgentAction
   draft?: ProgramDraft
   support?: SupportFact[]
-  sectionSources?: Record<string, string[]>
 }
 
 export interface AgentBudget {
@@ -143,7 +142,6 @@ export interface ResearchResult {
   sourceHashes: Record<string, string>
   draft: ProgramDraft | null
   support: SupportFact[]
-  sectionSources: Record<string, string[]>
   turns: number
   fetches: number
   searches: number

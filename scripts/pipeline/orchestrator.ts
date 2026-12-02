@@ -671,7 +671,6 @@ export async function runPipeline(options: OrchestratorOptions): Promise<Orchest
           notes: result.notes,
           sources: result.sources,
           support: result.support,
-          sectionSources: result.sectionSources,
           verifier: {
             ok: verification.ok,
             problems: verification.problems,

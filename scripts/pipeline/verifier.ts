@@ -72,6 +72,7 @@ export function structuredFields(draft: ProgramDraft): string[] {
   for (const key of ["steps", "documents", "tips", "timeline"] as const) {
     if (listLength(draft.guide[key]) > 0) fields.push(`guide.${key}`)
   }
+  if (listLength(draft.details) > 0) fields.push("details")
   draft.cycles.forEach((cycle, index) => {
     for (const field of ["opens", "deadline", "resultsDate", "studyStart"] as const) {
       if (cycle.dates[field] !== null) fields.push(`cycles[${index}].dates.${field}`)

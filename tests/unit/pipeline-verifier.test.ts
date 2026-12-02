@@ -112,6 +112,15 @@ describe('structuredFields', () => {
     expect(fields).not.toContain('guide.documents')
   })
 
+  test('lists details when the draft has blocks', () => {
+    const withDetails = {
+      ...DRAFT,
+      details: [{ type: 'paragraph' as const, text: 'Selection is based on marks.' }],
+    }
+    expect(structuredFields(withDetails)).toContain('details')
+    expect(structuredFields(DRAFT)).not.toContain('details')
+  })
+
   test('lists every non-null structured field', () => {
     const fields = structuredFields(DRAFT)
     expect(fields).toContain('cycles[0].dates.deadline')

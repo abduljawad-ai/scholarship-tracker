@@ -117,7 +117,7 @@ describe('runResearchSession', () => {
         notes: 'chevening page',
         next: { action: 'fetch', url: SEED.officialUrl, from: 'https://www.chevening.org/' },
       },
-      { notes: 'deadline 2027-01-15', next: { action: 'finish' }, draft: DRAFT, support: SUPPORT, sectionSources: {} },
+      { notes: 'deadline 2027-01-15', next: { action: 'finish' }, draft: DRAFT, support: SUPPORT },
     ]
 
     const result = await runResearchSession({
@@ -133,6 +133,55 @@ describe('runResearchSession', () => {
     expect(result.fetches).toBe(1)
   })
 
+  test('drops a guide list with no support fact', async () => {
+    const draft = { ...DRAFT, guide: { ...DRAFT.guide, steps: ['Apply online'] } }
+    const result = await runResearchSession({
+      ...deps(),
+      complete: scripted([
+        {
+          notes: 'read the page',
+          next: { action: 'fetch', url: SEED.officialUrl, from: 'https://www.chevening.org/' },
+        },
+        { notes: 'x', next: { action: 'finish' }, draft, support: SUPPORT },
+      ]),
+      fetchPage: async () => PAGE,
+    } as never)
+
+    expect(result.status).toBe('finished')
+    expect(result.draft?.guide.steps).toEqual([])
+  })
+
+  test('keeps a guide list whose support quote is on the page', async () => {
+    const draft = { ...DRAFT, guide: { ...DRAFT.guide, steps: ['Apply online'] } }
+    const result = await runResearchSession({
+      ...deps(),
+      complete: scripted([
+        {
+          notes: 'read the page',
+          next: { action: 'fetch', url: SEED.officialUrl, from: 'https://www.chevening.org/' },
+        },
+        {
+          notes: 'x',
+          next: { action: 'finish' },
+          draft,
+          support: [
+            ...SUPPORT,
+            {
+              field: 'guide.steps',
+              value: ['Apply online'],
+              sourceUrl: SEED.officialUrl,
+              quote: 'Apply at https://apply.chevening.org/.',
+            },
+          ],
+        },
+      ]),
+      fetchPage: async () => PAGE,
+    } as never)
+
+    expect(result.status).toBe('finished')
+    expect(result.draft?.guide.steps).toEqual(['Apply online'])
+  })
+
   test('drops a structured fact with no support', async () => {
     const result = await runResearchSession({
       ...deps(),
@@ -141,7 +190,7 @@ describe('runResearchSession', () => {
         notes: 'read the page',
         next: { action: 'fetch', url: SEED.officialUrl, from: 'https://www.chevening.org/' },
       },
-        { notes: 'x', next: { action: 'finish' }, draft: DRAFT, support: [], sectionSources: {} },
+        { notes: 'x', next: { action: 'finish' }, draft: DRAFT, support: [] },
       ]),
       fetchPage: async () => PAGE,
     } as never)
@@ -155,8 +204,8 @@ describe('runResearchSession', () => {
     const result = await runResearchSession({
       ...deps(),
       complete: scripted([
-        { notes: 'guess', next: { action: 'finish' }, draft: DRAFT, support: SUPPORT, sectionSources: {} },
-        { notes: 'deadline 2027-01-15', next: { action: 'finish' }, draft: DRAFT, support: SUPPORT, sectionSources: {} },
+        { notes: 'guess', next: { action: 'finish' }, draft: DRAFT, support: SUPPORT },
+        { notes: 'deadline 2027-01-15', next: { action: 'finish' }, draft: DRAFT, support: SUPPORT },
       ]),
       fetchPage: async () => PAGE,
     } as never)
@@ -186,7 +235,6 @@ describe('runResearchSession', () => {
               quote: 'A sentence that is nowhere on the page.',
             },
           ],
-          sectionSources: {},
         },
       ]),
       fetchPage: async () => PAGE,
@@ -216,7 +264,7 @@ describe('runResearchSession', () => {
         notes: 'read the page',
         next: { action: 'fetch', url: SEED.officialUrl, from: 'https://www.chevening.org/' },
       },
-        { notes: 'a', next: { action: 'finish' }, draft: DRAFT, support: SUPPORT, sectionSources: {} },
+        { notes: 'a', next: { action: 'finish' }, draft: DRAFT, support: SUPPORT },
       ]),
       fetchPage: async () => PAGE,
     } as never)
@@ -230,7 +278,7 @@ describe('runResearchSession', () => {
       ...deps(),
       complete: scripted([
         { notes: 'a', next: { action: 'search', query: 'chevening deadline' } },
-        { notes: 'b', next: { action: 'finish' }, draft: DRAFT, support: SUPPORT, sectionSources: {} },
+        { notes: 'b', next: { action: 'finish' }, draft: DRAFT, support: SUPPORT },
       ]),
       search: async () => [
         {
@@ -257,7 +305,7 @@ describe('runResearchSession', () => {
         notes: 'read the page',
         next: { action: 'fetch', url: SEED.officialUrl, from: 'https://www.chevening.org/' },
       },
-        { notes: '', next: { action: 'finish' }, draft: emptyDraft, support: [], sectionSources: {} },
+        { notes: '', next: { action: 'finish' }, draft: emptyDraft, support: [] },
       ]),
       fetchPage: async () => ({ ...PAGE, text: '' }),
     } as never)
@@ -349,5 +397,56 @@ describe('parseAgentTurn', () => {
     expect(turn.draft?.providerType).toBeNull()
     expect(turn.draft?.funding.type).toBeNull()
     expect(turn.draft?.funding.tuitionCovered).toBeNull()
+  })
+
+  test('keeps valid detail blocks and drops malformed ones without losing the draft', () => {
+    const turn = parseAgentTurn(
+      JSON.stringify({
+        notes: 'page read',
+        next: { action: 'finish' },
+        draft: {
+          ...DRAFT,
+          details: [
+            {
+              type: 'table',
+              heading: 'Selection criteria',
+              columns: ['Criterion', 'Weight'],
+              rows: [['Marks', '40%']],
+            },
+            { type: 'paragraph', text: '' },
+            { type: 'invented-block', heading: 'Nope' },
+            {
+              type: 'bullets',
+              heading: 'Fees',
+              items: ['None'],
+              sourceUrl: 'https://www.chevening.org/',
+            },
+          ],
+        },
+      }),
+    )
+
+    expect(turn.draft?.details).toEqual([
+      {
+        type: 'table',
+        heading: 'Selection criteria',
+        columns: ['Criterion', 'Weight'],
+        rows: [['Marks', '40%']],
+      },
+    ])
+    expect(turn.draft?.title).toBe(DRAFT.title)
+  })
+
+  test('accepts null for details without losing the draft', () => {
+    const turn = parseAgentTurn(
+      JSON.stringify({
+        notes: 'page read',
+        next: { action: 'finish' },
+        draft: { ...DRAFT, details: null },
+      }),
+    )
+
+    expect(turn.draft?.details).toBeUndefined()
+    expect(turn.draft?.title).toBe(DRAFT.title)
   })
 })

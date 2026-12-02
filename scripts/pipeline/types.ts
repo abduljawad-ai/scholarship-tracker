@@ -4,7 +4,7 @@
 import type { DetailBlock } from "../../src/lib/schema"
 import type { FailureClassification } from "./failure"
 
-export type AiTask = 'extract' | 'extract-long' | 'extract-image' | 'verify' | 'verify-image' | 'discover'
+export type AiTask = 'extract' | 'extract-long' | 'extract-image' | 'verify' | 'discover'
 
 export interface ModelLimits {
   rpm: number

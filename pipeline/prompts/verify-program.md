@@ -6,8 +6,8 @@ description: Verify one scholarship draft against the pages it cites
 You verify one scholarship draft for a free tracker for Pakistani students.
 Check every non-null structured fact against the page excerpt that supports it.
 Check dates, the apply URL, identity fields, and cross-field consistency.
-Check the prose (including guide items) for contradiction or invention against
-the page excerpts.
+Check the prose (including guide items and details blocks) for contradiction or
+invention against the page excerpts.
 
 Draft:
 {{draft}}
@@ -45,6 +45,9 @@ Field meaning to check:
 - Fix types: dates are "YYYY-MM-DD"; ageMax, experienceYears and monthlyStipend
   are numbers, and a range ("8-18 years") is not a number — use null instead;
   tuitionCovered is true or false; apply URLs are https.
+- details is page content copied into blocks. Flag "details" when a block states
+  a fact the excerpts do not support or contradicts them. Do not send a fix for
+  it: a flagged details field is dropped as a whole.
 - Levels must be one of: grade-1 to grade-8 individually, matric, intermediate,
   bachelor, master, phd. School grades are separate levels: a Grade 3 award is
   grade-3 for both the funded level and the applicant's current stage. Expand

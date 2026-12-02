@@ -55,7 +55,15 @@ The scholarship details are in the attached image.
 ## Details (optional flexible body)
 
 If the image shows facts beyond the cycles — seat counts, stipend and currency,
-city/district lists, required certificates, timings — return them as `details`
-blocks (heading / paragraph / bullets / key-values / table), copying the text you
-read and putting the page URL in `sourceUrl`. Use `"ordered":true` on bullets for
-numbered steps. Omit `details` if there are none.
+city/district lists, required certificates, timings — return them as `details`:
+an ordered array of blocks, each exactly one of these shapes:
+
+- `{"type":"heading","heading":"..."}`
+- `{"type":"paragraph","heading":"...","text":"..."}`
+- `{"type":"bullets","heading":"...","items":["..."]}` — add `"ordered":true`
+  for numbered steps.
+- `{"type":"key-values","heading":"...","rows":[["Key","Value"]]}`
+- `{"type":"table","heading":"...","columns":["A","B"],"rows":[["x","y"]]}`
+
+Copy the text you read. A block with any other key is thrown away. Omit
+`details` if there are none.

@@ -33,8 +33,7 @@ Decide the next step. Reply with JSON only, matching this shape:
         | { "action": "search", "query": "short query" }
         | { "action": "finish" },
   "draft": { ...program draft, required when action is finish... },
-  "support": [ { "field": "cycles[0].dates.deadline", "value": "2027-01-15", "sourceUrl": "https://...", "quote": "exact sentence from that page" } ],
-  "sectionSources": { "cycles": ["https://..."] }
+  "support": [ { "field": "cycles[0].dates.deadline", "value": "2027-01-15", "sourceUrl": "https://...", "quote": "exact sentence from that page" } ]
 }
 
 On a fetch you may omit "from": the harness then uses the page you just read.
@@ -68,6 +67,13 @@ The draft has exactly this shape. No extra keys, no markdown.
     "otherBenefits": []
   },
   "guide": { "steps": [], "documents": [], "tips": [], "timeline": [] },
+  "details": [
+    { "type": "heading", "heading": "..." },
+    { "type": "paragraph", "heading": "...", "text": "..." },
+    { "type": "bullets", "heading": "...", "items": ["..."], "ordered": false },
+    { "type": "key-values", "heading": "...", "rows": [["Key", "Value"]] },
+    { "type": "table", "heading": "...", "columns": ["A", "B"], "rows": [["x", "y"]] }
+  ],
   "cycles": [
     {
       "label": "2027-2028",
@@ -95,6 +101,10 @@ Field meaning — these two arrays are not the same thing:
   guide.documents, guide.tips and guide.timeline. Use the page's own
   requirements, not generic advice. Leave a list empty when the page does not
   state it, and add a support fact for every non-empty guide list.
+- details: extra facts the page states that the fixed fields do not cover, such
+  as selection criteria, required documents, fees, or important notes. Return
+  an ordered array of blocks, each exactly one of the five types shown in the
+  shape above. Copy the page's words. Omit details when the page has none.
 
 Types: dates are "YYYY-MM-DD" or null. ageMax, experienceYears and monthlyStipend are
 numbers or null; a range such as "8-18 years" is not a number, so use null. tuitionCovered

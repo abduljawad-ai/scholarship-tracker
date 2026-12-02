@@ -68,15 +68,6 @@ Do not use outside knowledge. Never guess or infer a value.
 }
 ```
 
-## Page
-
-Provider: {{provider}}
-URL: {{sourceUrl}}
-
-Page text:
-
-{{pageText}}
-
 ## Details (optional flexible body)
 
 If the page states facts that do not fit the cycles above — seat counts,
@@ -85,14 +76,21 @@ certificates, timings, special eligibility — return them as `details`: an
 ordered array of blocks. Each block has a `type`:
 
 - `{"type":"heading","heading":"..."}` — a section heading.
-- `{"type":"paragraph","heading":"...","text":"...","quote":"...","sourceUrl":"..."}` — prose.
-- `{"type":"bullets","heading":"...","items":["...","..."],"quote":"...","sourceUrl":"..."}` — a list.
+- `{"type":"paragraph","heading":"...","text":"..."}` — prose.
+- `{"type":"bullets","heading":"...","items":["...","..."]}` — a list.
   Add `"ordered":true` for numbered steps, such as how to apply.
-- `{"type":"key-values","heading":"...","rows":[["Key","Value"]],"quote":"...","sourceUrl":"..."}` — pairs.
-- `{"type":"table","heading":"...","columns":["A","B"],"rows":[["x","y"]],"quote":"...","sourceUrl":"..."}` — a table.
+- `{"type":"key-values","heading":"...","rows":[["Key","Value"]]}` — pairs.
+- `{"type":"table","heading":"...","columns":["A","B"],"rows":[["x","y"]]}` — a table.
 
-Rules: copy `text`/`items`/`rows` values from the page (do not invent). Put the
-page URL in `sourceUrl`. Every paragraph, list, key-value block, and table needs
-`quote`: one sentence copied character for character from the page that states
-what the block says. A block whose `quote` is not on the page is thrown away. A
-`heading` needs no quote. Omit `details` entirely if the page has no extra facts.
+Rules: copy `text`/`items`/`rows` values from the page (do not invent). A block
+that does not match one of these shapes is thrown away. Omit `details` entirely
+if the page has no extra facts.
+
+## Page
+
+Provider: {{provider}}
+URL: {{sourceUrl}}
+
+Page text:
+
+{{pageText}}

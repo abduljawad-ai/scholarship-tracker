@@ -1,4 +1,5 @@
 import { z } from "zod"
+import { DetailBlockSchema, type DetailBlock } from "../../../src/lib/schema"
 import { loadPrompt, renderPrompt } from "../prompts"
 import type {
   AgentTurnResponse,
@@ -13,6 +14,23 @@ export const RESEARCH_SYSTEM =
   "You research one scholarship for a free tracker for Pakistani students. Return JSON only. Never invent a value; leave it null when the page does not say."
 
 const DateStr = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "expected YYYY-MM-DD")
+
+// A malformed detail block is dropped on its own. It must never reject the
+// draft and take the fixed facts (deadline, apply URL, cycles) down with it.
+// Unknown shapes are accepted here for the same reason: a model that sends
+// null, an object, or an invented block loses the details, not the draft.
+const DetailsSchema = z
+  .unknown()
+  .optional()
+  .transform((value): DetailBlock[] | undefined => {
+    if (!Array.isArray(value)) return undefined
+    const kept: DetailBlock[] = []
+    for (const block of value) {
+      const parsed = DetailBlockSchema.safeParse(block)
+      if (parsed.success) kept.push(parsed.data)
+    }
+    return kept.length > 0 ? kept : undefined
+  })
 
 const DraftSchema = z
   .object({
@@ -80,7 +98,7 @@ const DraftSchema = z
           })
           .strict(),
       ),
-    details: z.array(z.unknown()).optional(),
+    details: DetailsSchema,
     // The session rebuilds `sources` from the pages it actually read, so the
     // model may send strings, objects, or nothing here.
     sources: z.array(z.unknown()).nullable().optional(),
@@ -117,7 +135,6 @@ const TurnSchema = z
       )
       .nullable()
       .optional(),
-    sectionSources: z.record(z.string(), z.array(z.string())).nullable().optional(),
   })
   .strict()
 
@@ -153,7 +170,6 @@ export function parseAgentTurn(text: string): AgentTurnResponse {
     // The session replaces `sources` with the pages it actually read.
     draft: data.draft ? ({ ...data.draft, sources: [] } as ProgramDraft) : undefined,
     support: data.support ?? undefined,
-    sectionSources: data.sectionSources ?? undefined,
   }
 }
 

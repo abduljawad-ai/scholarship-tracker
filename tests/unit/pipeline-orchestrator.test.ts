@@ -97,7 +97,6 @@ function scriptedPerSeed(): (request: AiRequest, lease: KeyLease) => Promise<AiR
             sources: [{ url: cited, title: null, lastVerified: '2026-12-01' }],
           },
           support: SUPPORT.map((fact) => ({ ...fact, sourceUrl: cited })),
-          sectionSources: {},
         }
       : { notes: 'starting', next: { action: 'fetch', url: cited, from: cited } }
     return {
@@ -450,7 +449,6 @@ describe('runPipeline', () => {
               next: { action: 'finish' },
               draft: DRAFT,
               support: SUPPORT,
-              sectionSources: {},
             }
       return {
         text: JSON.stringify(body),
@@ -530,7 +528,6 @@ describe('runPipeline', () => {
               next: { action: 'finish' },
               draft: DRAFT,
               support: SUPPORT,
-              sectionSources: {},
             }
       return {
         text: JSON.stringify(body),
