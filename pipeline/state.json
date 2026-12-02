@@ -301,12 +301,12 @@
         "2026-11-29": 1,
         "2026-12-01": 333,
         "2026-12-02": 401,
-        "2026-12-03": 449
+        "2026-12-03": 454
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
-        "2026-12-03": 1111913
+        "2026-12-03": 1127116
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -356,12 +356,12 @@
             "2026-11-29": 1,
             "2026-12-01": 92,
             "2026-12-02": 122,
-            "2026-12-03": 149
+            "2026-12-03": 151
           },
           "tokensByDay": {
             "2026-12-01": 151993,
             "2026-12-02": 85472,
-            "2026-12-03": 358598
+            "2026-12-03": 366328
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -372,12 +372,12 @@
           "callsByDay": {
             "2026-12-01": 113,
             "2026-12-02": 119,
-            "2026-12-03": 159
+            "2026-12-03": 161
           },
           "tokensByDay": {
             "2026-12-01": 183827,
             "2026-12-02": 71697,
-            "2026-12-03": 403892
+            "2026-12-03": 408746
           },
           "cooldownUntil": null,
           "lastError": null,
@@ -389,12 +389,12 @@
           "callsByDay": {
             "2026-12-01": 128,
             "2026-12-02": 160,
-            "2026-12-03": 141
+            "2026-12-03": 142
           },
           "tokensByDay": {
             "2026-12-01": 215195,
             "2026-12-02": 182600,
-            "2026-12-03": 349423
+            "2026-12-03": 352042
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -17346,7 +17346,7 @@
     "swedish-institute-si-government-of-sweden": {
       "seedId": "swedish-institute-scholarships-global-professionals",
       "programId": "swedish-institute-si-government-of-sweden",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -17355,25 +17355,27 @@
         "eligibility.other",
         "funding.type",
         "funding.currency",
+        "details",
         "cycles[0].dates.opens",
         "cycles[0].dates.deadline",
+        "cycles[0].dates.resultsDate",
         "cycles[0].label",
         "funding.otherBenefits"
       ],
       "attempts": 4,
-      "notes": "The Swedish Institute Scholarship for Global Professionals is a fully-funded master's program. Pakistan is not listed among the 34 eligible countries in the official documentation provided on the SI website. Therefore, the scholarship is not available to Pakistani students.",
+      "notes": "The SI Scholarship for Global Professionals is a fully-funded master's scholarship for citizens of 34 countries, including Pakistan. It covers tuition, living expenses, and travel. The application process involves applying to a Swedish master's program via University Admissions first, followed by a separate scholarship application to SI. The 2027 cycle dates are confirmed.",
       "sources": [
         "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/"
       ],
       "sourceHashes": {
         "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/": "fd25fa5df7a336d6a5990c5c6f4e4bcd390dd7aa8633334b8128fce38a23c969"
       },
-      "lastResearchedAt": "2026-12-01T09:36:19.559Z",
-      "turns": 8,
-      "fetches": 5,
+      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
+      "turns": 10,
+      "fetches": 6,
       "searches": 0,
-      "inputTokens": 18960,
-      "outputTokens": 5852,
+      "inputTokens": 24713,
+      "outputTokens": 7829,
       "lastError": null,
       "updatedAt": "2026-12-02T21:13:36.405Z"
     },
@@ -17453,7 +17455,7 @@
     "ministry-of-foreign-affairs-mae-romania": {
       "seedId": "romanian-government-scholarships",
       "programId": "ministry-of-foreign-affairs-mae-romania",
-      "status": "paused",
+      "status": "researching",
       "verification": "failed",
       "passedFields": [
         "fundedLevels",
@@ -17469,7 +17471,7 @@
         "applicantStages",
         "eligibility.minMarks"
       ],
-      "attempts": 9,
+      "attempts": 10,
       "notes": "Identified the Ministry of Foreign Affairs (MAE) Scholarships for non-EU citizens. The program is open to Pakistani citizens. Need to fetch the 'About the programme' page to extract specific eligibility criteria, deadlines, and application details.",
       "sources": [
         "https://scholarships.studyinromania.gov.ro/"
@@ -17487,8 +17489,8 @@
       "searches": 8,
       "inputTokens": 114428,
       "outputTokens": 24091,
-      "lastError": "budget",
-      "updatedAt": "2026-12-02T19:18:54.794Z"
+      "lastError": null,
+      "updatedAt": "2026-12-02T21:13:36.405Z"
     },
     "aga-khan-development-network-akdn": {
       "seedId": "akf-international-scholarship-programme",
