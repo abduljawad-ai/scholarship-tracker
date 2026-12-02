@@ -301,12 +301,12 @@
         "2026-11-29": 1,
         "2026-12-01": 333,
         "2026-12-02": 401,
-        "2026-12-03": 333
+        "2026-12-03": 336
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
-        "2026-12-03": 768447
+        "2026-12-03": 775309
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -372,12 +372,12 @@
           "callsByDay": {
             "2026-12-01": 113,
             "2026-12-02": 119,
-            "2026-12-03": 123
+            "2026-12-03": 124
           },
           "tokensByDay": {
             "2026-12-01": 183827,
             "2026-12-02": 71697,
-            "2026-12-03": 297259
+            "2026-12-03": 299918
           },
           "cooldownUntil": null,
           "lastError": null,
@@ -389,12 +389,12 @@
           "callsByDay": {
             "2026-12-01": 128,
             "2026-12-02": 160,
-            "2026-12-03": 99
+            "2026-12-03": 101
           },
           "tokensByDay": {
             "2026-12-01": 215195,
             "2026-12-02": 182600,
-            "2026-12-03": 228624
+            "2026-12-03": 232827
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -16570,7 +16570,7 @@
     "higher-education-commission-hec-pakistan-campus-france": {
       "seedId": "hec-pak-france-peridot-research-program",
       "programId": "higher-education-commission-hec-pakistan-campus-france",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fields",
@@ -16579,21 +16579,20 @@
         "cycles[0].label"
       ],
       "attempts": 5,
-      "notes": "The PERIDOT Research Program is a bilateral mobility program between Pakistan and France. I have accessed the official HEC download page, but the current page content does not list an active call for proposals or a specific deadline. The program is currently inactive or between cycles.",
+      "notes": "The PERIDOT Research Program is a bilateral research mobility grant between Pakistan (HEC) and France (Campus France). It is designed for faculty and researchers, not for degree-seeking students. The official page confirms it is a research project funding scheme.",
       "sources": [
-        "https://www.hec.gov.pk/english/HECAnnouncements/Pages/PERIDOT.aspx",
-        "https://www.hec.gov.pk/english/services/faculty/peridot/Pages/Downloads.aspx"
+        "https://www.hec.gov.pk/english/HECAnnouncements/Pages/PERIDOT.aspx"
       ],
       "sourceHashes": {
         "https://www.hec.gov.pk/english/HECAnnouncements/Pages/PERIDOT.aspx": "a38698b179061d263f12a65af167f306f7499a2c6a1e765baa84b62add299ab3",
         "https://www.hec.gov.pk/english/services/faculty/peridot/Pages/Downloads.aspx": "5c23caad5fbc608d11bf1c7957fab868e8698c4223b433e1a8de44b7f160b572"
       },
-      "lastResearchedAt": "2026-12-01T10:45:11.635Z",
-      "turns": 14,
-      "fetches": 4,
+      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
+      "turns": 16,
+      "fetches": 5,
       "searches": 6,
-      "inputTokens": 24025,
-      "outputTokens": 5597,
+      "inputTokens": 28277,
+      "outputTokens": 6690,
       "lastError": null,
       "updatedAt": "2026-12-02T21:13:36.405Z"
     },
@@ -17115,7 +17114,7 @@
     "fauji-foundation-pakistan": {
       "seedId": "fauji-foundation-educational-stipends",
       "programId": "fauji-foundation-pakistan",
-      "status": "paused",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -17128,7 +17127,7 @@
         "cycles[0].label",
         "cycles[0].dates.deadline"
       ],
-      "attempts": 9,
+      "attempts": 10,
       "notes": "The Fauji Foundation Educational Stipend Scheme provides financial support to children of ex-servicemen in Pakistan, covering education from Matric to PhD levels. Applications are processed through regional offices, and no specific deadline is listed on the official page.",
       "sources": [
         "https://www.fauji.org.pk/stipend.php"
@@ -17142,8 +17141,8 @@
       "searches": 0,
       "inputTokens": 100250,
       "outputTokens": 34371,
-      "lastError": "budget",
-      "updatedAt": "2026-12-02T19:18:54.794Z"
+      "lastError": null,
+      "updatedAt": "2026-12-02T21:13:36.405Z"
     },
     "aga-khan-university-aku-karachi": {
       "seedId": "aku-financial-assistance-programme",
