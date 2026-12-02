@@ -1,8 +1,8 @@
 {
   "programId": "usefp-community-college-initiative",
   "seedId": "usefp-community-college-initiative",
-  "researchedAt": "2026-12-01T17:27:35.781Z",
-  "notes": "The Community College Initiative Program (CCIP) is a non-degree program for Pakistani professionals. The official page confirms it is currently closed. It targets individuals with 2-3 years of post-secondary education (14-15 years total) who are currently employed in specific fields. The program covers tuition, airfare, stipend, and insurance.",
+  "researchedAt": "2026-12-02T21:13:36.405Z",
+  "notes": "The Community College Initiative Program (CCIP) is a non-degree program for Pakistani young professionals with 2-year bachelor's degrees and less than 3 years of work experience. It covers tuition, housing, living expenses, and airfare. The program is currently closed, with the last mentioned deadline being November 20, 2019.",
   "sources": [
     {
       "url": "https://www.usefp.org/scholarships/ccip.cfm",
@@ -11,47 +11,38 @@
       "class": "official-provider"
     }
   ],
-  "support": [
-    {
-      "field": "cycles[0].dates.deadline",
-      "value": "2019-11-20",
-      "sourceUrl": "https://www.usefp.org/scholarships/ccip.cfm",
-      "quote": "Deadline\nNovember 20, 2019"
-    }
-  ],
-  "sectionSources": {
-    "cycles": [
-      "https://www.usefp.org/scholarships/ccip.cfm"
-    ]
-  },
+  "support": [],
   "verifier": {
     "ok": false,
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'intermediate' as the applicant stage, but the program requires a 2-year Bachelor's degree (14-15 years of education)."
+        "problem": "The draft lists 'bachelor' as the applicant stage, but the program is for professionals with a 2-year bachelor's degree, not students currently pursuing one."
       },
       {
-        "field": "funding.otherBenefits",
-        "problem": "The draft lists 'airfare', 'living stipend', 'accommodation', and 'health insurance' which are not explicitly listed in the provided text excerpt."
+        "field": "cycles[0].dates.deadline",
+        "problem": "The draft has null for the deadline, but the excerpt provides a specific date."
+      },
+      {
+        "field": "details",
+        "problem": "The selection process steps (Round 1-4) are not mentioned in the provided source text."
       }
     ],
     "fixes": {
-      "applicantStages": [
-        "bachelor"
-      ],
-      "funding.otherBenefits": null
+      "applicantStages": [],
+      "cycles[0].dates.deadline": "2019-11-20"
     },
     "passedFields": [
+      "fundedLevels",
       "fields",
       "eligibility.minDegree",
       "eligibility.englishTest",
       "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
-      "cycles[0].dates.deadline",
+      "funding.otherBenefits",
       "cycles[0].label",
-      "applicantStages"
+      "cycles[0].dates.deadline"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:1",
@@ -61,7 +52,7 @@
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 4639,
-    "outputTokens": 1448
+    "inputTokens": 5828,
+    "outputTokens": 1882
   }
 }
