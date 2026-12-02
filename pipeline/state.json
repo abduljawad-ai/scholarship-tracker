@@ -121,12 +121,12 @@
         "2026-11-29": 91,
         "2026-12-01": 74,
         "2026-12-02": 344,
-        "2026-12-03": 12
+        "2026-12-03": 13
       },
       "tokensByDay": {
         "2026-12-01": 113911,
         "2026-12-02": 816989,
-        "2026-12-03": 24204
+        "2026-12-03": 25977
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -225,12 +225,12 @@
             "2026-11-29": 9,
             "2026-12-01": 6,
             "2026-12-02": 43,
-            "2026-12-03": 1
+            "2026-12-03": 2
           },
           "tokensByDay": {
             "2026-12-01": 9120,
             "2026-12-02": 101875,
-            "2026-12-03": 2338
+            "2026-12-03": 4111
           },
           "cooldownUntil": "2026-12-01T18:03:08.814Z",
           "lastError": "lease failed",
@@ -298,12 +298,12 @@
         "2026-11-29": 1,
         "2026-12-01": 333,
         "2026-12-02": 401,
-        "2026-12-03": 137
+        "2026-12-03": 142
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
-        "2026-12-03": 285281
+        "2026-12-03": 300947
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -369,12 +369,12 @@
           "callsByDay": {
             "2026-12-01": 113,
             "2026-12-02": 119,
-            "2026-12-03": 43
+            "2026-12-03": 46
           },
           "tokensByDay": {
             "2026-12-01": 183827,
             "2026-12-02": 71697,
-            "2026-12-03": 90411
+            "2026-12-03": 99519
           },
           "cooldownUntil": "2026-12-02T07:59:18.847Z",
           "lastError": "lease failed",
@@ -386,12 +386,12 @@
           "callsByDay": {
             "2026-12-01": 128,
             "2026-12-02": 160,
-            "2026-12-03": 46
+            "2026-12-03": 48
           },
           "tokensByDay": {
             "2026-12-01": 215195,
             "2026-12-02": 182600,
-            "2026-12-03": 96391
+            "2026-12-03": 102949
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -17287,7 +17287,7 @@
     "european-education-and-culture-executive-agency-eacea": {
       "seedId": "erasmus-mundus-catalogue",
       "programId": "european-education-and-culture-executive-agency-eacea",
-      "status": "failed",
+      "status": "verifying",
       "verification": "failed",
       "passedFields": [
         "fundedLevels",
@@ -17299,11 +17299,10 @@
         "cycles[0].label",
         "applicantStages"
       ],
-      "attempts": 8,
-      "notes": "Fetched the generic Erasmus Mundus catalogue (eacea.ec.europa.eu) and the Erasmus+ overview page (erasmus-plus.ec.europa.eu). The Erasmus+ page confirms that scholarships are fully funded, cover participation costs, travel, visa and living allowance, and that applicants apply directly to the consortium institutions. No specific application deadline or direct apply URL is provided for the programme as a whole. Eligibility includes students worldwide, so Pakistani nationals are eligible. The scholarship targets master‑level studies and applicants should hold a bachelor degree.",
+      "attempts": 9,
+      "notes": "The Erasmus Mundus Joint Masters (EMJM) is a fully funded program for international students, including those from Pakistan. It covers tuition, travel, and living costs. Applications are handled by individual consortia, typically between October and January for the following academic year. The official catalogue is the primary source for program selection.",
       "sources": [
-        "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
-        "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters"
+        "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en"
       ],
       "sourceHashes": {
         "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en": "956c7961c71cd048441ffa58392e4d78da1fb3e6310321ea526b02bb418466b7",
@@ -17311,13 +17310,13 @@
         "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters": "1cc7dbe4a59c751cbf0e8d11772e22329e5948940ad4275412bb56d74d1407c3"
       },
       "lastResearchedAt": "2026-12-02T04:16:44.314Z",
-      "turns": 19,
-      "fetches": 7,
+      "turns": 21,
+      "fetches": 8,
       "searches": 6,
-      "inputTokens": 57746,
-      "outputTokens": 9223,
-      "lastError": "no passed fields",
-      "updatedAt": "2026-12-02T15:48:22.868Z"
+      "inputTokens": 62989,
+      "outputTokens": 10538,
+      "lastError": null,
+      "updatedAt": "2026-12-02T19:18:54.794Z"
     },
     "swedish-institute-si-government-of-sweden": {
       "seedId": "swedish-institute-scholarships-global-professionals",
@@ -18082,23 +18081,37 @@
     "ministry-for-europe-and-foreign-affairs-campus-france": {
       "seedId": "france-excellence-eiffel-scholarship",
       "programId": "ministry-for-europe-and-foreign-affairs-campus-france",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
-      "passedFields": [],
+      "passedFields": [
+        "fundedLevels",
+        "fields",
+        "eligibility.ageMax",
+        "eligibility.nationalities",
+        "eligibility.other",
+        "funding.type",
+        "funding.otherBenefits",
+        "cycles[0].dates.opens",
+        "cycles[0].dates.deadline",
+        "cycles[0].dates.resultsDate",
+        "cycles[0].label",
+        "applicantStages",
+        "funding.tuitionCovered"
+      ],
       "attempts": 8,
-      "notes": "The Campus France page for the France Excellence Eiffel Scholarship Program provides general information about studying in France but does not list specific eligibility criteria, funding details, application dates, or application links.",
+      "notes": "The France Excellence Eiffel Scholarship is a government-funded program for international students at Master's and PhD levels. It is open to Pakistani students. The application process is handled by French higher education institutions, not directly by the students. The 2027 campaign is currently open, with a deadline of January 6, 2027.",
       "sources": [
         "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program"
       ],
       "sourceHashes": {
-        "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program": "6762adbabfe4b043d6569f31c4efa33f76c7bf5068cdcda7fb3b4bf4a338b572"
+        "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program": "2ae5c218675d30b501abacb2e169b4a5eb98e9c95599d6d9d9e9538204235515"
       },
-      "lastResearchedAt": "2026-12-02T15:48:22.868Z",
-      "turns": 26,
-      "fetches": 9,
+      "lastResearchedAt": "2026-12-02T19:18:54.794Z",
+      "turns": 28,
+      "fetches": 10,
       "searches": 10,
-      "inputTokens": 71948,
-      "outputTokens": 14361,
+      "inputTokens": 76746,
+      "outputTokens": 16156,
       "lastError": null,
       "updatedAt": "2026-12-02T19:18:54.794Z"
     },

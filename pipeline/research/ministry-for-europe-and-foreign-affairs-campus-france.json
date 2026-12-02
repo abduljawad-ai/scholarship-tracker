@@ -1,8 +1,8 @@
 {
   "programId": "ministry-for-europe-and-foreign-affairs-campus-france",
   "seedId": "france-excellence-eiffel-scholarship",
-  "researchedAt": "2026-12-02T15:48:22.868Z",
-  "notes": "The Campus France page for the France Excellence Eiffel Scholarship Program provides general information about studying in France but does not list specific eligibility criteria, funding details, application dates, or application links.",
+  "researchedAt": "2026-12-02T19:18:54.794Z",
+  "notes": "The France Excellence Eiffel Scholarship is a government-funded program for international students at Master's and PhD levels. It is open to Pakistani students. The application process is handled by French higher education institutions, not directly by the students. The 2027 campaign is currently open, with a deadline of January 6, 2027.",
   "sources": [
     {
       "url": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
@@ -11,7 +11,26 @@
       "class": "official-provider"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "cycles[0].dates.deadline",
+      "value": "2027-01-06",
+      "sourceUrl": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
+      "quote": "Deadline for the reception of applications by Campus France: January 6, 2027 included."
+    },
+    {
+      "field": "cycles[0].dates.opens",
+      "value": "2026-10-01",
+      "sourceUrl": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
+      "quote": "Opening of the call for applications: October 2026"
+    },
+    {
+      "field": "cycles[0].dates.resultsDate",
+      "value": "2027-04-12",
+      "sourceUrl": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
+      "quote": "Publication of results: from the 12th of April, 2027"
+    }
+  ],
   "sectionSources": {
     "cycles": [
       "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program"
@@ -21,24 +40,45 @@
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].label",
-        "problem": "The provided page excerpt does not contain information about the 2027-2028 cycle or any specific dates."
+        "field": "applicantStages",
+        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the Eiffel scholarship is for students pursuing a Master's or PhD. Therefore, the applicant stages should be 'bachelor' (for Master's applicants) and 'master' (for PhD applicants). However, the draft incorrectly includes 'master' as an applicant stage for a Master's level scholarship, and the logic for applicant stages vs funded levels needs to be strictly aligned with the degree being pursued."
       },
       {
-        "field": "cycles[0].status",
-        "problem": "The status cannot be verified as upcoming without specific cycle information in the source."
+        "field": "funding.tuitionCovered",
+        "problem": "The draft sets tuitionCovered to false, but the scholarship covers tuition fees for public institutions (or provides a specific allowance for private ones)."
       }
     ],
-    "passedFields": [],
+    "fixes": {
+      "applicantStages": [
+        "bachelor",
+        "master"
+      ],
+      "funding.tuitionCovered": true
+    },
+    "passedFields": [
+      "fundedLevels",
+      "fields",
+      "eligibility.ageMax",
+      "eligibility.nationalities",
+      "eligibility.other",
+      "funding.type",
+      "funding.otherBenefits",
+      "cycles[0].dates.opens",
+      "cycles[0].dates.deadline",
+      "cycles[0].dates.resultsDate",
+      "cycles[0].label",
+      "applicantStages",
+      "funding.tuitionCovered"
+    ],
     "provider": "gemini",
     "keyLabel": "gemini:1",
-    "warning": null
+    "warning": "same-provider-key"
   },
   "usage": {
-    "turns": 10,
-    "fetches": 3,
-    "searches": 5,
-    "inputTokens": 31618,
-    "outputTokens": 5105
+    "turns": 2,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 4798,
+    "outputTokens": 1795
   }
 }
