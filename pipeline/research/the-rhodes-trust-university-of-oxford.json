@@ -1,8 +1,8 @@
 {
   "programId": "the-rhodes-trust-university-of-oxford",
   "seedId": "rhodes-scholarship-for-pakistan",
-  "researchedAt": "2026-12-01T17:27:35.781Z",
-  "notes": "The Rhodes Scholarship for Pakistan is a fully-funded postgraduate scholarship for study at the University of Oxford. The official page confirms the next cycle opens on 1 June 2026 and closes on 5 August 2026.",
+  "researchedAt": "2026-12-02T21:13:36.405Z",
+  "notes": "The Rhodes Scholarship for Pakistan is a prestigious postgraduate opportunity at the University of Oxford. The official page provides the application process, eligibility, and contact information for the National Secretary. The 2026 cycle dates are explicitly stated.",
   "sources": [
     {
       "url": "https://www.rhodeshouse.ox.ac.uk/scholarships/applications/pakistan/",
@@ -23,42 +23,48 @@
       "value": "2026-08-05",
       "sourceUrl": "https://www.rhodeshouse.ox.ac.uk/scholarships/applications/pakistan/",
       "quote": "Closing date: 23:59 PKT, 5 August 2026"
+    },
+    {
+      "field": "cycles[0].apply.url",
+      "value": "https://www.rhodeshouse.ox.ac.uk/scholarships/applications/pakistan/",
+      "sourceUrl": "https://www.rhodeshouse.ox.ac.uk/scholarships/applications/pakistan/",
+      "quote": "If you have read all of the information above and are ready to apply for the Rhodes Scholarship, you can use the below button to to start the application process."
     }
   ],
-  "sectionSources": {
-    "cycles": [
-      "https://www.rhodeshouse.ox.ac.uk/scholarships/applications/pakistan/"
-    ]
-  },
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "applicantStages",
-        "problem": "The Rhodes Scholarship requires applicants to hold a bachelor's degree to pursue postgraduate studies; therefore, the applicant stage should be 'bachelor', but the draft incorrectly lists 'bachelor' as the applicant stage while also listing 'master' and 'phd' as funded levels, which is correct, but the logic for applicant stages needs to be verified against the requirement of holding a degree."
+        "field": "details",
+        "problem": "The contact information provided (Dr Ali Cheema and his email) is not present in the provided source text."
       }
     ],
-    "fixes": {},
+    "fixes": {
+      "details": null
+    },
     "passedFields": [
       "fundedLevels",
+      "applicantStages",
       "fields",
+      "eligibility.minDegree",
       "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
       "funding.otherBenefits",
       "cycles[0].dates.opens",
       "cycles[0].dates.deadline",
+      "cycles[0].apply.url",
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key"
   },
   "usage": {
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 4310,
-    "outputTokens": 1648
+    "inputTokens": 5457,
+    "outputTokens": 1908
   }
 }
