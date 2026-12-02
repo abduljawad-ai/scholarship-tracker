@@ -218,7 +218,12 @@ test('the reading rail and jump links only point at rendered sections', async ({
     await expect(page.locator(href)).toHaveCount(1)
   }
 
-  const rail = await page.locator('.detail-rail').evaluate((el) => getComputedStyle(el).position)
+  // A program with two cycles renders one rail per panel; only the active
+  // panel is visible, so scope the assertion to that rail.
+  const rail = await page
+    .locator('.detail-rail:visible')
+    .first()
+    .evaluate((el) => getComputedStyle(el).position)
   expect(rail).toBe('sticky')
 })
 

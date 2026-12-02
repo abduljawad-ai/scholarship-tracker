@@ -38,7 +38,11 @@ test('null deadline is allowed', () => {
 })
 
 test('program without details has no details field', () => {
-  const p = parseProgram(seed)
+  // The seed is the live Chevening file, which does carry details now. Remove
+  // them so the test still checks the absent case instead of the fixture.
+  const withoutDetails = structuredClone(seed)
+  delete withoutDetails.details
+  const p = parseProgram(withoutDetails)
   expect(p.details ?? []).toEqual([])
 })
 

@@ -19,6 +19,10 @@ test('every seed cycle status matches its dates when the dates decide', () => {
   for (const program of loadPrograms()) {
     for (const cycle of program.cycles) {
       if (cycle.status === 'archived') continue
+      // An explicit closure from the provider is final: publish.ts keeps it
+      // even when the stored dates look open, so a stale date can never
+      // reopen a cycle the page has closed. Dates only decide the rest.
+      if (cycle.status === 'closed') continue
       // Check each program against the day it was last published; a fixed
       // calendar date would go stale as soon as a deadline passes. The
       // pipeline derives status in Pakistan time, so slicing the UTC
