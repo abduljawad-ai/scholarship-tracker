@@ -301,12 +301,12 @@
         "2026-11-29": 1,
         "2026-12-01": 333,
         "2026-12-02": 401,
-        "2026-12-03": 412
+        "2026-12-03": 416
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
-        "2026-12-03": 989465
+        "2026-12-03": 1002759
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -356,12 +356,12 @@
             "2026-11-29": 1,
             "2026-12-01": 92,
             "2026-12-02": 122,
-            "2026-12-03": 138
+            "2026-12-03": 139
           },
           "tokensByDay": {
             "2026-12-01": 151993,
             "2026-12-02": 85472,
-            "2026-12-03": 320607
+            "2026-12-03": 323311
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -372,12 +372,12 @@
           "callsByDay": {
             "2026-12-01": 113,
             "2026-12-02": 119,
-            "2026-12-03": 146
+            "2026-12-03": 148
           },
           "tokensByDay": {
             "2026-12-01": 183827,
             "2026-12-02": 71697,
-            "2026-12-03": 357915
+            "2026-12-03": 365832
           },
           "cooldownUntil": null,
           "lastError": null,
@@ -389,12 +389,12 @@
           "callsByDay": {
             "2026-12-01": 128,
             "2026-12-02": 160,
-            "2026-12-03": 128
+            "2026-12-03": 129
           },
           "tokensByDay": {
             "2026-12-01": 215195,
             "2026-12-02": 182600,
-            "2026-12-03": 310943
+            "2026-12-03": 313616
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -18794,39 +18794,41 @@
     "usefp-hubert-humphrey-fellowship": {
       "seedId": "usefp-hubert-humphrey-fellowship",
       "programId": "usefp-hubert-humphrey-fellowship",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fields",
         "eligibility.minDegree",
         "eligibility.englishTest",
         "eligibility.nationalities",
+        "eligibility.other",
         "funding.type",
         "funding.otherBenefits",
-        "cycles[0].dates.deadline",
-        "cycles[0].label"
+        "details",
+        "cycles[0].label",
+        "cycles[0].dates.deadline"
       ],
       "attempts": 2,
-      "notes": "I have gathered all necessary information from the official USEFP Humphrey Fellowship page. The program is a non-degree, mid-career professional fellowship for Pakistani citizens. It covers tuition, airfare, textbooks, stipend, and health insurance. The deadline for the current cycle is May 20, 2026.",
+      "notes": "The Hubert H. Humphrey Fellowship is a non-degree program for mid-career professionals from Pakistan. It provides academic coursework and professional development in the U.S. for 10-12 months. The program is fully funded. I have gathered all necessary details from the official USEFP page.",
       "sources": [
         "https://www.usefp.org/scholarships/humphrey.cfm"
       ],
       "sourceHashes": {
         "https://www.usefp.org/scholarships/humphrey.cfm": "29e76046bbea1d21790814ab7ea1cbd829f9989b4aa30edc40e9a74fee9ea5f6"
       },
-      "lastResearchedAt": "2026-12-01T17:27:35.781Z",
-      "turns": 2,
-      "fetches": 1,
+      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
+      "turns": 4,
+      "fetches": 2,
       "searches": 0,
-      "inputTokens": 4436,
-      "outputTokens": 2002,
+      "inputTokens": 10037,
+      "outputTokens": 4318,
       "lastError": null,
       "updatedAt": "2026-12-02T21:13:36.405Z"
     },
     "usefp-fulbright-scholar-program": {
       "seedId": "usefp-fulbright-scholar-program",
       "programId": "usefp-fulbright-scholar-program",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fields",
@@ -18838,7 +18840,7 @@
         "cycles[0].dates.deadline",
         "cycles[0].label"
       ],
-      "attempts": 1,
+      "attempts": 2,
       "notes": "The Fulbright Scholar Program is a fully funded opportunity for Pakistani faculty, researchers, and professionals to conduct research or lectureships in the U.S. The program is managed by USEFP. The official page provides eligibility, benefits, and application requirements. The deadline for the current cycle is October 28, 2026.",
       "sources": [
         "https://www.usefp.org/scholarships/fulbright-scholar.cfm"
@@ -18853,7 +18855,7 @@
       "inputTokens": 4457,
       "outputTokens": 1516,
       "lastError": null,
-      "updatedAt": "2026-12-01T17:27:35.781Z"
+      "updatedAt": "2026-12-02T21:13:36.405Z"
     },
     "usefp-community-college-initiative": {
       "seedId": "usefp-community-college-initiative",
