@@ -1,8 +1,8 @@
 {
   "programId": "iba-karachi-nthp",
   "seedId": "iba-karachi-nthp",
-  "researchedAt": "2026-12-01T17:27:35.781Z",
-  "notes": "The IBA National Talent Hunt Program (NTHP) is an orientation and aptitude test preparation program for underprivileged students in Pakistan. It is not a degree program itself but prepares students for the IBA undergraduate admission process. It provides free training, study materials, and mock tests. Eligibility requires 80% or above in HSSC-I and financial need. Two cycles are mentioned: 2027 (deadline Dec 15, 2027) and 2028 (deadline Feb 1, 2027).",
+  "researchedAt": "2026-12-02T04:16:44.314Z",
+  "notes": "The National Talent Hunt Program (NTHP) is an orientation and aptitude test preparation program by IBA Karachi for students who have completed their HSSC-I. It is not a degree program itself but prepares students for the IBA undergraduate admission process. It provides free training, study materials, and resources. Eligibility requires 80% or above in HSSC-I and financial need.",
   "sources": [
     {
       "url": "https://nthp.iba.edu.pk/",
@@ -13,16 +13,22 @@
   ],
   "support": [
     {
+      "field": "cycles[0].dates.opens",
+      "value": "2026-10-07",
+      "sourceUrl": "https://nthp.iba.edu.pk/",
+      "quote": "The Stage 1 One-page Pre-Application Form will be open from 7 October 2026 to 15 December 2027."
+    },
+    {
       "field": "cycles[0].dates.deadline",
       "value": "2027-12-15",
       "sourceUrl": "https://nthp.iba.edu.pk/",
       "quote": "The Stage 1 One-page Pre-Application Form will be open from 7 October 2026 to 15 December 2027."
     },
     {
-      "field": "cycles[1].dates.deadline",
+      "field": "cycles[0].dates.resultsDate",
       "value": "2027-02-01",
       "sourceUrl": "https://nthp.iba.edu.pk/",
-      "quote": "The Stage 1 One-page Pre-Application Form will be open from 7 October 2026 to 1 February 2027."
+      "quote": "Only selected students will be notified via email by 1 February 2027."
     },
     {
       "field": "eligibility.minMarks",
@@ -40,32 +46,37 @@
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].dates.deadline",
-        "problem": "The draft lists 2027-12-15, but the source quote states the deadline is 15 December 2026 (implied by the 2026-2027 range)."
+        "field": "fields",
+        "problem": "The fields listed (Business Administration, Computer Science, etc.) are not supported by the provided text, which specifies the program focuses on English Grammar & Composition and Mathematics."
       },
       {
-        "field": "cycles[1].dates.deadline",
-        "problem": "The draft lists 2027-02-01, but the source quote states the deadline is 1 February 2027."
+        "field": "applicantStages",
+        "problem": "The draft lists 'intermediate' as the applicant stage, but the program is for students who have completed HSSC-I (which is the first year of intermediate), not those who have completed the full intermediate level."
       }
     ],
     "fixes": {
-      "cycles[0].dates.deadline": "2026-12-15",
-      "cycles[1].dates.deadline": "2027-02-01"
+      "fields": [
+        "English Grammar & Composition",
+        "Mathematics"
+      ],
+      "applicantStages": [
+        "matric"
+      ]
     },
     "passedFields": [
       "fundedLevels",
-      "applicantStages",
-      "fields",
       "eligibility.minDegree",
       "eligibility.minMarks",
       "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
       "funding.otherBenefits",
-      "cycles[0].label",
-      "cycles[1].label",
+      "cycles[0].dates.opens",
       "cycles[0].dates.deadline",
-      "cycles[1].dates.deadline"
+      "cycles[0].dates.resultsDate",
+      "cycles[0].label",
+      "fields",
+      "applicantStages"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:1",
@@ -75,7 +86,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 7502,
-    "outputTokens": 2877
+    "inputTokens": 7537,
+    "outputTokens": 2875
   }
 }
