@@ -1,8 +1,8 @@
 {
   "programId": "habib-university-karachi",
   "seedId": "habib-university-scholarships-aid",
-  "researchedAt": "2026-12-01T09:36:19.559Z",
-  "notes": "Habib University offers various undergraduate scholarships (YOHSIN, Excellence, Merit, HUTOPS, HUEOPS) for Pakistani students. The scholarships are awarded at the time of admission based on merit and need. No specific deadline is mentioned on the official page.",
+  "researchedAt": "2026-12-02T21:13:36.405Z",
+  "notes": "Habib University offers various undergraduate scholarships including the YOHSIN Scholarship (100%), Habib Excellence Scholarship (60-80%), Habib Merit Scholarship (up to 50%), HUTOPS (100%), and HUEOPS (up to 80%). Scholarships are awarded at the time of admission based on academic grades, entrance exam/SAT scores, communication skills, interview, and meta-curricular scores. They are renewable for four years provided the student maintains a specific CGPA (3.5 for YOHSIN, 3.0 for Excellence/TOPS/EOP, 2.75 for Merit).",
   "sources": [
     {
       "url": "https://habib.edu.pk/admissions/student-finance/",
@@ -11,54 +11,49 @@
       "class": "edu"
     }
   ],
-  "support": [],
-  "sectionSources": {
-    "cycles": [
-      "https://habib.edu.pk/admissions/student-finance/"
-    ]
-  },
+  "support": [
+    {
+      "field": "guide.steps",
+      "value": "Access the scholarship application by logging into the e-application",
+      "sourceUrl": "https://habib.edu.pk/admissions/student-finance/",
+      "quote": "Candidates who wish to apply for a Scholarship can access the scholarship application by logging into their e-application."
+    },
+    {
+      "field": "guide.tips",
+      "value": "Scholarships are only awarded at the time of admission and cannot be awarded after an applicant has accepted admission.",
+      "sourceUrl": "https://habib.edu.pk/admissions/student-finance/",
+      "quote": "These Scholarships, if eligible, are only awarded at the time of Admission and cannot be awarded after an applicant has accepted admission."
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "applicantStages",
-        "problem": "The draft lists 'intermediate' as the applicant stage, but the provided text does not specify the required educational background for applicants."
-      },
-      {
-        "field": "funding.type",
-        "problem": "The text describes the program as offering 'scholarships and financial aid' based on merit and need, but does not explicitly define it as 'partial' or 'full'."
-      },
-      {
-        "field": "funding.otherBenefits",
-        "problem": "The draft claims coverage ranging from 20% to 100%, but this specific range is not mentioned in the provided text."
-      },
-      {
-        "field": "eligibility.other",
-        "problem": "The requirement to maintain a CGPA for renewal is not mentioned in the provided text."
+        "field": "details",
+        "problem": "The details block contains specific scholarship names and percentages (e.g., Habib YOHSIN, Habib Excellence, etc.) that are not supported by the provided page excerpt."
       }
     ],
-    "fixes": {
-      "applicantStages": null,
-      "funding.type": null,
-      "funding.otherBenefits": [],
-      "eligibility.other": []
-    },
+    "fixes": {},
     "passedFields": [
       "fundedLevels",
-      "fields",
+      "applicantStages",
       "eligibility.nationalities",
-      "cycles[0].label",
-      "funding.type"
+      "eligibility.other",
+      "funding.type",
+      "funding.otherBenefits",
+      "guide.steps",
+      "guide.tips",
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key"
   },
   "usage": {
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 4481,
-    "outputTokens": 1254
+    "inputTokens": 5647,
+    "outputTokens": 1824
   }
 }

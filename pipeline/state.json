@@ -298,12 +298,12 @@
         "2026-11-29": 1,
         "2026-12-01": 333,
         "2026-12-02": 401,
-        "2026-12-03": 289
+        "2026-12-03": 292
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
-        "2026-12-03": 641142
+        "2026-12-03": 651086
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -353,12 +353,12 @@
             "2026-11-29": 1,
             "2026-12-01": 92,
             "2026-12-02": 122,
-            "2026-12-03": 96
+            "2026-12-03": 97
           },
           "tokensByDay": {
             "2026-12-01": 151993,
             "2026-12-02": 85472,
-            "2026-12-03": 201312
+            "2026-12-03": 203968
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -369,12 +369,12 @@
           "callsByDay": {
             "2026-12-01": 113,
             "2026-12-02": 119,
-            "2026-12-03": 105
+            "2026-12-03": 106
           },
           "tokensByDay": {
             "2026-12-01": 183827,
             "2026-12-02": 71697,
-            "2026-12-03": 239466
+            "2026-12-03": 244292
           },
           "cooldownUntil": null,
           "lastError": null,
@@ -386,12 +386,12 @@
           "callsByDay": {
             "2026-12-01": 128,
             "2026-12-02": 160,
-            "2026-12-03": 88
+            "2026-12-03": 89
           },
           "tokensByDay": {
             "2026-12-01": 215195,
             "2026-12-02": 182600,
-            "2026-12-03": 200364
+            "2026-12-03": 202826
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -16360,29 +16360,33 @@
     "habib-university-karachi": {
       "seedId": "habib-university-scholarships-aid",
       "programId": "habib-university-karachi",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
-        "fields",
+        "applicantStages",
         "eligibility.nationalities",
-        "cycles[0].label",
-        "funding.type"
+        "eligibility.other",
+        "funding.type",
+        "funding.otherBenefits",
+        "guide.steps",
+        "guide.tips",
+        "cycles[0].label"
       ],
       "attempts": 4,
-      "notes": "Habib University offers various undergraduate scholarships (YOHSIN, Excellence, Merit, HUTOPS, HUEOPS) for Pakistani students. The scholarships are awarded at the time of admission based on merit and need. No specific deadline is mentioned on the official page.",
+      "notes": "Habib University offers various undergraduate scholarships including the YOHSIN Scholarship (100%), Habib Excellence Scholarship (60-80%), Habib Merit Scholarship (up to 50%), HUTOPS (100%), and HUEOPS (up to 80%). Scholarships are awarded at the time of admission based on academic grades, entrance exam/SAT scores, communication skills, interview, and meta-curricular scores. They are renewable for four years provided the student maintains a specific CGPA (3.5 for YOHSIN, 3.0 for Excellence/TOPS/EOP, 2.75 for Merit).",
       "sources": [
         "https://habib.edu.pk/admissions/student-finance/"
       ],
       "sourceHashes": {
         "https://habib.edu.pk/admissions/student-finance/": "43cfcb2cf048554920c5582d749000e9c1c349b461ea0413e59f50ab209709b0"
       },
-      "lastResearchedAt": "2026-12-01T09:36:19.559Z",
-      "turns": 4,
-      "fetches": 2,
+      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
+      "turns": 6,
+      "fetches": 3,
       "searches": 0,
-      "inputTokens": 8552,
-      "outputTokens": 2520,
+      "inputTokens": 14199,
+      "outputTokens": 4344,
       "lastError": null,
       "updatedAt": "2026-12-02T21:13:36.405Z"
     },
@@ -18528,7 +18532,7 @@
     "hec-us-pakistan-knowledge-corridor": {
       "seedId": "hec-us-pakistan-knowledge-corridor",
       "programId": "hec-us-pakistan-knowledge-corridor",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -18539,7 +18543,7 @@
         "cycles[0].label",
         "eligibility.other"
       ],
-      "attempts": 1,
+      "attempts": 2,
       "notes": "The HEC US-Pakistan Knowledge Corridor PhD Scholarship Program page has been read. It confirms the program exists for PhD studies in US universities. The page mentions 'Scholarships are Open' but does not provide a specific deadline or application portal link on the main page. I have sufficient information to conclude the research based on the provided content.",
       "sources": [
         "https://www.hec.gov.pk/english/scholarshipsgrants/US-Pakcorridor/Pages/default.aspx"
@@ -18554,7 +18558,7 @@
       "inputTokens": 3587,
       "outputTokens": 1175,
       "lastError": null,
-      "updatedAt": "2026-12-01T17:27:35.781Z"
+      "updatedAt": "2026-12-02T21:13:36.405Z"
     },
     "hec-post-doctoral-fellowship-programme": {
       "seedId": "hec-post-doctoral-fellowship-programme",
