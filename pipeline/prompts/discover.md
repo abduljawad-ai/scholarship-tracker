@@ -7,8 +7,11 @@ JSON only. Use only the page text below.
 ## Rules
 
 - `isScholarship` is true only when the page describes a specific scholarship,
-  bursary, grant, or award with an application route. An index, news item,
-  policy, or general admissions page is false.
+  bursary, grant, stipend, or award that gives a student money or fee support.
+  The student does not need an online application form: a government stipend
+  paid through schools counts when the page states who receives it and how it
+  is paid. An index, news item, policy, general admissions page, or a free
+  school place with no cash award is false.
 - Copy `url` exactly from the page heading. Return one object per page, in the
   same order, including pages that are not scholarships.
 - `title` is the scholarship name as the page writes it. `provider` is the

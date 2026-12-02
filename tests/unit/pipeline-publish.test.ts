@@ -758,3 +758,12 @@ test('school-grade phrasings normalise onto their own grade level', () => {
   expect(normalizeLevels(['secondary', 'high school', 'Secondary School'])).toEqual(['matric'])
   expect(normalizeLevels(['higher secondary', 'Higher Secondary'])).toEqual(['intermediate'])
 })
+
+test('roman-numeral classes map below and above matric', () => {
+  // The SSESP page says "Scholarships for Class VIII"; that applicant stage is
+  // grade-8 even though the award pays for matric and intermediate.
+  expect(normalizeLevels(['Class VIII'])).toEqual(['grade-8'])
+  expect(normalizeLevels(['Class I', 'Class V'])).toEqual(['grade-1', 'grade-5'])
+  expect(normalizeLevels(['Class IX', 'Class X'])).toEqual(['matric'])
+  expect(normalizeLevels(['Class XI', 'Class XII'])).toEqual(['intermediate'])
+})

@@ -96,6 +96,12 @@ Field meaning — these two arrays are not the same thing:
   such as "primary" (Grades 1-5) expands to every grade it covers, and "middle
   school" (Grades 6-8) likewise. Grade 9-10 is matric; Grade 11-12 is
   intermediate. Never use a range word itself as the level.
+- Roman numerals follow the same rule: Class I-VIII are grade-1 to grade-8,
+  Class IX-X are matric, Class XI-XII are intermediate. When a page names the
+  class the student must be in ("Scholarships for Class VIII"), that class is
+  the applicantStages value even if the award pays for later years. A Class
+  VIII award that funds secondary school is applicantStages ["grade-8"] with
+  fundedLevels ["matric", "intermediate"]; it is not a matric award.
 - guide: when the official page states how to apply, which documents are
   required, useful tips, or a timeline, copy them into guide.steps,
   guide.documents, guide.tips and guide.timeline. Use the page's own
