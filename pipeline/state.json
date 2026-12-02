@@ -301,12 +301,12 @@
         "2026-11-29": 1,
         "2026-12-01": 333,
         "2026-12-02": 401,
-        "2026-12-03": 444
+        "2026-12-03": 447
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
-        "2026-12-03": 1093822
+        "2026-12-03": 1104165
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -356,12 +356,12 @@
             "2026-11-29": 1,
             "2026-12-01": 92,
             "2026-12-02": 122,
-            "2026-12-03": 148
+            "2026-12-03": 149
           },
           "tokensByDay": {
             "2026-12-01": 151993,
             "2026-12-02": 85472,
-            "2026-12-03": 353520
+            "2026-12-03": 358598
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -372,12 +372,12 @@
           "callsByDay": {
             "2026-12-01": 113,
             "2026-12-02": 119,
-            "2026-12-03": 157
+            "2026-12-03": 159
           },
           "tokensByDay": {
             "2026-12-01": 183827,
             "2026-12-02": 71697,
-            "2026-12-03": 398627
+            "2026-12-03": 403892
           },
           "cooldownUntil": null,
           "lastError": null,
@@ -17312,7 +17312,7 @@
     "european-education-and-culture-executive-agency-eacea": {
       "seedId": "erasmus-mundus-catalogue",
       "programId": "european-education-and-culture-executive-agency-eacea",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -17324,7 +17324,7 @@
         "cycles[0].label",
         "applicantStages"
       ],
-      "attempts": 9,
+      "attempts": 10,
       "notes": "The Erasmus Mundus Joint Masters (EMJM) is a fully funded program for international students, including those from Pakistan. It covers tuition, travel, and living costs. Applications are handled by individual consortia, typically between October and January for the following academic year. The official catalogue is the primary source for program selection.",
       "sources": [
         "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en"
@@ -17341,7 +17341,7 @@
       "inputTokens": 62989,
       "outputTokens": 10538,
       "lastError": null,
-      "updatedAt": "2026-12-02T19:18:54.794Z"
+      "updatedAt": "2026-12-02T21:13:36.405Z"
     },
     "swedish-institute-si-government-of-sweden": {
       "seedId": "swedish-institute-scholarships-global-professionals",
@@ -18110,37 +18110,35 @@
     "ministry-for-europe-and-foreign-affairs-campus-france": {
       "seedId": "france-excellence-eiffel-scholarship",
       "programId": "ministry-for-europe-and-foreign-affairs-campus-france",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
         "fields",
         "eligibility.ageMax",
         "eligibility.nationalities",
-        "eligibility.other",
         "funding.type",
         "funding.otherBenefits",
-        "cycles[0].dates.opens",
+        "details",
         "cycles[0].dates.deadline",
         "cycles[0].dates.resultsDate",
         "cycles[0].label",
-        "applicantStages",
-        "funding.tuitionCovered"
+        "applicantStages"
       ],
       "attempts": 9,
-      "notes": "The France Excellence Eiffel Scholarship is a government-funded program for international students at Master's and PhD levels. It is open to Pakistani students. The application process is handled by French higher education institutions, not directly by the students. The 2027 campaign is currently open, with a deadline of January 6, 2027.",
+      "notes": "The France Excellence Eiffel Scholarship Program is a government-funded initiative for international students (including Pakistanis) to pursue Master's or PhD studies in France. Applications are submitted exclusively by French higher education institutions. The 2027 campaign timeline is provided on the official page.",
       "sources": [
         "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program"
       ],
       "sourceHashes": {
         "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program": "2ae5c218675d30b501abacb2e169b4a5eb98e9c95599d6d9d9e9538204235515"
       },
-      "lastResearchedAt": "2026-12-02T19:18:54.794Z",
-      "turns": 28,
-      "fetches": 10,
+      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
+      "turns": 30,
+      "fetches": 11,
       "searches": 10,
-      "inputTokens": 76746,
-      "outputTokens": 16156,
+      "inputTokens": 82714,
+      "outputTokens": 18235,
       "lastError": null,
       "updatedAt": "2026-12-02T21:13:36.405Z"
     },

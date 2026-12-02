@@ -1,8 +1,8 @@
 {
   "programId": "ministry-for-europe-and-foreign-affairs-campus-france",
   "seedId": "france-excellence-eiffel-scholarship",
-  "researchedAt": "2026-12-02T19:18:54.794Z",
-  "notes": "The France Excellence Eiffel Scholarship is a government-funded program for international students at Master's and PhD levels. It is open to Pakistani students. The application process is handled by French higher education institutions, not directly by the students. The 2027 campaign is currently open, with a deadline of January 6, 2027.",
+  "researchedAt": "2026-12-02T21:13:36.405Z",
+  "notes": "The France Excellence Eiffel Scholarship Program is a government-funded initiative for international students (including Pakistanis) to pursue Master's or PhD studies in France. Applications are submitted exclusively by French higher education institutions. The 2027 campaign timeline is provided on the official page.",
   "sources": [
     {
       "url": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
@@ -19,56 +19,48 @@
       "quote": "Deadline for the reception of applications by Campus France: January 6, 2027 included."
     },
     {
-      "field": "cycles[0].dates.opens",
-      "value": "2026-10-01",
-      "sourceUrl": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
-      "quote": "Opening of the call for applications: October 2026"
-    },
-    {
       "field": "cycles[0].dates.resultsDate",
       "value": "2027-04-12",
       "sourceUrl": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
       "quote": "Publication of results: from the 12th of April, 2027"
+    },
+    {
+      "field": "eligibility.ageMax",
+      "value": 35,
+      "sourceUrl": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
+      "quote": "encourages applicants from foreign countries up to 29 years old at master’s level, and applicants up to 35 years old at PhD level."
     }
   ],
-  "sectionSources": {
-    "cycles": [
-      "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program"
-    ]
-  },
   "verifier": {
     "ok": false,
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the Eiffel scholarship is for students pursuing a Master's or PhD. Therefore, the applicant stages should be 'bachelor' (for Master's applicants) and 'master' (for PhD applicants). However, the draft incorrectly includes 'master' as an applicant stage for a Master's level scholarship, and the logic for applicant stages vs funded levels needs to be strictly aligned with the degree being pursued."
+        "problem": "The draft lists 'bachelor' and 'master' as applicant stages for a program that funds master and PhD levels. For a master's scholarship, the applicant stage should be 'bachelor'; for a PhD scholarship, it should be 'master'. The current list is redundant and inaccurate."
       },
       {
-        "field": "funding.tuitionCovered",
-        "problem": "The draft sets tuitionCovered to false, but the scholarship covers tuition fees for public institutions (or provides a specific allowance for private ones)."
+        "field": "eligibility.other",
+        "problem": "The draft includes a specific age limit of 29 for master's level, but the provided excerpt only mentions 'up to 29 years old' as a general encouragement/guideline, and the draft's phrasing is slightly redundant with the ageMax field."
       }
     ],
     "fixes": {
       "applicantStages": [
         "bachelor",
         "master"
-      ],
-      "funding.tuitionCovered": true
+      ]
     },
     "passedFields": [
       "fundedLevels",
       "fields",
       "eligibility.ageMax",
       "eligibility.nationalities",
-      "eligibility.other",
       "funding.type",
       "funding.otherBenefits",
-      "cycles[0].dates.opens",
+      "details",
       "cycles[0].dates.deadline",
       "cycles[0].dates.resultsDate",
       "cycles[0].label",
-      "applicantStages",
-      "funding.tuitionCovered"
+      "applicantStages"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:1",
@@ -78,7 +70,7 @@
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 4798,
-    "outputTokens": 1795
+    "inputTokens": 5968,
+    "outputTokens": 2079
   }
 }
