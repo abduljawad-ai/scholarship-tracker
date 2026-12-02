@@ -298,12 +298,12 @@
         "2026-11-29": 1,
         "2026-12-01": 333,
         "2026-12-02": 401,
-        "2026-12-03": 255
+        "2026-12-03": 258
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
-        "2026-12-03": 545999
+        "2026-12-03": 555552
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -369,12 +369,12 @@
           "callsByDay": {
             "2026-12-01": 113,
             "2026-12-02": 119,
-            "2026-12-03": 91
+            "2026-12-03": 93
           },
           "tokensByDay": {
             "2026-12-01": 183827,
             "2026-12-02": 71697,
-            "2026-12-03": 197132
+            "2026-12-03": 201944
           },
           "cooldownUntil": null,
           "lastError": null,
@@ -386,12 +386,12 @@
           "callsByDay": {
             "2026-12-01": 128,
             "2026-12-02": 160,
-            "2026-12-03": 80
+            "2026-12-03": 81
           },
           "tokensByDay": {
             "2026-12-01": 215195,
             "2026-12-02": 182600,
-            "2026-12-03": 176342
+            "2026-12-03": 181083
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -17071,7 +17071,7 @@
     "sukkur-iba-university": {
       "seedId": "sukkur-iba-nthp",
       "programId": "sukkur-iba-university",
-      "status": "paused",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -17080,11 +17080,12 @@
         "eligibility.nationalities",
         "eligibility.other",
         "funding.type",
-        "cycles[0].label",
-        "funding.otherBenefits"
+        "funding.otherBenefits",
+        "cycles[0].apply.url",
+        "cycles[0].label"
       ],
-      "attempts": 8,
-      "notes": "The OGDC National Talent Hunt Program (NTHP) at Sukkur IBA University is a scholarship program for Pakistani students. As no page content was successfully fetched or provided in the excerpts, all specific details regarding deadlines, eligibility, and funding remain null.",
+      "attempts": 9,
+      "notes": "The OGDC National Talent Hunt Program (NTHP) at Sukkur IBA University is a fully funded scholarship for Pakistani students from selected districts. It involves a six-month foundation semester followed by a regular undergraduate degree for the top 200 performers. The program is currently open for 2027.",
       "sources": [
         "https://nthp.iba-suk.edu.pk/"
       ],
@@ -17093,14 +17094,14 @@
         "https://nthp.iba-suk.edu.pk/Admission/DatesDeadlines": "2b74ea23ec873b138128fa3adc57ddab12d3b65c1b3930c06980b273085c80d1",
         "https://nthp.iba-suk.edu.pk/Admission/Admission": "15f1faaf6881118d07cfe8ffe37f9c9c44c9ea04e28313aaca1edf8b6cdd722e"
       },
-      "lastResearchedAt": "2026-12-01T09:36:19.559Z",
-      "turns": 69,
-      "fetches": 5,
+      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
+      "turns": 71,
+      "fetches": 6,
       "searches": 4,
-      "inputTokens": 115363,
-      "outputTokens": 24514,
-      "lastError": "budget",
-      "updatedAt": "2026-12-02T19:18:54.794Z"
+      "inputTokens": 121264,
+      "outputTokens": 25492,
+      "lastError": null,
+      "updatedAt": "2026-12-02T21:13:36.405Z"
     },
     "fauji-foundation-pakistan": {
       "seedId": "fauji-foundation-educational-stipends",

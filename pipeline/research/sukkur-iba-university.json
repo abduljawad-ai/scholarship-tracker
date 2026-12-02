@@ -1,8 +1,8 @@
 {
   "programId": "sukkur-iba-university",
   "seedId": "sukkur-iba-nthp",
-  "researchedAt": "2026-12-01T09:36:19.559Z",
-  "notes": "The OGDC National Talent Hunt Program (NTHP) at Sukkur IBA University is a fully funded scholarship for students who have completed their Intermediate (HSSC). It involves a 6-month foundation semester for 340 selected candidates, with the top 200 performers receiving full funding for their undergraduate degree. The program is open to students from specific districts across Pakistan.",
+  "researchedAt": "2026-12-02T21:13:36.405Z",
+  "notes": "The OGDC National Talent Hunt Program (NTHP) at Sukkur IBA University is a fully funded scholarship for Pakistani students from selected districts. It involves a six-month foundation semester followed by a regular undergraduate degree for the top 200 performers. The program is currently open for 2027.",
   "sources": [
     {
       "url": "https://nthp.iba-suk.edu.pk/",
@@ -11,28 +11,34 @@
       "class": "edu"
     }
   ],
-  "support": [],
-  "sectionSources": {
-    "cycles": [
-      "https://nthp.iba-suk.edu.pk/"
-    ]
-  },
+  "support": [
+    {
+      "field": "cycles[0].apply.url",
+      "value": "https://nthp.iba-suk.edu.pk/",
+      "sourceUrl": "https://nthp.iba-suk.edu.pk/",
+      "quote": "Apply NTHP"
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
         "field": "fields",
-        "problem": "The draft lists specific fields (Business Administration, Mathematics, Engineering, Education) which are not mentioned in the provided source text."
+        "problem": "The provided fields (Business Administration, Mathematics, Engineering, Education) are not explicitly listed in the source text as the specific degree programs offered under the NTHP scholarship."
       },
       {
-        "field": "funding.otherBenefits",
-        "problem": "The draft lists 'Monthly stipend' as a benefit, but the source text does not explicitly mention a monthly stipend, only that it is a 'fully funded scholarship'."
+        "field": "details",
+        "problem": "The 'Foundation Course Curriculum' block lists specific subjects (English, Mathematics, ICT) which are not mentioned in the provided source text."
       }
     ],
     "fixes": {
       "fields": null,
-      "funding.otherBenefits": [
-        "Accommodation"
+      "details": [
+        {
+          "type": "paragraph",
+          "heading": "Program Overview",
+          "text": "Oil & Gas Development Company (OGDC), in collaboration with Sukkur IBA University, announces fully funded scholarships for students from selected districts. Under this program 340 candidates selected through entrance test will be admitted in a six-month foundation semester. Top 200 performers from foundation semester will be offered admissions on fully funded scholarship for regular undergraduate degree programs at Sukkur IBA University."
+        }
       ]
     },
     "passedFields": [
@@ -42,18 +48,19 @@
       "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
-      "cycles[0].label",
-      "funding.otherBenefits"
+      "funding.otherBenefits",
+      "cycles[0].apply.url",
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:1",
     "warning": "same-provider-key"
   },
   "usage": {
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 4692,
-    "outputTokens": 1315
+    "inputTokens": 5901,
+    "outputTokens": 978
   }
 }
