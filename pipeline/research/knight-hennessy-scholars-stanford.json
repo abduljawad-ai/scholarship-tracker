@@ -1,59 +1,68 @@
 {
   "programId": "knight-hennessy-scholars-stanford",
   "seedId": "knight-hennessy-scholars-stanford",
-  "researchedAt": "2026-12-01T17:27:35.781Z",
-  "notes": "Knight-Hennessy Scholars is a graduate scholarship program at Stanford University, listed on the official Stanford website. The page provides navigation items such as Funding, Admission, Eligibility, and Application Deadlines, but does not specify details like funded levels, eligibility criteria, or application dates.",
+  "researchedAt": "2026-12-02T21:13:36.405Z",
+  "notes": "Knight-Hennessy Scholars is a graduate-level program at Stanford University open to all nationalities, including Pakistan. It provides full funding for up to three years of graduate study. Applicants must apply to both the KHS program and a Stanford graduate degree program. The 2027 cohort application is closed; the 2028 cohort application opens in summer 2027.",
   "sources": [
     {
       "url": "https://knight-hennessy.stanford.edu/",
       "title": null,
       "parentUrl": null,
       "class": "edu"
+    },
+    {
+      "url": "https://knight-hennessy.stanford.edu/admission/preparing-your-applications/application-deadlines",
+      "title": null,
+      "parentUrl": "https://knight-hennessy.stanford.edu/",
+      "class": "edu"
     }
   ],
-  "support": [],
-  "sectionSources": {
-    "cycles": []
-  },
+  "support": [
+    {
+      "field": "cycles[0].dates.deadline",
+      "value": "2026-10-06",
+      "sourceUrl": "https://knight-hennessy.stanford.edu/admission/preparing-your-applications/application-deadlines",
+      "quote": "The Knight-Hennessy Scholars application deadline is October 6, 2026, 1:00pm Pacific Time."
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "fundedLevels",
-        "problem": "The draft is missing the funded levels, which are graduate degrees."
+        "field": "applicantStages",
+        "problem": "The draft lists 'master' as an applicant stage, but the program is for graduate students; applicants must hold a bachelor's degree to apply for graduate study."
       },
       {
-        "field": "funding.type",
-        "problem": "The draft lists funding type as unknown, but the source confirms it is a fellowship."
-      },
-      {
-        "field": "funding.tuitionCovered",
-        "problem": "The draft lists tuitionCovered as false, but the source confirms it covers tuition."
+        "field": "details",
+        "problem": "The details section contains information about the 2027 cohort application deadline that contradicts the provided source, which states the application is closed."
       }
     ],
     "fixes": {
-      "fundedLevels": [
-        "master",
-        "phd"
-      ],
-      "funding.type": "fellowship",
-      "funding.tuitionCovered": true
+      "applicantStages": [
+        "bachelor"
+      ]
     },
     "passedFields": [
-      "cycles[0].label",
       "fundedLevels",
+      "fields",
+      "eligibility.minDegree",
+      "eligibility.nationalities",
+      "eligibility.other",
       "funding.type",
-      "funding.tuitionCovered"
+      "funding.otherBenefits",
+      "cycles[0].dates.deadline",
+      "cycles[0].label",
+      "applicantStages"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
-    "warning": null
+    "keyLabel": "gemini:8",
+    "warning": "same-provider-key"
   },
   "usage": {
-    "turns": 3,
-    "fetches": 1,
-    "searches": 0,
-    "inputTokens": 4343,
-    "outputTokens": 1556
+    "turns": 8,
+    "fetches": 2,
+    "searches": 1,
+    "inputTokens": 20994,
+    "outputTokens": 2621
   }
 }
