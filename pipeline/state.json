@@ -298,12 +298,12 @@
         "2026-11-29": 1,
         "2026-12-01": 333,
         "2026-12-02": 401,
-        "2026-12-03": 136
+        "2026-12-03": 137
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
-        "2026-12-03": 282994
+        "2026-12-03": 285281
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -386,12 +386,12 @@
           "callsByDay": {
             "2026-12-01": 128,
             "2026-12-02": 160,
-            "2026-12-03": 45
+            "2026-12-03": 46
           },
           "tokensByDay": {
             "2026-12-01": 215195,
             "2026-12-02": 182600,
-            "2026-12-03": 94104
+            "2026-12-03": 96391
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -17356,14 +17356,19 @@
     "tempus-public-foundation-ministry-of-foreign-affairs-and-tra": {
       "seedId": "stipendium-hungaricum-programme",
       "programId": "tempus-public-foundation-ministry-of-foreign-affairs-and-tra",
-      "status": "verifying",
-      "verification": "failed",
+      "status": "published",
+      "verification": "partial",
       "passedFields": [
         "fundedLevels",
+        "fields",
+        "eligibility.nationalities",
+        "eligibility.other",
         "funding.type",
-        "cycles[0].dates.deadline",
+        "funding.otherBenefits",
         "cycles[0].apply.url",
-        "cycles[0].label"
+        "cycles[0].label",
+        "cycles[0].dates.deadline",
+        "applicantStages"
       ],
       "attempts": 9,
       "notes": "The Stipendium Hungaricum Scholarship is a fully-funded government program for international students, including Pakistan. It covers tuition, monthly stipends, accommodation, and medical insurance. Applications are submitted via the Tempus Public Foundation portal. The deadline for the 2026 cycle is January 15, 2026.",
@@ -17377,7 +17382,7 @@
         "https://apply.stipendiumhungaricum.hu/": "d5b42bb43e2b00f04fd4882d3e3c16a243603f04d1c0d8464e5e9231016505fe",
         "https://stipendiumhungaricum.hu/wp-content/uploads/2025/10/BA_MA_OTM_Call_for_Applications_2026_27.pdf": "1642e705b8dea778ed224b85597bfdce93ea7263b60a65136ebee474cc264a89"
       },
-      "lastResearchedAt": "2026-12-02T04:16:44.314Z",
+      "lastResearchedAt": "2026-12-02T19:18:54.794Z",
       "turns": 33,
       "fetches": 20,
       "searches": 5,
@@ -18077,10 +18082,10 @@
     "ministry-for-europe-and-foreign-affairs-campus-france": {
       "seedId": "france-excellence-eiffel-scholarship",
       "programId": "ministry-for-europe-and-foreign-affairs-campus-france",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [],
-      "attempts": 7,
+      "attempts": 8,
       "notes": "The Campus France page for the France Excellence Eiffel Scholarship Program provides general information about studying in France but does not list specific eligibility criteria, funding details, application dates, or application links.",
       "sources": [
         "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program"
@@ -18095,7 +18100,7 @@
       "inputTokens": 71948,
       "outputTokens": 14361,
       "lastError": null,
-      "updatedAt": "2026-12-02T15:48:22.868Z"
+      "updatedAt": "2026-12-02T19:18:54.794Z"
     },
     "ned-university-of-engineering-technology-neduet-karachi": {
       "seedId": "neduet-scholarships",
