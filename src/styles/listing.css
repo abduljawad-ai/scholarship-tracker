@@ -312,6 +312,408 @@
   color: var(--lp-note);
 }
 
+/* --------------------------------------------------------------------------
+   Cycle switcher
+   -------------------------------------------------------------------------- */
+
+.listing-page .cycle-tabs {
+  gap: 4px;
+  margin-top: 18px;
+  padding: 5px;
+  border-color: var(--lp-card-border);
+  border-radius: var(--radius-pill);
+  background: var(--lp-card);
+  box-shadow: var(--lp-card-shadow);
+}
+
+.listing-page .cycle-tab {
+  min-height: 40px;
+  padding: 8px 18px;
+  border-radius: var(--radius-pill);
+  color: var(--lp-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.listing-page .cycle-tab:hover {
+  background: var(--lp-surface-soft);
+  color: var(--lp-ink);
+}
+
+.listing-page .cycle-tab[aria-selected="true"] {
+  border-color: var(--lp-pill-border);
+  background: var(--lp-pill-bg);
+  color: var(--lp-pill-text);
+  box-shadow: none;
+}
+
+.listing-page .cycle-panel {
+  padding-top: 22px;
+}
+
+.listing-page .cycle-panel__head {
+  margin-bottom: 14px;
+}
+
+.listing-page .cycle-panel__head h2 {
+  margin: 0;
+  color: var(--lp-navy);
+  font-size: clamp(20px, 2.4vw, 24px);
+  font-weight: 750;
+  letter-spacing: -0.025em;
+}
+
+/* --------------------------------------------------------------------------
+   Reading sheet: one white surface, sections divided by a hairline
+   -------------------------------------------------------------------------- */
+
+.listing-page .dossier {
+  gap: 20px;
+}
+
+.listing-page .listing-sheet {
+  padding: clamp(20px, 3vw, 32px);
+  border-color: var(--lp-card-border);
+  border-radius: 24px;
+  background: var(--lp-card);
+  box-shadow: var(--lp-card-shadow);
+}
+
+.listing-page .listing-sheet > * + * {
+  margin-top: 26px;
+  padding-top: 26px;
+  border-top-color: var(--lp-line);
+}
+
+.listing-page .section-card__head {
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.listing-page .section-card__icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: var(--lp-mint);
+  color: var(--lp-green);
+}
+
+.listing-page .section-card__title {
+  margin: 0;
+  color: var(--lp-navy);
+  font-size: 21px;
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.listing-page .section-card__subtitle {
+  margin: 20px 0 10px;
+  color: var(--lp-ink);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.listing-page .section-card__lead {
+  margin: 0 0 12px;
+  color: var(--lp-note);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* --------------------------------------------------------------------------
+   Facts, lists and steps
+   -------------------------------------------------------------------------- */
+
+.listing-page .detail-facts {
+  gap: 0;
+}
+
+.listing-page .detail-facts + .detail-facts {
+  margin-top: 18px;
+  padding-top: 6px;
+  border-top: 1px solid var(--lp-line);
+}
+
+.listing-page .detail-facts > div {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3px;
+  padding: 11px 0;
+  border-bottom-color: var(--lp-line);
+}
+
+.listing-page .detail-facts dt {
+  color: var(--lp-note);
+  font-size: 10.5px;
+  letter-spacing: 0.075em;
+}
+
+.listing-page .detail-facts dd {
+  color: var(--lp-ink);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.listing-page .detail-fields-more {
+  margin-top: 6px;
+}
+
+.listing-page .detail-fields-more summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: var(--lp-green);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.listing-page .detail-fields-more summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.listing-page .detail-fields-more span {
+  display: block;
+  margin-top: 4px;
+  color: var(--lp-ink);
+}
+
+.listing-page .detail-list {
+  gap: 10px;
+}
+
+.listing-page .detail-list li {
+  padding-left: 12px;
+  border-left: 2px solid var(--lp-mint);
+  color: var(--lp-ink);
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+.listing-page .guide-steps {
+  gap: 14px;
+}
+
+.listing-page .guide-steps li {
+  padding-left: 42px;
+  color: var(--lp-ink);
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+.listing-page .guide-steps li::before {
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--lp-mint);
+  color: var(--lp-green);
+  font-size: 11px;
+  letter-spacing: 0;
+}
+
+.listing-page .trust-caveat {
+  max-width: none;
+  padding: 12px 14px;
+  border-left-color: var(--lp-pill-border);
+  border-radius: 10px;
+  background: var(--lp-surface-soft);
+  color: var(--lp-note);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.listing-page .detail-guide-link {
+  margin: 0;
+  color: var(--lp-ink);
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+.listing-page .detail-guide-link a {
+  color: var(--lp-green);
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   Key dates: four labelled cells, not four rows
+   -------------------------------------------------------------------------- */
+
+.listing-page .timeline-list {
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: 8px;
+}
+
+.listing-page .timeline-list > div {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 1px solid var(--lp-line);
+  border-radius: 12px;
+  background: var(--lp-surface-soft);
+}
+
+.listing-page .timeline-list dt {
+  color: var(--lp-note);
+  font-size: 10px;
+  letter-spacing: 0.075em;
+}
+
+.listing-page .timeline-list dd {
+  color: var(--lp-navy);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* --------------------------------------------------------------------------
+   Funding badge
+   -------------------------------------------------------------------------- */
+
+.listing-page .funding-badges {
+  margin: 0 0 14px;
+}
+
+.listing-page .funding-badges .badge--funding {
+  padding: 5px 11px;
+  border: 1px solid var(--lp-tag-border);
+  border-radius: var(--radius-pill);
+  background: var(--lp-tag-bg);
+  color: var(--lp-tag-text);
+  font-size: 11.5px;
+}
+
+/* --------------------------------------------------------------------------
+   Documents checklist
+   -------------------------------------------------------------------------- */
+
+.listing-page .document-checklist {
+  gap: 8px;
+}
+
+.listing-page .document-checklist label {
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--lp-line);
+  border-radius: 12px;
+  background: var(--lp-paper);
+  color: var(--lp-ink);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.listing-page .document-checklist label:hover {
+  border-color: var(--lp-pill-border);
+  background: var(--lp-surface-soft);
+}
+
+/* --------------------------------------------------------------------------
+   Secondary actions at the foot of the sheet
+   -------------------------------------------------------------------------- */
+
+.listing-page .detail-actions {
+  gap: 12px;
+}
+
+.listing-page .detail-actions .report-link,
+.listing-page .detail-actions button {
+  min-height: 44px;
+}
+
+/* --------------------------------------------------------------------------
+   Before-you-apply rail
+   -------------------------------------------------------------------------- */
+
+.listing-page .dossier__rail .status-panel {
+  padding: 20px;
+  border: 1px solid var(--lp-card-border);
+  border-radius: 20px;
+  background: var(--lp-card);
+  box-shadow: var(--lp-card-shadow);
+}
+
+.listing-page .status-panel__head h2 {
+  margin: 0;
+  color: var(--lp-navy);
+  font-size: 17px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+.listing-page .status-panel__deadline {
+  gap: 3px;
+  padding: 14px 15px;
+  border-color: var(--lp-line);
+  border-radius: 12px;
+  background: var(--lp-surface-soft);
+}
+
+.listing-page .status-panel__deadline-label {
+  color: var(--lp-note);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+}
+
+.listing-page .status-panel__deadline-value {
+  color: var(--lp-navy);
+  font-size: 18px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+.listing-page .status-panel__official a {
+  color: var(--lp-green);
+}
+
+.listing-page .status-panel__tracker {
+  border-top-color: var(--lp-line);
+}
+
+.listing-page .status-panel__tracker h3 {
+  margin: 0;
+  color: var(--lp-ink);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.listing-page .status-panel__tracker p {
+  color: var(--lp-note);
+}
+
+.listing-page .status-panel__meta {
+  border-top-color: var(--lp-line);
+  color: var(--lp-note);
+}
+
+@media (min-width: 600px) {
+  .listing-page .detail-facts > div {
+    grid-template-columns: minmax(0, 12rem) minmax(0, 1fr);
+    align-items: baseline;
+    gap: 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .listing-page .dossier {
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 24px;
+  }
+
+  .listing-page .dossier__rail {
+    position: sticky;
+    top: 24px;
+    align-self: start;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .listing-page {
     scroll-behavior: auto;

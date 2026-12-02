@@ -17,6 +17,7 @@ import { applyReason, canApply } from '../../lib/apply'
 import { APP_NAME } from '../../lib/constants'
 import { countryFlagCode } from '../../lib/country'
 import { loadPrograms } from '../../lib/data'
+import { buildEligibilityRows, hasGuideContent, summarizeFields } from '../../lib/detail'
 import {
   daysUntil,
   formatDate,
@@ -81,22 +82,19 @@ const checkedIso = lastCheckedIso()
 const checkedDate = formatDate(checkedIso)
 const flagCode = countryFlagCode(program.country)
 
-const nationalities =
-  program.eligibility.nationalities.length === 0
-    ? 'Open to all nationalities'
-    : program.eligibility.nationalities.join(', ')
-const maxAge =
-  program.eligibility.ageMax === null
-    ? 'Not specified'
-    : `${program.eligibility.ageMax} or under`
-const minDegree =
-  program.eligibility.minDegree === null
-    ? 'Not specified'
-    : studyLevelLabel(program.eligibility.minDegree)
-const experience =
-  program.eligibility.experienceYears === null
-    ? 'Not listed'
-    : `${program.eligibility.experienceYears} years`
+const eligibilityRows = buildEligibilityRows(program.eligibility)
+const fieldSummary = summarizeFields(program.fields)
+const guideHasContent = hasGuideContent(program.guide)
+const showFunding =
+  program.funding.type !== 'unknown' || program.funding.otherBenefits.length > 0
+const showEligibility =
+  program.eligibility.nationalities.length > 0 ||
+  program.applicantStages.length > 0 ||
+  program.fundedLevels.length > 0 ||
+  program.fields.length > 0 ||
+  eligibilityRows.length > 0 ||
+  program.eligibility.other.length > 0
+const showDocuments = program.guide.documents.length > 0
 const stipend =
   program.funding.monthlyStipend !== null && program.funding.currency !== null
     ? formatMoney(program.funding.monthlyStipend, program.funding.currency)
@@ -321,11 +319,10 @@ const headApplyNote = headClosed
     const guideSteps = program.guide.steps
     const guideDocuments = program.guide.documents
     const guideTips = program.guide.tips
+    const guideTimeline = program.guide.timeline
 
     // A section is shown only when it has something to say.
-    const showFunding = program.funding.type !== 'unknown' || program.funding.otherBenefits.length > 0
-    const showDocuments = guideDocuments.length > 0
-    const showSteps = guideSteps.length > 0 || guideTips.length > 0
+    const showGuide = guideHasContent || applyUrl !== null
 
     const timeline: TimelineItem[] = [
       {
@@ -377,87 +374,159 @@ const headApplyNote = headClosed
 
         <div class="dossier">
           <div class="dossier__main">
-            <div class="listing-sheet">
-              <SectionCard id={`${panelId}-dates-title`} title="Key dates" icon="calendar">
+            <div class="listing-sheet detail-sheet">
+              <SectionCard
+                id={`${panelId}-dates-title`}
+                title="Key dates"
+                icon="calendar"
+                sectionKey="dates"
+              >
                 <TimelineSection timeline={timeline} />
               </SectionCard>
 
               {showFunding && (
-                <SectionCard id={`${panelId}-funding-title`} title="Funding" icon="wallet">
+                <SectionCard
+                  id={`${panelId}-funding-title`}
+                  title="Funding"
+                  icon="wallet"
+                  sectionKey="funding"
+                >
                   <FundingBadge type={program.funding.type} />
-                  <dl class="detail-facts">
-                    <div>
-                      <dt>Tuition</dt>
-                      <dd>
-                        {program.funding.tuitionCovered
-                          ? 'Tuition fees covered'
-                          : 'Tuition fees not covered'}
-                      </dd>
-                    </div>
-                    <div>
-                      <dt>Monthly stipend</dt>
-                      <dd>{stipend ?? 'Not listed'}</dd>
-                    </div>
-                  </dl>
+                  {program.funding.type !== 'unknown' && (
+                    <dl class="detail-facts">
+                      <div>
+                        <dt>Tuition</dt>
+                        <dd>
+                          {program.funding.tuitionCovered
+                            ? 'Tuition fees covered'
+                            : 'Tuition fees not covered'}
+                        </dd>
+                      </div>
+                      {stipend !== null && (
+                        <div>
+                          <dt>Monthly stipend</dt>
+                          <dd>{stipend}</dd>
+                        </div>
+                      )}
+                    </dl>
+                  )}
                   {program.funding.otherBenefits.length > 0 && (
                     <>
-                      <h3 class="section-card__subtitle">Other benefits</h3>
+                      <h3 class="section-card__subtitle">What is covered</h3>
                       <ul class="detail-list">
                         {program.funding.otherBenefits.map((benefit) => <li>{benefit}</li>)}
                       </ul>
                     </>
                   )}
+                  {program.funding.type === 'unknown' && (
+                    <p class="trust-caveat">
+                      The funding type is not confirmed on the official page. Check what the
+                      provider covers before you plan around it.
+                    </p>
+                  )}
                 </SectionCard>
               )}
 
-              <SectionCard
-                id={`${panelId}-eligibility-title`}
-                title="Eligibility"
-                icon="check-circle"
-              >
-                <dl class="detail-facts">
-                  <div>
-                    <dt>Nationalities</dt>
-                    <dd>{nationalities}</dd>
-                  </div>
-                  <div>
-                    <dt>Maximum age</dt>
-                    <dd>{maxAge}</dd>
-                  </div>
-                  <div>
-                    <dt>Minimum degree</dt>
-                    <dd>{minDegree}</dd>
-                  </div>
-                  <div>
-                    <dt>Minimum marks</dt>
-                    <dd>{program.eligibility.minMarks ?? 'Not listed'}</dd>
-                  </div>
-                  <div>
-                    <dt>English test</dt>
-                    <dd>{program.eligibility.englishTest ?? 'Not listed'}</dd>
-                  </div>
-                  <div>
-                    <dt>Experience</dt>
-                    <dd>{experience}</dd>
-                  </div>
-                </dl>
-                {program.eligibility.other.length > 0 && (
-                  <ul class="detail-list">
-                    {program.eligibility.other.map((rule) => <li>{rule}</li>)}
-                  </ul>
-                )}
-                <EligibilityNote />
-              </SectionCard>
+              {showEligibility && (
+                <SectionCard
+                  id={`${panelId}-eligibility-title`}
+                  title="Eligibility"
+                  icon="check-circle"
+                  sectionKey="eligibility"
+                >
+                  <dl class="detail-facts">
+                    {program.eligibility.nationalities.length > 0 && (
+                      <div>
+                        <dt>Open to</dt>
+                        <dd>{program.eligibility.nationalities.join(', ')}</dd>
+                      </div>
+                    )}
+                    {program.applicantStages.length > 0 && (
+                      <div>
+                        <dt>Applying from</dt>
+                        <dd>{program.applicantStages.map(studyLevelLabel).join(', ')}</dd>
+                      </div>
+                    )}
+                    {program.fundedLevels.length > 0 && (
+                      <div>
+                        <dt>Award level</dt>
+                        <dd>{program.fundedLevels.map(studyLevelLabel).join(', ')}</dd>
+                      </div>
+                    )}
+                    {program.fields.length > 0 && (
+                      <div>
+                        <dt>Fields of study</dt>
+                        <dd>
+                          <span>{fieldSummary.visible.join(', ')}</span>
+                          {fieldSummary.hidden.length > 0 && (
+                            <details class="detail-fields-more">
+                              <summary>Show {fieldSummary.hidden.length} more</summary>
+                              <span>{fieldSummary.hidden.join(', ')}</span>
+                            </details>
+                          )}
+                        </dd>
+                      </div>
+                    )}
+                  </dl>
+
+                  {eligibilityRows.length > 0 && (
+                    <dl class="detail-facts">
+                      {eligibilityRows.map((row) => (
+                        <div>
+                          <dt>{row.label}</dt>
+                          <dd>{row.value}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  )}
+
+                  {program.eligibility.other.length > 0 && (
+                    <>
+                      <h3 class="section-card__subtitle">Other requirements</h3>
+                      <ul class="detail-list">
+                        {program.eligibility.other.map((rule) => <li>{rule}</li>)}
+                      </ul>
+                    </>
+                  )}
+                  <EligibilityNote />
+                </SectionCard>
+              )}
 
               {showDocuments && (
-                <SectionCard id={`${panelId}-documents-title`} title="Documents" icon="document">
+                <SectionCard
+                  id={`${panelId}-documents-title`}
+                  title="Documents"
+                  icon="document"
+                  sectionKey="documents"
+                >
                   <DocumentsSection documents={guideDocuments} />
                 </SectionCard>
               )}
 
-              {showSteps && (
-                <SectionCard id={`${panelId}-steps-title`} title="How to apply" icon="check">
-                  <StepsSection steps={guideSteps} tips={guideTips} />
+              {showGuide && (
+                <SectionCard
+                  id={`${panelId}-steps-title`}
+                  title="How to apply"
+                  icon="check"
+                  sectionKey="guide"
+                >
+                  {guideHasContent ? (
+                    <StepsSection
+                      steps={guideSteps}
+                      tips={guideTips}
+                      timeline={guideTimeline}
+                    />
+                  ) : (
+                    applyUrl !== null && (
+                      <p class="detail-guide-link">
+                        The provider lists an application page but no step-by-step guide.{' '}
+                        <a href={applyUrl} rel="noopener noreferrer">
+                          Open the official application page
+                        </a>
+                        .
+                      </p>
+                    )
+                  )}
                 </SectionCard>
               )}
 

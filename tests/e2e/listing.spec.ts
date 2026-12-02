@@ -112,3 +112,45 @@ test('the detail page uses the landing shell and answer-first summary', async ({
   const family = await page.locator('body').evaluate((el) => getComputedStyle(el).fontFamily)
   expect(family).toContain('DM Sans')
 })
+
+test('a rich listing renders the permanent reading sections', async ({ page }) => {
+  await page.goto('/listing/daad-epos/')
+  for (const name of [/key dates/i, /funding/i, /eligibility/i, /documents/i, /how to apply/i]) {
+    await expect(page.getByRole('heading', { name })).toBeVisible()
+  }
+  await expect(page.getByText('What is covered')).toBeVisible()
+  await expect(page.getByText('Good to know')).toBeVisible()
+})
+
+test('a sparse listing omits sections it has no data for', async ({ page }) => {
+  await page.goto('/listing/knight-hennessy-scholars-stanford/')
+  await expect(page.getByRole('heading', { name: /key dates/i })).toBeVisible()
+  await expect(page.getByRole('heading', { name: /documents/i })).toHaveCount(0)
+  await expect(page.getByRole('heading', { name: /how to apply/i })).toHaveCount(0)
+  await expect(page.getByRole('heading', { name: /more from the official page/i })).toHaveCount(0)
+  const emptyBodies = await page.locator('.section-card__body').evaluateAll((els) =>
+    els.filter((el) => (el.textContent ?? '').trim().length === 0).length,
+  )
+  expect(emptyBodies).toBe(0)
+})
+
+test('eligibility omits missing facts instead of printing Not listed rows', async ({ page }) => {
+  await page.goto('/listing/chevening-pakistan/')
+  await expect(page.getByText('Minimum marks', { exact: true })).toHaveCount(0)
+  await expect(page.getByText('English test', { exact: true })).toHaveCount(0)
+  await expect(page.getByText(/Eligibility is decided by the provider/i)).toBeVisible()
+})
+
+test('the provider timeline appears when it exists', async ({ page }) => {
+  await page.goto('/listing/tempus-public-foundation-ministry-of-foreign-affairs-and-tra/')
+  await expect(page.getByText('What happens next')).toBeVisible()
+  await expect(page.getByText('First selection point')).toBeVisible()
+})
+
+test('a 74-field list does not overflow at 360px', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 })
+  await page.goto('/listing/punjab-higher-education-department-phec/')
+  await expect(page.getByText(/Fields of study/i)).toBeVisible()
+  const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth)
+  expect(scrollWidth).toBeLessThanOrEqual(360)
+})
