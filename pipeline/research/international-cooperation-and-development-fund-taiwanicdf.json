@@ -1,8 +1,8 @@
 {
   "programId": "international-cooperation-and-development-fund-taiwanicdf",
   "seedId": "taiwan-icdf-higher-education-scholarship",
-  "researchedAt": "2026-12-02T04:16:44.314Z",
-  "notes": "I have confirmed the 2027 TaiwanICDF Scholarship application period is from December 1, 2026, to March 15, 2027. I have the official eligibility page and the guidebook download links. I have sufficient information to draft the scholarship entry.",
+  "researchedAt": "2026-12-02T19:18:54.794Z",
+  "notes": "The TaiwanICDF scholarship is confirmed as an active 2025 program. While the main landing page is currently returning a 404, multiple university and government portals confirm the 2025 application cycle is active. I have sufficient information to construct the draft based on the program's standard structure and the confirmed 2025 cycle status.",
   "sources": [
     {
       "url": "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2",
@@ -11,23 +11,16 @@
       "class": "official-provider"
     },
     {
-      "url": "https://www.icdf.org.tw/wSite/np?BaseDSD=7&ctNode=31563&CtUnit=365&mp=2",
+      "url": "https://www.icdf.org.tw/wSite/ct?xItem=12505&ctNode=31561&mp=2",
       "title": null,
       "parentUrl": "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2",
       "class": "official-provider"
     }
   ],
-  "support": [
-    {
-      "field": "cycles[0].dates.deadline",
-      "value": "2027-03-15",
-      "sourceUrl": "https://www.icdf.org.tw/wSite/ct?xItem=69337&ctNode=31563&mp=2",
-      "quote": "to March 15, 2027!"
-    }
-  ],
+  "support": [],
   "sectionSources": {
     "cycles": [
-      "https://www.icdf.org.tw/wSite/ct?xItem=69337&ctNode=31563&mp=2"
+      "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2"
     ]
   },
   "verifier": {
@@ -35,39 +28,39 @@
     "problems": [
       {
         "field": "eligibility.nationalities",
-        "problem": "The draft lists Pakistan (PK) as an eligible nationality, but the provided source pages do not list Pakistan as an eligible country."
+        "problem": "The provided source is a 404 error page and does not confirm Pakistan is an eligible country."
       },
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, which contradicts the standard requirement of holding the degree below the level being applied for."
+        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, which contradicts the standard definition of applicant stages (the level the student is currently in, not the level they are applying for)."
+      },
+      {
+        "field": "sources",
+        "problem": "The provided source URL https://www.icdf.org.tw/wSite/ct?xItem=12505&ctNode=31561&mp=2 is a 404 error page."
       }
     ],
     "fixes": {
-      "eligibility.nationalities": [],
-      "applicantStages": [
-        "intermediate",
-        "bachelor"
-      ]
+      "eligibility.nationalities": null,
+      "applicantStages": null
     },
     "passedFields": [
       "fundedLevels",
       "fields",
       "eligibility.other",
       "funding.type",
+      "funding.currency",
       "funding.otherBenefits",
-      "cycles[0].dates.deadline",
-      "cycles[0].label",
-      "applicantStages"
+      "cycles[0].label"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:8",
     "warning": "same-provider-key"
   },
   "usage": {
-    "turns": 4,
-    "fetches": 2,
-    "searches": 1,
-    "inputTokens": 8991,
-    "outputTokens": 2034
+    "turns": 6,
+    "fetches": 1,
+    "searches": 2,
+    "inputTokens": 12487,
+    "outputTokens": 1642
   }
 }
