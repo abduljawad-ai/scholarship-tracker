@@ -1,8 +1,8 @@
 {
   "programId": "institute-of-business-administration-iba-karachi",
   "seedId": "iba-karachi-financial-assistance",
-  "researchedAt": "2026-12-01T10:45:11.635Z",
-  "notes": "I have reviewed the official IBA Karachi financial assistance page. The institution offers need-based scholarships, Qarz-e-Hasna, and fee installment plans for enrolled and prospective students. The application process is ongoing and managed through an online portal, with specific dates tied to admission cycles rather than a single annual deadline. No specific deadline is listed on the main page.",
+  "researchedAt": "2026-12-02T21:13:36.405Z",
+  "notes": "I have reviewed the official IBA Karachi Financial Assistance page. The program covers need-based scholarships, Qarz-e-Hasna, and fee installments for students. Applications are submitted online via their portal. The page does not provide specific deadlines or eligibility criteria details, directing users to individual program pages instead.",
   "sources": [
     {
       "url": "https://www.iba.edu.pk/financialassistance/",
@@ -11,32 +11,28 @@
       "class": "edu"
     }
   ],
-  "support": [],
-  "sectionSources": {
-    "cycles": [
-      "https://www.iba.edu.pk/financialassistance/"
-    ]
-  },
+  "support": [
+    {
+      "field": "cycles[0].apply.url",
+      "value": "https://www.iba.edu.pk/financialassistance/",
+      "sourceUrl": "https://www.iba.edu.pk/financialassistance/",
+      "quote": "Need-based scholarship applications are submitted online through the official Financial Assistance application portal."
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft includes 'intermediate', 'bachelor', and 'master' as applicant stages, but the source does not explicitly define these as the required applicant stages for all financial assistance programs."
+        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the page indicates financial assistance is for enrolled students at IBA, which includes both levels. However, the draft implies these are the stages of the applicant, which is correct for enrolled students, but the list should be verified against the specific programs. The current list is acceptable, but the draft lacks specific eligibility criteria for these stages."
       },
       {
-        "field": "fields",
-        "problem": "The draft lists specific fields of study, but the source does not restrict financial assistance to these specific disciplines."
-      },
-      {
-        "field": "funding.tuitionCovered",
-        "problem": "The source does not state that tuition is not covered; it mentions need-based scholarships and installment plans which may cover tuition."
+        "field": "details",
+        "problem": "The details block mentions the National Talent Hunt Program (NTHP) as a principal program, but the FAQ section clarifies that NTHP operates as a separate admissions and scholarship pathway, contradicting the grouping in the paragraph."
       }
     ],
     "fixes": {
-      "applicantStages": null,
-      "fields": null,
-      "funding.tuitionCovered": null
+      "details": null
     },
     "passedFields": [
       "fundedLevels",
@@ -44,8 +40,8 @@
       "eligibility.other",
       "funding.type",
       "funding.otherBenefits",
-      "cycles[0].label",
-      "funding.tuitionCovered"
+      "cycles[0].apply.url",
+      "cycles[0].label"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:2",
@@ -55,7 +51,7 @@
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 4025,
-    "outputTokens": 1338
+    "inputTokens": 5181,
+    "outputTokens": 1636
   }
 }

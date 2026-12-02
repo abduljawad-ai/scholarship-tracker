@@ -298,12 +298,12 @@
         "2026-11-29": 1,
         "2026-12-01": 333,
         "2026-12-02": 401,
-        "2026-12-03": 267
+        "2026-12-03": 269
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
-        "2026-12-03": 582055
+        "2026-12-03": 588443
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -353,12 +353,12 @@
             "2026-11-29": 1,
             "2026-12-01": 92,
             "2026-12-02": 122,
-            "2026-12-03": 87
+            "2026-12-03": 88
           },
           "tokensByDay": {
             "2026-12-01": 151993,
             "2026-12-02": 85472,
-            "2026-12-03": 177643
+            "2026-12-03": 180057
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -386,12 +386,12 @@
           "callsByDay": {
             "2026-12-01": 128,
             "2026-12-02": 160,
-            "2026-12-03": 84
+            "2026-12-03": 85
           },
           "tokensByDay": {
             "2026-12-01": 215195,
             "2026-12-02": 182600,
-            "2026-12-03": 191600
+            "2026-12-03": 195574
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -16786,7 +16786,7 @@
     "institute-of-business-administration-iba-karachi": {
       "seedId": "iba-karachi-financial-assistance",
       "programId": "institute-of-business-administration-iba-karachi",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -16794,23 +16794,23 @@
         "eligibility.other",
         "funding.type",
         "funding.otherBenefits",
-        "cycles[0].label",
-        "funding.tuitionCovered"
+        "cycles[0].apply.url",
+        "cycles[0].label"
       ],
       "attempts": 2,
-      "notes": "I have reviewed the official IBA Karachi financial assistance page. The institution offers need-based scholarships, Qarz-e-Hasna, and fee installment plans for enrolled and prospective students. The application process is ongoing and managed through an online portal, with specific dates tied to admission cycles rather than a single annual deadline. No specific deadline is listed on the main page.",
+      "notes": "I have reviewed the official IBA Karachi Financial Assistance page. The program covers need-based scholarships, Qarz-e-Hasna, and fee installments for students. Applications are submitted online via their portal. The page does not provide specific deadlines or eligibility criteria details, directing users to individual program pages instead.",
       "sources": [
         "https://www.iba.edu.pk/financialassistance/"
       ],
       "sourceHashes": {
         "https://www.iba.edu.pk/financialassistance/": "23e6221b8deeef72dcd8209488be9d11a79c26bf9a2521833dd851492918f50f"
       },
-      "lastResearchedAt": "2026-12-01T10:45:11.635Z",
-      "turns": 2,
-      "fetches": 1,
+      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
+      "turns": 4,
+      "fetches": 2,
       "searches": 0,
-      "inputTokens": 4025,
-      "outputTokens": 1338,
+      "inputTokens": 9206,
+      "outputTokens": 2974,
       "lastError": null,
       "updatedAt": "2026-12-02T21:13:36.405Z"
     },
@@ -18118,7 +18118,7 @@
     "ned-university-of-engineering-technology-neduet-karachi": {
       "seedId": "neduet-scholarships",
       "programId": "ned-university-of-engineering-technology-neduet-karachi",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -18126,7 +18126,7 @@
         "eligibility.nationalities",
         "eligibility.other"
       ],
-      "attempts": 6,
+      "attempts": 7,
       "notes": "I have accessed the official NED University scholarship page. The page provides a link to a list of scholarships but does not specify current deadlines or a centralized application portal for all programs. I have sufficient information to draft the entry based on the university's official resources.",
       "sources": [
         "https://www.neduet.edu.pk/scholarships-NED"
@@ -18142,7 +18142,7 @@
       "inputTokens": 123788,
       "outputTokens": 16895,
       "lastError": null,
-      "updatedAt": "2026-12-01T10:45:11.635Z"
+      "updatedAt": "2026-12-02T21:13:36.405Z"
     },
     "gates-cambridge-trust-bill-melinda-gates-foundation": {
       "seedId": "gates-cambridge-scholarship",
