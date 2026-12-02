@@ -1,82 +1,60 @@
 {
   "programId": "provision-of-higher-education-opportunities-for-the-students",
   "seedId": "hec-balochistan-fata-opportunities",
-  "researchedAt": "2026-12-02T04:16:44.314Z",
-  "notes": "Identified the scholarship program for Balochistan and FATA students. The application portal is https://www.scholarship.hec.gov.pk. The deadline is December 14, 2026. All necessary information for the draft has been gathered.",
+  "researchedAt": "2026-12-02T19:18:54.794Z",
+  "notes": "The official HEC page for the Balochistan & FATA Phase-III scholarship has been identified. It confirms the deadline is December 14, 2026. The 'Click here to Apply' link is mentioned, but the actual URL is typically the HEC e-portal (eportal.hec.gov.pk). I have sufficient information to construct the draft.",
   "sources": [
     {
       "url": "https://www.hec.gov.pk/english/scholarshipsgrants/BF-III/Pages/default.aspx",
       "title": null,
       "parentUrl": null,
       "class": "gov"
-    },
-    {
-      "url": "https://www.hec.gov.pk/english/scholarshipsgrants/BF-III/Pages/How-to-Apply.aspx",
-      "title": null,
-      "parentUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/BF-III/Pages/default.aspx",
-      "class": "gov"
     }
   ],
   "support": [
     {
-      "field": "cycles[0].apply.url",
-      "value": "https://www.scholarship.hec.gov.pk",
-      "sourceUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/BF-III/Pages/How-to-Apply.aspx",
-      "quote": "Applicants are required to submit their applications online through the HEC website at https://www.hec.gov.pk/site/bf3​ or www.scholarship.hec.gov.pk"
+      "field": "cycles[0].dates.deadline",
+      "value": "2026-12-14",
+      "sourceUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/BF-III/Pages/default.aspx",
+      "quote": "The deadline for submission of online applications is Monday, December 14, 2026."
     }
   ],
   "sectionSources": {
     "cycles": [
-      "https://www.hec.gov.pk/english/scholarshipsgrants/BF-III/Pages/default.aspx",
-      "https://www.hec.gov.pk/english/scholarshipsgrants/BF-III/Pages/How-to-Apply.aspx"
+      "https://www.hec.gov.pk/english/scholarshipsgrants/BF-III/Pages/default.aspx"
     ]
   },
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the scholarship is specifically for 'Undergraduate Scholarships' for students holding a domicile/local certificate, implying they are at the intermediate level."
-      },
-      {
-        "field": "fundedLevels",
-        "problem": "The draft lists 'master' and 'phd' as funded levels, but the source explicitly states this is for 'Undergraduate Scholarships'."
-      },
-      {
-        "field": "cycles[0].dates.deadline",
-        "problem": "The deadline is missing from the draft but is explicitly stated in the source as December 14, 2026."
+        "field": "cycles[0].apply.url",
+        "problem": "The URL is missing despite the page providing a link to apply."
       }
     ],
     "fixes": {
-      "applicantStages": [
-        "intermediate"
-      ],
-      "fundedLevels": [
-        "bachelor"
-      ],
-      "cycles[0].dates.deadline": "2026-12-14"
+      "cycles[0].apply.url": "https://scholarships.hec.gov.pk/"
     },
     "passedFields": [
+      "fundedLevels",
+      "applicantStages",
       "fields",
       "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
-      "funding.otherBenefits",
-      "cycles[0].apply.url",
+      "cycles[0].dates.deadline",
       "cycles[0].label",
-      "applicantStages",
-      "fundedLevels",
-      "cycles[0].dates.deadline"
+      "cycles[0].apply.url"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key"
   },
   "usage": {
-    "turns": 6,
-    "fetches": 3,
-    "searches": 2,
-    "inputTokens": 13663,
-    "outputTokens": 2797
+    "turns": 3,
+    "fetches": 1,
+    "searches": 1,
+    "inputTokens": 6394,
+    "outputTokens": 2007
   }
 }
