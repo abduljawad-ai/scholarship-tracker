@@ -1,0 +1,72 @@
+{
+  "programId": "sindh-girls-stipend",
+  "seedId": "sindh-girls-stipend",
+  "researchedAt": "2026-12-02T21:13:36.405Z",
+  "notes": "The Girls Stipend Program is an ongoing government initiative by the School Education and Literacy Department, Government of Sindh, providing financial assistance to girls in grades VI-X in public schools. It is not a competitive scholarship with a deadline but an entitlement program for eligible students. Data is collected via schools and district teams.",
+  "sources": [
+    {
+      "url": "https://sindheducation.gov.pk/pages.jsp?page=GirlsStipendProgram-Overcomingabarriertofemaleeducation",
+      "title": null,
+      "parentUrl": null,
+      "class": "gov"
+    }
+  ],
+  "support": [],
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "fundedLevels",
+        "problem": "The draft includes 'matric' (Class 9-10), but the source excerpt specifies the stipend is for Class VI to X. Class 9 and 10 are covered by 'matric', but the draft lists 'matric' as a single level while the source covers grades 6-10."
+      },
+      {
+        "field": "applicantStages",
+        "problem": "The draft includes 'matric' as an applicant stage, but the source specifies the stipend is for students in Class VI to X. 'Matric' is a level, not a stage for students currently in those grades."
+      },
+      {
+        "field": "details",
+        "problem": "The details block claims the stipend amount is Rs. 3500, but the provided source excerpt does not mention this specific monetary value."
+      },
+      {
+        "field": "funding.otherBenefits",
+        "problem": "The source excerpt does not mention the specific stipend amount of Rs. 3500."
+      }
+    ],
+    "fixes": {
+      "fundedLevels": [
+        "grade-6",
+        "grade-7",
+        "grade-8",
+        "matric"
+      ],
+      "applicantStages": [
+        "grade-6",
+        "grade-7",
+        "grade-8",
+        "matric"
+      ],
+      "funding.otherBenefits": [],
+      "details": null
+    },
+    "passedFields": [
+      "fields",
+      "eligibility.nationalities",
+      "eligibility.other",
+      "funding.type",
+      "funding.currency",
+      "cycles[0].label",
+      "fundedLevels",
+      "applicantStages"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:1",
+    "warning": "same-provider-key"
+  },
+  "usage": {
+    "turns": 2,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 6010,
+    "outputTokens": 1565
+  }
+}
