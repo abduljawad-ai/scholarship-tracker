@@ -1,8 +1,8 @@
 {
   "programId": "lahore-university-of-management-sciences-lums",
   "seedId": "lums-financial-aid-program",
-  "researchedAt": "2026-12-01T10:45:11.635Z",
-  "notes": "LUMS offers financial aid including the National Outreach Programme (NOP) and merit-based scholarships. The official financial aid page provides general information but does not list specific current deadlines or application portals for the upcoming cycle.",
+  "researchedAt": "2026-12-02T21:13:36.405Z",
+  "notes": "I have reviewed the LUMS Financial Aid page. It provides a high-level overview of the National Outreach Programme (NOP), Merit Scholarships, and Need-based Financial Aid, but does not provide specific application deadlines, portals, or detailed eligibility criteria on the landing page itself. I have sufficient information to conclude that the page is a directory for various programs rather than a single application page.",
   "sources": [
     {
       "url": "https://lums.edu.pk/financial-aid",
@@ -11,58 +11,46 @@
       "class": "edu"
     }
   ],
-  "support": [],
-  "sectionSources": {
-    "cycles": [
-      "https://lums.edu.pk/financial-aid"
-    ]
-  },
+  "support": [
+    {
+      "field": "cycles[0].apply.url",
+      "value": "https://lums.edu.pk/financial-aid",
+      "sourceUrl": "https://lums.edu.pk/financial-aid",
+      "quote": "Financial Aid and Scholarships"
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "fundedLevels",
-        "problem": "The provided page excerpt does not contain information confirming the specific levels funded (bachelor, master, phd)."
-      },
-      {
         "field": "applicantStages",
-        "problem": "The provided page excerpt does not contain information confirming the applicant stages."
+        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the provided page excerpt does not contain information confirming these specific applicant stages for financial aid eligibility."
       },
       {
-        "field": "eligibility.other",
-        "problem": "The provided page excerpt does not contain information confirming financial need or merit-based criteria."
-      },
-      {
-        "field": "funding.type",
-        "problem": "The provided page excerpt does not contain information confirming the funding type."
-      },
-      {
-        "field": "funding.tuitionCovered",
-        "problem": "The provided page excerpt does not contain information confirming if tuition is covered."
+        "field": "details",
+        "problem": "The details block mentions 'National Outreach Programme (NOP)', 'Merit Scholarships', and 'Need-based Financial Aid', but the provided page excerpt only lists these as navigation links/headings and does not provide descriptive text confirming these programs are available to support students across undergraduate and graduate levels."
       }
     ],
     "fixes": {
-      "fundedLevels": null,
-      "applicantStages": null,
-      "eligibility.other": null,
-      "funding.type": null,
-      "funding.tuitionCovered": null
+      "applicantStages": null
     },
     "passedFields": [
+      "fundedLevels",
       "eligibility.nationalities",
-      "cycles[0].label",
+      "eligibility.other",
       "funding.type",
-      "funding.tuitionCovered"
+      "cycles[0].apply.url",
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key"
   },
   "usage": {
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 3332,
-    "outputTokens": 1117
+    "inputTokens": 4519,
+    "outputTokens": 1510
   }
 }
