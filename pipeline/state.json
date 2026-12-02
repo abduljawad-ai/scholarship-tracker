@@ -298,12 +298,12 @@
         "2026-11-29": 1,
         "2026-12-01": 333,
         "2026-12-02": 401,
-        "2026-12-03": 292
+        "2026-12-03": 295
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
-        "2026-12-03": 651086
+        "2026-12-03": 659460
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -353,12 +353,12 @@
             "2026-11-29": 1,
             "2026-12-01": 92,
             "2026-12-02": 122,
-            "2026-12-03": 97
+            "2026-12-03": 98
           },
           "tokensByDay": {
             "2026-12-01": 151993,
             "2026-12-02": 85472,
-            "2026-12-03": 203968
+            "2026-12-03": 206716
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -369,12 +369,12 @@
           "callsByDay": {
             "2026-12-01": 113,
             "2026-12-02": 119,
-            "2026-12-03": 106
+            "2026-12-03": 107
           },
           "tokensByDay": {
             "2026-12-01": 183827,
             "2026-12-02": 71697,
-            "2026-12-03": 244292
+            "2026-12-03": 247727
           },
           "cooldownUntil": null,
           "lastError": null,
@@ -386,12 +386,12 @@
           "callsByDay": {
             "2026-12-01": 128,
             "2026-12-02": 160,
-            "2026-12-03": 89
+            "2026-12-03": 90
           },
           "tokensByDay": {
             "2026-12-01": 215195,
             "2026-12-02": 182600,
-            "2026-12-03": 202826
+            "2026-12-03": 205017
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -16461,7 +16461,7 @@
     "higher-education-commission-hec-pakistan-usaid": {
       "seedId": "hec-pak-usaid-needs-based-scholarship",
       "programId": "higher-education-commission-hec-pakistan-usaid",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fields",
@@ -16473,7 +16473,7 @@
         "applicantStages",
         "fundedLevels"
       ],
-      "attempts": 2,
+      "attempts": 3,
       "notes": "The USAID-funded Merit and Needs-Based Scholarship Program (MNBSP) is officially stated as closed for new scholarship intake on the HEC website. The program previously supported undergraduate studies in various fields across 30 partner universities. Since the program is closed, no active cycle or deadline exists.",
       "sources": [
         "https://www.hec.gov.pk/english/scholarshipsgrants/USAID-NeedsBased/Pages/default.aspx",
@@ -16492,7 +16492,7 @@
       "inputTokens": 12538,
       "outputTokens": 3195,
       "lastError": null,
-      "updatedAt": "2026-12-01T09:36:19.559Z"
+      "updatedAt": "2026-12-02T21:13:36.405Z"
     },
     "provision-of-higher-education-opportunities-for-the-students": {
       "seedId": "hec-balochistan-fata-opportunities",
@@ -18532,31 +18532,33 @@
     "hec-us-pakistan-knowledge-corridor": {
       "seedId": "hec-us-pakistan-knowledge-corridor",
       "programId": "hec-us-pakistan-knowledge-corridor",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
-        "fields",
         "eligibility.englishTest",
         "eligibility.nationalities",
-        "funding.type",
+        "eligibility.other",
+        "details",
         "cycles[0].label",
-        "eligibility.other"
+        "funding.type",
+        "funding.tuitionCovered",
+        "cycles[0].status"
       ],
       "attempts": 2,
-      "notes": "The HEC US-Pakistan Knowledge Corridor PhD Scholarship Program page has been read. It confirms the program exists for PhD studies in US universities. The page mentions 'Scholarships are Open' but does not provide a specific deadline or application portal link on the main page. I have sufficient information to conclude the research based on the provided content.",
+      "notes": "The US-Pakistan Knowledge Corridor PhD Scholarship Program is an HEC initiative for Pakistani students to pursue PhDs in US universities. The official page provides program details, eligibility criteria (GRE/HAT scores), and objectives, but currently, no active cycle or specific deadline is listed. The page mentions 'Scholarships are Open' but provides no specific dates or application portal link.",
       "sources": [
         "https://www.hec.gov.pk/english/scholarshipsgrants/US-Pakcorridor/Pages/default.aspx"
       ],
       "sourceHashes": {
         "https://www.hec.gov.pk/english/scholarshipsgrants/US-Pakcorridor/Pages/default.aspx": "41e0917c1f4801074b98e48856586df4978008e0318bb36c2552f3e06cbd2bfc"
       },
-      "lastResearchedAt": "2026-12-01T17:27:35.781Z",
-      "turns": 2,
-      "fetches": 1,
+      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
+      "turns": 4,
+      "fetches": 2,
       "searches": 0,
-      "inputTokens": 3587,
-      "outputTokens": 1175,
+      "inputTokens": 8357,
+      "outputTokens": 2496,
       "lastError": null,
       "updatedAt": "2026-12-02T21:13:36.405Z"
     },

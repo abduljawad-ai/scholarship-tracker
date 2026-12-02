@@ -1,8 +1,8 @@
 {
   "programId": "hec-us-pakistan-knowledge-corridor",
   "seedId": "hec-us-pakistan-knowledge-corridor",
-  "researchedAt": "2026-12-01T17:27:35.781Z",
-  "notes": "The HEC US-Pakistan Knowledge Corridor PhD Scholarship Program page has been read. It confirms the program exists for PhD studies in US universities. The page mentions 'Scholarships are Open' but does not provide a specific deadline or application portal link on the main page. I have sufficient information to conclude the research based on the provided content.",
+  "researchedAt": "2026-12-02T21:13:36.405Z",
+  "notes": "The US-Pakistan Knowledge Corridor PhD Scholarship Program is an HEC initiative for Pakistani students to pursue PhDs in US universities. The official page provides program details, eligibility criteria (GRE/HAT scores), and objectives, but currently, no active cycle or specific deadline is listed. The page mentions 'Scholarships are Open' but provides no specific dates or application portal link.",
   "sources": [
     {
       "url": "https://www.hec.gov.pk/english/scholarshipsgrants/US-Pakcorridor/Pages/default.aspx",
@@ -12,38 +12,42 @@
     }
   ],
   "support": [],
-  "sectionSources": {
-    "cycles": [
-      "https://www.hec.gov.pk/english/scholarshipsgrants/US-Pakcorridor/Pages/default.aspx"
-    ]
-  },
   "verifier": {
     "ok": false,
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'master' as the applicant stage for a PhD scholarship, but the page does not specify the required prior degree level, and 'master' is not explicitly stated as the only entry requirement."
+        "problem": "The draft lists 'master' as the applicant stage for a PhD scholarship, but the page does not specify the required prior degree level."
       },
       {
-        "field": "eligibility.other",
-        "problem": "The draft states 'top 100 QS World Ranked US University', but the program distinguishes between Category I (Top 50) and Category II (Top 51-100)."
+        "field": "funding.type",
+        "problem": "The page confirms this is a scholarship program, so 'unknown' is incorrect."
+      },
+      {
+        "field": "funding.tuitionCovered",
+        "problem": "The draft sets this to false, but the page describes a scholarship program which typically covers tuition."
+      },
+      {
+        "field": "cycles[0].status",
+        "problem": "The page states 'Scholarships are Open', but the draft does not provide a specific deadline or open date."
       }
     ],
     "fixes": {
       "applicantStages": [],
-      "eligibility.other": [
-        "Must secure admission in top 100 QS World Ranked US University",
-        "Valid GRE General Score (Minimum 300) or HAT Score (Minimum 60%)"
-      ]
+      "funding.type": "scholarship",
+      "funding.tuitionCovered": true,
+      "cycles[0].status": "open"
     },
     "passedFields": [
       "fundedLevels",
-      "fields",
       "eligibility.englishTest",
       "eligibility.nationalities",
-      "funding.type",
+      "eligibility.other",
+      "details",
       "cycles[0].label",
-      "eligibility.other"
+      "funding.type",
+      "funding.tuitionCovered",
+      "cycles[0].status"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:8",
@@ -53,7 +57,7 @@
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 3587,
-    "outputTokens": 1175
+    "inputTokens": 4770,
+    "outputTokens": 1321
   }
 }
