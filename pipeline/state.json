@@ -301,12 +301,12 @@
         "2026-11-29": 1,
         "2026-12-01": 333,
         "2026-12-02": 401,
-        "2026-12-03": 499
+        "2026-12-03": 502
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
-        "2026-12-03": 1256849
+        "2026-12-03": 1266883
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -356,12 +356,12 @@
             "2026-11-29": 1,
             "2026-12-01": 92,
             "2026-12-02": 122,
-            "2026-12-03": 167
+            "2026-12-03": 168
           },
           "tokensByDay": {
             "2026-12-01": 151993,
             "2026-12-02": 85472,
-            "2026-12-03": 408706
+            "2026-12-03": 413324
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -372,12 +372,12 @@
           "callsByDay": {
             "2026-12-01": 113,
             "2026-12-02": 119,
-            "2026-12-03": 178
+            "2026-12-03": 180
           },
           "tokensByDay": {
             "2026-12-01": 183827,
             "2026-12-02": 71697,
-            "2026-12-03": 462825
+            "2026-12-03": 468241
           },
           "cooldownUntil": null,
           "lastError": null,
@@ -18248,35 +18248,36 @@
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
-        "applicantStages",
         "fields",
         "eligibility.nationalities",
         "eligibility.other",
         "funding.type",
         "funding.currency",
         "funding.otherBenefits",
+        "details",
+        "cycles[0].apply.url",
         "cycles[0].label",
-        "funding.monthlyStipend",
+        "applicantStages",
         "cycles[0].dates.deadline",
         "cycles[0].dates.resultsDate",
         "cycles[0].dates.studyStart"
       ],
-      "attempts": 5,
-      "notes": "The Government of Ireland Postgraduate Scholarship Programme is open to international students, including those from Pakistan. It provides a stipend, fee contribution, and research expenses. The 2025 call is closed, with the next cycle expected to follow a similar annual timeline.",
+      "attempts": 6,
+      "notes": "The Government of Ireland Postgraduate Scholarship Programme is a national initiative for Master's and PhD research. It is open to international students, including those from Pakistan. The program is highly competitive and provides a stipend, fee contribution, and research expenses. The 2025 call is closed.",
       "sources": [
         "https://research.ie/funding/goipg/"
       ],
       "sourceHashes": {
         "https://research.ie/funding/goipg/": "50945282565442fb2d0dd20d9bfacc34920563008b3a77e5fde4f5930f60cf53"
       },
-      "lastResearchedAt": "2026-12-01T10:45:11.635Z",
-      "turns": 7,
-      "fetches": 4,
+      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
+      "turns": 9,
+      "fetches": 5,
       "searches": 0,
-      "inputTokens": 14568,
-      "outputTokens": 5445,
+      "inputTokens": 19878,
+      "outputTokens": 7610,
       "lastError": null,
-      "updatedAt": "2026-12-01T10:45:11.635Z"
+      "updatedAt": "2026-12-02T21:13:36.405Z"
     },
     "world-bank-government-of-japan": {
       "seedId": "world-bank-jjwbgsp-scholarship",
