@@ -301,12 +301,12 @@
         "2026-11-29": 1,
         "2026-12-01": 333,
         "2026-12-02": 401,
-        "2026-12-03": 416
+        "2026-12-03": 418
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
-        "2026-12-03": 1002759
+        "2026-12-03": 1010163
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -356,12 +356,12 @@
             "2026-11-29": 1,
             "2026-12-01": 92,
             "2026-12-02": 122,
-            "2026-12-03": 139
+            "2026-12-03": 140
           },
           "tokensByDay": {
             "2026-12-01": 151993,
             "2026-12-02": 85472,
-            "2026-12-03": 323311
+            "2026-12-03": 325954
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -389,12 +389,12 @@
           "callsByDay": {
             "2026-12-01": 128,
             "2026-12-02": 160,
-            "2026-12-03": 129
+            "2026-12-03": 130
           },
           "tokensByDay": {
             "2026-12-01": 215195,
             "2026-12-02": 182600,
-            "2026-12-03": 313616
+            "2026-12-03": 318377
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -16762,7 +16762,7 @@
     "united-states-educational-foundation-in-pakistan-usefp-us-de": {
       "seedId": "usefp-flta-program",
       "programId": "united-states-educational-foundation-in-pakistan-usefp-us-de",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fields",
@@ -16775,7 +16775,7 @@
         "cycles[0].label",
         "applicantStages"
       ],
-      "attempts": 2,
+      "attempts": 3,
       "notes": "The Fulbright Foreign Language Teaching Assistant (FLTA) program is a non-degree, 9-10 month program for early-career English teachers in Pakistan. It is fully funded by the U.S. Department of State and administered by USEFP. The program covers tuition, airfare, textbooks, a living stipend, and health insurance. The current cycle is closed with a deadline of May 13, 2026.",
       "sources": [
         "https://www.usefp.org/scholarships/flta.cfm"
@@ -16790,7 +16790,7 @@
       "inputTokens": 4284,
       "outputTokens": 1492,
       "lastError": null,
-      "updatedAt": "2026-12-01T10:45:11.635Z"
+      "updatedAt": "2026-12-02T21:13:36.405Z"
     },
     "institute-of-business-administration-iba-karachi": {
       "seedId": "iba-karachi-financial-assistance",
@@ -18828,7 +18828,7 @@
     "usefp-fulbright-scholar-program": {
       "seedId": "usefp-fulbright-scholar-program",
       "programId": "usefp-fulbright-scholar-program",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fields",
@@ -18837,23 +18837,24 @@
         "eligibility.other",
         "funding.type",
         "funding.otherBenefits",
-        "cycles[0].dates.deadline",
-        "cycles[0].label"
+        "details",
+        "cycles[0].label",
+        "cycles[0].dates.deadline"
       ],
       "attempts": 2,
-      "notes": "The Fulbright Scholar Program is a fully funded opportunity for Pakistani faculty, researchers, and professionals to conduct research or lectureships in the U.S. The program is managed by USEFP. The official page provides eligibility, benefits, and application requirements. The deadline for the current cycle is October 28, 2026.",
+      "notes": "The Fulbright Scholar Program is a fully funded U.S. government program for Pakistani faculty and researchers to conduct post-doctoral research or lectureships in the U.S. It is currently closed, with the next cycle deadline listed as October 28, 2026.",
       "sources": [
         "https://www.usefp.org/scholarships/fulbright-scholar.cfm"
       ],
       "sourceHashes": {
         "https://www.usefp.org/scholarships/fulbright-scholar.cfm": "dff09471f99d62560de1431214d19cbc4bae9b9ae17bbe581343595ffcf43e15"
       },
-      "lastResearchedAt": "2026-12-01T17:27:35.781Z",
-      "turns": 2,
-      "fetches": 1,
+      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
+      "turns": 4,
+      "fetches": 2,
       "searches": 0,
-      "inputTokens": 4457,
-      "outputTokens": 1516,
+      "inputTokens": 10083,
+      "outputTokens": 3324,
       "lastError": null,
       "updatedAt": "2026-12-02T21:13:36.405Z"
     },
