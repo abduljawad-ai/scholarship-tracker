@@ -1,8 +1,8 @@
 {
   "programId": "national-university-of-computer-and-emerging-sciences-fast-n",
   "seedId": "fast-nuces-financial-aid-study-loans",
-  "researchedAt": "2026-12-01T09:36:19.559Z",
-  "notes": "FAST-NUCES offers various internal and external scholarships. Internal includes merit-based tuition waivers for top position holders and interest-free study loans. External includes government-funded programs (Sindh, ICT, Balochistan, PEEF, Honhaar, HEC) and alumni/community-based aid. No specific deadlines are listed on the official page.",
+  "researchedAt": "2026-12-02T21:13:36.405Z",
+  "notes": "FAST-NUCES offers various internal and external financial assistance programs. Internal options include merit-based scholarships for top position holders and interest-free study loans for indigent students. External options include government-funded programs (Sindh, Balochistan, Punjab, HEC) and alumni/community-based funds. No specific application deadlines are listed on the official page as these are managed internally.",
   "sources": [
     {
       "url": "https://nu.edu.pk/Admissions/Scholarship",
@@ -12,64 +12,42 @@
     }
   ],
   "support": [],
-  "sectionSources": {
-    "cycles": [
-      "https://nu.edu.pk/Admissions/Scholarship"
-    ]
-  },
   "verifier": {
     "ok": false,
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists bachelor, master, and phd as applicant stages, but the source only explicitly details merit scholarships for undergraduate students."
+        "problem": "The draft lists bachelor, master, and phd as applicant stages, but the source only explicitly mentions merit scholarships for bachelor students and does not confirm eligibility for master or PhD applicants."
       },
       {
-        "field": "fields",
-        "problem": "The source does not explicitly list these fields; it only mentions departments like EE and Civil Engineering."
-      },
-      {
-        "field": "funding.otherBenefits",
-        "problem": "The source does not mention monthly stipends or book allowances for HEC scholarships; it only details internal merit scholarships."
-      },
-      {
-        "field": "guide.steps",
-        "problem": "The source does not provide instructions on how to apply for study loans or external scholarships."
-      },
-      {
-        "field": "guide.documents",
-        "problem": "The source does not mention a loan application form."
+        "field": "details",
+        "problem": "The details block regarding 'Study Loan' mentions repayment terms (three months after graduation, four years completion) which are not present in the provided source excerpt."
       }
     ],
     "fixes": {
       "applicantStages": [
         "intermediate"
-      ],
-      "fields": null,
-      "funding.otherBenefits": [
-        "Full tuition fee waiver (for merit scholarship recipients)"
-      ],
-      "guide.steps": null,
-      "guide.documents": null
+      ]
     },
     "passedFields": [
       "fundedLevels",
+      "fields",
       "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
+      "funding.otherBenefits",
       "cycles[0].label",
-      "applicantStages",
-      "funding.otherBenefits"
+      "applicantStages"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key"
   },
   "usage": {
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 4496,
-    "outputTokens": 836
+    "inputTokens": 5747,
+    "outputTokens": 1727
   }
 }

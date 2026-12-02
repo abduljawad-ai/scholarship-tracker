@@ -301,12 +301,12 @@
         "2026-11-29": 1,
         "2026-12-01": 333,
         "2026-12-02": 401,
-        "2026-12-03": 407
+        "2026-12-03": 410
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
-        "2026-12-03": 972386
+        "2026-12-03": 982030
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -356,12 +356,12 @@
             "2026-11-29": 1,
             "2026-12-01": 92,
             "2026-12-02": 122,
-            "2026-12-03": 136
+            "2026-12-03": 137
           },
           "tokensByDay": {
             "2026-12-01": 151993,
             "2026-12-02": 85472,
-            "2026-12-03": 315732
+            "2026-12-03": 318156
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -372,12 +372,12 @@
           "callsByDay": {
             "2026-12-01": 113,
             "2026-12-02": 119,
-            "2026-12-03": 145
+            "2026-12-03": 146
           },
           "tokensByDay": {
             "2026-12-01": 183827,
             "2026-12-02": 71697,
-            "2026-12-03": 355304
+            "2026-12-03": 357915
           },
           "cooldownUntil": null,
           "lastError": null,
@@ -389,12 +389,12 @@
           "callsByDay": {
             "2026-12-01": 128,
             "2026-12-02": 160,
-            "2026-12-03": 126
+            "2026-12-03": 127
           },
           "tokensByDay": {
             "2026-12-01": 215195,
             "2026-12-02": 182600,
-            "2026-12-03": 301350
+            "2026-12-03": 305959
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -17250,31 +17250,32 @@
     "national-university-of-computer-and-emerging-sciences-fast-n": {
       "seedId": "fast-nuces-financial-aid-study-loans",
       "programId": "national-university-of-computer-and-emerging-sciences-fast-n",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
+        "fields",
         "eligibility.nationalities",
         "eligibility.other",
         "funding.type",
+        "funding.otherBenefits",
         "cycles[0].label",
-        "applicantStages",
-        "funding.otherBenefits"
+        "applicantStages"
       ],
       "attempts": 4,
-      "notes": "FAST-NUCES offers various internal and external scholarships. Internal includes merit-based tuition waivers for top position holders and interest-free study loans. External includes government-funded programs (Sindh, ICT, Balochistan, PEEF, Honhaar, HEC) and alumni/community-based aid. No specific deadlines are listed on the official page.",
+      "notes": "FAST-NUCES offers various internal and external financial assistance programs. Internal options include merit-based scholarships for top position holders and interest-free study loans for indigent students. External options include government-funded programs (Sindh, Balochistan, Punjab, HEC) and alumni/community-based funds. No specific application deadlines are listed on the official page as these are managed internally.",
       "sources": [
         "https://nu.edu.pk/Admissions/Scholarship"
       ],
       "sourceHashes": {
         "https://nu.edu.pk/Admissions/Scholarship": "88133cbd16c07b041d144eba4fc908cf2975f819b3415ddc9cc00b25d1bce332"
       },
-      "lastResearchedAt": "2026-12-01T09:36:19.559Z",
-      "turns": 6,
-      "fetches": 3,
+      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
+      "turns": 8,
+      "fetches": 4,
       "searches": 0,
-      "inputTokens": 12827,
-      "outputTokens": 3442,
+      "inputTokens": 18574,
+      "outputTokens": 5169,
       "lastError": null,
       "updatedAt": "2026-12-02T21:13:36.405Z"
     },
@@ -18757,7 +18758,7 @@
     "usefp-global-ugrad-pakistan": {
       "seedId": "usefp-global-ugrad-pakistan",
       "programId": "usefp-global-ugrad-pakistan",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -18772,7 +18773,7 @@
         "cycles[0].label",
         "cycles[0].dates.deadline"
       ],
-      "attempts": 1,
+      "attempts": 2,
       "notes": "The Global UGRAD program is a fully-funded exchange program for Pakistani undergraduate students administered by USEFP. It is currently closed. The program covers tuition, airfare, living stipends, and health insurance. Applicants must be in their 2nd year of a Bachelor's degree (14th year of education) and aged 18-24.",
       "sources": [
         "https://www.usefp.org/scholarships/global-ugrad.cfm"
@@ -18787,7 +18788,7 @@
       "inputTokens": 4638,
       "outputTokens": 1515,
       "lastError": null,
-      "updatedAt": "2026-12-01T17:27:35.781Z"
+      "updatedAt": "2026-12-02T21:13:36.405Z"
     },
     "usefp-hubert-humphrey-fellowship": {
       "seedId": "usefp-hubert-humphrey-fellowship",
