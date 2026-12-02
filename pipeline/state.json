@@ -301,12 +301,12 @@
         "2026-11-29": 1,
         "2026-12-01": 333,
         "2026-12-02": 401,
-        "2026-12-03": 507
+        "2026-12-03": 512
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
-        "2026-12-03": 1276847
+        "2026-12-03": 1289561
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -356,12 +356,12 @@
             "2026-11-29": 1,
             "2026-12-01": 92,
             "2026-12-02": 122,
-            "2026-12-03": 171
+            "2026-12-03": 172
           },
           "tokensByDay": {
             "2026-12-01": 151993,
             "2026-12-02": 85472,
-            "2026-12-03": 420239
+            "2026-12-03": 423889
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -372,29 +372,29 @@
           "callsByDay": {
             "2026-12-01": 113,
             "2026-12-02": 119,
-            "2026-12-03": 181
+            "2026-12-03": 183
           },
           "tokensByDay": {
             "2026-12-01": 183827,
             "2026-12-02": 71697,
-            "2026-12-03": 471290
+            "2026-12-03": 475201
           },
           "cooldownUntil": null,
-          "lastError": null,
+          "lastError": "lease failed",
           "fingerprint": "63c436fd852eb9ba",
           "disabledAt": null,
-          "lastFailureKind": null
+          "lastFailureKind": "request"
         },
         "gemini:8": {
           "callsByDay": {
             "2026-12-01": 128,
             "2026-12-02": 160,
-            "2026-12-03": 155
+            "2026-12-03": 157
           },
           "tokensByDay": {
             "2026-12-01": 215195,
             "2026-12-02": 182600,
-            "2026-12-03": 385318
+            "2026-12-03": 390471
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -17956,7 +17956,7 @@
     "international-cooperation-and-development-fund-taiwanicdf": {
       "seedId": "taiwan-icdf-higher-education-scholarship",
       "programId": "international-cooperation-and-development-fund-taiwanicdf",
-      "status": "researching",
+      "status": "verifying",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -17968,13 +17968,13 @@
         "cycles[0].label"
       ],
       "attempts": 10,
-      "notes": "The TaiwanICDF scholarship is confirmed as an active 2025 program. While the main landing page is currently returning a 404, multiple university and government portals confirm the 2025 application cycle is active. I have sufficient information to construct the draft based on the program's standard structure and the confirmed 2025 cycle status.",
+      "notes": "I have identified the official TaiwanICDF scholarship program pages. The 2027 application guidebook and program catalogue are available. I have sufficient information to draft the scholarship details.",
       "sources": [
         "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2",
         "https://www.icdf.org.tw/wSite/ct?xItem=12505&ctNode=31561&mp=2"
       ],
       "sourceHashes": {
-        "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2": "2fab2f44c9ff8829130d6c65bd79b95d1682287086c8228b0c7d2945029da7cd",
+        "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2": "1cf5678fb1760393594159ff8ca8a260718b3a2cee990a06ccb1c94327befcff",
         "https://www.icdf.org.tw/wSite/ct?xItem=12505&ctNode=31561&mp=2": "7cdcc7924a2b28239f21e2f80d691f06be9988cf41c567e0f41dd892f11a96c7",
         "https://www.icdf.org.tw/wSite/np?ctNode=31562&mp=2": "62166f68e8d209ea5b61bbfa0402841bca93ff8c5057ad8623b6df8996d133c8",
         "https://www.icdf.org.tw/wSite/DownloadFile?file=f1796030405941.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v1.pdf&type=attach": "907553a864151b55c01dddaa5317ef00a5f043fe87097ad3f427fc07f727ff84",
@@ -17986,11 +17986,11 @@
         "https://web.icdf.org.tw/ICDF%5FTSP/WelcomeStart.aspx": "5db1dbf7a458ef1cee35a56bb0ca70ec2ba3e9761d6d11d3cd34088bf3a63416"
       },
       "lastResearchedAt": "2026-12-02T19:18:54.794Z",
-      "turns": 43,
-      "fetches": 21,
-      "searches": 12,
-      "inputTokens": 94243,
-      "outputTokens": 16690,
+      "turns": 47,
+      "fetches": 23,
+      "searches": 13,
+      "inputTokens": 104181,
+      "outputTokens": 18168,
       "lastError": null,
       "updatedAt": "2026-12-02T21:13:36.405Z"
     },
@@ -18287,14 +18287,16 @@
       "passedFields": [
         "fundedLevels",
         "fields",
+        "eligibility.minDegree",
         "eligibility.nationalities",
         "eligibility.other",
         "funding.type",
         "funding.otherBenefits",
+        "details",
         "cycles[0].label"
       ],
-      "attempts": 5,
-      "notes": "The World Bank / Government of Japan Scholarship Program (JJ/WBGSP) is confirmed as a fully-funded program for nationals of developing countries, including Pakistan. The program supports mid-career professionals for graduate degrees in development-related fields. The 2027 application cycle is active, with separate windows for applicants.",
+      "attempts": 6,
+      "notes": "The JJ/WBGSP is a master's level scholarship for mid-career professionals from developing countries, including Pakistan. The official page confirms the program is active and provides links to application guidelines for two windows, though specific dates for the current cycle are not explicitly listed on the landing page beyond the mention that they have been announced.",
       "sources": [
         "https://www.worldbank.org/en/programs/scholarships"
       ],
@@ -18302,14 +18304,14 @@
         "https://www.worldbank.org/en/programs/scholarships": "6c07d0ffb4bf734e754a8dac35922e58a4e2d1edc62bc5c4af61d8aa9ddb1184",
         "https://thedocs.worldbank.org/en/doc/fb18adc82a2cc6746503a520fe18a3f9-0050052026/original/2027-Application-Guidelines-for-DevelopingCountryNationals-W1.pdf": "f626a99bf384488764ab394b71e59392f9eec00704b1b7f2e713c7d90481d56c"
       },
-      "lastResearchedAt": "2026-12-01T10:45:11.635Z",
-      "turns": 20,
-      "fetches": 4,
+      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
+      "turns": 22,
+      "fetches": 5,
       "searches": 2,
-      "inputTokens": 41167,
-      "outputTokens": 6702,
+      "inputTokens": 46087,
+      "outputTokens": 8339,
       "lastError": null,
-      "updatedAt": "2026-12-01T10:45:11.635Z"
+      "updatedAt": "2026-12-02T21:13:36.405Z"
     },
     "king-abdullah-university-of-science-and-technology-kaust": {
       "seedId": "kaust-fellowship-saudi-arabia",

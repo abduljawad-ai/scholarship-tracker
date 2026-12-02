@@ -1,8 +1,8 @@
 {
   "programId": "world-bank-government-of-japan",
   "seedId": "world-bank-jjwbgsp-scholarship",
-  "researchedAt": "2026-12-01T10:45:11.635Z",
-  "notes": "The World Bank / Government of Japan Scholarship Program (JJ/WBGSP) is confirmed as a fully-funded program for nationals of developing countries, including Pakistan. The program supports mid-career professionals for graduate degrees in development-related fields. The 2027 application cycle is active, with separate windows for applicants.",
+  "researchedAt": "2026-12-02T21:13:36.405Z",
+  "notes": "The JJ/WBGSP is a master's level scholarship for mid-career professionals from developing countries, including Pakistan. The official page confirms the program is active and provides links to application guidelines for two windows, though specific dates for the current cycle are not explicitly listed on the landing page beyond the mention that they have been announced.",
   "sources": [
     {
       "url": "https://www.worldbank.org/en/programs/scholarships",
@@ -11,46 +11,45 @@
       "class": "official-provider"
     }
   ],
-  "support": [],
-  "sectionSources": {
-    "cycles": [
-      "https://www.worldbank.org/en/programs/scholarships"
-    ]
-  },
+  "support": [
+    {
+      "field": "eligibility.nationalities",
+      "value": "PK",
+      "sourceUrl": "https://www.worldbank.org/en/programs/scholarships",
+      "quote": "JJ/WBGSP has enabled more than 7,000 mid-career professionals from 160 developing countries and Japan to complete graduate degrees in development-related fields."
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].status",
-        "problem": "The page states that dates for the 2027 application windows have been announced, but does not explicitly state the status is 'open' for the general public or provide specific dates."
-      },
-      {
         "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' as the applicant stage, but the program is for mid-career professionals who typically already hold a degree and professional experience."
+        "problem": "The draft lists 'bachelor' as the applicant stage, but the program requires applicants to be mid-career professionals who already hold a bachelor's degree, making 'bachelor' an incorrect stage for a graduate scholarship."
       }
     ],
     "fixes": {
-      "cycles[0].status": null,
       "applicantStages": []
     },
     "passedFields": [
       "fundedLevels",
       "fields",
+      "eligibility.minDegree",
       "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
       "funding.otherBenefits",
+      "details",
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key"
   },
   "usage": {
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 3790,
-    "outputTokens": 1339
+    "inputTokens": 4920,
+    "outputTokens": 1637
   }
 }
