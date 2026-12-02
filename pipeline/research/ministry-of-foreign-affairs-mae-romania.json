@@ -1,8 +1,8 @@
 {
   "programId": "ministry-of-foreign-affairs-mae-romania",
   "seedId": "romanian-government-scholarships",
-  "researchedAt": "2026-12-01T17:27:35.781Z",
-  "notes": "The Ministry of Foreign Affairs (MAE) scholarship for 2026-2027 is open to non-EU citizens, including Pakistanis. It covers Bachelor, Master, and PhD levels. Medicine, Dental Medicine, and Pharmacy are excluded. The deadline is 31 March 2026. The application is online via the dedicated portal.",
+  "researchedAt": "2026-12-02T04:16:44.314Z",
+  "notes": "The Ministry of Foreign Affairs (MAE) Scholarships for 2026-2027 are open to non-EU citizens, including Pakistanis. The program covers Bachelor's, Master's, and PhD levels. Applications are submitted online via the official portal. Deadline is 31 March 2026. Medicine, Dental Medicine, and Pharmacy are excluded.",
   "sources": [
     {
       "url": "https://scholarships.studyinromania.gov.ro/",
@@ -29,6 +29,12 @@
       "value": "2026-07-15",
       "sourceUrl": "https://studyinromania.gov.ro/mfa_2026-2027",
       "quote": "Announcing the selection results: around 15 July 2026"
+    },
+    {
+      "field": "cycles[0].apply.url",
+      "value": "https://scholarships.studyinromania.gov.ro/",
+      "sourceUrl": "https://studyinromania.gov.ro/mfa_2026-2027",
+      "quote": "The application process takes place exclusively online, via the dedicated Scholarships platform!"
     }
   ],
   "sectionSources": {
@@ -41,14 +47,19 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, which are the same as the funded levels. According to the instructions, applicant stages should be one level below the funded level (e.g., intermediate for bachelor, bachelor for master)."
+        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the source indicates these are the levels being funded. For a scholarship to pursue a higher degree, the applicant stage should be the level already held (e.g., 'intermediate' for bachelor applicants, 'bachelor' for master applicants)."
+      },
+      {
+        "field": "eligibility.minMarks",
+        "problem": "The source specifies a minimum academic requirement of at least 7 (or 'Good' score), but the draft lists this as null."
       }
     ],
     "fixes": {
       "applicantStages": [
         "intermediate",
         "bachelor"
-      ]
+      ],
+      "eligibility.minMarks": "7"
     },
     "passedFields": [
       "fundedLevels",
@@ -59,18 +70,20 @@
       "funding.otherBenefits",
       "cycles[0].dates.deadline",
       "cycles[0].dates.resultsDate",
+      "cycles[0].apply.url",
       "cycles[0].label",
-      "applicantStages"
+      "applicantStages",
+      "eligibility.minMarks"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key"
   },
   "usage": {
-    "turns": 8,
-    "fetches": 5,
-    "searches": 1,
-    "inputTokens": 15725,
-    "outputTokens": 3172
+    "turns": 5,
+    "fetches": 2,
+    "searches": 2,
+    "inputTokens": 11390,
+    "outputTokens": 2585
   }
 }
