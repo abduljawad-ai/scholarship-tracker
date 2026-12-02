@@ -1,8 +1,8 @@
 {
   "programId": "university-of-toronto",
   "seedId": "utoronto-lester-b-pearson-scholarship",
-  "researchedAt": "2026-12-01T10:45:11.635Z",
-  "notes": "The Lester B. Pearson International Student Scholarship is a fully funded undergraduate award for international students at the University of Toronto. It covers tuition, books, incidental fees, and residence for four years. The process requires school nomination, an admission application, and a separate scholarship application. Deadlines for the 2027 intake are confirmed: school nomination (Oct 9, 2026), admission (Oct 16, 2026), and scholarship application (Nov 6, 2026).",
+  "researchedAt": "2026-12-02T21:13:36.405Z",
+  "notes": "The Lester B. Pearson International Student Scholarship is a prestigious, fully-funded undergraduate award at the University of Toronto for international students, including those from Pakistan. It covers tuition, books, incidental fees, and full residence support for four years. The application process requires a school nomination, an application for admission to U of T, and a separate scholarship application. Deadlines for the 2027 intake are October 9, 2026 (nomination), October 16, 2026 (admission), and November 6, 2026 (scholarship).",
   "sources": [
     {
       "url": "https://future.utoronto.ca/pearson-scholarships",
@@ -19,57 +19,62 @@
       "quote": "The deadline to complete the Pearson International Scholarship application and submit all required documentation is November 6, 2026."
     },
     {
-      "field": "cycles[0].dates.opens",
-      "value": "2026-07-06",
-      "sourceUrl": "https://future.utoronto.ca/pearson-scholarships",
-      "quote": "Schools that have previously participated will receive access to the nomination form beginning July 6, 2026."
-    },
-    {
       "field": "cycles[0].dates.studyStart",
       "value": "2027-09-01",
       "sourceUrl": "https://future.utoronto.ca/pearson-scholarships",
       "quote": "beginning your studies at the University of Toronto in September 2027."
+    },
+    {
+      "field": "guide.timeline",
+      "value": "October 9, 2026: School nomination deadline",
+      "sourceUrl": "https://future.utoronto.ca/pearson-scholarships",
+      "quote": "School nomination deadline: October 9, 2026"
+    },
+    {
+      "field": "guide.timeline",
+      "value": "October 16, 2026: U of T admission application deadline",
+      "sourceUrl": "https://future.utoronto.ca/pearson-scholarships",
+      "quote": "Student OUAC admission application deadline: October 16, 2026"
     }
   ],
-  "sectionSources": {
-    "cycles": [
-      "https://future.utoronto.ca/pearson-scholarships"
-    ]
-  },
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "eligibility.other",
-        "problem": "The draft states 'graduated no earlier than June 2026', but the source says 'graduated no earlier than June 2026' is correct, however, the draft also includes 'Must be in final year of senior secondary school or graduated no earlier than June 2026' which is accurate, but the draft's eligibility.minDegree 'Senior secondary school' is correct."
-      },
-      {
-        "field": "applicantStages",
-        "problem": "The draft lists 'intermediate' as the applicant stage for a bachelor's degree, which is correct, but the draft does not explicitly state the applicant must be in their final year of secondary school as a requirement in the applicantStages field."
+        "field": "guide.timeline",
+        "problem": "The draft includes a 'July 6, 2026: Nomination form access begins' entry which is not supported by the provided page excerpt."
       }
     ],
-    "fixes": {},
+    "fixes": {
+      "guide.timeline": [
+        "October 9, 2026: School nomination deadline",
+        "October 16, 2026: U of T admission application deadline",
+        "November 6, 2026: Scholarship application deadline"
+      ]
+    },
     "passedFields": [
       "fundedLevels",
+      "applicantStages",
       "fields",
-      "eligibility.minDegree",
       "eligibility.nationalities",
+      "eligibility.other",
       "funding.type",
       "funding.otherBenefits",
-      "cycles[0].dates.opens",
+      "details",
       "cycles[0].dates.deadline",
       "cycles[0].dates.studyStart",
-      "cycles[0].label"
+      "cycles[0].label",
+      "guide.timeline"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key"
   },
   "usage": {
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 4591,
-    "outputTokens": 2043
+    "inputTokens": 5668,
+    "outputTokens": 2227
   }
 }

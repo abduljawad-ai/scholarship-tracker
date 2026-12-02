@@ -301,12 +301,12 @@
         "2026-11-29": 1,
         "2026-12-01": 333,
         "2026-12-02": 401,
-        "2026-12-03": 568
+        "2026-12-03": 572
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
-        "2026-12-03": 1449599
+        "2026-12-03": 1460251
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -356,12 +356,12 @@
             "2026-11-29": 1,
             "2026-12-01": 92,
             "2026-12-02": 122,
-            "2026-12-03": 195
+            "2026-12-03": 196
           },
           "tokensByDay": {
             "2026-12-01": 151993,
             "2026-12-02": 85472,
-            "2026-12-03": 485228
+            "2026-12-03": 490287
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -372,7 +372,7 @@
           "callsByDay": {
             "2026-12-01": 113,
             "2026-12-02": 119,
-            "2026-12-03": 199
+            "2026-12-03": 200
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -383,18 +383,18 @@
           "lastError": "lease failed",
           "fingerprint": "63c436fd852eb9ba",
           "disabledAt": null,
-          "lastFailureKind": "request"
+          "lastFailureKind": "network"
         },
         "gemini:8": {
           "callsByDay": {
             "2026-12-01": 128,
             "2026-12-02": 160,
-            "2026-12-03": 174
+            "2026-12-03": 176
           },
           "tokensByDay": {
             "2026-12-01": 215195,
             "2026-12-02": 182600,
-            "2026-12-03": 441614
+            "2026-12-03": 447207
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -18421,32 +18421,34 @@
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
+        "applicantStages",
         "fields",
-        "eligibility.minDegree",
         "eligibility.nationalities",
+        "eligibility.other",
         "funding.type",
         "funding.otherBenefits",
-        "cycles[0].dates.opens",
+        "details",
         "cycles[0].dates.deadline",
         "cycles[0].dates.studyStart",
-        "cycles[0].label"
+        "cycles[0].label",
+        "guide.timeline"
       ],
-      "attempts": 5,
-      "notes": "The Lester B. Pearson International Student Scholarship is a fully funded undergraduate award for international students at the University of Toronto. It covers tuition, books, incidental fees, and residence for four years. The process requires school nomination, an admission application, and a separate scholarship application. Deadlines for the 2027 intake are confirmed: school nomination (Oct 9, 2026), admission (Oct 16, 2026), and scholarship application (Nov 6, 2026).",
+      "attempts": 6,
+      "notes": "The Lester B. Pearson International Student Scholarship is a prestigious, fully-funded undergraduate award at the University of Toronto for international students, including those from Pakistan. It covers tuition, books, incidental fees, and full residence support for four years. The application process requires a school nomination, an application for admission to U of T, and a separate scholarship application. Deadlines for the 2027 intake are October 9, 2026 (nomination), October 16, 2026 (admission), and November 6, 2026 (scholarship).",
       "sources": [
         "https://future.utoronto.ca/pearson-scholarships"
       ],
       "sourceHashes": {
         "https://future.utoronto.ca/pearson-scholarships": "dda64deeedf8e22002a5b2dab41a7613efa0a418e6908a31abef586612146c1f"
       },
-      "lastResearchedAt": "2026-12-01T10:45:11.635Z",
-      "turns": 4,
-      "fetches": 2,
+      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
+      "turns": 6,
+      "fetches": 3,
       "searches": 0,
-      "inputTokens": 8542,
-      "outputTokens": 3850,
+      "inputTokens": 14210,
+      "outputTokens": 6077,
       "lastError": null,
-      "updatedAt": "2026-12-01T10:45:11.635Z"
+      "updatedAt": "2026-12-02T21:13:36.405Z"
     },
     "hec-chinese-government-scholarship-bilateral": {
       "seedId": "hec-chinese-government-scholarship-bilateral",
