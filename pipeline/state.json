@@ -298,12 +298,12 @@
         "2026-11-29": 1,
         "2026-12-01": 333,
         "2026-12-02": 401,
-        "2026-12-03": 310
+        "2026-12-03": 313
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
-        "2026-12-03": 701681
+        "2026-12-03": 709001
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -353,12 +353,12 @@
             "2026-11-29": 1,
             "2026-12-01": 92,
             "2026-12-02": 122,
-            "2026-12-03": 101
+            "2026-12-03": 103
           },
           "tokensByDay": {
             "2026-12-01": 151993,
             "2026-12-02": 85472,
-            "2026-12-03": 214610
+            "2026-12-03": 218904
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -369,12 +369,12 @@
           "callsByDay": {
             "2026-12-01": 113,
             "2026-12-02": 119,
-            "2026-12-03": 113
+            "2026-12-03": 114
           },
           "tokensByDay": {
             "2026-12-01": 183827,
             "2026-12-02": 71697,
-            "2026-12-03": 267139
+            "2026-12-03": 270165
           },
           "cooldownUntil": null,
           "lastError": null,
@@ -18635,7 +18635,7 @@
     "hec-gwadar-undergraduate-scholarships": {
       "seedId": "hec-gwadar-undergraduate-scholarships",
       "programId": "hec-gwadar-undergraduate-scholarships",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -18643,31 +18643,31 @@
         "fields",
         "eligibility.nationalities",
         "eligibility.other",
+        "details",
         "cycles[0].label",
-        "funding.type",
-        "funding.tuitionCovered"
+        "cycles[0].apply.url"
       ],
       "attempts": 2,
-      "notes": "The HEC page for the 'Award of scholarships to students from Gwadar' was fetched. The program is specifically for students from Gwadar pursuing undergraduate studies. The page does not provide a current deadline or active cycle information, as it references past sessions (Fall-2022, Spring-2023, Fall-2023).",
+      "notes": "I have read the official HEC page for the Gwadar scholarship. It covers undergraduate studies for students from Gwadar. The program is currently closed for new applications, and no specific deadline is provided on the page.",
       "sources": [
         "https://www.hec.gov.pk/english/scholarshipsgrants/GUSP/Pages/default.aspx"
       ],
       "sourceHashes": {
         "https://www.hec.gov.pk/english/scholarshipsgrants/GUSP/Pages/default.aspx": "d7e3ee67ef9454d1ec7d6c6d4a067045421067beb342605c7d9c16b34707ec41"
       },
-      "lastResearchedAt": "2026-12-01T17:27:35.781Z",
-      "turns": 2,
-      "fetches": 1,
+      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
+      "turns": 4,
+      "fetches": 2,
       "searches": 0,
-      "inputTokens": 3163,
-      "outputTokens": 1355,
+      "inputTokens": 7513,
+      "outputTokens": 2655,
       "lastError": null,
       "updatedAt": "2026-12-02T21:13:36.405Z"
     },
     "hec-allama-iqbal-afghan-scholarships": {
       "seedId": "hec-allama-iqbal-afghan-scholarships",
       "programId": "hec-allama-iqbal-afghan-scholarships",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -18679,7 +18679,7 @@
         "cycles[0].label",
         "applicantStages"
       ],
-      "attempts": 2,
+      "attempts": 3,
       "notes": "The Allama Muhammad Iqbal Scholarship is for Afghan students, not Pakistani students. The HEC page confirms it is for Afghan youth to study in Pakistan. Since the user requested a scholarship for Pakistani students, this scholarship is not applicable. I have sufficient information to conclude this research.",
       "sources": [
         "https://www.hec.gov.pk/english/scholarshipsgrants/amisp/Pages/default.aspx"
@@ -18694,7 +18694,7 @@
       "inputTokens": 6487,
       "outputTokens": 2014,
       "lastError": null,
-      "updatedAt": "2026-12-02T04:16:44.314Z"
+      "updatedAt": "2026-12-02T21:13:36.405Z"
     },
     "lums-national-outreach-programme": {
       "seedId": "lums-national-outreach-programme",
