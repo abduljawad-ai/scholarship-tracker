@@ -1,8 +1,8 @@
 {
   "programId": "ghulam-ishaq-khan-institute-of-engineering-sciences-and-tech",
   "seedId": "giki-undergraduate-scholarships",
-  "researchedAt": "2026-12-01T09:36:19.559Z",
-  "notes": "GIKI offers a wide range of undergraduate scholarships and financial aid, including merit-based, need-based, and regional/provincial scholarships. Most scholarships are applied for after admission, though some (like GIK Merit Scholarship and PEEF) are applied for at the time of admission. No specific upcoming deadlines are listed for the 2025-26 cycle.",
+  "researchedAt": "2026-12-02T21:13:36.405Z",
+  "notes": "I have reviewed the GIKI Undergraduate Scholarships and Financial Assistance page. It lists 16 different scholarship programs, including merit-based, need-based, and government-sponsored options. Most applications occur after admission, though some (like GIKI Merit Scholarship) are awarded at the time of admission. No specific calendar deadlines are provided, as they are subject to annual confirmation.",
   "sources": [
     {
       "url": "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/",
@@ -11,60 +11,50 @@
       "class": "edu"
     }
   ],
-  "support": [],
-  "sectionSources": {
-    "cycles": [
-      "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/"
-    ]
-  },
+  "support": [
+    {
+      "field": "cycles[0].apply.url",
+      "value": "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/",
+      "sourceUrl": "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/",
+      "quote": "Students desirous of getting financial assistance may submit financial assistance form available at the Institute website along with the admission form"
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "eligibility.other",
-        "problem": "The provided excerpt does not contain information about merit-based criteria, need-based criteria, or provincial domicile requirements."
+        "field": "details",
+        "problem": "The details section contains specific claims about scholarship types (CMEEF, CM-Honhaar, etc.) and statistics (40-50 students) that are not present in the provided page excerpt."
       },
       {
-        "field": "funding.otherBenefits",
-        "problem": "The provided excerpt cuts off at 'Following full or pa' and does not confirm the specific benefits listed."
-      },
-      {
-        "field": "guide.steps",
-        "problem": "The provided excerpt does not contain the application steps listed."
-      },
-      {
-        "field": "guide.documents",
-        "problem": "The provided excerpt does not mention the required documents."
-      },
-      {
-        "field": "guide.tips",
-        "problem": "The provided excerpt does not contain the tips listed."
+        "field": "cycles[0].apply.fee",
+        "problem": "The application fee is not mentioned in the provided page excerpt."
       }
     ],
     "fixes": {
-      "eligibility.other": null,
-      "funding.otherBenefits": null,
-      "guide.steps": null,
-      "guide.documents": null,
-      "guide.tips": null
+      "cycles[0].apply.fee": null
     },
     "passedFields": [
       "fundedLevels",
       "applicantStages",
       "fields",
+      "eligibility.minDegree",
       "eligibility.nationalities",
+      "eligibility.other",
       "funding.type",
+      "funding.otherBenefits",
+      "cycles[0].apply.url",
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key"
   },
   "usage": {
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 5051,
-    "outputTokens": 1349
+    "inputTokens": 6214,
+    "outputTokens": 1867
   }
 }

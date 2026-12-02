@@ -301,12 +301,12 @@
         "2026-11-29": 1,
         "2026-12-01": 333,
         "2026-12-02": 401,
-        "2026-12-03": 404
+        "2026-12-03": 407
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
-        "2026-12-03": 961443
+        "2026-12-03": 972386
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -356,12 +356,12 @@
             "2026-11-29": 1,
             "2026-12-01": 92,
             "2026-12-02": 122,
-            "2026-12-03": 134
+            "2026-12-03": 136
           },
           "tokensByDay": {
             "2026-12-01": 151993,
             "2026-12-02": 85472,
-            "2026-12-03": 307654
+            "2026-12-03": 315732
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -372,12 +372,12 @@
           "callsByDay": {
             "2026-12-01": 113,
             "2026-12-02": 119,
-            "2026-12-03": 144
+            "2026-12-03": 145
           },
           "tokensByDay": {
             "2026-12-01": 183827,
             "2026-12-02": 71697,
-            "2026-12-03": 352439
+            "2026-12-03": 355304
           },
           "cooldownUntil": null,
           "lastError": null,
@@ -17216,37 +17216,41 @@
     "ghulam-ishaq-khan-institute-of-engineering-sciences-and-tech": {
       "seedId": "giki-undergraduate-scholarships",
       "programId": "ghulam-ishaq-khan-institute-of-engineering-sciences-and-tech",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
         "applicantStages",
         "fields",
+        "eligibility.minDegree",
         "eligibility.nationalities",
+        "eligibility.other",
         "funding.type",
+        "funding.otherBenefits",
+        "cycles[0].apply.url",
         "cycles[0].label"
       ],
       "attempts": 4,
-      "notes": "GIKI offers a wide range of undergraduate scholarships and financial aid, including merit-based, need-based, and regional/provincial scholarships. Most scholarships are applied for after admission, though some (like GIK Merit Scholarship and PEEF) are applied for at the time of admission. No specific upcoming deadlines are listed for the 2025-26 cycle.",
+      "notes": "I have reviewed the GIKI Undergraduate Scholarships and Financial Assistance page. It lists 16 different scholarship programs, including merit-based, need-based, and government-sponsored options. Most applications occur after admission, though some (like GIKI Merit Scholarship) are awarded at the time of admission. No specific calendar deadlines are provided, as they are subject to annual confirmation.",
       "sources": [
         "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/"
       ],
       "sourceHashes": {
         "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/": "bb4347c238818134ad7d2ea96ba1f1e0f47539a3b01d4be99c37fd915cdccc03"
       },
-      "lastResearchedAt": "2026-12-01T09:36:19.559Z",
-      "turns": 6,
-      "fetches": 3,
+      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
+      "turns": 8,
+      "fetches": 4,
       "searches": 0,
-      "inputTokens": 14911,
-      "outputTokens": 3423,
+      "inputTokens": 21125,
+      "outputTokens": 5290,
       "lastError": null,
       "updatedAt": "2026-12-02T21:13:36.405Z"
     },
     "national-university-of-computer-and-emerging-sciences-fast-n": {
       "seedId": "fast-nuces-financial-aid-study-loans",
       "programId": "national-university-of-computer-and-emerging-sciences-fast-n",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -17257,7 +17261,7 @@
         "applicantStages",
         "funding.otherBenefits"
       ],
-      "attempts": 3,
+      "attempts": 4,
       "notes": "FAST-NUCES offers various internal and external scholarships. Internal includes merit-based tuition waivers for top position holders and interest-free study loans. External includes government-funded programs (Sindh, ICT, Balochistan, PEEF, Honhaar, HEC) and alumni/community-based aid. No specific deadlines are listed on the official page.",
       "sources": [
         "https://nu.edu.pk/Admissions/Scholarship"
@@ -17272,7 +17276,7 @@
       "inputTokens": 12827,
       "outputTokens": 3442,
       "lastError": null,
-      "updatedAt": "2026-12-01T09:36:19.559Z"
+      "updatedAt": "2026-12-02T21:13:36.405Z"
     },
     "australian-government-department-of-foreign-affairs-and-trad": {
       "seedId": "australia-awards-pakistan-intake",
