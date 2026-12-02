@@ -1,140 +1,102 @@
 ---
-// Renders the flexible, AI-found body: typed blocks in order, like a short
-// article. Each block comes from the official page; these body facts are
-// reported, not verified like the deadline and apply link above.
-import { renderableBlocks } from '../lib/details'
-import type { DetailBlock } from '../lib/schema'
+// Renders the flexible, AI-found body: any block shape in order, like a short
+// article. These body facts are reported, not verified like the deadline and
+// apply link above; the page-level source list is the proof.
+import { normalizeDetailBlocks } from '../lib/details'
 
 interface Props {
-  blocks: DetailBlock[] | undefined
+  blocks: unknown
+  /** Unique per cycle panel so multi-cycle pages do not duplicate IDs. */
+  sectionId?: string
 }
 
-const { blocks } = Astro.props
-const visible = renderableBlocks(blocks)
-// The source link is the first block that names one; the caption points there.
-const sourceUrl = visible.find(
-  (b): b is DetailBlock & { sourceUrl: string } =>
-    'sourceUrl' in b && typeof b.sourceUrl === 'string',
-)?.sourceUrl
-
-/**
- * A content block may carry the sentence it was copied from. The field is
- * optional so older stored data keeps rendering; when it is present we show it
- * as a one-click source, never as more body copy.
- */
-function quoteOf(block: DetailBlock): string | null {
-  const value = (block as { quote?: unknown }).quote
-  return typeof value === 'string' && value.trim().length > 0 ? value.trim() : null
-}
+const { blocks, sectionId = 'details-title' } = Astro.props
+const views = normalizeDetailBlocks(blocks)
 ---
 
-{visible.length > 0 && (
-  <section class="details-body" aria-labelledby="details-title">
+{views.length > 0 && (
+  <section
+    class="details-body detail-more"
+    aria-labelledby={sectionId}
+    data-detail-section="details"
+  >
     <div class="details-body__head">
       <p class="details-body__kicker">Found on the official page</p>
-      <h2 class="details-body__title" id="details-title">More from the official page</h2>
+      <h2 class="details-body__title" id={sectionId}>More from the official page</h2>
       <p class="details-body__caption">
         These facts are copied from the provider's page. They are not checked the way the
         deadline is. Always confirm before you apply.
-        {sourceUrl && (
-          <a href={sourceUrl} rel="noopener noreferrer">Open the official page</a>
-        )}
       </p>
     </div>
 
     <div class="details-body__blocks">
-      {visible.map((block) => {
-        const quote = quoteOf(block)
-        return (
-          <>
-            {block.type === 'heading' && <h3 class="details-body__heading">{block.heading}</h3>}
+      {views.map((view) => (
+        <>
+          {view.type === 'heading' && (
+            <h3 class="details-body__heading">{view.heading}</h3>
+          )}
 
-            {block.type === 'paragraph' && (
-              <div class="details-body__block">
-                {block.heading && <h4 class="details-body__subhead">{block.heading}</h4>}
-                <p>{block.text}</p>
-                {quote && (
-                  <details class="details-body__quote">
-                    <summary>Quote from the page</summary>
-                    <blockquote>{quote}</blockquote>
-                  </details>
-                )}
-              </div>
-            )}
+          {view.type === 'paragraph' && (
+            <div class="details-body__block">
+              {view.heading && <h3 class="details-body__subhead">{view.heading}</h3>}
+              <p>{view.text}</p>
+            </div>
+          )}
 
-            {block.type === 'bullets' && (
-              <div class="details-body__block">
-                {block.heading && <h4 class="details-body__subhead">{block.heading}</h4>}
-                {block.ordered ? (
-                  <ol class="details-body__list details-body__list--ordered">
-                    {block.items.map((item) => <li>{item}</li>)}
-                  </ol>
-                ) : (
-                  <ul class="details-body__list">
-                    {block.items.map((item) => <li>{item}</li>)}
-                  </ul>
-                )}
-                {quote && (
-                  <details class="details-body__quote">
-                    <summary>Quote from the page</summary>
-                    <blockquote>{quote}</blockquote>
-                  </details>
-                )}
-              </div>
-            )}
+          {view.type === 'bullets' && (
+            <div class="details-body__block">
+              {view.heading && <h3 class="details-body__subhead">{view.heading}</h3>}
+              {view.ordered ? (
+                <ol class="details-body__list details-body__list--ordered">
+                  {view.items.map((item) => <li>{item}</li>)}
+                </ol>
+              ) : (
+                <ul class="details-body__list">
+                  {view.items.map((item) => <li>{item}</li>)}
+                </ul>
+              )}
+            </div>
+          )}
 
-            {block.type === 'key-values' && (
-              <div class="details-body__block">
-                {block.heading && <h4 class="details-body__subhead">{block.heading}</h4>}
-                <dl class="details-body__kv">
-                  {block.rows.map(([key, value]) => (
-                    <div class="details-body__kv-row">
-                      <dt>{key}</dt>
-                      <dd>{value}</dd>
-                    </div>
-                  ))}
-                </dl>
-                {quote && (
-                  <details class="details-body__quote">
-                    <summary>Quote from the page</summary>
-                    <blockquote>{quote}</blockquote>
-                  </details>
-                )}
-              </div>
-            )}
+          {view.type === 'key-values' && (
+            <div class="details-body__block">
+              {view.heading && <h3 class="details-body__subhead">{view.heading}</h3>}
+              <dl class="details-body__kv">
+                {view.rows.map(([key, value]) => (
+                  <div class="details-body__kv-row">
+                    <dt>{key}</dt>
+                    <dd>{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          )}
 
-            {block.type === 'table' && (
-              <div class="details-body__block">
-                {block.heading && <h4 class="details-body__subhead">{block.heading}</h4>}
-                <div
-                  class="details-body__table-scroll"
-                  tabindex="0"
-                  role="region"
-                  aria-label={block.heading ? `${block.heading} table` : 'Table from the official page'}
-                >
-                  <table class="details-body__table">
-                    <thead>
-                      <tr>{block.columns.map((c) => <th scope="col">{c}</th>)}</tr>
-                    </thead>
-                    <tbody>
-                      {block.rows.map((row) => (
-                        <tr>{row.map((cell) => <td>{cell}</td>)}</tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-                <p class="details-body__hint">Scroll sideways to see every column.</p>
-                {quote && (
-                  <details class="details-body__quote">
-                    <summary>Quote from the page</summary>
-                    <blockquote>{quote}</blockquote>
-                  </details>
-                )}
+          {view.type === 'table' && (
+            <div class="details-body__block">
+              {view.heading && <h3 class="details-body__subhead">{view.heading}</h3>}
+              <div
+                class="details-body__table-scroll"
+                tabindex="0"
+                role="region"
+                aria-label={view.heading ? `${view.heading} table` : 'Table from the official page'}
+              >
+                <table class="details-body__table">
+                  <thead>
+                    <tr>{view.columns.map((column) => <th scope="col">{column}</th>)}</tr>
+                  </thead>
+                  <tbody>
+                    {view.rows.map((row) => (
+                      <tr>{row.map((cell) => <td>{cell}</td>)}</tr>
+                    ))}
+                  </tbody>
+                </table>
               </div>
-            )}
-          </>
-        )
-      })}
+              <p class="details-body__hint">Wide tables scroll sideways.</p>
+            </div>
+          )}
+        </>
+      ))}
     </div>
   </section>
 )}

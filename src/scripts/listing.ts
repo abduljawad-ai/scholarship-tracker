@@ -34,6 +34,69 @@ function initCycleTabs(): void {
     panel.hidden = panel !== defaultPanel
   }
 
+  /** Keep the answer-first summary in step with the cycle on screen. */
+  function setSummaryValue(
+    element: Element | null,
+    value: string | undefined,
+    iso: string | undefined,
+  ): void {
+    if (!element || !value) return
+    element.replaceChildren()
+    if (iso) {
+      const time = document.createElement('time')
+      time.dateTime = iso
+      time.textContent = value
+      element.append(time)
+    } else {
+      element.textContent = value
+    }
+  }
+
+  function syncSummary(tab: HTMLButtonElement): void {
+    setSummaryValue(
+      document.querySelector('[data-summary-deadline]'),
+      tab.dataset.cycleDeadline,
+      tab.dataset.cycleDeadlineIso,
+    )
+
+    const deadlineNote = document.querySelector('[data-summary-deadline-note]')
+    if (deadlineNote && tab.dataset.cycleDeadlineNote) {
+      deadlineNote.textContent = tab.dataset.cycleDeadlineNote
+    }
+
+    document
+      .querySelector('[data-summary-deadline-answer]')
+      ?.classList.toggle(
+        'detail-answer--muted',
+        tab.dataset.cycleDeadlineMuted === 'true',
+      )
+
+    const apply = document.querySelector('[data-summary-apply]')
+    if (apply && tab.dataset.cycleApply) apply.textContent = tab.dataset.cycleApply
+
+    const applyNote = document.querySelector('[data-summary-apply-note]')
+    if (applyNote && tab.dataset.cycleApplyNote) {
+      applyNote.textContent = tab.dataset.cycleApplyNote
+    }
+
+    const statusText = document.querySelector('[data-summary-status-text]')
+    if (statusText && tab.dataset.cycleStatus) statusText.textContent = tab.dataset.cycleStatus
+
+    const status = document.querySelector('[data-summary-status]')
+    const tone = tab.dataset.cycleStatusTone
+    if (status && tone) {
+      status.classList.toggle('status-badge--closed', tone === 'closed')
+      status.classList.toggle('status-badge--verified', tone !== 'closed')
+
+      const openIcon = status.querySelector<HTMLElement>('[data-summary-status-icon="open"]')
+      const closedIcon = status.querySelector<HTMLElement>('[data-summary-status-icon="closed"]')
+      if (openIcon && closedIcon) {
+        openIcon.hidden = tone === 'closed'
+        closedIcon.hidden = tone !== 'closed'
+      }
+    }
+  }
+
   function select(tab: HTMLButtonElement, moveFocus = false): void {
     const cycleId = tab.dataset.cycleId
     for (const candidate of tabs) {
@@ -44,6 +107,7 @@ function initCycleTabs(): void {
     for (const panel of panels) {
       panel.hidden = panel.dataset.cycleId !== cycleId
     }
+    syncSummary(tab)
     if (moveFocus) tab.focus()
   }
 

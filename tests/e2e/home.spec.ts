@@ -40,12 +40,12 @@ test('a card states the program funding type when it is known', async ({ page })
 test('a missing deadline is rendered as "Not listed", never a date', async ({ page }) => {
   await page.goto('/listing/daad-epos/')
 
-  // The cycle is upcoming but no deadline is confirmed, so the answer and the
-  // header pill must both say "Not listed" and no deadline date may appear.
-  const answer = page.locator('.listing-answer', { hasText: 'Deadline' })
-  await expect(answer.locator('.listing-answer__value')).toHaveText('Not listed')
+  // The cycle is upcoming but no deadline is confirmed, so the answer must say
+  // "Not listed" and no deadline date may appear.
+  const answer = page.locator('.detail-answer', { hasText: 'Deadline' })
+  await expect(answer.locator('.detail-answer__value')).toHaveText('Not listed')
   await expect(answer.locator('time')).toHaveCount(0)
-  await expect(page.locator('.deadline-pill--unconfirmed')).toHaveText(/Not listed/)
+  await expect(page.locator('.detail-summary__badges .status-badge')).toContainText(/Upcoming/i)
 })
 
 test('the sort pill is available before and after choosing a study level', async ({ page }) => {

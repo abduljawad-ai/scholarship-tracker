@@ -6,12 +6,14 @@ interface Props {
   id: string
   title: string
   icon?: IconName
+  /** Stable key for jump links and the reading rail. */
+  sectionKey?: string
 }
 
-const { id, title, icon } = Astro.props
+const { id, title, icon, sectionKey } = Astro.props
 ---
 
-<section class="section-card" aria-labelledby={id}>
+<section class="section-card" aria-labelledby={id} data-detail-section={sectionKey}>
   <div class="section-card__head">
     {icon && (
       <span class="section-card__icon" aria-hidden="true">
