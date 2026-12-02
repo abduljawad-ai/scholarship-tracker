@@ -298,12 +298,12 @@
         "2026-11-29": 1,
         "2026-12-01": 333,
         "2026-12-02": 401,
-        "2026-12-03": 301
+        "2026-12-03": 304
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
-        "2026-12-03": 674964
+        "2026-12-03": 683539
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -353,12 +353,12 @@
             "2026-11-29": 1,
             "2026-12-01": 92,
             "2026-12-02": 122,
-            "2026-12-03": 100
+            "2026-12-03": 101
           },
           "tokensByDay": {
             "2026-12-01": 151993,
             "2026-12-02": 85472,
-            "2026-12-03": 211906
+            "2026-12-03": 214610
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -369,12 +369,12 @@
           "callsByDay": {
             "2026-12-01": 113,
             "2026-12-02": 119,
-            "2026-12-03": 109
+            "2026-12-03": 110
           },
           "tokensByDay": {
             "2026-12-01": 183827,
             "2026-12-02": 71697,
-            "2026-12-03": 254153
+            "2026-12-03": 257839
           },
           "cooldownUntil": null,
           "lastError": null,
@@ -386,12 +386,12 @@
           "callsByDay": {
             "2026-12-01": 128,
             "2026-12-02": 160,
-            "2026-12-03": 92
+            "2026-12-03": 93
           },
           "tokensByDay": {
             "2026-12-01": 215195,
             "2026-12-02": 182600,
-            "2026-12-03": 208905
+            "2026-12-03": 211090
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -18564,39 +18564,41 @@
     "hec-post-doctoral-fellowship-programme": {
       "seedId": "hec-post-doctoral-fellowship-programme",
       "programId": "hec-post-doctoral-fellowship-programme",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
+        "fundedLevels",
         "fields",
         "eligibility.minDegree",
         "eligibility.experienceYears",
         "eligibility.nationalities",
         "eligibility.other",
-        "funding.type",
+        "details",
+        "cycles[0].apply.url",
         "cycles[0].label",
         "applicantStages"
       ],
       "attempts": 2,
-      "notes": "The HEC Postdoctoral Fellowship Program Phase-III is a national-level program for faculty and researchers. The official page provides eligibility and documentation requirements but currently lists no active call or specific deadline. The application portal is pdfp.hec.gov.pk.",
+      "notes": "The Post Doctoral Fellowship Program Phase-III is an HEC initiative for Pakistani scholars. The official page provides eligibility criteria, required documents, and the application portal URL (pdfp.hec.gov.pk), but does not list a currently active cycle or deadline.",
       "sources": [
         "https://www.hec.gov.pk/english/scholarshipsgrants/postdoc/Pages/default.aspx"
       ],
       "sourceHashes": {
         "https://www.hec.gov.pk/english/scholarshipsgrants/postdoc/Pages/default.aspx": "e50a29da50bc0518890adcc4c40bbb0abf251bed99871cc7c06d2a80e7cf2df3"
       },
-      "lastResearchedAt": "2026-12-01T17:27:35.781Z",
-      "turns": 2,
-      "fetches": 1,
+      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
+      "turns": 4,
+      "fetches": 2,
       "searches": 0,
-      "inputTokens": 3525,
-      "outputTokens": 1402,
+      "inputTokens": 8234,
+      "outputTokens": 2966,
       "lastError": null,
       "updatedAt": "2026-12-02T21:13:36.405Z"
     },
     "hec-interim-placement-fresh-phds": {
       "seedId": "hec-interim-placement-fresh-phds",
       "programId": "hec-interim-placement-fresh-phds",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fields",
@@ -18611,7 +18613,7 @@
         "cycles[0].label",
         "cycles[0].status"
       ],
-      "attempts": 1,
+      "attempts": 2,
       "notes": "The HEC IPFP is a post-doctoral placement program for fresh PhD graduates in Pakistan, providing a 12-month fellowship with a monthly stipend of PKR 150,000. It is not a traditional student scholarship but a professional development and placement initiative. The program includes the National Faculty Development Program (NFDP) and placement at Higher Education Institutions.",
       "sources": [
         "https://www.hec.gov.pk/english/scholarshipsgrants/IPFP/Pages/default.aspx"
@@ -18626,7 +18628,7 @@
       "inputTokens": 3797,
       "outputTokens": 1482,
       "lastError": null,
-      "updatedAt": "2026-12-01T17:27:35.781Z"
+      "updatedAt": "2026-12-02T21:13:36.405Z"
     },
     "hec-gwadar-undergraduate-scholarships": {
       "seedId": "hec-gwadar-undergraduate-scholarships",
