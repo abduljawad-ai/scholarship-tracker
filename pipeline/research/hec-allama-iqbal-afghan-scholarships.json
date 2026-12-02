@@ -1,28 +1,36 @@
 {
   "programId": "hec-allama-iqbal-afghan-scholarships",
   "seedId": "hec-allama-iqbal-afghan-scholarships",
-  "researchedAt": "2026-12-02T04:16:44.314Z",
-  "notes": "The Allama Muhammad Iqbal Scholarship is for Afghan students, not Pakistani students. The HEC page confirms it is for Afghan youth to study in Pakistan. Since the user requested a scholarship for Pakistani students, this scholarship is not applicable. I have sufficient information to conclude this research.",
+  "researchedAt": "2026-12-02T21:13:36.405Z",
+  "notes": "The Allama Muhammad Iqbal Scholarships for Afghan Students (Phase-III) is a government-funded program by Pakistan aimed at supporting 4,500 Afghan students across undergraduate, MS/M.Phil, and PhD levels in fields such as Medicine, Engineering, Agriculture, and Management. The scholarship covers tuition, living allowances, book allowances, and hostel dues, with specific age and academic requirements for each level of study.",
   "sources": [
     {
       "url": "https://www.hec.gov.pk/english/scholarshipsgrants/amisp/Pages/default.aspx",
       "title": null,
       "parentUrl": null,
       "class": "gov"
+    },
+    {
+      "url": "https://www.hec.gov.pk/english/scholarshipsgrants/amisp/Pages/Eligibility-Criteria.aspx",
+      "title": null,
+      "parentUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/amisp/Pages/default.aspx",
+      "class": "gov"
     }
   ],
-  "support": [],
-  "sectionSources": {
-    "cycles": [
-      "https://www.hec.gov.pk/english/scholarshipsgrants/amisp/Pages/default.aspx"
-    ]
-  },
+  "support": [
+    {
+      "field": "funding.otherBenefits",
+      "value": "Living Allowance, Book Allowance, and Hostel Dues & University Tuition fee.",
+      "sourceUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/amisp/Pages/default.aspx",
+      "quote": "4500 Afghan Scholarship Covers Living Allowance, Book Allowance, and Hostel Dues & University Tuition fee."
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the scholarship is for students to pursue these degrees, not for those who already hold them. The applicant stages should reflect the prerequisite levels (e.g., intermediate for bachelor, bachelor for master)."
+        "problem": "The applicantStages field incorrectly lists 'bachelor' and 'master' as stages for applicants, whereas the scholarship is for students to pursue these degrees, meaning they should be at the 'intermediate' and 'bachelor' stages respectively."
       }
     ],
     "fixes": {
@@ -38,18 +46,19 @@
       "eligibility.other",
       "funding.type",
       "funding.otherBenefits",
+      "details",
       "cycles[0].label",
       "applicantStages"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key"
   },
   "usage": {
-    "turns": 2,
-    "fetches": 1,
+    "turns": 12,
+    "fetches": 10,
     "searches": 0,
-    "inputTokens": 3224,
-    "outputTokens": 1310
+    "inputTokens": 28756,
+    "outputTokens": 4411
   }
 }
