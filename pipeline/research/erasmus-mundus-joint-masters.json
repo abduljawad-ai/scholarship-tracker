@@ -1,8 +1,8 @@
 {
   "programId": "erasmus-mundus-joint-masters",
   "seedId": "erasmus",
-  "researchedAt": "2026-12-01T09:36:19.559Z",
-  "notes": "The Erasmus Mundus Joint Masters is open to students worldwide, including Pakistan. Applicants must hold or be in the final year of a bachelor's degree. Applications are submitted directly to the specific master's programme websites, typically between October and January. No single application portal exists.",
+  "researchedAt": "2026-12-02T21:13:36.405Z",
+  "notes": "The Erasmus Mundus Joint Masters (EMJM) is a fully funded program for international students, including those from Pakistan. It is managed by individual consortia rather than a central portal. Applicants must hold or be in the final year of a bachelor's degree. The application window is typically October to January for the following academic year.",
   "sources": [
     {
       "url": "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters",
@@ -23,19 +23,26 @@
       "value": "fully-funded",
       "sourceUrl": "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters",
       "quote": "Full scholarships are available for the best students."
+    },
+    {
+      "field": "funding.tuitionCovered",
+      "value": true,
+      "sourceUrl": "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters",
+      "quote": "Scholarships cover your participation costs"
+    },
+    {
+      "field": "guide.timeline",
+      "value": "In most cases, you should submit your application between October and January for courses starting the following academic year.",
+      "sourceUrl": "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters",
+      "quote": "In most cases, you should submit your application between October and January for courses starting the following academic year."
     }
   ],
-  "sectionSources": {
-    "cycles": [
-      "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters"
-    ]
-  },
   "verifier": {
     "ok": false,
     "problems": [
       {
         "field": "sources[0].lastVerified",
-        "problem": "The date 2026-12-01 is in the future and does not match the page's last updated date of 2025-06-26."
+        "problem": "The date 2026-12-03 is in the future and contradicts the page's last updated date of 2025-06-26."
       }
     ],
     "fixes": {
@@ -50,17 +57,19 @@
       "eligibility.other",
       "funding.type",
       "funding.otherBenefits",
+      "guide.timeline",
+      "details",
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key"
   },
   "usage": {
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 4171,
-    "outputTokens": 1111
+    "inputTokens": 5401,
+    "outputTokens": 2020
   }
 }

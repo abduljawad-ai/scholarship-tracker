@@ -298,12 +298,12 @@
         "2026-11-29": 1,
         "2026-12-01": 333,
         "2026-12-02": 401,
-        "2026-12-03": 240
+        "2026-12-03": 245
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
-        "2026-12-03": 499741
+        "2026-12-03": 515867
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -353,12 +353,12 @@
             "2026-11-29": 1,
             "2026-12-01": 92,
             "2026-12-02": 122,
-            "2026-12-03": 82
+            "2026-12-03": 84
           },
           "tokensByDay": {
             "2026-12-01": 151993,
             "2026-12-02": 85472,
-            "2026-12-03": 166665
+            "2026-12-03": 172525
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -369,12 +369,12 @@
           "callsByDay": {
             "2026-12-01": 113,
             "2026-12-02": 119,
-            "2026-12-03": 85
+            "2026-12-03": 86
           },
           "tokensByDay": {
             "2026-12-01": 183827,
             "2026-12-02": 71697,
-            "2026-12-03": 178989
+            "2026-12-03": 183551
           },
           "cooldownUntil": null,
           "lastError": null,
@@ -386,12 +386,12 @@
           "callsByDay": {
             "2026-12-01": 128,
             "2026-12-02": 160,
-            "2026-12-03": 73
+            "2026-12-03": 75
           },
           "tokensByDay": {
             "2026-12-01": 215195,
             "2026-12-02": 182600,
-            "2026-12-03": 154087
+            "2026-12-03": 159791
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -16192,8 +16192,8 @@
     "erasmus-mundus-joint-masters": {
       "seedId": "erasmus",
       "programId": "erasmus-mundus-joint-masters",
-      "status": "researching",
-      "verification": "failed",
+      "status": "published",
+      "verification": "partial",
       "passedFields": [
         "fundedLevels",
         "applicantStages",
@@ -16203,29 +16203,31 @@
         "eligibility.other",
         "funding.type",
         "funding.otherBenefits",
+        "guide.timeline",
+        "details",
         "cycles[0].label"
       ],
       "attempts": 4,
-      "notes": "Erasmus Mundus Joint Masters scholarships are fully funded, open to students worldwide, require a bachelor’s degree (or be in the final year), and applications are usually submitted between October and January. No specific deadline or application portal URL is provided; students apply directly to the consortium institution. The programme is a joint master level scholarship funded by the EU (European Commission).",
+      "notes": "The Erasmus Mundus Joint Masters (EMJM) is a fully funded program for international students, including those from Pakistan. It is managed by individual consortia rather than a central portal. Applicants must hold or be in the final year of a bachelor's degree. The application window is typically October to January for the following academic year.",
       "sources": [
         "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters"
       ],
       "sourceHashes": {
         "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters": "1cc7dbe4a59c751cbf0e8d11772e22329e5948940ad4275412bb56d74d1407c3"
       },
-      "lastResearchedAt": "2026-12-01T09:36:19.559Z",
-      "turns": 7,
-      "fetches": 3,
+      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
+      "turns": 9,
+      "fetches": 4,
       "searches": 1,
-      "inputTokens": 16450,
-      "outputTokens": 4398,
+      "inputTokens": 21851,
+      "outputTokens": 6418,
       "lastError": null,
       "updatedAt": "2026-12-02T21:13:36.405Z"
     },
     "hec-need-based": {
       "seedId": "hec",
       "programId": "hec-need-based",
-      "status": "researching",
+      "status": "verifying",
       "verification": "partial",
       "passedFields": [
         "eligibility.nationalities",
@@ -16233,12 +16235,10 @@
         "funding.otherBenefits",
         "cycles[0].label"
       ],
-      "attempts": 3,
-      "notes": "HEC Need-Based Scholarship is for students already enrolled in participating Pakistani universities. Applications are handled internally by university Financial Aid Offices (ISAC). No centralized deadline exists as it is institution-specific. I have sufficient information to conclude the research.",
+      "attempts": 4,
+      "notes": "The HEC Need-Based Scholarship is a program for financially disadvantaged students enrolled in participating public sector universities in Pakistan. Applications are handled internally by the university's Financial Aid Office (FAO). There is no centralized application portal or deadline.",
       "sources": [
-        "https://www.hec.gov.pk/english/scholarshipsgrants/NBS/Pages/default.aspx",
-        "https://www.hec.gov.pk/english/scholarshipsgrants/NBS/Pages/How-To-Apply.aspx",
-        "https://www.hec.gov.pk/english/scholarshipsgrants/NBS/Pages/Scholarship-Award-Process.aspx"
+        "https://www.hec.gov.pk/english/scholarshipsgrants/NBS/Pages/default.aspx"
       ],
       "sourceHashes": {
         "https://www.hec.gov.pk/english/scholarshipsgrants/NBS/Pages/default.aspx": "5680a63c92f34a89e15f1f5085b2ec69b86d128f2215896c8849c7610a194930",
@@ -16246,13 +16246,13 @@
         "https://www.hec.gov.pk/english/scholarshipsgrants/NBS/Pages/Scholarship-Award-Process.aspx": "33ec5d18b91d33d1e501a1482bb31ffcde87d8ec6d055a0f924267e3cfe14eef"
       },
       "lastResearchedAt": "2026-12-01T09:36:19.559Z",
-      "turns": 9,
-      "fetches": 4,
+      "turns": 11,
+      "fetches": 5,
       "searches": 3,
-      "inputTokens": 15809,
-      "outputTokens": 3565,
+      "inputTokens": 20212,
+      "outputTokens": 5155,
       "lastError": null,
-      "updatedAt": "2026-12-02T20:57:21.492Z"
+      "updatedAt": "2026-12-02T21:13:36.405Z"
     },
     "sindh-endowment-fund": {
       "seedId": "sindh-endowment",
