@@ -1,17 +1,35 @@
 {
   "programId": "tempus-public-foundation-ministry-of-foreign-affairs-and-tra",
   "seedId": "stipendium-hungaricum-programme",
-  "researchedAt": "2026-12-02T21:13:36.405Z",
-  "notes": "The Stipendium Hungaricum Scholarship Programme is a government-funded scholarship for international students, including Pakistan, to study in Hungary. The official page provides a clear application process, required documents, and a timeline. The program covers bachelor, master, and doctoral levels.",
+  "researchedAt": "2026-12-03T10:39:09.018Z",
+  "notes": "The Stipendium Hungaricum Scholarship Programme, managed by the Tempus Public Foundation, offers international students the opportunity to pursue higher education in Hungary. The program covers tuition fees and provides support for accommodation costs, with a focus on attracting students to study at Hungarian universities across various academic fields and levels.",
   "sources": [
     {
       "url": "https://stipendiumhungaricum.hu/apply/",
       "title": null,
       "parentUrl": null,
       "class": "official-provider"
+    },
+    {
+      "url": "https://stipendiumhungaricum.hu/",
+      "title": null,
+      "parentUrl": "https://stipendiumhungaricum.hu/apply/",
+      "class": "official-provider"
     }
   ],
   "support": [
+    {
+      "field": "funding.type",
+      "value": "fully-funded",
+      "sourceUrl": "https://stipendiumhungaricum.hu/",
+      "quote": "As a Stipendium Hungaricum scholarship holder you will be able to focus on your academic advancement, as all your tuition fees will be covered, and your accommodation costs will be supported as well."
+    },
+    {
+      "field": "guide.documents",
+      "value": "Medical certificate",
+      "sourceUrl": "https://stipendiumhungaricum.hu/apply/",
+      "quote": "Medical certificate Click here to download the mandatory medical certificate form."
+    },
     {
       "field": "cycles[0].apply.url",
       "value": "https://stipendiumhungaricum.hu/apply/",
@@ -24,28 +42,14 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the scholarship is for pursuing these degrees, not for students already enrolled in them. The correct applicant stages for these levels are 'intermediate' and 'bachelor' respectively."
-      },
-      {
-        "field": "cycles[0].dates.deadline",
-        "problem": "The deadline is missing from the draft."
-      },
-      {
-        "field": "cycles[0].dates.opens",
-        "problem": "The opening date is missing from the draft."
-      },
-      {
-        "field": "cycles[0].dates.resultsDate",
-        "problem": "The results date is missing from the draft."
+        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, which implies students are already enrolled in these levels. However, the scholarship is for students to pursue these degrees, meaning the applicant stages should reflect the level they are currently completing (e.g., intermediate for bachelor applicants, bachelor for master applicants)."
       }
     ],
     "fixes": {
       "applicantStages": [
         "intermediate",
         "bachelor"
-      ],
-      "cycles[0].dates.deadline": "2026-01-15",
-      "cycles[0].dates.resultsDate": "2026-06-30"
+      ]
     },
     "passedFields": [
       "fundedLevels",
@@ -54,22 +58,22 @@
       "eligibility.other",
       "funding.type",
       "funding.otherBenefits",
+      "guide.documents",
       "details",
       "cycles[0].apply.url",
       "cycles[0].label",
-      "applicantStages",
-      "cycles[0].dates.deadline",
-      "cycles[0].dates.resultsDate"
+      "applicantStages"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
-    "warning": "same-provider-key"
+    "keyLabel": "gemini:2",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
-    "turns": 2,
-    "fetches": 1,
+    "turns": 3,
+    "fetches": 2,
     "searches": 0,
-    "inputTokens": 6195,
-    "outputTokens": 2157
+    "inputTokens": 5417,
+    "outputTokens": 1271
   }
 }
