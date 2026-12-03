@@ -301,12 +301,12 @@
         "2026-11-29": 1,
         "2026-12-01": 333,
         "2026-12-02": 401,
-        "2026-12-03": 669
+        "2026-12-03": 672
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
-        "2026-12-03": 1694454
+        "2026-12-03": 1699392
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -356,12 +356,12 @@
             "2026-11-29": 1,
             "2026-12-01": 92,
             "2026-12-02": 122,
-            "2026-12-03": 227
+            "2026-12-03": 228
           },
           "tokensByDay": {
             "2026-12-01": 151993,
             "2026-12-02": 85472,
-            "2026-12-03": 567071
+            "2026-12-03": 569990
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -389,17 +389,17 @@
           "callsByDay": {
             "2026-12-01": 128,
             "2026-12-02": 160,
-            "2026-12-03": 210
+            "2026-12-03": 212
           },
           "tokensByDay": {
             "2026-12-01": 215195,
             "2026-12-02": 182600,
-            "2026-12-03": 514274
+            "2026-12-03": 516293
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
           "fingerprint": "705c0dfddf89c450",
-          "lastFailureKind": "request"
+          "lastFailureKind": "network"
         }
       }
     }
@@ -17807,18 +17807,14 @@
     "university-of-british-columbia-ubc": {
       "seedId": "ubc-international-scholars-program",
       "programId": "university-of-british-columbia-ubc",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
-        "fundedLevels",
-        "eligibility.nationalities",
-        "eligibility.other",
-        "funding.type",
-        "funding.otherBenefits",
-        "cycles[0].label"
+        "cycles[0].label",
+        "eligibility.nationalities"
       ],
       "attempts": 11,
-      "notes": "The UBC International Scholars Program is a university-funded, need-based award for international students (including Pakistanis) entering their first undergraduate degree at UBC. It covers tuition and living costs. The application process involves nomination by a school official, essays, and financial documentation. The deadline for the 2027 intake is not explicitly stated as a single date on the page, but the application is open.",
+      "notes": "The UBC International Scholars Program is listed under scholarships for international students on the UBC website. No specific details about eligibility criteria, funding amount, application dates, or required documents are provided in the excerpt.",
       "sources": [
         "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/"
       ],
@@ -17826,12 +17822,12 @@
         "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/": "fc7e8df0d3bffdc763edccfcc7c7d88e357afd70cf609fbf4c396012c223f3d3",
         "https://undergraduatescholarships.ubc.ca/prog/2027_international_scholars_program_application/": "968f410b3e708c634d5dfdd18bd5ee2f52899abcee4a9b6aeabd3252f6a17b44"
       },
-      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
-      "turns": 19,
-      "fetches": 11,
+      "lastResearchedAt": "2026-12-03T10:39:09.018Z",
+      "turns": 22,
+      "fetches": 12,
       "searches": 3,
-      "inputTokens": 48053,
-      "outputTokens": 10268,
+      "inputTokens": 54420,
+      "outputTokens": 11910,
       "lastError": null,
       "updatedAt": "2026-12-03T10:39:09.018Z"
     },
