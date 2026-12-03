@@ -121,12 +121,12 @@
         "2026-11-29": 91,
         "2026-12-01": 74,
         "2026-12-02": 344,
-        "2026-12-03": 53
+        "2026-12-03": 54
       },
       "tokensByDay": {
         "2026-12-01": 113911,
         "2026-12-02": 816989,
-        "2026-12-03": 122540
+        "2026-12-03": 123015
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -246,12 +246,12 @@
             "2026-11-29": 8,
             "2026-12-01": 8,
             "2026-12-02": 45,
-            "2026-12-03": 3
+            "2026-12-03": 4
           },
           "tokensByDay": {
             "2026-12-01": 9154,
             "2026-12-02": 105760,
-            "2026-12-03": 6422
+            "2026-12-03": 6897
           },
           "cooldownUntil": "2026-12-01T18:02:01.890Z",
           "lastError": "lease failed",
@@ -301,12 +301,12 @@
         "2026-11-29": 1,
         "2026-12-01": 333,
         "2026-12-02": 401,
-        "2026-12-03": 620
+        "2026-12-03": 623
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
-        "2026-12-03": 1599444
+        "2026-12-03": 1606122
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -356,7 +356,7 @@
             "2026-11-29": 1,
             "2026-12-01": 92,
             "2026-12-02": 122,
-            "2026-12-03": 213
+            "2026-12-03": 214
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -366,18 +366,18 @@
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
           "fingerprint": "0a8b332a259b8aa9",
-          "lastFailureKind": "network"
+          "lastFailureKind": "request"
         },
         "gemini:1": {
           "callsByDay": {
             "2026-12-01": 113,
             "2026-12-02": 119,
-            "2026-12-03": 218
+            "2026-12-03": 219
           },
           "tokensByDay": {
             "2026-12-01": 183827,
             "2026-12-02": 71697,
-            "2026-12-03": 579346
+            "2026-12-03": 582615
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -389,12 +389,12 @@
           "callsByDay": {
             "2026-12-01": 128,
             "2026-12-02": 160,
-            "2026-12-03": 189
+            "2026-12-03": 190
           },
           "tokensByDay": {
             "2026-12-01": 215195,
             "2026-12-02": 182600,
-            "2026-12-03": 477742
+            "2026-12-03": 481151
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -16534,7 +16534,7 @@
     "saarc-higher-education-commission-hec-pakistan": {
       "seedId": "hec-saarc-chair-fellowship-scholarship",
       "programId": "saarc-higher-education-commission-hec-pakistan",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -16549,7 +16549,7 @@
         "cycles[0].dates.deadline",
         "cycles[0].dates.studyStart"
       ],
-      "attempts": 10,
+      "attempts": 11,
       "notes": "The HEC page provides details for the 2026-27 SAARC scholarship at BUP, Bangladesh. It specifies an 80% tuition waiver for Pakistani students, lists eligible faculties, and provides contact/application instructions. The deadline is 31 December 2026.",
       "sources": [
         "https://www.hec.gov.pk/english/HECAnnouncements/Pages/SAARC-Scholarship.aspx"
@@ -16564,7 +16564,7 @@
       "inputTokens": 36112,
       "outputTokens": 14391,
       "lastError": null,
-      "updatedAt": "2026-12-02T21:13:36.405Z"
+      "updatedAt": "2026-12-03T10:39:09.018Z"
     },
     "higher-education-commission-hec-pakistan-campus-france": {
       "seedId": "hec-pak-france-peridot-research-program",
@@ -18630,34 +18630,33 @@
     "hec-post-doctoral-fellowship-programme": {
       "seedId": "hec-post-doctoral-fellowship-programme",
       "programId": "hec-post-doctoral-fellowship-programme",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
         "fields",
-        "eligibility.minDegree",
-        "eligibility.experienceYears",
         "eligibility.nationalities",
         "eligibility.other",
         "details",
-        "cycles[0].apply.url",
         "cycles[0].label",
-        "applicantStages"
+        "guide.documents"
       ],
       "attempts": 3,
-      "notes": "The Post Doctoral Fellowship Program Phase-III is an HEC initiative for Pakistani scholars. The official page provides eligibility criteria, required documents, and the application portal URL (pdfp.hec.gov.pk), but does not list a currently active cycle or deadline.",
+      "notes": "The Post Doctoral Fellowship Program Phase-III is a national-level initiative by the Higher Education Commission (HEC) of Pakistan, offering 1000 fellowships over five years to faculty members and researchers at public and private universities and R&D organizations.",
       "sources": [
-        "https://www.hec.gov.pk/english/scholarshipsgrants/postdoc/Pages/default.aspx"
+        "https://www.hec.gov.pk/english/scholarshipsgrants/postdoc/Pages/default.aspx",
+        "https://www.hec.gov.pk/english/scholarshipsgrants/Pages/default.aspx"
       ],
       "sourceHashes": {
-        "https://www.hec.gov.pk/english/scholarshipsgrants/postdoc/Pages/default.aspx": "e50a29da50bc0518890adcc4c40bbb0abf251bed99871cc7c06d2a80e7cf2df3"
+        "https://www.hec.gov.pk/english/scholarshipsgrants/postdoc/Pages/default.aspx": "e50a29da50bc0518890adcc4c40bbb0abf251bed99871cc7c06d2a80e7cf2df3",
+        "https://www.hec.gov.pk/english/scholarshipsgrants/Pages/default.aspx": "2b3be7bf1719165e199547c892b7c767b6abf94aac07b3fe0c214ee0572f881e"
       },
-      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
-      "turns": 4,
-      "fetches": 2,
+      "lastResearchedAt": "2026-12-03T10:39:09.018Z",
+      "turns": 7,
+      "fetches": 4,
       "searches": 0,
-      "inputTokens": 8234,
-      "outputTokens": 2966,
+      "inputTokens": 13934,
+      "outputTokens": 4579,
       "lastError": null,
       "updatedAt": "2026-12-03T10:39:09.018Z"
     },

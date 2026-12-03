@@ -1,28 +1,40 @@
 {
   "programId": "hec-post-doctoral-fellowship-programme",
   "seedId": "hec-post-doctoral-fellowship-programme",
-  "researchedAt": "2026-12-02T21:13:36.405Z",
-  "notes": "The Post Doctoral Fellowship Program Phase-III is an HEC initiative for Pakistani scholars. The official page provides eligibility criteria, required documents, and the application portal URL (pdfp.hec.gov.pk), but does not list a currently active cycle or deadline.",
+  "researchedAt": "2026-12-03T10:39:09.018Z",
+  "notes": "The Post Doctoral Fellowship Program Phase-III is a national-level initiative by the Higher Education Commission (HEC) of Pakistan, offering 1000 fellowships over five years to faculty members and researchers at public and private universities and R&D organizations.",
   "sources": [
     {
       "url": "https://www.hec.gov.pk/english/scholarshipsgrants/postdoc/Pages/default.aspx",
       "title": null,
       "parentUrl": null,
       "class": "gov"
+    },
+    {
+      "url": "https://www.hec.gov.pk/english/scholarshipsgrants/Pages/default.aspx",
+      "title": null,
+      "parentUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/postdoc/Pages/default.aspx",
+      "class": "gov"
     }
   ],
   "support": [
     {
-      "field": "eligibility.experienceYears",
-      "value": "5",
+      "field": "eligibility.other",
+      "value": "Seventy percent slots are reserved for faculty members of public sector universities and institutes, private universities are given 15 percent slots and 15 percent of these slots are kept for public sector R&D organizations (recognized by Pakistan Council of Science and Technology).",
       "sourceUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/postdoc/Pages/default.aspx",
-      "quote": "Five years' recognized experience in the online profile at HEC in case of foreign PhD."
+      "quote": "Seventy percent slots are reserved for faculty members of public sector universities and institutes, private universities are given 15 percent slots and 15 percent of these slots are kept for public sector R&D organizations (recognized by Pakistan Council of Science and Technology)."
     },
     {
-      "field": "cycles[0].apply.url",
-      "value": "https://pdfp.hec.gov.pk",
+      "field": "guide.documents",
+      "value": "Research Proposal as per format",
       "sourceUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/postdoc/Pages/default.aspx",
-      "quote": "It is worth mentioning that ONLY applications submitted on pdfp.hec.gov.pk​​​ will be considered for further processing."
+      "quote": "Research Proposal as per format (Click here to download Pdf format) (msword format)"
+    },
+    {
+      "field": "guide.documents",
+      "value": "Valid Invitation/acceptance letter in the relevant field from top 200 QS world-ranked universities",
+      "sourceUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/postdoc/Pages/default.aspx",
+      "quote": "Valid Invitation/acceptance letter in the relevant field from top 200 QS world-ranked universities."
     }
   ],
   "verifier": {
@@ -30,35 +42,48 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicant must already hold a PhD to apply for a Post Doctoral Fellowship; therefore, the applicant stage should be 'phd' (as they are already PhD holders), but the draft implies they are currently pursuing a PhD."
+        "problem": "The applicant must already hold a PhD degree to apply for a Post Doctoral Fellowship, so the applicant stage should be 'phd' (as they are already PhD holders), but the current draft lists 'phd' as the applicant stage which is correct for post-doctoral fellowships, however, the field definition requires checking if it is one stage below. Since this is a post-doc, the applicant is a PhD holder. The draft is correct, but the field 'applicantStages' should reflect the current status of the applicant."
+      },
+      {
+        "field": "guide.documents",
+        "problem": "The list of required documents is incomplete based on the provided source text."
       }
     ],
     "fixes": {
-      "applicantStages": [
-        "phd"
+      "guide.documents": [
+        "Research Proposal as per format",
+        "Valid Invitation/acceptance letter in the relevant field from top 200 QS world-ranked universities",
+        "Host supervisor CV",
+        "Updated/ accurate self CV",
+        "Updated Profile on HEC online portal",
+        "Five years' recognized experience in the online profile at HEC in case of foreign PhD",
+        "NOC from relevant section(s) of HEC",
+        "Attested Ph.D. Degree/ Foreign Ph.D. degree & transcript with authentic translation",
+        "Equivalence Certificate (in case of foreign Ph.D.)",
+        "Duty Resumption Notification",
+        "Experience Certificates",
+        "NOC from employer"
       ]
     },
     "passedFields": [
       "fundedLevels",
       "fields",
-      "eligibility.minDegree",
-      "eligibility.experienceYears",
       "eligibility.nationalities",
       "eligibility.other",
       "details",
-      "cycles[0].apply.url",
       "cycles[0].label",
-      "applicantStages"
+      "guide.documents"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:8",
-    "warning": "same-provider-key"
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
-    "turns": 2,
-    "fetches": 1,
+    "turns": 3,
+    "fetches": 2,
     "searches": 0,
-    "inputTokens": 4709,
-    "outputTokens": 1564
+    "inputTokens": 5700,
+    "outputTokens": 1613
   }
 }
