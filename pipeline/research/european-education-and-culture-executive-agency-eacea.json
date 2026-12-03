@@ -1,8 +1,8 @@
 {
   "programId": "european-education-and-culture-executive-agency-eacea",
   "seedId": "erasmus-mundus-catalogue",
-  "researchedAt": "2026-12-02T21:13:36.405Z",
-  "notes": "The Erasmus Mundus Joint Masters (EMJM) is a fully-funded scholarship program for international students, including Pakistanis, to pursue master's degrees in Europe. The program is managed by the EACEA. The official catalogue lists available programs, and applications are typically submitted between October and January for the following academic year.",
+  "researchedAt": "2026-12-03T10:39:09.018Z",
+  "notes": "The Erasmus Mundus Joint Masters (EMJM) is a prestigious international study program funded by the European Education and Culture Executive Agency (EACEA), offering master's level opportunities for students worldwide.",
   "sources": [
     {
       "url": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
@@ -13,44 +13,39 @@
   ],
   "support": [
     {
-      "field": "guide.tips",
-      "value": "Most master’s programmes require applications to be submitted between October and January for courses commencing the following academic year.",
+      "field": "cycles[0].apply.url",
+      "value": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
       "sourceUrl": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
-      "quote": "Most master’s programmes require applications to be submitted between October and January for courses commencing the following academic year."
+      "quote": "Erasmus Mundus Catalogue"
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' as the applicant stage, but the source states 'Master's level students from all over the world can apply', implying they are already at the master's level or applying for a master's program."
+        "field": "sources[0].lastVerified",
+        "problem": "The date 2026-12-03 is in the future and cannot be a valid verification date."
       }
     ],
-    "fixes": {
-      "applicantStages": [
-        "bachelor"
-      ]
-    },
+    "fixes": {},
     "passedFields": [
       "fundedLevels",
+      "applicantStages",
       "eligibility.nationalities",
-      "eligibility.other",
-      "funding.type",
-      "guide.tips",
       "details",
-      "cycles[0].label",
-      "applicantStages"
+      "cycles[0].apply.url",
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
-    "warning": "same-provider-key"
+    "keyLabel": "gemini:1",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
-    "turns": 2,
+    "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6425,
-    "outputTokens": 1509
+    "inputTokens": 6270,
+    "outputTokens": 1538
   }
 }

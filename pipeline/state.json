@@ -301,12 +301,12 @@
         "2026-11-29": 1,
         "2026-12-01": 333,
         "2026-12-02": 401,
-        "2026-12-03": 635
+        "2026-12-03": 639
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
-        "2026-12-03": 1628825
+        "2026-12-03": 1640229
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -356,12 +356,12 @@
             "2026-11-29": 1,
             "2026-12-01": 92,
             "2026-12-02": 122,
-            "2026-12-03": 219
+            "2026-12-03": 220
           },
           "tokensByDay": {
             "2026-12-01": 151993,
             "2026-12-02": 85472,
-            "2026-12-03": 547674
+            "2026-12-03": 551270
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -372,12 +372,12 @@
           "callsByDay": {
             "2026-12-01": 113,
             "2026-12-02": 119,
-            "2026-12-03": 223
+            "2026-12-03": 226
           },
           "tokensByDay": {
             "2026-12-01": 183827,
             "2026-12-02": 71697,
-            "2026-12-03": 591998
+            "2026-12-03": 599806
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -17322,20 +17322,18 @@
     "european-education-and-culture-executive-agency-eacea": {
       "seedId": "erasmus-mundus-catalogue",
       "programId": "european-education-and-culture-executive-agency-eacea",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
+        "applicantStages",
         "eligibility.nationalities",
-        "eligibility.other",
-        "funding.type",
-        "guide.tips",
         "details",
-        "cycles[0].label",
-        "applicantStages"
+        "cycles[0].apply.url",
+        "cycles[0].label"
       ],
       "attempts": 11,
-      "notes": "The Erasmus Mundus Joint Masters (EMJM) is a fully-funded scholarship program for international students, including Pakistanis, to pursue master's degrees in Europe. The program is managed by the EACEA. The official catalogue lists available programs, and applications are typically submitted between October and January for the following academic year.",
+      "notes": "The Erasmus Mundus Joint Masters (EMJM) is a prestigious international study program funded by the European Education and Culture Executive Agency (EACEA), offering master's level opportunities for students worldwide.",
       "sources": [
         "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en"
       ],
@@ -17344,12 +17342,12 @@
         "https://www.intermaths.eu/home/news/applications-open-erasmus-mundus-emjm-intermaths-2025": "4be4d0e208fc3765fbb5a1ec0748fcdef8e56dd07b172d74aab81379ae96a44f",
         "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters": "1cc7dbe4a59c751cbf0e8d11772e22329e5948940ad4275412bb56d74d1407c3"
       },
-      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
-      "turns": 23,
-      "fetches": 9,
+      "lastResearchedAt": "2026-12-03T10:39:09.018Z",
+      "turns": 26,
+      "fetches": 10,
       "searches": 6,
-      "inputTokens": 69414,
-      "outputTokens": 12047,
+      "inputTokens": 75684,
+      "outputTokens": 13585,
       "lastError": null,
       "updatedAt": "2026-12-03T10:39:09.018Z"
     },
@@ -17468,7 +17466,7 @@
     "ministry-of-foreign-affairs-mae-romania": {
       "seedId": "romanian-government-scholarships",
       "programId": "ministry-of-foreign-affairs-mae-romania",
-      "status": "paused",
+      "status": "researching",
       "verification": "failed",
       "passedFields": [
         "fundedLevels",
@@ -17484,7 +17482,7 @@
         "applicantStages",
         "eligibility.minMarks"
       ],
-      "attempts": 10,
+      "attempts": 11,
       "notes": "The Ministry of Foreign Affairs (MAE) Romania scholarship is for non-EU citizens. I have identified the official portal and need to fetch the 'About the programme' page to extract specific eligibility, documents, and cycle details.",
       "sources": [
         "https://scholarships.studyinromania.gov.ro/"
@@ -17503,8 +17501,8 @@
       "searches": 9,
       "inputTokens": 155601,
       "outputTokens": 28559,
-      "lastError": "budget",
-      "updatedAt": "2026-12-02T21:13:36.405Z"
+      "lastError": null,
+      "updatedAt": "2026-12-03T10:39:09.018Z"
     },
     "aga-khan-development-network-akdn": {
       "seedId": "akf-international-scholarship-programme",
