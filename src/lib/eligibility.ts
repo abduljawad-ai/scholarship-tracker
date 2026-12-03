@@ -39,6 +39,23 @@ export interface EligibilityResult {
 }
 
 /**
+ * A citizenship restriction written in `other` when `nationalities` is empty.
+ * It counts only when it cannot be read as open to Pakistan or to
+ * international students, so an unknown list never becomes a false claim.
+ */
+const CITIZENSHIP_RULE = /\b(?:citizen|citizens|national|nationals|resident|residents)\s+of\b/i
+const OPEN_WORDING = /\b(?:pakistan|international|worldwide|global|any country|all countries)\b/i
+
+function otherRestrictionExcludesPakistan(other: string[]): boolean {
+  for (const rule of other) {
+    if (!CITIZENSHIP_RULE.test(rule)) continue
+    if (OPEN_WORDING.test(rule)) continue
+    return true
+  }
+  return false
+}
+
+/**
  * Conservative eligibility check against a program's declared rules.
  * Returns every applicable reason; `likelyEligible` is true only when no
  * rule fails. Pure and status-driven — no wall clock.
@@ -50,6 +67,13 @@ export function evaluateEligibility(
 ): EligibilityResult {
   const reasons: string[] = []
   let eligible = true
+
+  // A reported listing has not been checked against an official page, so it
+  // can never carry a "Likely eligible" claim.
+  if (program.verification !== "verified") {
+    eligible = false
+    reasons.push("Listing is not verified yet")
+  }
 
   const levelMatches = program.applicantStages.includes(input.currentLevel)
   if (!levelMatches) {
@@ -73,6 +97,14 @@ export function evaluateEligibility(
   if (!nationalityOk) {
     eligible = false
     reasons.push("Not open to your nationality")
+  } else if (
+    nationalities.length === 0 &&
+    otherRestrictionExcludesPakistan(program.eligibility.other)
+  ) {
+    // Empty `nationalities` is not proof of "open to everyone": Chevening
+    // SIDS states its restriction in `other`. Unknown is not a yes.
+    eligible = false
+    reasons.push("Nationality restriction is not confirmed for Pakistan")
   }
 
   const ageMax = program.eligibility.ageMax

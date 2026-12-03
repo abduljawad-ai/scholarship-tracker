@@ -4,9 +4,11 @@
 import { STUDY_LEVELS, type StudyLevel } from '../lib/constants'
 import { studyLevelLabel } from '../lib/format'
 import {
+  feedGroup,
   filterIndex,
   sortGrouped,
   sortIndex,
+  type FeedGroup,
   type FilterState,
   type ProgramIndexEntry,
 } from '../lib/filters'
@@ -76,6 +78,8 @@ function countdownLabel(days: number): string {
 function refreshCountdowns(now: Date): void {
   const today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate())
   for (const pill of document.querySelectorAll<HTMLElement>('[data-countdown]')) {
+    // An upcoming cycle shows its opening date, not days left to a deadline.
+    if (pill.dataset.countdownState !== 'open') continue
     const iso = pill.dataset.deadline
     if (!iso) continue
     const target = new Date(`${iso}T00:00:00Z`).getTime()
@@ -84,6 +88,7 @@ function refreshCountdowns(now: Date): void {
     if (text) text.textContent = countdownLabel(days)
     pill.classList.toggle('deadline-pill--urgent', days >= 0 && days <= 30)
     pill.classList.toggle('deadline-pill--verified', days > 30)
+    pill.classList.toggle('deadline-pill--unconfirmed', days < 0)
   }
 }
 
@@ -94,7 +99,8 @@ function init(): void {
   const stats = document.querySelector<HTMLElement>('[data-results-stats]')
   const statNodes = {
     total: stats?.querySelector<HTMLElement>('[data-stat="total"]') ?? null,
-    live: stats?.querySelector<HTMLElement>('[data-stat="live"]') ?? null,
+    open: stats?.querySelector<HTMLElement>('[data-stat="open"]') ?? null,
+    upcoming: stats?.querySelector<HTMLElement>('[data-stat="upcoming"]') ?? null,
     verified: stats?.querySelector<HTMLElement>('[data-stat="verified"]') ?? null,
     unverified: stats?.querySelector<HTMLElement>('[data-stat="unverified"]') ?? null,
   }
@@ -166,13 +172,13 @@ function init(): void {
 
   // Fixed group order for the unified feed. The headings are server-rendered
   // and reused after every filter, so the order stays visible, never a mystery.
-  type GroupKey = 'active' | 'unknown' | 'closed'
-  const groupOf = (entry: ProgramIndexEntry): GroupKey =>
-    entry.kind === 'lead' ? 'unknown' : entry.lifecycle === 'active' ? 'active' : 'closed'
-  const headings = new Map<GroupKey, HTMLElement>()
+  const groupOf = (entry: ProgramIndexEntry): FeedGroup => feedGroup(entry)
+  const headings = new Map<FeedGroup, HTMLElement>()
   for (const heading of grid.querySelectorAll<HTMLElement>('[data-feed-group]')) {
     const key = heading.dataset.feedGroup
-    if (key === 'active' || key === 'unknown' || key === 'closed') headings.set(key, heading)
+    if (key === 'open' || key === 'upcoming' || key === 'unverified' || key === 'closed') {
+      headings.set(key, heading)
+    }
   }
 
   function readStoredLevel(): string | null {
@@ -215,6 +221,8 @@ function init(): void {
         listStatus === 'archived' || statusParam === 'closed' ? 'archived' : 'all',
       verification:
         statusParam === 'verified' || statusParam === 'unverified' ? statusParam : 'all',
+      cycleStatus:
+        statusParam === 'open' || statusParam === 'upcoming' ? statusParam : undefined,
       page: Number.isFinite(pageParam) && pageParam > 0 ? pageParam : 1,
     }
   }
@@ -283,7 +291,7 @@ function init(): void {
           ? 'closed'
           : state.verification === 'verified' || state.verification === 'unverified'
             ? state.verification
-            : 'all'
+            : (state.cycleStatus ?? 'all')
     }
     checkRadio(deadlineInputs, state.deadlineWindow)
     sort.value = state.sort
@@ -300,6 +308,7 @@ function init(): void {
     if (state.funding !== 'all') params.set('funding', state.funding)
     if (state.status === 'archived') params.set('status', 'closed')
     else if (state.verification !== 'all') params.set('status', state.verification)
+    else if (state.cycleStatus) params.set('status', state.cycleStatus)
     if (deadlineGroup && state.deadlineWindow !== 'all')
       params.set('deadline', state.deadlineWindow)
     if (state.sort !== 'newest') params.set('sort', state.sort)
@@ -438,11 +447,16 @@ function init(): void {
       : filtered
 
     const nodes: HTMLElement[] = []
-    const pageCounts: Record<GroupKey, number> = { active: 0, unknown: 0, closed: 0 }
+    const pageCounts: Record<FeedGroup, number> = {
+      open: 0,
+      upcoming: 0,
+      unverified: 0,
+      closed: 0,
+    }
     for (const entry of visible) pageCounts[groupOf(entry)] += 1
 
-    // Insert a heading whenever the lifecycle group changes within the page.
-    let currentGroup: GroupKey | null = null
+    // Insert a heading whenever the group changes within the page.
+    let currentGroup: FeedGroup | null = null
     for (const entry of visible) {
       const card = cards.get(entry.programId)
       if (!card) continue
@@ -467,11 +481,13 @@ function init(): void {
       }`
     }
     if (stats) {
-      const live = filtered.filter((entry) => entry.lifecycle === 'active').length
+      const open = filtered.filter((entry) => feedGroup(entry) === 'open').length
+      const upcoming = filtered.filter((entry) => feedGroup(entry) === 'upcoming').length
       const verified = filtered.filter((entry) => entry.verification === 'verified').length
       const unverified = filtered.filter((entry) => entry.verification === 'unverified').length
       if (statNodes.total) statNodes.total.textContent = String(filtered.length)
-      if (statNodes.live) statNodes.live.textContent = String(live)
+      if (statNodes.open) statNodes.open.textContent = String(open)
+      if (statNodes.upcoming) statNodes.upcoming.textContent = String(upcoming)
       if (statNodes.verified) statNodes.verified.textContent = String(verified)
       if (statNodes.unverified) statNodes.unverified.textContent = String(unverified)
     }
@@ -550,15 +566,17 @@ function init(): void {
   if (statusSelect) {
     statusSelect.addEventListener('change', () => {
       const value = statusSelect.value
+      // The select is one control over three facets: the coarse
+      // active/archived flag, the verification tier, and the cycle state.
+      state.status = 'all'
+      state.verification = 'all'
+      state.cycleStatus = undefined
       if (value === 'closed') {
         state.status = 'archived'
-        state.verification = 'all'
       } else if (value === 'verified' || value === 'unverified') {
-        state.status = 'all'
         state.verification = value
-      } else {
-        state.status = 'all'
-        state.verification = 'all'
+      } else if (value === 'open' || value === 'upcoming') {
+        state.cycleStatus = value
       }
       changed()
     })

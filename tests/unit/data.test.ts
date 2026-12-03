@@ -49,3 +49,10 @@ test('nextCycle ignores closed cycles', () => {
   const cycle = nextCycle(p)!
   expect(cycle.status).not.toBe('closed')
 })
+
+test('nextCycle prefers an open cycle over an upcoming one', () => {
+  // HEC lists the upcoming intake first in the array; the open intake is the
+  // one a student can act on now, so it must win.
+  const p = loadPrograms().find(p => p.programId === 'hec-need-based')!
+  expect(nextCycle(p)!.status).toBe('open')
+})

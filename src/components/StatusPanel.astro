@@ -12,9 +12,19 @@ interface Props {
   officialUrl: string
   lastChecked: string
   sourceCount: number
+  /** A reported listing's dates are not facts; keep them out of the panel. */
+  unverified?: boolean
 }
 
-const { panelId, cycle, programId, officialUrl, lastChecked, sourceCount } = Astro.props
+const {
+  panelId,
+  cycle,
+  programId,
+  officialUrl,
+  lastChecked,
+  sourceCount,
+  unverified = false,
+} = Astro.props
 
 const closed = cycle.status === 'closed' || cycle.status === 'archived'
 const applicable = canApply(cycle)
@@ -22,7 +32,7 @@ const reason = applicable ? '' : applyReason(cycle)
 
 const deadlineValue = closed
   ? 'Applications closed'
-  : cycle.dates.deadline === null
+  : unverified || cycle.dates.deadline === null
     ? 'Not listed'
     : formatDate(cycle.dates.deadline)
 
@@ -31,21 +41,22 @@ const tone = closed
   : cycle.status === 'open'
     ? 'verified'
     : 'provisional'
+const statusLabel = closed ? 'Closed' : cycle.status === 'open' ? 'Open' : 'Upcoming'
 ---
 
 <div class="status-panel">
   <div class="status-panel__head">
     <h2 id={`${panelId}-status-title`}>Before you apply</h2>
     <span class={`status-badge status-badge--${tone}`}>
-      <Icon name={closed ? 'clock' : cycle.status === 'open' ? 'check-circle' : 'info'} size={13} />
-      {cycle.status.charAt(0).toUpperCase() + cycle.status.slice(1)}
+      <Icon name={closed || tone === 'provisional' ? 'clock' : 'check-circle'} size={13} />
+      {statusLabel}
     </span>
   </div>
 
   <div class="status-panel__deadline">
     <span class="status-panel__deadline-label">{closed ? 'Status' : 'Deadline'}</span>
     <span class="status-panel__deadline-value">
-      {!closed && cycle.dates.deadline !== null ? (
+      {!closed && !unverified && cycle.dates.deadline !== null ? (
         <time datetime={cycle.dates.deadline}>{deadlineValue}</time>
       ) : (
         deadlineValue

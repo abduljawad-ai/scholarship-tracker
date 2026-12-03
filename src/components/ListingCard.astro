@@ -1,8 +1,7 @@
 ---
 import Icon from './Icon.astro'
-import { DEFAULT_CURRENT_LEVEL } from '../lib/constants'
 import { countryFlagCode } from '../lib/country'
-import type { ProgramIndexEntry } from '../lib/filters'
+import { feedGroup, type ProgramIndexEntry } from '../lib/filters'
 import { cardBadge } from '../lib/verification'
 import { daysUntil, formatDate, fundingLabel, studyLevelLabel } from '../lib/format'
 
@@ -16,31 +15,49 @@ interface Props {
 const { entry, officialUrl, variant = 'default' } = Astro.props
 const flagCode = countryFlagCode(entry.country)
 const archived = entry.status === 'archived'
-const hasDeadline = entry.nextDeadline !== null
+const group = feedGroup(entry)
 
-// Lifecycle (Active / Closed / Unverified) is a fact about the cycle and its
-// source, not a trust score. A lead is never Active/Closed, and an unverified
-// listing is never shown as verified.
+// Open / Upcoming / Closed / Unverified is a fact about the selected cycle and
+// its source, not a trust score. A lead is never Open or Closed, and an
+// unverified listing is never dressed as verified.
 const isLead = entry.kind === 'lead'
 const badge = cardBadge(entry)
 const isUnverified = badge.unverified
-const lifecycleLabel = badge.label
-const lifecycleTone = badge.tone
-const lifecycleIcon = badge.icon
+const badgeLabel = badge.label
+const badgeTone = badge.tone
+const badgeIcon = badge.icon
 
-const days = hasDeadline ? daysUntil(entry.nextDeadline!, new Date()) : null
+// Only a verified listing's dates are facts. A reported date stays "Not
+// listed" rather than becoming a countdown the reader might plan around.
+const datesConfirmed = entry.verification === 'verified'
+const hasDeadline = datesConfirmed && entry.nextDeadline !== null
+const isOpen = datesConfirmed && entry.cycleStatus === 'open'
+const isUpcoming = datesConfirmed && entry.cycleStatus === 'upcoming'
+
+const days = isOpen && hasDeadline ? daysUntil(entry.nextDeadline!, new Date()) : null
 const countdown =
-  days === null
-    ? 'Not listed'
-    : days < 0
-      ? 'Closed'
-      : days === 0
-        ? 'Closes today'
-        : days === 1
-          ? '1 day left'
-          : `${days} days left`
+  isUpcoming
+    ? entry.opens === null
+      ? 'Not open yet'
+      : `Opens ${formatDate(entry.opens)}`
+    : days === null
+      ? 'Not listed'
+      : days < 0
+        ? 'Closed'
+        : days === 0
+          ? 'Closes today'
+          : days === 1
+            ? '1 day left'
+            : `${days} days left`
 
-const countdownTone = days === null ? 'unconfirmed' : days <= 30 ? 'urgent' : 'verified'
+const countdownTone = isUpcoming
+  ? 'provisional'
+  : days === null
+    ? 'unconfirmed'
+    : days <= 30
+      ? 'urgent'
+      : 'verified'
+const countdownState = isUpcoming ? 'upcoming' : days !== null && days < 0 ? 'closed' : 'open'
 
 const deadlineState = hasDeadline ? formatDate(entry.nextDeadline!) : 'Not listed'
 
@@ -66,6 +83,8 @@ const proofLine = isLead
   data-program-id={entry.programId}
   data-testid="listing-card"
   data-kind={entry.kind}
+  data-group={group}
+  data-cycle-status={entry.cycleStatus}
 >
   <div
     class:list={[variant === 'home' ? 'lp-card__inner' : 'feed-card__inner']}
@@ -76,12 +95,12 @@ const proofLine = isLead
         <div class="lp-card__body">
           <div class="lp-card__top">
             <span
-              class={`status-badge status-badge--${lifecycleTone}`}
-              data-lifecycle={entry.lifecycle}
+              class={`status-badge status-badge--${badgeTone}`}
+              data-cycle-badge
               data-verification={isUnverified ? 'unverified' : undefined}
             >
-              <Icon name={lifecycleIcon} size={13} />
-              {lifecycleLabel}
+              <Icon name={badgeIcon} size={13} />
+              {badgeLabel}
             </span>
             {isUnverified && (
               <details class="verify-disclosure" data-unverified-disclosure>
@@ -92,44 +111,47 @@ const proofLine = isLead
                 </p>
               </details>
             )}
-            <span
-              class="chip chip--eligible lp-card__eligible"
-              data-eligible-pill
-              hidden={!entry.likelyEligibleFor.includes(DEFAULT_CURRENT_LEVEL)}
-            >
+            {/* No stage chosen yet, so no claim. JavaScript reveals the pill
+                only after the reader picks a level. */}
+            <span class="chip chip--eligible lp-card__eligible" data-eligible-pill hidden>
               <Icon name="check" size={12} />
               Likely eligible
             </span>
 
             {/* A countdown is a bonus, not the only cue: the deadline footer
-                always states the date or "Not listed" in words. */}
-            {!archived && days !== null && (
+                always states the date or "Not listed" in words. An upcoming
+                cycle shows the day it opens, never days left to a deadline. */}
+            {!archived && !isLead && !isUnverified && ((isUpcoming && entry.opens !== null) || days !== null) && (
               <span
                 class={`deadline-pill deadline-pill--${countdownTone} lp-card__countdown`}
                 data-countdown
-                data-deadline={entry.nextDeadline ?? undefined}
-                data-countdown-state={days < 0 ? 'closed' : 'open'}
+                data-deadline={!isUpcoming ? (entry.nextDeadline ?? undefined) : undefined}
+                data-opens={isUpcoming ? (entry.opens ?? undefined) : undefined}
+                data-countdown-state={countdownState}
               >
-                <Icon name="clock" size={12} />
+                <Icon name={isUpcoming ? 'calendar' : 'clock'} size={12} />
                 <span data-countdown-text>{countdown}</span>
               </span>
             )}
 
             {/* Phones move the deadline to the top-right so the body keeps the
-                full card width for the scholarship name. */}
-            <span class="lp-card__deadline lp-card__deadline--top">
-              <span class="lp-card__deadline-label">
-                <Icon name="calendar" size={12} />
-                Deadline
+                full card width for the scholarship name. A lead is a pointer:
+                it carries no deadline field at all. */}
+            {!isLead && (
+              <span class="lp-card__deadline lp-card__deadline--top">
+                <span class="lp-card__deadline-label">
+                  <Icon name="calendar" size={12} />
+                  Deadline
+                </span>
+                <span class="lp-card__deadline-date">
+                  {hasDeadline ? (
+                    <time datetime={entry.nextDeadline!}>{deadlineState}</time>
+                  ) : (
+                    deadlineState
+                  )}
+                </span>
               </span>
-              <span class="lp-card__deadline-date">
-                {hasDeadline ? (
-                  <time datetime={entry.nextDeadline!}>{deadlineState}</time>
-                ) : (
-                  deadlineState
-                )}
-              </span>
-            </span>
+            )}
           </div>
 
           <p class="lp-card__provider">{entry.provider}</p>
@@ -187,19 +209,21 @@ const proofLine = isLead
         </div>
 
         <div class="lp-card__foot">
-          <div class="lp-card__deadline">
-            <span class="lp-card__deadline-label">
-              <Icon name="calendar" size={12} />
-              Deadline
-            </span>
-            <span class="lp-card__deadline-date">
-              {hasDeadline ? (
-                <time datetime={entry.nextDeadline!}>{deadlineState}</time>
-              ) : (
-                deadlineState
-              )}
-            </span>
-          </div>
+          {!isLead && (
+            <div class="lp-card__deadline">
+              <span class="lp-card__deadline-label">
+                <Icon name="calendar" size={12} />
+                Deadline
+              </span>
+              <span class="lp-card__deadline-date">
+                {hasDeadline ? (
+                  <time datetime={entry.nextDeadline!}>{deadlineState}</time>
+                ) : (
+                  deadlineState
+                )}
+              </span>
+            </div>
+          )}
           {isLead ? (
             <a class="lp-card__cta" href={entry.sourceUrl} rel="noopener noreferrer">
               View page
@@ -216,9 +240,9 @@ const proofLine = isLead
     ) : (
       <>
         <div class="feed-card__top">
-          <span class={`status-badge status-badge--${lifecycleTone}`} data-lifecycle={entry.lifecycle} data-verification={isUnverified ? 'unverified' : undefined}>
-            <Icon name={lifecycleIcon} size={13} />
-            {lifecycleLabel}
+          <span class={`status-badge status-badge--${badgeTone}`} data-cycle-badge data-verification={isUnverified ? 'unverified' : undefined}>
+            <Icon name={badgeIcon} size={13} />
+            {badgeLabel}
           </span>
           {isUnverified && (
             <details class="verify-disclosure" data-unverified-disclosure>
@@ -226,25 +250,25 @@ const proofLine = isLead
               <p>Not from a verified source. Details may be inaccurate or the link may be spam. Confirm with the school before applying or paying anything.</p>
             </details>
           )}
-          <span
-            class="chip chip--eligible"
-            data-eligible-pill
-            hidden={!entry.likelyEligibleFor.includes(DEFAULT_CURRENT_LEVEL)}
-          >
+          {/* No stage chosen yet, so no claim. JavaScript reveals the pill
+              only after the reader picks a level. */}
+          <span class="chip chip--eligible" data-eligible-pill hidden>
             <Icon name="check" size={12} />
             Likely eligible
           </span>
 
           {/* A countdown is a bonus, not the only cue: the deadline fact below
-              always states the date or "Not listed" in words. */}
-          {!archived && days !== null && (
+              always states the date or "Not listed" in words. An upcoming
+              cycle shows the day it opens, never days left to a deadline. */}
+          {!archived && !isLead && !isUnverified && ((isUpcoming && entry.opens !== null) || days !== null) && (
             <span
               class={`deadline-pill deadline-pill--${countdownTone}`}
               data-countdown
-              data-deadline={entry.nextDeadline ?? undefined}
-              data-countdown-state={days < 0 ? 'closed' : 'open'}
+              data-deadline={!isUpcoming ? (entry.nextDeadline ?? undefined) : undefined}
+              data-opens={isUpcoming ? (entry.opens ?? undefined) : undefined}
+              data-countdown-state={countdownState}
             >
-              <Icon name="clock" size={13} />
+              <Icon name={isUpcoming ? 'calendar' : 'clock'} size={13} />
               <span data-countdown-text>{countdown}</span>
             </span>
           )}

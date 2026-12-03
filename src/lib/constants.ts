@@ -27,9 +27,6 @@ export const STUDY_LEVEL_GROUPS: ReadonlyArray<{
   { label: "Higher education", levels: ["bachelor", "master", "phd"] },
 ]
 
-/** The stage a visitor is assumed to be in before they choose one. */
-export const DEFAULT_CURRENT_LEVEL: StudyLevel = "bachelor"
-
 export const VERIFICATION_STATUSES = ["verified", "provisional", "unverified"] as const
 export type VerificationStatus = (typeof VERIFICATION_STATUSES)[number]
 

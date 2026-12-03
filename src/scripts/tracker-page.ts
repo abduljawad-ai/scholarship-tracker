@@ -27,6 +27,7 @@ export interface TrackerCycle {
   cycleId: string
   label: string
   status: CycleStatus
+  opens: string | null
   deadline: string | null
 }
 
@@ -93,6 +94,11 @@ function countdownFor(cycle: TrackerCycle | undefined): Countdown {
   }
   if (cycle.status === 'closed') {
     return { text: 'Cycle closed — for reference', date: null, tone: 'muted' }
+  }
+  if (cycle.status === 'upcoming') {
+    return cycle.opens === null
+      ? { text: 'Applications not open yet', date: null, tone: 'muted' }
+      : { text: 'Applications open', date: cycle.opens, tone: 'normal' }
   }
   if (cycle.deadline === null) {
     return { text: 'Not listed', date: null, tone: 'muted' }

@@ -3,7 +3,7 @@
 // program shipping on the live site.
 import type { ProgramIndexEntry } from "./filters"
 
-export type BadgeTone = "verified" | "closed" | "unverified"
+export type BadgeTone = "verified" | "provisional" | "closed" | "unverified"
 
 export interface Badge {
   label: string
@@ -12,19 +12,35 @@ export interface Badge {
   unverified: boolean
 }
 
-/** The lifecycle badge for a card. An unverified listing is never "verified". */
+/**
+ * The cycle badge for a card. Open, Upcoming and Closed are three distinct
+ * states; "Active" is gone because it hid whether a student can apply today.
+ * An unverified listing is never dressed as an open or upcoming scholarship.
+ */
 export function cardBadge(entry: ProgramIndexEntry): Badge {
   const isLead = entry.kind === "lead"
   const isUnverified = !isLead && entry.verification === "unverified"
   if (isLead) return { label: "Unverified", tone: "unverified", icon: "info", unverified: false }
   if (isUnverified) return { label: "Unverified", tone: "unverified", icon: "info", unverified: true }
-  return entry.lifecycle === "active"
-    ? { label: "Active", tone: "verified", icon: "check-circle", unverified: false }
-    : { label: "Closed", tone: "closed", icon: "clock", unverified: false }
+  if (entry.cycleStatus === "open") {
+    return { label: "Open", tone: "verified", icon: "check-circle", unverified: false }
+  }
+  if (entry.cycleStatus === "upcoming") {
+    return { label: "Upcoming", tone: "provisional", icon: "clock", unverified: false }
+  }
+  return { label: "Closed", tone: "closed", icon: "clock", unverified: false }
 }
 
-/** The Apply link text. An unverified listing frames the risk in the label. */
-export function applyText(label: string, unverified: boolean): string {
+/**
+ * The Apply link text. An unverified listing frames the risk in the label, and
+ * an upcoming cycle opens the application page without claiming it is live.
+ */
+export function applyText(label: string, unverified: boolean, upcoming = false): string {
+  if (upcoming) {
+    return unverified
+      ? `Open the ${label} application page (unverified)`
+      : `Open the ${label} application page`
+  }
   return unverified
     ? `Apply for ${label} at your own risk (unverified)`
     : `Apply for ${label} on the official portal`

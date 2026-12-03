@@ -1,16 +1,8 @@
 /* --------------------------------------------------------------------------
    Homepage landing skin. Every rule is scoped to `.landing-page` so the
    archive, listings, leads shelf and method page keep the existing civic
-   design. The palette and DM Sans live here, not in global.css.
+   design. The palette lives here, not in global.css.
    -------------------------------------------------------------------------- */
-
-@font-face {
-  font-family: 'DM Sans';
-  src: url('/fonts/dm-sans-var.woff2') format('woff2');
-  font-weight: 200 800;
-  font-style: normal;
-  font-display: swap;
-}
 
 /* The landing decoration deliberately bleeds past the right edge; clip it at
    the viewport so the document never gains a horizontal scrollbar. Body-level
@@ -106,7 +98,7 @@ html:has(.landing-page) {
   overflow-x: clip;
   background: var(--lp-page-bg);
   color: var(--lp-ink);
-  font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+  font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -241,7 +233,7 @@ html:has(.landing-page) {
 .landing-page input,
 .landing-page select,
 .landing-page textarea {
-  font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+  font-family: var(--font-body);
 }
 
 .landing-page ::selection {
@@ -579,7 +571,7 @@ html:has(.landing-page) {
   max-width: 660px;
   margin: 0;
   color: var(--lp-ink);
-  font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+  font-family: var(--font-body);
   font-size: clamp(42px, 4.1vw, 58px);
   line-height: 1.03;
   font-weight: 700;
@@ -1161,7 +1153,7 @@ html:has(.landing-page) {
   background: var(--lp-line);
 }
 
-.landing-page .lp-stat--live .lp-stat__dot {
+.landing-page .lp-stat--open .lp-stat__dot {
   background: #0b9a62;
   box-shadow: 0 0 0 3px rgb(11 154 98 / 0.12);
 }
@@ -1199,7 +1191,7 @@ html:has(.landing-page) {
 }
 
 /* --------------------------------------------------------------------------
-   Feed and lifecycle groups
+   Feed and cycle groups
    -------------------------------------------------------------------------- */
 
 .landing-page .lp-feed {
@@ -1230,7 +1222,7 @@ html:has(.landing-page) {
   gap: 10px;
   margin: 0;
   color: var(--lp-ink);
-  font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+  font-family: var(--font-body);
   font-size: 21px;
   font-weight: 700;
   line-height: 1.2;
@@ -1521,7 +1513,7 @@ html.has-js:not(.lp-ready) .landing-page .lp-feed {
 .landing-page .lp-card__title {
   margin: 0;
   color: var(--lp-navy);
-  font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+  font-family: var(--font-body);
   font-size: 19px;
   font-weight: 700;
   line-height: 1.28;
@@ -1684,34 +1676,31 @@ html.has-js:not(.lp-ready) .landing-page .lp-feed {
   white-space: nowrap;
 }
 
+/* A card action is secondary: the page keeps its one saturated button for
+   finding scholarships. Quiet outline, still a full 44px touch target. */
 .landing-page .lp-card__cta {
   flex: none;
   height: 44px;
   padding: 0 15px;
+  border: 1px solid var(--lp-control-border);
   border-radius: 999px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 7px;
-  background: var(--lp-btn-bg);
-  color: #fff;
+  background: var(--lp-card);
+  color: var(--lp-tag-text);
   font-size: 12.5px;
   font-weight: 600;
   white-space: nowrap;
   text-decoration: none;
-  box-shadow:
-    0 8px 16px -8px rgb(3 56 32 / 0.5),
-    inset 0 1px 0 rgb(255 255 255 / 0.16);
-  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 }
 
 .landing-page .lp-card__cta:hover {
-  color: #fff;
-  filter: brightness(1.04);
-  transform: translateY(-1px);
-  box-shadow:
-    0 12px 20px -8px rgb(3 56 32 / 0.55),
-    inset 0 1px 0 rgb(255 255 255 / 0.16);
+  border-color: var(--lp-green);
+  background: var(--lp-mint);
+  color: var(--lp-green-deep);
 }
 
 .landing-page .lp-card__cta svg {
@@ -1797,7 +1786,7 @@ html.has-js:not(.lp-ready) .landing-page .lp-feed {
 }
 
 .landing-page .empty-state h3 {
-  font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+  font-family: var(--font-body);
   font-size: 18px;
 }
 
@@ -2552,7 +2541,7 @@ html.has-js:not(.lp-ready) .landing-page .lp-feed {
     flex: none;
     width: auto;
     height: 44px;
-    margin: -10px 0;
+    margin: 0;
     padding: 0;
     gap: 0;
     border-radius: 999px;
@@ -2573,13 +2562,14 @@ html.has-js:not(.lp-ready) .landing-page .lp-feed {
     gap: 4px;
     height: 24px;
     padding: 0 8px;
+    border: 1px solid var(--lp-tag-border);
     border-radius: 999px;
-    background: var(--lp-btn-bg);
-    color: #fff;
+    background: var(--lp-tag-bg);
+    color: var(--lp-tag-text);
     font-size: 9.5px;
     font-weight: 600;
     white-space: nowrap;
-    box-shadow: 0 6px 12px -8px rgb(3 56 32 / 0.5);
+    box-shadow: none;
   }
 
   .landing-page .lp-card__cta--tag svg {

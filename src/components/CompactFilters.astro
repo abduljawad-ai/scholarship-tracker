@@ -67,6 +67,8 @@ const { countries } = Astro.props
       <label class="sr-only" for="status">Status</label>
       <select id="status" data-filter="status">
         <option value="all" selected>All statuses</option>
+        <option value="open">Open</option>
+        <option value="upcoming">Upcoming</option>
         <option value="verified">Verified</option>
         <option value="unverified">Unverified</option>
         <option value="closed">Closed</option>

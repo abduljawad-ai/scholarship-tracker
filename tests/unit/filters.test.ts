@@ -1,6 +1,7 @@
 // tests/unit/filters.test.ts
 import { expect, test } from 'vitest'
 import {
+  feedGroup,
   filterIndex,
   sortIndex,
   sortGrouped,
@@ -93,13 +94,49 @@ test('partial funding matches exactly the partially funded programs', () => {
   expect(out.map((e) => e.programId).sort()).toEqual(partial)
 })
 
-test('a closed program has lifecycle closed', () => {
-  const closed = entries.find((e) => e.status === 'archived')
-  expect(closed?.lifecycle).toBe('closed')
-  expect(entries.find((e) => e.status === 'active')?.lifecycle).toBe('active')
+test('status filter narrows by cycle state', () => {
+  const open = filterIndex(entries, { ...baseFilters, cycleStatus: 'open' }, now)
+  expect(open.length).toBeGreaterThan(0)
+  expect(open.every((e) => e.cycleStatus === 'open')).toBe(true)
 })
 
-test('a lead entry has kind lead and unknown lifecycle', () => {
+test('a closed program has cycleStatus closed', () => {
+  const open = entries.find((e) => e.cycleStatus === 'open')
+  const upcoming = entries.find((e) => e.cycleStatus === 'upcoming')
+  const closed = entries.find((e) => e.status === 'archived')
+  expect(open).toBeTruthy()
+  expect(upcoming).toBeTruthy()
+  expect(closed?.cycleStatus).toBe('closed')
+  // Active still means "has a live cycle", but it no longer collapses open
+  // and upcoming into one state.
+  expect(open?.status).toBe('active')
+  expect(upcoming?.status).toBe('active')
+})
+
+test('an upcoming card carries its opening date when the provider lists one', () => {
+  const upcoming = entries.find((e) => e.cycleStatus === 'upcoming' && e.opens !== null)
+  if (upcoming) expect(upcoming.opens).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+})
+
+test('feedGroup splits open, upcoming, unverified and closed', () => {
+  const open = entries.find((e) => e.cycleStatus === 'open' && e.verification === 'verified')!
+  const upcoming = entries.find(
+    (e) => e.cycleStatus === 'upcoming' && e.verification === 'verified',
+  )!
+  const closed = entries.find((e) => e.status === 'archived')!
+  const unverifiedProgram = toIndexEntry({
+    ...loadPrograms()[0]!,
+    verification: 'unverified',
+  })
+  expect(feedGroup(open)).toBe('open')
+  expect(feedGroup(upcoming)).toBe('upcoming')
+  expect(feedGroup(closed)).toBe('closed')
+  // Trust outranks the cycle state: a reported listing sits with the leads,
+  // never in a group that reads as checked.
+  expect(feedGroup(unverifiedProgram)).toBe('unverified')
+})
+
+test('a lead entry has kind lead and unknown cycle status', () => {
   const lead = toIndexEntryFromLead({
     leadId: 'x',
     title: 'Some Scheme',
@@ -114,8 +151,9 @@ test('a lead entry has kind lead and unknown lifecycle', () => {
     promotedTo: null,
   })
   expect(lead.kind).toBe('lead')
-  expect(lead.lifecycle).toBe('unknown')
-  expect(lead.status).toBe('archived') // leads sort into the "unconfirmed" group, after active
+  expect(lead.cycleStatus).toBe('unknown')
+  expect(lead.status).toBe('archived') // leads sort into the "unconfirmed" group
+  expect(feedGroup(lead)).toBe('unverified')
 })
 
 test('none current level + eligibleOnly does not filter out entries', () => {
@@ -123,7 +161,7 @@ test('none current level + eligibleOnly does not filter out entries', () => {
   expect(out.length).toBe(entries.length)
 })
 
-test('sortGrouped keeps active before leads before closed', () => {
+test('sortGrouped keeps open before upcoming before unverified before closed', () => {
   const lead = toIndexEntryFromLead({
     leadId: 'z-lead',
     title: 'Z Lead',
@@ -137,11 +175,15 @@ test('sortGrouped keeps active before leads before closed', () => {
     rejectionReason: null,
     promotedTo: null,
   })
-  const active = entries.find((e) => e.lifecycle === 'active')!
-  const closed = entries.find((e) => e.lifecycle === 'closed')!
-  const grouped = sortGrouped([closed, lead, active], 'newest')
-  expect(grouped.map((e) => e.kind + ':' + e.lifecycle)).toEqual([
-    'program:active',
+  const open = entries.find((e) => e.cycleStatus === 'open' && e.verification === 'verified')!
+  const upcoming = entries.find(
+    (e) => e.cycleStatus === 'upcoming' && e.verification === 'verified',
+  )!
+  const closed = entries.find((e) => e.status === 'archived')!
+  const grouped = sortGrouped([closed, lead, upcoming, open], 'newest')
+  expect(grouped.map((e) => e.kind + ':' + e.cycleStatus)).toEqual([
+    'program:open',
+    'program:upcoming',
     'lead:unknown',
     'program:closed',
   ])

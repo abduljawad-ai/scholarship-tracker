@@ -4,6 +4,12 @@ import type { Program, Lead } from "./schema"
 import { isActive, latestClosedCycle, nextCycle } from "./selectors"
 import { evaluateEligibility } from "./eligibility"
 
+/** The state of the one cycle a card shows. "unknown" is a lead, never a program. */
+export type IndexCycleStatus = "open" | "upcoming" | "closed" | "unknown"
+
+/** The home feed's fixed group order: open → upcoming → unverified → closed. */
+export type FeedGroup = "open" | "upcoming" | "unverified" | "closed"
+
 export interface ProgramIndexEntry {
   programId: string
   slug: string
@@ -13,6 +19,8 @@ export interface ProgramIndexEntry {
   fundedLevels: StudyLevel[]
   applicantStages: StudyLevel[]
   nextDeadline: string | null
+  /** When the selected cycle opens, if the provider lists it. */
+  opens: string | null
   fundingType: FundingType
   fundingVerified: boolean
   fundingScore: number
@@ -27,8 +35,12 @@ export interface ProgramIndexEntry {
   kind: "program" | "lead"
   /** "verified" for an official-source listing, "unverified" for a reported one. */
   verification: "verified" | "unverified"
-  /** Lifecycle for grouping/labels; "unknown" for an unchecked lead. */
-  lifecycle: "active" | "closed" | "unknown"
+  /**
+   * The state of the selected cycle (the one a student can act on). A program
+   * with any live cycle is still `status: "active"`; this field keeps Open and
+   * Upcoming apart, so the card never collapses them into "Active".
+   */
+  cycleStatus: IndexCycleStatus
   /** Lead source URL, set only for kind === "lead". */
   sourceUrl?: string
 }
@@ -44,6 +56,8 @@ export interface FilterState {
   status: "active" | "archived" | "all"
   /** "verified" / "unverified" narrows by the program's verification tier. */
   verification: "all" | "verified" | "unverified"
+  /** "open" / "upcoming" narrows by the selected cycle's state. */
+  cycleStatus?: "open" | "upcoming"
 }
 
 const FUNDING_FILTER: Record<Exclude<FilterState["funding"], "all">, FundingType> = {
@@ -68,6 +82,17 @@ export function toIndexEntry(program: Program): ProgramIndexEntry {
   const cycle = liveCycle ?? latestClosedCycle(program)
 
   const nextDeadline = cycle ? cycle.dates.deadline : null
+  const opens = cycle ? cycle.dates.opens : null
+
+  // The selected cycle decides the card's state. `status` stays the coarse
+  // active/archived flag the filters and archive use.
+  const cycleStatus: IndexCycleStatus = liveCycle
+    ? liveCycle.status === "open"
+      ? "open"
+      : "upcoming"
+    : cycle
+      ? "closed"
+      : "unknown"
 
   // The new model has no per-fact evidence, so the programme-level funding
   // type is what we know. "unknown" is the only not-confirmed state.
@@ -104,6 +129,7 @@ export function toIndexEntry(program: Program): ProgramIndexEntry {
     fundedLevels: program.fundedLevels,
     applicantStages: program.applicantStages,
     nextDeadline,
+    opens,
     fundingType,
     fundingVerified,
     fundingScore: FUNDING_SCORE[fundingType],
@@ -114,15 +140,15 @@ export function toIndexEntry(program: Program): ProgramIndexEntry {
     sourceCount: sources.length,
     kind: "program",
     verification: program.verification,
-    lifecycle: status === "active" ? "active" : "closed",
+    cycleStatus,
   }
 }
 
 /**
- * A lead is a pointer, not a fact: kind "lead", lifecycle "unknown" (we have not
- * confirmed open/closed). It carries no deadline and no funding. `status` is
- * "archived" so it sorts after active programs but is grouped separately by
- * `kind` in the home feed.
+ * A lead is a pointer, not a fact: kind "lead", cycleStatus "unknown" (we have
+ * not confirmed open/closed). It carries no deadline and no funding. `status`
+ * is "archived" so it sorts after active programs but `feedGroup` keeps it in
+ * the unverified group, away from checked scholarships.
  */
 export function toIndexEntryFromLead(lead: Lead): ProgramIndexEntry {
   return {
@@ -134,6 +160,7 @@ export function toIndexEntryFromLead(lead: Lead): ProgramIndexEntry {
     fundedLevels: [],
     applicantStages: [],
     nextDeadline: null,
+    opens: null,
     fundingType: "unknown",
     fundingVerified: false,
     fundingScore: 0,
@@ -144,7 +171,7 @@ export function toIndexEntryFromLead(lead: Lead): ProgramIndexEntry {
     sourceCount: 1,
     kind: "lead",
     verification: "unverified",
-    lifecycle: "unknown",
+    cycleStatus: "unknown",
     sourceUrl: lead.sourceUrl,
   }
 }
@@ -179,7 +206,13 @@ export function filterIndex(
     if (!matchesQuery(entry, filters.query)) continue
     if (filters.level !== "all" && !entry.fundedLevels.includes(filters.level)) continue
     if (filters.country && filters.country !== "all" && entry.country !== filters.country) continue
-    if (filters.status !== "all" && entry.status !== filters.status) continue
+    if (filters.status !== "all") {
+      // A lead is neither active nor closed; it only ever belongs to the
+      // unverified group, so the closed filter must not sweep it in.
+      if (entry.kind !== "program") continue
+      if (entry.status !== filters.status) continue
+    }
+    if (filters.cycleStatus && entry.cycleStatus !== filters.cycleStatus) continue
     if (filters.verification !== "all" && entry.verification !== filters.verification) continue
     if (filters.eligibleOnly && filters.currentLevel !== "none") {
       if (entry.status !== "active") continue
@@ -231,21 +264,34 @@ export function sortIndex(
   return copy
 }
 
-/** Group order for the unified home feed: active, then leads, then closed. */
-function groupRank(entry: ProgramIndexEntry): number {
-  if (entry.kind === "lead") return 1
-  return entry.lifecycle === "active" ? 0 : 2
+/**
+ * The home feed's group. Trust outranks the cycle: a reported listing is
+ * always "unverified", never dressed as an open or upcoming scholarship.
+ */
+export function feedGroup(entry: ProgramIndexEntry): FeedGroup {
+  if (entry.kind === "lead" || entry.verification === "unverified") return "unverified"
+  if (entry.cycleStatus === "open") return "open"
+  if (entry.cycleStatus === "upcoming") return "upcoming"
+  return "closed"
+}
+
+const GROUP_RANK: Record<FeedGroup, number> = {
+  open: 0,
+  upcoming: 1,
+  unverified: 2,
+  closed: 3,
 }
 
 /**
- * Sort within the fixed group order (active → unconfirmed → closed). The chosen
- * sort applies inside each group, so a client re-sort never mixes the groups.
+ * Sort within the fixed group order (open → upcoming → unverified → closed).
+ * The chosen sort applies inside each group, so a client re-sort never mixes
+ * the groups.
  */
 export function sortGrouped(
   entries: ProgramIndexEntry[],
   sort: IndexSort,
 ): ProgramIndexEntry[] {
-  const groups: ProgramIndexEntry[][] = [[], [], []]
-  for (const entry of entries) groups[groupRank(entry)]!.push(entry)
+  const groups: ProgramIndexEntry[][] = [[], [], [], []]
+  for (const entry of entries) groups[GROUP_RANK[feedGroup(entry)]]!.push(entry)
   return groups.flatMap((group) => sortIndex(group, sort))
 }

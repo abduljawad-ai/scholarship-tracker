@@ -7,10 +7,11 @@ interface Props {
   label: string
   officialUrl: string
   unverified?: boolean
+  upcoming?: boolean
 }
 
-const { applyUrl, label, officialUrl, unverified = false } = Astro.props
-const label2 = applyText(label, unverified)
+const { applyUrl, label, officialUrl, unverified = false, upcoming = false } = Astro.props
+const label2 = applyText(label, unverified, upcoming)
 ---
 
 {/* Sticky inside the cycle panel, so the button always belongs to the cycle

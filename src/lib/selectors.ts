@@ -11,23 +11,27 @@ export function isActive(program: Program): boolean {
 }
 
 /**
- * The next cycle to act on: among open|upcoming cycles, the one with the
- * earliest non-null deadline. Cycles with a null deadline sort after dated
- * ones; ties keep array order. If every live cycle has a null deadline,
- * returns the first live cycle. Returns undefined when there is no
- * open|upcoming cycle.
+ * The next cycle to act on. An open cycle always beats an upcoming one: a
+ * student can apply now, and the card must say Open rather than collapse the
+ * two states. Within the chosen pool, the cycle with the earliest non-null
+ * deadline wins; cycles with a null deadline sort after dated ones. If every
+ * cycle in the pool has a null deadline, returns the first one. Returns
+ * undefined when there is no open|upcoming cycle.
  *
  * Pure and status-driven — no wall clock.
  */
 export function nextCycle(program: Program): Cycle | undefined {
   const live = program.cycles.filter(isLiveCycle)
-  const dated = live.filter((c) => c.dates.deadline !== null)
+  const open = live.filter((cycle) => cycle.status === "open")
+  const pool =
+    open.length > 0 ? open : live.filter((cycle) => cycle.status === "upcoming")
+  const dated = pool.filter((c) => c.dates.deadline !== null)
   if (dated.length > 0) {
     return dated.reduce((best, c) =>
       c.dates.deadline! < best.dates.deadline! ? c : best,
     )
   }
-  return live[0]
+  return pool[0]
 }
 
 /**

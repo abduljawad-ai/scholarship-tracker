@@ -19,7 +19,7 @@ function seed(programId: string): SeedProgram {
 }
 
 test('a listing with no application link shows no Apply button', async ({ page }) => {
-  await page.goto('/listing/commonwealth-shared-scholarships/')
+  await page.goto('/listing/dutch-ministry-of-education-culture-and-science-nuffic/')
   await expect(page.getByRole('link', { name: /^Apply/i })).toHaveCount(0)
   await expect(page.getByText(/No application link listed/i).first()).toBeVisible()
 })
@@ -48,6 +48,23 @@ test('funding renders from the program record', async ({ page }) => {
 test('a missing deadline says Not listed, never a guessed date', async ({ page }) => {
   await page.goto('/listing/daad-epos/')
   await expect(page.getByText('Not listed').first()).toBeVisible()
+})
+
+test('an upcoming cycle never claims applications are open now', async ({ page }) => {
+  await page.goto('/listing/dalda-foundation-trust/')
+  await expect(page.locator('[data-summary-status-text]')).toHaveText('Upcoming')
+  await expect(page.locator('[data-summary-apply]')).toHaveText('Not open yet')
+  // The application page is still one click away, but the label says what it is.
+  await expect(page.locator('.apply-bar .button--primary')).toContainText(
+    'Open the Annual application page',
+  )
+})
+
+test('an unverified listing never renders its reported deadline as a date', async ({ page }) => {
+  await page.goto('/listing/ministry-for-europe-and-foreign-affairs-campus-france/')
+  await expect(page.locator('[data-summary-deadline]')).toHaveText('Not listed')
+  await expect(page.locator('.timeline-list time')).toHaveCount(0)
+  await expect(page.locator('.status-panel__deadline-value')).toHaveText('Not listed')
 })
 
 test('one source panel replaces the per-fact trust UI', async ({ page }) => {
@@ -128,7 +145,7 @@ test('the detail page uses the landing shell and answer-first summary', async ({
   await expect(page.locator('.sources-panel')).toBeVisible()
 
   const family = await page.locator('body').evaluate((el) => getComputedStyle(el).fontFamily)
-  expect(family).toContain('DM Sans')
+  expect(family).toContain('Inter Variable')
 })
 
 test('a rich listing renders the permanent reading sections', async ({ page }) => {
@@ -193,8 +210,10 @@ test('other requirements render as separate rows, never a run-on paragraph', asy
 
 test('the provider timeline appears when it exists', async ({ page }) => {
   await page.goto('/listing/tempus-public-foundation-ministry-of-foreign-affairs-and-tra/')
-  await expect(page.getByText('What happens next')).toBeVisible()
-  await expect(page.getByText('First selection point')).toBeVisible()
+  // Every cycle panel is server-rendered; assert against the one on screen.
+  const panel = page.locator('[data-cycle-panel]:visible').first()
+  await expect(panel.getByText('What happens next')).toBeVisible()
+  await expect(panel.getByText('First selection point')).toBeVisible()
 })
 
 test('a 74-field list does not overflow at 360px', async ({ page }) => {

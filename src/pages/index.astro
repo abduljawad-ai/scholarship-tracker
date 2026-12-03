@@ -6,25 +6,47 @@ import Icon from '../components/Icon.astro'
 import ListingCard from '../components/ListingCard.astro'
 import { APP_NAME } from '../lib/constants'
 import { loadPrograms, loadLeadsFrom, visibleLeads } from '../lib/data'
-import { sortIndex, toIndexEntry, toIndexEntryFromLead } from '../lib/filters'
+import {
+  feedGroup,
+  sortIndex,
+  toIndexEntry,
+  toIndexEntryFromLead,
+} from '../lib/filters'
 import { formatDate } from '../lib/format'
 import '../styles/landing.css'
 
 // Build-time only: the client reads the embedded index below, never data.ts.
-// The home lists everything: active programs first, then unconfirmed leads, then
-// closed programs. Each card carries its own lifecycle labels.
+// The home lists everything in four honest groups: open, upcoming, unverified
+// and closed. A checked program never sits in the unverified group, and a
+// reported listing never sits in Open or Upcoming.
 const programs = loadPrograms()
 const leads = visibleLeads(loadLeadsFrom('src/data/leads'))
 
 const programEntries = programs.map(toIndexEntry)
-const activeEntries = programEntries.filter((entry) => entry.status === 'active')
-const closedEntries = programEntries.filter((entry) => entry.status === 'archived')
 const leadEntries = leads.map(toIndexEntryFromLead)
+
+const openEntries = programEntries.filter((entry) => feedGroup(entry) === 'open')
+const upcomingEntries = programEntries
+  .filter((entry) => feedGroup(entry) === 'upcoming')
+  .sort((a, b) => {
+    if (a.opens === null && b.opens === null) return a.title.localeCompare(b.title)
+    if (a.opens === null) return 1
+    if (b.opens === null) return -1
+    return a.opens.localeCompare(b.opens)
+  })
+const unverifiedEntries = [
+  ...programEntries.filter((entry) => feedGroup(entry) === 'unverified'),
+  ...leadEntries,
+]
+const closedEntries = programEntries.filter((entry) => feedGroup(entry) === 'closed')
 
 // The hero states the checked-program count, not the lead count: a lead is a
 // pointer, never a checked scholarship.
-const checkedCount = programEntries.length
-const openCount = activeEntries.length
+const checkedCount = programEntries.filter(
+  (entry) => entry.verification === 'verified',
+).length
+const openCount = openEntries.length
+const upcomingCount = upcomingEntries.length
 const latestChecked =
   programEntries
     .map((entry) => entry.lastChecked)
@@ -33,21 +55,28 @@ const latestChecked =
     .at(-1) ?? null
 const updatedLabel = latestChecked ? formatDate(latestChecked) : null
 
-// Active first (soonest deadline), then leads, then closed (newest first).
-// The open group needs no heading: the compact stats line carries its live
-// count, so the cards start immediately. Later groups keep a visible heading.
+// Open first (soonest deadline), then upcoming (soonest opening date), then
+// unverified pointers, then closed (newest first). The open group needs no
+// heading: the hero and stats line carry its count, so the cards start
+// immediately. Later groups keep a visible heading.
 const groups = [
   {
-    key: 'active',
+    key: 'open',
     label: 'Open now',
-    note: 'Applications open or opening soon. Check the deadline on the official page.',
-    items: sortIndex(activeEntries, 'deadline'),
+    note: 'Applications are open today. Check the deadline on the official page.',
+    items: sortIndex(openEntries, 'deadline'),
   },
   {
-    key: 'unknown',
+    key: 'upcoming',
+    label: 'Opening soon',
+    note: 'Applications are not open yet. The opening date is shown when the provider lists one.',
+    items: upcomingEntries,
+  },
+  {
+    key: 'unverified',
     label: 'Unverified',
-    note: 'Found by the robot. Check the official page before you rely on anything here.',
-    items: leadEntries,
+    note: 'Found elsewhere or not yet checked against an official page. Confirm before you rely on anything here.',
+    items: unverifiedEntries,
   },
   {
     key: 'closed',
@@ -122,6 +151,8 @@ const json = JSON.stringify(entries).replace(/</g, '\\u003c')
         <span><b>{checkedCount}</b> checked scholarships</span>
         <span class="lp-hero__sep" aria-hidden="true"></span>
         <span><b>{openCount}</b> open now</span>
+        <span class="lp-hero__sep" aria-hidden="true"></span>
+        <span><b>{upcomingCount}</b> opening soon</span>
         {updatedLabel && (
           <>
             <span class="lp-hero__sep" aria-hidden="true"></span>
@@ -165,9 +196,12 @@ const json = JSON.stringify(entries).replace(/</g, '\\u003c')
         <li class="lp-stat">
           <span class="lp-stat__value" data-stat="total">{entries.length}</span> total
         </li>
-        <li class="lp-stat lp-stat--live">
+        <li class="lp-stat lp-stat--open">
           <span class="lp-stat__dot" aria-hidden="true"></span>
-          <span class="lp-stat__value" data-stat="live">{activeEntries.length}</span> live
+          <span class="lp-stat__value" data-stat="open">{openEntries.length}</span> open
+        </li>
+        <li class="lp-stat">
+          <span class="lp-stat__value" data-stat="upcoming">{upcomingEntries.length}</span> upcoming
         </li>
         <li class="lp-stat lp-stat--verified">
           <span class="lp-stat__ico" aria-hidden="true"><Icon name="check" size={12} /></span>
@@ -248,7 +282,7 @@ const json = JSON.stringify(entries).replace(/</g, '\\u003c')
     <div id="listing-grid" class="feed lp-feed" data-view="grid" data-list-status="all">
       {groups.map((group) => (
         <>
-          {group.key !== 'active' && (
+          {group.key !== 'open' && (
             <div class="feed-group" data-feed-group={group.key}>
               <h3 class="feed-group__title">
                 {group.label}

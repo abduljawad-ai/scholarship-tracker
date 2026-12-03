@@ -452,7 +452,7 @@ time,
 }
 
 /* --------------------------------------------------------------------------
-   Status badges, chips and pills: lifecycle and evidence, made visible
+   Status badges, chips and pills: cycle state and evidence, made visible
    -------------------------------------------------------------------------- */
 
 .status-badge {
@@ -579,6 +579,14 @@ time,
   border-color: var(--color-verified-border);
   background: var(--color-verified-surface);
   color: var(--color-verified-text);
+}
+
+/* An upcoming cycle gets a dated "Opens…" pill, not an urgency countdown. */
+.deadline-pill--provisional {
+  border-color: var(--color-provisional-border);
+  border-style: dashed;
+  background: var(--color-provisional-surface);
+  color: var(--color-provisional-text);
 }
 
 .deadline-pill--urgent {
@@ -1935,7 +1943,7 @@ legend.field-label {
   grid-template-columns: minmax(0, 1fr);
 }
 
-/* Visible lifecycle groups keep the fixed order (open → unconfirmed → closed)
+/* Visible feed groups keep the fixed order (open → upcoming → unverified → closed)
    readable: a heading spans the grid, a short note explains what it means. */
 .feed-group {
   grid-column: 1 / -1;

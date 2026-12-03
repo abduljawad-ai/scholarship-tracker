@@ -58,16 +58,35 @@ test('the sort pill is available before and after choosing a study level', async
   await expect(sort).toBeVisible()
 })
 
-test('home groups cards active → unknown → closed', async ({ page }) => {
+test('home groups cards open → upcoming → unverified → closed', async ({ page }) => {
   await page.goto('/')
-  const order = await page.$$eval('[data-lifecycle]', (els) =>
-    els.map((e) => e.getAttribute('data-lifecycle') || ''),
+  const order = await page.$$eval('[data-testid="listing-card"]', (els) =>
+    els.map((e) => e.getAttribute('data-group') || ''),
   )
-  const firstUnknown = order.indexOf('unknown')
-  const lastActive = order.lastIndexOf('active')
-  const firstClosed = order.indexOf('closed')
-  if (firstUnknown !== -1 && lastActive !== -1) expect(lastActive).toBeLessThan(firstUnknown)
-  if (firstClosed !== -1 && firstUnknown !== -1) expect(firstUnknown).toBeLessThan(firstClosed)
+  const rank: Record<string, number> = { open: 0, upcoming: 1, unverified: 2, closed: 3 }
+  const ranks = [...new Set(order)].map((group) => rank[group])
+  expect(ranks).toEqual([...ranks].sort((a, b) => a - b))
+  // The four states are real on the first page, not just possible values.
+  expect(new Set(order)).toEqual(new Set(['open', 'upcoming', 'unverified', 'closed']))
+})
+
+test('a home card names Open, Upcoming or Closed, never Active', async ({ page }) => {
+  await page.goto('/')
+  const badges = await page.$$eval('[data-cycle-badge]', (els) =>
+    els.map((el) => (el.textContent || '').trim()),
+  )
+  expect(badges).not.toContain('Active')
+  expect(badges).toContain('Open')
+  expect(badges).toContain('Upcoming')
+  expect(badges).toContain('Closed')
+})
+
+test('an upcoming card shows its opening date, not days left', async ({ page }) => {
+  await page.goto('/')
+  const pill = page.locator('[data-countdown][data-countdown-state="upcoming"]').first()
+  await expect(pill).toBeVisible()
+  await expect(pill).toContainText(/^Opens \d/)
+  await expect(pill).not.toContainText(/days left/)
 })
 
 test('home has no hero stats or proof section', async ({ page }) => {
@@ -76,16 +95,16 @@ test('home has no hero stats or proof section', async ({ page }) => {
   await expect(page.locator('.proof')).toHaveCount(0)
 })
 
-test('home renders visible lifecycle group headings in order', async ({ page }) => {
+test('home renders its group headings in order', async ({ page }) => {
   await page.goto('/')
-  // The home loads the whole feed at once, so every non-empty lifecycle group
-  // is present on a single page and must follow active → unknown → closed.
+  // The open group starts immediately (the hero carries its count). The later
+  // groups keep a visible heading and follow open → upcoming → unverified → closed.
   const groups = await page.$$eval('[data-feed-group]', (els) =>
     els.map((e) => e.getAttribute('data-feed-group') || ''),
   )
   const seen = [...new Set(groups)]
-  expect(seen.length).toBeGreaterThanOrEqual(2)
-  const rank: Record<string, number> = { active: 0, unknown: 1, closed: 2 }
+  expect(seen).toEqual(['upcoming', 'unverified', 'closed'])
+  const rank: Record<string, number> = { upcoming: 1, unverified: 2, closed: 3 }
   const ranks = seen.map((g) => rank[g])
   expect(ranks).toEqual([...ranks].sort((a, b) => a - b))
 })
@@ -187,14 +206,21 @@ test('sort pill changes the feed order and the URL', async ({ page }) => {
   await expect.poll(() => page.evaluate(() => new URL(location.href).searchParams.get('sort'))).toBe('name')
 })
 
-test('status pill narrows the feed to verified listings', async ({ page }) => {
+test('the status pill narrows by cycle state and verification', async ({ page }) => {
   await page.goto('/')
   const total = async () => Number(await page.locator('[data-stat="total"]').textContent())
   const before = await total()
+
+  await page.locator('#status').selectOption('upcoming')
+  await expect(page.locator('#status')).toHaveValue('upcoming')
+  expect(await total()).toBeLessThan(before)
+  const upcomingBadges = await page.locator('[data-cycle-badge]').allTextContents()
+  expect(upcomingBadges.every((label) => label.trim() === 'Upcoming')).toBe(true)
+
   await page.locator('#status').selectOption('verified')
   await expect(page.locator('#status')).toHaveValue('verified')
   expect(await total()).toBeLessThan(before)
-  await expect(page.locator('[data-feed-group="unknown"]')).toHaveCount(0)
+  await expect(page.locator('[data-feed-group="unverified"]')).toHaveCount(0)
 })
 
 test('there is no trust filter control', async ({ page }) => {

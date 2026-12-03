@@ -12,7 +12,7 @@ import StatusPanel from '../../components/StatusPanel.astro'
 import StepsSection from '../../components/StepsSection.astro'
 import TimelineSection from '../../components/TimelineSection.astro'
 import BaseLayout from '../../layouts/BaseLayout.astro'
-import { applyReason, canApply } from '../../lib/apply'
+import { applySummary, canApply } from '../../lib/apply'
 import { APP_NAME } from '../../lib/constants'
 import { countryFlagCode } from '../../lib/country'
 import { loadPrograms } from '../../lib/data'
@@ -59,6 +59,9 @@ const { program } = Astro.props
 const defaultCycle = nextCycle(program) ?? program.cycles[0]
 const updatedDate = formatDate(program.lastUpdated.slice(0, 10))
 const sources: ProgramSource[] = program.sources ?? []
+// Only a verified listing's dates are facts. A reported date stays "Not
+// listed" instead of becoming a countdown the reader might plan around.
+const datesConfirmed = program.verification === 'verified'
 
 function capitalize(value: string): string {
   return value.charAt(0).toUpperCase() + value.slice(1)
@@ -68,7 +71,18 @@ function isClosed(cycle: Cycle): boolean {
   return cycle.status === 'closed' || cycle.status === 'archived'
 }
 
+function statusLabel(cycle: Cycle): string {
+  if (isClosed(cycle)) return 'Closed'
+  return cycle.status === 'open' ? 'Open' : 'Upcoming'
+}
+
+function statusTone(cycle: Cycle): 'verified' | 'provisional' | 'closed' {
+  if (isClosed(cycle)) return 'closed'
+  return cycle.status === 'open' ? 'verified' : 'provisional'
+}
+
 function dateOrListed(cycle: Cycle, field: 'opens' | 'resultsDate' | 'studyStart'): string {
+  if (!datesConfirmed) return 'Not listed'
   return formatDeadline(cycle.dates[field])
 }
 
@@ -76,7 +90,7 @@ function listedDateTime(
   cycle: Cycle,
   field: 'opens' | 'resultsDate' | 'studyStart',
 ): string | undefined {
-  return cycle.dates[field] ?? undefined
+  return datesConfirmed ? (cycle.dates[field] ?? undefined) : undefined
 }
 
 function lastCheckedIso(): string {
@@ -86,16 +100,23 @@ function lastCheckedIso(): string {
 
 function deadlineAnswer(cycle: Cycle): string {
   if (isClosed(cycle)) return 'Closed'
+  if (!datesConfirmed) return 'Not listed'
   return cycle.dates.deadline === null ? 'Not listed' : formatDate(cycle.dates.deadline)
 }
 
 function deadlineDays(cycle: Cycle): number | null {
-  if (isClosed(cycle) || cycle.dates.deadline === null) return null
+  if (isClosed(cycle) || !datesConfirmed || cycle.dates.deadline === null) return null
   return daysUntil(cycle.dates.deadline, new Date())
 }
 
 function deadlineNote(cycle: Cycle): string {
   if (isClosed(cycle)) return 'This cycle has ended.'
+  if (!datesConfirmed) return 'Check the official page'
+  if (cycle.status === 'upcoming') {
+    return cycle.dates.opens === null
+      ? 'Applications are not open yet'
+      : `Applications open ${formatDate(cycle.dates.opens)}`
+  }
   const days = deadlineDays(cycle)
   if (days === null) return 'Check the official page'
   if (days < 0) return 'Past the deadline'
@@ -104,18 +125,21 @@ function deadlineNote(cycle: Cycle): string {
   return `${days} days left`
 }
 
-function applyAnswer(cycle: Cycle): string {
-  if (isClosed(cycle)) return 'Closed'
-  return canApply(cycle) ? 'Open now' : 'Not open'
-}
-
-function applyNote(cycle: Cycle): string {
-  if (isClosed(cycle)) return 'No applications this cycle'
-  return canApply(cycle) ? 'Apply on the official portal' : applyReason(cycle)
+function applyFor(cycle: Cycle): { answer: string; note: string } {
+  const summary = applySummary(cycle)
+  if (!datesConfirmed && canApply(cycle)) {
+    return {
+      answer: summary.answer,
+      note: 'Apply link is unverified — confirm on the official page',
+    }
+  }
+  return summary
 }
 
 function deadlineIso(cycle: Cycle): string | undefined {
-  return !isClosed(cycle) && cycle.dates.deadline !== null ? cycle.dates.deadline : undefined
+  return !isClosed(cycle) && datesConfirmed && cycle.dates.deadline !== null
+    ? cycle.dates.deadline
+    : undefined
 }
 
 const checkedIso = lastCheckedIso()
@@ -144,8 +168,11 @@ const description = `${program.title} at ${program.provider} in ${program.countr
 
 // Answer-first header: the three questions a student asks before reading on.
 const headClosed = isClosed(defaultCycle)
+const headTone = statusTone(defaultCycle)
+const headStatus = statusLabel(defaultCycle)
 const headDeadlineAnswer = deadlineAnswer(defaultCycle)
-const headDeadlineMuted = headClosed || defaultCycle.dates.deadline === null
+const headDeadlineMuted =
+  headClosed || !datesConfirmed || defaultCycle.dates.deadline === null
 const headDeadlineNote = deadlineNote(defaultCycle)
 const fundingKnown = program.funding.type !== 'unknown'
 // The concrete amount is the strongest funding fact, so the summary leads with
@@ -165,8 +192,9 @@ const headFundingNote = fundingKnown
         .join(' · ')
     : program.funding.otherBenefits[0] ?? 'Check the official page for what is covered'
   : 'Check the official page'
-const headApplyAnswer = applyAnswer(defaultCycle)
-const headApplyNote = applyNote(defaultCycle)
+const headApply = applyFor(defaultCycle)
+const headApplyAnswer = headApply.answer
+const headApplyNote = headApply.note
 ---
 
 <BaseLayout
@@ -187,27 +215,31 @@ const headApplyNote = applyNote(defaultCycle)
     <header class="detail-summary">
       <div class="detail-summary__badges">
         <span
-          class:list={[
-            'status-badge',
-            headClosed ? 'status-badge--closed' : 'status-badge--verified',
-          ]}
+          class:list={['status-badge', `status-badge--${headTone}`]}
           data-summary-status
         >
           <span
             class="status-badge__icon"
             data-summary-status-icon="open"
-            hidden={headClosed}
+            hidden={headTone !== 'verified'}
           >
             <Icon name="check" size={13} />
           </span>
           <span
             class="status-badge__icon"
-            data-summary-status-icon="closed"
-            hidden={!headClosed}
+            data-summary-status-icon="upcoming"
+            hidden={headTone !== 'provisional'}
           >
             <Icon name="clock" size={13} />
           </span>
-          <span data-summary-status-text>{capitalize(defaultCycle.status)}</span>
+          <span
+            class="status-badge__icon"
+            data-summary-status-icon="closed"
+            hidden={headTone !== 'closed'}
+          >
+            <Icon name="clock" size={13} />
+          </span>
+          <span data-summary-status-text>{headStatus}</span>
         </span>
         {program.verification === 'unverified' && (
           <span class="status-badge status-badge--unverified" data-verification="unverified">
@@ -273,7 +305,7 @@ const headApplyNote = applyNote(defaultCycle)
           <dt>Deadline</dt>
           <dd>
             <span class="detail-answer__value" data-summary-deadline>
-              {!headClosed && defaultCycle.dates.deadline !== null ? (
+              {!headClosed && datesConfirmed && defaultCycle.dates.deadline !== null ? (
                 <time datetime={defaultCycle.dates.deadline}>{headDeadlineAnswer}</time>
               ) : (
                 headDeadlineAnswer
@@ -328,12 +360,14 @@ const headApplyNote = applyNote(defaultCycle)
           data-cycle-deadline-iso={deadlineIso(cycle)}
           data-cycle-deadline-note={deadlineNote(cycle)}
           data-cycle-deadline-muted={
-            isClosed(cycle) || cycle.dates.deadline === null ? 'true' : 'false'
+            isClosed(cycle) || !datesConfirmed || cycle.dates.deadline === null
+              ? 'true'
+              : 'false'
           }
-          data-cycle-apply={applyAnswer(cycle)}
-          data-cycle-apply-note={applyNote(cycle)}
-          data-cycle-status={capitalize(cycle.status)}
-          data-cycle-status-tone={isClosed(cycle) ? 'closed' : 'verified'}
+          data-cycle-apply={applyFor(cycle).answer}
+          data-cycle-apply-note={applyFor(cycle).note}
+          data-cycle-status={statusLabel(cycle)}
+          data-cycle-status-tone={statusTone(cycle)}
         >
           {cycle.label}
         </button>
@@ -347,11 +381,16 @@ const headApplyNote = applyNote(defaultCycle)
     const isDefault = cycle.cycleId === defaultCycle.cycleId
     const hasTabs = program.cycles.length > 1
     const closed = isClosed(cycle)
-    const deadlineValue = formatDeadline(cycle.dates.deadline)
-    // A closed cycle with no recorded date is a status, not a missing fact.
+    const deadlineValue = datesConfirmed
+      ? formatDeadline(cycle.dates.deadline)
+      : 'Not listed'
+    // A closed cycle with no confirmed date is a status, not a missing fact.
     const timelineDeadline =
-      closed && cycle.dates.deadline === null ? 'Applications closed' : deadlineValue
+      closed && (cycle.dates.deadline === null || !datesConfirmed)
+        ? 'Applications closed'
+        : deadlineValue
     const applyUrl = canApply(cycle) ? cycle.apply.url : null
+    const panelTone = statusTone(cycle)
 
     const guideSteps = program.guide.steps
     const guideDocuments = program.guide.documents
@@ -374,7 +413,8 @@ const headApplyNote = applyNote(defaultCycle)
       {
         label: 'Deadline',
         value: timelineDeadline,
-        dateTime: closed ? undefined : (cycle.dates.deadline ?? undefined),
+        dateTime:
+          closed || !datesConfirmed ? undefined : (cycle.dates.deadline ?? undefined),
       },
       ...(cycle.dates.resultsDate !== null
         ? [
@@ -422,14 +462,9 @@ const headApplyNote = applyNote(defaultCycle)
         <div class="cycle-panel__head">
           <h2>{cycle.label}</h2>
           <ul class="listing-head__badges" aria-label="Cycle status">
-            <li
-              class:list={[
-                'status-badge',
-                closed ? 'status-badge--closed' : 'status-badge--verified',
-              ]}
-            >
-              <Icon name={closed ? 'clock' : 'check'} size={13} />
-              {capitalize(cycle.status)}
+            <li class:list={['status-badge', `status-badge--${panelTone}`]}>
+              <Icon name={closed || panelTone === 'provisional' ? 'clock' : 'check'} size={13} />
+              {statusLabel(cycle)}
             </li>
           </ul>
         </div>
@@ -671,6 +706,7 @@ const headApplyNote = applyNote(defaultCycle)
               officialUrl={program.officialUrl}
               lastChecked={lastCheckedIso()}
               sourceCount={sources.length}
+              unverified={!datesConfirmed}
             />
           </aside>
         </div>
@@ -681,6 +717,7 @@ const headApplyNote = applyNote(defaultCycle)
             label={cycle.label}
             officialUrl={program.officialUrl}
             unverified={program.verification === 'unverified'}
+            upcoming={cycle.status === 'upcoming'}
           />
         )}
       </section>

@@ -69,3 +69,21 @@ test('closed cycle is not eligible', () => {
   const closed = { ...cheveningCycle, status: 'closed' as const }
   expect(evaluateEligibility(chevening, closed, { currentLevel: 'bachelor', nationality: 'PK' }).likelyEligible).toBe(false)
 })
+
+test('an unverified listing never produces a Likely eligible claim', () => {
+  const unverified = { ...chevening, verification: 'unverified' as const }
+  const r = evaluateEligibility(unverified, cheveningCycle, {
+    currentLevel: 'bachelor',
+    nationality: 'PK',
+  })
+  expect(r.likelyEligible).toBe(false)
+})
+
+test('a restriction that excludes Pakistan blocks eligibility when nationalities are empty', () => {
+  // Chevening SIDS states its restriction in `other`, not in `nationalities`.
+  // It is not open to Pakistani students, so it must never read "Likely eligible".
+  const sids = programs.find(p => p.programId === 'chevening')!
+  const cycle = { ...sids.cycles[0]!, status: 'upcoming' as const }
+  const r = evaluateEligibility(sids, cycle, { currentLevel: 'bachelor', nationality: 'PK' })
+  expect(r.likelyEligible).toBe(false)
+})

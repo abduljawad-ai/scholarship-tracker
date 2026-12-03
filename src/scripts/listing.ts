@@ -85,15 +85,18 @@ function initCycleTabs(): void {
     const status = document.querySelector('[data-summary-status]')
     const tone = tab.dataset.cycleStatusTone
     if (status && tone) {
+      status.classList.toggle('status-badge--verified', tone === 'verified')
+      status.classList.toggle('status-badge--provisional', tone === 'provisional')
       status.classList.toggle('status-badge--closed', tone === 'closed')
-      status.classList.toggle('status-badge--verified', tone !== 'closed')
 
-      const openIcon = status.querySelector<HTMLElement>('[data-summary-status-icon="open"]')
-      const closedIcon = status.querySelector<HTMLElement>('[data-summary-status-icon="closed"]')
-      if (openIcon && closedIcon) {
-        openIcon.hidden = tone === 'closed'
-        closedIcon.hidden = tone !== 'closed'
+      const icons = {
+        open: status.querySelector<HTMLElement>('[data-summary-status-icon="open"]'),
+        upcoming: status.querySelector<HTMLElement>('[data-summary-status-icon="upcoming"]'),
+        closed: status.querySelector<HTMLElement>('[data-summary-status-icon="closed"]'),
       }
+      if (icons.open) icons.open.hidden = tone !== 'verified'
+      if (icons.upcoming) icons.upcoming.hidden = tone !== 'provisional'
+      if (icons.closed) icons.closed.hidden = tone !== 'closed'
     }
   }
 

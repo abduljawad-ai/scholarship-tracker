@@ -21,7 +21,9 @@ const data: TrackerData = {
       cycleId: cycle.cycleId,
       label: cycle.label,
       status: cycle.status,
-      deadline: cycle.dates.deadline,
+      // A reported listing's dates are not facts, so the tracker shows none.
+      opens: program.verification === 'verified' ? cycle.dates.opens : null,
+      deadline: program.verification === 'verified' ? cycle.dates.deadline : null,
     })),
   ),
 }
