@@ -301,7 +301,7 @@
         "2026-11-29": 1,
         "2026-12-01": 333,
         "2026-12-02": 401,
-        "2026-12-03": 645
+        "2026-12-03": 646
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -372,7 +372,7 @@
           "callsByDay": {
             "2026-12-01": 113,
             "2026-12-02": 119,
-            "2026-12-03": 228
+            "2026-12-03": 229
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -383,7 +383,7 @@
           "lastError": "lease failed",
           "fingerprint": "63c436fd852eb9ba",
           "disabledAt": null,
-          "lastFailureKind": "network"
+          "lastFailureKind": "request"
         },
         "gemini:8": {
           "callsByDay": {
@@ -17467,41 +17467,34 @@
     "ministry-of-foreign-affairs-mae-romania": {
       "seedId": "romanian-government-scholarships",
       "programId": "ministry-of-foreign-affairs-mae-romania",
-      "status": "researching",
-      "verification": "failed",
+      "status": "published",
+      "verification": "partial",
       "passedFields": [
-        "fundedLevels",
-        "fields",
-        "eligibility.nationalities",
+        "eligibility.minMarks",
         "eligibility.other",
-        "funding.type",
-        "funding.otherBenefits",
-        "cycles[0].dates.deadline",
-        "cycles[0].dates.resultsDate",
-        "cycles[0].apply.url",
-        "cycles[0].label",
-        "applicantStages",
-        "eligibility.minMarks"
+        "guide.steps",
+        "details",
+        "cycles[0].label"
       ],
       "attempts": 11,
-      "notes": "The Ministry of Foreign Affairs (MAE) Romania scholarship is for non-EU citizens. I have identified the official portal and need to fetch the 'About the programme' page to extract specific eligibility, documents, and cycle details.",
+      "notes": "The Ministry of Foreign Affairs (MAE) Romania scholarship is a government-funded program for non-EU citizens. The program requires candidates to have good academic results, specifically a minimum average of 7 or a 'Good' score in their last graduated school. The application process involves creating an account on the official portal, submitting an application, and awaiting results.",
       "sources": [
         "https://scholarships.studyinromania.gov.ro/"
       ],
       "sourceHashes": {
-        "https://scholarships.studyinromania.gov.ro/": "cee5e717d3f0bd2d1ae58cf895353d3378f4f534dd77ce8443ff5869297c9e9a",
+        "https://scholarships.studyinromania.gov.ro/": "5542bcd35a9ee830cd37819c2d675649eab2d8889933bdd31871933888a7dc03",
         "https://studyinromania.gov.ro/mfa_2026-2027": "6cffaa97678a7266ff7d3f9a000a71f0eb9bda3b3cada011beb73283477dc97d",
         "https://scholarships.studyinromania.gov.ro/?page=about-the-programme": "bc34cafd4f444dfa8724656af2e06786f35a2f19849a67425fb9ef9670115f89",
         "https://scholarships.studyinromania.gov.ro/scholarship-auth": "a7c66b913f2a868630c096ef737e8bfe82eb0f410aaf98929f9ca92f86b9563b",
         "https://scholarships.studyinromania.gov.ro/scholarship-faq": "94aebfde4d42be57f41644c2bd61cf69c134ed66c5662b90993efc87a3bb9145",
         "https://scholarships.studyinromania.gov.ro/scholarship-about": "32277fcc1798dac5fab08ffb26142eec0a4a283886253b9d58a8c43c2608f370"
       },
-      "lastResearchedAt": "2026-12-02T04:16:44.314Z",
-      "turns": 76,
-      "fetches": 25,
+      "lastResearchedAt": "2026-12-03T10:39:09.018Z",
+      "turns": 79,
+      "fetches": 26,
       "searches": 9,
-      "inputTokens": 155601,
-      "outputTokens": 28559,
+      "inputTokens": 162068,
+      "outputTokens": 32145,
       "lastError": null,
       "updatedAt": "2026-12-03T10:39:09.018Z"
     },

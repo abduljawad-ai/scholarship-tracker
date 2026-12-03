@@ -1,89 +1,80 @@
 {
   "programId": "ministry-of-foreign-affairs-mae-romania",
   "seedId": "romanian-government-scholarships",
-  "researchedAt": "2026-12-02T04:16:44.314Z",
-  "notes": "The Ministry of Foreign Affairs (MAE) Scholarships for 2026-2027 are open to non-EU citizens, including Pakistanis. The program covers Bachelor's, Master's, and PhD levels. Applications are submitted online via the official portal. Deadline is 31 March 2026. Medicine, Dental Medicine, and Pharmacy are excluded.",
+  "researchedAt": "2026-12-03T10:39:09.018Z",
+  "notes": "The Ministry of Foreign Affairs (MAE) Romania scholarship is a government-funded program for non-EU citizens. The program requires candidates to have good academic results, specifically a minimum average of 7 or a 'Good' score in their last graduated school. The application process involves creating an account on the official portal, submitting an application, and awaiting results.",
   "sources": [
     {
       "url": "https://scholarships.studyinromania.gov.ro/",
       "title": null,
       "parentUrl": null,
       "class": "gov"
-    },
-    {
-      "url": "https://studyinromania.gov.ro/mfa_2026-2027",
-      "title": null,
-      "parentUrl": "https://scholarships.studyinromania.gov.ro/",
-      "class": "gov"
     }
   ],
   "support": [
     {
-      "field": "cycles[0].dates.deadline",
-      "value": "2026-03-31",
-      "sourceUrl": "https://studyinromania.gov.ro/mfa_2026-2027",
-      "quote": "Deadline for submitting your application: 31 March 2026"
+      "field": "eligibility.other",
+      "value": "Non-EU citizens",
+      "sourceUrl": "https://scholarships.studyinromania.gov.ro/",
+      "quote": "Each year, the Romanian Government, through the Ministry of Foreign Affairs, provides a number of scholarships to citizens from non-EU countries."
     },
     {
-      "field": "cycles[0].dates.resultsDate",
-      "value": "2026-07-15",
-      "sourceUrl": "https://studyinromania.gov.ro/mfa_2026-2027",
-      "quote": "Announcing the selection results: around 15 July 2026"
+      "field": "eligibility.minMarks",
+      "value": "7",
+      "sourceUrl": "https://scholarships.studyinromania.gov.ro/",
+      "quote": "Only candidates having good results in education, respectively an average of the study years, for the last graduated school, of at least 7 (seven) corresponding to the scoring system in Romania or the \"Good\" score, as the case, are eligible."
     },
     {
-      "field": "cycles[0].apply.url",
-      "value": "https://scholarships.studyinromania.gov.ro/",
-      "sourceUrl": "https://studyinromania.gov.ro/mfa_2026-2027",
-      "quote": "The application process takes place exclusively online, via the dedicated Scholarships platform!"
+      "field": "guide.steps",
+      "value": "Create an account",
+      "sourceUrl": "https://scholarships.studyinromania.gov.ro/",
+      "quote": "1\nCreate an account"
+    },
+    {
+      "field": "guide.steps",
+      "value": "Apply for a scholarship",
+      "sourceUrl": "https://scholarships.studyinromania.gov.ro/",
+      "quote": "2\nApply for a scholarship"
+    },
+    {
+      "field": "guide.steps",
+      "value": "Get an answer",
+      "sourceUrl": "https://scholarships.studyinromania.gov.ro/",
+      "quote": "3\nGet an answer"
+    },
+    {
+      "field": "guide.steps",
+      "value": "Study in Romania",
+      "sourceUrl": "https://scholarships.studyinromania.gov.ro/",
+      "quote": "4\nStudy in Romania"
     }
   ],
-  "sectionSources": {
-    "cycles": [
-      "https://studyinromania.gov.ro/mfa_2026-2027"
-    ]
-  },
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the source indicates these are the levels being funded. For a scholarship to pursue a higher degree, the applicant stage should be the level already held (e.g., 'intermediate' for bachelor applicants, 'bachelor' for master applicants)."
-      },
-      {
-        "field": "eligibility.minMarks",
-        "problem": "The source specifies a minimum academic requirement of at least 7 (or 'Good' score), but the draft lists this as null."
+        "field": "sources[0].lastVerified",
+        "problem": "The date 2026-12-03 is in the future and cannot be a valid verification date."
       }
     ],
-    "fixes": {
-      "applicantStages": [
-        "intermediate",
-        "bachelor"
-      ],
-      "eligibility.minMarks": "7"
-    },
+    "fixes": {},
     "passedFields": [
-      "fundedLevels",
-      "fields",
-      "eligibility.nationalities",
+      "eligibility.minMarks",
       "eligibility.other",
-      "funding.type",
-      "funding.otherBenefits",
-      "cycles[0].dates.deadline",
-      "cycles[0].dates.resultsDate",
-      "cycles[0].apply.url",
-      "cycles[0].label",
-      "applicantStages",
-      "eligibility.minMarks"
+      "guide.steps",
+      "details",
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
-    "warning": "same-provider-key"
+    "keyLabel": "gemini:1",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
-    "turns": 5,
-    "fetches": 2,
-    "searches": 2,
-    "inputTokens": 11390,
-    "outputTokens": 2585
+    "turns": 3,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 6467,
+    "outputTokens": 3586
   }
 }
