@@ -1,75 +1,79 @@
 {
   "programId": "sindh-matric-scholarship",
   "seedId": "sindh-matric",
-  "researchedAt": "2026-12-02T19:18:54.794Z",
-  "notes": "The Sindh School Education Scholarship Program (SSESP) is a fully funded government initiative for students in Sindh, Pakistan. The official page confirms the program supports post-primary education up to higher secondary level. A recent announcement indicates a deadline of 25 February 2026 for Class VIII applicants.",
+  "researchedAt": "2026-12-03T10:36:32.719Z",
+  "notes": "The Sindh School Education Scholarship Program (SSESP) is a government-led initiative by the Sindh Education Foundation, Government of Sindh, providing scholarships for students in Class VIII. The program maintains an online portal for application and result announcements.",
   "sources": [
     {
       "url": "https://www.sef.org.pk/scholarship",
       "title": null,
       "parentUrl": null,
       "class": "official-provider"
+    },
+    {
+      "url": "https://sef.org.pk/ssesp/apply",
+      "title": null,
+      "parentUrl": "https://www.sef.org.pk/scholarship",
+      "class": "official-provider"
     }
   ],
   "support": [
+    {
+      "field": "applicantStages",
+      "value": [
+        "grade-8"
+      ],
+      "sourceUrl": "https://www.sef.org.pk/scholarship",
+      "quote": "SSESP Scholarships for Class VIII - Last Date to Apply: 25 February 2026"
+    },
     {
       "field": "cycles[0].dates.deadline",
       "value": "2026-02-25",
       "sourceUrl": "https://www.sef.org.pk/scholarship",
       "quote": "SSESP Scholarships for Class VIII - Last Date to Apply: 25 February 2026"
+    },
+    {
+      "field": "cycles[0].apply.url",
+      "value": "https://www.sef.org.pk/scholarship",
+      "sourceUrl": "https://www.sef.org.pk/scholarship",
+      "quote": "Candidates may check Result by logging on SSESP Portal"
     }
   ],
-  "sectionSources": {
-    "cycles": [
-      "https://www.sef.org.pk/scholarship"
-    ]
-  },
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "applicantStages",
-        "problem": "The draft lists 'matric' as the applicant stage, but the source states the scholarship is for 'Class VIII' students to pursue post-primary education. 'Matric' is incorrect for a student currently in 8th grade."
+        "field": "cycles[0].apply.url",
+        "problem": "The provided URL is the main scholarship page, but the excerpt lists a specific 'Apply SSESP' link which is likely the correct portal URL."
       },
       {
-        "field": "fundedLevels",
-        "problem": "The draft lists 'intermediate' as the funded level, but the source states the program supports education 'up-to higher secondary level'. While this includes intermediate, the primary target is post-primary education starting from 9th grade."
-      },
-      {
-        "field": "cycles[0].status",
-        "problem": "The draft marks the 2026 cycle as 'closed' based on a deadline of 2026-02-25, but the source page explicitly lists 'Scholarship Application AY 2026-27 Result Announced', confirming the cycle is closed, but the deadline provided in the draft is a past date for a cycle that has already concluded."
+        "field": "sources",
+        "problem": "The source https://sef.org.pk/ssesp/apply returns a 404 error in the provided excerpts."
       }
     ],
     "fixes": {
-      "applicantStages": [
-        "matric"
-      ],
-      "fundedLevels": [
-        "matric",
-        "intermediate"
-      ],
-      "cycles[0].status": "closed"
+      "cycles[0].apply.url": "https://sef.org.pk/ssesp/apply"
     },
     "passedFields": [
+      "applicantStages",
       "fields",
       "eligibility.nationalities",
       "eligibility.other",
-      "funding.type",
+      "details",
       "cycles[0].dates.deadline",
       "cycles[0].label",
-      "applicantStages",
-      "fundedLevels",
-      "cycles[0].status"
+      "cycles[0].apply.url"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
-    "warning": "same-provider-key"
+    "keyLabel": "gemini:2",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
-    "turns": 2,
-    "fetches": 1,
+    "turns": 3,
+    "fetches": 2,
     "searches": 0,
-    "inputTokens": 3785,
-    "outputTokens": 1205
+    "inputTokens": 4894,
+    "outputTokens": 1215
   }
 }

@@ -121,12 +121,12 @@
         "2026-11-29": 91,
         "2026-12-01": 74,
         "2026-12-02": 344,
-        "2026-12-03": 47
+        "2026-12-03": 48
       },
       "tokensByDay": {
         "2026-12-01": 113911,
         "2026-12-02": 816989,
-        "2026-12-03": 119278
+        "2026-12-03": 119833
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -137,12 +137,12 @@
             "2026-11-29": 17,
             "2026-12-01": 6,
             "2026-12-02": 44,
-            "2026-12-03": 22
+            "2026-12-03": 23
           },
           "tokensByDay": {
             "2026-12-01": 8376,
             "2026-12-02": 102216,
-            "2026-12-03": 64726
+            "2026-12-03": 65281
           },
           "cooldownUntil": null,
           "lastError": null,
@@ -301,12 +301,12 @@
         "2026-11-29": 1,
         "2026-12-01": 333,
         "2026-12-02": 401,
-        "2026-12-03": 613
+        "2026-12-03": 616
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
-        "2026-12-03": 1581939
+        "2026-12-03": 1587493
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -356,12 +356,12 @@
             "2026-11-29": 1,
             "2026-12-01": 92,
             "2026-12-02": 122,
-            "2026-12-03": 210
+            "2026-12-03": 211
           },
           "tokensByDay": {
             "2026-12-01": 151993,
             "2026-12-02": 85472,
-            "2026-12-03": 534123
+            "2026-12-03": 536716
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -372,12 +372,12 @@
           "callsByDay": {
             "2026-12-01": 113,
             "2026-12-02": 119,
-            "2026-12-03": 216
+            "2026-12-03": 217
           },
           "tokensByDay": {
             "2026-12-01": 183827,
             "2026-12-02": 71697,
-            "2026-12-03": 573493
+            "2026-12-03": 576454
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -389,7 +389,7 @@
           "callsByDay": {
             "2026-12-01": 128,
             "2026-12-02": 160,
-            "2026-12-03": 187
+            "2026-12-03": 188
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -399,7 +399,7 @@
           "cooldownUntil": null,
           "lastError": "lease failed",
           "fingerprint": "705c0dfddf89c450",
-          "lastFailureKind": "network"
+          "lastFailureKind": "request"
         }
       }
     }
@@ -16292,38 +16292,37 @@
     "sindh-matric-scholarship": {
       "seedId": "sindh-matric",
       "programId": "sindh-matric-scholarship",
-      "status": "failed",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
+        "applicantStages",
         "fields",
         "eligibility.nationalities",
         "eligibility.other",
-        "funding.type",
+        "details",
         "cycles[0].dates.deadline",
         "cycles[0].label",
-        "applicantStages",
-        "fundedLevels",
-        "cycles[0].status"
+        "cycles[0].apply.url"
       ],
-      "attempts": 12,
-      "notes": "The Sindh School Education Scholarship Program (SSESP) is a government-run initiative by the Sindh Education Foundation (SEF) aimed at supporting post-primary education. The official website provides a landing page and a research report (2022-2023) confirming the program's existence and scope, but it does not currently list active application cycles, deadlines, or specific eligibility criteria for new applicants. I have sufficient information to conclude that the program is an ongoing institutional scholarship rather than a public-facing application portal at this time.",
+      "attempts": 13,
+      "notes": "The Sindh School Education Scholarship Program (SSESP) is a government-led initiative by the Sindh Education Foundation, Government of Sindh, providing scholarships for students in Class VIII. The program maintains an online portal for application and result announcements.",
       "sources": [
         "https://www.sef.org.pk/scholarship",
-        "https://sef.org.pk/public/files/1726474878.pdf"
+        "https://sef.org.pk/ssesp/apply"
       ],
       "sourceHashes": {
-        "https://www.sef.org.pk/scholarship": "be3b076b74e409be74a7d18dde9bf9d498d2ea91f109a125fd65ec6bf359a773",
+        "https://www.sef.org.pk/scholarship": "dcd2498bd4222fc33c48623a8848ee651d63820422e8fbabc4806c34b39d3c1d",
         "https://sef.org.pk/ssesp/apply": "16be4378975976dbeb73edb018940d71694f203d5bf36b8f1efed3703c7a3c0b",
         "https://sef.org.pk/public/files/1726474878.pdf": "613bf2f763baff50c27316c716af3c7f50822f50862729b849b7792d6045a78d"
       },
-      "lastResearchedAt": "2026-12-02T19:18:54.794Z",
-      "turns": 42,
-      "fetches": 13,
+      "lastResearchedAt": "2026-12-03T10:36:32.719Z",
+      "turns": 45,
+      "fetches": 15,
       "searches": 15,
-      "inputTokens": 83293,
-      "outputTokens": 19678,
-      "lastError": "empty draft",
-      "updatedAt": "2026-12-02T21:13:36.405Z"
+      "inputTokens": 88187,
+      "outputTokens": 20893,
+      "lastError": null,
+      "updatedAt": "2026-12-03T10:36:32.719Z"
     },
     "turkiye-burslari": {
       "seedId": "turkiye",
@@ -19009,7 +19008,7 @@
     "sindh-girls-stipend": {
       "seedId": "sindh-girls-stipend",
       "programId": "sindh-girls-stipend",
-      "status": "published",
+      "status": "failed",
       "verification": "partial",
       "passedFields": [
         "fields",
@@ -19021,7 +19020,7 @@
         "fundedLevels",
         "applicantStages"
       ],
-      "attempts": 1,
+      "attempts": 2,
       "notes": "The Girls Stipend Program is an ongoing government initiative by the School Education and Literacy Department, Government of Sindh, providing financial assistance to girls in grades VI-X in public schools. It is not a competitive scholarship with a deadline but an entitlement program for eligible students. Data is collected via schools and district teams.",
       "sources": [
         "https://sindheducation.gov.pk/pages.jsp?page=GirlsStipendProgram-Overcomingabarriertofemaleeducation"
@@ -19035,8 +19034,8 @@
       "searches": 0,
       "inputTokens": 6010,
       "outputTokens": 1565,
-      "lastError": null,
-      "updatedAt": "2026-12-02T21:13:36.405Z"
+      "lastError": "no page read",
+      "updatedAt": "2026-12-03T10:36:32.719Z"
     },
     "chevening": {
       "seedId": "candidate:chevening-sids-scholarship-2026",
