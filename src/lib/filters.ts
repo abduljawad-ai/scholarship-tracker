@@ -4,11 +4,57 @@ import type { Program, Lead } from "./schema"
 import { isActive, latestClosedCycle, nextCycle } from "./selectors"
 import { evaluateEligibility } from "./eligibility"
 
-/** The state of the one cycle a card shows. "unknown" is a lead, never a program. */
+/** A cycle state a reader can filter on. "unknown" is a lead, never a program. */
 export type IndexCycleStatus = "open" | "upcoming" | "closed" | "unknown"
 
 /** The home feed's fixed group order: open → upcoming → unverified → closed. */
 export type FeedGroup = "open" | "upcoming" | "unverified" | "closed"
+
+/** The facets a reader can narrow by. Every one is multi-select. */
+export type CycleFilter = Exclude<IndexCycleStatus, "unknown">
+export type TrustFilter = "verified" | "unverified"
+export type FundingFilter = "fully" | "tuition" | "stipend" | "partial" | "unknown"
+
+export interface FilterState {
+  query: string
+  /** OR within the facet: a program matches when it carries any chosen level. */
+  levels: StudyLevel[]
+  /** OR within the facet. Empty means "every country". */
+  countries: string[]
+  /** OR within the facet. Empty means "every cycle state". */
+  cycles: CycleFilter[]
+  /** OR within the facet. Empty means "every trust tier". */
+  trust: TrustFilter[]
+  /** OR within the facet. Empty means "every funding type". */
+  funding: FundingFilter[]
+  currentLevel: StudyLevel | "none"
+  eligibleOnly: boolean
+  sort: IndexSort
+}
+
+export const EMPTY_FILTERS: FilterState = {
+  query: "",
+  levels: [],
+  countries: [],
+  cycles: [],
+  trust: [],
+  funding: [],
+  currentLevel: "none",
+  eligibleOnly: false,
+  sort: "newest",
+}
+
+/** How many facets carry at least one choice. Drives the trigger's count badge. */
+export function activeFilterCount(filters: FilterState): number {
+  let n = 0
+  if (filters.levels.length > 0) n += 1
+  if (filters.countries.length > 0) n += 1
+  if (filters.cycles.length > 0) n += 1
+  if (filters.trust.length > 0) n += 1
+  if (filters.funding.length > 0) n += 1
+  if (filters.eligibleOnly) n += 1
+  return n
+}
 
 export interface ProgramIndexEntry {
   programId: string
@@ -45,26 +91,17 @@ export interface ProgramIndexEntry {
   sourceUrl?: string
 }
 
-export interface FilterState {
-  query: string
-  level: StudyLevel | "all"
-  country?: string | "all"
-  currentLevel: StudyLevel | "none"
-  eligibleOnly: boolean
-  funding: "all" | "fully" | "stipend" | "tuition" | "partial"
-  deadlineWindow: "all" | "30" | "90"
-  status: "active" | "archived" | "all"
-  /** "verified" / "unverified" narrows by the program's verification tier. */
-  verification: "all" | "verified" | "unverified"
-  /** "open" / "upcoming" narrows by the selected cycle's state. */
-  cycleStatus?: "open" | "upcoming"
+/** Maps a funding facet choice onto the stored funding type. */
+const FUNDING_TO_TYPE: Record<FundingFilter, FundingType> = {
+  fully: "fully-funded",
+  tuition: "tuition",
+  stipend: "stipend",
+  partial: "partial",
+  unknown: "unknown",
 }
 
-const FUNDING_FILTER: Record<Exclude<FilterState["funding"], "all">, FundingType> = {
-  fully: "fully-funded",
-  stipend: "stipend",
-  tuition: "tuition",
-  partial: "partial",
+function matchesFunding(type: FundingType, choices: FundingFilter[]): boolean {
+  return choices.some((choice) => FUNDING_TO_TYPE[choice] === type)
 }
 
 const FUNDING_SCORE: Record<FundingType, number> = {
@@ -188,45 +225,38 @@ export function matchesQuery(entry: ProgramIndexEntry, query: string): boolean {
   return haystack.some((s) => s.includes(q))
 }
 
-function addDays(dateStr: string, days: number): string {
-  const d = new Date(dateStr + "T00:00:00Z")
-  d.setUTCDate(d.getUTCDate() + days)
-  return d.toISOString().slice(0, 10)
-}
-
 export function filterIndex(
   entries: ProgramIndexEntry[],
   filters: FilterState,
-  now: Date,
 ): ProgramIndexEntry[] {
-  const today = now.toISOString().slice(0, 10)
   const result: ProgramIndexEntry[] = []
 
   for (const entry of entries) {
     if (!matchesQuery(entry, filters.query)) continue
-    if (filters.level !== "all" && !entry.fundedLevels.includes(filters.level)) continue
-    if (filters.country && filters.country !== "all" && entry.country !== filters.country) continue
-    if (filters.status !== "all") {
-      // A lead is neither active nor closed; it only ever belongs to the
-      // unverified group, so the closed filter must not sweep it in.
-      if (entry.kind !== "program") continue
-      if (entry.status !== filters.status) continue
+
+    // Every facet is OR inside, AND across. An empty facet is "no opinion".
+    if (filters.levels.length > 0 && !filters.levels.some((l) => entry.fundedLevels.includes(l))) {
+      continue
     }
-    if (filters.cycleStatus && entry.cycleStatus !== filters.cycleStatus) continue
-    if (filters.verification !== "all" && entry.verification !== filters.verification) continue
+    if (filters.countries.length > 0 && !filters.countries.includes(entry.country)) continue
+    if (filters.trust.length > 0 && !filters.trust.includes(entry.verification)) continue
+    if (filters.funding.length > 0 && !matchesFunding(entry.fundingType, filters.funding)) {
+      continue
+    }
+
+    // A cycle filter is a statement about a cycle a student can act on, so it
+    // only applies to verified listings. A reported listing has no published
+    // cycle state and is never swept into Open or Closed.
+    if (filters.cycles.length > 0) {
+      if (entry.verification !== "verified") continue
+      if (!filters.cycles.includes(entry.cycleStatus as CycleFilter)) continue
+    }
+
     if (filters.eligibleOnly && filters.currentLevel !== "none") {
       if (entry.status !== "active") continue
       if (!entry.likelyEligibleFor.includes(filters.currentLevel)) continue
     }
-    if (filters.funding !== "all" && entry.fundingType !== FUNDING_FILTER[filters.funding]) continue
-    if (filters.deadlineWindow !== "all") {
-      const n = Number(filters.deadlineWindow)
-      if (entry.nextDeadline === null) continue
-      const deadline = entry.nextDeadline
-      if (deadline < today) continue
-      const end = addDays(today, n)
-      if (deadline > end) continue
-    }
+
     result.push(entry)
   }
 
@@ -234,6 +264,85 @@ export function filterIndex(
 }
 
 export type IndexSort = "newest" | "best-funded" | "deadline" | "name"
+
+export const INDEX_SORTS: readonly IndexSort[] = [
+  "newest",
+  "best-funded",
+  "deadline",
+  "name",
+]
+
+const CYCLE_VALUES: readonly CycleFilter[] = ["open", "upcoming", "closed"]
+const TRUST_VALUES: readonly TrustFilter[] = ["verified", "unverified"]
+const FUNDING_VALUES: readonly FundingFilter[] = [
+  "fully",
+  "tuition",
+  "stipend",
+  "partial",
+  "unknown",
+]
+
+function isOneOf<T extends string>(value: string, allowed: readonly T[]): value is T {
+  return (allowed as readonly string[]).includes(value)
+}
+
+function splitList(value: string | null): string[] {
+  if (value === null) return []
+  return value
+    .split(",")
+    .map((part) => part.trim())
+    .filter((part) => part !== "")
+}
+
+/**
+ * The one codec for filter state. The panel, the chips, the URL and the tests
+ * all go through it, so a shared link can never mean something different from
+ * what the reader sees. Unknown values are dropped rather than trusted.
+ */
+export function filtersFromParams(params: URLSearchParams): FilterState {
+  const levels = splitList(params.get("level")).filter((level) =>
+    isOneOf(level, STUDY_LEVELS),
+  ) as StudyLevel[]
+  const countries = splitList(params.get("country"))
+  const cycles = splitList(params.get("cycle")).filter((cycle) =>
+    isOneOf(cycle, CYCLE_VALUES),
+  ) as CycleFilter[]
+  const trust = splitList(params.get("trust")).filter((tier) =>
+    isOneOf(tier, TRUST_VALUES),
+  ) as TrustFilter[]
+  const funding = splitList(params.get("funding")).filter((type) =>
+    isOneOf(type, FUNDING_VALUES),
+  ) as FundingFilter[]
+  const sortParam = params.get("sort")
+  const currentParam = params.get("current")
+
+  return {
+    query: params.get("q") ?? "",
+    levels,
+    countries,
+    cycles,
+    trust,
+    funding,
+    currentLevel:
+      currentParam !== null && isOneOf(currentParam, STUDY_LEVELS) ? currentParam : "none",
+    eligibleOnly: params.get("eligible") === "1",
+    sort: isOneOf(sortParam ?? "", INDEX_SORTS) ? (sortParam as IndexSort) : "newest",
+  }
+}
+
+export function filtersToParams(filters: FilterState): URLSearchParams {
+  const params = new URLSearchParams()
+  if (filters.query.trim() !== "") params.set("q", filters.query.trim())
+  if (filters.levels.length > 0) params.set("level", filters.levels.join(","))
+  if (filters.countries.length > 0) params.set("country", filters.countries.join(","))
+  if (filters.cycles.length > 0) params.set("cycle", filters.cycles.join(","))
+  if (filters.trust.length > 0) params.set("trust", filters.trust.join(","))
+  if (filters.funding.length > 0) params.set("funding", filters.funding.join(","))
+  if (filters.currentLevel !== "none") params.set("current", filters.currentLevel)
+  if (filters.eligibleOnly) params.set("eligible", "1")
+  if (filters.sort !== "newest") params.set("sort", filters.sort)
+  return params
+}
 
 export function sortIndex(
   entries: ProgramIndexEntry[],

@@ -5,7 +5,7 @@ import { APP_NAME } from '../lib/constants'
 
 <BaseLayout
   title={`Page not found | ${APP_NAME}`}
-  description="This page does not exist. Browse current scholarships or the archive of closed cycles."
+  description="This page does not exist. Browse current scholarships or the closed cycles still listed on the home feed."
   noindex
 >
   <section class="missing" aria-labelledby="not-found-title">
@@ -15,13 +15,13 @@ import { APP_NAME } from '../lib/constants'
       <p class="eyebrow">Missing notice</p>
       <h1 id="not-found-title">Page not found</h1>
       <p class="lede">
-        That page does not exist. It may have moved, or the scholarship may have closed and joined
-        the archive.
+        That page does not exist. It may have moved, or the scholarship may have closed and is now
+        listed under Closed on the home feed.
       </p>
 
       <div class="missing__actions">
         <a class="button--primary" href="/">Browse scholarships</a>
-        <a class="button--quiet" href="/archive/">Browse the archive</a>
+        <a class="button--quiet" href="/?cycle=closed">Browse closed cycles</a>
       </div>
 
       <p class="missing__note">

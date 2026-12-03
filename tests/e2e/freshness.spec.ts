@@ -42,7 +42,7 @@ test('a visible notice is dismissible per session', async ({ page }) => {
 })
 
 test('every page carries the data status element', async ({ page }) => {
-  for (const path of ['/about/', '/archive/', '/my-applications/']) {
+  for (const path of ['/about/', '/my-applications/']) {
     await page.goto(path)
     const banner = page.getByTestId('freshness-banner')
     await expect(banner).toBeAttached()

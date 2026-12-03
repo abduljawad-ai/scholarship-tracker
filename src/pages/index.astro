@@ -1,9 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro'
-import CompactFilters from '../components/CompactFilters.astro'
 import EmptyState from '../components/EmptyState.astro'
+import FilterPanel from '../components/FilterPanel.astro'
 import Icon from '../components/Icon.astro'
 import ListingCard from '../components/ListingCard.astro'
+import Pagination from '../components/Pagination.astro'
 import { APP_NAME } from '../lib/constants'
 import { loadPrograms, loadLeadsFrom, visibleLeads } from '../lib/data'
 import {
@@ -164,56 +165,34 @@ const json = JSON.stringify(entries).replace(/</g, '\\u003c')
   </section>
 
   <section class="lp-search" aria-label="Find a scholarship">
-    <form class="lp-search__form" data-filter-form method="get" action="/">
-      <div class="lp-searchbar" role="search">
-        <span class="lp-searchbar__icon"><Icon name="search" size={21} /></span>
-        <label class="sr-only" for="search">Search</label>
-        <input
-          id="search"
-          type="search"
-          name="q"
-          data-filter="q"
-          data-home-search
-          data-wide-placeholder="Search by scholarship, provider or country..."
-          placeholder="Search scholarships..."
-          autocomplete="off"
-        />
-        <button type="submit" class="lp-searchbar__button" data-find-submit>
-          <span>Search</span>
-          <Icon name="arrow-right" size={19} />
-        </button>
-      </div>
+    <div class="lp-searchbar" role="search" data-search-form>
+      <span class="lp-searchbar__icon"><Icon name="search" size={21} /></span>
+      <label class="sr-only" for="search">Search</label>
+      <input
+        id="search"
+        type="search"
+        name="q"
+        data-filter="q"
+        data-home-search
+        data-wide-placeholder="Search by scholarship, provider or country..."
+        placeholder="Search scholarships..."
+        autocomplete="off"
+      />
+      <button type="submit" class="lp-searchbar__button" data-find-submit>
+        <span>Search</span>
+        <Icon name="arrow-right" size={19} />
+      </button>
+    </div>
 
-      <CompactFilters countries={countries} />
-    </form>
+    <FilterPanel countries={countries} />
   </section>
 
   <section class="lp-results" id="scholarships" aria-labelledby="results-title">
     <h2 id="results-title" class="sr-only">Scholarships</h2>
 
     <div class="lp-results__bar">
-      <ul class="lp-stats" data-results-stats aria-live="polite" aria-atomic="true">
-        <li class="lp-stat">
-          <span class="lp-stat__value" data-stat="total">{entries.length}</span> total
-        </li>
-        <li class="lp-stat lp-stat--open">
-          <span class="lp-stat__dot" aria-hidden="true"></span>
-          <span class="lp-stat__value" data-stat="open">{openEntries.length}</span> open
-        </li>
-        <li class="lp-stat">
-          <span class="lp-stat__value" data-stat="upcoming">{upcomingEntries.length}</span> upcoming
-        </li>
-        <li class="lp-stat lp-stat--verified">
-          <span class="lp-stat__ico" aria-hidden="true"><Icon name="check" size={12} /></span>
-          <span class="lp-stat__value" data-stat="verified">{verifiedCount}</span> verified
-        </li>
-        <li class="lp-stat lp-stat--unverified">
-          <span class="lp-stat__dot" aria-hidden="true"></span>
-          <span class="lp-stat__value" data-stat="unverified">{unverifiedCount}</span> unverified
-        </li>
-      </ul>
-      <a class="lp-view-all" href="/archive/">
-        Browse archive
+      <a class="lp-view-all" href="/?cycle=closed">
+        Browse closed cycles
         <Icon name="arrow-right" size={15} />
       </a>
     </div>
@@ -296,8 +275,18 @@ const json = JSON.stringify(entries).replace(/</g, '\\u003c')
       ))}
     </div>
 
+    <Pagination />
+
     <EmptyState />
   </section>
+
+  <div class="lp-footer-stats" data-results-stats aria-live="polite" aria-atomic="true">
+    <span class="lp-footer-stat"><span data-stat="total">{entries.length}</span> total</span>
+    <span class="lp-footer-stat"><span data-stat="open">{openEntries.length}</span> open</span>
+    <span class="lp-footer-stat"><span data-stat="upcoming">{upcomingEntries.length}</span> upcoming</span>
+    <span class="lp-footer-stat"><span data-stat="verified">{verifiedCount}</span> verified</span>
+    <span class="lp-footer-stat"><span data-stat="unverified">{unverifiedCount}</span> unverified</span>
+  </div>
 
   <script type="application/json" id="program-index" is:inline set:html={json}></script>
 

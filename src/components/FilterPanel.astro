@@ -1,0 +1,291 @@
+---
+// One filter control for the home feed. Every facet is a dropdown: click the
+// field to reveal its options, click an option to select it, click it again to
+// unselect. Cycle, Trust, Funding, Study level and Country are multi-select;
+// Sort is single-select.
+//
+// The panel stages a draft and Apply commits it. Hidden inputs mirror every
+// dropdown selection, so the same form still submits valid GET parameters
+// without any client script.
+import Icon from './Icon.astro'
+import { STUDY_LEVEL_GROUPS } from '../lib/constants'
+import { studyLevelLabel } from '../lib/format'
+
+interface Props {
+  countries: string[]
+}
+
+const { countries } = Astro.props
+
+const CYCLE_OPTIONS = [
+  { value: 'open', label: 'Open' },
+  { value: 'upcoming', label: 'Upcoming' },
+  { value: 'closed', label: 'Closed' },
+] as const
+
+const TRUST_OPTIONS = [
+  { value: 'verified', label: 'Verified' },
+  { value: 'unverified', label: 'Unverified' },
+] as const
+
+const FUNDING_OPTIONS = [
+  { value: 'fully', label: 'Fully funded' },
+  { value: 'tuition', label: 'Tuition covered' },
+  { value: 'stipend', label: 'Stipend' },
+  { value: 'partial', label: 'Partial funding' },
+  { value: 'unknown', label: 'Not confirmed' },
+] as const
+
+const SORT_OPTIONS = [
+  { value: 'newest', label: 'Newly added first' },
+  { value: 'deadline', label: 'Closest deadline' },
+  { value: 'name', label: 'Name (A–Z)' },
+  { value: 'best-funded', label: 'Best funded' },
+] as const
+---
+
+<div class="lp-filterbar">
+  <button
+    type="button"
+    class="lp-filterbar__trigger"
+    data-filter-open
+    aria-expanded="false"
+    aria-controls="filter-panel"
+  >
+    <Icon name="sliders" size={18} />
+    <span class="lp-filterbar__trigger-label">Filters</span>
+  </button>
+
+  <div class="lp-filterbar__backdrop" data-filter-backdrop hidden></div>
+
+  <div class="lp-filterbar__panel" id="filter-panel" data-filter-panel hidden>
+    <form class="lp-filterbar__form" data-filter-form method="get" action="/">
+      <header class="lp-filterbar__head">
+        <h2 class="lp-filterbar__title">Filters</h2>
+        <button type="button" class="lp-filterbar__reset" data-filter-reset>
+          Reset all
+        </button>
+      </header>
+
+      <fieldset class="lp-facet">
+        <legend class="lp-facet__title" id="facet-cycle">Cycle</legend>
+        <div class="lp-drop" data-drop-name="cycle">
+          <button
+            type="button"
+            class="lp-drop__toggle"
+            data-drop-toggle
+            aria-expanded="false"
+            aria-labelledby="facet-cycle drop-cycle-value"
+          >
+            <span class="lp-drop__label" id="drop-cycle-value" data-drop-label>Any cycle</span>
+            <Icon name="chevron-down" size={16} />
+          </button>
+          <div class="lp-drop__selected" data-drop-selected hidden></div>
+          <div class="lp-drop__menu" data-drop-menu hidden>
+            <div class="lp-drop__list">
+              {CYCLE_OPTIONS.map((option) => (
+                <button
+                  type="button"
+                  class="lp-drop__option"
+                  data-drop-value={option.value}
+                  aria-pressed="false"
+                >
+                  <span class="lp-drop__name">{option.label}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+          <div class="lp-drop__hidden" data-drop-hidden></div>
+        </div>
+      </fieldset>
+
+      <fieldset class="lp-facet">
+        <legend class="lp-facet__title" id="facet-level">Study level</legend>
+        <div class="lp-drop" data-drop-name="level">
+          <button
+            type="button"
+            class="lp-drop__toggle"
+            data-drop-toggle
+            aria-expanded="false"
+            aria-labelledby="facet-level drop-level-value"
+          >
+            <span class="lp-drop__label" id="drop-level-value" data-drop-label>All levels</span>
+            <Icon name="chevron-down" size={16} />
+          </button>
+          <div class="lp-drop__selected" data-drop-selected hidden></div>
+          <div class="lp-drop__menu" data-drop-menu hidden>
+            <div class="lp-drop__list">
+              {STUDY_LEVEL_GROUPS.map((group) => (
+                <Fragment>
+                  <p class="lp-drop__group">{group.label}</p>
+                  {group.levels.map((level) => (
+                    <button
+                      type="button"
+                      class="lp-drop__option"
+                      data-drop-value={level}
+                      aria-pressed="false"
+                    >
+                      <span class="lp-drop__name">{studyLevelLabel(level)}</span>
+                    </button>
+                  ))}
+                </Fragment>
+              ))}
+            </div>
+          </div>
+          <div class="lp-drop__hidden" data-drop-hidden></div>
+        </div>
+      </fieldset>
+
+      <fieldset class="lp-facet">
+        <legend class="lp-facet__title" id="facet-country">Country</legend>
+        <div class="lp-drop" data-drop-name="country">
+          <button
+            type="button"
+            class="lp-drop__toggle"
+            data-drop-toggle
+            aria-expanded="false"
+            aria-labelledby="facet-country drop-country-value"
+          >
+            <span class="lp-drop__label" id="drop-country-value" data-drop-label>All countries</span>
+            <Icon name="chevron-down" size={16} />
+          </button>
+          <div class="lp-drop__selected" data-drop-selected hidden></div>
+          <div class="lp-drop__menu" data-drop-menu hidden>
+            <div class="lp-facet__find">
+              <label class="sr-only" for="country-find">Find a country</label>
+              <Icon name="search" size={15} />
+              <input
+                id="country-find"
+                type="search"
+                placeholder="Find a country"
+                autocomplete="off"
+                data-country-find
+              />
+            </div>
+            <div class="lp-drop__list" data-country-list>
+              {countries.map((country) => (
+                <button
+                  type="button"
+                  class="lp-drop__option"
+                  data-country-option={country.toLowerCase()}
+                  data-drop-value={country}
+                  aria-pressed="false"
+                >
+                  <span class="lp-drop__name">{country}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+          <div class="lp-drop__hidden" data-drop-hidden></div>
+        </div>
+      </fieldset>
+
+      <fieldset class="lp-facet">
+        <legend class="lp-facet__title" id="facet-funding">Funding</legend>
+        <div class="lp-drop" data-drop-name="funding">
+          <button
+            type="button"
+            class="lp-drop__toggle"
+            data-drop-toggle
+            aria-expanded="false"
+            aria-labelledby="facet-funding drop-funding-value"
+          >
+            <span class="lp-drop__label" id="drop-funding-value" data-drop-label>Any funding</span>
+            <Icon name="chevron-down" size={16} />
+          </button>
+          <div class="lp-drop__selected" data-drop-selected hidden></div>
+          <div class="lp-drop__menu" data-drop-menu hidden>
+            <div class="lp-drop__list">
+              {FUNDING_OPTIONS.map((option) => (
+                <button
+                  type="button"
+                  class="lp-drop__option"
+                  data-drop-value={option.value}
+                  aria-pressed="false"
+                >
+                  <span class="lp-drop__name">{option.label}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+          <div class="lp-drop__hidden" data-drop-hidden></div>
+        </div>
+      </fieldset>
+
+      <fieldset class="lp-facet">
+        <legend class="lp-facet__title" id="facet-trust">Trust</legend>
+        <div class="lp-drop" data-drop-name="trust">
+          <button
+            type="button"
+            class="lp-drop__toggle"
+            data-drop-toggle
+            aria-expanded="false"
+            aria-labelledby="facet-trust drop-trust-value"
+          >
+            <span class="lp-drop__label" id="drop-trust-value" data-drop-label>Any trust</span>
+            <Icon name="chevron-down" size={16} />
+          </button>
+          <div class="lp-drop__selected" data-drop-selected hidden></div>
+          <div class="lp-drop__menu" data-drop-menu hidden>
+            <div class="lp-drop__list">
+              {TRUST_OPTIONS.map((option) => (
+                <button
+                  type="button"
+                  class="lp-drop__option"
+                  data-drop-value={option.value}
+                  aria-pressed="false"
+                >
+                  <span class="lp-drop__name">{option.label}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+          <div class="lp-drop__hidden" data-drop-hidden></div>
+        </div>
+      </fieldset>
+
+      <fieldset class="lp-facet">
+        <legend class="lp-facet__title" id="facet-sort">Sort by</legend>
+        <div class="lp-drop" data-drop-name="sort">
+          <button
+            type="button"
+            class="lp-drop__toggle"
+            data-drop-toggle
+            aria-expanded="false"
+            aria-labelledby="facet-sort drop-sort-value"
+          >
+            <span class="lp-drop__label" id="drop-sort-value" data-drop-label>
+              Newly added first
+            </span>
+            <Icon name="chevron-down" size={16} />
+          </button>
+          <div class="lp-drop__selected" data-drop-selected hidden></div>
+          <div class="lp-drop__menu" data-drop-menu hidden>
+            <div class="lp-drop__list">
+              {SORT_OPTIONS.map((option) => (
+                <button
+                  type="button"
+                  class="lp-drop__option"
+                  data-drop-value={option.value}
+                  aria-pressed="false"
+                >
+                  <span class="lp-drop__name">{option.label}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+          <div class="lp-drop__hidden" data-drop-hidden></div>
+        </div>
+      </fieldset>
+
+      <footer class="lp-filterbar__foot">
+        <p class="lp-filterbar__summary" data-filter-summary aria-live="polite">
+          Every scholarship
+        </p>
+        <button type="submit" class="lp-filterbar__apply" data-filter-apply>
+          Apply
+        </button>
+      </footer>
+    </form>
+  </div>
+</div>

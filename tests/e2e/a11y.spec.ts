@@ -5,7 +5,6 @@ const paths = [
   '/',
   '/listing/chevening-pakistan/',
   '/listing/knight-hennessy-scholars-stanford/',
-  '/archive/',
   '/my-applications/',
 ]
 
