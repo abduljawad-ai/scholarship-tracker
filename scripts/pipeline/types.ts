@@ -145,6 +145,11 @@ export interface AiRequest {
    * provider that can accept it.
    */
   image?: { mimeType: string; data: string }
+  /**
+   * JSON Schema for the reply. Providers that support constrained decoding
+   * send it; the reply still goes through the Zod schema before use.
+   */
+  responseSchema?: Record<string, unknown>
 }
 
 export interface TokenUsage {
@@ -155,6 +160,8 @@ export interface TokenUsage {
 export interface ProviderResult {
   text: string
   usage?: TokenUsage
+  /** A recovered condition worth putting in the run report (schema fallback). */
+  warning?: string
 }
 
 export interface AiResponse {
@@ -163,6 +170,7 @@ export interface AiResponse {
   model: string
   keyLabel?: string
   usage?: TokenUsage
+  warning?: string
 }
 
 export interface Router {
@@ -511,13 +519,32 @@ export interface RunReport {
     status: "published" | "unchanged" | "failed" | "paused" | "skipped"
     verification: "passed" | "partial" | "failed" | null
     turns: number
+    /** Every provider request, including retries; `turns` is parsed replies. */
+    calls: number
+    /** Requests that did not produce a parsed reply (`calls - turns`). */
+    retries: number
     fetches: number
     searches: number
     inputTokens: number
     outputTokens: number
+    /** Finalize evidence pack shape; null when no finalize turn ran. */
+    packChars: number | null
+    packPages: number | null
+    deadlineWindowFirst: boolean | null
+    /** Support facts removed because their quote was not on the page. */
+    quoteDrops: number
     /** Key labels that served this scholarship, research and verification. */
     keys: string[]
-    verifier: { provider: string; keyLabel: string | null; warning: string | null } | null
+    /** The verification vendor, and whether it differs from research. */
+    verificationProvider: string | null
+    verificationIndependent: boolean | null
+    verifier: {
+      provider: string
+      keyLabel: string | null
+      warning: string | null
+      /** False when verification used the same vendor as extraction. */
+      independent: boolean
+    } | null
     commit: { sha: string | null; error: string | null } | null
     error: string | null
   }>

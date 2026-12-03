@@ -1,5 +1,6 @@
 import { z } from "zod"
 import { DetailBlockSchema, type DetailBlock } from "../../../src/lib/schema"
+import { toJsonSchema } from "../json-schema"
 import { loadPrompt, renderPrompt } from "../prompts"
 import type {
   AgentTurnResponse,
@@ -137,6 +138,9 @@ const TurnSchema = z
       .optional(),
   })
   .strict()
+
+/** The schema Gemini constrains the research and finalize replies to. */
+export const TURN_RESPONSE_SCHEMA = toJsonSchema(TurnSchema)
 
 export function parseAgentTurn(text: string): AgentTurnResponse {
   const cleaned = text.replace(/```(?:json)?/gi, "").trim()

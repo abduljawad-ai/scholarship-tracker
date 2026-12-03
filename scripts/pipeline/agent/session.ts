@@ -3,10 +3,12 @@
 // leases the next one. It never publishes — it returns a draft and support.
 import { todayInPakistan } from "../../../src/lib/cycle-status"
 import { classifyFailure } from "../failure"
+import { packPages, type PackResult } from "../pack"
 import { NoCapacityError } from "../scheduler"
+import { quoteAppearsIn } from "../text"
 import type { AiRequest } from "../types"
 import type { KeyLease } from "../types"
-import { buildFinalizeRequest, buildResearchRequest, parseAgentTurn } from "./prompt"
+import { buildFinalizeRequest, buildResearchRequest, parseAgentTurn, TURN_RESPONSE_SCHEMA } from "./prompt"
 import { createAgentTools } from "./tools"
 import type {
   AgentBudget,
@@ -32,10 +34,13 @@ function emptyResult(deps: ResearchSessionDeps): ResearchResult {
     support: [],
     // A retry gets its own bounded budget; the report accumulates attempts.
     turns: 0,
+    calls: 0,
     fetches: 0,
     searches: 0,
     inputTokens: 0,
     outputTokens: 0,
+    pack: null,
+    quoteDrops: 0,
     warnings: [],
     error: null,
     provider: null,
@@ -44,33 +49,18 @@ function emptyResult(deps: ResearchSessionDeps): ResearchResult {
 }
 
 // Finalize runs on the research provider, whose tightest budget is Groq at
-// 8k TPM. These limits keep the input well under it while showing more of each
-// page than the old 1,200-char slice, which often cut off the eligibility and
-// fee sections. The verifier sees up to 4,000 chars per page separately.
+// 8k TPM. These limits keep the input well under it while showing the windows
+// that decide a fact, not the first 2,000 characters of the page. The verifier
+// uses the same pack with a larger per-page limit.
 const EVIDENCE_PACK_LIMIT = 8_000
 const EVIDENCE_PAGE_LIMIT = 2_000
 
-/**
- * A compact evidence pack for the finalize turn. The page that mentions a
- * deadline or an apply link is more useful than the first page fetched, so
- * order by keyword coverage before truncating.
- */
-function evidencePack(pages: Map<string, Observation>): string {
-  const keywords = ["deadline", "apply", "closing", "eligib", "scholarship", "funding"]
-  const score = (observation: Observation): number => {
-    const text = observation.text.toLowerCase()
-    return keywords.reduce((total, word) => total + (text.includes(word) ? 1 : 0), 0)
-  }
-  const ordered = [...pages.values()].sort((a, b) => score(b) - score(a))
-  const parts: string[] = []
-  let used = 0
-  for (const page of ordered) {
-    const block = `--- ${page.finalUrl} ---\n${page.text.slice(0, EVIDENCE_PAGE_LIMIT)}`
-    if (parts.length > 0 && used + block.length > EVIDENCE_PACK_LIMIT) continue
-    parts.push(block)
-    used += block.length
-  }
-  return parts.join("\n\n")
+/** A deadline-first evidence pack shared with the single-pass path. */
+function evidencePack(pages: Map<string, Observation>): PackResult {
+  return packPages(
+    [...pages.values()].map((page) => ({ url: page.finalUrl, text: page.text })),
+    { totalChars: EVIDENCE_PACK_LIMIT, pageChars: EVIDENCE_PAGE_LIMIT },
+  )
 }
 
 /** Keep only facts whose quote appears on the cited page. */
@@ -81,7 +71,7 @@ function supportedFacts(
   return support.filter((fact) => {
     const page = pages.get(fact.sourceUrl)
     if (!page) return false
-    return page.text.includes(fact.quote)
+    return quoteAppearsIn(fact.quote, page.text)
   })
 }
 
@@ -163,25 +153,34 @@ export async function runResearchSession(deps: ResearchSessionDeps): Promise<Res
 
   try {
     let forcedTurn = false
-    // Spend is counted in `result.turns`; `attempt` also counts retries after a
-    // provider failure, which must not consume the last turn.
-    const maxAttempts = deps.budget.turns + 3
+    // Spend is counted in `result.calls`; `attempt` also counts retries after a
+    // provider failure. Both are bounded so a bad key or a malformed reply
+    // cannot buy extra requests beyond the four-call ceiling.
+    const maxAttempts = deps.budget.turns + 1
     for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
-      if (result.turns >= deps.budget.turns) {
+      if (result.calls >= deps.budget.turns) {
         result.status = "budget"
         break
       }
       const outOfTools =
         result.fetches >= deps.budget.fetches && result.searches >= deps.budget.searches
       const mustFinish =
-        forceFinish || outOfTools || result.turns >= deps.budget.turns - 1
+        forceFinish || outOfTools || result.calls >= deps.budget.turns - 1
 
-      const request = mustFinish
+      const pack = mustFinish ? evidencePack(pages) : null
+      if (pack) {
+        result.pack = {
+          chars: pack.text.length,
+          pages: pack.pages.length,
+          deadlineFirst: pack.deadlineFirst,
+        }
+      }
+      const request = pack
         ? buildFinalizeRequest({
             seed: deps.seed,
             existingTitle: deps.existing?.title ?? null,
             notes: result.notes,
-            evidence: evidencePack(pages),
+            evidence: pack.text,
             budget: deps.budget,
             spent: { turns: result.turns, fetches: result.fetches, searches: result.searches },
             lastError,
@@ -223,8 +222,9 @@ export async function runResearchSession(deps: ResearchSessionDeps): Promise<Res
       }
 
       let response
+      result.calls += 1
       try {
-        response = await complete({ task: "extract", ...request, temperature: 0, maxOutputTokens }, lease)
+        response = await complete({ task: "extract", ...request, responseSchema: TURN_RESPONSE_SCHEMA, temperature: 0, maxOutputTokens }, lease)
         lease.reconcile(response.usage ?? { inputTokens: 0, outputTokens: 0 })
         lease.release({ usage: response.usage })
       } catch (err) {
@@ -254,6 +254,7 @@ export async function runResearchSession(deps: ResearchSessionDeps): Promise<Res
       result.turns += 1
       result.inputTokens += response.usage?.inputTokens ?? 0
       result.outputTokens += response.usage?.outputTokens ?? 0
+      if (response.warning) result.warnings.push(response.warning)
 
       let parsed
       try {
@@ -361,6 +362,7 @@ export async function runResearchSession(deps: ResearchSessionDeps): Promise<Res
         continue
       }
       const support = supportedFacts(parsed.support ?? [], pages)
+      result.quoteDrops += (parsed.support ?? []).length - support.length
       result.support = support
       result.sources = tools.sources()
       result.pages = [...pages.values()]

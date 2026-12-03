@@ -1,6 +1,6 @@
 import { describe, expect, test, vi } from 'vitest'
 import { createAgentTools } from '../../scripts/pipeline/agent/tools'
-import { parseAgentTurn } from '../../scripts/pipeline/agent/prompt'
+import { parseAgentTurn, TURN_RESPONSE_SCHEMA } from '../../scripts/pipeline/agent/prompt'
 import { runResearchSession } from '../../scripts/pipeline/agent/session'
 import type { AgentTurnResponse, Observation, ResearchSeed } from '../../scripts/pipeline/agent/types'
 import { loadConfig } from '../../scripts/pipeline/config'
@@ -120,9 +120,12 @@ describe('runResearchSession', () => {
       { notes: 'deadline 2027-01-15', next: { action: 'finish' }, draft: DRAFT, support: SUPPORT },
     ]
 
+    const complete = scripted(turns)
     const result = await runResearchSession({
-      ...deps(),
-      complete: scripted(turns),
+      ...deps({
+        budget: { turns: 2, fetches: 3, searches: 2, images: 0, inputTokens: 100_000, outputTokens: 10_000 },
+      }),
+      complete,
       fetchPage: async () => PAGE,
     } as never)
 
@@ -131,6 +134,41 @@ describe('runResearchSession', () => {
     expect(result.draft?.cycles[0]!.apply.url).toBe('https://apply.chevening.org/')
     expect(result.turns).toBe(2)
     expect(result.fetches).toBe(1)
+    expect(result.quoteDrops).toBe(0)
+    expect(result.pack?.pages).toBe(1)
+    expect(result.pack?.deadlineFirst).toBe(true)
+    expect(complete.mock.calls[0]![0].responseSchema).toBe(TURN_RESPONSE_SCHEMA)
+  })
+
+  test('counts a support fact whose quote is not on the page', async () => {
+    const result = await runResearchSession({
+      ...deps(),
+      complete: scripted([
+        {
+          notes: 'read the page',
+          next: { action: 'fetch', url: SEED.officialUrl, from: 'https://www.chevening.org/' },
+        },
+        {
+          notes: 'x',
+          next: { action: 'finish' },
+          draft: DRAFT,
+          support: [
+            ...SUPPORT,
+            {
+              field: 'title',
+              value: 'Chevening',
+              sourceUrl: SEED.officialUrl,
+              quote: 'A sentence that is not on the page.',
+            },
+          ],
+        },
+      ]),
+      fetchPage: async () => PAGE,
+    } as never)
+
+    expect(result.status).toBe('finished')
+    expect(result.quoteDrops).toBe(1)
+    expect(result.support).toHaveLength(SUPPORT.length)
   })
 
   test('drops a guide list with no support fact', async () => {

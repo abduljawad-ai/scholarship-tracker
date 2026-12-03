@@ -30,27 +30,54 @@ export function createGeminiProvider(
         userParts.push({ inlineData: { mimeType: request.image.mimeType, data: request.image.data } })
       }
 
-      const body = (await postJson(
-        url,
-        {
-          systemInstruction: { parts: [{ text: request.system }] },
-          contents: [{ role: "user", parts: userParts }],
-          generationConfig: {
-            temperature: request.temperature,
-            maxOutputTokens: request.maxOutputTokens,
-            responseMimeType: "application/json",
+      const generate = async (withSchema: boolean) => {
+        const generationConfig: Record<string, unknown> = {
+          temperature: request.temperature,
+          maxOutputTokens: request.maxOutputTokens,
+          responseMimeType: "application/json",
+        }
+        // Gemini's `responseSchema` is a restricted OpenAPI subset and rejects
+        // `additionalProperties`; `responseJsonSchema` takes the full schema.
+        if (withSchema && request.responseSchema) {
+          generationConfig.responseJsonSchema = request.responseSchema
+        }
+
+        const body = (await postJson(
+          url,
+          {
+            systemInstruction: { parts: [{ text: request.system }] },
+            contents: [{ role: "user", parts: userParts }],
+            generationConfig,
           },
-        },
-        { headers: { "x-goog-api-key": settings.apiKey }, signal, fetchImpl },
-      )) as {
-        candidates?: { content?: { parts?: { text?: unknown }[] } }[]
+          { headers: { "x-goog-api-key": settings.apiKey }, signal, fetchImpl },
+        )) as {
+          candidates?: { content?: { parts?: { text?: unknown }[] } }[]
+        }
+
+        const text = body.candidates?.[0]?.content?.parts?.[0]?.text
+        if (typeof text !== "string" || text.length === 0) {
+          throw new ProviderRequestError("Gemini returned no candidate text")
+        }
+        return { text, usage: usageOf(body) }
       }
 
-      const text = body.candidates?.[0]?.content?.parts?.[0]?.text
-      if (typeof text !== "string" || text.length === 0) {
-        throw new ProviderRequestError("Gemini returned no candidate text")
+      try {
+        return await generate(true)
+      } catch (err) {
+        // A schema the endpoint refuses must not lose the scholarship: retry
+        // once without it and let the Zod parser enforce the shape. Any other
+        // 400 fails here and is handled by the router as before.
+        if (
+          request.responseSchema &&
+          err instanceof ProviderRequestError &&
+          err.status === 400 &&
+          /schema|additionalProperties/i.test(err.message)
+        ) {
+          const fallback = await generate(false)
+          return { ...fallback, warning: "schema rejected; retried without it" }
+        }
+        throw err
       }
-      return { text, usage: usageOf(body) }
     },
   }
 }

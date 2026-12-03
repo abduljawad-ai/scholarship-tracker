@@ -144,7 +144,10 @@ Files: `scripts/pipeline/agent/session.ts`, `scripts/pipeline/verifier.ts`,
 
 - Extend `AiRequest` with an optional `responseSchema` (JSON Schema object).
 - In `providers/gemini.ts`, send `generationConfig.responseMimeType =
-  "application/json"` and `responseSchema` when present.
+  "application/json"` and `responseJsonSchema` when present. The older
+  `responseSchema` field is a restricted OpenAPI subset and rejects
+  `additionalProperties` with a 400 (verified live against
+  `gemini-3.1-flash-lite`); `responseJsonSchema` accepts the full schema.
 - Derive the schema for the finalize draft/support reply and the verifier
   reply from the existing Zod schemas; do not hand-maintain a second schema.
 - Every object: `additionalProperties: false`, every property required, every
@@ -176,12 +179,16 @@ Files: `scripts/pipeline/types.ts`,
 
 The run report gains per session:
 
-- `calls` (every provider request) and `retries`
+- `calls` (every provider request) and `retries` (`calls - turns`)
 - `packChars`, `packPages`, `deadlineWindowFirst` (boolean)
 - `quoteDrops` (facts removed by the normalized gate)
 - `verificationProvider`, `verificationIndependent`
 
-The summary prints calls per seed and the tail (max calls), not just turns.
+The summary prints calls per session and the tail (max calls), not just turns.
+
+Files: `scripts/pipeline/types.ts`, `scripts/pipeline/orchestrator.ts`,
+`scripts/pipeline/report.ts`, `scripts/pipeline/agent/session.ts`,
+`tests/unit/pipeline-report.test.ts`.
 
 ## 6. Phase B — single pass behind a flag
 

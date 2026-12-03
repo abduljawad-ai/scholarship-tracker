@@ -6,6 +6,7 @@ import {
   coerceFix,
   computePassedFields,
   structuredFields,
+  supportedVerifierFixes,
   verifyProgram,
   verifyRoutingFor,
 } from '../../scripts/pipeline/verifier'
@@ -132,6 +133,102 @@ describe('structuredFields', () => {
   })
 })
 
+describe('supportedVerifierFixes', () => {
+  const page = (text: string, finalUrl = PAGE_URL): Observation => ({
+    url: finalUrl,
+    finalUrl,
+    status: 200,
+    title: null,
+    text,
+    truncated: false,
+  })
+
+  test('accepts a date the page prints in another format', () => {
+    const result = supportedVerifierFixes(
+      { 'cycles[0].dates.deadline': '2027-01-06' },
+      [page('Last date for submission: 06/01/2027.')],
+    )
+
+    expect(result.fixes).toEqual({ 'cycles[0].dates.deadline': '2027-01-06' })
+    expect(result.rejected).toEqual([])
+  })
+
+  test('accepts an ordinal named date and rejects a made-up one', () => {
+    const evidence = [page('Applications close on 15th January 2027.')]
+
+    expect(
+      supportedVerifierFixes({ 'cycles[0].dates.deadline': '2027-01-15' }, evidence).fixes,
+    ).toHaveProperty('cycles[0].dates.deadline')
+    expect(
+      supportedVerifierFixes({ 'cycles[0].dates.deadline': '2027-03-09' }, evidence).rejected,
+    ).toEqual(['cycles[0].dates.deadline'])
+  })
+
+  test('rejects a title the excerpt does not contain', () => {
+    const evidence = [page('The Chevening Scholarship funds one year of study.')]
+
+    expect(supportedVerifierFixes({ title: 'Chevening Scholarship' }, evidence).fixes).toHaveProperty('title')
+    expect(supportedVerifierFixes({ title: 'Commonwealth Grant' }, evidence).rejected).toEqual(['title'])
+  })
+
+  test('matches a stipend printed with a comma, but not a larger number', () => {
+    const evidence = [page('A monthly stipend of PKR 30,000 is paid.')]
+
+    expect(
+      supportedVerifierFixes({ 'funding.monthlyStipend': 30000 }, evidence).fixes,
+    ).toHaveProperty('funding.monthlyStipend')
+    expect(
+      supportedVerifierFixes({ 'funding.monthlyStipend': 3000 }, [page('PKR 130,000 per year')]).rejected,
+    ).toEqual(['funding.monthlyStipend'])
+  })
+
+  test('accepts an official same-site apply link and rejects an external one', () => {
+    const evidence = [page('Apply through the portal.', 'https://www.sindh.gov.pk/scholarships')]
+
+    expect(
+      supportedVerifierFixes(
+        { 'cycles[0].apply.url': 'https://apply.sindh.gov.pk/scholarship' },
+        evidence,
+      ).fixes,
+    ).toHaveProperty('cycles[0].apply.url')
+    expect(
+      supportedVerifierFixes(
+        { 'cycles[0].apply.url': 'https://example.com/apply' },
+        evidence,
+      ).rejected,
+    ).toEqual(['cycles[0].apply.url'])
+  })
+
+  test('clearing a claim is always allowed', () => {
+    const result = supportedVerifierFixes(
+      {
+        'cycles[0].dates.deadline': null,
+        fundedLevels: [],
+        'funding.type': null,
+      },
+      [page('No dates here.')],
+    )
+
+    expect(result.rejected).toEqual([])
+    expect(result.fixes).toEqual({
+      'cycles[0].dates.deadline': null,
+      fundedLevels: [],
+      'funding.type': null,
+    })
+  })
+
+  test('checks each eligibility level against the words on the page', () => {
+    const evidence = [page('Open to students of Class VI to Class VIII.')]
+
+    expect(
+      supportedVerifierFixes({ applicantStages: ['grade-6', 'grade-8'] }, evidence).fixes,
+    ).toHaveProperty('applicantStages')
+    expect(
+      supportedVerifierFixes({ applicantStages: ['grade-6', 'phd'] }, evidence).rejected,
+    ).toEqual(['applicantStages'])
+  })
+})
+
 describe('applyVerifierFixes', () => {
   test('writes a fix for a path that exists', () => {
     const next = applyVerifierFixes(DRAFT, { 'cycles[0].dates.deadline': '2027-02-01' })
@@ -227,6 +324,8 @@ describe('buildVerifyRequest', () => {
     expect(request.task).toBe('verify')
     expect(request.user).toContain('2027-01-15')
     expect(request.user).toContain('chevening.org')
+    expect(request.responseSchema).toBeDefined()
+    expect(JSON.stringify(request.responseSchema)).toContain('"ok"')
   })
 })
 
@@ -236,6 +335,7 @@ describe('verifyProgram', () => {
 
     expect(result.ok).toBe(true)
     expect(result.provider).toBe('cloudflare')
+    expect(result.independent).toBe(true)
     expect(result.passedFields).toContain('cycles[0].dates.deadline')
   })
 
@@ -270,6 +370,21 @@ describe('verifyProgram', () => {
     expect(result.fixes['cycles[0].dates.deadline']).toBe('2027-01-15')
   })
 
+  test('rejects a fix the page does not support and keeps the field unpassed', async () => {
+    const result = await verifyProgram(
+      deps(
+        fakeRouter({
+          ok: false,
+          problems: [{ field: 'cycles[0].dates.deadline', problem: 'page says 2027-02-01' }],
+          fixes: { 'cycles[0].dates.deadline': '2027-02-01' },
+        }),
+      ),
+    )
+
+    expect(result.fixes).toEqual({})
+    expect(result.passedFields).not.toContain('cycles[0].dates.deadline')
+  })
+
   test('falls back to the research provider with a same-provider-key warning', async () => {
     const result = await verifyProgram(
       deps(fakeRouter({ ok: true, problems: [], fixes: {} }, ['gemini'], 'gemini'), {
@@ -279,6 +394,7 @@ describe('verifyProgram', () => {
 
     expect(result.provider).toBe('gemini')
     expect(result.warning).toBe('same-provider-key')
+    expect(result.independent).toBe(false)
   })
 
   test('reports no-verifier when nothing is ready', async () => {

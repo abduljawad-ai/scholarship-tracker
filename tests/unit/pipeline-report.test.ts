@@ -60,12 +60,20 @@ function report(): RunReport {
         status: 'published',
         verification: 'passed',
         turns: 5,
+        calls: 6,
+        retries: 1,
         fetches: 3,
         searches: 1,
         inputTokens: 1200,
         outputTokens: 300,
+        packChars: 8000,
+        packPages: 2,
+        deadlineWindowFirst: true,
+        quoteDrops: 1,
         keys: ['gemini:1', 'gemini:2'],
-        verifier: { provider: 'gemini', keyLabel: 'gemini:2', warning: null },
+        verificationProvider: 'gemini',
+        verificationIndependent: false,
+        verifier: { provider: 'gemini', keyLabel: 'gemini:2', warning: null, independent: false },
         commit: { sha: 'abcdef1234567', error: null },
         error: null,
       },
@@ -75,11 +83,19 @@ function report(): RunReport {
         status: 'skipped',
         verification: null,
         turns: 0,
+        calls: 0,
+        retries: 0,
         fetches: 0,
         searches: 0,
         inputTokens: 0,
         outputTokens: 0,
+        packChars: null,
+        packPages: null,
+        deadlineWindowFirst: null,
+        quoteDrops: 0,
         keys: [],
+        verificationProvider: null,
+        verificationIndependent: null,
         verifier: null,
         commit: null,
         error: 'fresh',
@@ -113,6 +129,7 @@ test('renderSummary reports counts and lists the outcomes', () => {
   expect(markdown).toContain('Candidates: 2')
   expect(markdown).toContain('Leads: 1')
   expect(markdown).toContain('Promoted: 0')
+  expect(markdown).toContain('- Provider calls: 6 (3.0 per session, max 6)')
   expect(markdown).toContain('- chevening-pakistan')
   expect(markdown).toContain('- fulbright::https://www.usefp.org/: HTTP 500')
   expect(markdown).toContain('### Warnings')

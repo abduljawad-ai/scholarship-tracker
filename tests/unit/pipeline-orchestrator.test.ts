@@ -470,6 +470,7 @@ describe('runPipeline', () => {
     expect(first.report.sessions[0]?.status).toBe('published')
     expect(first.report.sessions[0]?.keys.length).toBeGreaterThan(0)
     expect(first.report.sessions[0]?.verifier?.provider).toBe('gemini')
+    expect(first.report.sessions[0]?.verifier?.independent).toBe(false)
     expect(first.report.sessions[0]?.verification).toBe('passed')
     const stored = base.store.get().sessions['chevening-pakistan']
     expect(stored?.status).toBe('published')

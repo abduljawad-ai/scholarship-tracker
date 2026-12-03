@@ -84,6 +84,39 @@ test('Gemini posts to the model endpoint with a JSON response type', async () =>
   expect(call.headers['x-goog-api-key']).toBe('gemini-key')
 })
 
+test('Gemini sends the JSON schema and retries without it on a schema 400', async () => {
+  const fetchImpl = vi.fn<FetchLike>(async (_url, init) => {
+    const body = JSON.parse(String(init.body)) as {
+      generationConfig?: { responseJsonSchema?: unknown }
+    }
+    if (body.generationConfig?.responseJsonSchema) {
+      return jsonResponse({ error: { message: 'Unknown name "additionalProperties"' } }, 400)
+    }
+    return jsonResponse({ candidates: [{ content: { parts: [{ text: '{"ok":true}' }] } }] })
+  })
+
+  const provider = createProvider('gemini', { apiKey: 'gemini-key', model: 'gemini-3.8-flash' }, fetchImpl)
+  const { text } = await provider.complete(
+    { ...REQUEST, responseSchema: { type: 'object', additionalProperties: false } },
+    SIGNAL,
+  )
+
+  expect(text).toBe('{"ok":true}')
+  expect(fetchImpl).toHaveBeenCalledTimes(2)
+  const first = JSON.parse(String((fetchImpl.mock.calls[0]![1] as RequestInit).body)) as {
+    generationConfig: Record<string, unknown>
+  }
+  const second = JSON.parse(String((fetchImpl.mock.calls[1]![1] as RequestInit).body)) as {
+    generationConfig: Record<string, unknown>
+  }
+  expect(first.generationConfig.responseJsonSchema).toEqual({
+    type: 'object',
+    additionalProperties: false,
+  })
+  expect(second.generationConfig.responseJsonSchema).toBeUndefined()
+  expect(second.generationConfig.responseMimeType).toBe('application/json')
+})
+
 test('Cloudflare posts to the account AI endpoint and parses result.response', async () => {
   const fetchImpl = vi.fn<FetchLike>(async () => jsonResponse({ result: { response: '{"ok":1}' } }))
 

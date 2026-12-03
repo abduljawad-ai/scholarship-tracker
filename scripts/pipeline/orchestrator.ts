@@ -244,10 +244,10 @@ const DEFAULT_BUDGET: AgentBudget = {
   outputTokens: 40_000,
 }
 
-/** The spec's per-profile budgets: 8/5/2 steady, 14/10/5 boost. */
+/** The four-call ceiling: 3 research/finalize calls plus 1 verification. */
 const AGENT_BUDGETS: Record<PipelineConfig["profile"], AgentBudget> = {
-  steady: { ...DEFAULT_BUDGET, turns: 8, fetches: 5, searches: 2 },
-  boost: { ...DEFAULT_BUDGET, turns: 14, fetches: 10, searches: 5 },
+  steady: { ...DEFAULT_BUDGET, turns: 3, fetches: 4, searches: 2 },
+  boost: { ...DEFAULT_BUDGET, turns: 3, fetches: 6, searches: 3 },
 }
 
 /** The audit trail lives beside the registry, never inside `src/data`. */
@@ -284,7 +284,13 @@ interface SessionOutcome {
   result: ResearchResult | null
   error: string | null
   verification: SessionCheckpoint["verification"]
-  verifier: { provider: string; keyLabel: string | null; warning: string | null } | null
+  verifier: {
+    provider: string
+    keyLabel: string | null
+    warning: string | null
+    /** False when verification used the same vendor as extraction. */
+    independent: boolean
+  } | null
   commit: { sha: string | null; error: string | null } | null
 }
 
@@ -439,7 +445,7 @@ export async function runPipeline(options: OrchestratorOptions): Promise<Orchest
       verifier: null,
       commit: null,
     }
-    const spent = { turns: 0, fetches: 0, searches: 0, inputTokens: 0, outputTokens: 0 }
+    const spent = { turns: 0, calls: 0, fetches: 0, searches: 0, inputTokens: 0, outputTokens: 0 }
 
     while (attempt < 2) {
       attempt += 1
@@ -491,6 +497,7 @@ export async function runPipeline(options: OrchestratorOptions): Promise<Orchest
       }
 
       spent.turns += result.turns
+      spent.calls += result.calls
       spent.fetches += result.fetches
       spent.searches += result.searches
       spent.inputTokens += result.inputTokens
@@ -594,12 +601,14 @@ export async function runPipeline(options: OrchestratorOptions): Promise<Orchest
           provider: result.provider ?? "gemini",
           keyLabel: null,
           warning: `verify crashed: ${err instanceof Error ? err.message : String(err)}`,
+          independent: false,
         }
       }
       const verifier = {
         provider: verification.provider,
         keyLabel: verification.keyLabel,
         warning: verification.warning,
+        independent: verification.independent,
       }
       if (process.env.PIPELINE_DEBUG) {
         console.error(
@@ -679,6 +688,7 @@ export async function runPipeline(options: OrchestratorOptions): Promise<Orchest
             provider: verification.provider,
             keyLabel: verification.keyLabel,
             warning: verification.warning,
+            independent: verification.independent,
           },
           usage: {
             turns: result.turns,
@@ -832,11 +842,19 @@ export async function runPipeline(options: OrchestratorOptions): Promise<Orchest
       status: entry.status,
       verification: entry.verification,
       turns: entry.result?.turns ?? 0,
+      calls: entry.result?.calls ?? 0,
+      retries: Math.max(0, (entry.result?.calls ?? 0) - (entry.result?.turns ?? 0)),
       fetches: entry.result?.fetches ?? 0,
       searches: entry.result?.searches ?? 0,
       inputTokens: entry.result?.inputTokens ?? 0,
       outputTokens: entry.result?.outputTokens ?? 0,
+      packChars: entry.result?.pack?.chars ?? null,
+      packPages: entry.result?.pack?.pages ?? null,
+      deadlineWindowFirst: entry.result?.pack?.deadlineFirst ?? null,
+      quoteDrops: entry.result?.quoteDrops ?? 0,
       keys: [...new Set(keys)],
+      verificationProvider: entry.verifier?.provider ?? null,
+      verificationIndependent: entry.verifier?.independent ?? null,
       verifier: entry.verifier,
       commit: entry.commit,
       error: entry.error,

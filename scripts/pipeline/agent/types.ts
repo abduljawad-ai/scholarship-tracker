@@ -142,11 +142,18 @@ export interface ResearchResult {
   sourceHashes: Record<string, string>
   draft: ProgramDraft | null
   support: SupportFact[]
+  /** Successful parsed replies, kept for the historical turn metric. */
   turns: number
+  /** Every provider request, including rejected replies and transport retries. */
+  calls: number
   fetches: number
   searches: number
   inputTokens: number
   outputTokens: number
+  /** Shape of the finalize evidence pack; null when no finalize ran. */
+  pack: { chars: number; pages: number; deadlineFirst: boolean } | null
+  /** Support facts removed because their quote was not on the page. */
+  quoteDrops: number
   warnings: string[]
   error: string | null
   /** The provider that served the last successful turn, for verifier routing. */

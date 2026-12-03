@@ -105,6 +105,7 @@ export function createRouter(deps: RouterDeps): Router {
             model: lease.model,
             keyLabel: lease.label,
             usage: result.usage,
+            warning: result.warning,
           }
         } catch (err) {
           lastError = err instanceof Error ? err : new Error(String(err))

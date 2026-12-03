@@ -38,6 +38,14 @@ export function renderSummary(report: RunReport): string {
     `- Unhealthy sources: ${report.unhealthy.length}`,
   ]
 
+  if (report.sessions.length > 0) {
+    const calls = report.sessions.reduce((total, session) => total + session.calls, 0)
+    const max = Math.max(...report.sessions.map((session) => session.calls))
+    lines.push(
+      `- Provider calls: ${calls} (${(calls / report.sessions.length).toFixed(1)} per session, max ${max})`,
+    )
+  }
+
   if (report.discovery) {
     lines.push(
       `- Discovery: ${report.discovery.fetched} fetched, ${report.discovery.accepted} accepted (${report.discovery.stopReason})`,
