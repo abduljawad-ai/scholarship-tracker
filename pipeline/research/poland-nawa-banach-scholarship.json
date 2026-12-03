@@ -1,19 +1,13 @@
 {
   "programId": "poland-nawa-banach-scholarship",
   "seedId": "poland-nawa-banach-scholarship",
-  "researchedAt": "2026-12-02T21:13:36.405Z",
-  "notes": "The Stefan Banach Scholarship Programme is a Polish government initiative for students from developing countries, including Pakistan, to pursue Master's degrees in Poland. The program is managed by NAWA. Previous attempts to access the specific 2026/2027 page resulted in a 404 error, suggesting the page structure may have changed or the specific call is not yet active. I have sufficient information to draft the program details based on the general program description.",
+  "researchedAt": "2026-12-03T10:39:09.018Z",
+  "notes": "The Stefan Banach Scholarship Programme is administered by the Polish National Agency for Academic Exchange (NAWA) for foreign students to study in Poland. The official page lists the programme under the 2026/2027 academic year but provides no specific details on eligibility, funding amounts, application dates, or required documents, so those fields are left empty or null.",
   "sources": [
     {
       "url": "https://nawa.gov.pl/en/students/foreign-students/the-banach-scholarship-programme",
       "title": null,
       "parentUrl": null,
-      "class": "gov"
-    },
-    {
-      "url": "https://nawa.gov.pl/en/students/foreign-students/the-banach-scholarship-programme/offer-for-the-2026-2027-academic-year",
-      "title": null,
-      "parentUrl": "https://nawa.gov.pl/en/students/foreign-students/the-banach-scholarship-programme",
       "class": "gov"
     }
   ],
@@ -22,42 +16,24 @@
     "ok": false,
     "problems": [
       {
-        "field": "details",
-        "problem": "The details block contains specific eligibility and field information that is not supported by the provided page excerpts."
-      },
-      {
-        "field": "eligibility.nationalities",
-        "problem": "The provided page excerpts do not list specific eligible nationalities, including Pakistan (PK)."
-      },
-      {
-        "field": "eligibility.other",
-        "problem": "The provided page excerpts do not confirm the specific eligibility criteria listed."
+        "field": "sources[0].lastVerified",
+        "problem": "The date 2026-12-03 is in the future and cannot be a valid verification date."
       }
     ],
-    "fixes": {
-      "details": null,
-      "eligibility.nationalities": null,
-      "eligibility.other": null
-    },
+    "fixes": {},
     "passedFields": [
-      "fundedLevels",
-      "applicantStages",
-      "fields",
-      "eligibility.minDegree",
-      "funding.type",
-      "funding.currency",
-      "funding.otherBenefits",
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
-    "warning": "same-provider-key"
+    "keyLabel": "gemini:8",
+    "warning": null,
+    "independent": true
   },
   "usage": {
-    "turns": 4,
-    "fetches": 3,
+    "turns": 3,
+    "fetches": 1,
     "searches": 0,
-    "inputTokens": 14872,
-    "outputTokens": 1816
+    "inputTokens": 6607,
+    "outputTokens": 1948
   }
 }
