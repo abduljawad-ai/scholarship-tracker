@@ -86,7 +86,7 @@ test('Gemini posts to the model endpoint with a JSON response type', async () =>
 
 test('Gemini sends the JSON schema and retries without it on a schema 400', async () => {
   const fetchImpl = vi.fn<FetchLike>(async (_url, init) => {
-    const body = JSON.parse(String(init.body)) as {
+    const body = JSON.parse(String(init?.body)) as {
       generationConfig?: { responseJsonSchema?: unknown }
     }
     if (body.generationConfig?.responseJsonSchema) {

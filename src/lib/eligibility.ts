@@ -58,10 +58,18 @@ export function evaluateEligibility(
   }
 
   const nationalities = program.eligibility.nationalities
+  const globalNationalities = new Set([
+    "any",
+    "all",
+    "global",
+    "worldwide",
+    "international",
+    "all-nationalities",
+  ])
   const nationalityOk =
     nationalities.length === 0 ||
     nationalities.includes("PK") ||
-    nationalities.includes("any")
+    nationalities.some((value) => globalNationalities.has(value.trim().toLowerCase()))
   if (!nationalityOk) {
     eligible = false
     reasons.push("Not open to your nationality")

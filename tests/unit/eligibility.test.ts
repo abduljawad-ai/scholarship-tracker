@@ -46,6 +46,18 @@ test('a program restricted to another nationality is rejected', () => {
   expect(r.reasons.join(' ')).toContain('nationality')
 })
 
+test('a program open to all nationalities is not rejected', () => {
+  const global = {
+    ...chevening,
+    eligibility: { ...chevening.eligibility, nationalities: ['Global'] },
+  }
+  const r = evaluateEligibility(global, cheveningCycle, {
+    currentLevel: 'bachelor',
+    nationality: 'PK',
+  })
+  expect(r.likelyEligible).toBe(true)
+})
+
 test('age over the limit is rejected with a reason', () => {
   const p = { ...chevening, eligibility: { ...chevening.eligibility, ageMax: 25 } }
   const r = evaluateEligibility(p, cheveningCycle, { currentLevel: 'bachelor', nationality: 'PK', age: 30 })

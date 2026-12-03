@@ -194,9 +194,10 @@ test('an unknown profile and a non-positive override fail fast', () => {
   expect(() => loadConfig({ PIPELINE_DISCOVERY_ROUNDS: 'many' }, '/srv/app')).toThrow(ConfigError)
 })
 
-test('the research engine defaults to the loop and accepts single-pass', () => {
-  expect(loadConfig({}, '/srv/app').engine).toBe('loop')
-  expect(loadConfig({ PIPELINE_ENGINE: '' }, '/srv/app').engine).toBe('loop')
+test('the research engine defaults to single-pass and accepts the loop rollback', () => {
+  expect(loadConfig({}, '/srv/app').engine).toBe('single-pass')
+  expect(loadConfig({ PIPELINE_ENGINE: '' }, '/srv/app').engine).toBe('single-pass')
+  expect(loadConfig({ PIPELINE_ENGINE: 'loop' }, '/srv/app').engine).toBe('loop')
   expect(loadConfig({ PIPELINE_ENGINE: 'single-pass' }, '/srv/app').engine).toBe('single-pass')
   expect(() => loadConfig({ PIPELINE_ENGINE: 'turbo' }, '/srv/app')).toThrow(ConfigError)
 })

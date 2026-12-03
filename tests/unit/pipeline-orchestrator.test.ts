@@ -122,7 +122,10 @@ function workspace() {
     path.join(root, 'pipeline/discovered-sources.json'),
     JSON.stringify([]),
   )
-  const config = loadConfig({ GEMINI_API_KEY: 'g', GEMINI_API_KEY_2: 'g2' }, root)
+  const config = loadConfig(
+    { GEMINI_API_KEY: 'g', GEMINI_API_KEY_2: 'g2', PIPELINE_ENGINE: 'loop' },
+    root,
+  )
   config.promptsDir = path.resolve('pipeline/prompts')
   return { root, config }
 }

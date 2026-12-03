@@ -41,8 +41,9 @@ history. It is not a target and must not be quoted.
 4. Run the quote gate on normalized text and apply it to every path that writes
    a fact, including verifier fixes.
 5. Add a single-pass path (prefetch, route, extract, verify) behind a flag.
-6. Keep the current agent loop as the default and the rollback path until
-   `npm run eval` shows no accuracy loss.
+6. The loop remains the rollback path. Single-pass became the default on
+   2026-12-03 after `npm run eval` and the 10-seed shadow showed no accuracy
+   loss.
 7. Record, in the run report, when verification used the same provider as
    extraction.
 
@@ -192,9 +193,10 @@ Files: `scripts/pipeline/types.ts`, `scripts/pipeline/orchestrator.ts`,
 
 ## 6. Phase B — single pass behind a flag
 
-Flag: `PIPELINE_ENGINE=loop|single-pass`, default `loop`. The orchestrator
-branches before `runResearchSession`; session state, report shape, publishing,
-verification and commits are reused.
+Flag: `PIPELINE_ENGINE=loop|single-pass`, default `single-pass`. The
+orchestrator branches before `runResearchSession`; session state, report shape,
+publishing, verification and commits are reused. Set the flag to `loop` to roll
+back without touching data.
 
 Pipeline per scholarship:
 
@@ -286,10 +288,12 @@ allowed to become the default only when:
    and nulls against the 2026-12-02 report.
 2. **B behind `PIPELINE_ENGINE=single-pass`.** Run 10 seeds with
    `--no-commit`, inspect the drafts, then a full shadow pass.
-3. **Enable B for the backlog first**, then default. The loop stays callable
-   with one env var.
-4. **Rollback:** unset the flag. Data is unchanged; each run commits per
-   scholarship, so a bad batch can be reverted by `programId`.
+3. **Enable B for the backlog first, then default.** Done on 2026-12-03: the
+   10-seed known-scope shadow published 10/10 with 39 calls, zero sessions above
+   four, no lost verified fact and no placeholder cycle. Single-pass is now the
+   default; the loop stays callable with `PIPELINE_ENGINE=loop`.
+4. **Rollback:** set `PIPELINE_ENGINE=loop`. Data is unchanged; each run commits
+   per scholarship, so a bad batch can be reverted by `programId`.
 
 ## 10. Risks and mitigations
 

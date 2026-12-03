@@ -680,7 +680,7 @@ export async function runPipeline(options: OrchestratorOptions): Promise<Orchest
           break
         }
         // Fall through to publish as unverified below.
-        verification = { ...verification, passedFields: [], fixes: undefined }
+        verification = { ...verification, passedFields: [], fixes: {} }
         unverified = true
       }
 

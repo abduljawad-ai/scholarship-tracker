@@ -102,6 +102,9 @@ Field meaning — these two arrays are not the same thing:
   the applicantStages value even if the award pays for later years. A Class
   VIII award that funds secondary school is applicantStages ["grade-8"] with
   fundedLevels ["matric", "intermediate"]; it is not a matric award.
+- nationalities: use ["PK"] when the page says the program is open to
+  Pakistani students, or to all/international students. Use another code only
+  when the page restricts eligibility.
 - guide: when the official page states how to apply, which documents are
   required, useful tips, or a timeline, copy them into guide.steps,
   guide.documents, guide.tips and guide.timeline. Use the page's own

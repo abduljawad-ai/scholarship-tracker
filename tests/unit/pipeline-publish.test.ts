@@ -386,6 +386,19 @@ test('normalizes model level names onto the published enum', () => {
     'master',
     'phd',
   ])
+  expect(
+    normalizeLevels([
+      "Bachelor's degree",
+      "Master's degree",
+      'Doctoral degree',
+      "Bachelor's degree in engineering",
+      'Master of Science',
+    ]),
+  ).toEqual(['bachelor', 'master', 'phd'])
+  expect(normalizeLevels(['HSSC (Intermediate)', 'Secondary School Certificate'])).toEqual([
+    'intermediate',
+    'matric',
+  ])
   expect(normalizeLevels(['underwater basket weaving', 'diploma'])).toEqual([])
   expect(normalizeFundingType('Fully Funded')).toBe('fully-funded')
   expect(normalizeFundingType('tuition-only')).toBe('tuition')
@@ -458,6 +471,169 @@ test('publishDraft only publishes fields the verifier passed', () => {
   expect(program.cycles[0]!.dates.deadline).toBeNull()
   expect(program.cycles[0]!.apply.url).toBeNull()
   expect(parseProgram(program).programId).toBe('test-scholarship')
+})
+
+test('publishDraft drops a draft cycle with no verified fact', () => {
+  const config = loadConfig({ GEMINI_API_KEY: 'g' }, '/srv/app')
+  const seed: ResearchSeed = {
+    seedId: 'test-seed',
+    programId: 'test-program',
+    title: 'Test Scholarship',
+    provider: 'Test Provider',
+    country: 'Pakistan',
+    officialUrl: 'https://example.org/',
+    officialHosts: ['example.org'],
+  }
+  const existing = baseProgram()
+  const draft: ProgramDraft = {
+    title: existing.title,
+    provider: existing.provider,
+    providerType: existing.providerType,
+    country: existing.country,
+    fundedLevels: existing.fundedLevels,
+    applicantStages: existing.applicantStages,
+    fields: existing.fields,
+    eligibility: existing.eligibility,
+    funding: existing.funding,
+    guide: existing.guide,
+    cycles: [
+      {
+        label: '2028/29 intake',
+        status: 'upcoming',
+        dates: { opens: null, deadline: null, resultsDate: null, studyStart: null },
+        apply: { url: null, portalName: null, fee: null },
+      },
+      {
+        label: 'General',
+        status: 'upcoming',
+        dates: { opens: null, deadline: null, resultsDate: null, studyStart: null },
+        apply: { url: null, portalName: null, fee: null },
+      },
+    ],
+    sources: [{ url: PAGE_URL, title: null, lastVerified: '2026-12-01' }],
+  }
+
+  const program = publishDraft({
+    seed,
+    draft,
+    // Only the first cycle's label passed. The placeholder "General" cycle
+    // has no verified fact and must not appear beside the real cycles.
+    passedFields: ['fields', 'cycles[0].label'],
+    sources: [{ url: PAGE_URL, title: null, parentUrl: null, class: 'official-provider' }],
+    existing,
+    config,
+    today: '2026-12-01',
+    now: new Date('2026-12-01T00:00:00Z'),
+  })
+
+  expect(program.cycles.map((cycle) => cycle.label)).toEqual([
+    '2027/28 intake',
+    '2028/29 intake',
+  ])
+})
+
+test('publishDraft keeps existing cycles when no draft cycle passed', () => {
+  const config = loadConfig({ GEMINI_API_KEY: 'g' }, '/srv/app')
+  const seed: ResearchSeed = {
+    seedId: 'test-seed',
+    programId: 'test-program',
+    title: 'Test Scholarship',
+    provider: 'Test Provider',
+    country: 'Pakistan',
+    officialUrl: 'https://example.org/',
+    officialHosts: ['example.org'],
+  }
+  const existing = baseProgram()
+  const draft: ProgramDraft = {
+    title: existing.title,
+    provider: existing.provider,
+    providerType: existing.providerType,
+    country: existing.country,
+    fundedLevels: existing.fundedLevels,
+    applicantStages: existing.applicantStages,
+    fields: existing.fields,
+    eligibility: existing.eligibility,
+    funding: existing.funding,
+    guide: existing.guide,
+    cycles: [
+      {
+        label: 'General',
+        status: 'upcoming',
+        dates: { opens: null, deadline: null, resultsDate: null, studyStart: null },
+        apply: { url: null, portalName: null, fee: null },
+      },
+    ],
+    sources: [{ url: PAGE_URL, title: null, lastVerified: '2026-12-01' }],
+  }
+
+  const program = publishDraft({
+    seed,
+    draft,
+    passedFields: ['fields'],
+    sources: [{ url: PAGE_URL, title: null, parentUrl: null, class: 'official-provider' }],
+    existing,
+    config,
+    today: '2026-12-01',
+    now: new Date('2026-12-01T00:00:00Z'),
+  })
+
+  expect(program.cycles).toEqual(existing.cycles)
+})
+
+test('publishDraft does not append a second empty cycle', () => {
+  const config = loadConfig({ GEMINI_API_KEY: 'g' }, '/srv/app')
+  const seed: ResearchSeed = {
+    seedId: 'test-seed',
+    programId: 'test-program',
+    title: 'Test Scholarship',
+    provider: 'Test Provider',
+    country: 'Pakistan',
+    officialUrl: 'https://example.org/',
+    officialHosts: ['example.org'],
+  }
+  const existing = baseProgram()
+  existing.cycles[0]!.dates = {
+    opens: null,
+    deadline: null,
+    resultsDate: null,
+    studyStart: null,
+  }
+  existing.cycles[0]!.apply = { url: null, portalName: null, fee: null }
+  const draft: ProgramDraft = {
+    title: existing.title,
+    provider: existing.provider,
+    providerType: existing.providerType,
+    country: existing.country,
+    fundedLevels: existing.fundedLevels,
+    applicantStages: existing.applicantStages,
+    fields: existing.fields,
+    eligibility: existing.eligibility,
+    funding: existing.funding,
+    guide: existing.guide,
+    cycles: [
+      {
+        label: 'General',
+        status: 'upcoming',
+        dates: { opens: null, deadline: null, resultsDate: null, studyStart: null },
+        apply: { url: null, portalName: null, fee: null },
+      },
+    ],
+    sources: [{ url: PAGE_URL, title: null, lastVerified: '2026-12-01' }],
+  }
+
+  const program = publishDraft({
+    seed,
+    draft,
+    passedFields: ['fields', 'cycles[0].label'],
+    sources: [{ url: PAGE_URL, title: null, parentUrl: null, class: 'official-provider' }],
+    existing,
+    config,
+    today: '2026-12-01',
+    now: new Date('2026-12-01T00:00:00Z'),
+  })
+
+  expect(program.cycles).toHaveLength(1)
+  expect(program.cycles[0]!.label).toBe('2027/28 intake')
 })
 
 test('publishDraft publishes details only when the verifier passed them', () => {

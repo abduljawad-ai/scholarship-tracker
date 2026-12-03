@@ -90,7 +90,10 @@ function readProfile(value: string | undefined): PipelineProfile {
 }
 
 function readEngine(value: string | undefined): PipelineEngine {
-  if (value === undefined || value === "") return "loop"
+  // Single-pass is the default after the 2026-12-03 10-seed shadow: 10/10
+  // published, 39 calls, zero sessions above four. Set PIPELINE_ENGINE=loop to
+  // roll back without touching data.
+  if (value === undefined || value === "") return "single-pass"
   if (value === "loop" || value === "single-pass") return value
   throw new ConfigError(`PIPELINE_ENGINE must be loop or single-pass, not "${value}"`)
 }

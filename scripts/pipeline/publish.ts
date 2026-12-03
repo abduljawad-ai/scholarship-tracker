@@ -338,6 +338,10 @@ const LEVEL_ALIASES: Record<string, readonly StudyLevel[]> = {
   bachelor: ["bachelor"],
   bachelors: ["bachelor"],
   "bachelor-s": ["bachelor"],
+  "bachelor-degree": ["bachelor"],
+  "bachelors-degree": ["bachelor"],
+  "bachelor-s-degree": ["bachelor"],
+  "undergraduate-degree": ["bachelor"],
   undergraduate: ["bachelor"],
   undergrad: ["bachelor"],
   bs: ["bachelor"],
@@ -348,6 +352,10 @@ const LEVEL_ALIASES: Record<string, readonly StudyLevel[]> = {
   master: ["master"],
   masters: ["master"],
   "master-s": ["master"],
+  "master-degree": ["master"],
+  "masters-degree": ["master"],
+  "master-s-degree": ["master"],
+  "postgraduate-degree": ["master"],
   postgraduate: ["master"],
   graduate: ["master"],
   ms: ["master"],
@@ -355,8 +363,11 @@ const LEVEL_ALIASES: Record<string, readonly StudyLevel[]> = {
   mphil: ["master"],
   mba: ["master"],
   phd: ["phd"],
+  "phd-degree": ["phd"],
   doctorate: ["phd"],
   doctoral: ["phd"],
+  "doctorate-degree": ["phd"],
+  "doctoral-degree": ["phd"],
   dphil: ["phd"],
   "doctor-of-philosophy": ["phd"],
 }
@@ -390,11 +401,39 @@ function levelKey(value: string): string {
     .replace(/^-+|-+$/g, "")
 }
 
+/**
+ * Models often write the degree as a phrase ("Bachelor's degree in
+ * engineering"). After the exact aliases miss, match the degree head so a
+ * verified fact is not lost to punctuation or a trailing subject.
+ */
+function levelFromKey(key: string): readonly StudyLevel[] | undefined {
+  const exact = LEVEL_ALIASES[key]
+  if (exact) return exact
+  if (key.startsWith("bachelor") || key.startsWith("undergraduate")) return ["bachelor"]
+  if (key.startsWith("master") || key.startsWith("postgraduate") || key.startsWith("graduate")) {
+    return ["master"]
+  }
+  if (key.startsWith("phd") || key.startsWith("doctor") || key.startsWith("dphil")) return ["phd"]
+  if (
+    key.startsWith("intermediate") ||
+    key.startsWith("higher-secondary") ||
+    key.startsWith("hssc") ||
+    key.startsWith("fsc") ||
+    key.startsWith("f-sc")
+  ) {
+    return ["intermediate"]
+  }
+  if (key.startsWith("matric") || key.startsWith("ssc") || key.startsWith("secondary")) {
+    return ["matric"]
+  }
+  return undefined
+}
+
 /** Map model level names onto the published enum; drop what is not a level. */
 export function normalizeLevels(values: readonly string[]): StudyLevel[] {
   const levels: StudyLevel[] = []
   for (const value of values) {
-    const mapped = LEVEL_ALIASES[levelKey(value)]
+    const mapped = levelFromKey(levelKey(value))
     if (mapped === undefined) continue
     for (const level of mapped) {
       if (!levels.includes(level)) levels.push(level)
@@ -405,7 +444,7 @@ export function normalizeLevels(values: readonly string[]): StudyLevel[] {
 
 export function normalizeLevel(value: string | null): StudyLevel | null {
   if (value === null) return null
-  return LEVEL_ALIASES[levelKey(value)]?.[0] ?? null
+  return levelFromKey(levelKey(value))?.[0] ?? null
 }
 
 export function normalizeFundingType(value: string | null): FundingType {
@@ -544,7 +583,28 @@ export function publishDraft(input: PublishDraftInput): Program {
   const keep = (field: string): boolean =>
     input.verification === "unverified" || passed.has(field)
 
-  const cycles: Cycle[] = draft.cycles.map((cycle, index) => {
+  const cycleDateFields = ["opens", "deadline", "resultsDate", "studyStart"] as const
+  // A draft cycle is worth keeping only when at least one of its facts passed
+  // the verifier. A model that adds a placeholder "General" cycle must not
+  // publish an empty cycle card beside the real ones.
+  const cycleKept = (index: number): boolean =>
+    keep(`cycles[${index}].label`) ||
+    keep(`cycles[${index}].apply.url`) ||
+    cycleDateFields.some((field) => keep(`cycles[${index}].dates.${field}`))
+
+  const keptCycles = draft.cycles
+    .map((cycle, index) => ({ cycle, index }))
+    .filter(({ index }) => cycleKept(index))
+  // When no draft cycle passed, an existing program keeps its stored cycles.
+  // A new program still needs one cycle to be a listing, so keep the first.
+  const cycleEntries =
+    keptCycles.length > 0
+      ? keptCycles
+      : existing
+        ? []
+        : draft.cycles.slice(0, 1).map((cycle, index) => ({ cycle, index }))
+
+  const cycles: Cycle[] = cycleEntries.map(({ cycle, index }) => {
     const keepDate = (field: "opens" | "deadline" | "resultsDate" | "studyStart") =>
       keep(`cycles[${index}].dates.${field}`) ? normalizeDate(cycle.dates[field]) : null
     const keepApply = keep(`cycles[${index}].apply.url`)
@@ -572,7 +632,7 @@ export function publishDraft(input: PublishDraftInput): Program {
     }
   })
 
-  if (cycles.length === 0) {
+  if (cycles.length === 0 && !existing) {
     throw new Error("Cannot publish a program without at least one cycle")
   }
 
@@ -684,6 +744,30 @@ export function publishDraft(input: PublishDraftInput): Program {
   }
 }
 
+function hasAnyDate(cycle: Cycle): boolean {
+  return Object.values(cycle.dates).some((date) => date !== null)
+}
+
+/** A cycle that names no date and no apply page is a placeholder, not history. */
+function isEmptyCycle(cycle: Cycle): boolean {
+  return !hasAnyDate(cycle) && cycle.apply.url === null
+}
+
+const GENERIC_CYCLE_KEYS = new Set([
+  "current",
+  "current-cycle",
+  "general",
+  "annual",
+  "next",
+  "next-cycle",
+  "ongoing",
+])
+
+/** "General" or "Next cycle" adds nothing beside a real cycle. */
+function isGenericEmptyCycle(cycle: Cycle): boolean {
+  return isEmptyCycle(cycle) && GENERIC_CYCLE_KEYS.has(levelKey(cycle.label ?? ""))
+}
+
 function mergeCycles(existing: Cycle[], incoming: Cycle[], today: string): Cycle[] {
   const cycles = existing.map((cycle) => ({ ...cycle }))
   for (const cycle of incoming) {
@@ -710,6 +794,10 @@ function mergeCycles(existing: Cycle[], incoming: Cycle[], today: string): Cycle
         status: statusFor(dates, today, cycle.status ?? current.status),
       }
     } else {
+      // A generic "General" or "Next cycle" placeholder adds nothing beside a
+      // cycle that is already stored. A year-labelled empty cycle still enters
+      // history, because its identity is real even when its dates are not.
+      if (isGenericEmptyCycle(cycle) && cycles.length > 0) continue
       cycles.push(cycle)
     }
   }
