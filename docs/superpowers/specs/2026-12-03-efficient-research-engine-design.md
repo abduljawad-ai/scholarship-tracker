@@ -10,11 +10,12 @@ Supersedes: the per-scholarship research-loop budget in
 ## 1. Intent
 
 Cut the cost and tail of one research pass without giving up a single trust
-rule. The measured 2026-12-02 run checked 89 unique scholarships in 300
-research turns, but spent **660 provider calls and 1.70M tokens** including
-finalize, verification, repairs and retries. Most seeds are already cheap
-(median 2 research turns); a few take 12–17, and rejected replies are retried
-outside the turn budget, which is where the extra calls come from.
+rule. The measured 2026-12-02 run checked 89 unique scholarships and reported
+300 research turns, but spent **660 provider calls and 1.70M tokens** including
+finalize, verification, repairs and retries. The report's turn field keeps only
+the last attempt per session, so a median of 2 turns is not a median of 2 calls.
+Rejected replies and resumed attempts are retried outside it, which is where the
+extra calls come from.
 
 The target is a hard four-call ceiling per scholarship and a single-pass path
 that fits the `boost` daily cap:

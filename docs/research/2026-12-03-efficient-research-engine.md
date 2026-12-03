@@ -7,13 +7,13 @@ Scope: how to research and extract one scholarship page at a time for the least 
 
 | Question | Short answer | Where |
 | --- | --- | --- |
-| What does one seed cost today? | 2 research turns at the median, 3.4 at the mean, 17 max; 7.4 provider calls and ~19k tokens per seed with verification and retries | §1 |
+| What does one seed cost today? | 7.4 provider calls and ~19k tokens per seed; the report's median of 2 turns counts successful replies, not retries | §1 |
 | What is the cheapest credible design? | Deterministic prefetch, one schema-constrained extraction, one independent verifier | §6 |
 | What does 128 seeds cost then? | 384 requests and 1.54M tokens: 2.5× fewer requests and 1.6× fewer tokens than today's clean run, in half a day at 750 requests/day | §3 |
 | What actually binds? | Gemini's 1M tokens/day per key (3 working keys) at 128 seeds; Groq's 8,000 TPM only when Groq serves extraction as a fallback | §3 |
 | What is the biggest quality risk? | 8,000-character truncation moving the deadline out of the pack | §7 |
 
-- The current engine is inefficient at the tail, not the median. Output is 620 tokens, 15% of the 4,096 max, so there is little to shave there. The clean 2026-12-02 run finished 64 of 89 seeds in two research turns, but seven seeds took 12–17 turns, and the transcript is re-sent on every turn [our measurement].
+- The current engine is inefficient at the tail, not the median. Output is 620 tokens, 15% of the 4,096 max, so there is little to shave there. The report shows 64 of 89 seeds finishing in two successful turns, but the same run made 660 provider calls: the turn field keeps only the last attempt, so retries and resumed attempts are invisible in it. The honest cost is 7.4 calls per seed, with seven seeds reporting 12–17 turns [our measurement].
 - Three calls per seed is 384 requests for 128 seeds, half a day at the 750-request planning figure; two calls is 256. Requests are not the wall until five calls (640, 85% of one day) [our arithmetic].
 - The families differ less in request count than in context strategy. Iterative ReAct re-sends everything; ReWOO and LLMCompiler pay one planner and then one-shot the observations; a prefetch design sends one curated 8,000-character pack [1][2][3].
 - The papers support decomposition, not blind single-call extraction. ReWOO is 5× more token-efficient with +4% accuracy on HotpotQA, LLMCompiler is up to 6.7× cheaper, and DocETL finds plans 25–80% more accurate than well-engineered single-call baselines on complex documents [measured in paper][2][3][6]. The resolution for us is one call per *page*, then a verifier — not one call per *program*.
@@ -33,10 +33,10 @@ Scope: how to research and extract one scholarship page at a time for the least 
 
 The measured shape of the current engine, from the clean 2026-12-02 run that checked 89 seeds [our measurement]:
 
-- 89 sessions, 300 research turns: median 2, mean 3.4, maximum 17.
-- 64 of 89 seeds finished in 2 research turns; seven seeds took 12–17, and four took 17.
-- 754,376 input and 185,856 output tokens across research turns.
-- 613 Gemini and 47 Groq provider calls in total (660), including finalize, verification, repairs and fallbacks: 7.4 calls and ~19.1k tokens per seed.
+- 89 sessions, 300 reported research turns: median 2, mean 3.4, maximum 17. The report keeps only the last attempt per session, so this is a reply count, not a call count.
+- The run made 613 Gemini and 47 Groq provider calls (660), including finalize, verification, repairs, retries and fallbacks: 7.4 calls and ~19.1k tokens per seed.
+- 64 of 89 sessions report finishing in 2 turns; seven report 12–17, and four report 17.
+- 754,376 input and 185,856 output tokens across the reported research turns.
 - 620 of 4,096 `maxOutputTokens` at the mean = 15% output use.
 - Pages truncated to 8,000 characters.
 - Final evidence pack capped at 8,000 characters total, 2,000 per page. That limit was chosen for Groq's 8,000 TPM, which now binds only when Groq serves a fallback call.
@@ -56,7 +56,7 @@ One trust caveat on this run: Cloudflare and OpenRouter are not configured, so t
 
 | Family | Requests per seed | Context use | Quality risk | Evidence source |
 | --- | --- | --- | --- | --- |
-| Iterative one-action ReAct (today) | 3 floor; 2 median research turns (≈4 calls with finalize and verify); 3.4 mean; 17 max | One page excerpt (≤8,000 chars) per turn, but the whole transcript is re-sent every turn, so input grows linearly with turns | Runaway tails (17 observed in the clean run, 140 historically); the page holding the answer can fall out of the window; a failed fetch starts another loop instead of a bounded retry | [1] ReAct; [our measurement] |
+| Iterative one-action ReAct (today) | 3 floor; 7.4 provider calls at the mean; report median 2 turns; report max 17 | One page excerpt (≤8,000 chars) per turn, but the whole transcript is re-sent every turn, so input grows linearly with turns | Runaway tails (17 reported in the clean run, 140 historically); the page holding the answer can fall out of the window; a failed fetch starts another loop instead of a bounded retry | [1] ReAct; [our measurement] |
 | Plan-then-execute / ReWOO | 2 + N: planner, N workers, solver | Planner sees the question and tool names only. Each worker sees one observation. No transcript accumulation | The plan is fixed before any page is read, so a 404, a PDF, or a contradicting page cannot change it; a planner error is terminal | [2] [measured in paper] 5× token efficiency, +4% HotpotQA; [4] plan-then-execute beats Zero-shot-CoT on 10 datasets |
 | Parallel tool-calling / LLMCompiler | 2 model calls + N HTTP fetches | Planner emits a DAG of calls; the executor sees all observations at once. Good when fetches are independent | Only compiles calls whose arguments are known up front; a call that depends on a previous result degrades back to sequential | [3] [measured in paper] 3.7× latency, 6.7× cost, ~9% accuracy vs ReAct; [7][15] parallel calls |
 | Deterministic prefetch + one structured extraction | 3: route, extract, verify; 2 if routing is deterministic | One curated 8,000-character pack per extraction. The model never sees a transcript | Wrong page selected; truncation drops the deadline; a strict schema invites a filled-in guess when the page is silent | [8][13][16] structured outputs; [19][20] managed extractors; [6] single-call baselines are the weakest family on complex documents |
@@ -167,7 +167,7 @@ A fourth, cheap to fix: the prefetcher picks an aggregator. Mitigation: an offic
 - **Groq's 8,000 TPM is the free-plan figure for `openai/gpt-oss-120b` on 2026-12-03, and it only binds when Groq serves the call.** Gemini is the primary extractor at 250k TPM and 1M TPD per key. Plan, model and accounting can change the Groq number. Cached tokens are excluded on Groq; input and output otherwise count [12].
 - **Every vendor claim is unmeasured here.** "100% schema adherence", "50% batch discount", "guarantees schema compliance", the cache discounts, and the 4,096-token cache floor are vendor statements [8][9][10][13][14][17][18][20]. None was tested on scholarship pages.
 - **Every paper number is a benchmark number.** ReWOO's 5×/+4% is HotpotQA, LLMCompiler's 3.7×/6.7×/~9% is its function-calling suite, DocETL's 25–80% is four document tasks, and Lost in the Middle is Wikipedia QA [2][3][6][5]. None is a Sindh scholarship page, a Pakistani portal PDF, or a page that mixes English and Urdu.
-- **The two engine baselines are measurements, not this note's.** The clean 2026-12-02 run is 89 seeds, 300 research turns, median 2, mean 3.4, max 17, 660 provider calls and 1.70M tokens. The 87-session, 1,988-turn, median-12, mean-23, max-140 history is older and contaminated by failed Groq-era retries; it is quoted only as a tail example.
+- **The two engine baselines are measurements, not this note's.** The clean 2026-12-02 run is 89 seeds, 660 provider calls and 1.70M tokens; its report shows 300 turns (median 2, mean 3.4, max 17), but that field keeps only the last attempt per session and is not the call count. The 87-session, 1,988-turn, median-12, mean-23, max-140 history is older and contaminated by failed Groq-era retries; it is quoted only as a tail example.
 - **The token arithmetic is an estimate.** Four characters per token is a prose ratio. Tables, dates, URLs and form labels tokenize worse, so 2,000 tokens for an 8,000-character pack is a floor. The real pack may be 2,300–2,600 tokens.
 - **No accuracy A/B has been run.** The 1.6× token and 2.5× request savings are cost claims, not quality claims. `npm run eval` replays the golden fixtures through the real pipeline; it is the gate before this design replaces the current one.
 - **The verifier was not independent in the clean run.** Cloudflare and OpenRouter are unconfigured, so all 84 published programs were verified by Gemini, the same model family that extracted them (`same-provider-key`). The extractor's finalize turn does drop support facts whose quote is not a substring of the page, but the verifier's own fixes are not quote-checked, and this is not cross-vendor agreement. Wiring a genuinely different verifier is an open item, not a property of the current data.
