@@ -121,12 +121,12 @@
         "2026-11-29": 91,
         "2026-12-01": 74,
         "2026-12-02": 344,
-        "2026-12-03": 65
+        "2026-12-03": 66
       },
       "tokensByDay": {
         "2026-12-01": 113911,
         "2026-12-02": 816989,
-        "2026-12-03": 141679
+        "2026-12-03": 144750
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -157,12 +157,12 @@
             "2026-11-29": 12,
             "2026-12-01": 8,
             "2026-12-02": 43,
-            "2026-12-03": 7
+            "2026-12-03": 8
           },
           "tokensByDay": {
             "2026-12-01": 10260,
             "2026-12-02": 102408,
-            "2026-12-03": 12950
+            "2026-12-03": 16021
           },
           "cooldownUntil": "2026-12-01T18:01:04.926Z",
           "lastError": "lease failed",
@@ -301,12 +301,12 @@
         "2026-11-29": 1,
         "2026-12-01": 333,
         "2026-12-02": 401,
-        "2026-12-03": 658
+        "2026-12-03": 665
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
-        "2026-12-03": 1673378
+        "2026-12-03": 1683455
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -356,12 +356,12 @@
             "2026-11-29": 1,
             "2026-12-01": 92,
             "2026-12-02": 122,
-            "2026-12-03": 222
+            "2026-12-03": 225
           },
           "tokensByDay": {
             "2026-12-01": 151993,
             "2026-12-02": 85472,
-            "2026-12-03": 556817
+            "2026-12-03": 562164
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -372,12 +372,12 @@
           "callsByDay": {
             "2026-12-01": 113,
             "2026-12-02": 119,
-            "2026-12-03": 229
+            "2026-12-03": 230
           },
           "tokensByDay": {
             "2026-12-01": 183827,
             "2026-12-02": 71697,
-            "2026-12-03": 605214
+            "2026-12-03": 607017
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -389,12 +389,12 @@
           "callsByDay": {
             "2026-12-01": 128,
             "2026-12-02": 160,
-            "2026-12-03": 207
+            "2026-12-03": 210
           },
           "tokensByDay": {
             "2026-12-01": 215195,
             "2026-12-02": 182600,
-            "2026-12-03": 511347
+            "2026-12-03": 514274
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -17009,8 +17009,8 @@
     "nus-singapore-scholarships": {
       "seedId": "nus-singapore-scholarships",
       "programId": "nus-singapore-scholarships",
-      "status": "published",
-      "verification": "partial",
+      "status": "failed",
+      "verification": "failed",
       "passedFields": [
         "fundedLevels",
         "applicantStages",
@@ -17020,13 +17020,13 @@
         "funding.otherBenefits",
         "cycles[0].label"
       ],
-      "attempts": 10,
-      "notes": "I have accessed the official NUS scholarships page. The Science & Technology Undergraduate Scholarship is open to international students, including those from Pakistan, for undergraduate studies in science and technology fields. I have sufficient information to draft the entry.",
+      "attempts": 11,
+      "notes": "The Science & Technology Undergraduate Scholarship is offered by the National University of Singapore (NUS) to international students and Singapore Permanent Residents for undergraduate studies. The program is listed under the university's scholarship offerings for freshmen.",
       "sources": [
         "https://nus.edu.sg/oam/scholarships"
       ],
       "sourceHashes": {
-        "https://nus.edu.sg/oam/scholarships": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "https://nus.edu.sg/oam/scholarships": "bc41cb1075d237f74f6245bd41c633edd9f37e82dc643a1f5e651cf08ec2233e",
         "https://nus.edu.sg/oam/docs/default-source/nus-publications/scholarshipfinancialaid.pdf": "2df5968241d7425c24dc5659c5acba9fec401523eb082e2cfe3fbf3a17c55495",
         "https://nus.edu.sg/oam/scholarships/freshmen-international-qualifications": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "https://nus.edu.sg/oam/scholarships/scholarships-for-freshmen-singapore-permanent-residents/nus-international-undergraduate-scholarship": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -17034,13 +17034,13 @@
         "https://nus.edu.sg/oam/scholarships/scholarships-for-freshmen-singapore-permanent-residents/science-technology-undergraduate-scholarship": "1636db5575b3c7cf4ebb4509bba169dc78e120c5ff2c084a2cc68b6f592f9f71"
       },
       "lastResearchedAt": "2026-12-02T21:13:36.405Z",
-      "turns": 25,
-      "fetches": 15,
+      "turns": 26,
+      "fetches": 16,
       "searches": 4,
-      "inputTokens": 45268,
-      "outputTokens": 9670,
-      "lastError": null,
-      "updatedAt": "2026-12-02T21:13:36.405Z"
+      "inputTokens": 47412,
+      "outputTokens": 10453,
+      "lastError": "no passed fields",
+      "updatedAt": "2026-12-03T10:39:09.018Z"
     },
     "unsw-international-scholarships": {
       "seedId": "unsw-international-scholarships",
@@ -17807,7 +17807,7 @@
     "university-of-british-columbia-ubc": {
       "seedId": "ubc-international-scholars-program",
       "programId": "university-of-british-columbia-ubc",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -17817,7 +17817,7 @@
         "funding.otherBenefits",
         "cycles[0].label"
       ],
-      "attempts": 10,
+      "attempts": 11,
       "notes": "The UBC International Scholars Program is a university-funded, need-based award for international students (including Pakistanis) entering their first undergraduate degree at UBC. It covers tuition and living costs. The application process involves nomination by a school official, essays, and financial documentation. The deadline for the 2027 intake is not explicitly stated as a single date on the page, but the application is open.",
       "sources": [
         "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/"
@@ -17833,7 +17833,7 @@
       "inputTokens": 48053,
       "outputTokens": 10268,
       "lastError": null,
-      "updatedAt": "2026-12-02T21:13:36.405Z"
+      "updatedAt": "2026-12-03T10:39:09.018Z"
     },
     "hec-law-graduates-scholarship-program": {
       "seedId": "hec-law-graduates-scholarship-program",
@@ -18022,17 +18022,21 @@
     "islamic-development-bank-isdb": {
       "seedId": "isdb-scholarship-programmes",
       "programId": "islamic-development-bank-isdb",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
         "fields",
+        "eligibility.nationalities",
         "eligibility.other",
+        "details",
+        "cycles[0].apply.url",
+        "cycles[0].label",
         "funding.type",
-        "cycles[0].label"
+        "funding.tuitionCovered"
       ],
       "attempts": 11,
-      "notes": "The IsDB scholarship program covers various levels including Undergraduate, Master, PhD, and Post-Doctoral research. It is open to citizens of IsDB member countries, including Pakistan. The official page confirms the program exists but does not currently provide an active application link or deadline for the 2027-2028 cycle.",
+      "notes": "The Islamic Development Bank (IsDB) offers various scholarship programs including undergraduate, master's, and PhD/post-doctoral research opportunities, specifically targeting Muslim communities in non-Member Countries and students from Member Countries to foster human capital development.",
       "sources": [
         "https://www.isdb.org/scholarships"
       ],
@@ -18045,12 +18049,12 @@
         "https://www.isdb.org/islamic-republic-of-pakistan": "025a4a88b31d3f30d9693ebc2995dd45b3cb57cf2828e9ffd322abc5432de280",
         "https://www.isdb.org/scholarships/call-for-applicants": "5e75b2f2c3523ea7d7e1bbc66d9531fa7a5d0ea2650a1f886bdd3e5b9a90cf1c"
       },
-      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
-      "turns": 50,
-      "fetches": 17,
+      "lastResearchedAt": "2026-12-03T10:39:09.018Z",
+      "turns": 52,
+      "fetches": 18,
       "searches": 21,
-      "inputTokens": 115383,
-      "outputTokens": 20857,
+      "inputTokens": 119800,
+      "outputTokens": 21787,
       "lastError": null,
       "updatedAt": "2026-12-03T10:39:09.018Z"
     },
@@ -18368,7 +18372,7 @@
     "university-of-melbourne": {
       "seedId": "unimelb-graduate-research-scholarships",
       "programId": "university-of-melbourne",
-      "status": "published",
+      "status": "failed",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -18384,7 +18388,7 @@
         "funding.monthlyStipend",
         "applicantStages"
       ],
-      "attempts": 10,
+      "attempts": 11,
       "notes": "Confirmed University of Melbourne Graduate Research Scholarships for international and domestic students. Provides full fee offset and living allowance. Application is integrated with the course application; no separate application required. No specific deadline found as it is a rolling/integrated process.",
       "sources": [
         "https://scholarships.unimelb.edu.au/awards/graduate-research-scholarships"
@@ -18398,8 +18402,8 @@
       "searches": 0,
       "inputTokens": 23421,
       "outputTokens": 10885,
-      "lastError": null,
-      "updatedAt": "2026-12-02T21:13:36.405Z"
+      "lastError": "no page read",
+      "updatedAt": "2026-12-03T10:39:09.018Z"
     },
     "university-of-toronto": {
       "seedId": "utoronto-lester-b-pearson-scholarship",
