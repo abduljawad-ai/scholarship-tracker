@@ -10,7 +10,11 @@ name: Data pipeline
 
 on:
   schedule:
-    - cron: '0 0 * * *' # 05:00 Asia/Karachi
+    # Must finish before 07:00 PKT (02:00 UTC). The 00:00-06:59 UTC band is the
+    # most congested (median ~103 min late, runs dropped), so use the quieter
+    # 16:00-23:59 UTC window and offset off the top of the hour (:17).
+    - cron: '17 21 * * *' # 02:17 Asia/Karachi (primary)
+    - cron: '17 23 * * *' # 04:17 Asia/Karachi (fallback if the first is dropped)
   workflow_dispatch:
     inputs:
       seed_scope:
@@ -148,14 +152,37 @@ jobs:
           if [ "${{ inputs.force_search }}" = "true" ]; then FORCE_FLAG="--force-search"; fi
           DISCOVERY_FLAG=""
           if [ "${{ inputs.discovery }}" != "true" ]; then DISCOVERY_FLAG="--no-discovery"; fi
-          npm run pipeline -- --live $FORCE_FLAG $DISCOVERY_FLAG
-          code=$?
-          # Progress is already committed per scholarship; surface the report.
-          report="$(ls -t pipeline/runs/*.json 2>/dev/null | head -1 || true)"
-          if [ -n "$report" ]; then
-            node -e "const fs=require('node:fs');const r=JSON.parse(fs.readFileSync(process.argv[1],'utf8'));console.log('published',r.published.length,'failed',r.failed.length,'paused',r.paused.length,'remaining',r.remaining)" "$report"
-          fi
-          exit "$code"
+
+          # The daily run must not give up after one skip. Retry the whole
+          # pipeline until a attempt finishes cleanly (status=complete with no
+          # failures); a paused/failed/no-report attempt is retried. Progress is
+          # committed per scholarship, so a retry resumes instead of restarting.
+          max_attempts="${PIPELINE_MAX_ATTEMPTS:-4}"
+          attempt=1
+          while [ "$attempt" -le "$max_attempts" ]; do
+            echo "::group::Pipeline attempt ${attempt}/${max_attempts}"
+            npm run pipeline -- --live $FORCE_FLAG $DISCOVERY_FLAG
+            code=$?
+
+            report="$(ls -t pipeline/runs/*.json 2>/dev/null | head -1 || true)"
+            ok=0
+            if [ -n "$report" ]; then
+              node -e "const fs=require('node:fs');const r=JSON.parse(fs.readFileSync(process.argv[1],'utf8'));console.log('published',r.published.length,'failed',r.failed.length,'paused',r.paused.length,'checked',r.checked,'remaining',r.remaining);process.exit(r.status==='complete'&&r.failed.length===0?0:1)" "$report" && ok=1
+            fi
+            echo "::endgroup::"
+
+            if [ "$ok" = "1" ]; then
+              echo "Pipeline completed cleanly on attempt ${attempt}."
+              exit 0
+            fi
+
+            echo "Attempt ${attempt} did not complete cleanly (exit=${code}). Retrying in 15s..."
+            attempt=$((attempt + 1))
+            sleep 15
+          done
+
+          echo "Pipeline never completed cleanly after ${max_attempts} attempts." >&2
+          exit 1
       - name: Upload run reports
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
