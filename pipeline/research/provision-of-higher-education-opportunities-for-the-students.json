@@ -1,13 +1,19 @@
 {
   "programId": "provision-of-higher-education-opportunities-for-the-students",
   "seedId": "hec-balochistan-fata-opportunities",
-  "researchedAt": "2026-12-02T21:13:36.405Z",
-  "notes": "The HEC scholarship for Balochistan and FATA (Phase-III) is currently open for Batch-V undergraduate applications. The program covers undergraduate studies at HEC-recognized institutions. The deadline is December 14, 2026.",
+  "researchedAt": "2026-12-03T10:39:09.018Z",
+  "notes": "The Provision of Higher Education Opportunities for the Students of Balochistan & Erstwhile FATA (Phase-III) is a national scholarship program provided by the Higher Education Commission (HEC) of Pakistan. It focuses on supporting students from specific regions in pursuing higher education, requiring applicants to independently secure admission at their chosen institutions while HEC provides the scholarship funding.",
   "sources": [
     {
       "url": "https://www.hec.gov.pk/english/scholarshipsgrants/BF-III/Pages/default.aspx",
       "title": null,
       "parentUrl": null,
+      "class": "gov"
+    },
+    {
+      "url": "https://www.hec.gov.pk/english/scholarshipsgrants/Pages/default.aspx",
+      "title": null,
+      "parentUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/BF-III/Pages/default.aspx",
       "class": "gov"
     }
   ],
@@ -17,46 +23,49 @@
       "value": "2026-12-14",
       "sourceUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/BF-III/Pages/default.aspx",
       "quote": "The deadline for submission of online applications is Monday, December 14, 2026."
-    },
-    {
-      "field": "eligibility.other",
-      "value": "Valid Domicile/Local Certificate of Balochistan or Erstwhile FATA",
-      "sourceUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/BF-III/Pages/default.aspx",
-      "quote": "Applications are invited from outstanding candidates holding a valid Domicile/Local Certificate of Balochistan or Erstwhile FATA"
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
+        "field": "fundedLevels",
+        "problem": "The field is empty but the source indicates the scholarship is for undergraduate studies."
+      },
+      {
+        "field": "applicantStages",
+        "problem": "The field is empty but the source indicates applicants must hold a valid Domicile/Local Certificate and be candidates for undergraduate studies."
+      },
+      {
         "field": "cycles[0].apply.url",
-        "problem": "The apply URL is missing from the draft but is available on the page via the 'Click here to Apply' link."
+        "problem": "The field is null but the source provides a link to apply."
       }
     ],
     "fixes": {
-      "cycles[0].apply.url": "https://scholarship.hec.gov.pk/"
+      "fundedLevels": [
+        "bachelor"
+      ],
+      "cycles[0].apply.url": "https://scholarships.hec.gov.pk/"
     },
     "passedFields": [
-      "fundedLevels",
-      "applicantStages",
-      "fields",
       "eligibility.nationalities",
       "eligibility.other",
-      "funding.type",
       "details",
       "cycles[0].dates.deadline",
       "cycles[0].label",
+      "fundedLevels",
       "cycles[0].apply.url"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
-    "warning": "same-provider-key"
+    "keyLabel": "gemini:1",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
-    "turns": 2,
-    "fetches": 1,
+    "turns": 3,
+    "fetches": 2,
     "searches": 0,
-    "inputTokens": 4824,
-    "outputTokens": 1714
+    "inputTokens": 5415,
+    "outputTokens": 1364
   }
 }
