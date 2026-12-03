@@ -1,79 +1,61 @@
 {
   "programId": "schwarzman-college-tsinghua-university",
   "seedId": "schwarzman-scholars-program",
-  "researchedAt": "2026-12-02T21:13:36.405Z",
-  "notes": "Schwarzman Scholars is a one-year master's program at Tsinghua University, Beijing. It is open to international students, including Pakistanis. The program is fully funded. Applicants must hold an undergraduate degree and be between 18-28 years old. The application process includes a resume, two essays, transcripts, three letters of recommendation, and a video introduction. The current cycle for the class of 2028-2029 is upcoming (April 2027 - September 2027).",
+  "researchedAt": "2026-12-03T10:39:09.018Z",
+  "notes": "The Schwarzman Scholars program is a prestigious, fully funded one-year master's degree in global affairs at Tsinghua University in Beijing, China, designed to foster leadership development and an understanding of China's role in global trends.",
   "sources": [
     {
       "url": "https://www.schwarzmanscholars.org/",
       "title": null,
       "parentUrl": null,
       "class": "official-provider"
-    },
-    {
-      "url": "https://www.schwarzmanscholars.org/admissions/",
-      "title": null,
-      "parentUrl": "https://www.schwarzmanscholars.org/",
-      "class": "official-provider"
     }
   ],
   "support": [
     {
-      "field": "eligibility.ageMax",
-      "value": 28,
-      "sourceUrl": "https://www.schwarzmanscholars.org/admissions/",
-      "quote": "Candidates must be at least 18 but not yet 29 years of age as of August 1 of their Schwarzman Scholars enrollment year"
+      "field": "fundedLevels",
+      "value": [
+        "master"
+      ],
+      "sourceUrl": "https://www.schwarzmanscholars.org/",
+      "quote": "Schwarzman Scholars is a prestigious one-year, fully funded master’s program in global affairs at Tsinghua University, one of the world's top universities."
     },
     {
-      "field": "cycles[0].dates.opens",
-      "value": "2027-04-01",
-      "sourceUrl": "https://www.schwarzmanscholars.org/admissions/",
-      "quote": "The U.S. and Global application for the class of 2028-2029 will be open from April 2027 to September 2027."
-    },
-    {
-      "field": "cycles[0].dates.studyStart",
-      "value": "2028-08-01",
-      "sourceUrl": "https://www.schwarzmanscholars.org/admissions/",
-      "quote": "Program Begins: Aug 2028"
+      "field": "funding.type",
+      "value": "fully-funded",
+      "sourceUrl": "https://www.schwarzmanscholars.org/",
+      "quote": "Schwarzman Scholars is a prestigious one-year, fully funded master’s program in global affairs at Tsinghua University, one of the world's top universities."
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].dates.deadline",
-        "problem": "The draft has null for the deadline, but the source indicates the application period ends in September 2027."
+        "field": "applicantStages",
+        "problem": "The provided excerpt does not confirm that applicants must be at the bachelor stage; it only states the program is a master's degree."
       }
     ],
     "fixes": {
-      "cycles[0].dates.deadline": "2027-09-30"
+      "applicantStages": null
     },
     "passedFields": [
       "fundedLevels",
-      "applicantStages",
       "fields",
-      "eligibility.ageMax",
-      "eligibility.minDegree",
-      "eligibility.englishTest",
       "eligibility.nationalities",
-      "eligibility.other",
       "funding.type",
-      "funding.otherBenefits",
       "details",
-      "cycles[0].dates.opens",
-      "cycles[0].dates.studyStart",
-      "cycles[0].label",
-      "cycles[0].dates.deadline"
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
-    "warning": "same-provider-key"
+    "keyLabel": "gemini:1",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
-    "turns": 2,
+    "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 5685,
-    "outputTokens": 1373
+    "inputTokens": 6031,
+    "outputTokens": 1719
   }
 }

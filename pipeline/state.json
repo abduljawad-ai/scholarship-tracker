@@ -301,12 +301,12 @@
         "2026-11-29": 1,
         "2026-12-01": 333,
         "2026-12-02": 401,
-        "2026-12-03": 665
+        "2026-12-03": 667
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
-        "2026-12-03": 1683455
+        "2026-12-03": 1689373
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -356,12 +356,12 @@
             "2026-11-29": 1,
             "2026-12-01": 92,
             "2026-12-02": 122,
-            "2026-12-03": 225
+            "2026-12-03": 226
           },
           "tokensByDay": {
             "2026-12-01": 151993,
             "2026-12-02": 85472,
-            "2026-12-03": 562164
+            "2026-12-03": 565052
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -372,12 +372,12 @@
           "callsByDay": {
             "2026-12-01": 113,
             "2026-12-02": 119,
-            "2026-12-03": 230
+            "2026-12-03": 231
           },
           "tokensByDay": {
             "2026-12-01": 183827,
             "2026-12-02": 71697,
-            "2026-12-03": 607017
+            "2026-12-03": 610047
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -17904,43 +17904,33 @@
     "schwarzman-college-tsinghua-university": {
       "seedId": "schwarzman-scholars-program",
       "programId": "schwarzman-college-tsinghua-university",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
-        "applicantStages",
         "fields",
-        "eligibility.ageMax",
-        "eligibility.minDegree",
-        "eligibility.englishTest",
         "eligibility.nationalities",
-        "eligibility.other",
         "funding.type",
-        "funding.otherBenefits",
         "details",
-        "cycles[0].dates.opens",
-        "cycles[0].dates.studyStart",
-        "cycles[0].label",
-        "cycles[0].dates.deadline"
+        "cycles[0].label"
       ],
       "attempts": 11,
-      "notes": "Schwarzman Scholars is a one-year master's program at Tsinghua University, Beijing. It is open to international students, including Pakistanis. The program is fully funded. Applicants must hold an undergraduate degree and be between 18-28 years old. The application process includes a resume, two essays, transcripts, three letters of recommendation, and a video introduction. The current cycle for the class of 2028-2029 is upcoming (April 2027 - September 2027).",
+      "notes": "The Schwarzman Scholars program is a prestigious, fully funded one-year master's degree in global affairs at Tsinghua University in Beijing, China, designed to foster leadership development and an understanding of China's role in global trends.",
       "sources": [
-        "https://www.schwarzmanscholars.org/",
-        "https://www.schwarzmanscholars.org/admissions/"
+        "https://www.schwarzmanscholars.org/"
       ],
       "sourceHashes": {
-        "https://www.schwarzmanscholars.org/": "12eb0f4fafe499df6e1c27ce467462f69c717fdeac0f093859717802280613a2",
+        "https://www.schwarzmanscholars.org/": "93a248bb39914b7953aefe7c229d74cd82c73f67f342837c35b2441bd2e50f6c",
         "https://www.schwarzmanscholars.org/admissions/application-instructions/": "77ec93ed5a10dd2843ad2ad8ff2f188fbb1b089394e191a88af8f2f6b211efd5",
         "https://www.schwarzmanscholars.org/admissions/": "29b73ea7e725de6eb50046a8e4db235ec587b3b996736965e8b884f39c06717d",
         "https://connect.schwarzmanscholars.org/apply/": "61a0a7a5dc1430b685a997efdc4ad34286e4e97c15f42e2a795efd65523c5d21"
       },
-      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
-      "turns": 33,
-      "fetches": 12,
+      "lastResearchedAt": "2026-12-03T10:39:09.018Z",
+      "turns": 36,
+      "fetches": 13,
       "searches": 5,
-      "inputTokens": 70407,
-      "outputTokens": 17403,
+      "inputTokens": 76438,
+      "outputTokens": 19122,
       "lastError": null,
       "updatedAt": "2026-12-03T10:39:09.018Z"
     },
@@ -19082,6 +19072,25 @@
       "outputTokens": 1263,
       "lastError": null,
       "updatedAt": "2026-12-02T21:13:36.405Z"
+    },
+    "gates-cambridge-scholarship": {
+      "seedId": "program:gates-cambridge-scholarship",
+      "programId": "gates-cambridge-scholarship",
+      "status": "researching",
+      "verification": null,
+      "passedFields": [],
+      "attempts": 1,
+      "notes": null,
+      "sources": [],
+      "sourceHashes": {},
+      "lastResearchedAt": null,
+      "turns": 0,
+      "fetches": 0,
+      "searches": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "lastError": null,
+      "updatedAt": "2026-12-03T10:39:09.018Z"
     }
   },
   "lastSuccessfulRun": "2026-11-29T15:19:40.113Z"
