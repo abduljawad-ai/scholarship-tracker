@@ -532,6 +532,62 @@ test('publishDraft drops a draft cycle with no verified fact', () => {
   ])
 })
 
+test('publishDraft clears a stored apply URL the verifier rejected', () => {
+  const config = loadConfig({ GEMINI_API_KEY: 'g' }, '/srv/app')
+  const seed: ResearchSeed = {
+    seedId: 'test-seed',
+    programId: 'test-program',
+    title: 'Test Scholarship',
+    provider: 'Test Provider',
+    country: 'Pakistan',
+    officialUrl: 'https://example.org/',
+    officialHosts: ['example.org'],
+  }
+  const existing = baseProgram()
+  const draft: ProgramDraft = {
+    title: existing.title,
+    provider: existing.provider,
+    providerType: existing.providerType,
+    country: existing.country,
+    fundedLevels: existing.fundedLevels,
+    applicantStages: existing.applicantStages,
+    fields: existing.fields,
+    eligibility: existing.eligibility,
+    funding: existing.funding,
+    guide: existing.guide,
+    cycles: [
+      {
+        label: '2027/28 intake',
+        status: 'upcoming',
+        dates: {
+          opens: '2027-08-01',
+          deadline: '2027-11-03',
+          resultsDate: null,
+          studyStart: null,
+        },
+        apply: { url: 'https://broken.example/dead', portalName: 'Broken', fee: null },
+      },
+    ],
+    sources: [{ url: PAGE_URL, title: null, lastVerified: '2026-12-01' }],
+  }
+
+  const program = publishDraft({
+    seed,
+    draft,
+    // The verifier passed the dates but rejected the URL. The stored apply
+    // block must be cleared, never silently restored.
+    passedFields: ['fields', 'cycles[0].label', 'cycles[0].dates.deadline'],
+    sources: [{ url: PAGE_URL, title: null, parentUrl: null, class: 'official-provider' }],
+    existing,
+    config,
+    today: '2026-12-01',
+    now: new Date('2026-12-01T00:00:00Z'),
+  })
+
+  expect(program.cycles[0]!.apply).toEqual({ url: null, portalName: null, fee: null })
+  expect(program.cycles[0]!.dates.deadline).toBe('2027-11-03')
+})
+
 test('publishDraft keeps existing cycles when no draft cycle passed', () => {
   const config = loadConfig({ GEMINI_API_KEY: 'g' }, '/srv/app')
   const seed: ResearchSeed = {

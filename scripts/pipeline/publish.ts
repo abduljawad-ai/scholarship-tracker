@@ -604,6 +604,10 @@ export function publishDraft(input: PublishDraftInput): Program {
         ? []
         : draft.cycles.slice(0, 1).map((cycle, index) => ({ cycle, index }))
 
+  // A draft URL that the verifier rejected must clear the stored URL, not be
+  // silently replaced by it. Only a draft that stated no URL keeps history.
+  const rejectedApplyUrls = new Set<string>()
+
   const cycles: Cycle[] = cycleEntries.map(({ cycle, index }) => {
     const keepDate = (field: "opens" | "deadline" | "resultsDate" | "studyStart") =>
       keep(`cycles[${index}].dates.${field}`) ? normalizeDate(cycle.dates[field]) : null
@@ -615,6 +619,7 @@ export function publishDraft(input: PublishDraftInput): Program {
       studyStart: keepDate("studyStart"),
     }
     const cycleId = cycleIdFromLabel(normalizeText(cycle.label), dates.deadline ?? dates.opens)
+    if (cycle.apply.url !== null && !keepApply) rejectedApplyUrls.add(cycleId)
     return {
       cycleId,
       // A cycle needs a readable label; an empty string fails the schema and
@@ -677,7 +682,7 @@ export function publishDraft(input: PublishDraftInput): Program {
   }
 
   const mergedCycles = existing
-    ? mergeCycles(existing.cycles, cycles, today)
+    ? mergeCycles(existing.cycles, cycles, today, rejectedApplyUrls)
     : dedupeCycles(cycles)
 
   // Only the fields the verifier passed may replace published values. A
@@ -768,7 +773,12 @@ function isGenericEmptyCycle(cycle: Cycle): boolean {
   return isEmptyCycle(cycle) && GENERIC_CYCLE_KEYS.has(levelKey(cycle.label ?? ""))
 }
 
-function mergeCycles(existing: Cycle[], incoming: Cycle[], today: string): Cycle[] {
+function mergeCycles(
+  existing: Cycle[],
+  incoming: Cycle[],
+  today: string,
+  rejectedApplyUrls: ReadonlySet<string>,
+): Cycle[] {
   const cycles = existing.map((cycle) => ({ ...cycle }))
   for (const cycle of incoming) {
     const index = cycles.findIndex((entry) => entry.cycleId === cycle.cycleId)
@@ -778,7 +788,11 @@ function mergeCycles(existing: Cycle[], incoming: Cycle[], today: string): Cycle
       for (const field of ["opens", "deadline", "resultsDate", "studyStart"] as const) {
         if (cycle.dates[field] !== null) dates[field] = cycle.dates[field]
       }
-      const apply = { ...current.apply }
+      // A verifier-rejected URL clears the whole apply block: a portal name and
+      // fee without a working page would still point the student at a dead end.
+      const apply = rejectedApplyUrls.has(cycle.cycleId)
+        ? { url: null, portalName: null, fee: null }
+        : { ...current.apply }
       if (cycle.apply.url !== null) {
         apply.url = cycle.apply.url
         if (cycle.apply.portalName !== null) apply.portalName = cycle.apply.portalName
