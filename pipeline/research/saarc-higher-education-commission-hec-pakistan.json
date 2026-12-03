@@ -1,22 +1,46 @@
 {
   "programId": "saarc-higher-education-commission-hec-pakistan",
   "seedId": "hec-saarc-chair-fellowship-scholarship",
-  "researchedAt": "2026-12-02T21:13:36.405Z",
-  "notes": "The HEC page provides details for the 2026-27 SAARC scholarship at BUP, Bangladesh. It specifies an 80% tuition waiver for Pakistani students, lists eligible faculties, and provides contact/application instructions. The deadline is 31 December 2026.",
+  "researchedAt": "2026-12-03T10:39:09.018Z",
+  "notes": "The Bangladesh University of Professionals (BUP) offers scholarships for students from SAARC countries, including Pakistan, for the 2026-27 academic session. The program provides an 80% tuition fee waiver for up to four Pakistani students, with specific eligibility and admission requirements determined by the university.",
   "sources": [
     {
       "url": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/SAARC-Scholarship.aspx",
       "title": null,
       "parentUrl": null,
       "class": "gov"
+    },
+    {
+      "url": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/Announcements.aspx",
+      "title": null,
+      "parentUrl": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/SAARC-Scholarship.aspx",
+      "class": "gov"
     }
   ],
   "support": [
     {
-      "field": "cycles[0].apply.url",
-      "value": "https://internationalstudents.bup.edu.bd/",
+      "field": "eligibility.nationalities",
+      "value": [
+        "PK"
+      ],
       "sourceUrl": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/SAARC-Scholarship.aspx",
-      "quote": "https://internationalstudents.bup.edu.bd/"
+      "quote": "For Pakistan, BUP has announced four (04) seats with an 80% tuition fee waiver."
+    },
+    {
+      "field": "guide.steps",
+      "value": [
+        "Interested Pakistani students may apply directly to BUP"
+      ],
+      "sourceUrl": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/SAARC-Scholarship.aspx",
+      "quote": "Interested Pakistani students may apply directly to BUP subject to the University's eligibility and admission requirements."
+    },
+    {
+      "field": "guide.tips",
+      "value": [
+        "APPLICANTS ARE STRONGLY ADVISED TO REVIEW THE COMPLETE SCHOLARSHIP GUIDELINES, PARTICULARLY THE EXPENSES TO BE BORNE BY THE STUDENTS AND THOSE COVERED BY THE DONOR INSTITUTION, BEFORE APPLYING."
+      ],
+      "sourceUrl": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/SAARC-Scholarship.aspx",
+      "quote": "NOTE: APPLICANTS ARE STRONGLY ADVISED TO REVIEW THE COMPLETE SCHOLARSHIP GUIDELINES, PARTICULARLY THE EXPENSES TO BE BORNE BY THE STUDENTS AND THOSE COVERED BY THE DONOR INSTITUTION, BEFORE APPLYING."
     }
   ],
   "verifier": {
@@ -24,27 +48,16 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' as an applicant stage for a scholarship that funds bachelor degrees, which is redundant/incorrect for new applicants."
+        "problem": "The draft lists 'bachelor' as an applicant stage for a scholarship that funds bachelor degrees, which is incorrect unless the student is already enrolled. The page does not specify the applicant's current stage, so this should be null or restricted to the entry-level requirement."
       },
       {
-        "field": "cycles[0].dates.deadline",
-        "problem": "The deadline is missing from the draft but provided in the source."
-      },
-      {
-        "field": "cycles[0].dates.studyStart",
-        "problem": "The study start date is missing from the draft but provided in the source."
-      },
-      {
-        "field": "details",
-        "problem": "The overview states 'Four seats are available for Pakistani students', but the source specifies 'a maximum of two students from each SAARC country including Pakistan' for the tuition waiver."
+        "field": "cycles[0].apply.fee",
+        "problem": "The draft lists the fee as 'US$180 per semester', but the page states this is the reduced tuition fee, not an application fee."
       }
     ],
     "fixes": {
-      "applicantStages": [
-        "intermediate"
-      ],
-      "cycles[0].dates.deadline": "2026-12-31",
-      "cycles[0].dates.studyStart": "2027-01-31"
+      "applicantStages": null,
+      "cycles[0].apply.fee": null
     },
     "passedFields": [
       "fundedLevels",
@@ -52,22 +65,23 @@
       "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
+      "funding.currency",
       "funding.otherBenefits",
-      "cycles[0].apply.url",
-      "cycles[0].label",
-      "applicantStages",
-      "cycles[0].dates.deadline",
-      "cycles[0].dates.studyStart"
+      "guide.steps",
+      "guide.tips",
+      "details",
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
-    "warning": "same-provider-key"
+    "keyLabel": "gemini:2",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
-    "turns": 2,
-    "fetches": 1,
+    "turns": 4,
+    "fetches": 2,
     "searches": 0,
-    "inputTokens": 5042,
-    "outputTokens": 1958
+    "inputTokens": 8582,
+    "outputTokens": 2806
   }
 }

@@ -121,12 +121,12 @@
         "2026-11-29": 91,
         "2026-12-01": 74,
         "2026-12-02": 344,
-        "2026-12-03": 54
+        "2026-12-03": 55
       },
       "tokensByDay": {
         "2026-12-01": 113911,
         "2026-12-02": 816989,
-        "2026-12-03": 123015
+        "2026-12-03": 123543
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -264,12 +264,12 @@
             "2026-11-29": 8,
             "2026-12-01": 6,
             "2026-12-02": 44,
-            "2026-12-03": 3
+            "2026-12-03": 4
           },
           "tokensByDay": {
             "2026-12-01": 8700,
             "2026-12-02": 95175,
-            "2026-12-03": 6016
+            "2026-12-03": 6544
           },
           "cooldownUntil": "2026-12-01T18:02:44.934Z",
           "lastError": "lease failed",
@@ -301,12 +301,12 @@
         "2026-11-29": 1,
         "2026-12-01": 333,
         "2026-12-02": 401,
-        "2026-12-03": 623
+        "2026-12-03": 626
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
-        "2026-12-03": 1606122
+        "2026-12-03": 1617035
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -356,12 +356,12 @@
             "2026-11-29": 1,
             "2026-12-01": 92,
             "2026-12-02": 122,
-            "2026-12-03": 214
+            "2026-12-03": 215
           },
           "tokensByDay": {
             "2026-12-01": 151993,
             "2026-12-02": 85472,
-            "2026-12-03": 542356
+            "2026-12-03": 545267
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -389,12 +389,12 @@
           "callsByDay": {
             "2026-12-01": 128,
             "2026-12-02": 160,
-            "2026-12-03": 190
+            "2026-12-03": 192
           },
           "tokensByDay": {
             "2026-12-01": 215195,
             "2026-12-02": 182600,
-            "2026-12-03": 481151
+            "2026-12-03": 489153
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -16534,7 +16534,7 @@
     "saarc-higher-education-commission-hec-pakistan": {
       "seedId": "hec-saarc-chair-fellowship-scholarship",
       "programId": "saarc-higher-education-commission-hec-pakistan",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -16542,27 +16542,29 @@
         "eligibility.nationalities",
         "eligibility.other",
         "funding.type",
+        "funding.currency",
         "funding.otherBenefits",
-        "cycles[0].apply.url",
-        "cycles[0].label",
-        "applicantStages",
-        "cycles[0].dates.deadline",
-        "cycles[0].dates.studyStart"
+        "guide.steps",
+        "guide.tips",
+        "details",
+        "cycles[0].label"
       ],
       "attempts": 11,
-      "notes": "The HEC page provides details for the 2026-27 SAARC scholarship at BUP, Bangladesh. It specifies an 80% tuition waiver for Pakistani students, lists eligible faculties, and provides contact/application instructions. The deadline is 31 December 2026.",
+      "notes": "The Bangladesh University of Professionals (BUP) offers scholarships for students from SAARC countries, including Pakistan, for the 2026-27 academic session. The program provides an 80% tuition fee waiver for up to four Pakistani students, with specific eligibility and admission requirements determined by the university.",
       "sources": [
-        "https://www.hec.gov.pk/english/HECAnnouncements/Pages/SAARC-Scholarship.aspx"
+        "https://www.hec.gov.pk/english/HECAnnouncements/Pages/SAARC-Scholarship.aspx",
+        "https://www.hec.gov.pk/english/HECAnnouncements/Pages/Announcements.aspx"
       ],
       "sourceHashes": {
-        "https://www.hec.gov.pk/english/HECAnnouncements/Pages/SAARC-Scholarship.aspx": "0ca6f529b9a9b76912d53b83987de310c2d71b33cbd7c706d5c8dbe23fc81780"
+        "https://www.hec.gov.pk/english/HECAnnouncements/Pages/SAARC-Scholarship.aspx": "0ca6f529b9a9b76912d53b83987de310c2d71b33cbd7c706d5c8dbe23fc81780",
+        "https://www.hec.gov.pk/english/HECAnnouncements/Pages/Announcements.aspx": "8e5f07cb24a5c68f19afd4c8732eab5ec04bb24b7d7794f9903b99858ba68a66"
       },
-      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
-      "turns": 19,
-      "fetches": 10,
+      "lastResearchedAt": "2026-12-03T10:39:09.018Z",
+      "turns": 23,
+      "fetches": 12,
       "searches": 0,
-      "inputTokens": 36112,
-      "outputTokens": 14391,
+      "inputTokens": 44694,
+      "outputTokens": 17197,
       "lastError": null,
       "updatedAt": "2026-12-03T10:39:09.018Z"
     },
@@ -16627,7 +16629,7 @@
     "pakistan-bait-ul-mal-pbm-government-of-pakistan": {
       "seedId": "pbm-individual-financial-assistance-education",
       "programId": "pakistan-bait-ul-mal-pbm-government-of-pakistan",
-      "status": "published",
+      "status": "failed",
       "verification": "partial",
       "passedFields": [
         "eligibility.nationalities",
@@ -16638,7 +16640,7 @@
         "details",
         "cycles[0].label"
       ],
-      "attempts": 6,
+      "attempts": 7,
       "notes": "The Individual Financial Assistance (Education) program by Pakistan Bait-ul-Mal is a continuous welfare initiative for needy students in public-sector institutions. It is not a traditional scholarship with a fixed deadline or online portal; applications are processed on a case-by-case basis through PBM offices. I have sufficient information to conclude the draft.",
       "sources": [
         "https://pbm.gov.pk/projects.html"
@@ -16647,13 +16649,13 @@
         "https://pbm.gov.pk/projects.html": "6f5b31f8e776d100be735d02a8dd50a2f30a58dbda2434afdd5ff027f1fc736e"
       },
       "lastResearchedAt": "2026-12-02T21:13:36.405Z",
-      "turns": 52,
+      "turns": 53,
       "fetches": 3,
       "searches": 3,
-      "inputTokens": 91219,
-      "outputTokens": 16527,
-      "lastError": null,
-      "updatedAt": "2026-12-02T21:13:36.405Z"
+      "inputTokens": 91522,
+      "outputTokens": 16752,
+      "lastError": "no page read",
+      "updatedAt": "2026-12-03T10:39:09.018Z"
     },
     "professional-education-foundation-pef-pakistan": {
       "seedId": "pef-financial-assistance",
