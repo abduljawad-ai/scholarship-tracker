@@ -6,13 +6,18 @@ import path from "node:path"
 import { pathToFileURL } from "node:url"
 import { z } from "zod"
 import { parseProgram } from "../../src/lib/schema"
+import { runResearchSession } from "./agent/session"
+import type { AgentTurnResponse, Observation, ProgramDraft, ResearchSeed } from "./agent/types"
 import { loadConfig } from "./config"
 import { parseCandidates, parseDiscoveryResponse } from "./discover"
 import { parseExtraction, validateExtraction } from "./extract"
 import { htmlToText } from "./html"
 import { mergeExtraction } from "./publish"
+import { RateLimitScheduler } from "./scheduler"
+import { runSinglePass } from "./single-pass"
 import { loadSources } from "./sources"
-import type { PageSnapshot, SourceConfig } from "./types"
+import { createMemoryStore, emptyState } from "./state"
+import type { AiRequest, AiResponse, KeyLease, PageSnapshot, Router, SourceConfig } from "./types"
 
 const IsoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "expected YYYY-MM-DD")
 
@@ -46,14 +51,62 @@ const CaseSchema = z
   })
   .strict()
 
+const ResearchPageSchema = z
+  .object({
+    url: z.string().min(1),
+    html: z.string().min(1),
+  })
+  .strict()
+
+/**
+ * What a research fixture expects from a draft. The draft paths are checked
+ * directly, so a fixture can prove the engine published nothing it could not
+ * quote even before `publishDraft` runs.
+ */
+const ResearchExpectSchema = ExpectSchema.extend({
+  statuses: z.array(z.enum(["open", "upcoming", "closed", "archived"])).optional(),
+  deadlines: z.array(IsoDate.nullable()).optional(),
+  applyUrls: z.array(z.string().nullable()).optional(),
+  applicantStages: z.array(z.string().min(1)).optional(),
+  fundedLevels: z.array(z.string().min(1)).optional(),
+  monthlyStipend: z.number().nullable().optional(),
+  packDeadlineFirst: z.boolean().optional(),
+  /** Sentences that must reach the model prompt, proving the pack kept them. */
+  packContains: z.array(z.string().min(1)).optional(),
+  callsAtMost: z.number().int().min(1).optional(),
+  fetches: z.number().int().min(0).optional(),
+  quoteDrops: z.number().int().min(0).optional(),
+})
+
+const ResearchCaseSchema = z
+  .object({
+    id: z.string().min(1),
+    kind: z.literal("research"),
+    sourceId: z.string().min(1),
+    /** Fixture pages, keyed by the URL the engine will request. */
+    pages: z.array(ResearchPageSchema).min(1),
+    /** Recorded route reply `{ "urls": [...] }`; omitted when one page suffices. */
+    route: z.string().min(1).optional(),
+    /** Recorded agent turns; the last one is the single-pass extract reply. */
+    turns: z.string().min(1),
+    /** Recorded verifier answer; defaults to a clean pass. */
+    verify: z.string().min(1).optional(),
+    /** Extra candidates (for example an aggregator hit) offered to the engine. */
+    extraUrls: z.array(z.string().min(1)).optional(),
+    expect: ResearchExpectSchema,
+  })
+  .strict()
+
 const CasesFileSchema = z
   .object({
     version: z.literal(1),
-    cases: z.array(CaseSchema),
+    cases: z.array(z.union([ResearchCaseSchema, CaseSchema])),
   })
   .strict()
 
 type EvalCase = z.infer<typeof CaseSchema>
+type ResearchCase = z.infer<typeof ResearchCaseSchema>
+type ResearchExpect = z.infer<typeof ResearchExpectSchema>
 
 export interface EvalResult {
   passed: number
@@ -178,8 +231,298 @@ function checkDiscover(entry: EvalCase, root: string): string[] {
   return problems
 }
 
+interface ResearchRun {
+  status: string
+  error: string | null
+  draft: ProgramDraft | null
+  calls: number
+  fetches: number
+  quoteDrops: number
+  pack: { chars: number; pages: number; deadlineFirst: boolean } | null
+  /** Every prompt the run sent, so the fixture can prove the pack kept a fact. */
+  requests: string[]
+}
+
+function fixtureJson<T>(root: string, name: string): T {
+  return JSON.parse(readFileSync(path.join(root, "pipeline/fixtures", name), "utf8")) as T
+}
+
+function fixturePages(
+  entry: ResearchCase,
+  root: string,
+): { byUrl: Map<string, Observation> } {
+  const byUrl = new Map<string, Observation>()
+  for (const page of entry.pages) {
+    const html = readFileSync(path.join(root, "pipeline/fixtures", page.html), "utf8")
+    const text = htmlToText(html)
+    if (text.trim() === "") throw new Error(`fixture page ${page.html} has no text`)
+    const observation: Observation = {
+      url: page.url,
+      finalUrl: page.url,
+      status: 200,
+      title: null,
+      text,
+      truncated: false,
+    }
+    byUrl.set(page.url, observation)
+    byUrl.set(page.url.replace(/\/+$/, ""), observation)
+  }
+  return { byUrl }
+}
+
+function fixtureFetcher(byUrl: Map<string, Observation>) {
+  return async (url: string): Promise<Observation> => {
+    const page = byUrl.get(url) ?? byUrl.get(url.replace(/\/+$/, ""))
+    if (!page) throw new Error(`no fixture page for ${url}`)
+    return page
+  }
+}
+
+function seedFor(source: SourceConfig): ResearchSeed {
+  return {
+    seedId: source.sourceId,
+    programId: source.programId,
+    title: source.provider,
+    provider: source.provider,
+    country: "Pakistan",
+    officialUrl: source.pageUrls[0]!,
+    officialHosts: source.officialHosts,
+    pageUrls: source.pageUrls,
+    indexUrls: source.indexUrls,
+    sourceId: source.sourceId,
+  }
+}
+
+function aiReply(body: unknown, lease: KeyLease): AiResponse {
+  return {
+    text: typeof body === "string" ? body : JSON.stringify(body),
+    providerId: lease.providerId,
+    model: lease.model,
+    keyLabel: lease.label,
+    usage: { inputTokens: 0, outputTokens: 0 },
+  }
+}
+
+/** Replay the recorded turns through the tool loop. */
+async function runLoop(
+  entry: ResearchCase,
+  source: SourceConfig,
+  root: string,
+): Promise<ResearchRun> {
+  const config = loadConfig({ GEMINI_API_KEY: "eval-key" }, root)
+  const store = createMemoryStore(emptyState())
+  const scheduler = new RateLimitScheduler({ config, store })
+  const { byUrl } = fixturePages(entry, root)
+  const turns = fixtureJson<AgentTurnResponse[]>(root, entry.turns)
+  const requests: string[] = []
+  let index = 0
+
+  const result = await runResearchSession({
+    config,
+    store,
+    scheduler,
+    fetchImpl: (async () => new Response("", { status: 200 })) as never,
+    seed: seedFor(source),
+    existing: null,
+    budget: {
+      turns: turns.length,
+      fetches: 4,
+      searches: 1,
+      images: 0,
+      inputTokens: 100_000,
+      outputTokens: 40_000,
+    },
+    complete: async (request: AiRequest, lease: KeyLease): Promise<AiResponse> => {
+      requests.push(request.user)
+      const turn = turns[index]
+      if (!turn) {
+        throw new Error(`the loop asked for turn ${index + 1}; the fixture records ${turns.length}`)
+      }
+      index += 1
+      return aiReply(turn, lease)
+    },
+    fetchPage: fixtureFetcher(byUrl),
+  })
+
+  return {
+    status: result.status,
+    error: result.error,
+    draft: result.draft,
+    calls: result.calls,
+    fetches: result.fetches,
+    quoteDrops: result.quoteDrops,
+    pack: result.pack,
+    requests,
+  }
+}
+
+/**
+ * Replay the last recorded turn as the single-pass extract reply. The route and
+ * verifier replies are recorded separately, so the whole four-call path runs
+ * through the real prefetch, pack, gate and verify code.
+ */
+async function runSingle(entry: ResearchCase, source: SourceConfig, root: string): Promise<ResearchRun> {
+  const config = loadConfig(
+    { GEMINI_API_KEY: "eval-key", PIPELINE_ENGINE: "single-pass" },
+    root,
+  )
+  const store = createMemoryStore(emptyState())
+  const scheduler = new RateLimitScheduler({ config, store })
+  const { byUrl } = fixturePages(entry, root)
+  const turns = fixtureJson<AgentTurnResponse[]>(root, entry.turns)
+  const extract = turns[turns.length - 1]
+  if (!extract) throw new Error("the fixture records no extract turn")
+  const route = entry.route ? fixtureJson<unknown>(root, entry.route) : null
+  const verify = entry.verify
+    ? fixtureJson<unknown>(root, entry.verify)
+    : { ok: true, problems: [], fixes: {} }
+  const requests: string[] = []
+
+  const router: Router = {
+    available: () => ["gemini"],
+    complete: async () => {
+      throw new Error("eval: verification goes through the bounded router")
+    },
+  }
+
+  const outcome = await runSinglePass({
+    config,
+    store,
+    scheduler,
+    router,
+    fetchImpl: (async () => new Response("", { status: 200 })) as never,
+    seed: seedFor(source),
+    existing: null,
+    extraUrls: entry.extraUrls,
+    complete: async (request: AiRequest, lease: KeyLease): Promise<AiResponse> => {
+      requests.push(request.user)
+      if (request.task === "discover") return aiReply(route ?? { urls: [] }, lease)
+      if (request.task === "verify") return aiReply(verify, lease)
+      return aiReply(extract, lease)
+    },
+    fetchPage: fixtureFetcher(byUrl),
+  })
+
+  return {
+    status: outcome.result.status,
+    error: outcome.result.error,
+    draft: outcome.result.draft,
+    calls: outcome.result.calls,
+    fetches: outcome.result.fetches,
+    quoteDrops: outcome.result.quoteDrops,
+    pack: outcome.result.pack,
+    requests,
+  }
+}
+
+function sameSet(left: string[], right: string[]): boolean {
+  const a = [...new Set(left)].sort()
+  const b = [...new Set(right)].sort()
+  return a.length === b.length && a.every((value, index) => value === b[index])
+}
+
+function checkResearchRun(path: string, run: ResearchRun, expect: ResearchExpect): string[] {
+  const problems: string[] = []
+  const add = (message: string): void => {
+    problems.push(`${path}: ${message}`)
+  }
+
+  if (run.status !== "finished") {
+    add(`status ${run.status}${run.error ? ` (${run.error})` : ""}, expected finished`)
+  }
+  if (path === "single-pass" && run.calls > 4) {
+    add(`used ${run.calls} provider calls; the ceiling is 4`)
+  }
+  if (expect.callsAtMost !== undefined && run.calls > expect.callsAtMost) {
+    add(`used ${run.calls} provider calls, expected at most ${expect.callsAtMost}`)
+  }
+  if (expect.fetches !== undefined && run.fetches !== expect.fetches) {
+    add(`read ${run.fetches} pages, expected ${expect.fetches}`)
+  }
+  if (expect.quoteDrops !== undefined && run.quoteDrops !== expect.quoteDrops) {
+    add(`dropped ${run.quoteDrops} unsupported facts, expected ${expect.quoteDrops}`)
+  }
+  if (
+    expect.packDeadlineFirst !== undefined &&
+    run.pack?.deadlineFirst !== expect.packDeadlineFirst
+  ) {
+    add(
+      `pack deadlineFirst is ${run.pack?.deadlineFirst ?? "unset"}, expected ${expect.packDeadlineFirst}`,
+    )
+  }
+  for (const needle of expect.packContains ?? []) {
+    if (!run.requests.some((user) => user.includes(needle))) {
+      add(`no model prompt contained "${needle}"`)
+    }
+  }
+
+  const draft = run.draft
+  if (!draft) {
+    add("no draft")
+    return problems
+  }
+
+  if (expect.cycles !== undefined && draft.cycles.length !== expect.cycles) {
+    add(`expected ${expect.cycles} cycles, got ${draft.cycles.length}`)
+  }
+  for (const [index, expected] of (expect.statuses ?? []).entries()) {
+    const actual = draft.cycles[index]?.status ?? null
+    if (actual !== expected) add(`cycle ${index} status ${actual ?? "null"}, expected ${expected}`)
+  }
+  for (const [index, expected] of (expect.deadlines ?? []).entries()) {
+    const actual = draft.cycles[index]?.dates.deadline ?? null
+    if (actual !== expected) add(`cycle ${index} deadline ${actual ?? "null"}, expected ${expected ?? "null"}`)
+  }
+  for (const [index, expected] of (expect.applyUrls ?? []).entries()) {
+    const actual = draft.cycles[index]?.apply.url ?? null
+    if (actual !== expected) add(`cycle ${index} apply URL ${actual ?? "null"}, expected ${expected ?? "null"}`)
+  }
+
+  const first = draft.cycles[0]
+  if (expect.status !== undefined && first?.status !== expect.status) {
+    add(`first cycle status ${first?.status ?? "missing"}, expected ${expect.status}`)
+  }
+  if (expect.deadline !== undefined && (first?.dates.deadline ?? null) !== expect.deadline) {
+    add(`first cycle deadline ${first?.dates.deadline ?? "null"}, expected ${expect.deadline ?? "null"}`)
+  }
+  if (expect.applyUrl !== undefined && (first?.apply.url ?? null) !== expect.applyUrl) {
+    add(`first cycle apply URL ${first?.apply.url ?? "null"}, expected ${expect.applyUrl ?? "null"}`)
+  }
+  if (expect.applicantStages !== undefined && !sameSet(draft.applicantStages, expect.applicantStages)) {
+    add(`applicantStages ${JSON.stringify(draft.applicantStages)}, expected ${JSON.stringify(expect.applicantStages)}`)
+  }
+  if (expect.fundedLevels !== undefined && !sameSet(draft.fundedLevels, expect.fundedLevels)) {
+    add(`fundedLevels ${JSON.stringify(draft.fundedLevels)}, expected ${JSON.stringify(expect.fundedLevels)}`)
+  }
+  if (
+    expect.monthlyStipend !== undefined &&
+    draft.funding.monthlyStipend !== expect.monthlyStipend
+  ) {
+    add(
+      `monthlyStipend ${draft.funding.monthlyStipend ?? "null"}, expected ${expect.monthlyStipend ?? "null"}`,
+    )
+  }
+
+  return problems
+}
+
+async function checkResearch(
+  entry: ResearchCase,
+  source: SourceConfig,
+  root: string,
+): Promise<string[]> {
+  const [loop, single] = await Promise.all([
+    runLoop(entry, source, root),
+    runSingle(entry, source, root),
+  ])
+  return [
+    ...checkResearchRun("loop", loop, entry.expect),
+    ...checkResearchRun("single-pass", single, entry.expect),
+  ]
+}
+
 /** Replay every committed fixture. Returns the pass count and failing case ids. */
-export function runEval(root: string = process.cwd()): EvalResult {
+export async function runEval(root: string = process.cwd()): Promise<EvalResult> {
   const casesPath = path.join(root, "pipeline/fixtures/cases.json")
   const parsed = CasesFileSchema.safeParse(JSON.parse(readFileSync(casesPath, "utf8")))
   if (!parsed.success) {
@@ -195,7 +538,12 @@ export function runEval(root: string = process.cwd()): EvalResult {
   for (const entry of parsed.data.cases) {
     let problems: string[]
     try {
-      problems = entry.kind === "extract" ? checkExtract(entry, root, sources) : checkDiscover(entry, root)
+      if (entry.kind === "research") {
+        problems = await checkResearch(entry, sourceFor(sources, entry.sourceId), root)
+      } else {
+        problems =
+          entry.kind === "extract" ? checkExtract(entry, root, sources) : checkDiscover(entry, root)
+      }
     } catch (err) {
       problems = [err instanceof Error ? err.message : String(err)]
     }
@@ -217,7 +565,7 @@ const invokedDirectly =
   process.argv[1] !== undefined && import.meta.url === pathToFileURL(process.argv[1]).href
 
 if (invokedDirectly) {
-  const result = runEval()
+  const result = await runEval()
   console.log(`\n${result.passed} passed, ${result.failed.length} failed`)
   if (result.failed.length > 0) process.exitCode = 1
 }

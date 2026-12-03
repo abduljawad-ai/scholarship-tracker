@@ -31,6 +31,12 @@ export interface AgentToolsOptions {
   seed: ResearchSeed
   now: () => Date
   router?: Router
+  /**
+   * Characters of one page kept in an observation. The loop uses the default
+   * window because the model reads pages turn by turn; the single-pass engine
+   * keeps the whole page so the deadline pack can see its tail.
+   */
+  observationLimit?: number
 }
 
 /** The image extractor wants a SourceConfig; the agent only has a seed. */
@@ -50,6 +56,7 @@ function sourceFromSeed(seed: ResearchSeed): SourceConfig {
 
 export function createAgentTools(options: AgentToolsOptions): AgentTools {
   const { config, store, fetchImpl, seed, now } = options
+  const observationLimit = options.observationLimit ?? OBSERVATION_LIMIT
   const tracker = new ProvenanceTracker(seed.officialUrl, seed.officialHosts)
   const cache = new Map<string, Observation>()
   const pageHashes = new Map<string, string>()
@@ -112,12 +119,12 @@ export function createAgentTools(options: AgentToolsOptions): AgentTools {
       const at = text.toLowerCase().indexOf(focus.toLowerCase())
       if (at >= 0) {
         const start = Math.max(0, at - 1_000)
-        text = text.slice(start, start + OBSERVATION_LIMIT)
-        truncated = start + OBSERVATION_LIMIT < snapshot.text.length
+        text = text.slice(start, start + observationLimit)
+        truncated = start + observationLimit < snapshot.text.length
       }
     }
-    if (!focus && text.length > OBSERVATION_LIMIT) {
-      text = text.slice(0, OBSERVATION_LIMIT)
+    if (!focus && text.length > observationLimit) {
+      text = text.slice(0, observationLimit)
       truncated = true
     }
 

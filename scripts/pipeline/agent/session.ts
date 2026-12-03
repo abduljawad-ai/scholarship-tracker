@@ -2,23 +2,21 @@
 // and keeps it for every turn; on failure it releases, cools the key, and
 // leases the next one. It never publishes — it returns a draft and support.
 import { todayInPakistan } from "../../../src/lib/cycle-status"
+import { leaseCompleter } from "../ask"
 import { classifyFailure } from "../failure"
 import { packPages, type PackResult } from "../pack"
 import { NoCapacityError } from "../scheduler"
-import { quoteAppearsIn } from "../text"
-import type { AiRequest } from "../types"
+import { gateDraft } from "../gate"
 import type { KeyLease } from "../types"
 import { buildFinalizeRequest, buildResearchRequest, parseAgentTurn, TURN_RESPONSE_SCHEMA } from "./prompt"
 import { createAgentTools } from "./tools"
 import type {
   AgentBudget,
   Observation,
-  ProgramDraft,
   ResearchResult,
   ResearchSessionDeps,
   SearchObservation,
   SourceNote,
-  SupportFact,
 } from "./types"
 
 const MAX_REPAIRS = 1
@@ -63,46 +61,6 @@ function evidencePack(pages: Map<string, Observation>): PackResult {
   )
 }
 
-/** Keep only facts whose quote appears on the cited page. */
-function supportedFacts(
-  support: SupportFact[],
-  pages: Map<string, Observation>,
-): SupportFact[] {
-  return support.filter((fact) => {
-    const page = pages.get(fact.sourceUrl)
-    if (!page) return false
-    return quoteAppearsIn(fact.quote, page.text)
-  })
-}
-
-/** Drop structured values that no surviving fact supports. */
-function stripUnsupported(draft: ProgramDraft, support: SupportFact[]): ProgramDraft {
-  const supported = new Set(support.map((fact) => fact.field))
-  const cycles = draft.cycles.map((cycle, index) => {
-    const dates = { ...cycle.dates }
-    for (const field of ["opens", "deadline", "resultsDate", "studyStart"] as const) {
-      if (dates[field] !== null && !supported.has(`cycles[${index}].dates.${field}`)) {
-        dates[field] = null
-      }
-    }
-    const apply = { ...cycle.apply }
-    if (apply.url !== null && !supported.has(`cycles[${index}].apply.url`)) {
-      apply.url = null
-      apply.portalName = null
-      apply.fee = null
-    }
-    return { ...cycle, dates, apply }
-  })
-  // A guide list survives only when the model supplied a support fact for it.
-  // The prompt asks for one per non-empty list; this makes the rule structural
-  // instead of trusting the model to remember it.
-  const guide = { ...draft.guide }
-  for (const key of ["steps", "documents", "tips", "timeline"] as const) {
-    if (guide[key].length > 0 && !supported.has(`guide.${key}`)) guide[key] = []
-  }
-  return { ...draft, cycles, guide }
-}
-
 export async function runResearchSession(deps: ResearchSessionDeps): Promise<ResearchResult> {
   const result = emptyResult(deps)
   const tools = createAgentTools({
@@ -118,30 +76,9 @@ export async function runResearchSession(deps: ResearchSessionDeps): Promise<Res
   const keyFailures = new Map<string, number>()
   const today = todayInPakistan(new Date())
 
-  const complete = deps.complete
-    ? deps.complete
-    : async (request: AiRequest, lease: KeyLease) => {
-        const { createProvider } = await import("../providers")
-        const settings = deps.config.providers[lease.providerId]
-        if (!settings) throw new Error(`no settings for ${lease.providerId}`)
-        const key = settings.keys?.find((entry) => entry.label === lease.label)
-        const provider = createProvider(
-          lease.providerId,
-          { ...settings, apiKey: key?.apiKey ?? settings.apiKey },
-          deps.fetchImpl,
-        )
-        const response = await provider.complete(
-          request,
-          AbortSignal.timeout(deps.config.requestTimeoutMs),
-        )
-        return {
-          text: response.text,
-          providerId: lease.providerId,
-          model: lease.model,
-          keyLabel: lease.label,
-          usage: response.usage,
-        }
-      }
+  // The same leased provider call the single-pass engine uses, so a schema
+  // fallback warning is reported on both paths.
+  const complete = deps.complete ?? leaseCompleter(deps.config, deps.fetchImpl)
 
   let lastObservation: Observation | null = null
   let lastSearch: { query: string; hits: SearchObservation[] } | null = null
@@ -361,14 +298,14 @@ export async function runResearchSession(deps: ResearchSessionDeps): Promise<Res
         }
         continue
       }
-      const support = supportedFacts(parsed.support ?? [], pages)
-      result.quoteDrops += (parsed.support ?? []).length - support.length
-      result.support = support
+      const gated = gateDraft(parsed.draft ?? null, parsed.support ?? [], pages)
+      result.quoteDrops += gated.dropped
+      result.support = gated.support
       result.sources = tools.sources()
       result.pages = [...pages.values()]
       result.sourceHashes = tools.hashes()
       result.warnings.push(...tools.warnings)
-      const draft = parsed.draft ? stripUnsupported(parsed.draft, support) : null
+      const draft = gated.draft
       // An unreadable image or a model that gave up must not publish a husk.
       if (!draft || draft.title.trim() === "" || draft.cycles.length === 0) {
         result.status = "failed"

@@ -290,6 +290,41 @@ describe('runPipeline', () => {
     expect(result.report.sessions).toHaveLength(2)
   })
 
+  test('the single-pass engine verifies once, inside its own budget', async () => {
+    const base = deps({ dryRun: false })
+    base.config.engine = 'single-pass'
+    const turns = scriptedPerSeed()
+    const routerComplete = vi.fn(async (): Promise<AiResponse> => ({
+      text: JSON.stringify({ ok: true, problems: [], fixes: {} }),
+      providerId: 'gemini',
+      model: 'test',
+    }))
+    const result = await runPipeline({
+      ...base,
+      router: { available: () => ['gemini'], complete: routerComplete },
+      seeds: [seed()],
+      complete: vi.fn(async (request: AiRequest, lease: KeyLease): Promise<AiResponse> => {
+        if (request.task === 'verify') {
+          return {
+            text: JSON.stringify({ ok: true, problems: [], fixes: {} }),
+            providerId: 'gemini',
+            model: 'test',
+            keyLabel: 'gemini:1',
+            usage: { inputTokens: 5, outputTokens: 2 },
+          }
+        }
+        return turns(request, lease)
+      }),
+      fetchPage: async (url: string) => ({ ...PAGE, url, finalUrl: url }),
+    } as never)
+
+    expect(result.summary.published).toHaveLength(1)
+    // Extract and verify, no second verification through the orchestrator.
+    expect(result.report.sessions[0]?.calls).toBe(2)
+    expect(result.report.sessions[0]?.verificationProvider).toBe('gemini')
+    expect(routerComplete).not.toHaveBeenCalled()
+  })
+
   test('matches two seeds for the same program and takes one lock', async () => {
     const base = deps({})
     const seeds = [

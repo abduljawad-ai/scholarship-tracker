@@ -226,7 +226,10 @@ New files:
 - `scripts/pipeline/pack.ts`
 - `scripts/pipeline/prefetch.ts`
 - `scripts/pipeline/single-pass.ts`
-- `scripts/pipeline/schema-to-json.ts`
+- `scripts/pipeline/json-schema.ts`
+- `scripts/pipeline/gate.ts`
+- `scripts/pipeline/ask.ts`
+- `pipeline/prompts/single-pass-route.md`
 
 Changed files:
 
@@ -235,7 +238,7 @@ Changed files:
 - `scripts/pipeline/providers/gemini.ts` — schema
 - `scripts/pipeline/verifier.ts` — pack, schema, independent provider report
 - `scripts/pipeline/agent/session.ts` — shared pack and quote gate
-- `scripts/pipeline/eval.ts` — replay the single-pass path
+- `scripts/pipeline/eval.ts` — replay the loop and the single-pass path
 
 ## 7. Cost model and operating envelope
 

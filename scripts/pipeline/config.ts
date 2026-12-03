@@ -8,6 +8,7 @@ import type {
   AiTask,
   DiscoveryBudgets,
   PipelineConfig,
+  PipelineEngine,
   PipelineProfile,
   ProviderId,
   ProviderSettings,
@@ -86,6 +87,12 @@ function readProfile(value: string | undefined): PipelineProfile {
   if (value === undefined || value === "") return "steady"
   if (value === "steady" || value === "boost") return value
   throw new ConfigError(`PIPELINE_PROFILE must be steady or boost, not "${value}"`)
+}
+
+function readEngine(value: string | undefined): PipelineEngine {
+  if (value === undefined || value === "") return "loop"
+  if (value === "loop" || value === "single-pass") return value
+  throw new ConfigError(`PIPELINE_ENGINE must be loop or single-pass, not "${value}"`)
 }
 
 function readPositiveInt(
@@ -257,6 +264,13 @@ export function loadConfig(
     reportsDir: resolve("pipeline/runs"),
     promptsDir: resolve("pipeline/prompts"),
     profile,
+    engine: readEngine(env.PIPELINE_ENGINE),
+    singlePass: {
+      maxCandidates: 8,
+      maxFetches: 4,
+      packChars: 8_000,
+      pageChars: 2_000,
+    },
     providers,
     search: {
       providers: searchProviders,

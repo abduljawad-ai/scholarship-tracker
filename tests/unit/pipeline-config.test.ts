@@ -193,3 +193,19 @@ test('an unknown profile and a non-positive override fail fast', () => {
   expect(() => loadConfig({ PIPELINE_DAILY_CALL_LIMIT: '0' }, '/srv/app')).toThrow(ConfigError)
   expect(() => loadConfig({ PIPELINE_DISCOVERY_ROUNDS: 'many' }, '/srv/app')).toThrow(ConfigError)
 })
+
+test('the research engine defaults to the loop and accepts single-pass', () => {
+  expect(loadConfig({}, '/srv/app').engine).toBe('loop')
+  expect(loadConfig({ PIPELINE_ENGINE: '' }, '/srv/app').engine).toBe('loop')
+  expect(loadConfig({ PIPELINE_ENGINE: 'single-pass' }, '/srv/app').engine).toBe('single-pass')
+  expect(() => loadConfig({ PIPELINE_ENGINE: 'turbo' }, '/srv/app')).toThrow(ConfigError)
+})
+
+test('the single-pass limits keep the four-page, 8k pack defaults', () => {
+  expect(loadConfig({}, '/srv/app').singlePass).toEqual({
+    maxCandidates: 8,
+    maxFetches: 4,
+    packChars: 8000,
+    pageChars: 2000,
+  })
+})

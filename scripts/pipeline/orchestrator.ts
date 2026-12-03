@@ -44,7 +44,8 @@ import type {
   RunSummary,
   SessionCheckpoint,
 } from "./types"
-import { applyVerifierFixes, verifyProgram } from "./verifier"
+import { runSinglePass } from "./single-pass"
+import { applyVerifierFixes, verifyProgram, type VerifyResult } from "./verifier"
 
 export type SeedScope = "known" | "backlog" | "all"
 
@@ -151,6 +152,8 @@ export function buildSeeds(
       country: existing?.country ?? null,
       officialUrl,
       officialHosts: source.officialHosts,
+      pageUrls: source.pageUrls,
+      indexUrls: source.indexUrls,
       sourceId: source.sourceId,
     })
   }
@@ -446,35 +449,56 @@ export async function runPipeline(options: OrchestratorOptions): Promise<Orchest
       commit: null,
     }
     const spent = { turns: 0, calls: 0, fetches: 0, searches: 0, inputTokens: 0, outputTokens: 0 }
+    // The single-pass engine verifies inside its own four-call budget, so the
+    // orchestrator must not pay for a second verification.
+    let readyVerification: VerifyResult | null = null
 
     while (attempt < 2) {
       attempt += 1
       let result: ResearchResult
       try {
-        result = await runResearchSession({
-          config,
-          store,
-          scheduler,
-          fetchImpl,
-          seed,
-          existing,
-          router,
-          budget:
-            attempt === 1
-              ? (options.budget ?? AGENT_BUDGETS[config.profile])
-              : {
-                  ...(options.budget ?? AGENT_BUDGETS[config.profile]),
-                  // A resumed session must re-read at least one page before it
-                  // can quote anything; one turn alone could only finish blind.
-                  turns: 3,
-                  fetches: 2,
-                  searches: 0,
-                },
-          checkpoint,
-          complete: options.complete,
-          fetchPage: options.fetchPage,
-          search: options.search,
-        })
+        if (config.engine === "single-pass") {
+          const single = await runSinglePass({
+            config,
+            store,
+            scheduler,
+            fetchImpl,
+            seed,
+            existing,
+            router,
+            checkpoint,
+            complete: options.complete,
+            fetchPage: options.fetchPage,
+          })
+          result = single.result
+          readyVerification = single.verification
+        } else {
+          readyVerification = null
+          result = await runResearchSession({
+            config,
+            store,
+            scheduler,
+            fetchImpl,
+            seed,
+            existing,
+            router,
+            budget:
+              attempt === 1
+                ? (options.budget ?? AGENT_BUDGETS[config.profile])
+                : {
+                    ...(options.budget ?? AGENT_BUDGETS[config.profile]),
+                    // A resumed session must re-read at least one page before it
+                    // can quote anything; one turn alone could only finish blind.
+                    turns: 3,
+                    fetches: 2,
+                    searches: 0,
+                  },
+            checkpoint,
+            complete: options.complete,
+            fetchPage: options.fetchPage,
+            search: options.search,
+          })
+        }
       } catch (err) {
         session = {
           ...session,
@@ -580,28 +604,33 @@ export async function runPipeline(options: OrchestratorOptions): Promise<Orchest
 
       // Verification must never take the whole run down: a malformed verifier
       // answer fails this scholarship, not the other 88 sessions.
-      let verification
-      try {
-        verification = await verifyProgram({
-          router,
-          draft: result.draft,
-          support: result.support,
-          sources: result.sources,
-          excerpts: result.pages,
-          researchProvider: result.provider ?? "gemini",
-          promptsDir: config.promptsDir,
-          today,
-        })
-      } catch (err) {
-        verification = {
-          ok: false,
-          problems: [],
-          fixes: {},
-          passedFields: [],
-          provider: result.provider ?? "gemini",
-          keyLabel: null,
-          warning: `verify crashed: ${err instanceof Error ? err.message : String(err)}`,
-          independent: false,
+      let verification: VerifyResult
+      if (readyVerification) {
+        verification = readyVerification
+      } else {
+        try {
+          verification = await verifyProgram({
+            router,
+            draft: result.draft,
+            support: result.support,
+            sources: result.sources,
+            excerpts: result.pages,
+            researchProvider: result.provider ?? "gemini",
+            promptsDir: config.promptsDir,
+            today,
+          })
+        } catch (err) {
+          verification = {
+            ok: false,
+            problems: [],
+            fixes: {},
+            passedFields: [],
+            provider: result.provider ?? "gemini",
+            keyLabel: null,
+            warning: `verify crashed: ${err instanceof Error ? err.message : String(err)}`,
+            independent: false,
+            turns: 0,
+          }
         }
       }
       const verifier = {

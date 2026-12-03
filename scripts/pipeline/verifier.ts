@@ -42,6 +42,8 @@ export interface VerifyResult {
    * A second call on the same provider is not independent verification.
    */
   independent: boolean
+  /** 1 when the reply parsed into an answer, 0 when the call was wasted. */
+  turns: number
 }
 
 const AnswerSchema = z
@@ -622,6 +624,7 @@ export async function verifyProgram(deps: VerifyDeps): Promise<VerifyResult> {
       keyLabel: null,
       warning: "no excerpts",
       independent: false,
+      turns: 0,
     }
   }
 
@@ -643,6 +646,7 @@ export async function verifyProgram(deps: VerifyDeps): Promise<VerifyResult> {
       provider: deps.researchProvider,
       keyLabel: null,
       independent: false,
+      turns: 0,
       warning:
         err instanceof ProvidersExhaustedError
           ? `no-verifier: ${err.message}`
@@ -668,6 +672,7 @@ export async function verifyProgram(deps: VerifyDeps): Promise<VerifyResult> {
       keyLabel: response.keyLabel ?? null,
       warning: err instanceof Error ? err.message : String(err),
       independent: false,
+      turns: 0,
     }
   }
 
@@ -688,5 +693,6 @@ export async function verifyProgram(deps: VerifyDeps): Promise<VerifyResult> {
     keyLabel: response.keyLabel ?? null,
     warning,
     independent: provider !== deps.researchProvider,
+    turns: 1,
   }
 }

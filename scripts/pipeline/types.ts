@@ -266,6 +266,8 @@ export interface SearchState {
   cache: Record<string, SearchCacheEntry>
 }
 
+export type PipelineEngine = "loop" | "single-pass"
+
 export interface PipelineConfig {
   dataDir: string
   leadsDir: string
@@ -278,6 +280,15 @@ export interface PipelineConfig {
   reportsDir: string
   promptsDir: string
   profile: PipelineProfile
+  /** Research engine: the tool loop (default) or the single-pass prefetch. */
+  engine: PipelineEngine
+  /** Limits for the single-pass engine; unused by the loop. */
+  singlePass: {
+    maxCandidates: number
+    maxFetches: number
+    packChars: number
+    pageChars: number
+  }
   providers: Partial<Record<ProviderId, ProviderSettings>>
   search: {
     providers: Partial<Record<SearchProviderId, SearchProviderSettings>>

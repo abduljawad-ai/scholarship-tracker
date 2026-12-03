@@ -43,7 +43,9 @@
       "sourceId": "chevening",
       "programId": "chevening-pakistan",
       "today": "2026-11-27",
-      "expect": { "invalid": true }
+      "expect": {
+        "invalid": true
+      }
     },
     {
       "id": "index-discovery",
@@ -52,7 +54,173 @@
       "output": "index.discover.json",
       "candidates": "index.candidates.json",
       "sourceId": "example",
-      "expect": { "pages": 2, "scholarships": 1, "candidates": 1 }
+      "expect": {
+        "pages": 2,
+        "scholarships": 1,
+        "candidates": 1
+      }
+    },
+    {
+      "id": "research-deadline-deep",
+      "kind": "research",
+      "sourceId": "chevening",
+      "pages": [
+        {
+          "url": "https://www.chevening.org/scholarship/pakistan/",
+          "html": "research-deadline-deep.html"
+        }
+      ],
+      "turns": "research-deadline-deep.turns.json",
+      "expect": {
+        "cycles": 1,
+        "status": "upcoming",
+        "deadline": "2027-01-15",
+        "packDeadlineFirst": true,
+        "packContains": [
+          "Applications close on 15 January 2027."
+        ],
+        "fetches": 1,
+        "callsAtMost": 3,
+        "quoteDrops": 0
+      }
+    },
+    {
+      "id": "research-no-deadline",
+      "kind": "research",
+      "sourceId": "sindh-endowment",
+      "pages": [
+        {
+          "url": "https://seef.sindh.gov.pk/news/apply-online-seef-scholarship-program-2026",
+          "html": "research-no-deadline.html"
+        }
+      ],
+      "turns": "research-no-deadline.turns.json",
+      "expect": {
+        "cycles": 1,
+        "status": "open",
+        "deadline": null,
+        "applyUrl": null,
+        "fetches": 1,
+        "callsAtMost": 3,
+        "quoteDrops": 0
+      }
+    },
+    {
+      "id": "research-two-cycles",
+      "kind": "research",
+      "sourceId": "daad",
+      "pages": [
+        {
+          "url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=50076777",
+          "html": "research-two-cycles.html"
+        }
+      ],
+      "turns": "research-two-cycles.turns.json",
+      "expect": {
+        "cycles": 2,
+        "statuses": [
+          "closed",
+          "upcoming"
+        ],
+        "deadlines": [
+          "2026-01-15",
+          "2028-01-15"
+        ],
+        "applyUrls": [
+          null,
+          null
+        ],
+        "packContains": [
+          "Applications close on 15 January 2028."
+        ],
+        "fetches": 1,
+        "callsAtMost": 3,
+        "quoteDrops": 0
+      }
+    },
+    {
+      "id": "research-aggregator",
+      "kind": "research",
+      "sourceId": "turkiye",
+      "pages": [
+        {
+          "url": "https://www.turkiyeburslari.gov.tr/scholarshipsprograms",
+          "html": "research-aggregator-official.html"
+        },
+        {
+          "url": "https://www.scholarships.com/turkiye-burslari",
+          "html": "research-aggregator-extra.html"
+        }
+      ],
+      "route": "research-aggregator.route.json",
+      "turns": "research-aggregator.turns.json",
+      "extraUrls": [
+        "https://www.scholarships.com/turkiye-burslari"
+      ],
+      "expect": {
+        "cycles": 1,
+        "status": "upcoming",
+        "deadline": "2027-01-15",
+        "packContains": [
+          "Applications for the 2027 intake close on 15 January 2027."
+        ],
+        "fetches": 1,
+        "callsAtMost": 4,
+        "quoteDrops": 0
+      }
+    },
+    {
+      "id": "research-ssesp-stage",
+      "kind": "research",
+      "sourceId": "sindh-matric",
+      "pages": [
+        {
+          "url": "https://www.sef.org.pk/scholarship",
+          "html": "research-ssesp.html"
+        }
+      ],
+      "turns": "research-ssesp.turns.json",
+      "expect": {
+        "cycles": 1,
+        "status": "upcoming",
+        "deadline": "2026-12-20",
+        "applicantStages": [
+          "grade-8"
+        ],
+        "fundedLevels": [
+          "matric"
+        ],
+        "packContains": [
+          "students of Class VIII for the SSESP scholarship"
+        ],
+        "fetches": 1,
+        "callsAtMost": 4,
+        "quoteDrops": 0
+      }
+    },
+    {
+      "id": "research-stipend-through-school",
+      "kind": "research",
+      "sourceId": "sindh-girls-stipend",
+      "pages": [
+        {
+          "url": "https://sindheducation.gov.pk/pages.jsp?page=GirlsStipendProgram-Overcomingabarriertofemaleeducation",
+          "html": "research-stipend.html"
+        }
+      ],
+      "turns": "research-stipend.turns.json",
+      "expect": {
+        "cycles": 1,
+        "status": "open",
+        "deadline": "2027-02-28",
+        "monthlyStipend": 3500,
+        "packContains": [
+          "monthly stipend of PKR 3,500"
+        ],
+        "fetches": 1,
+        "callsAtMost": 3,
+        "quoteDrops": 0
+      }
     }
   ]
 }

@@ -190,6 +190,8 @@ export interface ResearchRequestInput {
   mustFinish?: boolean
   /** Why the previous reply was rejected, so the model can correct it. */
   lastError?: string | null
+  /** Replace the "turns x/y" budget line (the single-pass and repair turns). */
+  budgetNote?: string
   promptsDir: string
 }
 
@@ -252,6 +254,8 @@ export interface FinalizeRequestInput {
   spent: { turns: number; fetches: number; searches: number }
   /** Why the previous reply was rejected, so the model can correct it. */
   lastError?: string | null
+  /** Replace the "turns x/y" budget line (the single-pass and repair turns). */
+  budgetNote?: string
   promptsDir: string
 }
 
@@ -276,7 +280,9 @@ export function buildFinalizeRequest(input: FinalizeRequestInput): {
       notes: input.notes || "(none yet)",
       evidence: input.evidence || "(no page was read; return an empty draft with one upcoming cycle)",
       lastError: input.lastError ?? "(none)",
-      budget: `turns ${input.spent.turns}/${input.budget.turns}, fetches ${input.spent.fetches}/${input.budget.fetches}, searches ${input.spent.searches}/${input.budget.searches}`,
+      budget:
+        input.budgetNote ??
+        `turns ${input.spent.turns}/${input.budget.turns}, fetches ${input.spent.fetches}/${input.budget.fetches}, searches ${input.spent.searches}/${input.budget.searches}`,
     }),
   }
 }

@@ -337,6 +337,7 @@ describe('verifyProgram', () => {
     expect(result.provider).toBe('cloudflare')
     expect(result.independent).toBe(true)
     expect(result.passedFields).toContain('cycles[0].dates.deadline')
+    expect(result.turns).toBe(1)
   })
 
   test('removes a flagged field even when it has support', async () => {
@@ -402,6 +403,7 @@ describe('verifyProgram', () => {
 
     expect(result.warning).toContain('no-verifier')
     expect(result.ok).toBe(false)
+    expect(result.turns).toBe(0)
   })
 
   test('a repair callback runs once on problems', async () => {

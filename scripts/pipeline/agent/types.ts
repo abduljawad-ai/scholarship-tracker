@@ -24,6 +24,10 @@ export interface ResearchSeed {
   country: string | null
   officialUrl: string
   officialHosts: string[]
+  /** Every official page the registry names, most useful first. */
+  pageUrls?: string[]
+  /** Official index pages that list the scholarship's pages. */
+  indexUrls?: string[]
   sourceId?: string
   /** "unverified" for a discovered source that is not an official host. */
   verification?: "verified" | "unverified"
