@@ -1,28 +1,40 @@
 {
   "programId": "commonwealth-shared-scholarships",
   "seedId": "commonwealth-shared-scholarships-uk",
-  "researchedAt": "2026-12-02T21:13:36.405Z",
-  "notes": "I have read the official Commonwealth Shared Scholarships page. It is a Master's program for students from developing Commonwealth countries (including Pakistan). It is fully funded, covering tuition and living costs. The application process involves applying to both the university and the CSC Central portal. The deadline for the 2027/28 cycle is December 8, 2026.",
+  "researchedAt": "2026-12-03T10:39:09.018Z",
+  "notes": "The Commonwealth Shared Scholarships are managed directly by the Commonwealth Scholarship Commission in the UK. Applicants must use the official CSC website for applications and are advised to prepare answers outside the system before submitting. The application process involves a two-factor authentication system and requires specific reference numbers provided during registration.",
   "sources": [
     {
       "url": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/",
       "title": null,
       "parentUrl": null,
       "class": "gov"
+    },
+    {
+      "url": "https://cscuk.fcdo.gov.uk/scholarships-filter-search/",
+      "title": null,
+      "parentUrl": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/",
+      "class": "gov"
     }
   ],
   "support": [
     {
-      "field": "cycles[0].dates.deadline",
-      "value": "2026-12-08",
+      "field": "guide.tips",
+      "value": "Complete and submit applications as early as possible.",
       "sourceUrl": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/",
-      "quote": "The closing date for applications is 16:00 GMT on Tuesday 8 December 2026."
+      "quote": "Candidates are advised to complete and submit applications as early as possible because the online application system will be very busy in the days leading up to the application deadline."
     },
     {
-      "field": "cycles[0].dates.studyStart",
-      "value": "2027-09-01",
+      "field": "guide.steps",
+      "value": "Register for the application form using a smartphone or second email account for 2FA.",
       "sourceUrl": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/",
-      "quote": "The scholarships are for study in the UK beginning in September/October 2027."
+      "quote": "The application form uses a two-factor authentication (2FA) system and will require access to either a smartphone or a second email account when registering."
+    },
+    {
+      "field": "cycles[0].apply.url",
+      "value": "https://cscuk.fcdo.gov.uk/",
+      "sourceUrl": "https://cscuk.fcdo.gov.uk/scholarships-filter-search/",
+      "quote": "Applications for Commonwealth Scholarships are only managed directly by the CSC which can be accessed via the application pages on the CSC website: https://cscuk.fcdo.gov.uk/"
     }
   ],
   "verifier": {
@@ -30,40 +42,34 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' as the applicant stage, but the source indicates the scholarship is for postgraduate students, implying they must already hold a bachelor's degree."
-      },
-      {
-        "field": "cycles[0].apply.url",
-        "problem": "The draft has null for the application URL, but the source mentions 'CSC Central' as the application system."
+        "problem": "The draft lists 'bachelor' as the applicant stage, but the source states these scholarships are for Master's courses only and candidates must apply to study an approved Master's course. If the applicant is already a bachelor holder, the stage is correct, but the draft implies they are currently at the bachelor level. However, the source does not explicitly state the applicant must be a bachelor student, only that they must apply for a Master's course."
       }
     ],
     "fixes": {
       "applicantStages": [
         "bachelor"
-      ],
-      "cycles[0].apply.url": null
+      ]
     },
     "passedFields": [
       "fundedLevels",
-      "eligibility.nationalities",
       "eligibility.other",
-      "funding.type",
-      "funding.otherBenefits",
+      "guide.steps",
+      "guide.tips",
       "details",
-      "cycles[0].dates.deadline",
-      "cycles[0].dates.studyStart",
+      "cycles[0].apply.url",
       "cycles[0].label",
       "applicantStages"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:1",
-    "warning": "same-provider-key"
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
-    "turns": 2,
-    "fetches": 1,
+    "turns": 3,
+    "fetches": 2,
     "searches": 0,
-    "inputTokens": 5626,
-    "outputTokens": 1794
+    "inputTokens": 5542,
+    "outputTokens": 1431
   }
 }
