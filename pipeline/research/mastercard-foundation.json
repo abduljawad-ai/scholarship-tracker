@@ -1,8 +1,8 @@
 {
   "programId": "mastercard-foundation",
   "seedId": "mastercard-foundation-scholars-program",
-  "researchedAt": "2026-12-02T21:13:36.405Z",
-  "notes": "The Mastercard Foundation Scholars Program is a decentralized network of partner universities. It does not have a single application portal or deadline. Applicants must apply directly to the partner institutions. The program focuses on African youth, and the official website does not list Pakistan as a target region for its primary scholarship initiatives.",
+  "researchedAt": "2026-12-03T10:39:09.018Z",
+  "notes": "The Mastercard Foundation Scholars Program provides comprehensive financial, academic, and psychosocial support to students from underrepresented backgrounds through a network of partner universities and NGOs globally, with specific application processes managed by each individual partner institution.",
   "sources": [
     {
       "url": "https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/",
@@ -13,53 +13,48 @@
   ],
   "support": [
     {
-      "field": "guide.steps",
-      "value": "Find an institution that will help you achieve your academic goals.",
+      "field": "funding.otherBenefits",
+      "value": "accommodation",
       "sourceUrl": "https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/",
-      "quote": "Find an institution that will help you achieve your academic goals."
+      "quote": "Financial support includes, but is not limited to, tuition fees, accommodation, books and other academic materials, mentoring, counselling, leadership development, and a return air ticket to a Mastercard Foundation Scholar’s country of origin, if necessary."
+    },
+    {
+      "field": "eligibility.other",
+      "value": "The program serves young people from underrepresented backgrounds.",
+      "sourceUrl": "https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/",
+      "quote": "The Mastercard Foundation Scholars Program is implemented through our partner universities and NGOs that serve young people from underrepresented backgrounds."
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' as an applicant stage for a program that funds bachelor degrees, which is inconsistent with the requirement that applicants must hold the lower degree (intermediate) to pursue a bachelor degree."
+        "field": "fundedLevels",
+        "problem": "The draft omits the funded levels explicitly mentioned in the source: secondary, undergraduate, and master's."
       },
       {
-        "field": "eligibility.nationalities",
-        "problem": "The draft leaves nationalities empty, but the source explicitly states the program is for young African leaders."
+        "field": "sources[0].lastVerified",
+        "problem": "The date 2026-12-03 is in the future and invalid for a verification date."
       }
     ],
-    "fixes": {
-      "applicantStages": [
-        "intermediate",
-        "bachelor"
-      ],
-      "eligibility.nationalities": [
-        "African"
-      ]
-    },
+    "fixes": {},
     "passedFields": [
-      "fundedLevels",
       "eligibility.other",
       "funding.type",
       "funding.otherBenefits",
-      "guide.steps",
       "details",
-      "cycles[0].label",
-      "applicantStages",
-      "eligibility.nationalities"
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
-    "warning": "same-provider-key"
+    "keyLabel": "gemini:8",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 5765,
-    "outputTokens": 1620
+    "inputTokens": 4071,
+    "outputTokens": 1080
   }
 }

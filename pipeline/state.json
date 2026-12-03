@@ -121,12 +121,12 @@
         "2026-11-29": 91,
         "2026-12-01": 74,
         "2026-12-02": 344,
-        "2026-12-03": 63
+        "2026-12-03": 65
       },
       "tokensByDay": {
         "2026-12-01": 113911,
         "2026-12-02": 816989,
-        "2026-12-03": 134684
+        "2026-12-03": 141679
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -137,12 +137,12 @@
             "2026-11-29": 17,
             "2026-12-01": 6,
             "2026-12-02": 44,
-            "2026-12-03": 25
+            "2026-12-03": 26
           },
           "tokensByDay": {
             "2026-12-01": 8376,
             "2026-12-02": 102216,
-            "2026-12-03": 66365
+            "2026-12-03": 69800
           },
           "cooldownUntil": null,
           "lastError": null,
@@ -281,12 +281,12 @@
           "callsByDay": {
             "2026-12-01": 27,
             "2026-12-02": 39,
-            "2026-12-03": 3
+            "2026-12-03": 4
           },
           "tokensByDay": {
             "2026-12-01": 52119,
             "2026-12-02": 100883,
-            "2026-12-03": 4279
+            "2026-12-03": 7839
           },
           "cooldownUntil": "2026-12-01T18:02:37.848Z",
           "lastError": "lease failed",
@@ -301,12 +301,12 @@
         "2026-11-29": 1,
         "2026-12-01": 333,
         "2026-12-02": 401,
-        "2026-12-03": 650
+        "2026-12-03": 656
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
-        "2026-12-03": 1663107
+        "2026-12-03": 1668258
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -389,12 +389,12 @@
           "callsByDay": {
             "2026-12-01": 128,
             "2026-12-02": 160,
-            "2026-12-03": 199
+            "2026-12-03": 205
           },
           "tokensByDay": {
             "2026-12-01": 215195,
             "2026-12-02": 182600,
-            "2026-12-03": 501076
+            "2026-12-03": 506227
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -16960,10 +16960,10 @@
     "slovak-republic-national-scholarship": {
       "seedId": "slovak-republic-national-scholarship",
       "programId": "slovak-republic-national-scholarship",
-      "status": "paused",
+      "status": "failed",
       "verification": null,
       "passedFields": [],
-      "attempts": 10,
+      "attempts": 11,
       "notes": "The National Scholarship Programme of the Slovak Republic is a government-funded program managed by SAIA. I have identified the official website and need to fetch the specific details regarding eligibility and deadlines.",
       "sources": [
         "https://www.stipendia.sk/en/"
@@ -16975,13 +16975,13 @@
       "searches": 6,
       "inputTokens": 166857,
       "outputTokens": 30277,
-      "lastError": "budget",
-      "updatedAt": "2026-12-02T21:13:36.405Z"
+      "lastError": "no page read",
+      "updatedAt": "2026-12-03T10:39:09.018Z"
     },
     "poland-nawa-banach-scholarship": {
       "seedId": "poland-nawa-banach-scholarship",
       "programId": "poland-nawa-banach-scholarship",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -16993,7 +16993,7 @@
         "funding.otherBenefits",
         "cycles[0].label"
       ],
-      "attempts": 7,
+      "attempts": 8,
       "notes": "The Stefan Banach Scholarship Programme is a Polish government initiative for students from developing countries, including Pakistan, to pursue Master's degrees in Poland. The program is managed by NAWA. Previous attempts to access the specific 2026/2027 page resulted in a 404 error, suggesting the page structure may have changed or the specific call is not yet active. I have sufficient information to draft the program details based on the general program description.",
       "sources": [
         "https://nawa.gov.pl/en/students/foreign-students/the-banach-scholarship-programme",
@@ -17012,7 +17012,7 @@
       "inputTokens": 35915,
       "outputTokens": 3975,
       "lastError": null,
-      "updatedAt": "2026-12-02T21:13:36.405Z"
+      "updatedAt": "2026-12-03T10:39:09.018Z"
     },
     "nus-singapore-scholarships": {
       "seedId": "nus-singapore-scholarships",
@@ -17753,32 +17753,28 @@
       "status": "published",
       "verification": "partial",
       "passedFields": [
-        "fundedLevels",
         "eligibility.other",
         "funding.type",
         "funding.otherBenefits",
-        "guide.steps",
         "details",
-        "cycles[0].label",
-        "applicantStages",
-        "eligibility.nationalities"
+        "cycles[0].label"
       ],
-      "attempts": 10,
-      "notes": "The Mastercard Foundation Scholars Program is a decentralized network of partner universities. It does not have a single application portal or deadline. Applicants must apply directly to the partner institutions. The program focuses on African youth, and the official website does not list Pakistan as a target region for its primary scholarship initiatives.",
+      "attempts": 11,
+      "notes": "The Mastercard Foundation Scholars Program provides comprehensive financial, academic, and psychosocial support to students from underrepresented backgrounds through a network of partner universities and NGOs globally, with specific application processes managed by each individual partner institution.",
       "sources": [
         "https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/"
       ],
       "sourceHashes": {
-        "https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/": "2b99d5bcf3cba30d1636e7f79d4be8897506399b00027a6d6f36b8f17d3053a1"
+        "https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/": "2636e4ffc3814e6c01173cbe52074a91a11a2eb7a6449d7bb5280dc7bed3332e"
       },
-      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
-      "turns": 22,
-      "fetches": 7,
+      "lastResearchedAt": "2026-12-03T10:39:09.018Z",
+      "turns": 24,
+      "fetches": 8,
       "searches": 7,
-      "inputTokens": 53791,
-      "outputTokens": 8911,
+      "inputTokens": 57862,
+      "outputTokens": 9991,
       "lastError": null,
-      "updatedAt": "2026-12-02T21:13:36.405Z"
+      "updatedAt": "2026-12-03T10:39:09.018Z"
     },
     "university-of-sydney": {
       "seedId": "usyd-international-scholarships",
@@ -17959,8 +17955,8 @@
     "international-cooperation-and-development-fund-taiwanicdf": {
       "seedId": "taiwan-icdf-higher-education-scholarship",
       "programId": "international-cooperation-and-development-fund-taiwanicdf",
-      "status": "researching",
-      "verification": "partial",
+      "status": "failed",
+      "verification": "failed",
       "passedFields": [
         "fundedLevels",
         "fields",
@@ -17971,13 +17967,12 @@
         "cycles[0].label"
       ],
       "attempts": 11,
-      "notes": "I have identified the official TaiwanICDF scholarship program pages. The 2027 application guidebook and program catalogue are available. I have sufficient information to draft the scholarship details.",
+      "notes": "The TaiwanICDF International Higher Education Scholarship Program is a government‑funded scholarship administered by the International Cooperation and Development Fund of Taiwan; the official page lists sections on eligibility, application procedure and regulations but provides no specific details on eligibility criteria, funding amounts, application dates or required documents.",
       "sources": [
-        "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2",
-        "https://www.icdf.org.tw/wSite/ct?xItem=12505&ctNode=31561&mp=2"
+        "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2"
       ],
       "sourceHashes": {
-        "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2": "1cf5678fb1760393594159ff8ca8a260718b3a2cee990a06ccb1c94327befcff",
+        "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2": "40f9179def24150743256a1404701da4428e234aeeb2cfc9ac4fed7a89681f30",
         "https://www.icdf.org.tw/wSite/ct?xItem=12505&ctNode=31561&mp=2": "7cdcc7924a2b28239f21e2f80d691f06be9988cf41c567e0f41dd892f11a96c7",
         "https://www.icdf.org.tw/wSite/np?ctNode=31562&mp=2": "62166f68e8d209ea5b61bbfa0402841bca93ff8c5057ad8623b6df8996d133c8",
         "https://www.icdf.org.tw/wSite/DownloadFile?file=f1796030405941.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v1.pdf&type=attach": "907553a864151b55c01dddaa5317ef00a5f043fe87097ad3f427fc07f727ff84",
@@ -17989,12 +17984,12 @@
         "https://web.icdf.org.tw/ICDF%5FTSP/WelcomeStart.aspx": "5db1dbf7a458ef1cee35a56bb0ca70ec2ba3e9761d6d11d3cd34088bf3a63416"
       },
       "lastResearchedAt": "2026-12-02T21:13:36.405Z",
-      "turns": 47,
-      "fetches": 23,
+      "turns": 48,
+      "fetches": 24,
       "searches": 13,
-      "inputTokens": 104181,
-      "outputTokens": 18168,
-      "lastError": null,
+      "inputTokens": 106391,
+      "outputTokens": 19518,
+      "lastError": "no passed fields",
       "updatedAt": "2026-12-03T10:39:09.018Z"
     },
     "ytb-islamic-development-bank-isdb-joint-scholarship-program-": {
