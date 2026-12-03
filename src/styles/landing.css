@@ -1676,31 +1676,34 @@ html.has-js:not(.lp-ready) .landing-page .lp-feed {
   white-space: nowrap;
 }
 
-/* A card action is secondary: the page keeps its one saturated button for
-   finding scholarships. Quiet outline, still a full 44px touch target. */
 .landing-page .lp-card__cta {
   flex: none;
   height: 44px;
   padding: 0 15px;
-  border: 1px solid var(--lp-control-border);
   border-radius: 999px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 7px;
-  background: var(--lp-card);
-  color: var(--lp-tag-text);
+  background: var(--lp-btn-bg);
+  color: #fff;
   font-size: 12.5px;
   font-weight: 600;
   white-space: nowrap;
   text-decoration: none;
-  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  box-shadow:
+    0 8px 16px -8px rgb(3 56 32 / 0.5),
+    inset 0 1px 0 rgb(255 255 255 / 0.16);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
 }
 
 .landing-page .lp-card__cta:hover {
-  border-color: var(--lp-green);
-  background: var(--lp-mint);
-  color: var(--lp-green-deep);
+  color: #fff;
+  filter: brightness(1.04);
+  transform: translateY(-1px);
+  box-shadow:
+    0 12px 20px -8px rgb(3 56 32 / 0.55),
+    inset 0 1px 0 rgb(255 255 255 / 0.16);
 }
 
 .landing-page .lp-card__cta svg {
@@ -2562,14 +2565,13 @@ html.has-js:not(.lp-ready) .landing-page .lp-feed {
     gap: 4px;
     height: 24px;
     padding: 0 8px;
-    border: 1px solid var(--lp-tag-border);
     border-radius: 999px;
-    background: var(--lp-tag-bg);
-    color: var(--lp-tag-text);
+    background: var(--lp-btn-bg);
+    color: #fff;
     font-size: 9.5px;
     font-weight: 600;
     white-space: nowrap;
-    box-shadow: none;
+    box-shadow: 0 6px 12px -8px rgb(3 56 32 / 0.5);
   }
 
   .landing-page .lp-card__cta--tag svg {
