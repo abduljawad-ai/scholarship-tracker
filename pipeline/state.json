@@ -320,13 +320,13 @@
         "2026-12-01": 333,
         "2026-12-02": 401,
         "2026-12-03": 672,
-        "2026-12-04": 56
+        "2026-12-04": 57
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
         "2026-12-03": 1699392,
-        "2026-12-04": 165777
+        "2026-12-04": 168620
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -395,13 +395,13 @@
             "2026-12-01": 113,
             "2026-12-02": 119,
             "2026-12-03": 232,
-            "2026-12-04": 19
+            "2026-12-04": 20
           },
           "tokensByDay": {
             "2026-12-01": 183827,
             "2026-12-02": 71697,
             "2026-12-03": 613109,
-            "2026-12-04": 51875
+            "2026-12-04": 54718
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -17040,19 +17040,14 @@
     "nus-singapore-scholarships": {
       "seedId": "nus-singapore-scholarships",
       "programId": "nus-singapore-scholarships",
-      "status": "researching",
-      "verification": "failed",
+      "status": "published",
+      "verification": "partial",
       "passedFields": [
         "fundedLevels",
-        "applicantStages",
-        "fields",
-        "eligibility.other",
-        "funding.type",
-        "funding.otherBenefits",
         "cycles[0].label"
       ],
       "attempts": 12,
-      "notes": "The Science & Technology Undergraduate Scholarship is offered by the National University of Singapore (NUS) to international students and Singapore Permanent Residents for undergraduate studies. The program is listed under the university's scholarship offerings for freshmen.",
+      "notes": "The Science & Technology Undergraduate Scholarship is listed on the NUS scholarships page under both Singapore citizen and international student sections. No specific eligibility criteria, application dates, funding details, or application process are provided in the excerpt.",
       "sources": [
         "https://nus.edu.sg/oam/scholarships"
       ],
@@ -17064,12 +17059,12 @@
         "https://nus.edu.sg/oam/scholarships/scholarships-for-freshmen-international-students": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "https://nus.edu.sg/oam/scholarships/scholarships-for-freshmen-singapore-permanent-residents/science-technology-undergraduate-scholarship": "1636db5575b3c7cf4ebb4509bba169dc78e120c5ff2c084a2cc68b6f592f9f71"
       },
-      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
-      "turns": 26,
-      "fetches": 16,
+      "lastResearchedAt": "2026-12-04T02:19:05.746Z",
+      "turns": 29,
+      "fetches": 17,
       "searches": 4,
-      "inputTokens": 47412,
-      "outputTokens": 10453,
+      "inputTokens": 53302,
+      "outputTokens": 12323,
       "lastError": null,
       "updatedAt": "2026-12-04T02:19:05.746Z"
     },
@@ -19077,6 +19072,25 @@
       "outputTokens": 1263,
       "lastError": null,
       "updatedAt": "2026-12-02T21:13:36.405Z"
+    },
+    "gates-cambridge-scholarship": {
+      "seedId": "program:gates-cambridge-scholarship",
+      "programId": "gates-cambridge-scholarship",
+      "status": "researching",
+      "verification": null,
+      "passedFields": [],
+      "attempts": 1,
+      "notes": null,
+      "sources": [],
+      "sourceHashes": {},
+      "lastResearchedAt": null,
+      "turns": 0,
+      "fetches": 0,
+      "searches": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "lastError": null,
+      "updatedAt": "2026-12-04T02:19:05.746Z"
     }
   },
   "lastSuccessfulRun": "2026-11-29T15:19:40.113Z"

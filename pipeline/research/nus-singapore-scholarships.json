@@ -1,8 +1,8 @@
 {
   "programId": "nus-singapore-scholarships",
   "seedId": "nus-singapore-scholarships",
-  "researchedAt": "2026-12-02T21:13:36.405Z",
-  "notes": "I have accessed the official NUS scholarships page. The Science & Technology Undergraduate Scholarship is open to international students, including those from Pakistan, for undergraduate studies in science and technology fields. I have sufficient information to draft the entry.",
+  "researchedAt": "2026-12-04T02:19:05.746Z",
+  "notes": "The Science & Technology Undergraduate Scholarship is listed on the NUS scholarships page under both Singapore citizen and international student sections. No specific eligibility criteria, application dates, funding details, or application process are provided in the excerpt.",
   "sources": [
     {
       "url": "https://nus.edu.sg/oam/scholarships",
@@ -16,36 +16,29 @@
     "ok": false,
     "problems": [
       {
-        "field": "eligibility.nationalities",
-        "problem": "The provided source page does not contain information confirming eligibility for Pakistani students or the specific scholarship details."
+        "field": "sources[0].lastVerified",
+        "problem": "The date 2026-12-04 is in the future and cannot be verified."
       },
       {
-        "field": "details",
-        "problem": "The details provided cannot be verified against the provided source page as it is empty."
+        "field": "cycles[0].status",
+        "problem": "The status cannot be determined as upcoming without specific date information."
       }
     ],
-    "fixes": {
-      "eligibility.nationalities": null,
-      "details": null
-    },
+    "fixes": {},
     "passedFields": [
       "fundedLevels",
-      "applicantStages",
-      "fields",
-      "eligibility.other",
-      "funding.type",
-      "funding.otherBenefits",
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
-    "warning": "same-provider-key"
+    "keyLabel": "gemini:1",
+    "warning": null,
+    "independent": true
   },
   "usage": {
-    "turns": 2,
+    "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 4040,
-    "outputTokens": 1311
+    "inputTokens": 5890,
+    "outputTokens": 1870
   }
 }
