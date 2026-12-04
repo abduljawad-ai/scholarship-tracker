@@ -1,8 +1,8 @@
 {
   "programId": "gates-cambridge-trust-bill-melinda-gates-foundation",
   "seedId": "gates-cambridge-scholarship",
-  "researchedAt": "2026-12-04T02:26:16.395Z",
-  "notes": "The Gates Cambridge Scholarship is a prestigious international program at the University of Cambridge, established by the Gates Foundation, supporting outstanding postgraduate students who demonstrate social leadership and a commitment to improving the lives of others.",
+  "researchedAt": "2026-12-04T02:29:41.080Z",
+  "notes": "The Gates Cambridge Scholarship is an international programme at the University of Cambridge for outstanding postgraduate students, founded in 2000 with a gift from the Gates Foundation and guided by values of Community, Learning, Internationality, Compassion and Change.",
   "sources": [
     {
       "url": "https://www.gatescambridge.org/",
@@ -13,32 +13,17 @@
   ],
   "support": [
     {
-      "field": "eligibility.nationalities",
+      "field": "fundedLevels",
       "value": [
-        "PK"
+        "master",
+        "phd"
       ],
-      "sourceUrl": "https://www.gatescambridge.org/",
-      "quote": "Gates Cambridge is an international scholarship programme"
-    },
-    {
-      "field": "funding.type",
-      "value": "fully-funded",
       "sourceUrl": "https://www.gatescambridge.org/",
       "quote": "Gates Cambridge is an international scholarship programme at the University of Cambridge for outstanding postgraduate students"
     },
     {
-      "field": "guide.steps",
-      "value": [
-        "Apply via the University of Cambridge"
-      ],
-      "sourceUrl": "https://www.gatescambridge.org/",
-      "quote": "How to apply"
-    },
-    {
-      "field": "eligibility.nationalities",
-      "value": [
-        "PK"
-      ],
+      "field": "funding.tuitionCovered",
+      "value": true,
       "sourceUrl": "https://www.gatescambridge.org/",
       "quote": "Gates Cambridge is an international scholarship programme at the University of Cambridge"
     }
@@ -47,37 +32,33 @@
     "ok": false,
     "problems": [
       {
-        "field": "eligibility.nationalities",
-        "problem": "The provided source does not explicitly state that Pakistani students are eligible; it only states it is an international scholarship."
+        "field": "fundedLevels",
+        "problem": "The field is empty but the excerpt states the scholarship is for postgraduate students."
       },
       {
-        "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the source does not confirm these specific entry requirements for applicants."
+        "field": "funding.tuitionCovered",
+        "problem": "The field is false but the scholarship is a full-cost award for postgraduate study at Cambridge, which covers tuition."
       }
     ],
     "fixes": {
-      "eligibility.nationalities": null
+      "funding.tuitionCovered": true
     },
     "passedFields": [
-      "fundedLevels",
-      "fields",
-      "eligibility.other",
-      "funding.type",
-      "guide.steps",
       "details",
       "cycles[0].label",
-      "eligibility.nationalities"
+      "funding.tuitionCovered",
+      "fundedLevels"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:1",
-    "warning": "same-provider-key",
-    "independent": false
+    "warning": null,
+    "independent": true
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6319,
-    "outputTokens": 1767
+    "inputTokens": 6022,
+    "outputTokens": 2781
   }
 }
