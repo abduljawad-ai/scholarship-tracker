@@ -1,7 +1,7 @@
 {
   "programId": "hec-post-doctoral-fellowship-programme",
   "seedId": "hec-post-doctoral-fellowship-programme",
-  "researchedAt": "2026-12-03T10:39:09.018Z",
+  "researchedAt": "2026-12-04T02:19:05.746Z",
   "notes": "The Post Doctoral Fellowship Program Phase-III is a national-level initiative by the Higher Education Commission (HEC) of Pakistan, offering 1000 fellowships over five years to faculty members and researchers at public and private universities and R&D organizations.",
   "sources": [
     {
@@ -42,48 +42,33 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicant must already hold a PhD degree to apply for a Post Doctoral Fellowship, so the applicant stage should be 'phd' (as they are already PhD holders), but the current draft lists 'phd' as the applicant stage which is correct for post-doctoral fellowships, however, the field definition requires checking if it is one stage below. Since this is a post-doc, the applicant is a PhD holder. The draft is correct, but the field 'applicantStages' should reflect the current status of the applicant."
+        "problem": "The applicant must already hold a PhD degree to apply for a Post Doctoral Fellowship, therefore the applicant stage should be 'phd' (as they are already PhD holders) but the draft implies they are currently pursuing a PhD."
       },
       {
-        "field": "guide.documents",
-        "problem": "The list of required documents is incomplete based on the provided source text."
+        "field": "apply.url",
+        "problem": "The draft lists the apply URL as null, but the source page explicitly provides the application portal: https://pdfp.hec.gov.pk"
       }
     ],
-    "fixes": {
-      "guide.documents": [
-        "Research Proposal as per format",
-        "Valid Invitation/acceptance letter in the relevant field from top 200 QS world-ranked universities",
-        "Host supervisor CV",
-        "Updated/ accurate self CV",
-        "Updated Profile on HEC online portal",
-        "Five years' recognized experience in the online profile at HEC in case of foreign PhD",
-        "NOC from relevant section(s) of HEC",
-        "Attested Ph.D. Degree/ Foreign Ph.D. degree & transcript with authentic translation",
-        "Equivalence Certificate (in case of foreign Ph.D.)",
-        "Duty Resumption Notification",
-        "Experience Certificates",
-        "NOC from employer"
-      ]
-    },
+    "fixes": {},
     "passedFields": [
       "fundedLevels",
       "fields",
       "eligibility.nationalities",
       "eligibility.other",
+      "guide.documents",
       "details",
-      "cycles[0].label",
-      "guide.documents"
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key",
     "independent": false
   },
   "usage": {
-    "turns": 3,
+    "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 5700,
-    "outputTokens": 1613
+    "inputTokens": 8146,
+    "outputTokens": 2780
   }
 }
