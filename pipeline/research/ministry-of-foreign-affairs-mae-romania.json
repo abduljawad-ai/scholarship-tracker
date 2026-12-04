@@ -1,8 +1,8 @@
 {
   "programId": "ministry-of-foreign-affairs-mae-romania",
   "seedId": "romanian-government-scholarships",
-  "researchedAt": "2026-12-04T02:19:05.746Z",
-  "notes": "The Ministry of Foreign Affairs (MAE) Scholarships are provided by the Romanian government for non-EU citizens. The program requires candidates to have good academic results, specifically a minimum average of 7 or a 'Good' score in their previous studies. The application process involves creating an account on the official portal, submitting an application, and awaiting results.",
+  "researchedAt": "2026-12-04T02:26:16.395Z",
+  "notes": "The Ministry of Foreign Affairs (MAE) Scholarships are provided by the Romanian government for non-EU citizens, requiring candidates to have good academic results with a minimum average of 7 or a 'Good' score.",
   "sources": [
     {
       "url": "https://scholarships.studyinromania.gov.ro/",
@@ -22,25 +22,7 @@
       "field": "guide.steps",
       "value": "Create an account",
       "sourceUrl": "https://scholarships.studyinromania.gov.ro/",
-      "quote": "1 Create an account"
-    },
-    {
-      "field": "guide.steps",
-      "value": "Apply for a scholarship",
-      "sourceUrl": "https://scholarships.studyinromania.gov.ro/",
-      "quote": "2 Apply for a scholarship"
-    },
-    {
-      "field": "guide.steps",
-      "value": "Get an answer",
-      "sourceUrl": "https://scholarships.studyinromania.gov.ro/",
-      "quote": "3 Get an answer"
-    },
-    {
-      "field": "guide.steps",
-      "value": "Study in Romania",
-      "sourceUrl": "https://scholarships.studyinromania.gov.ro/",
-      "quote": "4 Study in Romania"
+      "quote": "1\nCreate an account"
     },
     {
       "field": "cycles[0].apply.url",
@@ -53,17 +35,22 @@
     "ok": false,
     "problems": [
       {
-        "field": "applicantStages",
-        "problem": "The field is empty but the program is for foreign citizens to study in Romania, implying they are at a stage prior to the degree they are applying for."
+        "field": "fundedLevels",
+        "problem": "The field is empty but the source indicates the program offers scholarships for foreign citizens to study in Romania, implying degree levels are available."
       },
       {
-        "field": "fundedLevels",
-        "problem": "The field is empty but the program offers scholarships for university studies."
+        "field": "applicantStages",
+        "problem": "The field is empty."
+      },
+      {
+        "field": "eligibility.nationalities",
+        "problem": "The field is empty, but the source specifies 'non-EU citizens'."
       }
     ],
     "fixes": {
-      "applicantStages": null,
-      "fundedLevels": null
+      "eligibility.nationalities": [
+        "Non-EU"
+      ]
     },
     "passedFields": [
       "eligibility.minMarks",
@@ -71,7 +58,8 @@
       "guide.steps",
       "details",
       "cycles[0].apply.url",
-      "cycles[0].label"
+      "cycles[0].label",
+      "eligibility.nationalities"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:2",
@@ -82,7 +70,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6590,
-    "outputTokens": 2282
+    "inputTokens": 6398,
+    "outputTokens": 1959
   }
 }
