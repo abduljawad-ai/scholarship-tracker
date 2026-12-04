@@ -74,3 +74,12 @@ test('cross-document view transitions are enabled', async ({ page }) => {
   )
   expect(hasRule).toBe(true)
 })
+
+test('tapping an internal link prefetches its document', async ({ page }) => {
+  await page.goto('/')
+  const link = page.locator('a[href="/about/"]').first()
+  await link.dispatchEvent('mousedown')
+  await expect
+    .poll(() => page.locator('link[rel="prefetch"][href*="/about"]').count())
+    .toBeGreaterThan(0)
+})
