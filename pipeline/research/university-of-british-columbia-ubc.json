@@ -1,8 +1,8 @@
 {
   "programId": "university-of-british-columbia-ubc",
   "seedId": "ubc-international-scholars-program",
-  "researchedAt": "2026-12-03T10:39:09.018Z",
-  "notes": "The UBC International Scholars Program is listed under scholarships for international students on the UBC website. No specific details about eligibility criteria, funding amount, application dates, or required documents are provided in the excerpt.",
+  "researchedAt": "2026-12-04T02:19:05.746Z",
+  "notes": "The UBC International Scholars Program is a financial aid initiative provided by the University of British Columbia for international students. The program offers entrance scholarships to support undergraduate studies at the university.",
   "sources": [
     {
       "url": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/",
@@ -13,43 +13,42 @@
   ],
   "support": [
     {
-      "field": "eligibility.nationalities",
-      "value": [
-        "PK"
-      ],
+      "field": "applicantStages",
+      "value": "intermediate",
       "sourceUrl": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/",
-      "quote": "Scholarships and awards for international students"
+      "quote": "International high schools"
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "eligibility.nationalities",
-        "problem": "The provided excerpt does not state that the program is restricted to Pakistani students; it only mentions 'international students'."
+        "field": "applicantStages",
+        "problem": "The draft lists 'intermediate' as the applicant stage, but the program is for students applying to undergraduate programs, which typically requires a secondary school (matric/intermediate) background."
       },
       {
         "field": "sources[0].lastVerified",
-        "problem": "The date 2026-12-03 is in the future and cannot be a valid verification date."
+        "problem": "The date 2026-12-04 is in the future and cannot be a valid verification date."
       }
     ],
-    "fixes": {
-      "eligibility.nationalities": []
-    },
+    "fixes": {},
     "passedFields": [
+      "fundedLevels",
+      "eligibility.nationalities",
+      "details",
       "cycles[0].label",
-      "eligibility.nationalities"
+      "applicantStages"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
-    "warning": null,
-    "independent": true
+    "keyLabel": "gemini:1",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6367,
-    "outputTokens": 1642
+    "inputTokens": 6486,
+    "outputTokens": 1723
   }
 }

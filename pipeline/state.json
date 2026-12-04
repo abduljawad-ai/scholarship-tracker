@@ -320,13 +320,13 @@
         "2026-12-01": 333,
         "2026-12-02": 401,
         "2026-12-03": 672,
-        "2026-12-04": 62
+        "2026-12-04": 63
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
         "2026-12-03": 1699392,
-        "2026-12-04": 181404
+        "2026-12-04": 184756
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -395,13 +395,13 @@
             "2026-12-01": 113,
             "2026-12-02": 119,
             "2026-12-03": 232,
-            "2026-12-04": 21
+            "2026-12-04": 22
           },
           "tokensByDay": {
             "2026-12-01": 183827,
             "2026-12-02": 71697,
             "2026-12-03": 613109,
-            "2026-12-04": 56840
+            "2026-12-04": 60192
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -17826,27 +17826,30 @@
     "university-of-british-columbia-ubc": {
       "seedId": "ubc-international-scholars-program",
       "programId": "university-of-british-columbia-ubc",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
+        "fundedLevels",
+        "eligibility.nationalities",
+        "details",
         "cycles[0].label",
-        "eligibility.nationalities"
+        "applicantStages"
       ],
       "attempts": 12,
-      "notes": "The UBC International Scholars Program is listed under scholarships for international students on the UBC website. No specific details about eligibility criteria, funding amount, application dates, or required documents are provided in the excerpt.",
+      "notes": "The UBC International Scholars Program is a financial aid initiative provided by the University of British Columbia for international students. The program offers entrance scholarships to support undergraduate studies at the university.",
       "sources": [
         "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/"
       ],
       "sourceHashes": {
-        "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/": "fc7e8df0d3bffdc763edccfcc7c7d88e357afd70cf609fbf4c396012c223f3d3",
+        "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/": "b9d58dd7f0135807090d30725b793491a8b23595d6a0a73a00cf88e0f0a42b24",
         "https://undergraduatescholarships.ubc.ca/prog/2027_international_scholars_program_application/": "968f410b3e708c634d5dfdd18bd5ee2f52899abcee4a9b6aeabd3252f6a17b44"
       },
-      "lastResearchedAt": "2026-12-03T10:39:09.018Z",
-      "turns": 22,
-      "fetches": 12,
+      "lastResearchedAt": "2026-12-04T02:19:05.746Z",
+      "turns": 25,
+      "fetches": 13,
       "searches": 3,
-      "inputTokens": 54420,
-      "outputTokens": 11910,
+      "inputTokens": 60906,
+      "outputTokens": 13633,
       "lastError": null,
       "updatedAt": "2026-12-04T02:19:05.746Z"
     },
