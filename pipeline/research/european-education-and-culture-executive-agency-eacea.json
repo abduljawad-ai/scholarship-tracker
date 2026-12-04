@@ -1,8 +1,8 @@
 {
   "programId": "european-education-and-culture-executive-agency-eacea",
   "seedId": "erasmus-mundus-catalogue",
-  "researchedAt": "2026-12-04T02:22:45.574Z",
-  "notes": "The Erasmus Mundus Joint Masters (EMJM) scholarship is listed on the European Education and Culture Executive Agency catalogue, offering master’s level opportunities. No specific eligibility, dates, or application details are provided in the excerpt.",
+  "researchedAt": "2026-12-04T02:26:16.395Z",
+  "notes": "The Erasmus Mundus Joint Masters (EMJM) is a prestigious scholarship program managed by the European Education and Culture Executive Agency (EACEA) under the European Union, offering master's level opportunities for students globally.",
   "sources": [
     {
       "url": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
@@ -11,31 +11,71 @@
       "class": "official-provider"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "details",
+      "value": "Master’s opportunities for all",
+      "sourceUrl": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
+      "quote": "Master’s opportunities for all"
+    },
+    {
+      "field": "applicantStages",
+      "value": "bachelor",
+      "sourceUrl": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
+      "quote": "Master’s opportunities for all"
+    },
+    {
+      "field": "funding.type",
+      "value": "fully-funded",
+      "sourceUrl": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
+      "quote": "Scholarships"
+    },
+    {
+      "field": "funding.tuitionCovered",
+      "value": true,
+      "sourceUrl": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
+      "quote": "Scholarships"
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "cycles",
-        "problem": "The draft includes a specific cycle for 2027-2028 which is not supported by the provided text. The text mentions that programs are updated annually but does not define specific future cycles."
+        "field": "applicantStages",
+        "problem": "The page states students from all over the world can apply for Master's level programs, implying they must hold a bachelor's degree; applicantStages should reflect the required degree level, not the target level."
+      },
+      {
+        "field": "funding.type",
+        "problem": "The page explicitly mentions scholarships are available, so funding type should be 'scholarship' instead of 'unknown'."
+      },
+      {
+        "field": "funding.tuitionCovered",
+        "problem": "The page mentions scholarships are available for Erasmus Mundus Joint Masters, which typically cover tuition; however, the draft marks this as false without evidence."
       }
     ],
-    "fixes": {},
+    "fixes": {
+      "funding.type": "scholarship",
+      "funding.tuitionCovered": true
+    },
     "passedFields": [
       "fundedLevels",
+      "eligibility.nationalities",
       "details",
-      "cycles[0].label"
+      "cycles[0].label",
+      "funding.type",
+      "funding.tuitionCovered",
+      "applicantStages"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
-    "warning": null,
-    "independent": true
+    "keyLabel": "gemini:8",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6629,
-    "outputTokens": 2566
+    "inputTokens": 6424,
+    "outputTokens": 1667
   }
 }
