@@ -320,13 +320,13 @@
         "2026-12-01": 333,
         "2026-12-02": 401,
         "2026-12-03": 672,
-        "2026-12-04": 91
+        "2026-12-04": 92
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
         "2026-12-03": 1699392,
-        "2026-12-04": 274076
+        "2026-12-04": 277205
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -377,13 +377,13 @@
             "2026-12-01": 92,
             "2026-12-02": 122,
             "2026-12-03": 228,
-            "2026-12-04": 30
+            "2026-12-04": 31
           },
           "tokensByDay": {
             "2026-12-01": 151993,
             "2026-12-02": 85472,
             "2026-12-03": 569990,
-            "2026-12-04": 96416
+            "2026-12-04": 99545
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -17334,7 +17334,7 @@
     "european-education-and-culture-executive-agency-eacea": {
       "seedId": "erasmus-mundus-catalogue",
       "programId": "european-education-and-culture-executive-agency-eacea",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -17342,7 +17342,7 @@
         "cycles[0].label"
       ],
       "attempts": 13,
-      "notes": "The Erasmus Mundus Catalogue page provides a general overview of the Erasmus Mundus Joint Masters (EMJM) scholarship, indicating it is a master‑level opportunity managed by the European Education and Culture Executive Agency, but offers no specific details on eligibility, deadlines, or application procedures.",
+      "notes": "The Erasmus Mundus Joint Masters (EMJM) scholarship is listed on the European Education and Culture Executive Agency catalogue, offering master’s level opportunities. No specific eligibility, dates, or application details are provided in the excerpt.",
       "sources": [
         "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en"
       ],
@@ -17351,12 +17351,12 @@
         "https://www.intermaths.eu/home/news/applications-open-erasmus-mundus-emjm-intermaths-2025": "4be4d0e208fc3765fbb5a1ec0748fcdef8e56dd07b172d74aab81379ae96a44f",
         "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters": "1cc7dbe4a59c751cbf0e8d11772e22329e5948940ad4275412bb56d74d1407c3"
       },
-      "lastResearchedAt": "2026-12-04T02:19:05.746Z",
-      "turns": 29,
-      "fetches": 11,
+      "lastResearchedAt": "2026-12-04T02:22:45.574Z",
+      "turns": 32,
+      "fetches": 12,
       "searches": 6,
-      "inputTokens": 82286,
-      "outputTokens": 15347,
+      "inputTokens": 88915,
+      "outputTokens": 17913,
       "lastError": null,
       "updatedAt": "2026-12-04T02:22:45.574Z"
     },
@@ -17476,7 +17476,7 @@
     "ministry-of-foreign-affairs-mae-romania": {
       "seedId": "romanian-government-scholarships",
       "programId": "ministry-of-foreign-affairs-mae-romania",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "eligibility.minMarks",
@@ -17486,7 +17486,7 @@
         "cycles[0].apply.url",
         "cycles[0].label"
       ],
-      "attempts": 12,
+      "attempts": 13,
       "notes": "The Ministry of Foreign Affairs (MAE) Scholarships are provided by the Romanian government for non-EU citizens. The program requires candidates to have good academic results, specifically a minimum average of 7 or a 'Good' score in their previous studies. The application process involves creating an account on the official portal, submitting an application, and awaiting results.",
       "sources": [
         "https://scholarships.studyinromania.gov.ro/"
@@ -17506,7 +17506,7 @@
       "inputTokens": 168658,
       "outputTokens": 34427,
       "lastError": null,
-      "updatedAt": "2026-12-04T02:19:05.746Z"
+      "updatedAt": "2026-12-04T02:22:45.574Z"
     },
     "aga-khan-development-network-akdn": {
       "seedId": "akf-international-scholarship-programme",
@@ -18195,7 +18195,7 @@
     "gates-cambridge-trust-bill-melinda-gates-foundation": {
       "seedId": "gates-cambridge-scholarship",
       "programId": "gates-cambridge-trust-bill-melinda-gates-foundation",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -18207,7 +18207,7 @@
         "cycles[0].label",
         "eligibility.nationalities"
       ],
-      "attempts": 12,
+      "attempts": 13,
       "notes": "The Gates Cambridge Scholarship is a prestigious international program at the University of Cambridge, established by the Gates Foundation, supporting outstanding postgraduate students who demonstrate social leadership and a commitment to improving the lives of others.",
       "sources": [
         "https://www.gatescambridge.org/"
@@ -18227,7 +18227,7 @@
       "inputTokens": 133292,
       "outputTokens": 27737,
       "lastError": null,
-      "updatedAt": "2026-12-04T02:19:05.746Z"
+      "updatedAt": "2026-12-04T02:22:45.574Z"
     },
     "irish-research-council-research-ireland": {
       "seedId": "government-of-ireland-postgraduate-scholarship",
@@ -19072,38 +19072,6 @@
       "outputTokens": 1263,
       "lastError": null,
       "updatedAt": "2026-12-02T21:13:36.405Z"
-    },
-    "gates-cambridge-scholarship": {
-      "seedId": "program:gates-cambridge-scholarship",
-      "programId": "gates-cambridge-scholarship",
-      "status": "published",
-      "verification": "partial",
-      "passedFields": [
-        "fundedLevels",
-        "fields",
-        "eligibility.other",
-        "funding.type",
-        "funding.otherBenefits",
-        "details",
-        "cycles[0].label",
-        "eligibility.nationalities"
-      ],
-      "attempts": 1,
-      "notes": "The Gates Cambridge Scholarship is a prestigious program offering approximately 70 full-cost scholarships annually to outstanding international students for postgraduate study at the University of Cambridge, with a focus on leadership and social commitment.",
-      "sources": [
-        "https://www.gatescambridge.org/programme/the-scholarship/"
-      ],
-      "sourceHashes": {
-        "https://www.gatescambridge.org/programme/the-scholarship/": "17743eb57c2db4f27d7d59f633aec92986ea30b217fc7a9b5b9d4073878357f8"
-      },
-      "lastResearchedAt": "2026-12-04T02:19:05.746Z",
-      "turns": 3,
-      "fetches": 1,
-      "searches": 0,
-      "inputTokens": 6023,
-      "outputTokens": 1904,
-      "lastError": null,
-      "updatedAt": "2026-12-04T02:19:05.746Z"
     }
   },
   "lastSuccessfulRun": "2026-11-29T15:19:40.113Z"
