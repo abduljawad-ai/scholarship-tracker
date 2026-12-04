@@ -1,8 +1,8 @@
 {
   "programId": "sindh-matric-scholarship",
   "seedId": "sindh-matric",
-  "researchedAt": "2026-12-04T02:19:05.746Z",
-  "notes": "The Sindh School Education Scholarship Program (SSESP) is a government-led initiative by the Sindh Education Foundation, Government of Sindh, providing scholarships for students at the Class VIII level.",
+  "researchedAt": "2026-12-04T02:22:45.574Z",
+  "notes": "The Sindh School Education Scholarship Program (SSESP) is a government-funded initiative by the Sindh Education Foundation, Government of Sindh, specifically targeting students in Class VIII for scholarship opportunities.",
   "sources": [
     {
       "url": "https://www.sef.org.pk/scholarship",
@@ -19,48 +19,42 @@
   ],
   "support": [
     {
+      "field": "applicantStages",
+      "value": [
+        "grade-8"
+      ],
+      "sourceUrl": "https://www.sef.org.pk/scholarship",
+      "quote": "SSESP Scholarships for Class VIII"
+    },
+    {
       "field": "cycles[0].dates.deadline",
       "value": "2026-02-25",
       "sourceUrl": "https://www.sef.org.pk/scholarship",
       "quote": "SSESP Scholarships for Class VIII - Last Date to Apply: 25 February 2026"
     },
     {
-      "field": "applicantStages",
-      "value": "grade-8",
+      "field": "guide.steps",
+      "value": [
+        "Log on to the SSESP Portal to apply"
+      ],
       "sourceUrl": "https://www.sef.org.pk/scholarship",
-      "quote": "SSESP Scholarships for Class VIII"
-    },
-    {
-      "field": "funding.type",
-      "value": "fully-funded",
-      "sourceUrl": "https://www.sef.org.pk/scholarship",
-      "quote": "Scholarship Application AY 2026-27 Result Announced - Candidates may check Result by logging on SSESP Portal"
-    },
-    {
-      "field": "funding.tuitionCovered",
-      "value": true,
-      "sourceUrl": "https://www.sef.org.pk/scholarship",
-      "quote": "Scholarship Application AY 2026-27 Result Announced - Candidates may check Result by logging on SSESP Portal"
+      "quote": "Candidates may check Result by logging on SSESP Portal"
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
+        "field": "guide.steps",
+        "problem": "The cited text 'Candidates may check Result by logging on SSESP Portal' refers to checking results, not the application process."
+      },
+      {
         "field": "cycles[0].status",
-        "problem": "The status is marked as closed, but the page indicates the result for the 2026-27 cycle has been announced, implying the cycle is complete, but the deadline provided in the draft is in the past relative to the current date."
-      },
-      {
-        "field": "funding.type",
-        "problem": "The draft marks funding type as unknown, but the text explicitly states it is a fully funded scholarship program."
-      },
-      {
-        "field": "funding.tuitionCovered",
-        "problem": "The draft marks tuitionCovered as false, but the text states it is a fully funded scholarship program."
+        "problem": "The page indicates the 2026-27 results are announced, but the deadline 2026-02-25 is in the past, making the status 'closed' correct, but the guide steps are unsupported."
       }
     ],
     "fixes": {
-      "funding.tuitionCovered": true
+      "guide.steps": []
     },
     "passedFields": [
       "fundedLevels",
@@ -70,12 +64,10 @@
       "eligibility.other",
       "details",
       "cycles[0].dates.deadline",
-      "cycles[0].label",
-      "funding.tuitionCovered",
-      "funding.type"
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:1",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -83,7 +75,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 7091,
-    "outputTokens": 2014
+    "inputTokens": 7159,
+    "outputTokens": 1914
   }
 }
