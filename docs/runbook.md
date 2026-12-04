@@ -213,7 +213,11 @@ finished scholarship is committed on its own, so a crashed or budget-stopped run
 keeps its progress.
 
 - **Workflow:** `.github/workflows/pipeline.yml`
-- **Schedule:** `0 2 * * *` UTC, which is 07:00 in Pakistan
+- **Schedule:** `*/15 22,23,0 * * *` UTC, i.e. every 15 minutes from 03:00 to
+  05:45 Pakistan time. GitHub's shared cron delays or drops runs (this repo has
+  seen 8-19h delays), so the window is repeated instead of relying on one slot.
+  The first slot that succeeds marks the day done and the later slots exit in
+  seconds; every slot finishes before 07:00 PKT.
 - **Manual run:** GitHub → **Actions** → **Data pipeline** → **Run workflow**
 - **Job timeout:** 45 minutes, one orchestrator run (there is no segment loop)
 - **Run budget:** `PIPELINE_RUN_BUDGET_MS=2100000` (35 minutes); a session still

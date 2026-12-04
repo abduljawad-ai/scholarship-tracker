@@ -10,11 +10,14 @@ name: Data pipeline
 
 on:
   schedule:
-    # Must finish before 07:00 PKT (02:00 UTC). The 00:00-06:59 UTC band is the
-    # most congested (median ~103 min late, runs dropped), so use the quieter
-    # 16:00-23:59 UTC window and offset off the top of the hour (:17).
-    - cron: '17 21 * * *' # 02:17 Asia/Karachi (primary)
-    - cron: '17 23 * * *' # 04:17 Asia/Karachi (fallback if the first is dropped)
+    # GitHub's shared cron is best-effort. In this repo scheduled runs have
+    # arrived 8-19h late or never been created at all, worst in the 00:00-06:59
+    # UTC band. One precise slot cannot be trusted, so offer many chances in a
+    # quieter window that still ends before 07:00 PKT (02:00 UTC):
+    # 22:00-00:45 UTC = 03:00-05:45 Asia/Karachi, every 15 minutes.
+    # Whichever slot fires first does the work; later slots see today's
+    # successful run and exit in seconds (see the guard step below).
+    - cron: '*/15 22,23,0 * * *'
   workflow_dispatch:
     inputs:
       seed_scope:
@@ -40,6 +43,7 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: data-pipeline
@@ -63,7 +67,37 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Skip when today's run already succeeded
+        id: guard
+        if: github.event_name == 'schedule'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -uo pipefail
+          # Several cron slots exist because GitHub drops some. The first one to
+          # fire does the work; the rest must become no-ops, not extra runs.
+          # "Today" means the Asia/Karachi day, which starts at 19:00 UTC.
+          # Convert through the epoch: `date -u -d` would parse "today 00:00"
+          # as UTC midnight and miss runs made between 19:00-00:00 UTC.
+          start="$(date -u -d "@$(TZ=Asia/Karachi date -d 'today 00:00' +%s)" +%Y-%m-%dT%H:%M:%SZ)"
+          echo "Asia/Karachi day started at ${start}."
+          done_today="$(gh run list \
+            --workflow=pipeline.yml \
+            --branch main \
+            --created ">=${start}" \
+            --limit 50 \
+            --json databaseId,status,conclusion \
+            --jq "[.[] | select(.databaseId != ${GITHUB_RUN_ID} and .status == \"completed\" and .conclusion == \"success\")] | length")"
+          if [ "${done_today:-0}" -gt 0 ]; then
+            echo "::notice::A pipeline run already succeeded today. Skipping this slot."
+            echo "skip=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "No successful run yet today. Running the pipeline."
+            echo "skip=0" >> "$GITHUB_OUTPUT"
+          fi
       - name: Research, verify, and commit each scholarship
+        if: github.event_name == 'workflow_dispatch' || steps.guard.outputs.skip != '1'
         env:
           PIPELINE_PROFILE: boost
           PIPELINE_PUSH: '1'
@@ -153,10 +187,11 @@ jobs:
           DISCOVERY_FLAG=""
           if [ "${{ inputs.discovery }}" != "true" ]; then DISCOVERY_FLAG="--no-discovery"; fi
 
-          # The daily run must not give up after one skip. Retry the whole
-          # pipeline until a attempt finishes cleanly (status=complete with no
-          # failures); a paused/failed/no-report attempt is retried. Progress is
-          # committed per scholarship, so a retry resumes instead of restarting.
+          # Retry only when the run did NO work. Per-program failures such as
+          # "no page read" are deterministic: re-running the whole pipeline
+          # re-researches the same seeds and cannot fix them. A run that
+          # published at least one scholarship (or completed with nothing left
+          # to do) has done its job, even if a few sessions failed.
           max_attempts="${PIPELINE_MAX_ATTEMPTS:-4}"
           attempt=1
           while [ "$attempt" -le "$max_attempts" ]; do
@@ -167,16 +202,16 @@ jobs:
             report="$(ls -t pipeline/runs/*.json 2>/dev/null | head -1 || true)"
             ok=0
             if [ -n "$report" ]; then
-              node -e "const fs=require('node:fs');const r=JSON.parse(fs.readFileSync(process.argv[1],'utf8'));console.log('published',r.published.length,'failed',r.failed.length,'paused',r.paused.length,'checked',r.checked,'remaining',r.remaining);process.exit(r.status==='complete'&&r.failed.length===0?0:1)" "$report" && ok=1
+              node -e "const fs=require('node:fs');const r=JSON.parse(fs.readFileSync(process.argv[1],'utf8'));console.log('published',r.published.length,'failed',r.failed.length,'paused',r.paused.length,'checked',r.checked,'remaining',r.remaining);process.exit(r.published.length>0||(r.status==='complete'&&r.failed.length===0)?0:1)" "$report" && ok=1
             fi
             echo "::endgroup::"
 
             if [ "$ok" = "1" ]; then
-              echo "Pipeline completed cleanly on attempt ${attempt}."
+              echo "Pipeline did its work on attempt ${attempt}."
               exit 0
             fi
 
-            echo "Attempt ${attempt} did not complete cleanly (exit=${code}). Retrying in 15s..."
+            echo "Attempt ${attempt} published nothing (exit=${code}). Retrying in 15s..."
             attempt=$((attempt + 1))
             sleep 15
           done
