@@ -1,8 +1,8 @@
 {
   "programId": "university-of-british-columbia-ubc",
   "seedId": "ubc-international-scholars-program",
-  "researchedAt": "2026-12-04T02:26:16.395Z",
-  "notes": "The International Scholars Program at UBC is listed under scholarships for international students, but the provided excerpt contains only navigation links and no specific details about eligibility, funding, application dates, or requirements.",
+  "researchedAt": "2026-12-04T02:29:41.080Z",
+  "notes": "The provided page excerpt only shows navigation links for UBC's website and does not contain specific information about the International Scholars Program such as eligibility, funding, application dates, or required documents.",
   "sources": [
     {
       "url": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/",
@@ -11,31 +11,17 @@
       "class": "official-provider"
     }
   ],
-  "support": [
-    {
-      "field": "eligibility.nationalities",
-      "value": [
-        "PK"
-      ],
-      "sourceUrl": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/",
-      "quote": "Scholarships and awards for international students"
-    }
-  ],
+  "support": [],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "eligibility.nationalities",
-        "problem": "The provided source does not explicitly state that Pakistani students are eligible; it only mentions international students generally."
+        "field": "cycles[0].label",
+        "problem": "The cycle label 2027-2028 is not supported by the provided text."
       }
     ],
-    "fixes": {
-      "eligibility.nationalities": []
-    },
-    "passedFields": [
-      "cycles[0].label",
-      "eligibility.nationalities"
-    ],
+    "fixes": {},
+    "passedFields": [],
     "provider": "gemini",
     "keyLabel": "gemini:8",
     "warning": null,
@@ -45,7 +31,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6321,
-    "outputTokens": 1605
+    "inputTokens": 6315,
+    "outputTokens": 1296
   }
 }
