@@ -320,13 +320,13 @@
         "2026-12-01": 333,
         "2026-12-02": 401,
         "2026-12-03": 672,
-        "2026-12-04": 112
+        "2026-12-04": 113
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
         "2026-12-03": 1699392,
-        "2026-12-04": 328391
+        "2026-12-04": 331423
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -414,13 +414,13 @@
             "2026-12-01": 128,
             "2026-12-02": 160,
             "2026-12-03": 212,
-            "2026-12-04": 37
+            "2026-12-04": 38
           },
           "tokensByDay": {
             "2026-12-01": 215195,
             "2026-12-02": 182600,
             "2026-12-03": 516293,
-            "2026-12-04": 108063
+            "2026-12-04": 111095
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -17038,14 +17038,17 @@
     "nus-singapore-scholarships": {
       "seedId": "nus-singapore-scholarships",
       "programId": "nus-singapore-scholarships",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
-        "cycles[0].label"
+        "fields",
+        "details",
+        "cycles[0].label",
+        "applicantStages"
       ],
       "attempts": 13,
-      "notes": "The Science & Technology Undergraduate Scholarship is listed on the NUS scholarships page under both Singapore citizen and international student sections. No specific eligibility criteria, application dates, funding details, or application process are provided in the excerpt.",
+      "notes": "The Science & Technology Undergraduate Scholarship is listed on NUS's scholarships page under both Singapore citizens and international student categories, indicating it is an undergraduate award offered by the National University of Singapore in Singapore.",
       "sources": [
         "https://nus.edu.sg/oam/scholarships"
       ],
@@ -17057,12 +17060,12 @@
         "https://nus.edu.sg/oam/scholarships/scholarships-for-freshmen-international-students": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "https://nus.edu.sg/oam/scholarships/scholarships-for-freshmen-singapore-permanent-residents/science-technology-undergraduate-scholarship": "1636db5575b3c7cf4ebb4509bba169dc78e120c5ff2c084a2cc68b6f592f9f71"
       },
-      "lastResearchedAt": "2026-12-04T02:19:05.746Z",
-      "turns": 29,
-      "fetches": 17,
+      "lastResearchedAt": "2026-12-04T02:22:45.574Z",
+      "turns": 32,
+      "fetches": 18,
       "searches": 4,
-      "inputTokens": 53302,
-      "outputTokens": 12323,
+      "inputTokens": 59272,
+      "outputTokens": 14824,
       "lastError": null,
       "updatedAt": "2026-12-04T02:22:45.574Z"
     },

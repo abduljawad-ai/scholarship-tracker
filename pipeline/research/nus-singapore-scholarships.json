@@ -1,8 +1,8 @@
 {
   "programId": "nus-singapore-scholarships",
   "seedId": "nus-singapore-scholarships",
-  "researchedAt": "2026-12-04T02:19:05.746Z",
-  "notes": "The Science & Technology Undergraduate Scholarship is listed on the NUS scholarships page under both Singapore citizen and international student sections. No specific eligibility criteria, application dates, funding details, or application process are provided in the excerpt.",
+  "researchedAt": "2026-12-04T02:22:45.574Z",
+  "notes": "The Science & Technology Undergraduate Scholarship is listed on NUS's scholarships page under both Singapore citizens and international student categories, indicating it is an undergraduate award offered by the National University of Singapore in Singapore.",
   "sources": [
     {
       "url": "https://nus.edu.sg/oam/scholarships",
@@ -11,26 +11,44 @@
       "class": "edu"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "applicantStages",
+      "value": [
+        "intermediate"
+      ],
+      "sourceUrl": "https://nus.edu.sg/oam/scholarships",
+      "quote": "Scholarships for Freshmen"
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "sources[0].lastVerified",
-        "problem": "The date 2026-12-04 is in the future and cannot be verified."
+        "field": "applicantStages",
+        "problem": "The page does not specify the applicant stage as intermediate; it only lists the scholarship as available for freshmen."
       },
       {
-        "field": "cycles[0].status",
-        "problem": "The status cannot be determined as upcoming without specific date information."
+        "field": "cycles",
+        "problem": "The cycle 2024-2025 is outdated and not supported by the current page content."
+      },
+      {
+        "field": "sources[0].lastVerified",
+        "problem": "The date 2026-12-04 is in the future."
       }
     ],
-    "fixes": {},
+    "fixes": {
+      "applicantStages": []
+    },
     "passedFields": [
       "fundedLevels",
-      "cycles[0].label"
+      "fields",
+      "details",
+      "cycles[0].label",
+      "applicantStages"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:8",
     "warning": null,
     "independent": true
   },
@@ -38,7 +56,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 5890,
-    "outputTokens": 1870
+    "inputTokens": 5970,
+    "outputTokens": 2501
   }
 }
