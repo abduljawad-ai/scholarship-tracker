@@ -340,3 +340,12 @@ test('a closed card carries the red closed badge', async ({ page }) => {
   expect(r).toBeGreaterThan(g)
   expect(r).toBeGreaterThan(b)
 })
+test('the feed is server-rendered and never hidden behind a skeleton', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'domcontentloaded' })
+  // No skeleton in the document at all.
+  await expect(page.locator('.lp-skeleton')).toHaveCount(0)
+  // The first card is visible before the load event, without waiting for JS.
+  await expect(
+    page.locator('#listing-grid article[data-testid="listing-card"]').first(),
+  ).toBeVisible()
+})

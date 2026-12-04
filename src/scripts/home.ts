@@ -30,8 +30,6 @@ function init(): void {
 
   initHome()
 
-  // The first pass is done: retire the skeleton and show the real feed.
-  document.documentElement.classList.add('lp-ready')
 }
 
 init()

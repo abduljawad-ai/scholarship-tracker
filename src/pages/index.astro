@@ -206,57 +206,6 @@ const json = JSON.stringify(entries).replace(/</g, '\\u003c')
       </p>
     </noscript>
 
-    <!-- With JS, this covers the first parse/render; without it the real cards
-         below are visible and the skeleton is never displayed. -->
-    <div class="lp-skeleton" role="status">
-      <span class="sr-only">Loading scholarships…</span>
-      {Array.from({ length: 6 }, () => (
-        <div class="lp-card lp-skeleton__card" aria-hidden="true">
-          <div class="lp-card__body">
-            <div class="lp-card__top">
-              <span class="lp-skeleton__pill"></span>
-              <span class="lp-skeleton__pill lp-skeleton__pill--short"></span>
-              <span class="lp-card__deadline lp-card__deadline--top">
-                <span class="lp-skeleton__line lp-skeleton__line--deadline-label"></span>
-                <span class="lp-skeleton__line lp-skeleton__line--deadline-date"></span>
-              </span>
-            </div>
-
-            <p class="lp-card__provider lp-skeleton__provider">
-              <span class="lp-skeleton__line lp-skeleton__line--provider"></span>
-            </p>
-            <h3 class="lp-card__title lp-skeleton__title">
-              <span class="lp-skeleton__line lp-skeleton__line--title"></span>
-              <span class="lp-skeleton__line lp-skeleton__line--title lp-skeleton__line--title-short"></span>
-            </h3>
-            <p class="lp-card__place">
-              <span class="lp-skeleton__line lp-skeleton__line--place"></span>
-            </p>
-
-            <div class="lp-card__meta">
-              <ul class="lp-card__tags lp-skeleton__tags">
-                <li class="lp-skeleton__tag"></li>
-                <li class="lp-skeleton__tag lp-skeleton__tag--funding"></li>
-              </ul>
-              <span class="lp-skeleton__cta lp-skeleton__cta--tag"></span>
-            </div>
-
-            <p class="lp-card__note">
-              <span class="lp-skeleton__line lp-skeleton__line--note"></span>
-            </p>
-          </div>
-
-          <div class="lp-card__foot">
-            <div class="lp-card__deadline">
-              <span class="lp-skeleton__line lp-skeleton__line--deadline-label"></span>
-              <span class="lp-skeleton__line lp-skeleton__line--deadline-date"></span>
-            </div>
-            <span class="lp-skeleton__cta lp-skeleton__cta--footer"></span>
-          </div>
-        </div>
-      ))}
-    </div>
-
     <!-- No-JS fallback: every card is rendered on the server, grouped. -->
     <div id="listing-grid" class="feed lp-feed" data-view="grid" data-list-status="all">
       {groups.map((group) => (
@@ -289,13 +238,6 @@ const json = JSON.stringify(entries).replace(/</g, '\\u003c')
   </div>
 
   <script type="application/json" id="program-index" is:inline set:html={json}></script>
-
-  <script is:inline>
-    // Safety net: if the bundle fails, reveal the server-rendered feed anyway.
-    window.addEventListener('load', function () {
-      document.documentElement.classList.add('lp-ready')
-    })
-  </script>
 
   <script>
     import '../scripts/home'
