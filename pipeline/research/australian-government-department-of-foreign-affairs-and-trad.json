@@ -1,8 +1,8 @@
 {
   "programId": "australian-government-department-of-foreign-affairs-and-trad",
   "seedId": "australia-awards-pakistan-intake",
-  "researchedAt": "2026-12-02T21:13:36.405Z",
-  "notes": "The Australia Awards Scholarships for Pakistan are managed by the Australian Government. The program supports postgraduate studies (Master's and PhD) in Australia. Applications are currently closed and are expected to reopen in early 2027.",
+  "researchedAt": "2026-12-04T02:19:05.746Z",
+  "notes": "The Australia Awards Scholarships for Pakistan are a government-funded program currently closed for applications, with the next cycle expected to reopen in early 2027.",
   "sources": [
     {
       "url": "https://australiaawardspakistan.org/",
@@ -23,43 +23,30 @@
     "ok": false,
     "problems": [
       {
-        "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the program supports undergraduate (bachelor) and postgraduate (master/PhD) study. Applicants for undergraduate study are typically at the intermediate level, not bachelor."
+        "field": "fundedLevels",
+        "problem": "The funded levels are missing despite the source confirming the existence of Australia Awards Scholarships."
       },
       {
-        "field": "details",
-        "problem": "The details block mentions undergraduate study, but the 'fundedLevels' field in the draft excludes 'bachelor', creating a contradiction."
+        "field": "funding.type",
+        "problem": "The funding type is unknown, but the source indicates these are Australia Awards Scholarships, which are fully funded."
       }
     ],
-    "fixes": {
-      "applicantStages": [
-        "intermediate",
-        "bachelor"
-      ],
-      "fundedLevels": [
-        "bachelor",
-        "master",
-        "phd"
-      ]
-    },
+    "fixes": {},
     "passedFields": [
-      "fundedLevels",
       "eligibility.nationalities",
-      "eligibility.other",
-      "funding.type",
-      "funding.otherBenefits",
-      "cycles[0].label",
-      "applicantStages"
+      "details",
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
-    "warning": "same-provider-key"
+    "keyLabel": "gemini:1",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6629,
-    "outputTokens": 1524
+    "inputTokens": 5998,
+    "outputTokens": 1276
   }
 }
