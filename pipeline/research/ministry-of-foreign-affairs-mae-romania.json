@@ -1,8 +1,8 @@
 {
   "programId": "ministry-of-foreign-affairs-mae-romania",
   "seedId": "romanian-government-scholarships",
-  "researchedAt": "2026-12-04T02:26:16.395Z",
-  "notes": "The Ministry of Foreign Affairs (MAE) Scholarships are provided by the Romanian government for non-EU citizens, requiring candidates to have good academic results with a minimum average of 7 or a 'Good' score.",
+  "researchedAt": "2026-12-04T02:29:41.080Z",
+  "notes": "The Ministry of Foreign Affairs (MAE) Scholarships are provided by the Romanian Government for non-EU citizens, requiring candidates to have good academic results with a minimum average of 7 or a 'Good' score.",
   "sources": [
     {
       "url": "https://scholarships.studyinromania.gov.ro/",
@@ -22,7 +22,7 @@
       "field": "guide.steps",
       "value": "Create an account",
       "sourceUrl": "https://scholarships.studyinromania.gov.ro/",
-      "quote": "1\nCreate an account"
+      "quote": "1 Create an account"
     },
     {
       "field": "cycles[0].apply.url",
@@ -36,20 +36,16 @@
     "problems": [
       {
         "field": "fundedLevels",
-        "problem": "The field is empty but the source indicates the program offers scholarships for foreign citizens to study in Romania, implying degree levels are available."
-      },
-      {
-        "field": "applicantStages",
-        "problem": "The field is empty."
+        "problem": "The field is empty but the source indicates the program is for foreign citizens to study in Romania, implying degree levels (bachelor, master, phd) are covered."
       },
       {
         "field": "eligibility.nationalities",
-        "problem": "The field is empty, but the source specifies 'non-EU citizens'."
+        "problem": "The field is empty but the source explicitly states the scholarship is for citizens from non-EU countries."
       }
     ],
     "fixes": {
       "eligibility.nationalities": [
-        "Non-EU"
+        "non-EU"
       ]
     },
     "passedFields": [
@@ -62,15 +58,15 @@
       "eligibility.nationalities"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key",
     "independent": false
   },
   "usage": {
-    "turns": 3,
+    "turns": 4,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6398,
-    "outputTokens": 1959
+    "inputTokens": 8547,
+    "outputTokens": 3908
   }
 }
