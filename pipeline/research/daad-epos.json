@@ -1,13 +1,19 @@
 {
   "programId": "daad-epos",
   "seedId": "daad",
-  "researchedAt": "2026-12-02T21:13:36.405Z",
-  "notes": "The DAAD EPOS scholarship is for postgraduate/master's studies in Germany for students from developing countries (including Pakistan). It requires a bachelor's degree and at least two years of professional experience. Deadlines are course-specific and managed by the individual universities, not the DAAD directly.",
+  "researchedAt": "2026-12-04T02:19:05.746Z",
+  "notes": "The DAAD EPOS program provides scholarships for postgraduate studies in Germany for graduates from developing countries with at least two years of professional experience. The program covers master's and doctoral degrees, with funding duration ranging from 12 to 42 months depending on the specific study program.",
   "sources": [
     {
       "url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=50076777",
       "title": null,
       "parentUrl": null,
+      "class": "official-provider"
+    },
+    {
+      "url": "https://www.daad.de/en/studying-in-germany/scholarships/",
+      "title": null,
+      "parentUrl": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=50076777",
       "class": "official-provider"
     }
   ],
@@ -16,13 +22,13 @@
       "field": "eligibility.experienceYears",
       "value": 2,
       "sourceUrl": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=50076777",
-      "quote": "has completed an academic degree with far above average results (upper third) and at least two years of related professional experience after the first degree (bachelor) at the time of application."
+      "quote": "Candidates have at least two years' professional experience"
     },
     {
       "field": "funding.monthlyStipend",
       "value": 992,
       "sourceUrl": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=50076777",
-      "quote": "monthly payments of 992 euros for graduates"
+      "quote": "Depending on academic level, monthly payments of 992 euros for graduates or 1,300 euros (1,400 euros beginning with February 2026) for doctoral candidates"
     }
   ],
   "verifier": {
@@ -30,21 +36,23 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' as the applicant stage, but the scholarship is for postgraduate/master's studies, meaning the applicant must already hold a bachelor's degree. The applicant stage should be 'bachelor' (as they hold it) but the draft implies they are currently studying for it."
+        "problem": "The applicant must hold a bachelor degree to apply for a master's, so the applicant stage should be 'bachelor' only, not 'master'."
       },
       {
         "field": "funding.monthlyStipend",
-        "problem": "The stipend is 992 EUR for graduates (master's) but 1,300/1,400 EUR for doctoral candidates. Providing a single value is misleading."
+        "problem": "The stipend is 992 EUR for graduates but 1,300-1,400 EUR for doctoral candidates; a single value is inaccurate."
       }
     ],
     "fixes": {
+      "applicantStages": [
+        "bachelor"
+      ],
       "funding.monthlyStipend": null
     },
     "passedFields": [
       "fundedLevels",
       "fields",
       "eligibility.minDegree",
-      "eligibility.englishTest",
       "eligibility.experienceYears",
       "eligibility.nationalities",
       "eligibility.other",
@@ -52,17 +60,19 @@
       "funding.currency",
       "funding.otherBenefits",
       "details",
-      "cycles[0].label"
+      "cycles[0].label",
+      "applicantStages"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
-    "warning": "same-provider-key"
+    "keyLabel": "gemini:2",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
-    "turns": 2,
-    "fetches": 1,
+    "turns": 4,
+    "fetches": 2,
     "searches": 0,
-    "inputTokens": 5731,
-    "outputTokens": 2048
+    "inputTokens": 8641,
+    "outputTokens": 2662
   }
 }
