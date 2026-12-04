@@ -1,8 +1,8 @@
 {
   "programId": "international-cooperation-and-development-fund-taiwanicdf",
   "seedId": "taiwan-icdf-higher-education-scholarship",
-  "researchedAt": "2026-12-04T02:22:45.574Z",
-  "notes": "The TaiwanICDF International Higher Education Scholarship Program is an initiative by the International Cooperation and Development Fund (TaiwanICDF) offering educational opportunities across various academic themes including Agriculture, Public Health, Education, ICT, Environment, and SMEs.",
+  "researchedAt": "2026-12-04T02:26:16.395Z",
+  "notes": "The page provides only navigation and generic headings for the TaiwanICDF International Higher Education Scholarship Program without specific eligibility, dates, or funding details.",
   "sources": [
     {
       "url": "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2",
@@ -11,65 +11,30 @@
       "class": "official-provider"
     }
   ],
-  "support": [
-    {
-      "field": "fields",
-      "value": "Agriculture",
-      "sourceUrl": "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2",
-      "quote": "Agriculture"
-    },
-    {
-      "field": "guide.steps",
-      "value": "Eligibility",
-      "sourceUrl": "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2",
-      "quote": "1. Eligibility"
-    },
-    {
-      "field": "guide.steps",
-      "value": [
-        "1. Eligibility",
-        "2. Application Procedure",
-        "3. Regulations",
-        "4. Apply Now",
-        "5. FAQ"
-      ],
-      "sourceUrl": "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2",
-      "quote": "1. Eligibility\n2. Application Procedure\n3. Regulations\n4. Apply Now\n5. FAQ"
-    }
-  ],
+  "support": [],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "guide.steps",
-        "problem": "The guide steps list is incomplete based on the source, which includes 'FAQ' as the 5th step."
+        "field": "sources[0].lastVerified",
+        "problem": "The date 2026-12-04 is in the future and cannot be a valid verification date."
       }
     ],
-    "fixes": {
-      "guide.steps": [
-        "Eligibility",
-        "Application Procedure",
-        "Regulations",
-        "Apply Now",
-        "FAQ"
-      ]
-    },
+    "fixes": {},
     "passedFields": [
       "fields",
-      "details",
-      "cycles[0].label",
-      "guide.steps"
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
-    "warning": "same-provider-key",
-    "independent": false
+    "keyLabel": "gemini:1",
+    "warning": null,
+    "independent": true
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6743,
-    "outputTokens": 1707
+    "inputTokens": 6430,
+    "outputTokens": 2137
   }
 }
