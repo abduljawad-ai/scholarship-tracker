@@ -1,8 +1,8 @@
 {
   "programId": "mastercard-foundation",
   "seedId": "mastercard-foundation-scholars-program",
-  "researchedAt": "2026-12-03T10:39:09.018Z",
-  "notes": "The Mastercard Foundation Scholars Program provides comprehensive financial, academic, and psychosocial support to students from underrepresented backgrounds through a network of partner universities and NGOs globally, with specific application processes managed by each individual partner institution.",
+  "researchedAt": "2026-12-04T02:19:05.746Z",
+  "notes": "The Mastercard Foundation Scholars Program, run by the Mastercard Foundation, offers comprehensive financial, psychosocial, and academic support—including tuition, accommodation, books, mentoring, counselling, leadership development, and a return air ticket—to scholars from underrepresented backgrounds through partner universities and NGOs worldwide. Each partner sets its own application deadline and manages the process, and the Foundation does not fund candidates outside the program.",
   "sources": [
     {
       "url": "https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/",
@@ -11,35 +11,17 @@
       "class": "official-provider"
     }
   ],
-  "support": [
-    {
-      "field": "funding.otherBenefits",
-      "value": "accommodation",
-      "sourceUrl": "https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/",
-      "quote": "Financial support includes, but is not limited to, tuition fees, accommodation, books and other academic materials, mentoring, counselling, leadership development, and a return air ticket to a Mastercard Foundation Scholar’s country of origin, if necessary."
-    },
-    {
-      "field": "eligibility.other",
-      "value": "The program serves young people from underrepresented backgrounds.",
-      "sourceUrl": "https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/",
-      "quote": "The Mastercard Foundation Scholars Program is implemented through our partner universities and NGOs that serve young people from underrepresented backgrounds."
-    }
-  ],
+  "support": [],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "fundedLevels",
-        "problem": "The draft omits the funded levels explicitly mentioned in the source: secondary, undergraduate, and master's."
-      },
-      {
         "field": "sources[0].lastVerified",
-        "problem": "The date 2026-12-03 is in the future and invalid for a verification date."
+        "problem": "The date 2026-12-04 is in the future and cannot be a valid verification date."
       }
     ],
     "fixes": {},
     "passedFields": [
-      "eligibility.other",
       "funding.type",
       "funding.otherBenefits",
       "details",
@@ -47,14 +29,14 @@
     ],
     "provider": "gemini",
     "keyLabel": "gemini:8",
-    "warning": "same-provider-key",
-    "independent": false
+    "warning": null,
+    "independent": true
   },
   "usage": {
-    "turns": 2,
+    "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 4071,
-    "outputTokens": 1080
+    "inputTokens": 6458,
+    "outputTokens": 2808
   }
 }
