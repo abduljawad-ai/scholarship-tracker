@@ -7,7 +7,7 @@ import ListingCard from '../components/ListingCard.astro'
 import Pagination from '../components/Pagination.astro'
 import { APP_NAME } from '../lib/constants'
 import { loadPrograms } from '../lib/data'
-import { feedGroup, sortIndex, toIndexEntry } from '../lib/filters'
+import { feedGroup, sortIndex, toClientIndexEntry, toIndexEntry } from '../lib/filters'
 import { formatDate } from '../lib/format'
 import '../styles/landing.css'
 
@@ -88,7 +88,7 @@ const countries = [...new Set(entries.map((entry) => entry.country))].sort((a, b
 )
 
 // Prevent a title from closing the JSON script element.
-const json = JSON.stringify(entries).replace(/</g, '\\u003c')
+const json = JSON.stringify(entries.map(toClientIndexEntry)).replace(/</g, '\\u003c')
 ---
 
 <BaseLayout
