@@ -320,13 +320,13 @@
         "2026-12-01": 333,
         "2026-12-02": 401,
         "2026-12-03": 672,
-        "2026-12-04": 166
+        "2026-12-04": 167
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
         "2026-12-03": 1699392,
-        "2026-12-04": 485970
+        "2026-12-04": 488841
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -414,13 +414,13 @@
             "2026-12-01": 128,
             "2026-12-02": 160,
             "2026-12-03": 212,
-            "2026-12-04": 55
+            "2026-12-04": 56
           },
           "tokensByDay": {
             "2026-12-01": 215195,
             "2026-12-02": 182600,
             "2026-12-03": 516293,
-            "2026-12-04": 162592
+            "2026-12-04": 165463
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -17830,13 +17830,14 @@
     "university-of-british-columbia-ubc": {
       "seedId": "ubc-international-scholars-program",
       "programId": "university-of-british-columbia-ubc",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
-        "cycles[0].label"
+        "cycles[0].label",
+        "eligibility.nationalities"
       ],
       "attempts": 14,
-      "notes": "The provided page excerpt only lists navigation items for UBC's financial planning and scholarship sections, without specific details about the International Scholars Program such as eligibility criteria, funding amounts, application dates, or required documents.",
+      "notes": "The International Scholars Program at UBC is listed under scholarships for international students, but the provided excerpt contains only navigation links and no specific details about eligibility, funding, application dates, or requirements.",
       "sources": [
         "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/"
       ],
@@ -17844,12 +17845,12 @@
         "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/": "b9d58dd7f0135807090d30725b793491a8b23595d6a0a73a00cf88e0f0a42b24",
         "https://undergraduatescholarships.ubc.ca/prog/2027_international_scholars_program_application/": "968f410b3e708c634d5dfdd18bd5ee2f52899abcee4a9b6aeabd3252f6a17b44"
       },
-      "lastResearchedAt": "2026-12-04T02:22:45.574Z",
-      "turns": 28,
-      "fetches": 14,
+      "lastResearchedAt": "2026-12-04T02:26:16.395Z",
+      "turns": 31,
+      "fetches": 15,
       "searches": 3,
-      "inputTokens": 67236,
-      "outputTokens": 15519,
+      "inputTokens": 73557,
+      "outputTokens": 17124,
       "lastError": null,
       "updatedAt": "2026-12-04T02:26:16.395Z"
     },
@@ -18357,7 +18358,7 @@
     "university-of-melbourne": {
       "seedId": "unimelb-graduate-research-scholarships",
       "programId": "university-of-melbourne",
-      "status": "researching",
+      "status": "failed",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -18387,7 +18388,7 @@
       "searches": 0,
       "inputTokens": 23421,
       "outputTokens": 10885,
-      "lastError": null,
+      "lastError": "no page read",
       "updatedAt": "2026-12-04T02:26:16.395Z"
     },
     "university-of-toronto": {

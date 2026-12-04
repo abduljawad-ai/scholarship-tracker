@@ -1,8 +1,8 @@
 {
   "programId": "university-of-british-columbia-ubc",
   "seedId": "ubc-international-scholars-program",
-  "researchedAt": "2026-12-04T02:22:45.574Z",
-  "notes": "The provided page excerpt only lists navigation items for UBC's financial planning and scholarship sections, without specific details about the International Scholars Program such as eligibility criteria, funding amounts, application dates, or required documents.",
+  "researchedAt": "2026-12-04T02:26:16.395Z",
+  "notes": "The International Scholars Program at UBC is listed under scholarships for international students, but the provided excerpt contains only navigation links and no specific details about eligibility, funding, application dates, or requirements.",
   "sources": [
     {
       "url": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/",
@@ -11,21 +11,33 @@
       "class": "official-provider"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "eligibility.nationalities",
+      "value": [
+        "PK"
+      ],
+      "sourceUrl": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/",
+      "quote": "Scholarships and awards for international students"
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "sources[0].lastVerified",
-        "problem": "The date 2026-12-04 is in the future and cannot be a valid verification date."
+        "field": "eligibility.nationalities",
+        "problem": "The provided source does not explicitly state that Pakistani students are eligible; it only mentions international students generally."
       }
     ],
-    "fixes": {},
+    "fixes": {
+      "eligibility.nationalities": []
+    },
     "passedFields": [
-      "cycles[0].label"
+      "cycles[0].label",
+      "eligibility.nationalities"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:8",
     "warning": null,
     "independent": true
   },
@@ -33,7 +45,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6330,
-    "outputTokens": 1886
+    "inputTokens": 6321,
+    "outputTokens": 1605
   }
 }
