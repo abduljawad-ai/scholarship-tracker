@@ -118,8 +118,39 @@ describe('createCommitQueue', () => {
 
     expect(result.sha).toBe('run-sha')
     const commit = calls.find((call) => call[0] === 'commit')!
-    expect(commit).toContain('data: run r1')
+    expect(commit[2]).toContain('data: run r1')
     expect(calls[0]).toContain('pipeline/reports/r1.json')
+  })
+
+  test('every data commit starts with the Cloudflare Pages skip prefix', async () => {
+    const { calls, runner } = recordingRunner()
+    const queue = createCommitQueue({
+      cwd: '/repo',
+      branch: 'main',
+      push: false,
+      dryRun: false,
+      runner,
+    })
+
+    await queue.commitScholarship({
+      programId: 'a',
+      title: 'A',
+      researchPath: 'pipeline/research/a.json',
+    })
+    await queue.commitRun({
+      runId: 'r1',
+      reportPath: 'pipeline/reports/r1.json',
+      statePath: 'pipeline/state.json',
+    })
+
+    const messages = calls
+      .filter((call) => call[0] === 'commit')
+      .map((call) => call[2] ?? '')
+    expect(messages).toHaveLength(2)
+    for (const message of messages) {
+      expect(message.startsWith('[CF-Pages-Skip] ')).toBe(true)
+    }
+    expect(messages[1]).toContain('data: run r1')
   })
 
   test('pushes with a rebase and retries the backoff', async () => {
