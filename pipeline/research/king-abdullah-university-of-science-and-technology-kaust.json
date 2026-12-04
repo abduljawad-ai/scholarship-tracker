@@ -1,8 +1,8 @@
 {
   "programId": "king-abdullah-university-of-science-and-technology-kaust",
   "seedId": "kaust-fellowship-saudi-arabia",
-  "researchedAt": "2026-12-04T02:19:05.746Z",
-  "notes": "The KAUST Fellowship is a graduate research scholarship offered by King Abdullah University of Science and Technology (KAUST) in Saudi Arabia. The provided page excerpt contains only general information about KAUST divisions and community services, without specific details on eligibility, funding amounts, application dates, or procedures.",
+  "researchedAt": "2026-12-04T02:22:45.574Z",
+  "notes": "The provided page excerpt for the KAUST Fellowship resulted in a 404 error, providing no specific details regarding the fellowship's eligibility, funding, or application process. Consequently, the draft reflects the lack of available information.",
   "sources": [
     {
       "url": "https://www.kaust.edu.sa/en/study/fellowship",
@@ -16,30 +16,26 @@
     "ok": false,
     "problems": [
       {
-        "field": "fields",
-        "problem": "The provided fields are divisions, not specific degree programs, and the source page is a 404 error page that does not confirm these are the specific fellowship fields."
-      },
-      {
         "field": "sources[0].lastVerified",
         "problem": "The date 2026-12-04 is in the future."
+      },
+      {
+        "field": "sources[0].url",
+        "problem": "The provided URL returns a 404 error and does not contain information about a fellowship."
       }
     ],
-    "fixes": {
-      "fields": []
-    },
-    "passedFields": [
-      "cycles[0].label"
-    ],
+    "fixes": {},
+    "passedFields": [],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
-    "warning": null,
-    "independent": true
+    "keyLabel": "gemini:2",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6261,
-    "outputTokens": 2104
+    "inputTokens": 6228,
+    "outputTokens": 1010
   }
 }

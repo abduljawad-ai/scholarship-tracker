@@ -320,13 +320,13 @@
         "2026-12-01": 333,
         "2026-12-02": 401,
         "2026-12-03": 672,
-        "2026-12-04": 101
+        "2026-12-04": 105
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
         "2026-12-03": 1699392,
-        "2026-12-04": 301262
+        "2026-12-04": 311339
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -377,13 +377,13 @@
             "2026-12-01": 92,
             "2026-12-02": 122,
             "2026-12-03": 228,
-            "2026-12-04": 33
+            "2026-12-04": 35
           },
           "tokensByDay": {
             "2026-12-01": 151993,
             "2026-12-02": 85472,
             "2026-12-03": 569990,
-            "2026-12-04": 104810
+            "2026-12-04": 109511
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -414,13 +414,13 @@
             "2026-12-01": 128,
             "2026-12-02": 160,
             "2026-12-03": 212,
-            "2026-12-04": 32
+            "2026-12-04": 34
           },
           "tokensByDay": {
             "2026-12-01": 215195,
             "2026-12-02": 182600,
             "2026-12-03": 516293,
-            "2026-12-04": 95725
+            "2026-12-04": 101101
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -16991,7 +16991,7 @@
       "status": "failed",
       "verification": null,
       "passedFields": [],
-      "attempts": 12,
+      "attempts": 13,
       "notes": "The National Scholarship Programme of the Slovak Republic is a government-funded program managed by SAIA. I have identified the official website and need to fetch the specific details regarding eligibility and deadlines.",
       "sources": [
         "https://www.stipendia.sk/en/"
@@ -17004,18 +17004,18 @@
       "inputTokens": 166857,
       "outputTokens": 30277,
       "lastError": "no page read",
-      "updatedAt": "2026-12-04T02:19:05.746Z"
+      "updatedAt": "2026-12-04T02:22:45.574Z"
     },
     "poland-nawa-banach-scholarship": {
       "seedId": "poland-nawa-banach-scholarship",
       "programId": "poland-nawa-banach-scholarship",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "details",
         "cycles[0].label"
       ],
-      "attempts": 9,
+      "attempts": 10,
       "notes": "The Stefan Banach Scholarship Programme is an initiative by the Polish National Agency for Academic Exchange (NAWA) offering support for international students to pursue studies in Poland. The provided documentation confirms the existence of the program and its recurring annual calls, though specific eligibility criteria and funding details are not explicitly detailed in the provided excerpts.",
       "sources": [
         "https://nawa.gov.pl/en/students/foreign-students/the-banach-scholarship-programme"
@@ -17033,18 +17033,18 @@
       "inputTokens": 49255,
       "outputTokens": 7116,
       "lastError": null,
-      "updatedAt": "2026-12-04T02:19:05.746Z"
+      "updatedAt": "2026-12-04T02:22:45.574Z"
     },
     "nus-singapore-scholarships": {
       "seedId": "nus-singapore-scholarships",
       "programId": "nus-singapore-scholarships",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
         "cycles[0].label"
       ],
-      "attempts": 12,
+      "attempts": 13,
       "notes": "The Science & Technology Undergraduate Scholarship is listed on the NUS scholarships page under both Singapore citizen and international student sections. No specific eligibility criteria, application dates, funding details, or application process are provided in the excerpt.",
       "sources": [
         "https://nus.edu.sg/oam/scholarships"
@@ -17064,7 +17064,7 @@
       "inputTokens": 53302,
       "outputTokens": 12323,
       "lastError": null,
-      "updatedAt": "2026-12-04T02:19:05.746Z"
+      "updatedAt": "2026-12-04T02:22:45.574Z"
     },
     "unsw-international-scholarships": {
       "seedId": "unsw-international-scholarships",
@@ -17954,7 +17954,7 @@
     "international-cooperation-and-development-fund-taiwanicdf": {
       "seedId": "taiwan-icdf-higher-education-scholarship",
       "programId": "international-cooperation-and-development-fund-taiwanicdf",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fields",
@@ -17962,7 +17962,7 @@
         "details",
         "cycles[0].label"
       ],
-      "attempts": 12,
+      "attempts": 13,
       "notes": "The TaiwanICDF International Higher Education Scholarship Program is an initiative by the International Cooperation and Development Fund in Taiwan, offering support across various academic themes including Agriculture, Public Health, Education, ICT, Environment, and SMEs.",
       "sources": [
         "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2"
@@ -17986,7 +17986,7 @@
       "inputTokens": 113210,
       "outputTokens": 21823,
       "lastError": null,
-      "updatedAt": "2026-12-04T02:19:05.746Z"
+      "updatedAt": "2026-12-04T02:22:45.574Z"
     },
     "ytb-islamic-development-bank-isdb-joint-scholarship-program-": {
       "seedId": "program:ytb-islamic-development-bank-isdb-joint-scholarship-program-",
@@ -18312,11 +18312,9 @@
       "programId": "king-abdullah-university-of-science-and-technology-kaust",
       "status": "published",
       "verification": "partial",
-      "passedFields": [
-        "cycles[0].label"
-      ],
-      "attempts": 7,
-      "notes": "The KAUST Fellowship is a graduate research scholarship offered by King Abdullah University of Science and Technology (KAUST) in Saudi Arabia. The provided page excerpt contains only general information about KAUST divisions and community services, without specific details on eligibility, funding amounts, application dates, or procedures.",
+      "passedFields": [],
+      "attempts": 8,
+      "notes": "The provided page excerpt for the KAUST Fellowship resulted in a 404 error, providing no specific details regarding the fellowship's eligibility, funding, or application process. Consequently, the draft reflects the lack of available information.",
       "sources": [
         "https://www.kaust.edu.sa/en/study/fellowship"
       ],
@@ -18327,14 +18325,14 @@
         "https://admissions.kaust.edu.sa/fees-funding": "a5d63c906a47c2e98f5f25be951d6753442b28c81674f38861a1be8311abd573",
         "https://admissions.kaust.edu.sa/how-to-apply/admission-timelines": "657ff534c06e0ea90ea52b4cc3ef3bf35e6e1cb5ed0241919bd8886f314ebed3"
       },
-      "lastResearchedAt": "2026-12-04T02:19:05.746Z",
-      "turns": 18,
-      "fetches": 8,
+      "lastResearchedAt": "2026-12-04T02:22:45.574Z",
+      "turns": 21,
+      "fetches": 9,
       "searches": 6,
-      "inputTokens": 40339,
-      "outputTokens": 7070,
+      "inputTokens": 46567,
+      "outputTokens": 8080,
       "lastError": null,
-      "updatedAt": "2026-12-04T02:19:05.746Z"
+      "updatedAt": "2026-12-04T02:22:45.574Z"
     },
     "oead-austrian-agency-for-education-and-internationalisation": {
       "seedId": "austrian-development-cooperation-scholarships",
