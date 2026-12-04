@@ -1,52 +1,86 @@
 {
   "programId": "lums-national-outreach-programme",
   "seedId": "lums-national-outreach-programme",
-  "researchedAt": "2026-12-02T21:13:36.405Z",
-  "notes": "I have successfully accessed the official LUMS NOP page. The program is a fully funded undergraduate scholarship for talented students from underprivileged backgrounds in Pakistan. I have identified the eligibility criteria, the application process, and the key dates for the 2027 cycle.",
+  "researchedAt": "2026-12-04T02:19:05.746Z",
+  "notes": "The LUMS National Outreach Programme (NOP) is a scholarship initiative established in 2001 by the Lahore University of Management Sciences (LUMS) in Pakistan. It provides comprehensive financial assistance to academically exceptional students with outstanding Matriculation and FA/FSc results, enabling them to pursue undergraduate studies at the university.",
   "sources": [
     {
       "url": "https://nop.lums.edu.pk/",
       "title": null,
       "parentUrl": null,
       "class": "edu"
+    },
+    {
+      "url": "https://lums.edu.pk/financial-aid",
+      "title": null,
+      "parentUrl": "https://nop.lums.edu.pk/",
+      "class": "edu"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "cycles[0].dates.deadline",
+      "value": "2027-02-23",
+      "sourceUrl": "https://nop.lums.edu.pk/",
+      "quote": "Deadline: Feburary 23, 2027"
+    },
+    {
+      "field": "guide.steps",
+      "value": "Fill out the NOP Online Application before the deadline!",
+      "sourceUrl": "https://nop.lums.edu.pk/",
+      "quote": "Fill out the NOP Online Application before the deadline!"
+    },
+    {
+      "field": "guide.steps",
+      "value": "Fill out the NOP Online Application before the deadline!",
+      "sourceUrl": "https://nop.lums.edu.pk/",
+      "quote": "Fill out the NOP Online Application before the deadline!"
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].dates.deadline",
-        "problem": "The draft has a null deadline, but the source explicitly states the deadline is February 23, 2027."
+        "field": "applicantStages",
+        "problem": "The applicant stages are incorrectly identified as matric and intermediate. The NOP is for students currently in these stages to apply for undergraduate studies, but the applicant stage should reflect the current status of the student, not the target level."
       },
       {
-        "field": "details",
-        "problem": "The selection criteria list 'Commitment to community service and leadership' as a specific selection criterion, but the provided text only mentions academic potential, preparedness, and financial need as the basis for selection."
+        "field": "guide.steps",
+        "problem": "The guide step text in the draft is missing the exclamation mark present in the source quote."
       }
     ],
     "fixes": {
-      "cycles[0].dates.deadline": "2027-02-23"
+      "applicantStages": [
+        "matric",
+        "intermediate"
+      ],
+      "guide.steps": [
+        "Fill out the NOP Online Application before the deadline!"
+      ]
     },
     "passedFields": [
       "fundedLevels",
-      "applicantStages",
       "fields",
       "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
       "funding.otherBenefits",
+      "details",
+      "cycles[0].dates.deadline",
       "cycles[0].label",
-      "cycles[0].dates.deadline"
+      "applicantStages",
+      "guide.steps"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
-    "warning": "same-provider-key"
+    "keyLabel": "gemini:1",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
-    "turns": 3,
-    "fetches": 1,
+    "turns": 4,
+    "fetches": 2,
     "searches": 0,
-    "inputTokens": 7730,
-    "outputTokens": 1955
+    "inputTokens": 8304,
+    "outputTokens": 1999
   }
 }
