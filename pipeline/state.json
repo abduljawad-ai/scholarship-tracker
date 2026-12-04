@@ -122,13 +122,13 @@
         "2026-12-01": 74,
         "2026-12-02": 344,
         "2026-12-03": 66,
-        "2026-12-04": 7
+        "2026-12-04": 8
       },
       "tokensByDay": {
         "2026-12-01": 113911,
         "2026-12-02": 816989,
         "2026-12-03": 144750,
-        "2026-12-04": 3858
+        "2026-12-04": 4321
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -297,12 +297,14 @@
           "callsByDay": {
             "2026-12-01": 27,
             "2026-12-02": 39,
-            "2026-12-03": 4
+            "2026-12-03": 4,
+            "2026-12-04": 1
           },
           "tokensByDay": {
             "2026-12-01": 52119,
             "2026-12-02": 100883,
-            "2026-12-03": 7839
+            "2026-12-03": 7839,
+            "2026-12-04": 463
           },
           "cooldownUntil": "2026-12-01T18:02:37.848Z",
           "lastError": "lease failed",
@@ -318,13 +320,13 @@
         "2026-12-01": 333,
         "2026-12-02": 401,
         "2026-12-03": 672,
-        "2026-12-04": 13
+        "2026-12-04": 15
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
         "2026-12-03": 1699392,
-        "2026-12-04": 43244
+        "2026-12-04": 50165
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -393,13 +395,13 @@
             "2026-12-01": 113,
             "2026-12-02": 119,
             "2026-12-03": 232,
-            "2026-12-04": 4
+            "2026-12-04": 5
           },
           "tokensByDay": {
             "2026-12-01": 183827,
             "2026-12-02": 71697,
             "2026-12-03": 613109,
-            "2026-12-04": 13387
+            "2026-12-04": 16299
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -412,13 +414,13 @@
             "2026-12-01": 128,
             "2026-12-02": 160,
             "2026-12-03": 212,
-            "2026-12-04": 4
+            "2026-12-04": 5
           },
           "tokensByDay": {
             "2026-12-01": 215195,
             "2026-12-02": 182600,
             "2026-12-03": 516293,
-            "2026-12-04": 13962
+            "2026-12-04": 17971
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -16561,7 +16563,7 @@
     "saarc-higher-education-commission-hec-pakistan": {
       "seedId": "hec-saarc-chair-fellowship-scholarship",
       "programId": "saarc-higher-education-commission-hec-pakistan",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -16586,12 +16588,12 @@
         "https://www.hec.gov.pk/english/HECAnnouncements/Pages/SAARC-Scholarship.aspx": "0ca6f529b9a9b76912d53b83987de310c2d71b33cbd7c706d5c8dbe23fc81780",
         "https://www.hec.gov.pk/english/HECAnnouncements/Pages/Announcements.aspx": "8e5f07cb24a5c68f19afd4c8732eab5ec04bb24b7d7794f9903b99858ba68a66"
       },
-      "lastResearchedAt": "2026-12-03T10:39:09.018Z",
-      "turns": 23,
-      "fetches": 12,
+      "lastResearchedAt": "2026-12-04T02:19:05.746Z",
+      "turns": 27,
+      "fetches": 14,
       "searches": 0,
-      "inputTokens": 44694,
-      "outputTokens": 17197,
+      "inputTokens": 53277,
+      "outputTokens": 19950,
       "lastError": null,
       "updatedAt": "2026-12-04T02:19:05.746Z"
     },
@@ -16656,7 +16658,7 @@
     "pakistan-bait-ul-mal-pbm-government-of-pakistan": {
       "seedId": "pbm-individual-financial-assistance-education",
       "programId": "pakistan-bait-ul-mal-pbm-government-of-pakistan",
-      "status": "researching",
+      "status": "failed",
       "verification": "partial",
       "passedFields": [
         "eligibility.nationalities",
@@ -16676,12 +16678,12 @@
         "https://pbm.gov.pk/projects.html": "6f5b31f8e776d100be735d02a8dd50a2f30a58dbda2434afdd5ff027f1fc736e"
       },
       "lastResearchedAt": "2026-12-02T21:13:36.405Z",
-      "turns": 53,
+      "turns": 54,
       "fetches": 3,
       "searches": 3,
-      "inputTokens": 91522,
-      "outputTokens": 16752,
-      "lastError": null,
+      "inputTokens": 91825,
+      "outputTokens": 16977,
+      "lastError": "no page read",
       "updatedAt": "2026-12-04T02:19:05.746Z"
     },
     "professional-education-foundation-pef-pakistan": {
@@ -17144,7 +17146,7 @@
     "fauji-foundation-pakistan": {
       "seedId": "fauji-foundation-educational-stipends",
       "programId": "fauji-foundation-pakistan",
-      "status": "failed",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -17158,7 +17160,7 @@
         "cycles[0].apply.url",
         "cycles[0].dates.deadline"
       ],
-      "attempts": 11,
+      "attempts": 12,
       "notes": "The Fauji Foundation Educational Stipend Scheme is for children of ex-servicemen. It covers education from school to PhD. Applications are now exclusively online via the official portal. The scheme is open for the 2026-27 session with specific application windows for different groups.",
       "sources": [
         "https://www.fauji.org.pk/stipend.php"
@@ -17172,8 +17174,8 @@
       "searches": 0,
       "inputTokens": 105620,
       "outputTokens": 36362,
-      "lastError": "no page read",
-      "updatedAt": "2026-12-03T10:39:09.018Z"
+      "lastError": null,
+      "updatedAt": "2026-12-04T02:19:05.746Z"
     },
     "aga-khan-university-aku-karachi": {
       "seedId": "aku-financial-assistance-programme",
@@ -18113,7 +18115,7 @@
     "dalda-foundation-trust": {
       "seedId": "dalda-foundation-scholarships",
       "programId": "dalda-foundation-trust",
-      "status": "failed",
+      "status": "researching",
       "verification": "failed",
       "passedFields": [
         "eligibility.nationalities",
@@ -18124,7 +18126,7 @@
         "cycles[0].apply.url",
         "cycles[0].label"
       ],
-      "attempts": 11,
+      "attempts": 12,
       "notes": "The provided page content for the Dalda Foundation Trust does not contain specific information regarding their scholarship program, eligibility criteria, funding details, or application cycles, as the text focuses on HR professional development and educational institutions.",
       "sources": [
         "https://daldafoundation.pk/"
@@ -18139,8 +18141,8 @@
       "searches": 2,
       "inputTokens": 198431,
       "outputTokens": 45664,
-      "lastError": "no passed fields",
-      "updatedAt": "2026-12-03T10:39:09.018Z"
+      "lastError": null,
+      "updatedAt": "2026-12-04T02:19:05.746Z"
     },
     "ministry-for-europe-and-foreign-affairs-campus-france": {
       "seedId": "france-excellence-eiffel-scholarship",

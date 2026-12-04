@@ -1,7 +1,7 @@
 {
   "programId": "saarc-higher-education-commission-hec-pakistan",
   "seedId": "hec-saarc-chair-fellowship-scholarship",
-  "researchedAt": "2026-12-03T10:39:09.018Z",
+  "researchedAt": "2026-12-04T02:19:05.746Z",
   "notes": "The Bangladesh University of Professionals (BUP) offers scholarships for students from SAARC countries, including Pakistan, for the 2026-27 academic session. The program provides an 80% tuition fee waiver for up to four Pakistani students, with specific eligibility and admission requirements determined by the university.",
   "sources": [
     {
@@ -48,11 +48,11 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' as an applicant stage for a scholarship that funds bachelor degrees, which is incorrect unless the student is already enrolled. The page does not specify the applicant's current stage, so this should be null or restricted to the entry-level requirement."
+        "problem": "The draft lists 'bachelor' as an applicant stage for a scholarship that funds bachelor degrees, which is incorrect unless the student is already enrolled. The page does not specify the applicant's current stage, so it should be set to null or the appropriate entry level."
       },
       {
         "field": "cycles[0].apply.fee",
-        "problem": "The draft lists the fee as 'US$180 per semester', but the page states this is the reduced tuition fee, not an application fee."
+        "problem": "The draft states the fee is US$180 per semester, but the page indicates this is the reduced tuition fee after the waiver, not an application fee."
       }
     ],
     "fixes": {
@@ -73,7 +73,7 @@
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:1",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -81,7 +81,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 8582,
-    "outputTokens": 2806
+    "inputTokens": 8583,
+    "outputTokens": 2753
   }
 }
