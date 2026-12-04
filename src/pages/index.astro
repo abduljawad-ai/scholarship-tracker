@@ -6,13 +6,8 @@ import Icon from '../components/Icon.astro'
 import ListingCard from '../components/ListingCard.astro'
 import Pagination from '../components/Pagination.astro'
 import { APP_NAME } from '../lib/constants'
-import { loadPrograms, loadLeadsFrom, visibleLeads } from '../lib/data'
-import {
-  feedGroup,
-  sortIndex,
-  toIndexEntry,
-  toIndexEntryFromLead,
-} from '../lib/filters'
+import { loadPrograms } from '../lib/data'
+import { feedGroup, sortIndex, toIndexEntry } from '../lib/filters'
 import { formatDate } from '../lib/format'
 import '../styles/landing.css'
 
@@ -21,10 +16,8 @@ import '../styles/landing.css'
 // and closed. A checked program never sits in the unverified group, and a
 // reported listing never sits in Open or Upcoming.
 const programs = loadPrograms()
-const leads = visibleLeads(loadLeadsFrom('src/data/leads'))
 
 const programEntries = programs.map(toIndexEntry)
-const leadEntries = leads.map(toIndexEntryFromLead)
 
 const openEntries = programEntries.filter((entry) => feedGroup(entry) === 'open')
 const upcomingEntries = programEntries
@@ -35,10 +28,9 @@ const upcomingEntries = programEntries
     if (b.opens === null) return -1
     return a.opens.localeCompare(b.opens)
   })
-const unverifiedEntries = [
-  ...programEntries.filter((entry) => feedGroup(entry) === 'unverified'),
-  ...leadEntries,
-]
+const unverifiedEntries = programEntries.filter(
+  (entry) => feedGroup(entry) === 'unverified',
+)
 const closedEntries = programEntries.filter((entry) => feedGroup(entry) === 'closed')
 
 // The hero states the checked-program count, not the lead count: a lead is a

@@ -257,7 +257,10 @@ test('Reset all clears the draft without touching the feed', async ({ page }) =>
   await openPanel(page)
   await page.locator('[data-filter-reset]').click()
   // Reset stages the empty draft: the summary shows the full count.
-  await expect(page.locator('[data-filter-summary]')).toContainText('107 scholarships')
+  const full = await page.evaluate(
+    () => JSON.parse(document.getElementById('program-index')!.textContent!).length as number,
+  )
+  await expect(page.locator('[data-filter-summary]')).toContainText(`${full} scholarships`)
   await page.locator('[data-filter-apply]').click()
   expect(await total(page)).toBeGreaterThan(before)
 })
@@ -366,4 +369,14 @@ test('icons come from one sprite, not repeated inline paths', async ({ page }) =
   // Cards reference the sprite instead of carrying their own path data.
   expect(await page.locator('article[data-testid="listing-card"] svg use').count()).toBeGreaterThan(100)
   expect(await page.locator('article[data-testid="listing-card"] svg > path').count()).toBe(0)
+})
+
+test('the home feed carries no unconfirmed leads', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.locator('article[data-kind="lead"]')).toHaveCount(0)
+  // The unverified programs that do exist are still shown honestly.
+  await page.goto('/?trust=unverified')
+  await expect(
+    page.locator('article[data-kind="program"][data-group="unverified"]').first(),
+  ).toBeVisible()
 })
