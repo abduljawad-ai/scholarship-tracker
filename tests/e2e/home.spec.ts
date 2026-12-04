@@ -349,3 +349,12 @@ test('the feed is server-rendered and never hidden behind a skeleton', async ({ 
     page.locator('#listing-grid article[data-testid="listing-card"]').first(),
   ).toBeVisible()
 })
+
+test('offscreen cards skip layout work', async ({ page }) => {
+  await page.goto('/')
+  // The client renders the first page (24 cards) on init; pick one that stays.
+  const card = page.locator('#listing-grid article[data-testid="listing-card"]').nth(10)
+  await expect
+    .poll(() => card.evaluate((node) => getComputedStyle(node).contentVisibility))
+    .toBe('auto')
+})
