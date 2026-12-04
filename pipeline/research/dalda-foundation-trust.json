@@ -1,8 +1,8 @@
 {
   "programId": "dalda-foundation-trust",
   "seedId": "dalda-foundation-scholarships",
-  "researchedAt": "2026-12-02T21:13:36.405Z",
-  "notes": "The Dalda Foundation Trust provides scholarships for students in Pakistan. The application process is annual, running from July 15th to October 30th. The website mentions a screening process and that they support students faced with economic challenges.",
+  "researchedAt": "2026-12-04T02:26:16.395Z",
+  "notes": "The official website for the Dalda Foundation Trust provides information regarding HR professional development, organizational culture, and educational institutions, but contains no information regarding a scholarship program.",
   "sources": [
     {
       "url": "https://daldafoundation.pk/",
@@ -11,55 +11,36 @@
       "class": "official-provider"
     }
   ],
-  "support": [
-    {
-      "field": "cycles[0].dates.opens",
-      "value": "2024-07-15",
-      "sourceUrl": "https://daldafoundation.pk/",
-      "quote": "It is an annual process beginning from 15th July to 30th October."
-    },
-    {
-      "field": "cycles[0].dates.deadline",
-      "value": "2024-10-30",
-      "sourceUrl": "https://daldafoundation.pk/",
-      "quote": "It is an annual process beginning from 15th July to 30th October."
-    },
-    {
-      "field": "cycles[0].apply.url",
-      "value": "https://daldafoundation.pk/",
-      "sourceUrl": "https://daldafoundation.pk/",
-      "quote": "The Dalda Foundation Trust (DFT) is an independent, non-profit organization who support and initiate projects related to health and education."
-    }
-  ],
+  "support": [],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "sources[0].lastVerified",
-        "problem": "The date 2026-12-03 is in the future and cannot be a verification date."
+        "field": "fields",
+        "problem": "The provided source does not mention a scholarship program or specific fields of study for a scholarship; it is a general informational page about career paths."
+      },
+      {
+        "field": "details",
+        "problem": "The details block claims the page contains no information regarding a scholarship, which is correct, but the draft itself is structured as a scholarship entry, which is contradictory."
       }
     ],
     "fixes": {
-      "sources[0].lastVerified": null
+      "fields": []
     },
     "passedFields": [
       "eligibility.nationalities",
-      "eligibility.other",
-      "details",
-      "cycles[0].dates.opens",
-      "cycles[0].dates.deadline",
-      "cycles[0].apply.url",
       "cycles[0].label"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:2",
-    "warning": "same-provider-key"
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 9545,
-    "outputTokens": 1801
+    "inputTokens": 5881,
+    "outputTokens": 1032
   }
 }
