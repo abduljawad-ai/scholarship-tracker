@@ -1,8 +1,8 @@
 {
   "programId": "gates-cambridge-scholarship",
   "seedId": "program:gates-cambridge-scholarship",
-  "researchedAt": "2026-12-04T02:19:05.746Z",
-  "notes": "The Gates Cambridge Scholarship is a prestigious program offering approximately 70 full-cost scholarships annually to outstanding international students for postgraduate study at the University of Cambridge, with a focus on leadership and social commitment.",
+  "researchedAt": "2026-12-04T02:22:45.574Z",
+  "notes": "The Gates Cambridge Scholarship, offered by the Gates Cambridge Trust in the United Kingdom, provides around 70 fully‑funded postgraduate scholarships each year to outstanding international applicants for any subject at Cambridge, with most awards for PhD study. Selection is based on intellectual ability, course choice rationale, commitment to improving lives, and leadership potential.",
   "sources": [
     {
       "url": "https://www.gatescambridge.org/programme/the-scholarship/",
@@ -11,70 +11,32 @@
       "class": "official-provider"
     }
   ],
-  "support": [
-    {
-      "field": "eligibility.nationalities",
-      "value": [
-        "PK"
-      ],
-      "sourceUrl": "https://www.gatescambridge.org/programme/the-scholarship/",
-      "quote": "Each year Gates Cambridge offers around 70 full-cost scholarships to outstanding applicants from countries outside the UK to pursue a postgraduate degree in any subject available at the University of Cambridge."
-    },
-    {
-      "field": "eligibility.other",
-      "value": [
-        "outstanding intellectual ability",
-        "reasons for choice of course",
-        "a commitment to improving the lives of others",
-        "leadership potential"
-      ],
-      "sourceUrl": "https://www.gatescambridge.org/programme/the-scholarship/",
-      "quote": "The selection criteria are: outstanding intellectual ability reasons for choice of course a commitment to improving the lives of others leadership potential"
-    },
-    {
-      "field": "eligibility.nationalities",
-      "value": [
-        "PK"
-      ],
-      "sourceUrl": "https://www.gatescambridge.org/programme/the-scholarship/",
-      "quote": "Each year Gates Cambridge offers around 70 full-cost scholarships to outstanding applicants from countries outside the UK"
-    }
-  ],
+  "support": [],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "eligibility.nationalities",
-        "problem": "The source does not explicitly state that Pakistani students are eligible; it only states 'countries outside the UK'."
-      },
-      {
         "field": "applicantStages",
-        "problem": "The draft lists 'master' as an applicant stage for a PhD scholarship, but the source does not specify the required current degree level for applicants."
+        "problem": "The applicantStages field incorrectly lists 'master' as an applicant stage for a scholarship that funds master's degrees; applicants for a master's degree must hold a bachelor's degree."
       }
     ],
-    "fixes": {
-      "eligibility.nationalities": null
-    },
+    "fixes": {},
     "passedFields": [
       "fundedLevels",
-      "fields",
-      "eligibility.other",
       "funding.type",
-      "funding.otherBenefits",
       "details",
-      "cycles[0].label",
-      "eligibility.nationalities"
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
-    "warning": "same-provider-key",
-    "independent": false
+    "keyLabel": "gemini:1",
+    "warning": null,
+    "independent": true
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6023,
-    "outputTokens": 1904
+    "inputTokens": 5820,
+    "outputTokens": 2802
   }
 }
