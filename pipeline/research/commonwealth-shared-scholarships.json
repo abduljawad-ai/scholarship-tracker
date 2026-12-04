@@ -1,7 +1,7 @@
 {
   "programId": "commonwealth-shared-scholarships",
   "seedId": "commonwealth-shared-scholarships-uk",
-  "researchedAt": "2026-12-03T10:39:09.018Z",
+  "researchedAt": "2026-12-04T02:19:05.746Z",
   "notes": "The Commonwealth Shared Scholarships are managed directly by the Commonwealth Scholarship Commission in the UK. Applicants must use the official CSC website for applications and are advised to prepare answers outside the system before submitting. The application process involves a two-factor authentication system and requires specific reference numbers provided during registration.",
   "sources": [
     {
@@ -35,6 +35,12 @@
       "value": "https://cscuk.fcdo.gov.uk/",
       "sourceUrl": "https://cscuk.fcdo.gov.uk/scholarships-filter-search/",
       "quote": "Applications for Commonwealth Scholarships are only managed directly by the CSC which can be accessed via the application pages on the CSC website: https://cscuk.fcdo.gov.uk/"
+    },
+    {
+      "field": "cycles[0].dates.deadline",
+      "value": "2027-01-15",
+      "sourceUrl": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/",
+      "quote": "he CSC in March 2027."
     }
   ],
   "verifier": {
@@ -42,13 +48,15 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' as the applicant stage, but the source states these scholarships are for Master's courses only and candidates must apply to study an approved Master's course. If the applicant is already a bachelor holder, the stage is correct, but the draft implies they are currently at the bachelor level. However, the source does not explicitly state the applicant must be a bachelor student, only that they must apply for a Master's course."
+        "problem": "The draft lists 'bachelor' as the applicant stage, but the source states candidates must apply to study a Master's course and must already hold a degree to be eligible for admission to a Master's program, making the applicant stage 'bachelor' correct, but the draft lacks the requirement that they must hold a bachelor's degree to apply."
+      },
+      {
+        "field": "cycles[0].dates.deadline",
+        "problem": "The deadline is missing from the draft but is a required field for the cycle."
       }
     ],
     "fixes": {
-      "applicantStages": [
-        "bachelor"
-      ]
+      "cycles[0].dates.deadline": null
     },
     "passedFields": [
       "fundedLevels",
@@ -58,18 +66,18 @@
       "details",
       "cycles[0].apply.url",
       "cycles[0].label",
-      "applicantStages"
+      "cycles[0].dates.deadline"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key",
     "independent": false
   },
   "usage": {
-    "turns": 3,
+    "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 5542,
-    "outputTokens": 1431
+    "inputTokens": 8183,
+    "outputTokens": 2453
   }
 }
