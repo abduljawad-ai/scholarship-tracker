@@ -1,8 +1,8 @@
 {
   "programId": "islamic-development-bank-isdb",
   "seedId": "isdb-scholarship-programmes",
-  "researchedAt": "2026-12-03T10:39:09.018Z",
-  "notes": "The Islamic Development Bank (IsDB) offers various scholarship programs including undergraduate, master's, and PhD/post-doctoral research opportunities, specifically targeting Muslim communities in non-Member Countries and students from Member Countries to foster human capital development.",
+  "researchedAt": "2026-12-04T02:19:05.746Z",
+  "notes": "The IsDB Scholarship Programs 2027-2028 aim to develop human capital through undergraduate, master and PhD scholarships, targeting Muslim communities and member countries, with a history dating back to 1983.",
   "sources": [
     {
       "url": "https://www.isdb.org/scholarships",
@@ -13,53 +13,45 @@
   ],
   "support": [
     {
-      "field": "cycles[0].apply.url",
-      "value": "https://www.isdb.org/scholarships",
+      "field": "fundedLevels",
+      "value": [
+        "bachelor",
+        "master",
+        "phd"
+      ],
       "sourceUrl": "https://www.isdb.org/scholarships",
-      "quote": "Scholarship Programs 2027 - 2028"
+      "quote": "In response to the need to strengthen the human resources of Muslim communities in non-Member Countries (non-MCs), IsDB launched its Undergraduate Scholarship Program in 1983 under the title Scholarship Program for Muslim Communities (SPMC). Building on a decade of experience with the SPMC, IsDB established the Merit Scholarship Program (MSP) in 1992 to support Ph.D. studies and post-doctoral research in applied sciences and high technology, with the aim of strengthening the scientific, technological, and research capacities of institutions in Member Countries (MCs). Subsequently, in 1998, IsDB launched the Master of Science Scholarship Program (M.Sc.) as a feeder program for the MSP, recognizing that 20 of the Least Developed Member Countries (LDMCs) had been unable to benefit from the latter. In 2019, IsDB launched the ICF Undergraduate Scholarship Program for LDMCs."
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "applicantStages",
-        "problem": "The draft lists bachelor and master as applicant stages, but the page describes programs for undergraduate (post-intermediate) and master/PhD (post-bachelor) levels. The applicant stages should reflect the level required to apply, not the level being funded."
+        "field": "fundedLevels",
+        "problem": "The page mentions specific programs (SPMC, MSP, M.Sc., ICF) but does not explicitly list 'bachelor', 'master', and 'phd' as a single unified set of funded levels for all applicants; the programs are segmented by target group (Member Countries vs Non-Member Countries)."
       },
       {
-        "field": "funding.type",
-        "problem": "The draft lists funding type as unknown, but the page describes these as scholarship programs."
-      },
-      {
-        "field": "funding.tuitionCovered",
-        "problem": "The draft lists tuitionCovered as false, but the page does not explicitly state that tuition is not covered; it is an unsupported assumption."
+        "field": "details",
+        "problem": "The details section is empty despite the draft including a heading for 'Introduction'."
       }
     ],
     "fixes": {
-      "funding.type": null,
-      "funding.tuitionCovered": null
+      "fundedLevels": []
     },
     "passedFields": [
-      "fundedLevels",
-      "fields",
-      "eligibility.nationalities",
-      "eligibility.other",
-      "details",
-      "cycles[0].apply.url",
       "cycles[0].label",
-      "funding.type",
-      "funding.tuitionCovered"
+      "fundedLevels"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
-    "warning": "same-provider-key",
-    "independent": false
+    "keyLabel": "gemini:8",
+    "warning": null,
+    "independent": true
   },
   "usage": {
-    "turns": 2,
+    "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 4417,
-    "outputTokens": 930
+    "inputTokens": 6516,
+    "outputTokens": 3063
   }
 }

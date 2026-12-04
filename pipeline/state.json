@@ -320,13 +320,13 @@
         "2026-12-01": 333,
         "2026-12-02": 401,
         "2026-12-03": 672,
-        "2026-12-04": 45
+        "2026-12-04": 46
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
         "2026-12-03": 1699392,
-        "2026-12-04": 136893
+        "2026-12-04": 140234
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -395,13 +395,13 @@
             "2026-12-01": 113,
             "2026-12-02": 119,
             "2026-12-03": 232,
-            "2026-12-04": 14
+            "2026-12-04": 15
           },
           "tokensByDay": {
             "2026-12-01": 183827,
             "2026-12-02": 71697,
             "2026-12-03": 613109,
-            "2026-12-04": 39606
+            "2026-12-04": 42947
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -17766,7 +17766,7 @@
     "mastercard-foundation": {
       "seedId": "mastercard-foundation-scholars-program",
       "programId": "mastercard-foundation",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "eligibility.other",
@@ -17775,7 +17775,7 @@
         "details",
         "cycles[0].label"
       ],
-      "attempts": 11,
+      "attempts": 12,
       "notes": "The Mastercard Foundation Scholars Program provides comprehensive financial, academic, and psychosocial support to students from underrepresented backgrounds through a network of partner universities and NGOs globally, with specific application processes managed by each individual partner institution.",
       "sources": [
         "https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/"
@@ -17790,7 +17790,7 @@
       "inputTokens": 57862,
       "outputTokens": 9991,
       "lastError": null,
-      "updatedAt": "2026-12-03T10:39:09.018Z"
+      "updatedAt": "2026-12-04T02:19:05.746Z"
     },
     "university-of-sydney": {
       "seedId": "usyd-international-scholarships",
@@ -18033,21 +18033,14 @@
     "islamic-development-bank-isdb": {
       "seedId": "isdb-scholarship-programmes",
       "programId": "islamic-development-bank-isdb",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
-        "fundedLevels",
-        "fields",
-        "eligibility.nationalities",
-        "eligibility.other",
-        "details",
-        "cycles[0].apply.url",
         "cycles[0].label",
-        "funding.type",
-        "funding.tuitionCovered"
+        "fundedLevels"
       ],
       "attempts": 12,
-      "notes": "The Islamic Development Bank (IsDB) offers various scholarship programs including undergraduate, master's, and PhD/post-doctoral research opportunities, specifically targeting Muslim communities in non-Member Countries and students from Member Countries to foster human capital development.",
+      "notes": "The IsDB Scholarship Programs 2027-2028 aim to develop human capital through undergraduate, master and PhD scholarships, targeting Muslim communities and member countries, with a history dating back to 1983.",
       "sources": [
         "https://www.isdb.org/scholarships"
       ],
@@ -18060,12 +18053,12 @@
         "https://www.isdb.org/islamic-republic-of-pakistan": "025a4a88b31d3f30d9693ebc2995dd45b3cb57cf2828e9ffd322abc5432de280",
         "https://www.isdb.org/scholarships/call-for-applicants": "5e75b2f2c3523ea7d7e1bbc66d9531fa7a5d0ea2650a1f886bdd3e5b9a90cf1c"
       },
-      "lastResearchedAt": "2026-12-03T10:39:09.018Z",
-      "turns": 52,
-      "fetches": 18,
+      "lastResearchedAt": "2026-12-04T02:19:05.746Z",
+      "turns": 55,
+      "fetches": 19,
       "searches": 21,
-      "inputTokens": 119800,
-      "outputTokens": 21787,
+      "inputTokens": 126316,
+      "outputTokens": 24850,
       "lastError": null,
       "updatedAt": "2026-12-04T02:19:05.746Z"
     },
