@@ -1,7 +1,7 @@
 {
   "programId": "gates-cambridge-trust-bill-melinda-gates-foundation",
   "seedId": "gates-cambridge-scholarship",
-  "researchedAt": "2026-12-03T10:39:09.018Z",
+  "researchedAt": "2026-12-04T02:19:05.746Z",
   "notes": "The Gates Cambridge Scholarship is a prestigious international program at the University of Cambridge, established by the Gates Foundation, supporting outstanding postgraduate students who demonstrate social leadership and a commitment to improving the lives of others.",
   "sources": [
     {
@@ -47,16 +47,16 @@
     "ok": false,
     "problems": [
       {
-        "field": "applicantStages",
-        "problem": "The draft incorrectly lists 'master' as an applicant stage for a scholarship that funds PhDs; applicants for PhDs must hold a bachelor's or master's degree, but 'master' is a funded level, not the applicant's current stage for all applicants."
+        "field": "eligibility.nationalities",
+        "problem": "The provided source does not explicitly state that Pakistani students are eligible; it only states it is an international scholarship."
       },
       {
-        "field": "eligibility.nationalities",
-        "problem": "The provided source does not explicitly confirm that Pakistani students are eligible; it only states it is an 'international' scholarship."
+        "field": "applicantStages",
+        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the source does not confirm these specific entry requirements for applicants."
       }
     ],
     "fixes": {
-      "eligibility.nationalities": []
+      "eligibility.nationalities": null
     },
     "passedFields": [
       "fundedLevels",
@@ -69,15 +69,15 @@
       "eligibility.nationalities"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:1",
     "warning": "same-provider-key",
     "independent": false
   },
   "usage": {
-    "turns": 4,
+    "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 8346,
-    "outputTokens": 3447
+    "inputTokens": 6319,
+    "outputTokens": 1767
   }
 }
