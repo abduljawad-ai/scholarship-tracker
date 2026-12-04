@@ -358,3 +358,12 @@ test('offscreen cards skip layout work', async ({ page }) => {
     .poll(() => card.evaluate((node) => getComputedStyle(node).contentVisibility))
     .toBe('auto')
 })
+
+test('icons come from one sprite, not repeated inline paths', async ({ page }) => {
+  await page.goto('/')
+  // The sprite defines every icon exactly once.
+  expect(await page.locator('svg.icon-sprite symbol').count()).toBe(27)
+  // Cards reference the sprite instead of carrying their own path data.
+  expect(await page.locator('article[data-testid="listing-card"] svg use').count()).toBeGreaterThan(100)
+  expect(await page.locator('article[data-testid="listing-card"] svg > path').count()).toBe(0)
+})

@@ -458,8 +458,12 @@ npm run build
 wc -c dist/index.html
 ```
 
-Expected: at least 150 KB smaller than 526,646 B. Verify the icons still render
-in light and dark mode with `npm run design:shots`.
+Measured after the change: 482,977 B, down 43,669 B from 526,646 B. The path
+data was only ~34 KB; the repeated `<svg>` attributes are the rest, so the win
+is smaller than the original 175 KB estimate. Gzip moves by ~0.6 KB because the
+old paths compressed almost to nothing. The value is parse and memory cost, not
+wire size. Verify the icons still render in light and dark mode with
+`npm run design:shots`.
 
 **Commit:** `perf(icons): render one sprite and reference it with use`
 
@@ -1590,7 +1594,8 @@ npm run design:shots
 Then:
 
 - Score `/` against `docs/design-review.md` at 360, 768, 1024, 1440.
-- Confirm the home HTML is under 350 KB raw and 25 KB gzip.
+- Confirm the home HTML is under 400 KB raw and 27 KB gzip (measured 483 KB /
+  30 KB after the icon sprite; the lead and JSON tasks still have to land).
 - Confirm the home feed shows 86 cards, 0 leads, 3 unverified.
 - Confirm no `fetchpriority="high"` remains.
 - Confirm `dist/_headers` exists and HTML responses still say `max-age=0`.

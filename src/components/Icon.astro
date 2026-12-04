@@ -1,5 +1,5 @@
 ---
-import { ICON_PATHS, type IconName } from '../lib/icons'
+import type { IconName } from '../lib/icons'
 
 interface Props {
   name: IconName
@@ -10,7 +10,6 @@ interface Props {
 }
 
 const { name, size = 20, label, class: className } = Astro.props
-const path = ICON_PATHS[name]
 const filled = name === 'bookmark-filled'
 ---
 
@@ -29,5 +28,5 @@ const filled = name === 'bookmark-filled'
   aria-hidden={label ? undefined : 'true'}
   focusable="false"
 >
-  <path d={path}></path>
+  <use href={`#icon-${name}`}></use>
 </svg>

@@ -3981,3 +3981,13 @@ legend.field-label {
 .feed-card--lead .feed-card__title a {
   color: var(--color-text);
 }
+
+/* One hidden sprite holds every icon path. Absolute positioning, not
+   display:none: some older browsers refuse to render <use> from a
+   display:none source. */
+.icon-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}

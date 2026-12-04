@@ -3,6 +3,7 @@ import '../styles/global.css'
 import Footer from '../components/Footer.astro'
 import FreshnessBanner from '../components/FreshnessBanner.astro'
 import Header from '../components/Header.astro'
+import IconSprite from '../components/IconSprite.astro'
 import { APP_NAME } from '../lib/constants'
 
 interface Props {
@@ -91,6 +92,7 @@ const canonicalURL = site && !isLocalhost && !noindex
     </script>
   </head>
   <body class={bodyClass}>
+    <IconSprite />
     <slot name="backdrop" />
     <a class="skip-link" href="#main">Skip to main content</a>
     <Header variant={headerVariant} />
