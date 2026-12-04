@@ -320,13 +320,13 @@
         "2026-12-01": 333,
         "2026-12-02": 401,
         "2026-12-03": 672,
-        "2026-12-04": 34
+        "2026-12-04": 36
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
         "2026-12-03": 1699392,
-        "2026-12-04": 106345
+        "2026-12-04": 113128
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -377,13 +377,13 @@
             "2026-12-01": 92,
             "2026-12-02": 122,
             "2026-12-03": 228,
-            "2026-12-04": 12
+            "2026-12-04": 13
           },
           "tokensByDay": {
             "2026-12-01": 151993,
             "2026-12-02": 85472,
             "2026-12-03": 569990,
-            "2026-12-04": 39048
+            "2026-12-04": 41934
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -414,13 +414,13 @@
             "2026-12-01": 128,
             "2026-12-02": 160,
             "2026-12-03": 212,
-            "2026-12-04": 11
+            "2026-12-04": 12
           },
           "tokensByDay": {
             "2026-12-01": 215195,
             "2026-12-02": 182600,
             "2026-12-03": 516293,
-            "2026-12-04": 36247
+            "2026-12-04": 40144
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -18140,35 +18140,36 @@
     "ministry-for-europe-and-foreign-affairs-campus-france": {
       "seedId": "france-excellence-eiffel-scholarship",
       "programId": "ministry-for-europe-and-foreign-affairs-campus-france",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
-        "fields",
         "eligibility.ageMax",
         "eligibility.nationalities",
-        "funding.type",
-        "funding.otherBenefits",
+        "eligibility.other",
         "details",
+        "cycles[0].dates.opens",
         "cycles[0].dates.deadline",
         "cycles[0].dates.resultsDate",
         "cycles[0].label",
         "applicantStages"
       ],
       "attempts": 10,
-      "notes": "The France Excellence Eiffel Scholarship Program is a government-funded initiative for international students (including Pakistanis) to pursue Master's or PhD studies in France. Applications are submitted exclusively by French higher education institutions. The 2027 campaign timeline is provided on the official page.",
+      "notes": "The France Excellence Eiffel Scholarship Program is a prestigious initiative managed by Campus France on behalf of the French Ministry for Europe and Foreign Affairs, supporting international students at the master's and PhD levels. The program requires applications to be submitted exclusively through French higher education institutions, with specific age limits and a structured annual timeline for application and selection.",
       "sources": [
-        "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program"
+        "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
+        "https://www.campusfrance.org/en"
       ],
       "sourceHashes": {
-        "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program": "2ae5c218675d30b501abacb2e169b4a5eb98e9c95599d6d9d9e9538204235515"
+        "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program": "bc14c11800249f2e6b7a5bcf7970d3ce78a0508b7f2999cc8bcb498890b48a88",
+        "https://www.campusfrance.org/en": "1e45b312e1910ce4098696ac9a4733adeb6a066d159772b10649d32ed0cfc05b"
       },
-      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
-      "turns": 30,
-      "fetches": 11,
+      "lastResearchedAt": "2026-12-04T02:19:05.746Z",
+      "turns": 34,
+      "fetches": 13,
       "searches": 10,
-      "inputTokens": 82714,
-      "outputTokens": 18235,
+      "inputTokens": 91429,
+      "outputTokens": 21076,
       "lastError": null,
       "updatedAt": "2026-12-04T02:19:05.746Z"
     },

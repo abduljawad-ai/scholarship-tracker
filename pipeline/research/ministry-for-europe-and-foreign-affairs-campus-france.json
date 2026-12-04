@@ -1,17 +1,41 @@
 {
   "programId": "ministry-for-europe-and-foreign-affairs-campus-france",
   "seedId": "france-excellence-eiffel-scholarship",
-  "researchedAt": "2026-12-02T21:13:36.405Z",
-  "notes": "The France Excellence Eiffel Scholarship Program is a government-funded initiative for international students (including Pakistanis) to pursue Master's or PhD studies in France. Applications are submitted exclusively by French higher education institutions. The 2027 campaign timeline is provided on the official page.",
+  "researchedAt": "2026-12-04T02:19:05.746Z",
+  "notes": "The France Excellence Eiffel Scholarship Program is a prestigious initiative managed by Campus France on behalf of the French Ministry for Europe and Foreign Affairs, supporting international students at the master's and PhD levels. The program requires applications to be submitted exclusively through French higher education institutions, with specific age limits and a structured annual timeline for application and selection.",
   "sources": [
     {
       "url": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
       "title": null,
       "parentUrl": null,
       "class": "official-provider"
+    },
+    {
+      "url": "https://www.campusfrance.org/en",
+      "title": null,
+      "parentUrl": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
+      "class": "official-provider"
     }
   ],
   "support": [
+    {
+      "field": "eligibility.other",
+      "value": "Applicants up to 29 years old at master’s level, and applicants up to 35 years old at PhD level.",
+      "sourceUrl": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
+      "quote": "rages applicants from foreign countries up to 29 years old at master’s level, and applicants up to 35 years old at PhD level."
+    },
+    {
+      "field": "eligibility.other",
+      "value": "Only applications submitted by French higher education institutions are accepted.",
+      "sourceUrl": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
+      "quote": "Only applications submitted by French higher education institutions are accepted."
+    },
+    {
+      "field": "cycles[0].dates.opens",
+      "value": "2026-10-01",
+      "sourceUrl": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
+      "quote": "Opening of the call for applications: October 2026"
+    },
     {
       "field": "cycles[0].dates.deadline",
       "value": "2027-01-06",
@@ -23,12 +47,6 @@
       "value": "2027-04-12",
       "sourceUrl": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
       "quote": "Publication of results: from the 12th of April, 2027"
-    },
-    {
-      "field": "eligibility.ageMax",
-      "value": 35,
-      "sourceUrl": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
-      "quote": "encourages applicants from foreign countries up to 29 years old at master’s level, and applicants up to 35 years old at PhD level."
     }
   ],
   "verifier": {
@@ -36,11 +54,7 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' and 'master' as applicant stages for a program that funds master and PhD levels. For a master's scholarship, the applicant stage should be 'bachelor'; for a PhD scholarship, it should be 'master'. The current list is redundant and inaccurate."
-      },
-      {
-        "field": "eligibility.other",
-        "problem": "The draft includes a specific age limit of 29 for master's level, but the provided excerpt only mentions 'up to 29 years old' as a general encouragement/guideline, and the draft's phrasing is slightly redundant with the ageMax field."
+        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the program is for students to enroll in master's and PhD programs. Applicants for master's programs typically hold a bachelor's degree, and applicants for PhD programs typically hold a master's degree. The draft incorrectly includes the target levels as applicant stages."
       }
     ],
     "fixes": {
@@ -51,26 +65,26 @@
     },
     "passedFields": [
       "fundedLevels",
-      "fields",
       "eligibility.ageMax",
       "eligibility.nationalities",
-      "funding.type",
-      "funding.otherBenefits",
+      "eligibility.other",
       "details",
+      "cycles[0].dates.opens",
       "cycles[0].dates.deadline",
       "cycles[0].dates.resultsDate",
       "cycles[0].label",
       "applicantStages"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
-    "warning": "same-provider-key"
+    "keyLabel": "gemini:2",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
-    "turns": 2,
-    "fetches": 1,
+    "turns": 4,
+    "fetches": 2,
     "searches": 0,
-    "inputTokens": 5968,
-    "outputTokens": 2079
+    "inputTokens": 8715,
+    "outputTokens": 2841
   }
 }
