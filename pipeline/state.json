@@ -320,13 +320,13 @@
         "2026-12-01": 333,
         "2026-12-02": 401,
         "2026-12-03": 672,
-        "2026-12-04": 108
+        "2026-12-04": 112
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
         "2026-12-03": 1699392,
-        "2026-12-04": 319510
+        "2026-12-04": 328391
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -377,13 +377,13 @@
             "2026-12-01": 92,
             "2026-12-02": 122,
             "2026-12-03": 228,
-            "2026-12-04": 35
+            "2026-12-04": 36
           },
           "tokensByDay": {
             "2026-12-01": 151993,
             "2026-12-02": 85472,
             "2026-12-03": 569990,
-            "2026-12-04": 109511
+            "2026-12-04": 111778
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -395,13 +395,13 @@
             "2026-12-01": 113,
             "2026-12-02": 119,
             "2026-12-03": 232,
-            "2026-12-04": 37
+            "2026-12-04": 39
           },
           "tokensByDay": {
             "2026-12-01": 183827,
             "2026-12-02": 71697,
             "2026-12-03": 613109,
-            "2026-12-04": 103720
+            "2026-12-04": 108550
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -414,13 +414,13 @@
             "2026-12-01": 128,
             "2026-12-02": 160,
             "2026-12-03": 212,
-            "2026-12-04": 36
+            "2026-12-04": 37
           },
           "tokensByDay": {
             "2026-12-01": 215195,
             "2026-12-02": 182600,
             "2026-12-03": 516293,
-            "2026-12-04": 106279
+            "2026-12-04": 108063
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -17824,17 +17824,13 @@
     "university-of-british-columbia-ubc": {
       "seedId": "ubc-international-scholars-program",
       "programId": "university-of-british-columbia-ubc",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
-        "fundedLevels",
-        "eligibility.nationalities",
-        "details",
-        "cycles[0].label",
-        "applicantStages"
+        "cycles[0].label"
       ],
       "attempts": 13,
-      "notes": "The UBC International Scholars Program is a financial aid initiative provided by the University of British Columbia for international students. The program offers entrance scholarships to support undergraduate studies at the university.",
+      "notes": "The provided page excerpt only lists navigation items for UBC's financial planning and scholarship sections, without specific details about the International Scholars Program such as eligibility criteria, funding amounts, application dates, or required documents.",
       "sources": [
         "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/"
       ],
@@ -17842,12 +17838,12 @@
         "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/": "b9d58dd7f0135807090d30725b793491a8b23595d6a0a73a00cf88e0f0a42b24",
         "https://undergraduatescholarships.ubc.ca/prog/2027_international_scholars_program_application/": "968f410b3e708c634d5dfdd18bd5ee2f52899abcee4a9b6aeabd3252f6a17b44"
       },
-      "lastResearchedAt": "2026-12-04T02:19:05.746Z",
-      "turns": 25,
-      "fetches": 13,
+      "lastResearchedAt": "2026-12-04T02:22:45.574Z",
+      "turns": 28,
+      "fetches": 14,
       "searches": 3,
-      "inputTokens": 60906,
-      "outputTokens": 13633,
+      "inputTokens": 67236,
+      "outputTokens": 15519,
       "lastError": null,
       "updatedAt": "2026-12-04T02:22:45.574Z"
     },
@@ -18380,7 +18376,7 @@
         "funding.monthlyStipend",
         "applicantStages"
       ],
-      "attempts": 12,
+      "attempts": 13,
       "notes": "Confirmed University of Melbourne Graduate Research Scholarships for international and domestic students. Provides full fee offset and living allowance. Application is integrated with the course application; no separate application required. No specific deadline found as it is a rolling/integrated process.",
       "sources": [
         "https://scholarships.unimelb.edu.au/awards/graduate-research-scholarships"
@@ -18395,7 +18391,7 @@
       "inputTokens": 23421,
       "outputTokens": 10885,
       "lastError": "no page read",
-      "updatedAt": "2026-12-04T02:19:05.746Z"
+      "updatedAt": "2026-12-04T02:22:45.574Z"
     },
     "university-of-toronto": {
       "seedId": "utoronto-lester-b-pearson-scholarship",
@@ -19076,6 +19072,25 @@
       "outputTokens": 1263,
       "lastError": null,
       "updatedAt": "2026-12-02T21:13:36.405Z"
+    },
+    "gates-cambridge-scholarship": {
+      "seedId": "program:gates-cambridge-scholarship",
+      "programId": "gates-cambridge-scholarship",
+      "status": "researching",
+      "verification": null,
+      "passedFields": [],
+      "attempts": 1,
+      "notes": null,
+      "sources": [],
+      "sourceHashes": {},
+      "lastResearchedAt": null,
+      "turns": 0,
+      "fetches": 0,
+      "searches": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "lastError": null,
+      "updatedAt": "2026-12-04T02:22:45.574Z"
     }
   },
   "lastSuccessfulRun": "2026-11-29T15:19:40.113Z"

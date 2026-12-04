@@ -1,8 +1,8 @@
 {
   "programId": "university-of-british-columbia-ubc",
   "seedId": "ubc-international-scholars-program",
-  "researchedAt": "2026-12-04T02:19:05.746Z",
-  "notes": "The UBC International Scholars Program is a financial aid initiative provided by the University of British Columbia for international students. The program offers entrance scholarships to support undergraduate studies at the university.",
+  "researchedAt": "2026-12-04T02:22:45.574Z",
+  "notes": "The provided page excerpt only lists navigation items for UBC's financial planning and scholarship sections, without specific details about the International Scholars Program such as eligibility criteria, funding amounts, application dates, or required documents.",
   "sources": [
     {
       "url": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/",
@@ -11,21 +11,10 @@
       "class": "official-provider"
     }
   ],
-  "support": [
-    {
-      "field": "applicantStages",
-      "value": "intermediate",
-      "sourceUrl": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/",
-      "quote": "International high schools"
-    }
-  ],
+  "support": [],
   "verifier": {
     "ok": false,
     "problems": [
-      {
-        "field": "applicantStages",
-        "problem": "The draft lists 'intermediate' as the applicant stage, but the program is for students applying to undergraduate programs, which typically requires a secondary school (matric/intermediate) background."
-      },
       {
         "field": "sources[0].lastVerified",
         "problem": "The date 2026-12-04 is in the future and cannot be a valid verification date."
@@ -33,22 +22,18 @@
     ],
     "fixes": {},
     "passedFields": [
-      "fundedLevels",
-      "eligibility.nationalities",
-      "details",
-      "cycles[0].label",
-      "applicantStages"
+      "cycles[0].label"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:1",
-    "warning": "same-provider-key",
-    "independent": false
+    "warning": null,
+    "independent": true
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6486,
-    "outputTokens": 1723
+    "inputTokens": 6330,
+    "outputTokens": 1886
   }
 }
