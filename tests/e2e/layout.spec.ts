@@ -58,3 +58,19 @@ test('skip link moves keyboard focus to main', async ({ page }) => {
   await page.keyboard.press('Enter')
   await expect(page.locator('#main')).toBeFocused()
 })
+
+test('cross-document view transitions are enabled', async ({ page }) => {
+  await page.goto('/')
+  const hasRule = await page.evaluate(() =>
+    [...document.styleSheets]
+      .flatMap((sheet) => {
+        try {
+          return [...sheet.cssRules]
+        } catch {
+          return []
+        }
+      })
+      .some((rule) => rule.cssText.includes('@view-transition')),
+  )
+  expect(hasRule).toBe(true)
+})

@@ -3991,3 +3991,20 @@ legend.field-label {
   height: 0;
   overflow: hidden;
 }
+
+/* Cross-document transitions where supported. No router, no JavaScript:
+   the browser cross-fades the old document into the new one. */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 150ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}
