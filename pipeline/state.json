@@ -122,13 +122,13 @@
         "2026-12-01": 74,
         "2026-12-02": 344,
         "2026-12-03": 66,
-        "2026-12-04": 16
+        "2026-12-04": 19
       },
       "tokensByDay": {
         "2026-12-01": 113911,
         "2026-12-02": 816989,
         "2026-12-03": 144750,
-        "2026-12-04": 14771
+        "2026-12-04": 25593
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -140,13 +140,13 @@
             "2026-12-01": 6,
             "2026-12-02": 44,
             "2026-12-03": 26,
-            "2026-12-04": 2
+            "2026-12-04": 3
           },
           "tokensByDay": {
             "2026-12-01": 8376,
             "2026-12-02": 102216,
             "2026-12-03": 69800,
-            "2026-12-04": 1067
+            "2026-12-04": 4762
           },
           "cooldownUntil": null,
           "lastError": null,
@@ -162,13 +162,13 @@
             "2026-12-01": 8,
             "2026-12-02": 43,
             "2026-12-03": 8,
-            "2026-12-04": 2
+            "2026-12-04": 3
           },
           "tokensByDay": {
             "2026-12-01": 10260,
             "2026-12-02": 102408,
             "2026-12-03": 16021,
-            "2026-12-04": 1015
+            "2026-12-04": 4510
           },
           "cooldownUntil": "2026-12-01T18:01:04.926Z",
           "lastError": "lease failed",
@@ -197,13 +197,13 @@
             "2026-12-01": 6,
             "2026-12-02": 43,
             "2026-12-03": 6,
-            "2026-12-04": 2
+            "2026-12-04": 3
           },
           "tokensByDay": {
             "2026-12-01": 6720,
             "2026-12-02": 103937,
             "2026-12-03": 8972,
-            "2026-12-04": 1052
+            "2026-12-04": 4684
           },
           "cooldownUntil": "2026-12-01T18:09:19.759Z",
           "lastError": "lease failed",
@@ -320,13 +320,13 @@
         "2026-12-01": 333,
         "2026-12-02": 401,
         "2026-12-03": 672,
-        "2026-12-04": 46
+        "2026-12-04": 48
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
         "2026-12-03": 1699392,
-        "2026-12-04": 140234
+        "2026-12-04": 145726
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -395,13 +395,13 @@
             "2026-12-01": 113,
             "2026-12-02": 119,
             "2026-12-03": 232,
-            "2026-12-04": 15
+            "2026-12-04": 16
           },
           "tokensByDay": {
             "2026-12-01": 183827,
             "2026-12-02": 71697,
             "2026-12-03": 613109,
-            "2026-12-04": 42947
+            "2026-12-04": 45321
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -414,13 +414,13 @@
             "2026-12-01": 128,
             "2026-12-02": 160,
             "2026-12-03": 212,
-            "2026-12-04": 15
+            "2026-12-04": 16
           },
           "tokensByDay": {
             "2026-12-01": 215195,
             "2026-12-02": 182600,
             "2026-12-03": 516293,
-            "2026-12-04": 46999
+            "2026-12-04": 50117
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -16993,7 +16993,7 @@
       "status": "failed",
       "verification": null,
       "passedFields": [],
-      "attempts": 11,
+      "attempts": 12,
       "notes": "The National Scholarship Programme of the Slovak Republic is a government-funded program managed by SAIA. I have identified the official website and need to fetch the specific details regarding eligibility and deadlines.",
       "sources": [
         "https://www.stipendia.sk/en/"
@@ -17006,7 +17006,7 @@
       "inputTokens": 166857,
       "outputTokens": 30277,
       "lastError": "no page read",
-      "updatedAt": "2026-12-03T10:39:09.018Z"
+      "updatedAt": "2026-12-04T02:19:05.746Z"
     },
     "poland-nawa-banach-scholarship": {
       "seedId": "poland-nawa-banach-scholarship",
@@ -17958,24 +17958,21 @@
     "international-cooperation-and-development-fund-taiwanicdf": {
       "seedId": "taiwan-icdf-higher-education-scholarship",
       "programId": "international-cooperation-and-development-fund-taiwanicdf",
-      "status": "researching",
-      "verification": "failed",
+      "status": "published",
+      "verification": "partial",
       "passedFields": [
-        "fundedLevels",
         "fields",
-        "eligibility.other",
-        "funding.type",
-        "funding.currency",
-        "funding.otherBenefits",
+        "guide.steps",
+        "details",
         "cycles[0].label"
       ],
       "attempts": 12,
-      "notes": "The TaiwanICDF International Higher Education Scholarship Program is a government‑funded scholarship administered by the International Cooperation and Development Fund of Taiwan; the official page lists sections on eligibility, application procedure and regulations but provides no specific details on eligibility criteria, funding amounts, application dates or required documents.",
+      "notes": "The TaiwanICDF International Higher Education Scholarship Program is an initiative by the International Cooperation and Development Fund in Taiwan, offering support across various academic themes including Agriculture, Public Health, Education, ICT, Environment, and SMEs.",
       "sources": [
         "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2"
       ],
       "sourceHashes": {
-        "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2": "40f9179def24150743256a1404701da4428e234aeeb2cfc9ac4fed7a89681f30",
+        "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2": "5a40670849928c6a9818e0554eee701bcebd050b4cbb59e0b64da4bf7c4c9bee",
         "https://www.icdf.org.tw/wSite/ct?xItem=12505&ctNode=31561&mp=2": "7cdcc7924a2b28239f21e2f80d691f06be9988cf41c567e0f41dd892f11a96c7",
         "https://www.icdf.org.tw/wSite/np?ctNode=31562&mp=2": "62166f68e8d209ea5b61bbfa0402841bca93ff8c5057ad8623b6df8996d133c8",
         "https://www.icdf.org.tw/wSite/DownloadFile?file=f1796030405941.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v1.pdf&type=attach": "907553a864151b55c01dddaa5317ef00a5f043fe87097ad3f427fc07f727ff84",
@@ -17986,12 +17983,12 @@
         "https://www.icdf.org.tw/wSite/np?ctNode=31566&mp=2": "ed24fbd6e5e8ff897495c5c48b5265d02d79c64daa9c0e81c39df7e9cd2dd534",
         "https://web.icdf.org.tw/ICDF%5FTSP/WelcomeStart.aspx": "5db1dbf7a458ef1cee35a56bb0ca70ec2ba3e9761d6d11d3cd34088bf3a63416"
       },
-      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
-      "turns": 48,
-      "fetches": 24,
+      "lastResearchedAt": "2026-12-04T02:19:05.746Z",
+      "turns": 51,
+      "fetches": 25,
       "searches": 13,
-      "inputTokens": 106391,
-      "outputTokens": 19518,
+      "inputTokens": 113210,
+      "outputTokens": 21823,
       "lastError": null,
       "updatedAt": "2026-12-04T02:19:05.746Z"
     },
@@ -18312,7 +18309,7 @@
     "king-abdullah-university-of-science-and-technology-kaust": {
       "seedId": "kaust-fellowship-saudi-arabia",
       "programId": "king-abdullah-university-of-science-and-technology-kaust",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -18325,7 +18322,7 @@
         "cycles[0].label",
         "applicantStages"
       ],
-      "attempts": 6,
+      "attempts": 7,
       "notes": "KAUST Fellowship is a fully-funded program for all admitted Master's and PhD students. It covers tuition, monthly stipend, accommodation, health insurance, and relocation. The official page does not list a specific deadline, as admissions are processed on a rolling basis or per program cycle.",
       "sources": [
         "https://www.kaust.edu.sa/en/study/fellowship",
@@ -18345,7 +18342,7 @@
       "inputTokens": 34078,
       "outputTokens": 4966,
       "lastError": null,
-      "updatedAt": "2026-12-02T21:13:36.405Z"
+      "updatedAt": "2026-12-04T02:19:05.746Z"
     },
     "oead-austrian-agency-for-education-and-internationalisation": {
       "seedId": "austrian-development-cooperation-scholarships",

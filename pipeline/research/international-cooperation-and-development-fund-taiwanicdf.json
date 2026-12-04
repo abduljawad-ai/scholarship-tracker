@@ -1,61 +1,68 @@
 {
   "programId": "international-cooperation-and-development-fund-taiwanicdf",
   "seedId": "taiwan-icdf-higher-education-scholarship",
-  "researchedAt": "2026-12-02T21:13:36.405Z",
-  "notes": "I have identified the official TaiwanICDF scholarship program pages. The 2027 application guidebook and program catalogue are available. I have sufficient information to draft the scholarship details.",
+  "researchedAt": "2026-12-04T02:19:05.746Z",
+  "notes": "The TaiwanICDF International Higher Education Scholarship Program is an initiative by the International Cooperation and Development Fund in Taiwan, offering support across various academic themes including Agriculture, Public Health, Education, ICT, Environment, and SMEs.",
   "sources": [
     {
       "url": "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2",
       "title": null,
       "parentUrl": null,
       "class": "official-provider"
-    },
-    {
-      "url": "https://www.icdf.org.tw/wSite/ct?xItem=12505&ctNode=31561&mp=2",
-      "title": null,
-      "parentUrl": "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2",
-      "class": "official-provider"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "fields",
+      "value": [
+        "Agriculture",
+        "Public Health and Medicine",
+        "Education",
+        "Information and Communications Technology",
+        "Environment",
+        "Small and Medium Enterprises"
+      ],
+      "sourceUrl": "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2",
+      "quote": "Themes ---Select---AgriculturePublic Health and MedicineEducationInformation and Communications TechnologyEnvironmentSmall and Medium Enterprises"
+    },
+    {
+      "field": "guide.steps",
+      "value": [
+        "1. Eligibility",
+        "2. Application Procedure",
+        "3. Regulations",
+        "4. Apply Now",
+        "5. FAQ"
+      ],
+      "sourceUrl": "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2",
+      "quote": "1. Eligibility 2. Application Procedure 3. Regulations 4. Apply Now 5. FAQ"
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "eligibility.nationalities",
-        "problem": "The provided source does not confirm Pakistan is an eligible country."
-      },
-      {
-        "field": "applicantStages",
-        "problem": "The draft lists bachelor and master as applicant stages, but the source does not confirm these requirements."
-      },
-      {
-        "field": "details",
-        "problem": "The description is a general statement not explicitly supported by the provided text."
+        "field": "sources[0].lastVerified",
+        "problem": "The date 2026-12-04 is in the future and cannot be a valid last verified date."
       }
     ],
-    "fixes": {
-      "eligibility.nationalities": null,
-      "applicantStages": null
-    },
+    "fixes": {},
     "passedFields": [
-      "fundedLevels",
       "fields",
-      "eligibility.other",
-      "funding.type",
-      "funding.currency",
-      "funding.otherBenefits",
+      "guide.steps",
+      "details",
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
-    "warning": "same-provider-key"
+    "keyLabel": "gemini:1",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
-    "turns": 4,
-    "fetches": 2,
-    "searches": 1,
-    "inputTokens": 9938,
-    "outputTokens": 1478
+    "turns": 3,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 6819,
+    "outputTokens": 2305
   }
 }
