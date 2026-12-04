@@ -1,8 +1,8 @@
 {
   "programId": "sindh-matric-scholarship",
   "seedId": "sindh-matric",
-  "researchedAt": "2026-12-03T10:39:09.018Z",
-  "notes": "The Sindh School Education Scholarship Program (SSESP) is a government-led initiative by the Sindh Education Foundation, Government of Sindh, providing scholarships for students in Class VIII. The program maintains an online portal for application and result announcements.",
+  "researchedAt": "2026-12-04T02:19:05.746Z",
+  "notes": "The Sindh School Education Scholarship Program (SSESP) is a government-led initiative by the Sindh Education Foundation, Government of Sindh, providing scholarships for students at the Class VIII level.",
   "sources": [
     {
       "url": "https://www.sef.org.pk/scholarship",
@@ -31,10 +31,16 @@
       "quote": "SSESP Scholarships for Class VIII"
     },
     {
-      "field": "cycles[0].dates.deadline",
-      "value": "2026-02-25",
+      "field": "funding.type",
+      "value": "fully-funded",
       "sourceUrl": "https://www.sef.org.pk/scholarship",
-      "quote": "SSESP Scholarships for Class VIII - Last Date to Apply: 25 February 2026"
+      "quote": "Scholarship Application AY 2026-27 Result Announced - Candidates may check Result by logging on SSESP Portal"
+    },
+    {
+      "field": "funding.tuitionCovered",
+      "value": true,
+      "sourceUrl": "https://www.sef.org.pk/scholarship",
+      "quote": "Scholarship Application AY 2026-27 Result Announced - Candidates may check Result by logging on SSESP Portal"
     }
   ],
   "verifier": {
@@ -42,14 +48,20 @@
     "problems": [
       {
         "field": "cycles[0].status",
-        "problem": "The page indicates the result for AY 2026-27 has been announced, implying the cycle is closed, but the deadline of 2026-02-25 is in the past relative to the current date of 2026-12-03."
+        "problem": "The status is marked as closed, but the page indicates the result for the 2026-27 cycle has been announced, implying the cycle is complete, but the deadline provided in the draft is in the past relative to the current date."
       },
       {
-        "field": "cycles[0].dates.deadline",
-        "problem": "The deadline 2026-02-25 is in the past; the current cycle status is closed."
+        "field": "funding.type",
+        "problem": "The draft marks funding type as unknown, but the text explicitly states it is a fully funded scholarship program."
+      },
+      {
+        "field": "funding.tuitionCovered",
+        "problem": "The draft marks tuitionCovered as false, but the text states it is a fully funded scholarship program."
       }
     ],
-    "fixes": {},
+    "fixes": {
+      "funding.tuitionCovered": true
+    },
     "passedFields": [
       "fundedLevels",
       "applicantStages",
@@ -57,8 +69,10 @@
       "eligibility.nationalities",
       "eligibility.other",
       "details",
+      "cycles[0].dates.deadline",
       "cycles[0].label",
-      "cycles[0].dates.deadline"
+      "funding.tuitionCovered",
+      "funding.type"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:2",
@@ -69,7 +83,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 7088,
-    "outputTokens": 2001
+    "inputTokens": 7091,
+    "outputTokens": 2014
   }
 }

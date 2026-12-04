@@ -122,13 +122,13 @@
         "2026-12-01": 74,
         "2026-12-02": 344,
         "2026-12-03": 66,
-        "2026-12-04": 3
+        "2026-12-04": 5
       },
       "tokensByDay": {
         "2026-12-01": 113911,
         "2026-12-02": 816989,
         "2026-12-03": 144750,
-        "2026-12-04": 1676
+        "2026-12-04": 2803
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -217,12 +217,14 @@
             "2026-11-29": 12,
             "2026-12-01": 7,
             "2026-12-02": 43,
-            "2026-12-03": 5
+            "2026-12-03": 5,
+            "2026-12-04": 1
           },
           "tokensByDay": {
             "2026-12-01": 9462,
             "2026-12-02": 104735,
-            "2026-12-03": 7210
+            "2026-12-03": 7210,
+            "2026-12-04": 529
           },
           "cooldownUntil": "2026-12-01T18:11:25.768Z",
           "lastError": "lease failed",
@@ -236,12 +238,14 @@
             "2026-11-29": 9,
             "2026-12-01": 6,
             "2026-12-02": 43,
-            "2026-12-03": 5
+            "2026-12-03": 5,
+            "2026-12-04": 1
           },
           "tokensByDay": {
             "2026-12-01": 9120,
             "2026-12-02": 101875,
-            "2026-12-03": 7771
+            "2026-12-03": 7771,
+            "2026-12-04": 598
           },
           "cooldownUntil": "2026-12-01T18:03:08.814Z",
           "lastError": "lease failed",
@@ -310,13 +314,13 @@
         "2026-12-01": 333,
         "2026-12-02": 401,
         "2026-12-03": 672,
-        "2026-12-04": 3
+        "2026-12-04": 6
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
         "2026-12-03": 1699392,
-        "2026-12-04": 10711
+        "2026-12-04": 19267
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -367,13 +371,13 @@
             "2026-12-01": 92,
             "2026-12-02": 122,
             "2026-12-03": 228,
-            "2026-12-04": 1
+            "2026-12-04": 2
           },
           "tokensByDay": {
             "2026-12-01": 151993,
             "2026-12-02": 85472,
             "2026-12-03": 569990,
-            "2026-12-04": 2938
+            "2026-12-04": 5498
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -385,13 +389,13 @@
             "2026-12-01": 113,
             "2026-12-02": 119,
             "2026-12-03": 232,
-            "2026-12-04": 1
+            "2026-12-04": 2
           },
           "tokensByDay": {
             "2026-12-01": 183827,
             "2026-12-02": 71697,
             "2026-12-03": 613109,
-            "2026-12-04": 3784
+            "2026-12-04": 6655
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -404,13 +408,13 @@
             "2026-12-01": 128,
             "2026-12-02": 160,
             "2026-12-03": 212,
-            "2026-12-04": 1
+            "2026-12-04": 2
           },
           "tokensByDay": {
             "2026-12-01": 215195,
             "2026-12-02": 182600,
             "2026-12-03": 516293,
-            "2026-12-04": 3989
+            "2026-12-04": 7114
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -16310,7 +16314,7 @@
     "sindh-matric-scholarship": {
       "seedId": "sindh-matric",
       "programId": "sindh-matric-scholarship",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -16319,26 +16323,28 @@
         "eligibility.nationalities",
         "eligibility.other",
         "details",
+        "cycles[0].dates.deadline",
         "cycles[0].label",
-        "cycles[0].dates.deadline"
+        "funding.tuitionCovered",
+        "funding.type"
       ],
       "attempts": 15,
-      "notes": "The Sindh School Education Scholarship Program (SSESP) is a government-led initiative by the Sindh Education Foundation, Government of Sindh, providing scholarships for students in Class VIII. The program maintains an online portal for application and result announcements.",
+      "notes": "The Sindh School Education Scholarship Program (SSESP) is a government-led initiative by the Sindh Education Foundation, Government of Sindh, providing scholarships for students at the Class VIII level.",
       "sources": [
         "https://www.sef.org.pk/scholarship",
         "https://sef.org.pk/ssesp/apply"
       ],
       "sourceHashes": {
-        "https://www.sef.org.pk/scholarship": "3820ec8e15ef4fde1dda9db4254f7cb8d05e6f17689eb083ce651e8b5b07d10a",
+        "https://www.sef.org.pk/scholarship": "0e314fda6af85153d21c27d4e9f8476314b34f17a6728e729833ef98e0e6a00d",
         "https://sef.org.pk/ssesp/apply": "16be4378975976dbeb73edb018940d71694f203d5bf36b8f1efed3703c7a3c0b",
         "https://sef.org.pk/public/files/1726474878.pdf": "613bf2f763baff50c27316c716af3c7f50822f50862729b849b7792d6045a78d"
       },
-      "lastResearchedAt": "2026-12-03T10:39:09.018Z",
-      "turns": 49,
-      "fetches": 17,
+      "lastResearchedAt": "2026-12-04T02:19:05.746Z",
+      "turns": 53,
+      "fetches": 19,
       "searches": 15,
-      "inputTokens": 95275,
-      "outputTokens": 22894,
+      "inputTokens": 102366,
+      "outputTokens": 24908,
       "lastError": null,
       "updatedAt": "2026-12-04T02:19:05.746Z"
     },
@@ -16516,7 +16522,7 @@
     "provision-of-higher-education-opportunities-for-the-students": {
       "seedId": "hec-balochistan-fata-opportunities",
       "programId": "provision-of-higher-education-opportunities-for-the-students",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "eligibility.nationalities",
@@ -16527,7 +16533,7 @@
         "fundedLevels",
         "cycles[0].apply.url"
       ],
-      "attempts": 11,
+      "attempts": 12,
       "notes": "The Provision of Higher Education Opportunities for the Students of Balochistan & Erstwhile FATA (Phase-III) is a national scholarship program provided by the Higher Education Commission (HEC) of Pakistan. It focuses on supporting students from specific regions in pursuing higher education, requiring applicants to independently secure admission at their chosen institutions while HEC provides the scholarship funding.",
       "sources": [
         "https://www.hec.gov.pk/english/scholarshipsgrants/BF-III/Pages/default.aspx",
@@ -16546,7 +16552,7 @@
       "inputTokens": 74693,
       "outputTokens": 20098,
       "lastError": null,
-      "updatedAt": "2026-12-03T10:39:09.018Z"
+      "updatedAt": "2026-12-04T02:19:05.746Z"
     },
     "saarc-higher-education-commission-hec-pakistan": {
       "seedId": "hec-saarc-chair-fellowship-scholarship",
@@ -18614,7 +18620,7 @@
     "hec-post-doctoral-fellowship-programme": {
       "seedId": "hec-post-doctoral-fellowship-programme",
       "programId": "hec-post-doctoral-fellowship-programme",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -18625,7 +18631,7 @@
         "cycles[0].label",
         "guide.documents"
       ],
-      "attempts": 3,
+      "attempts": 4,
       "notes": "The Post Doctoral Fellowship Program Phase-III is a national-level initiative by the Higher Education Commission (HEC) of Pakistan, offering 1000 fellowships over five years to faculty members and researchers at public and private universities and R&D organizations.",
       "sources": [
         "https://www.hec.gov.pk/english/scholarshipsgrants/postdoc/Pages/default.aspx",
@@ -18642,7 +18648,7 @@
       "inputTokens": 13934,
       "outputTokens": 4579,
       "lastError": null,
-      "updatedAt": "2026-12-03T10:39:09.018Z"
+      "updatedAt": "2026-12-04T02:19:05.746Z"
     },
     "hec-interim-placement-fresh-phds": {
       "seedId": "hec-interim-placement-fresh-phds",
