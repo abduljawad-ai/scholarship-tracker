@@ -1,8 +1,8 @@
 {
   "programId": "sindh-matric-scholarship",
   "seedId": "sindh-matric",
-  "researchedAt": "2026-12-04T02:26:16.395Z",
-  "notes": "The Sindh School Education Scholarship Program (SSESP) is a government-funded initiative by the Sindh Education Foundation, Government of Sindh, providing scholarships for students in Class VIII.",
+  "researchedAt": "2026-12-04T02:29:41.080Z",
+  "notes": "The Sindh School Education Scholarship Program (SSESP) is a government-led initiative by the Sindh Education Foundation, Government of Sindh, providing scholarships for students currently in Class VIII.",
   "sources": [
     {
       "url": "https://www.sef.org.pk/scholarship",
@@ -19,22 +19,26 @@
   ],
   "support": [
     {
+      "field": "applicantStages",
+      "value": [
+        "grade-8"
+      ],
+      "sourceUrl": "https://www.sef.org.pk/scholarship",
+      "quote": "SSESP Scholarships for Class VIII - Last Date to Apply: 25 February 2026"
+    },
+    {
       "field": "cycles[0].dates.deadline",
       "value": "2026-02-25",
       "sourceUrl": "https://www.sef.org.pk/scholarship",
       "quote": "SSESP Scholarships for Class VIII - Last Date to Apply: 25 February 2026"
     },
     {
-      "field": "applicantStages",
-      "value": "grade-8",
+      "field": "guide.steps",
+      "value": [
+        "Log on to the SSESP Portal to apply"
+      ],
       "sourceUrl": "https://www.sef.org.pk/scholarship",
-      "quote": "SSESP Scholarships for Class VIII"
-    },
-    {
-      "field": "funding.type",
-      "value": "fully-funded",
-      "sourceUrl": "https://www.sef.org.pk/scholarship",
-      "quote": "Scholarship Application AY 2026-27 Result Announced"
+      "quote": "Candidates may check Result by logging on SSESP Portal"
     }
   ],
   "verifier": {
@@ -42,14 +46,16 @@
     "problems": [
       {
         "field": "cycles[0].status",
-        "problem": "The page indicates the scholarship result for AY 2026-27 has been announced, implying the cycle is closed, but the deadline provided (2026-02-25) is in the past relative to the current date, and the status should be verified against the current state of the program."
+        "problem": "The status is marked as closed, but the page indicates the application cycle for 2026-27 is active or has results announced, and the deadline provided in the draft is in the past relative to the current context."
       },
       {
-        "field": "funding.type",
-        "problem": "The draft lists funding type as unknown, but the text explicitly states it is a fully funded scholarship program."
+        "field": "guide.steps",
+        "problem": "The step 'Log on to the SSESP Portal to apply' is based on a quote about checking results, not applying."
       }
     ],
-    "fixes": {},
+    "fixes": {
+      "guide.steps": []
+    },
     "passedFields": [
       "fundedLevels",
       "applicantStages",
@@ -58,8 +64,7 @@
       "eligibility.other",
       "details",
       "cycles[0].dates.deadline",
-      "cycles[0].label",
-      "funding.type"
+      "cycles[0].label"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:2",
@@ -70,7 +75,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 7080,
-    "outputTokens": 1871
+    "inputTokens": 7173,
+    "outputTokens": 1941
   }
 }
