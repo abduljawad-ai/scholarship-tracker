@@ -320,13 +320,13 @@
         "2026-12-01": 333,
         "2026-12-02": 401,
         "2026-12-03": 672,
-        "2026-12-04": 142
+        "2026-12-04": 145
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
         "2026-12-03": 1699392,
-        "2026-12-04": 422807
+        "2026-12-04": 431586
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -377,13 +377,13 @@
             "2026-12-01": 92,
             "2026-12-02": 122,
             "2026-12-03": 228,
-            "2026-12-04": 45
+            "2026-12-04": 46
           },
           "tokensByDay": {
             "2026-12-01": 151993,
             "2026-12-02": 85472,
             "2026-12-03": 569990,
-            "2026-12-04": 138173
+            "2026-12-04": 141057
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -395,13 +395,13 @@
             "2026-12-01": 113,
             "2026-12-02": 119,
             "2026-12-03": 232,
-            "2026-12-04": 49
+            "2026-12-04": 50
           },
           "tokensByDay": {
             "2026-12-01": 183827,
             "2026-12-02": 71697,
             "2026-12-03": 613109,
-            "2026-12-04": 140231
+            "2026-12-04": 144218
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -414,13 +414,13 @@
             "2026-12-01": 128,
             "2026-12-02": 160,
             "2026-12-03": 212,
-            "2026-12-04": 48
+            "2026-12-04": 49
           },
           "tokensByDay": {
             "2026-12-01": 215195,
             "2026-12-02": 182600,
             "2026-12-03": 516293,
-            "2026-12-04": 144403
+            "2026-12-04": 146311
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -18129,12 +18129,11 @@
     "ministry-for-europe-and-foreign-affairs-campus-france": {
       "seedId": "france-excellence-eiffel-scholarship",
       "programId": "ministry-for-europe-and-foreign-affairs-campus-france",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
         "eligibility.ageMax",
-        "eligibility.nationalities",
         "eligibility.other",
         "cycles[0].dates.opens",
         "cycles[0].dates.deadline",
@@ -18143,21 +18142,21 @@
         "applicantStages"
       ],
       "attempts": 12,
-      "notes": "The France Excellence Eiffel Scholarship Program is a prestigious initiative managed by Campus France on behalf of the French Ministry for Europe and Foreign Affairs, supporting international students at the master's and PhD levels. Applications must be submitted by French higher education institutions rather than directly by students.",
+      "notes": "The France Excellence Eiffel Scholarship Program is a prestigious initiative managed by Campus France on behalf of the French Ministry for Europe and Foreign Affairs, supporting international students at the Master's and PhD levels. Applications must be submitted by French higher education institutions rather than directly by students.",
       "sources": [
         "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
         "https://www.campusfrance.org/en"
       ],
       "sourceHashes": {
         "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program": "bc14c11800249f2e6b7a5bcf7970d3ce78a0508b7f2999cc8bcb498890b48a88",
-        "https://www.campusfrance.org/en": "ab885b31b4c6edb13377d8ec5d4a5b0192c80d625cadd2af870832bae589f9a9"
+        "https://www.campusfrance.org/en": "4ffc4c2377c6623dba7d8f45f4dddfc198861ab8ea7cd24971255e46e3783f8f"
       },
-      "lastResearchedAt": "2026-12-04T02:22:45.574Z",
-      "turns": 38,
-      "fetches": 15,
+      "lastResearchedAt": "2026-12-04T02:26:16.395Z",
+      "turns": 42,
+      "fetches": 17,
       "searches": 10,
-      "inputTokens": 100256,
-      "outputTokens": 23796,
+      "inputTokens": 109061,
+      "outputTokens": 26654,
       "lastError": null,
       "updatedAt": "2026-12-04T02:26:16.395Z"
     },
@@ -18196,7 +18195,7 @@
     "gates-cambridge-trust-bill-melinda-gates-foundation": {
       "seedId": "gates-cambridge-scholarship",
       "programId": "gates-cambridge-trust-bill-melinda-gates-foundation",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -18208,7 +18207,7 @@
         "cycles[0].label",
         "eligibility.nationalities"
       ],
-      "attempts": 13,
+      "attempts": 14,
       "notes": "The Gates Cambridge Scholarship is a prestigious international program at the University of Cambridge, established by the Gates Foundation, supporting outstanding postgraduate students who demonstrate social leadership and a commitment to improving the lives of others.",
       "sources": [
         "https://www.gatescambridge.org/"
@@ -18228,7 +18227,7 @@
       "inputTokens": 139611,
       "outputTokens": 29504,
       "lastError": null,
-      "updatedAt": "2026-12-04T02:22:45.574Z"
+      "updatedAt": "2026-12-04T02:26:16.395Z"
     },
     "irish-research-council-research-ireland": {
       "seedId": "government-of-ireland-postgraduate-scholarship",
@@ -19071,34 +19070,6 @@
       "outputTokens": 1263,
       "lastError": null,
       "updatedAt": "2026-12-02T21:13:36.405Z"
-    },
-    "gates-cambridge-scholarship": {
-      "seedId": "program:gates-cambridge-scholarship",
-      "programId": "gates-cambridge-scholarship",
-      "status": "published",
-      "verification": "partial",
-      "passedFields": [
-        "fundedLevels",
-        "funding.type",
-        "details",
-        "cycles[0].label"
-      ],
-      "attempts": 1,
-      "notes": "The Gates Cambridge Scholarship, offered by the Gates Cambridge Trust in the United Kingdom, provides around 70 fully‑funded postgraduate scholarships each year to outstanding international applicants for any subject at Cambridge, with most awards for PhD study. Selection is based on intellectual ability, course choice rationale, commitment to improving lives, and leadership potential.",
-      "sources": [
-        "https://www.gatescambridge.org/programme/the-scholarship/"
-      ],
-      "sourceHashes": {
-        "https://www.gatescambridge.org/programme/the-scholarship/": "17743eb57c2db4f27d7d59f633aec92986ea30b217fc7a9b5b9d4073878357f8"
-      },
-      "lastResearchedAt": "2026-12-04T02:22:45.574Z",
-      "turns": 3,
-      "fetches": 1,
-      "searches": 0,
-      "inputTokens": 5820,
-      "outputTokens": 2802,
-      "lastError": null,
-      "updatedAt": "2026-12-04T02:22:45.574Z"
     }
   },
   "lastSuccessfulRun": "2026-11-29T15:19:40.113Z"

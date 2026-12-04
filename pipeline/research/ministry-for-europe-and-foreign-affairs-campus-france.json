@@ -1,8 +1,8 @@
 {
   "programId": "ministry-for-europe-and-foreign-affairs-campus-france",
   "seedId": "france-excellence-eiffel-scholarship",
-  "researchedAt": "2026-12-04T02:22:45.574Z",
-  "notes": "The France Excellence Eiffel Scholarship Program is a prestigious initiative managed by Campus France on behalf of the French Ministry for Europe and Foreign Affairs, supporting international students at the master's and PhD levels. Applications must be submitted by French higher education institutions rather than directly by students.",
+  "researchedAt": "2026-12-04T02:26:16.395Z",
+  "notes": "The France Excellence Eiffel Scholarship Program is a prestigious initiative managed by Campus France on behalf of the French Ministry for Europe and Foreign Affairs, supporting international students at the Master's and PhD levels. Applications must be submitted by French higher education institutions rather than directly by students.",
   "sources": [
     {
       "url": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
@@ -54,24 +54,22 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicantStages field incorrectly lists 'bachelor' and 'master' as the current stages for applicants, whereas the program is for students applying to enroll in master's or PhD programs, meaning they must hold the degree below the level they are applying for."
+        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the program is for students applying to master's and PhD programs. Applicants for master's should be at the bachelor level, and applicants for PhD should be at the master level. The draft incorrectly includes the target levels as applicant stages."
       },
       {
         "field": "details",
-        "problem": "The details block contains a contradiction regarding the age limit for master's level applicants (29 years old) compared to the eligibility.ageMax field which is set to 35."
+        "problem": "The details block contains information about age limits that is already covered in the eligibility section and is redundant."
       }
     ],
     "fixes": {
       "applicantStages": [
         "bachelor",
         "master"
-      ],
-      "eligibility.ageMax": 29
+      ]
     },
     "passedFields": [
       "fundedLevels",
       "eligibility.ageMax",
-      "eligibility.nationalities",
       "eligibility.other",
       "cycles[0].dates.opens",
       "cycles[0].dates.deadline",
@@ -80,7 +78,7 @@
       "applicantStages"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:1",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -88,7 +86,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 8827,
-    "outputTokens": 2720
+    "inputTokens": 8805,
+    "outputTokens": 2858
   }
 }
