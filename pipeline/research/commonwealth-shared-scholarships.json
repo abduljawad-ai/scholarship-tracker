@@ -1,7 +1,7 @@
 {
   "programId": "commonwealth-shared-scholarships",
   "seedId": "commonwealth-shared-scholarships-uk",
-  "researchedAt": "2026-12-04T02:26:16.395Z",
+  "researchedAt": "2026-12-04T02:29:41.080Z",
   "notes": "The Commonwealth Shared Scholarships are managed directly by the Commonwealth Scholarship Commission in the UK. Applicants must use the official CSC website for applications and are advised to prepare answers outside the system before submitting. The application process involves a two-factor authentication system and requires specific reference numbers provided during registration.",
   "sources": [
     {
@@ -35,12 +35,6 @@
       "value": "https://cscuk.fcdo.gov.uk/",
       "sourceUrl": "https://cscuk.fcdo.gov.uk/scholarships-filter-search/",
       "quote": "Applications for Commonwealth Scholarships are only managed directly by the CSC which can be accessed via the application pages on the CSC website: https://cscuk.fcdo.gov.uk/"
-    },
-    {
-      "field": "cycles[0].dates.deadline",
-      "value": "2027-01-15",
-      "sourceUrl": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/",
-      "quote": "he CSC in March 2027."
     }
   ],
   "verifier": {
@@ -48,16 +42,10 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' as the applicant stage, but the source states candidates must apply to study a Master's course and must already hold a degree to be eligible for admission to a Master's program, making the applicant stage 'bachelor' correct, but the draft lacks the requirement that they must hold a bachelor's degree to apply."
-      },
-      {
-        "field": "cycles[0].dates.deadline",
-        "problem": "The deadline is missing from the draft but is a required field for the cycle."
+        "problem": "The draft lists 'bachelor' as the applicant stage, but the source states candidates must apply to study a Master's course and must already hold a degree to be eligible for admission to a Master's program, making 'bachelor' the correct stage for a Master's scholarship applicant."
       }
     ],
-    "fixes": {
-      "cycles[0].dates.deadline": null
-    },
+    "fixes": {},
     "passedFields": [
       "fundedLevels",
       "eligibility.other",
@@ -65,11 +53,10 @@
       "guide.tips",
       "details",
       "cycles[0].apply.url",
-      "cycles[0].label",
-      "cycles[0].dates.deadline"
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -77,7 +64,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 8183,
-    "outputTokens": 2453
+    "inputTokens": 8145,
+    "outputTokens": 2336
   }
 }
