@@ -297,7 +297,13 @@ Then `npm run build` and confirm the home HTML no longer contains `lp-skeleton`.
 
 ---
 
-## Task 4 — Skip layout work for offscreen cards
+## Task 4 — Skip layout work for offscreen cards (REVERTED)
+
+> Reverted in `ed5f157`. The full-page design shot showed the last nine cards
+> as empty shells and the reserved height did not match the real card, so the
+> scrollbar jumped. At 107 cards the saved layout work is not worth blank
+> cards. Do not reapply without measuring real scroll behaviour on a low-end
+> phone.
 
 **Why:** 107 cards are laid out and painted even though a phone shows about
 three. `content-visibility: auto` lets the browser skip offscreen subtrees
