@@ -353,15 +353,6 @@ test('the feed is server-rendered and never hidden behind a skeleton', async ({ 
   ).toBeVisible()
 })
 
-test('offscreen cards skip layout work', async ({ page }) => {
-  await page.goto('/')
-  // The client renders the first page (24 cards) on init; pick one that stays.
-  const card = page.locator('#listing-grid article[data-testid="listing-card"]').nth(10)
-  await expect
-    .poll(() => card.evaluate((node) => getComputedStyle(node).contentVisibility))
-    .toBe('auto')
-})
-
 test('icons come from one sprite, not repeated inline paths', async ({ page }) => {
   await page.goto('/')
   // The sprite defines every icon exactly once.
@@ -379,4 +370,15 @@ test('the home feed carries no unconfirmed leads', async ({ page }) => {
   await expect(
     page.locator('article[data-kind="program"][data-group="unverified"]').first(),
   ).toBeVisible()
+})
+
+test('the hero loads last and reserves its space', async ({ page }) => {
+  await page.goto('/')
+  const img = page.locator('.lp-hero-wash img')
+  await expect(img).toHaveAttribute('loading', 'lazy')
+  await expect(img).toHaveAttribute('fetchpriority', 'low')
+  await expect(img).toHaveAttribute('width', /^\d+$/)
+  await expect(img).toHaveAttribute('height', /^\d+$/)
+  await expect(page.locator('.lp-hero-wash source[type="image/avif"]')).toHaveCount(1)
+  await expect(page.locator('img[fetchpriority="high"]')).toHaveCount(0)
 })

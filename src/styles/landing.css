@@ -1440,19 +1440,6 @@ html.lp-modal-open .landing-page .lp-search {
   align-items: stretch;
 }
 
-/* Offscreen cards skip layout and paint. The intrinsic size reserves the
-   scrollbar space so the page does not jump while scrolling. */
-.landing-page .lp-feed > .feed-card.lp-card {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 292px;
-}
-
-@media (max-width: 699px) {
-  .landing-page .lp-feed > .feed-card.lp-card {
-    contain-intrinsic-size: auto 176px;
-  }
-}
-
 .landing-page .lp-feed .feed-group {
   grid-column: 1 / -1;
   display: flex;
