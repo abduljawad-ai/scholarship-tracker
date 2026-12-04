@@ -1,8 +1,8 @@
 {
   "programId": "ministry-of-foreign-affairs-mae-romania",
   "seedId": "romanian-government-scholarships",
-  "researchedAt": "2026-12-03T10:39:09.018Z",
-  "notes": "The Ministry of Foreign Affairs (MAE) Romania scholarship is a government-funded program for non-EU citizens. The program requires candidates to have good academic results, specifically a minimum average of 7 or a 'Good' score in their last graduated school. The application process involves creating an account on the official portal, submitting an application, and awaiting results.",
+  "researchedAt": "2026-12-04T02:19:05.746Z",
+  "notes": "The Ministry of Foreign Affairs (MAE) Scholarships are provided by the Romanian government for non-EU citizens. The program requires candidates to have good academic results, specifically a minimum average of 7 or a 'Good' score in their previous studies. The application process involves creating an account on the official portal, submitting an application, and awaiting results.",
   "sources": [
     {
       "url": "https://scholarships.studyinromania.gov.ro/",
@@ -13,12 +13,6 @@
   ],
   "support": [
     {
-      "field": "eligibility.other",
-      "value": "Non-EU citizens",
-      "sourceUrl": "https://scholarships.studyinromania.gov.ro/",
-      "quote": "Each year, the Romanian Government, through the Ministry of Foreign Affairs, provides a number of scholarships to citizens from non-EU countries."
-    },
-    {
       "field": "eligibility.minMarks",
       "value": "7",
       "sourceUrl": "https://scholarships.studyinromania.gov.ro/",
@@ -28,45 +22,59 @@
       "field": "guide.steps",
       "value": "Create an account",
       "sourceUrl": "https://scholarships.studyinromania.gov.ro/",
-      "quote": "1\nCreate an account"
+      "quote": "1 Create an account"
     },
     {
       "field": "guide.steps",
       "value": "Apply for a scholarship",
       "sourceUrl": "https://scholarships.studyinromania.gov.ro/",
-      "quote": "2\nApply for a scholarship"
+      "quote": "2 Apply for a scholarship"
     },
     {
       "field": "guide.steps",
       "value": "Get an answer",
       "sourceUrl": "https://scholarships.studyinromania.gov.ro/",
-      "quote": "3\nGet an answer"
+      "quote": "3 Get an answer"
     },
     {
       "field": "guide.steps",
       "value": "Study in Romania",
       "sourceUrl": "https://scholarships.studyinromania.gov.ro/",
-      "quote": "4\nStudy in Romania"
+      "quote": "4 Study in Romania"
+    },
+    {
+      "field": "cycles[0].apply.url",
+      "value": "https://scholarships.studyinromania.gov.ro/",
+      "sourceUrl": "https://scholarships.studyinromania.gov.ro/",
+      "quote": "Apply for Romania Government Scholarships | Study in Romania"
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "sources[0].lastVerified",
-        "problem": "The date 2026-12-03 is in the future and cannot be a valid verification date."
+        "field": "applicantStages",
+        "problem": "The field is empty but the program is for foreign citizens to study in Romania, implying they are at a stage prior to the degree they are applying for."
+      },
+      {
+        "field": "fundedLevels",
+        "problem": "The field is empty but the program offers scholarships for university studies."
       }
     ],
-    "fixes": {},
+    "fixes": {
+      "applicantStages": null,
+      "fundedLevels": null
+    },
     "passedFields": [
       "eligibility.minMarks",
       "eligibility.other",
       "guide.steps",
       "details",
+      "cycles[0].apply.url",
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -74,7 +82,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6467,
-    "outputTokens": 3586
+    "inputTokens": 6590,
+    "outputTokens": 2282
   }
 }

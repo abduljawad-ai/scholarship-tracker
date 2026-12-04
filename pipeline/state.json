@@ -122,13 +122,13 @@
         "2026-12-01": 74,
         "2026-12-02": 344,
         "2026-12-03": 66,
-        "2026-12-04": 15
+        "2026-12-04": 16
       },
       "tokensByDay": {
         "2026-12-01": 113911,
         "2026-12-02": 816989,
         "2026-12-03": 144750,
-        "2026-12-04": 10662
+        "2026-12-04": 14771
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -298,13 +298,13 @@
             "2026-12-01": 27,
             "2026-12-02": 39,
             "2026-12-03": 4,
-            "2026-12-04": 1
+            "2026-12-04": 2
           },
           "tokensByDay": {
             "2026-12-01": 52119,
             "2026-12-02": 100883,
             "2026-12-03": 7839,
-            "2026-12-04": 463
+            "2026-12-04": 4572
           },
           "cooldownUntil": "2026-12-01T18:02:37.848Z",
           "lastError": "lease failed",
@@ -320,13 +320,13 @@
         "2026-12-01": 333,
         "2026-12-02": 401,
         "2026-12-03": 672,
-        "2026-12-04": 39
+        "2026-12-04": 43
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
         "2026-12-03": 1699392,
-        "2026-12-04": 121664
+        "2026-12-04": 131926
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -377,13 +377,13 @@
             "2026-12-01": 92,
             "2026-12-02": 122,
             "2026-12-03": 228,
-            "2026-12-04": 14
+            "2026-12-04": 15
           },
           "tokensByDay": {
             "2026-12-01": 151993,
             "2026-12-02": 85472,
             "2026-12-03": 569990,
-            "2026-12-04": 45270
+            "2026-12-04": 47450
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -395,13 +395,13 @@
             "2026-12-01": 113,
             "2026-12-02": 119,
             "2026-12-03": 232,
-            "2026-12-04": 13
+            "2026-12-04": 14
           },
           "tokensByDay": {
             "2026-12-01": 183827,
             "2026-12-02": 71697,
             "2026-12-03": 613109,
-            "2026-12-04": 36250
+            "2026-12-04": 39606
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -414,13 +414,13 @@
             "2026-12-01": 128,
             "2026-12-02": 160,
             "2026-12-03": 212,
-            "2026-12-04": 12
+            "2026-12-04": 14
           },
           "tokensByDay": {
             "2026-12-01": 215195,
             "2026-12-02": 182600,
             "2026-12-03": 516293,
-            "2026-12-04": 40144
+            "2026-12-04": 44870
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -17482,34 +17482,35 @@
     "ministry-of-foreign-affairs-mae-romania": {
       "seedId": "romanian-government-scholarships",
       "programId": "ministry-of-foreign-affairs-mae-romania",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "eligibility.minMarks",
         "eligibility.other",
         "guide.steps",
         "details",
+        "cycles[0].apply.url",
         "cycles[0].label"
       ],
       "attempts": 12,
-      "notes": "The Ministry of Foreign Affairs (MAE) Romania scholarship is a government-funded program for non-EU citizens. The program requires candidates to have good academic results, specifically a minimum average of 7 or a 'Good' score in their last graduated school. The application process involves creating an account on the official portal, submitting an application, and awaiting results.",
+      "notes": "The Ministry of Foreign Affairs (MAE) Scholarships are provided by the Romanian government for non-EU citizens. The program requires candidates to have good academic results, specifically a minimum average of 7 or a 'Good' score in their previous studies. The application process involves creating an account on the official portal, submitting an application, and awaiting results.",
       "sources": [
         "https://scholarships.studyinromania.gov.ro/"
       ],
       "sourceHashes": {
-        "https://scholarships.studyinromania.gov.ro/": "5542bcd35a9ee830cd37819c2d675649eab2d8889933bdd31871933888a7dc03",
+        "https://scholarships.studyinromania.gov.ro/": "b5b4ae0ba45e01506e4ab5715e9057c442c564a6e1d3bd72161fbb6a9ed7b0cb",
         "https://studyinromania.gov.ro/mfa_2026-2027": "6cffaa97678a7266ff7d3f9a000a71f0eb9bda3b3cada011beb73283477dc97d",
         "https://scholarships.studyinromania.gov.ro/?page=about-the-programme": "bc34cafd4f444dfa8724656af2e06786f35a2f19849a67425fb9ef9670115f89",
         "https://scholarships.studyinromania.gov.ro/scholarship-auth": "a7c66b913f2a868630c096ef737e8bfe82eb0f410aaf98929f9ca92f86b9563b",
         "https://scholarships.studyinromania.gov.ro/scholarship-faq": "94aebfde4d42be57f41644c2bd61cf69c134ed66c5662b90993efc87a3bb9145",
         "https://scholarships.studyinromania.gov.ro/scholarship-about": "32277fcc1798dac5fab08ffb26142eec0a4a283886253b9d58a8c43c2608f370"
       },
-      "lastResearchedAt": "2026-12-03T10:39:09.018Z",
-      "turns": 79,
-      "fetches": 26,
+      "lastResearchedAt": "2026-12-04T02:19:05.746Z",
+      "turns": 82,
+      "fetches": 27,
       "searches": 9,
-      "inputTokens": 162068,
-      "outputTokens": 32145,
+      "inputTokens": 168658,
+      "outputTokens": 34427,
       "lastError": null,
       "updatedAt": "2026-12-04T02:19:05.746Z"
     },
@@ -17956,7 +17957,7 @@
     "international-cooperation-and-development-fund-taiwanicdf": {
       "seedId": "taiwan-icdf-higher-education-scholarship",
       "programId": "international-cooperation-and-development-fund-taiwanicdf",
-      "status": "failed",
+      "status": "researching",
       "verification": "failed",
       "passedFields": [
         "fundedLevels",
@@ -17967,7 +17968,7 @@
         "funding.otherBenefits",
         "cycles[0].label"
       ],
-      "attempts": 11,
+      "attempts": 12,
       "notes": "The TaiwanICDF International Higher Education Scholarship Program is a government‑funded scholarship administered by the International Cooperation and Development Fund of Taiwan; the official page lists sections on eligibility, application procedure and regulations but provides no specific details on eligibility criteria, funding amounts, application dates or required documents.",
       "sources": [
         "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2"
@@ -17990,8 +17991,8 @@
       "searches": 13,
       "inputTokens": 106391,
       "outputTokens": 19518,
-      "lastError": "no passed fields",
-      "updatedAt": "2026-12-03T10:39:09.018Z"
+      "lastError": null,
+      "updatedAt": "2026-12-04T02:19:05.746Z"
     },
     "ytb-islamic-development-bank-isdb-joint-scholarship-program-": {
       "seedId": "program:ytb-islamic-development-bank-isdb-joint-scholarship-program-",
