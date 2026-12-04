@@ -1,8 +1,8 @@
 {
   "programId": "islamic-development-bank-isdb",
   "seedId": "isdb-scholarship-programmes",
-  "researchedAt": "2026-12-04T02:19:05.746Z",
-  "notes": "The IsDB Scholarship Programs 2027-2028 aim to develop human capital through undergraduate, master and PhD scholarships, targeting Muslim communities and member countries, with a history dating back to 1983.",
+  "researchedAt": "2026-12-04T02:22:45.574Z",
+  "notes": "The Islamic Development Bank (IsDB) offers various scholarship programs including undergraduate, master's, and PhD/post-doctoral research opportunities, specifically targeting Muslim communities in non-Member Countries and students from Member Countries to foster human capital development.",
   "sources": [
     {
       "url": "https://www.isdb.org/scholarships",
@@ -13,45 +13,47 @@
   ],
   "support": [
     {
-      "field": "fundedLevels",
-      "value": [
-        "bachelor",
-        "master",
-        "phd"
-      ],
+      "field": "cycles[0].apply.url",
+      "value": "https://www.isdb.org/scholarships",
       "sourceUrl": "https://www.isdb.org/scholarships",
-      "quote": "In response to the need to strengthen the human resources of Muslim communities in non-Member Countries (non-MCs), IsDB launched its Undergraduate Scholarship Program in 1983 under the title Scholarship Program for Muslim Communities (SPMC). Building on a decade of experience with the SPMC, IsDB established the Merit Scholarship Program (MSP) in 1992 to support Ph.D. studies and post-doctoral research in applied sciences and high technology, with the aim of strengthening the scientific, technological, and research capacities of institutions in Member Countries (MCs). Subsequently, in 1998, IsDB launched the Master of Science Scholarship Program (M.Sc.) as a feeder program for the MSP, recognizing that 20 of the Least Developed Member Countries (LDMCs) had been unable to benefit from the latter. In 2019, IsDB launched the ICF Undergraduate Scholarship Program for LDMCs."
+      "quote": "Scholarship Programs 2027 - 2028"
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "fundedLevels",
-        "problem": "The page mentions specific programs (SPMC, MSP, M.Sc., ICF) but does not explicitly list 'bachelor', 'master', and 'phd' as a single unified set of funded levels for all applicants; the programs are segmented by target group (Member Countries vs Non-Member Countries)."
+        "field": "applicantStages",
+        "problem": "The applicantStages field incorrectly lists bachelor and master as current stages for programs that are intended for students at lower levels (e.g., undergraduate programs for intermediate students)."
       },
       {
-        "field": "details",
-        "problem": "The details section is empty despite the draft including a heading for 'Introduction'."
+        "field": "funding.type",
+        "problem": "The funding type is unknown, but the source indicates it is a scholarship program, which typically implies full or partial funding."
       }
     ],
     "fixes": {
-      "fundedLevels": []
+      "funding.type": null
     },
     "passedFields": [
+      "fundedLevels",
+      "fields",
+      "eligibility.nationalities",
+      "eligibility.other",
+      "details",
+      "cycles[0].apply.url",
       "cycles[0].label",
-      "fundedLevels"
+      "funding.type"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
-    "warning": null,
-    "independent": true
+    "keyLabel": "gemini:2",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6516,
-    "outputTokens": 3063
+    "inputTokens": 6758,
+    "outputTokens": 1649
   }
 }

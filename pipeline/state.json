@@ -320,13 +320,13 @@
         "2026-12-01": 333,
         "2026-12-02": 401,
         "2026-12-03": 672,
-        "2026-12-04": 100
+        "2026-12-04": 101
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
         "2026-12-03": 1699392,
-        "2026-12-04": 298120
+        "2026-12-04": 301262
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -395,13 +395,13 @@
             "2026-12-01": 113,
             "2026-12-02": 119,
             "2026-12-03": 232,
-            "2026-12-04": 35
+            "2026-12-04": 36
           },
           "tokensByDay": {
             "2026-12-01": 183827,
             "2026-12-02": 71697,
             "2026-12-03": 613109,
-            "2026-12-04": 97585
+            "2026-12-04": 100727
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -18026,14 +18026,20 @@
     "islamic-development-bank-isdb": {
       "seedId": "isdb-scholarship-programmes",
       "programId": "islamic-development-bank-isdb",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
+        "fundedLevels",
+        "fields",
+        "eligibility.nationalities",
+        "eligibility.other",
+        "details",
+        "cycles[0].apply.url",
         "cycles[0].label",
-        "fundedLevels"
+        "funding.type"
       ],
       "attempts": 13,
-      "notes": "The IsDB Scholarship Programs 2027-2028 aim to develop human capital through undergraduate, master and PhD scholarships, targeting Muslim communities and member countries, with a history dating back to 1983.",
+      "notes": "The Islamic Development Bank (IsDB) offers various scholarship programs including undergraduate, master's, and PhD/post-doctoral research opportunities, specifically targeting Muslim communities in non-Member Countries and students from Member Countries to foster human capital development.",
       "sources": [
         "https://www.isdb.org/scholarships"
       ],
@@ -18046,12 +18052,12 @@
         "https://www.isdb.org/islamic-republic-of-pakistan": "025a4a88b31d3f30d9693ebc2995dd45b3cb57cf2828e9ffd322abc5432de280",
         "https://www.isdb.org/scholarships/call-for-applicants": "5e75b2f2c3523ea7d7e1bbc66d9531fa7a5d0ea2650a1f886bdd3e5b9a90cf1c"
       },
-      "lastResearchedAt": "2026-12-04T02:19:05.746Z",
-      "turns": 55,
-      "fetches": 19,
+      "lastResearchedAt": "2026-12-04T02:22:45.574Z",
+      "turns": 58,
+      "fetches": 20,
       "searches": 21,
-      "inputTokens": 126316,
-      "outputTokens": 24850,
+      "inputTokens": 133074,
+      "outputTokens": 26499,
       "lastError": null,
       "updatedAt": "2026-12-04T02:22:45.574Z"
     },
