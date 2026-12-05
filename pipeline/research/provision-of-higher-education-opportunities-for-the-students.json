@@ -1,8 +1,8 @@
 {
   "programId": "provision-of-higher-education-opportunities-for-the-students",
   "seedId": "hec-balochistan-fata-opportunities",
-  "researchedAt": "2026-12-04T02:29:41.080Z",
-  "notes": "The Provision of Higher Education Opportunities for the Students of Balochistan & Erstwhile FATA (Phase-III) is a national scholarship program provided by the Higher Education Commission (HEC) of Pakistan. It focuses on supporting students from specific regions in pursuing higher education, requiring applicants to independently secure admission at their chosen institutions while HEC provides the scholarship funding.",
+  "researchedAt": "2026-12-05T03:15:07.854Z",
+  "notes": "The Provision of Higher Education Opportunities for the Students of Balochistan & Erstwhile FATA (Phase-III) is a government-funded scholarship program managed by the Higher Education Commission (HEC) of Pakistan. It provides financial support for students from these regions to pursue higher education, though applicants must independently secure admission to their chosen institutions.",
   "sources": [
     {
       "url": "https://www.hec.gov.pk/english/scholarshipsgrants/BF-III/Pages/default.aspx",
@@ -23,12 +23,6 @@
       "value": "2026-12-14",
       "sourceUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/BF-III/Pages/default.aspx",
       "quote": "The deadline for submission of online applications is Monday, December 14, 2026."
-    },
-    {
-      "field": "cycles[0].apply.url",
-      "value": "https://www.hec.gov.pk/english/scholarshipsgrants/BF-III/Pages/default.aspx",
-      "sourceUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/BF-III/Pages/default.aspx",
-      "quote": "Applicants are advised to regularly check their email accounts and the HEC website for updates."
     }
   ],
   "verifier": {
@@ -36,31 +30,26 @@
     "problems": [
       {
         "field": "fundedLevels",
-        "problem": "The funded levels are missing; the source indicates this is for undergraduate studies."
+        "problem": "The draft is missing the funded level, which is explicitly stated as 'undergraduate' in the source."
       },
       {
         "field": "applicantStages",
-        "problem": "The applicant stages are missing; the source indicates candidates must hold a valid Domicile/Local Certificate of Balochistan or Erstwhile FATA."
-      },
-      {
-        "field": "cycles[0].apply.url",
-        "problem": "The apply URL is missing, but the source provides a 'Click here to Apply' link."
+        "problem": "The draft is missing the applicant stage, which is 'intermediate' (as they are applying for undergraduate studies)."
       }
     ],
     "fixes": {
       "fundedLevels": [
         "bachelor"
-      ],
-      "cycles[0].apply.url": "https://scholarship.hec.gov.pk/"
+      ]
     },
     "passedFields": [
       "eligibility.nationalities",
       "eligibility.other",
+      "funding.otherBenefits",
       "details",
       "cycles[0].dates.deadline",
       "cycles[0].label",
-      "fundedLevels",
-      "cycles[0].apply.url"
+      "fundedLevels"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:8",
@@ -71,7 +60,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 7877,
-    "outputTokens": 2413
+    "inputTokens": 7792,
+    "outputTokens": 2096
   }
 }
