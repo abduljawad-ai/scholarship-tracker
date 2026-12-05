@@ -339,14 +339,14 @@
         "2026-12-02": 401,
         "2026-12-03": 672,
         "2026-12-04": 225,
-        "2026-12-05": 60
+        "2026-12-05": 65
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
         "2026-12-03": 1699392,
         "2026-12-04": 657220,
-        "2026-12-05": 181848
+        "2026-12-05": 194346
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -398,14 +398,14 @@
             "2026-12-02": 122,
             "2026-12-03": 228,
             "2026-12-04": 74,
-            "2026-12-05": 23
+            "2026-12-05": 26
           },
           "tokensByDay": {
             "2026-12-01": 151993,
             "2026-12-02": 85472,
             "2026-12-03": 569990,
             "2026-12-04": 218159,
-            "2026-12-05": 65674
+            "2026-12-05": 73367
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -418,14 +418,14 @@
             "2026-12-02": 119,
             "2026-12-03": 232,
             "2026-12-04": 76,
-            "2026-12-05": 22
+            "2026-12-05": 24
           },
           "tokensByDay": {
             "2026-12-01": 183827,
             "2026-12-02": 71697,
             "2026-12-03": 613109,
             "2026-12-04": 218603,
-            "2026-12-05": 68160
+            "2026-12-05": 72965
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -17067,13 +17067,13 @@
     "nus-singapore-scholarships": {
       "seedId": "nus-singapore-scholarships",
       "programId": "nus-singapore-scholarships",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
         "cycles[0].label"
       ],
-      "attempts": 15,
+      "attempts": 16,
       "notes": "The Science & Technology Undergraduate Scholarship is listed on NUS’s scholarships page among other scholarships for fresh­men, but no further details are provided.",
       "sources": [
         "https://nus.edu.sg/oam/scholarships"
@@ -17093,7 +17093,7 @@
       "inputTokens": 70995,
       "outputTokens": 18248,
       "lastError": null,
-      "updatedAt": "2026-12-04T02:29:41.080Z"
+      "updatedAt": "2026-12-05T03:15:07.854Z"
     },
     "unsw-international-scholarships": {
       "seedId": "unsw-international-scholarships",
@@ -17855,9 +17855,12 @@
       "programId": "university-of-british-columbia-ubc",
       "status": "published",
       "verification": "partial",
-      "passedFields": [],
-      "attempts": 15,
-      "notes": "The provided page excerpt only shows navigation links for UBC's website and does not contain specific information about the International Scholars Program such as eligibility, funding, application dates, or required documents.",
+      "passedFields": [
+        "details",
+        "cycles[0].label"
+      ],
+      "attempts": 16,
+      "notes": "The International Scholars Program at the University of British Columbia (UBC) is a financial aid initiative for international students. The provided page excerpts confirm the program's existence but do not contain specific eligibility criteria, funding details, or application deadlines.",
       "sources": [
         "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/"
       ],
@@ -17865,14 +17868,14 @@
         "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/": "b9d58dd7f0135807090d30725b793491a8b23595d6a0a73a00cf88e0f0a42b24",
         "https://undergraduatescholarships.ubc.ca/prog/2027_international_scholars_program_application/": "968f410b3e708c634d5dfdd18bd5ee2f52899abcee4a9b6aeabd3252f6a17b44"
       },
-      "lastResearchedAt": "2026-12-04T02:29:41.080Z",
-      "turns": 34,
-      "fetches": 16,
+      "lastResearchedAt": "2026-12-05T03:15:07.854Z",
+      "turns": 37,
+      "fetches": 17,
       "searches": 3,
-      "inputTokens": 79872,
-      "outputTokens": 18420,
+      "inputTokens": 86302,
+      "outputTokens": 19683,
       "lastError": null,
-      "updatedAt": "2026-12-04T02:29:41.080Z"
+      "updatedAt": "2026-12-05T03:15:07.854Z"
     },
     "hec-law-graduates-scholarship-program": {
       "seedId": "hec-law-graduates-scholarship-program",
@@ -18392,7 +18395,7 @@
         "funding.monthlyStipend",
         "applicantStages"
       ],
-      "attempts": 15,
+      "attempts": 16,
       "notes": "Confirmed University of Melbourne Graduate Research Scholarships for international and domestic students. Provides full fee offset and living allowance. Application is integrated with the course application; no separate application required. No specific deadline found as it is a rolling/integrated process.",
       "sources": [
         "https://scholarships.unimelb.edu.au/awards/graduate-research-scholarships"
@@ -18407,7 +18410,7 @@
       "inputTokens": 23421,
       "outputTokens": 10885,
       "lastError": "no page read",
-      "updatedAt": "2026-12-04T02:29:41.080Z"
+      "updatedAt": "2026-12-05T03:15:07.854Z"
     },
     "university-of-toronto": {
       "seedId": "utoronto-lester-b-pearson-scholarship",
