@@ -1,8 +1,8 @@
 {
   "programId": "hec-post-doctoral-fellowship-programme",
   "seedId": "hec-post-doctoral-fellowship-programme",
-  "researchedAt": "2026-12-04T02:29:41.080Z",
-  "notes": "The Post Doctoral Fellowship Program Phase-III is a national-level initiative by the Higher Education Commission (HEC) of Pakistan, offering 1000 fellowships over five years to faculty members and researchers at public and private universities and R&D organizations.",
+  "researchedAt": "2026-12-05T03:15:07.854Z",
+  "notes": "The Post Doctoral Fellowship Program Phase-III is a national initiative by the Higher Education Commission (HEC) of Pakistan, offering 1000 fellowships over five years to faculty members and researchers at public and private universities and R&D organizations.",
   "sources": [
     {
       "url": "https://www.hec.gov.pk/english/scholarshipsgrants/postdoc/Pages/default.aspx",
@@ -20,7 +20,7 @@
   "support": [
     {
       "field": "eligibility.other",
-      "value": "Seventy percent slots are reserved for faculty members of public sector universities and institutes, private universities are given 15 percent slots and 15 percent of these slots are kept for public sector R&D organizations (recognized by Pakistan Council of Science and Technology).",
+      "value": "Faculty members of public sector universities and institutes, private universities are given 15 percent slots and 15 percent of these slots are kept for public sector R&D organizations (recognized by Pakistan Council of Science and Technology).",
       "sourceUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/postdoc/Pages/default.aspx",
       "quote": "Seventy percent slots are reserved for faculty members of public sector universities and institutes, private universities are given 15 percent slots and 15 percent of these slots are kept for public sector R&D organizations (recognized by Pakistan Council of Science and Technology)."
     },
@@ -42,14 +42,16 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicant must already hold a PhD degree to apply for a Post Doctoral Fellowship, therefore the applicant stage should be 'phd' (as they are already PhD holders) but the draft implies they are currently pursuing a PhD."
+        "problem": "The applicant must already hold a PhD to apply for a Post Doctoral Fellowship, so the applicant stage should be 'phd' (as they are already PhD holders), but the draft lists 'phd' as the funded level. The applicant stage should reflect the current status of the applicant, which is a PhD holder."
       },
       {
-        "field": "apply.url",
-        "problem": "The draft lists the apply URL as null, but the source page explicitly provides the application portal: https://pdfp.hec.gov.pk"
+        "field": "cycles[0].apply.url",
+        "problem": "The draft has null for the apply URL, but the source explicitly provides the application portal: https://pdfp.hec.gov.pk"
       }
     ],
-    "fixes": {},
+    "fixes": {
+      "cycles[0].apply.url": "https://pdfp.hec.gov.pk"
+    },
     "passedFields": [
       "fundedLevels",
       "fields",
@@ -57,10 +59,11 @@
       "eligibility.other",
       "guide.documents",
       "details",
-      "cycles[0].label"
+      "cycles[0].label",
+      "cycles[0].apply.url"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -68,7 +71,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 8146,
-    "outputTokens": 2780
+    "inputTokens": 8082,
+    "outputTokens": 2393
   }
 }
