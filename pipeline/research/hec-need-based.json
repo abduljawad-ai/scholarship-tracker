@@ -1,50 +1,63 @@
 {
   "programId": "hec-need-based",
   "seedId": "hec",
-  "researchedAt": "2026-12-02T21:13:36.405Z",
-  "notes": "The HEC Need-Based Scholarship is a program for financially disadvantaged students enrolled in participating public sector universities in Pakistan. Applications are handled internally by the university's Financial Aid Office (FAO). There is no centralized application portal or deadline.",
+  "researchedAt": "2026-12-05T03:15:07.854Z",
+  "notes": "The HEC Need-Based Scholarship is a government-funded program in Pakistan designed to support financially disadvantaged students enrolled in participating public sector universities. It aims to provide access to higher education for talented but needy individuals to improve their socio-economic status.",
   "sources": [
     {
       "url": "https://www.hec.gov.pk/english/scholarshipsgrants/NBS/Pages/default.aspx",
       "title": null,
       "parentUrl": null,
       "class": "gov"
+    },
+    {
+      "url": "https://www.hec.gov.pk/english/scholarshipsgrants/Pages/default.aspx",
+      "title": null,
+      "parentUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/NBS/Pages/default.aspx",
+      "class": "gov"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "eligibility.other",
+      "value": "Financially disadvantaged students",
+      "sourceUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/NBS/Pages/default.aspx",
+      "quote": "Scholarships have been announced for financially disadvantaged students at participating public sector Universities/Institutions and their campuses which are receiving annual recurring grant through Higher Education Commission, Islamabad."
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "fundedLevels",
-        "problem": "The page does not specify the degree levels (bachelor/master) covered by the scholarship."
+        "field": "applicantStages",
+        "problem": "The draft lists 'intermediate' and 'bachelor' as applicant stages, but the source does not specify the current academic stage of the applicants, only that they must be enrolled in participating public sector universities."
       },
       {
-        "field": "applicantStages",
-        "problem": "The page does not specify the applicant stages."
+        "field": "fundedLevels",
+        "problem": "The source does not explicitly state that the scholarship covers both bachelor and master levels; it refers generally to 'Need Based Scholarships' for students at public sector universities."
       }
     ],
     "fixes": {
-      "fundedLevels": [],
-      "applicantStages": []
+      "applicantStages": [],
+      "fundedLevels": []
     },
     "passedFields": [
+      "fields",
       "eligibility.nationalities",
       "eligibility.other",
-      "funding.type",
-      "funding.otherBenefits",
       "details",
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
-    "warning": "same-provider-key"
+    "keyLabel": "gemini:2",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
-    "turns": 2,
-    "fetches": 1,
+    "turns": 4,
+    "fetches": 2,
     "searches": 0,
-    "inputTokens": 4403,
-    "outputTokens": 1590
+    "inputTokens": 7385,
+    "outputTokens": 1893
   }
 }
