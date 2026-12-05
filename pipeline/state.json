@@ -338,14 +338,14 @@
         "2026-12-02": 401,
         "2026-12-03": 672,
         "2026-12-04": 225,
-        "2026-12-05": 11
+        "2026-12-05": 12
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
         "2026-12-03": 1699392,
         "2026-12-04": 657220,
-        "2026-12-05": 34717
+        "2026-12-05": 38758
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -438,14 +438,14 @@
             "2026-12-02": 160,
             "2026-12-03": 212,
             "2026-12-04": 75,
-            "2026-12-05": 3
+            "2026-12-05": 4
           },
           "tokensByDay": {
             "2026-12-01": 215195,
             "2026-12-02": 182600,
             "2026-12-03": 516293,
             "2026-12-04": 220458,
-            "2026-12-05": 9843
+            "2026-12-05": 13884
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -18555,7 +18555,7 @@
     "hec-overseas-scholarships-ms-phd": {
       "seedId": "hec-overseas-scholarships-ms-phd",
       "programId": "hec-overseas-scholarships-ms-phd",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -18563,24 +18563,29 @@
         "eligibility.nationalities",
         "eligibility.other",
         "funding.type",
+        "funding.otherBenefits",
+        "guide.documents",
         "details",
+        "cycles[0].dates.deadline",
         "cycles[0].label",
         "applicantStages"
       ],
       "attempts": 3,
-      "notes": "The HEC Overseas Scholarships for MS/MPhil leading to PhD (Phase-II) is a government-funded program for Pakistani students. The official page explicitly states that the program is currently closed for new awards. I have sufficient information to draft the entry based on the provided official HEC page.",
+      "notes": "The Higher Education Commission (HEC) of Pakistan offers the Overseas Scholarship for MS/M.Phil Leading to PhD in Selected Fields (Phase-III) to support Pakistani and AJK nationals in pursuing advanced studies at top-ranked global universities. The program aims to develop highly qualified human resources in emerging technologies and priority disciplines to contribute to Pakistan's socio-economic development. While Phase-II is closed, Phase-III is currently active with specific application procedures and documentation requirements.",
       "sources": [
-        "https://www.hec.gov.pk/english/scholarshipsgrants/OSSP/Pages/default.aspx"
+        "https://www.hec.gov.pk/english/scholarshipsgrants/OSSP/Pages/default.aspx",
+        "https://www.hec.gov.pk/english/scholarshipsgrants/OSSPhase-III/Pages/default.aspx"
       ],
       "sourceHashes": {
-        "https://www.hec.gov.pk/english/scholarshipsgrants/OSSP/Pages/default.aspx": "74aab36775eb5360f700da1bf18e151b171bd6a62672cb3ee8798ec9cef7e00c"
+        "https://www.hec.gov.pk/english/scholarshipsgrants/OSSP/Pages/default.aspx": "2ac3399ddb4613cd80005ba895a89ddbe3243df430fc304cc0c4a45eadd1831f",
+        "https://www.hec.gov.pk/english/scholarshipsgrants/OSSPhase-III/Pages/default.aspx": "79dda5938ea99576ccf57ec9d17269d6819132b42d3ba73e963b5e264b667411"
       },
-      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
-      "turns": 4,
-      "fetches": 2,
+      "lastResearchedAt": "2026-12-05T03:15:07.854Z",
+      "turns": 7,
+      "fetches": 4,
       "searches": 0,
-      "inputTokens": 8185,
-      "outputTokens": 2780,
+      "inputTokens": 16703,
+      "outputTokens": 5144,
       "lastError": null,
       "updatedAt": "2026-12-05T03:15:07.854Z"
     },
