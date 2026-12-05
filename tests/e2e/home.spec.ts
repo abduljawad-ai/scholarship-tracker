@@ -372,13 +372,17 @@ test('the home feed carries no unconfirmed leads', async ({ page }) => {
   ).toBeVisible()
 })
 
-test('the hero loads last and reserves its space', async ({ page }) => {
+test('the hero is the only high-priority image and reserves its space', async ({
+  page,
+}) => {
   await page.goto('/')
   const img = page.locator('.lp-hero-wash img')
-  await expect(img).toHaveAttribute('loading', 'lazy')
-  await expect(img).toHaveAttribute('fetchpriority', 'low')
+  // It is the LCP element: never lazy-load it, and never let anything else
+  // compete with it for the first round trip.
+  await expect(img).toHaveAttribute('loading', 'eager')
+  await expect(img).toHaveAttribute('fetchpriority', 'high')
   await expect(img).toHaveAttribute('width', /^\d+$/)
   await expect(img).toHaveAttribute('height', /^\d+$/)
   await expect(page.locator('.lp-hero-wash source[type="image/avif"]')).toHaveCount(1)
-  await expect(page.locator('img[fetchpriority="high"]')).toHaveCount(0)
+  await expect(page.locator('img[fetchpriority="high"]')).toHaveCount(1)
 })

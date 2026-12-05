@@ -9,6 +9,11 @@ const site = 'https://scholarships-pk.pages.dev'
 
 export default defineConfig({
   site,
+  // The stylesheets are render-blocking. Inline them so first paint and the
+  // hero fetch do not wait for a second round trip on a high-latency link.
+  build: {
+    inlineStylesheets: 'always',
+  },
   // Phones have no hover. Prefetch on touchstart/mousedown so the next
   // document is already in flight while the finger lifts.
   prefetch: {
