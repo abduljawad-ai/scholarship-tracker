@@ -1265,7 +1265,9 @@ export interface ResearchResult {
 
 Add `"blocked"` to the session status unions in `orchestrator.ts` (the
 `SessionOutcome` status) and in `types.ts` (`RunReport["sessions"][number]
-["status"]`). TypeScript will point at every switch that must handle it.
+["status"]`). The durable `SessionCheckpoint` status and the Zod enum in
+`state.ts` also carry it, and `pruneState` treats a blocked session as finished.
+TypeScript will point at every switch that must handle it.
 
 **Behaviour**
 

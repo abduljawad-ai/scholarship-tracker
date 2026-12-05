@@ -359,7 +359,7 @@ describe('runSinglePass', () => {
       },
     } as never)
 
-    expect(outcome.result.status).toBe('failed')
+    expect(outcome.result.status).toBe('blocked')
     expect(outcome.result.error).toBe('no page read')
     expect(outcome.verification).toBeNull()
     expect(outcome.result.warnings.join(' ')).toContain('HTTP 500')

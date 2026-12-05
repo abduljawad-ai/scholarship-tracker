@@ -180,7 +180,7 @@ export async function runSinglePass(deps: SinglePassDeps): Promise<SinglePassOut
     config.singlePass.maxCandidates,
   )
   if (candidates.length === 0) {
-    return fail("failed", "no official candidate page")
+    return fail("blocked", "no official candidate page")
   }
 
   // 2. Route. One cheap call only when there is a real choice to make.
@@ -231,7 +231,7 @@ export async function runSinglePass(deps: SinglePassDeps): Promise<SinglePassOut
   result.warnings.push(...prefetched.warnings)
   const pages = prefetched.pages
   if (pages.length === 0) {
-    return fail("failed", "no page read")
+    return fail("blocked", "no page read")
   }
   const pageMap = new Map(pages.map((page) => [page.finalUrl, page]))
 

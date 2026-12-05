@@ -183,7 +183,15 @@ const SessionCheckpointSchema = z
   .object({
     seedId: z.string().min(1),
     programId: z.string().min(1).nullable(),
-    status: z.enum(["pending", "researching", "verifying", "published", "failed", "paused"]),
+    status: z.enum([
+      "pending",
+      "researching",
+      "verifying",
+      "published",
+      "failed",
+      "blocked",
+      "paused",
+    ]),
     verification: z.enum(["passed", "partial", "failed"]).nullable(),
     passedFields: z.array(z.string()),
     attempts: z.number().int().min(0),
@@ -1102,11 +1110,13 @@ export function pruneState(
     search = { ...search, cache }
   }
 
-  // A finished session is history after the window; a paused or failed one
-  // still carries the notes the next run needs, so it is never expired here.
+  // A finished session (published, failed, or blocked) is history after the
+  // window; a paused one still carries the notes the next run needs, so it is
+  // never expired here.
   const sessions: PipelineState["sessions"] = {}
   for (const [key, session] of Object.entries(state.sessions)) {
-    const finished = session.status === "published" || session.status === "failed"
+    const finished =
+      session.status === "published" || session.status === "failed" || session.status === "blocked"
     const at = Date.parse(session.updatedAt)
     if (!finished || Number.isNaN(at) || at >= sessionCutoff) sessions[key] = session
   }

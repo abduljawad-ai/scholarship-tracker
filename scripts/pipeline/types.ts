@@ -409,7 +409,7 @@ export interface DiscoveryState {
 export interface SessionCheckpoint {
   seedId: string
   programId: string | null
-  status: "pending" | "researching" | "verifying" | "published" | "failed" | "paused"
+  status: "pending" | "researching" | "verifying" | "published" | "failed" | "blocked" | "paused"
   verification: "passed" | "partial" | "failed" | null
   passedFields: string[]
   /** Research attempts across runs, not turns. */
@@ -509,6 +509,8 @@ export interface RunReport {
   unchanged: string[]
   skipped: string[]
   failed: { item: string; error: string }[]
+  /** Sources whose page could not be read; retried next run, not a failure. */
+  blocked: string[]
   paused: string[]
   unhealthy: string[]
   /** Monitor-only sources whose page changed; a human must review them. */
@@ -527,7 +529,7 @@ export interface RunReport {
   sessions: Array<{
     seedId: string
     programId: string | null
-    status: "published" | "unchanged" | "failed" | "paused" | "skipped"
+    status: "published" | "unchanged" | "failed" | "blocked" | "paused" | "skipped"
     verification: "passed" | "partial" | "failed" | null
     turns: number
     /** Every provider request, including retries; `turns` is parsed replies. */

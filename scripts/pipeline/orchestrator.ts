@@ -283,7 +283,7 @@ interface SessionOutcome {
   seed: ResearchSeed
   /** The matched or newly created program, known once the session resolves it. */
   programId: string | null
-  status: "published" | "unchanged" | "failed" | "paused" | "skipped"
+  status: "published" | "unchanged" | "failed" | "blocked" | "paused" | "skipped"
   result: ResearchResult | null
   error: string | null
   verification: SessionCheckpoint["verification"]
@@ -553,6 +553,27 @@ export async function runPipeline(options: OrchestratorOptions): Promise<Orchest
           status: "paused",
           result: withSpent,
           error: result.error ?? "budget",
+          verification: session.verification,
+          verifier: null,
+          commit: null,
+        }
+        break
+      }
+
+      if (result.status === "blocked") {
+        session = addUsage(session, result)
+        session.status = "blocked"
+        session.lastError = result.error
+        session.updatedAt = now.toISOString()
+        persistSession(session)
+        // The host was unreachable or refused the read. A second attempt in the
+        // same run would hit the same wall, so leave it for the next run.
+        outcome = {
+          seed,
+          programId,
+          status: "blocked",
+          result: withSpent,
+          error: result.error,
           verification: session.verification,
           verifier: null,
           commit: null,
@@ -860,6 +881,9 @@ export async function runPipeline(options: OrchestratorOptions): Promise<Orchest
   const paused = outcomes
     .filter((entry) => entry.status === "paused")
     .map((entry) => entry.seed.seedId)
+  const blocked = outcomes
+    .filter((entry) => entry.status === "blocked")
+    .map((entry) => entry.seed.seedId)
   const skipped = outcomes
     .filter((entry) => entry.status === "skipped")
     .map((entry) => entry.error ?? "skipped")
@@ -893,11 +917,14 @@ export async function runPipeline(options: OrchestratorOptions): Promise<Orchest
     }
   })
 
-  const status: RunStatus = failed.length > 0 && published.length === 0
-    ? "failed"
-    : paused.length > 0
-      ? "paused"
-      : "complete"
+  // A blocked source is not actionable, but a run that published nothing is
+  // still a failed run: the site would show yesterday's date again.
+  const status: RunStatus =
+    published.length === 0 && (failed.length > 0 || blocked.length > 0)
+      ? "failed"
+      : paused.length > 0
+        ? "paused"
+        : "complete"
 
   const report: RunReport = {
     runId,
@@ -908,6 +935,7 @@ export async function runPipeline(options: OrchestratorOptions): Promise<Orchest
     unchanged: [],
     skipped,
     failed,
+    blocked,
     paused,
     unhealthy: [],
     review: [],

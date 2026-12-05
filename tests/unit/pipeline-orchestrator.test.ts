@@ -293,6 +293,28 @@ describe('runPipeline', () => {
     expect(result.report.sessions).toHaveLength(2)
   })
 
+  test('an unreadable source is blocked, not failed, and is not retried', async () => {
+    const base = deps({ dryRun: false })
+    base.config.engine = 'single-pass'
+    const complete = vi.fn()
+    const result = await runPipeline({
+      ...base,
+      seeds: [seed()],
+      complete,
+      fetchPage: async (url: string) => {
+        throw new Error(`HTTP 503 for ${url}`)
+      },
+    } as never)
+
+    expect(result.summary.failed).toEqual([])
+    expect(result.report.blocked).toEqual(['chevening'])
+    expect(result.report.sessions[0]?.status).toBe('blocked')
+    // A second attempt would hit the same unreachable host.
+    expect(complete).not.toHaveBeenCalled()
+    // Nothing published: the run still reports failed, so the exit code is honest.
+    expect(result.summary.status).toBe('failed')
+  })
+
   test('the single-pass engine verifies once, inside its own budget', async () => {
     const base = deps({ dryRun: false })
     base.config.engine = 'single-pass'

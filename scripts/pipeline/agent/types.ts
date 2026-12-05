@@ -137,7 +137,7 @@ export interface ResearchCheckpoint {
 }
 
 export interface ResearchResult {
-  status: "finished" | "budget" | "failed"
+  status: "finished" | "budget" | "blocked" | "failed"
   notes: string
   sources: SourceNote[]
   /** The pages this session read, for the verifier's excerpt window. */
