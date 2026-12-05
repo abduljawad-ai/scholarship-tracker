@@ -123,14 +123,14 @@
         "2026-12-02": 344,
         "2026-12-03": 66,
         "2026-12-04": 74,
-        "2026-12-05": 14
+        "2026-12-05": 15
       },
       "tokensByDay": {
         "2026-12-01": 113911,
         "2026-12-02": 816989,
         "2026-12-03": 144750,
         "2026-12-04": 101855,
-        "2026-12-05": 6668
+        "2026-12-05": 7115
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -294,13 +294,14 @@
             "2026-12-02": 44,
             "2026-12-03": 5,
             "2026-12-04": 8,
-            "2026-12-05": 1
+            "2026-12-05": 2
           },
           "tokensByDay": {
             "2026-12-01": 8700,
             "2026-12-02": 95175,
             "2026-12-03": 10137,
-            "2026-12-04": 16099
+            "2026-12-04": 16099,
+            "2026-12-05": 447
           },
           "cooldownUntil": "2026-12-01T18:02:44.934Z",
           "lastError": "lease failed",
@@ -338,14 +339,14 @@
         "2026-12-02": 401,
         "2026-12-03": 672,
         "2026-12-04": 225,
-        "2026-12-05": 27
+        "2026-12-05": 30
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
         "2026-12-03": 1699392,
         "2026-12-04": 657220,
-        "2026-12-05": 87529
+        "2026-12-05": 94266
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -397,14 +398,14 @@
             "2026-12-02": 122,
             "2026-12-03": 228,
             "2026-12-04": 74,
-            "2026-12-05": 9
+            "2026-12-05": 10
           },
           "tokensByDay": {
             "2026-12-01": 151993,
             "2026-12-02": 85472,
             "2026-12-03": 569990,
             "2026-12-04": 218159,
-            "2026-12-05": 27854
+            "2026-12-05": 29699
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -417,14 +418,14 @@
             "2026-12-02": 119,
             "2026-12-03": 232,
             "2026-12-04": 76,
-            "2026-12-05": 9
+            "2026-12-05": 10
           },
           "tokensByDay": {
             "2026-12-01": 183827,
             "2026-12-02": 71697,
             "2026-12-03": 613109,
             "2026-12-04": 218603,
-            "2026-12-05": 28792
+            "2026-12-05": 31199
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -438,14 +439,14 @@
             "2026-12-02": 160,
             "2026-12-03": 212,
             "2026-12-04": 75,
-            "2026-12-05": 9
+            "2026-12-05": 10
           },
           "tokensByDay": {
             "2026-12-01": 215195,
             "2026-12-02": 182600,
             "2026-12-03": 516293,
             "2026-12-04": 220458,
-            "2026-12-05": 30883
+            "2026-12-05": 33368
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -16747,10 +16748,10 @@
     "peef-master-level-scholarships": {
       "seedId": "peef-master-level-scholarships",
       "programId": "peef-master-level-scholarships",
-      "status": "failed",
+      "status": "researching",
       "verification": null,
       "passedFields": [],
-      "attempts": 15,
+      "attempts": 16,
       "notes": "The Punjab Educational Endowment Fund (PEEF) provides scholarships for students in Punjab, Pakistan. The official page provides general information but does not list specific current deadlines or a centralized application portal, as applications are processed through educational institutions.",
       "sources": [
         "https://www.peef.org.pk/peef-scholarships"
@@ -16762,8 +16763,8 @@
       "searches": 2,
       "inputTokens": 207651,
       "outputTokens": 66471,
-      "lastError": "no page read",
-      "updatedAt": "2026-12-04T02:29:41.080Z"
+      "lastError": null,
+      "updatedAt": "2026-12-05T03:15:07.854Z"
     },
     "peef-chief-minister-merit-scholarship": {
       "seedId": "peef-chief-minister-merit-scholarship",
@@ -18130,27 +18131,26 @@
     "dalda-foundation-trust": {
       "seedId": "dalda-foundation-scholarships",
       "programId": "dalda-foundation-trust",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
-        "eligibility.nationalities",
-        "cycles[0].label"
+        "eligibility.nationalities"
       ],
       "attempts": 15,
-      "notes": "The official website for the Dalda Foundation Trust provides information regarding HR professional development, organizational culture, and educational institutions, but contains no information regarding a scholarship program.",
+      "notes": "The provided page content for the Dalda Foundation Trust does not contain specific information regarding their scholarship program, eligibility criteria, funding details, or application cycles, as the text focuses on HR professional development and educational institutions.",
       "sources": [
         "https://daldafoundation.pk/"
       ],
       "sourceHashes": {
         "https://daldafoundation.pk/process-to-apply": "4431927f1c6ac44eb4b3c9a219a367039efe8ae2875abfee2e5b42f062daaa92",
-        "https://daldafoundation.pk/": "1a6ee268ef3f9ebe4ee50a5df282f82c65db850ba8490f4b73ef163d04601095"
+        "https://daldafoundation.pk/": "7ae4161d99caa83a2896b363a8a07dd87bf86fa8b4317da1a9fadbcd8cd913e7"
       },
-      "lastResearchedAt": "2026-12-04T02:26:16.395Z",
-      "turns": 81,
-      "fetches": 15,
+      "lastResearchedAt": "2026-12-05T03:15:07.854Z",
+      "turns": 84,
+      "fetches": 16,
       "searches": 2,
-      "inputTokens": 215894,
-      "outputTokens": 48732,
+      "inputTokens": 221663,
+      "outputTokens": 49700,
       "lastError": null,
       "updatedAt": "2026-12-05T03:15:07.854Z"
     },
