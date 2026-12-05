@@ -100,8 +100,33 @@ describe('createCommitQueue', () => {
     expect(result.error).toContain('nothing to commit')
   })
 
-  test('commitRun uses the run message and report path', async () => {
+  test('commitRunStatus commits the freshness file and state, then pushes', async () => {
     const { calls, runner } = recordingRunner('run-sha')
+    const queue = createCommitQueue({
+      cwd: '/repo',
+      branch: 'main',
+      push: true,
+      dryRun: false,
+      runner,
+    })
+
+    const result = await queue.commitRunStatus({
+      runId: 'r1',
+      statePath: 'pipeline/state.json',
+      runStatusPath: 'src/data/run-status.json',
+    })
+
+    expect(result.sha).toBe('run-sha')
+    const add = calls.find((call) => call[0] === 'add')!
+    expect(add).toContain('pipeline/state.json')
+    expect(add).toContain('src/data/run-status.json')
+    const commit = calls.find((call) => call[0] === 'commit')!
+    expect(commit[2]).toContain('data: record run r1')
+    expect(calls.some((call) => call[0] === 'push')).toBe(true)
+  })
+
+  test('commitRunStatus with no paths does nothing', async () => {
+    const { calls, runner } = recordingRunner()
     const queue = createCommitQueue({
       cwd: '/repo',
       branch: 'main',
@@ -110,16 +135,10 @@ describe('createCommitQueue', () => {
       runner,
     })
 
-    const result = await queue.commitRun({
-      runId: 'r1',
-      reportPath: 'pipeline/reports/r1.json',
-      statePath: 'pipeline/state.json',
-    })
+    const result = await queue.commitRunStatus({ runId: 'r1' })
 
-    expect(result.sha).toBe('run-sha')
-    const commit = calls.find((call) => call[0] === 'commit')!
-    expect(commit[2]).toContain('data: run r1')
-    expect(calls[0]).toContain('pipeline/reports/r1.json')
+    expect(result).toEqual({ sha: null, error: null })
+    expect(calls).toHaveLength(0)
   })
 
   test('every data commit starts with the Cloudflare Pages skip prefix', async () => {
@@ -137,10 +156,10 @@ describe('createCommitQueue', () => {
       title: 'A',
       researchPath: 'pipeline/research/a.json',
     })
-    await queue.commitRun({
+    await queue.commitRunStatus({
       runId: 'r1',
-      reportPath: 'pipeline/reports/r1.json',
       statePath: 'pipeline/state.json',
+      runStatusPath: 'src/data/run-status.json',
     })
 
     const messages = calls
@@ -150,7 +169,7 @@ describe('createCommitQueue', () => {
     for (const message of messages) {
       expect(message.startsWith('[CF-Pages-Skip] ')).toBe(true)
     }
-    expect(messages[1]).toContain('data: run r1')
+    expect(messages[1]).toContain('data: record run r1')
   })
 
   test('pushes with a rebase and retries the backoff', async () => {

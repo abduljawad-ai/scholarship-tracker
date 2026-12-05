@@ -9,14 +9,22 @@ test('hashed Astro assets are cached immutably', () => {
 })
 
 test('no broad rule caches HTML', () => {
-  // A "/*" path rule would apply to every HTML document.
-  expect(headers).not.toMatch(/^\*?\/\*$/m)
-  expect(headers).not.toMatch(/^\s*\/\*\s*$/m)
+  // A "/*" rule is fine for security headers, but it must never set
+  // Cache-Control: that would apply to every HTML document.
+  for (const block of headers.split(/\n\s*\n/)) {
+    const lines = block
+      .split('\n')
+      .map((line) => line.trim())
+      .filter((line) => line.length > 0 && !line.startsWith('#'))
+    if (lines[0] === '/*') {
+      expect(lines.slice(1).join('\n')).not.toMatch(/Cache-Control/i)
+    }
+  }
 })
 
 test('the runbook documents both cron slots', () => {
   const runbook = readFileSync(new URL('../../docs/runbook.md', import.meta.url), 'utf8')
   expect(runbook).toContain('17 22 * * *')
-  expect(runbook).toContain('30 18 * * *')
+  expect(runbook).toContain('0 2 * * *')
   expect(runbook).toContain('[CF-Pages-Skip]')
 })

@@ -1,90 +1,95 @@
-# Scholarship Tracker
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/f1783c7e-882d-41b7-8ab1-25849c0d533c" />
+<p align="center">
+  <img src="docs/assets/logo.png" alt="Scholarship Tracker" width="420">
+</p>
 
-Free, independent scholarship guidance for Pakistani students, focused on Sindh.
-Every listing is a step-by-step guide built from official pages and documents, with
-its source list and the date it was last checked. There are no accounts, and the
-application tracker stays in your browser.
+<p align="center">
+  <strong>Find a scholarship you can actually apply for.</strong><br>
+  A free, checked list of scholarships for Pakistani students.<br>
+  Every listing is built from official pages, shows its sources, and says when it was last checked.
+</p>
 
-**Current status: public site with a live data pipeline.** The daily pipeline
-(`.github/workflows/pipeline.yml`, `scripts/pipeline/`) researches each scholarship
-with a reasoning agent, verifies the result per scholarship, and commits each finished
-one. `src/data/run-status.json` drives the freshness banner: `sample` always shows the
-demo notice, `live` shows a warning when the last successful run is missing or older
-than 36 hours. The `--live` flag is only set by a clean run, so the banner never claims
-live data without one. The listings are still a small, growing set.
+<p align="center">
+  <a href="https://scholarships.is-a.dev"><img src="https://img.shields.io/badge/live-scholarships.is-a.dev-064e3b?style=flat-square" alt="Live site"></a>
+  <a href="https://github.com/abduljawad-ai/scholarship-tracker/actions/workflows/ci.yml"><img src="https://github.com/abduljawad-ai/scholarship-tracker/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
+  <a href="https://github.com/abduljawad-ai/scholarship-tracker/actions/workflows/pages.yml"><img src="https://github.com/abduljawad-ai/scholarship-tracker/actions/workflows/pages.yml/badge.svg?branch=main" alt="Publish site"></a>
+  <img src="https://img.shields.io/badge/Astro-7-BC52EE?style=flat-square&logo=astro&logoColor=white" alt="Astro 7">
+  <img src="https://img.shields.io/badge/GitHub%20Pages-live-222?style=flat-square&logo=github&logoColor=white" alt="GitHub Pages">
+  <img src="https://img.shields.io/badge/Node-24-5FA04E?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node 24">
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/abduljawad-ai/scholarship-tracker?style=flat-square&color=064e3b" alt="License"></a>
+</p>
+
+<p align="center">
+  <a href="https://scholarships.is-a.dev">
+    <img src="docs/assets/home.webp" alt="Scholarship Tracker home page — search, filters, and verified scholarship cards" width="900">
+  </a>
+</p>
+
+## Why this exists
+
+Most scholarship lists are copied from other lists. Deadlines are wrong, links 404, and nobody says where the information came from. This project starts from the provider's own pages instead, keeps one listing per scholarship, and shows the reader exactly what it was built from.
+
+It is free, has no account, and keeps the application tracker in the browser. It is made for students in Pakistan, with a focus on Sindh.
+
+## What you get
+
+<table>
+<tr>
+<td width="50%" valign="top">
+  <img src="docs/assets/icons/shield-check.svg" width="22" alt="">&nbsp; <strong>Checked, not scraped</strong><br>
+  A scholarship publishes only after its facts are checked against official pages. A missing deadline stays “Not listed” — it is never guessed.
+</td>
+<td width="50%" valign="top">
+  <img src="docs/assets/icons/book-open.svg" width="22" alt="">&nbsp; <strong>Sources you can open</strong><br>
+  Every listing carries the pages it was built from and the date each page was last checked.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+  <img src="docs/assets/icons/smartphone.svg" width="22" alt="">&nbsp; <strong>Built for a cheap phone</strong><br>
+  Server-rendered pages, small payloads, and filters that work without JavaScript.
+</td>
+<td width="50%" valign="top">
+  <img src="docs/assets/icons/lock.svg" width="22" alt="">&nbsp; <strong>No account, no tracking</strong><br>
+  Saved applications live in your browser. Export or import them as a backup whenever you want.
+</td>
+</tr>
+</table>
+
+## Pages
+
+| Page | What it does |
+| --- | --- |
+| **Home** | Search, filter by study level, country, funding, and deadline, then sort and browse checked scholarships. |
+| **Listing** | Eligibility, documents, timeline, funding, how to apply, and one source list per scholarship. |
+| **Archive** | Closed cycles, kept for reference and clearly labelled. No Apply button. |
+| **My Applications** | On-device statuses, notes, deadline countdowns, and export/import. |
+| **About** | How sourcing, verification, privacy, and independence work. |
+| **Leads** | Unverified pointers, marked `noindex`, with no deadline or Apply button. |
+
+## How the data is trusted
+
+- **Official provenance is the gate.** A program publishes only when every page it was researched from is on an official host, or is clearly linked from one. News sites and aggregators are discovery only.
+- **Verification is per scholarship.** A second model checks the draft against the pages the research session read and passes or drops each field. A field that does not pass stays missing.
+- **Missing stays missing.** An unknown deadline reads “Not listed”; unknown funding reads “Not confirmed”. Apply appears only for an open or upcoming cycle with a real apply URL.
+- **Freshness is visible.** The site shows the last successful check and warns when the data is stale.
 
 ## Stack
 
-- [Astro](https://astro.build) 7, static output
-- Tailwind CSS v4 plus a token-based custom design system
+- [Astro](https://astro.build) 7 — static output, server-rendered pages
+- Tailwind CSS v4 with a token-based design system
 - TypeScript strict, Zod schemas for listing data
-- Vitest for unit tests, Playwright + axe-core for browser and accessibility tests
-- Cloudflare Pages (free plan) for hosting
+- Vitest for unit tests; Playwright + axe-core for browser and accessibility tests
+- GitHub Pages for hosting, on the custom domain `scholarships.is-a.dev`
+- GitHub Actions for CI, deployment, and the data pipeline
 
-## Requirements
-
-- Node.js 24 (the version used by CI and Cloudflare Pages)
-
-## Quick start
+## Run it locally
 
 ```bash
 npm ci
 npm run dev        # http://localhost:4321
 ```
 
-## Scripts
-
-| Script | Purpose |
-| --- | --- |
-| `npm run dev` | Start the development server |
-| `npm run build` | Build the static site to `dist/` |
-| `npm run preview` | Preview the production build |
-| `npm run typecheck` | Type-check Astro and TypeScript files |
-| `npm test` | Run unit tests (Vitest) |
-| `npm run test:e2e` | Build fresh and run Playwright tests on port 4322 |
-
-## Pages
-
-- **Home** — search, study-level/country/funding filters, deadline window,
-  “likely eligible” toggle, sorting, pagination, and server-rendered cards that work
-  without JavaScript
-- **Listing** — eligibility, documents, timeline, funding, how and where to apply,
-  one page-level source list behind a “Where this comes from” disclosure, save to My
-  Applications, share, and report a problem
-- **Archive** — closed cycles kept for reference, clearly labelled, with no Apply
-  buttons
-- **My Applications** — on-device statuses, notes, deadline countdowns, and
-  export/import backup
-- **About** — how sourcing, verification, privacy, and independence work
-- **404** — a useful page with links back to current and archived scholarships
-
-## Data and trust model
-
-Listings live in `src/data/programs/*.json` and are validated against
-`src/lib/schema.ts` on every build. Each program has stable `programId` values and
-one or more cycles, so a saved application survives when a new cycle opens.
-
-- **Official provenance is the gate.** A program publishes only when every page it was
-  researched from is on an official host, or is clearly linked from one. News sites
-  and aggregators are discovery only.
-- **One source list, no per-fact quote.** Each program lists the pages it came from,
-  with the date each was last checked. There is no trust score.
-- **Verification is per scholarship.** A second model checks the draft against the
-  pages the research session read and passes or drops each field. A field that does
-  not pass stays missing.
-- **Missing values stay missing.** A missing deadline says “Not listed” and is never
-  rendered as a date; an unknown funding type says “Not confirmed”. Apply appears only
-  for an open or upcoming cycle with a real apply URL.
-
-“Likely eligible” is a conservative guide based on study levels, never a provider’s
-decision.
-
-`src/data/run-status.json` drives the freshness banner: `sample` always shows the
-demo notice; `live` shows a warning when the last successful run is missing or older
-than 36 hours.
-
-## Testing
+Build and verify:
 
 ```bash
 npm run typecheck
@@ -93,48 +98,58 @@ npm run build
 npm run test:e2e
 ```
 
-The e2e suite covers the home filters, the listing deadline and Apply rules, the source
-disclosure, archive, tracker persistence, metadata/sitemap, the demo banner, axe
-accessibility checks, and 375 px overflow. Unit tests cover schema validation, selectors,
-eligibility,
-filters, formatting, the tracker, freshness, and the 2,000-listing index budget.
+Node 24 is what CI and the deploy use.
 
-## Design workflow
+## Project layout
 
-The repo uses a small design system adapted from the opencode Design OS:
+```text
+src/
+  components/      Astro components (cards, filters, sources, tracker)
+  data/programs/   Published scholarship JSON, validated on every build
+  data/leads/      Unverified pointers (noindex, never in search)
+  lib/             Schema, selectors, filters, freshness, tracker logic
+  pages/           Home, listing, archive, leads, about, 404
+  styles/          Design tokens and page styles
+public/            Flags, icons, fonts, manifest, robots.txt
+scripts/pipeline/  Research, verify, and publish pipeline
+pipeline/          Pipeline state, research records, fixtures
+tests/             Unit and Playwright tests
+worker/            Cloudflare cron Worker (pipeline + deploy clock)
+worker-site/       Cloudflare Worker that 301s the old hostnames
+docs/              Runbook, design docs, screenshots
+```
 
-- [AGENTS.md](AGENTS.md) — project rules, including the trust and accessibility rules.
-- [docs/design-brief.md](docs/design-brief.md) — the job, audience, one action per page, and proof.
-- [docs/design-review.md](docs/design-review.md) — the 18-check rubric and automatic fails.
-- `npm run design:shots` — full-page screenshots at 360, 768, and 1440 px in `test-results/design-review/`.
+## Contributing
 
-In opencode, `/brief` writes the brief, `/review` scores the site, and `/polish`
-does the final pass. The reviewer is read-only; it files fixes for the build agent.
+Issues and corrections are welcome — especially a wrong deadline, a dead link, or a provider page that changed. Use the **Report a problem** link on any listing, or open an issue.
 
-## Deploy
+Before a pull request:
 
-The site is designed for Cloudflare Pages on the free plan:
+```bash
+npm run check      # typecheck + unit tests + eval
+npm run test:e2e   # browser and accessibility tests
+```
 
-- Build command: `npm run build`
-- Output directory: `dist`
-- Node: 24
-- Production branch: `main`
-
-Every push to `main` becomes a production deployment; other branches and pull
-requests get preview URLs. Rollback is a previous-deployment promotion in the
-Cloudflare dashboard.
-
-See **[docs/runbook.md](docs/runbook.md)** for the full checklist, rollback steps,
-placeholder values to replace, and troubleshooting. In particular, replace the
-placeholder origin in `astro.config.mjs` and `public/robots.txt` before launch. The
-report-issue links already point at the project repository; make that repository
-public before launch if you want visitors to be able to file issues.
+- Never commit API keys or personal data. Copy `.env.example` to `.env` for a local pipeline run.
+- Read [AGENTS.md](AGENTS.md) before changing UI or data rules. The trust rules are not optional.
+- Keep data changes in `src/data/programs/` and run the schema validation.
 
 ## Documentation
 
-- [Design blueprint](docs/superpowers/specs/2026-11-26-scholarship-tracker-design.md)
-- [Plan 1 — public site foundation](docs/superpowers/plans/2026-11-27-foundation-public-site.md)
-- [Design direction](docs/design-direction.md)
+- [Deployment and operations runbook](docs/runbook.md)
 - [Design brief](docs/design-brief.md)
 - [Design review rubric](docs/design-review.md)
-- [Deployment runbook](docs/runbook.md)
+- [Architecture and data model](docs/architecture.md)
+
+## License
+
+MIT. See [LICENSE](LICENSE).
+
+---
+
+<p align="center">
+  <a href="https://scholarships.is-a.dev">Website</a> ·
+  <a href="https://scholarships.is-a.dev/about/">About</a> ·
+  <a href="https://github.com/abduljawad-ai/scholarship-tracker/issues/new?title=Correction%20or%20problem">Report a problem</a> ·
+  <a href="https://github.com/abduljawad-ai/scholarship-tracker">Source</a>
+</p>

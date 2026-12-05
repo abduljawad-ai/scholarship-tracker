@@ -246,7 +246,7 @@ export function loadConfig(
     extract: ["gemini", "groq"],
     // Cloudflare is an independent vendor and a safer long-page fallback.
     // Verification never includes Groq: it is the primary extractor and must
-    // not check its own work. See docs/research/2026-11-28-free-ai-provider-limits.md.
+    // not check its own work. The scheduler enforces each provider's limits.
     "extract-long": ["gemini", "cloudflare"],
     // Vision tasks need a model that accepts images. Gemini is the only
     // configured provider with a free vision tier; Cloudflare is a fallback

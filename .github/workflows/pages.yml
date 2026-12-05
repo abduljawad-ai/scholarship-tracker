@@ -7,11 +7,12 @@ name: Publish site
 on:
   push:
     branches: [main]
-  # Backup clock for the 23:30 PKT publish. The cron Worker dispatches this
+  # Backup clock for the 07:00 PKT publish. The cron Worker dispatches this
   # workflow precisely; GitHub's schedule still fires if the Worker is absent
-  # or late. 18:30 UTC is outside GitHub's worst-delay band (00:00-06:59 UTC).
+  # or late. 02:00 UTC is inside GitHub's worst-delay band (00:00-06:59 UTC),
+  # but the Worker is the primary trigger and the schedule is only a fallback.
   schedule:
-    - cron: '30 18 * * *'
+    - cron: '0 2 * * *'
   workflow_dispatch:
 
 permissions:
@@ -38,14 +39,14 @@ jobs:
           COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
         run: |
           set -uo pipefail
-          # Data commits publish once, at 23:30, through the cron Worker. The
+          # Data commits publish once, at 07:00, through the cron Worker. The
           # marker is a case-insensitive prefix on the subject line.
           if [ "${GITHUB_EVENT_NAME}" = "push" ]; then
             subject="$(printf '%s' "${COMMIT_MESSAGE:-}" | head -n1 | tr '[:upper:]' '[:lower:]')"
             case "$subject" in
               "[cf-pages-skip]"*)
                 echo "skip=1" >> "$GITHUB_OUTPUT"
-                echo "::notice::Data commit. The site publishes at 23:30 PKT."
+                echo "::notice::Data commit. The site publishes at 07:00 PKT."
                 exit 0
                 ;;
             esac

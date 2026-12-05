@@ -1,12 +1,13 @@
 // Cloudflare Worker cron. Two precise slots replace GitHub's unreliable
-// scheduler: dispatch the data pipeline early, publish the site late.
+// scheduler: dispatch the data pipeline early, publish the site once the data
+// window has closed.
 export interface Env {
   GITHUB_TOKEN: string
   GITHUB_REPO: string
 }
 
 export const DATA_CRON = '17 22 * * *'
-export const PUBLISH_CRON = '30 18 * * *'
+export const PUBLISH_CRON = '0 2 * * *'
 
 type FetchLike = (input: string, init?: RequestInit) => Promise<Response>
 

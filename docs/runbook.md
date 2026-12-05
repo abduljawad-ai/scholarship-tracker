@@ -25,19 +25,21 @@ account subdomain carries the owner's Gmail username, and the address is long
 enough that students read it as a scam. `scholarships.is-a.dev` is free, short,
 neutral, and served by GitHub Pages over Fastly. It is the canonical origin.
 
-Both older hostnames are kept alive as 301 redirects to it, so no address is
-served twice.
+The older hostnames are replaced by 301 redirects to it once the canonical origin
+is live, so no address is served twice.
 
 ## One-time setup (owner)
 
 1. Claim `scholarships.is-a.dev`: fork `is-a-dev/register`, add the file in
    `is-a-dev/scholarships.json` to `domains/`, and open the pull request.
 2. In the repository, **Settings → Pages → Build and deployment → Source**:
-   **GitHub Actions**. The `Publish site` workflow enables this on first run.
+   **GitHub Actions**. Enable it once here: the workflow cannot create the Pages
+   site with the default `GITHUB_TOKEN`, so the `configure-pages` step fails
+   until the site exists.
 3. In **Settings → Pages**, set the custom domain to `scholarships.is-a.dev`.
    Leave **Enforce HTTPS** on once the certificate is issued.
 4. `.github/workflows/pages.yml` builds and publishes on every non-data push to
-   `main`. Data commits carry `[CF-Pages-Skip]` and publish through the 23:30
+   `main`. Data commits carry `[CF-Pages-Skip]` and publish through the 07:00
    cron Worker instead, so a day of data commits becomes one publish.
 5. Add the repository secret `CLOUDFLARE_API_TOKEN` (permission: **Workers
    Scripts: Edit**). `.github/workflows/deploy.yml` uses it to keep the redirect
@@ -83,9 +85,9 @@ origin:
 
 | Hostname | Owner | Behaviour |
 | --- | --- | --- |
-| `scholarships-pk.pages.dev` | Cloudflare Pages project `scholarships-pk` | `_redirects` (written only when `CF_PAGES=1`) sends every path to `https://scholarships.is-a.dev` with 301 |
+| `scholarships-pk.pages.dev` | Cloudflare Pages project `scholarships-pk` | Git builds paused; direct-upload the `_redirects` build (301) when the canonical domain is live |
 | `scholarships-pk.jawadabdul786110.workers.dev` | Cloudflare Worker `scholarships-pk` | `worker-site/src/index.ts` answers every request with 301 |
-| `scholarship-tracker-6wv.pages.dev` | Cloudflare Pages project | Frozen; pause its Git build |
+| `scholarship-tracker-6wv.pages.dev` | Cloudflare Pages project | Git builds paused; direct-upload the same 301 `_redirects` |
 
 The `pages.dev` project must never be deleted. The name is globally unique on
 `pages.dev`, and releasing it would let anyone publish a fake scholarship page
@@ -93,6 +95,9 @@ on the exact link that was shared with officials, universities and schools.
 
 Every build deletes `_redirects` unless `CF_PAGES=1`, so a redirect can never
 point at the site it is redirecting from.
+
+GitHub Pages does not apply `public/_headers`; the file is kept for the legacy
+Cloudflare Pages build. The canonical site uses the host's fixed headers.
 
 ## Daily timeline (Asia/Karachi)
 
@@ -102,13 +107,13 @@ backup, not as the primary clock.
 | Time | Cron (UTC) | Actor | Action |
 | --- | --- | --- | --- |
 | 03:17 | `17 22 * * *` | Worker | Dispatch `pipeline.yml` via the GitHub API |
-| 03:17–06:45 | GitHub schedule | Backup | Later slots exit in seconds once a run has succeeded that day |
+| 03:00–05:45 | GitHub schedule | Backup | Later slots exit in seconds once a run has succeeded that day |
 | all day | Pipeline | Commit | Data commits carry `[CF-Pages-Skip]`, so no site build runs |
-| 23:30 | `30 18 * * *` | Worker | Dispatch `pages.yml`; the site publishes once with the day's final data |
-| 23:30 | `30 18 * * *` | GitHub schedule | Backup: `pages.yml` also runs on a GitHub schedule if the Worker is missing or late |
+| 07:00 | `0 2 * * *` | Worker | Dispatch `pages.yml`; the site publishes once, after the data window |
+| 07:00 | `0 2 * * *` | GitHub schedule | Backup: `pages.yml` also runs on a GitHub schedule if the Worker is missing or late |
 
-The site is therefore fresh before 07:00 the next morning without deploying on
-every data commit. Worker setup and deployment steps are in `worker/README.md`.
+The site is therefore fresh by 07:00 each morning without deploying on every
+data commit. Worker setup and deployment steps are in `worker/README.md`.
 
 ### Secrets and hooks
 
@@ -121,21 +126,23 @@ every data commit. Worker setup and deployment steps are in `worker/README.md`.
   needs no secret.
 - `[CF-Pages-Skip]` must be the **prefix** of the commit subject. It is
   case-insensitive but not position-independent. It keeps data commits out of
-  the immediate publish; the 23:30 cron publishes them in one batch.
+  the immediate publish; the 07:00 cron publishes them in one batch.
 
 The old `DEPLOY_HOOK_URL` Worker secret is no longer used.
 
-### Pausing the duplicate project
+### Pausing the duplicate projects
 
-`scholarship-tracker` builds the same repository. Pause it in
-**Workers & Pages → scholarship-tracker → Settings → Builds** so each push does
-not trigger two builds. Keep it paused for a week before deleting it.
+Both `scholarships-pk` and `scholarship-tracker` build the same repository. Their
+Git builds are paused (`deployments_enabled: false`) so each push does not
+trigger two builds and consume the Pages build quota. Keep the projects: never
+delete `scholarships-pk`, and use `wrangler pages deploy` for a one-off redirect
+upload instead of re-enabling Git builds.
 
 ## Preview and production behaviour
 
 - Every push to `main` that is not a `[CF-Pages-Skip]` data commit publishes
   production through `.github/workflows/pages.yml`.
-- Data commits publish at 23:30 through the cron Worker, once per day.
+- Data commits publish at 07:00 through the cron Worker, once per day.
 - Pull requests run the checks but do not create a deployable preview. To review
   a branch, run `npm run dev` or `npm run preview` locally.
 - GitHub Actions runs typecheck, unit tests, production build, and Playwright
@@ -203,7 +210,7 @@ Expected results:
   dark mode, and a 44 px minimum on every standalone target
 - Local preview: home, listing, archive, about, My Applications, sitemap, and robots
   returned 200; an unknown path returned 404
-- Cloudflare deployment: **live** at `https://scholarships-pk.jawadabdul786110.workers.dev` (now a 301 to the canonical origin)
+- Cloudflare deployment: **live** at `https://scholarships-pk.jawadabdul786110.workers.dev` on 2026-11-28. The redirect Worker in `worker-site/` replaces it with a 301 once deployed.
 
 ### First live run recorded on 2026-11-28 (pre-agentic pipeline)
 

@@ -1,3 +1,11 @@
+# Security headers for the legacy Cloudflare Pages host. GitHub Pages does not
+# apply this file, so the canonical site relies on the host's fixed headers.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  X-Frame-Options: DENY
+
 # Hashed build assets never change under the same name.
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable

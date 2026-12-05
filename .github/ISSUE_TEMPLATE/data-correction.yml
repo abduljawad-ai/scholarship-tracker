@@ -1,0 +1,58 @@
+name: Data correction
+description: A scholarship has a wrong deadline, a dead link, or changed eligibility.
+title: "[Data] "
+labels: ["data"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping keep the list accurate. Please include the official page that shows the correct information.
+  - type: input
+    id: scholarship
+    attributes:
+      label: Scholarship
+      placeholder: e.g. Chevening Pakistan
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Page on this site
+      placeholder: https://scholarships.is-a.dev/listing/...
+    validations:
+      required: true
+  - type: dropdown
+    id: problem
+    attributes:
+      label: What is wrong?
+      options:
+        - Deadline
+        - Apply link
+        - Eligibility
+        - Funding
+        - Documents or steps
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What should it say?
+      placeholder: The deadline is 15 January 2027, not 15 December 2026.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official source URL
+      description: A page on the provider's own domain that shows the correct information.
+      placeholder: https://...
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: I checked the official page myself.
+          required: true

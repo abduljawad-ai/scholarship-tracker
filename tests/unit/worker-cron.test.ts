@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { describe, expect, test } from 'vitest'
 import { DATA_CRON, PUBLISH_CRON, runCron } from '../../worker/src/index'
 
@@ -49,5 +50,11 @@ describe('runCron', () => {
   test('refuses an unknown cron', async () => {
     const { fetchImpl } = recorder()
     await expect(runCron('0 0 * * *', env, fetchImpl)).rejects.toThrow('unexpected cron')
+  })
+
+  test('wrangler.toml schedules both slots', () => {
+    const config = readFileSync(new URL('../../worker/wrangler.toml', import.meta.url), 'utf8')
+    expect(config).toContain(`"${DATA_CRON}"`)
+    expect(config).toContain(`"${PUBLISH_CRON}"`)
   })
 })

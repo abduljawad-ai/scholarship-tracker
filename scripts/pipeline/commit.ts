@@ -19,10 +19,14 @@ export interface CommitQueue {
     researchPath: string
     statePath?: string
   }): Promise<CommitResult>
-  commitRun(input: {
+  /**
+   * Record the end of a run: the freshness file (when the run went live) and
+   * the pruned resume state. The report is a CI artifact, not a commit.
+   */
+  commitRunStatus(input: {
     runId: string
-    reportPath: string
-    statePath: string
+    statePath?: string
+    runStatusPath?: string
   }): Promise<CommitResult>
   /** Force-push any commits not yet pushed (call at run end, on any outcome). */
   flush(): Promise<CommitResult>
@@ -33,7 +37,7 @@ export interface CommitQueueOptions {
   branch: string
   push: boolean
   dryRun: boolean
-  /** Push every N commits (and always on commitRun). Default 10. 1 = old per-commit push. */
+  /** Push every N commits (and always on commitRunStatus). Default 10. 1 = old per-commit push. */
   pushEvery?: number
   runner?: CommitRunner
   sleep?: (ms: number) => Promise<void>
@@ -85,7 +89,7 @@ export function createCommitQueue(options: CommitQueueOptions): CommitQueue {
       pending += 1
 
       // Push in batches: every `pushEvery` commits, or when forced (run end).
-      // The final commitRun always forces, so nothing is left unpushed.
+      // The final commitRunStatus always forces, so nothing is left unpushed.
       const due = forcePush || pending >= pushEvery
       if (push && pushBranch && due) {
         pending = 0
@@ -138,15 +142,12 @@ export function createCommitQueue(options: CommitQueueOptions): CommitQueue {
       )
     },
 
-    commitRun(input) {
-      return enqueue(() =>
-        commit(
-          `data: run ${input.runId}`,
-          [input.reportPath, input.statePath],
-          branch,
-          true,
-        ),
+    commitRunStatus(input) {
+      const paths = [input.statePath, input.runStatusPath].filter(
+        (entry): entry is string => typeof entry === "string" && entry.length > 0,
       )
+      if (paths.length === 0) return Promise.resolve({ sha: null, error: null })
+      return enqueue(() => commit(`data: record run ${input.runId}`, paths, branch, true))
     },
 
     flush() {

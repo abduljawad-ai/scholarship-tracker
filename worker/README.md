@@ -5,12 +5,13 @@ Two Cloudflare cron triggers replace GitHub's best-effort scheduler:
 | Cron (UTC) | Pakistan time | Action |
 | --- | --- | --- |
 | `17 22 * * *` | 03:17 | Dispatch `.github/workflows/pipeline.yml` on `main` |
-| `30 18 * * *` | 23:30 | Dispatch `.github/workflows/pages.yml` on `main` |
+| `0 2 * * *` | 07:00 | Dispatch `.github/workflows/pages.yml` on `main` |
 
 The pipeline commits data with a `[CF-Pages-Skip] ` prefix, so data commits do
-not publish the site. The 23:30 dispatch is the once-a-day publish; `pages.yml`
-also has a GitHub schedule at the same time as a backup. The workflow guard turns
-any later GitHub scheduled slot into a no-op once a run has succeeded.
+not publish the site. The 07:00 dispatch is the once-a-day publish, after the
+data window has closed; `pages.yml` also has a GitHub schedule at the same time
+as a backup. The workflow guard turns any later GitHub scheduled slot into a
+no-op once a run has succeeded.
 
 ## Deploy
 
@@ -29,5 +30,5 @@ The old `DEPLOY_HOOK_URL` secret is no longer read; delete it with
 ## Verify
 
 After 03:17 PKT, check the Worker's cron log and the Actions run list. After
-23:30 PKT, check that the `Publish site` workflow ran and that
+07:00 PKT, check that the `Publish site` workflow ran and that
 `https://scholarships.is-a.dev` serves the day's data.
