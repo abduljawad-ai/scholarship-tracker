@@ -123,14 +123,14 @@
         "2026-12-02": 344,
         "2026-12-03": 66,
         "2026-12-04": 74,
-        "2026-12-05": 5
+        "2026-12-05": 7
       },
       "tokensByDay": {
         "2026-12-01": 113911,
         "2026-12-02": 816989,
         "2026-12-03": 144750,
         "2026-12-04": 101855,
-        "2026-12-05": 2561
+        "2026-12-05": 3116
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -271,13 +271,15 @@
             "2026-12-01": 8,
             "2026-12-02": 45,
             "2026-12-03": 5,
-            "2026-12-04": 8
+            "2026-12-04": 8,
+            "2026-12-05": 1
           },
           "tokensByDay": {
             "2026-12-01": 9154,
             "2026-12-02": 105760,
             "2026-12-03": 11542,
-            "2026-12-04": 13846
+            "2026-12-04": 13846,
+            "2026-12-05": 555
           },
           "cooldownUntil": "2026-12-01T18:02:01.890Z",
           "lastError": "lease failed",
@@ -291,7 +293,8 @@
             "2026-12-01": 6,
             "2026-12-02": 44,
             "2026-12-03": 5,
-            "2026-12-04": 8
+            "2026-12-04": 8,
+            "2026-12-05": 1
           },
           "tokensByDay": {
             "2026-12-01": 8700,
@@ -303,7 +306,7 @@
           "lastError": "lease failed",
           "fingerprint": "0b71627b10527f0c",
           "orgId": "org_01m0exe43se6t88aqg41cr7myr",
-          "lastFailureKind": "network"
+          "lastFailureKind": "request"
         },
         "groq:9": {
           "callsByDay": {
@@ -333,14 +336,14 @@
         "2026-12-02": 401,
         "2026-12-03": 672,
         "2026-12-04": 225,
-        "2026-12-05": 3
+        "2026-12-05": 6
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
         "2026-12-03": 1699392,
         "2026-12-04": 657220,
-        "2026-12-05": 8737
+        "2026-12-05": 18998
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -392,14 +395,14 @@
             "2026-12-02": 122,
             "2026-12-03": 228,
             "2026-12-04": 74,
-            "2026-12-05": 1
+            "2026-12-05": 2
           },
           "tokensByDay": {
             "2026-12-01": 151993,
             "2026-12-02": 85472,
             "2026-12-03": 569990,
             "2026-12-04": 218159,
-            "2026-12-05": 2534
+            "2026-12-05": 5658
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -412,14 +415,14 @@
             "2026-12-02": 119,
             "2026-12-03": 232,
             "2026-12-04": 76,
-            "2026-12-05": 1
+            "2026-12-05": 2
           },
           "tokensByDay": {
             "2026-12-01": 183827,
             "2026-12-02": 71697,
             "2026-12-03": 613109,
             "2026-12-04": 218603,
-            "2026-12-05": 3040
+            "2026-12-05": 6512
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -433,14 +436,14 @@
             "2026-12-02": 160,
             "2026-12-03": 212,
             "2026-12-04": 75,
-            "2026-12-05": 1
+            "2026-12-05": 2
           },
           "tokensByDay": {
             "2026-12-01": 215195,
             "2026-12-02": 182600,
             "2026-12-03": 516293,
             "2026-12-04": 220458,
-            "2026-12-05": 3163
+            "2026-12-05": 6828
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -16411,33 +16414,36 @@
     "habib-university-karachi": {
       "seedId": "habib-university-scholarships-aid",
       "programId": "habib-university-karachi",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
-        "applicantStages",
+        "fields",
         "eligibility.nationalities",
         "eligibility.other",
         "funding.type",
         "funding.otherBenefits",
         "guide.steps",
         "guide.tips",
+        "details",
         "cycles[0].label"
       ],
       "attempts": 5,
-      "notes": "Habib University offers various undergraduate scholarships including the YOHSIN Scholarship (100%), Habib Excellence Scholarship (60-80%), Habib Merit Scholarship (up to 50%), HUTOPS (100%), and HUEOPS (up to 80%). Scholarships are awarded at the time of admission based on academic grades, entrance exam/SAT scores, communication skills, interview, and meta-curricular scores. They are renewable for four years provided the student maintains a specific CGPA (3.5 for YOHSIN, 3.0 for Excellence/TOPS/EOP, 2.75 for Merit).",
+      "notes": "Habib University offers undergraduate scholarships and financial aid for students admitted to their various BS and BA programs. Financial support is provided through specific programs like HU TOPS and HU EOP, alongside general grants and semester-based academic achievement scholarships. Applications are processed through the university's e-application portal at the time of admission.",
       "sources": [
-        "https://habib.edu.pk/admissions/student-finance/"
+        "https://habib.edu.pk/admissions/student-finance/",
+        "https://habib.edu.pk/"
       ],
       "sourceHashes": {
-        "https://habib.edu.pk/admissions/student-finance/": "43cfcb2cf048554920c5582d749000e9c1c349b461ea0413e59f50ab209709b0"
+        "https://habib.edu.pk/admissions/student-finance/": "f89ea579aedb4104052d4cc5075b5ac9f3f9a6460bfd7724a0c9926b99c9d6ba",
+        "https://habib.edu.pk/": "c40d49f2bbd423ade60403b3d22fc70581e4b2d679abec9a636568717baaf7e3"
       },
-      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
-      "turns": 6,
-      "fetches": 3,
+      "lastResearchedAt": "2026-12-05T03:15:07.854Z",
+      "turns": 10,
+      "fetches": 5,
       "searches": 0,
-      "inputTokens": 14199,
-      "outputTokens": 4344,
+      "inputTokens": 22586,
+      "outputTokens": 6721,
       "lastError": null,
       "updatedAt": "2026-12-05T03:15:07.854Z"
     },
@@ -18516,7 +18522,7 @@
     "hec-indigenous-phd-5000-fellowships": {
       "seedId": "hec-indigenous-phd-5000-fellowships",
       "programId": "hec-indigenous-phd-5000-fellowships",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -18528,7 +18534,7 @@
         "details",
         "cycles[0].label"
       ],
-      "attempts": 2,
+      "attempts": 3,
       "notes": "The Indigenous PhD Fellowship Program Phase-II is a government-funded initiative by the HEC Pakistan. The official page confirms it is a completed/closed program phase. No active application cycle is available.",
       "sources": [
         "https://www.hec.gov.pk/english/scholarshipsgrants/IPHDFP5000F/Pages/default.aspx"
@@ -18543,12 +18549,12 @@
       "inputTokens": 8025,
       "outputTokens": 2531,
       "lastError": null,
-      "updatedAt": "2026-12-02T21:13:36.405Z"
+      "updatedAt": "2026-12-05T03:15:07.854Z"
     },
     "hec-overseas-scholarships-ms-phd": {
       "seedId": "hec-overseas-scholarships-ms-phd",
       "programId": "hec-overseas-scholarships-ms-phd",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -18560,7 +18566,7 @@
         "cycles[0].label",
         "applicantStages"
       ],
-      "attempts": 2,
+      "attempts": 3,
       "notes": "The HEC Overseas Scholarships for MS/MPhil leading to PhD (Phase-II) is a government-funded program for Pakistani students. The official page explicitly states that the program is currently closed for new awards. I have sufficient information to draft the entry based on the provided official HEC page.",
       "sources": [
         "https://www.hec.gov.pk/english/scholarshipsgrants/OSSP/Pages/default.aspx"
@@ -18575,7 +18581,7 @@
       "inputTokens": 8185,
       "outputTokens": 2780,
       "lastError": null,
-      "updatedAt": "2026-12-02T21:13:36.405Z"
+      "updatedAt": "2026-12-05T03:15:07.854Z"
     },
     "hec-us-pakistan-knowledge-corridor": {
       "seedId": "hec-us-pakistan-knowledge-corridor",

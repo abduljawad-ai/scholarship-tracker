@@ -1,59 +1,67 @@
 {
   "programId": "habib-university-karachi",
   "seedId": "habib-university-scholarships-aid",
-  "researchedAt": "2026-12-02T21:13:36.405Z",
-  "notes": "Habib University offers various undergraduate scholarships including the YOHSIN Scholarship (100%), Habib Excellence Scholarship (60-80%), Habib Merit Scholarship (up to 50%), HUTOPS (100%), and HUEOPS (up to 80%). Scholarships are awarded at the time of admission based on academic grades, entrance exam/SAT scores, communication skills, interview, and meta-curricular scores. They are renewable for four years provided the student maintains a specific CGPA (3.5 for YOHSIN, 3.0 for Excellence/TOPS/EOP, 2.75 for Merit).",
+  "researchedAt": "2026-12-05T03:15:07.854Z",
+  "notes": "Habib University offers undergraduate scholarships and financial aid for students admitted to their various BS and BA programs. Financial support is provided through specific programs like HU TOPS and HU EOP, alongside general grants and semester-based academic achievement scholarships. Applications are processed through the university's e-application portal at the time of admission.",
   "sources": [
     {
       "url": "https://habib.edu.pk/admissions/student-finance/",
       "title": null,
       "parentUrl": null,
       "class": "edu"
+    },
+    {
+      "url": "https://habib.edu.pk/",
+      "title": null,
+      "parentUrl": "https://habib.edu.pk/admissions/student-finance/",
+      "class": "edu"
     }
   ],
   "support": [
     {
       "field": "guide.steps",
-      "value": "Access the scholarship application by logging into the e-application",
+      "value": "Access the scholarship application by logging into their e-application",
       "sourceUrl": "https://habib.edu.pk/admissions/student-finance/",
       "quote": "Candidates who wish to apply for a Scholarship can access the scholarship application by logging into their e-application."
     },
     {
       "field": "guide.tips",
-      "value": "Scholarships are only awarded at the time of admission and cannot be awarded after an applicant has accepted admission.",
+      "value": "Students are encouraged to apply for financial aid",
       "sourceUrl": "https://habib.edu.pk/admissions/student-finance/",
-      "quote": "These Scholarships, if eligible, are only awarded at the time of Admission and cannot be awarded after an applicant has accepted admission."
+      "quote": "Students are encouraged to apply for financial aid."
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "details",
-        "problem": "The details block contains specific scholarship names and percentages (e.g., Habib YOHSIN, Habib Excellence, etc.) that are not supported by the provided page excerpt."
+        "field": "applicantStages",
+        "problem": "The applicantStages field is set to 'intermediate' for a bachelor's scholarship, but the page indicates that scholarships are awarded to admitted students (who have already completed intermediate/equivalent). For a bachelor's scholarship, the applicant stage should be 'intermediate' only if they are currently in that stage, but the draft implies this is for admission. If it is for admission, the stage should be 'intermediate'."
       }
     ],
     "fixes": {},
     "passedFields": [
       "fundedLevels",
-      "applicantStages",
+      "fields",
       "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
       "funding.otherBenefits",
       "guide.steps",
       "guide.tips",
+      "details",
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
-    "warning": "same-provider-key"
+    "keyLabel": "gemini:2",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
-    "turns": 2,
-    "fetches": 1,
+    "turns": 4,
+    "fetches": 2,
     "searches": 0,
-    "inputTokens": 5647,
-    "outputTokens": 1824
+    "inputTokens": 8387,
+    "outputTokens": 2377
   }
 }
