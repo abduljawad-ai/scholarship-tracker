@@ -67,9 +67,14 @@ again; when that happens, update both values and the deploy workflow.
 ### Legacy Pages projects
 
 `scholarships-pk` and `scholarship-tracker-6wv` still exist as Pages projects and
-build from the same repository. They are unreachable on most Pakistani networks
-because of the blocked ranges above. Treat them as a frozen fallback only; the
-canonical site is the Worker. Pause their Git builds to stop duplicate builds.
+build from the same repository. They are unreachable on the networks that filter
+`188.114.96.0/20` above. The Pages build writes a `_redirects` file (only when
+`CF_PAGES=1`) that forwards every request to the Worker, so a visitor whose DNS
+does reach the old hostname lands on the working site. The Worker build deletes
+that file, so the redirect can never point at itself.
+
+Treat the Pages projects as a frozen fallback only. Pause their Git builds to
+stop duplicate builds once the redirect has propagated.
 
 ## Daily timeline (Asia/Karachi)
 

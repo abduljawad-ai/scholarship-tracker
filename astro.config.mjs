@@ -1,3 +1,4 @@
+import { rmSync, writeFileSync } from 'node:fs'
 import { defineConfig } from 'astro/config'
 import sitemap from '@astrojs/sitemap'
 import tailwindcss from '@tailwindcss/vite'
@@ -8,6 +9,24 @@ import tailwindcss from '@tailwindcss/vite'
 // ranges that work there. Canonical links, the sitemap and robots.txt must
 // share this origin.
 const site = 'https://scholarships-pk.jawadabdul786110.workers.dev'
+
+// The old pages.dev link was shared widely before the move. Visitors whose
+// resolver reaches it should land on the Worker instead of a hostname some
+// networks drop. Only the legacy Pages build (CF_PAGES=1) ships this file; the
+// Worker build deletes it so the redirect can never point at itself.
+const legacyPagesRedirect = {
+  name: 'legacy-pages-redirect',
+  hooks: {
+    'astro:build:done': ({ dir }) => {
+      const file = new URL('_redirects', dir)
+      if (process.env.CF_PAGES === '1') {
+        writeFileSync(file, `/* ${site}/:splat 302\n`)
+      } else {
+        rmSync(file, { force: true })
+      }
+    },
+  },
+}
 
 export default defineConfig({
   site,
@@ -23,6 +42,7 @@ export default defineConfig({
     defaultStrategy: 'tap',
   },
   integrations: [
+    legacyPagesRedirect,
     sitemap({
       // A 404 page is not a destination and must not appear in the sitemap.
       // Unconfirmed leads are noindex pointers, so they stay out too.
