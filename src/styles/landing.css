@@ -182,14 +182,17 @@ html:has(.landing-page) {
   --color-focus-ring: #4edea3;
 }
 
-/* Ambient rings, echoing the hero wash without another image request. */
+/* Ambient rings, echoing the hero wash without another image request.
+   The width is clamped to the viewport: the ring still bleeds past the left
+   edge, but a wide ring would raise body.scrollWidth even though the root
+   clips it, and full-page screenshots would grow a blank right strip. */
 .landing-page::before {
   content: "";
   position: absolute;
   z-index: -1;
   left: -250px;
   top: -330px;
-  width: 760px;
+  width: min(760px, calc(100vw + 250px));
   height: 760px;
   border-radius: 50%;
   border: 1.5px solid rgb(116 199 181 / 0.22);
