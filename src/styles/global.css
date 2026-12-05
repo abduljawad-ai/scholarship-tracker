@@ -4008,3 +4008,11 @@ legend.field-label {
     navigation: none;
   }
 }
+
+/* Installed on a phone with a notch, the shell must not sit under the cutout.
+   Safe-area insets are 0 in a normal browser tab. */
+.site-header__inner,
+.site-footer__inner {
+  padding-left: max(var(--gutter), env(safe-area-inset-left));
+  padding-right: max(var(--gutter), env(safe-area-inset-right));
+}

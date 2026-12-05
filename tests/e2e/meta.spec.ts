@@ -52,3 +52,33 @@ test('the unconfirmed shelf is noindex and never enters the sitemap', async ({ r
     expect(await child.text()).not.toContain('/leads')
   }
 })
+
+test('the site is installable', async ({ page, request }) => {
+  await page.goto('/')
+  await expect(page.locator('link[rel="manifest"]')).toHaveAttribute(
+    'href',
+    '/manifest.webmanifest',
+  )
+
+  const manifest = await request.get('/manifest.webmanifest')
+  expect(manifest.status()).toBe(200)
+  const body = await manifest.json()
+  expect(body.display).toBe('standalone')
+  expect(body.start_url).toBe('/')
+  expect(body.icons.map((icon: { sizes: string }) => icon.sizes)).toEqual(
+    expect.arrayContaining(['192x192', '512x512']),
+  )
+  expect(body.icons.some((icon: { purpose?: string }) => icon.purpose === 'maskable')).toBe(true)
+})
+
+test('manifest icons resolve', async ({ request }) => {
+  for (const path of [
+    '/brand/icon-192.png',
+    '/brand/icon-512.png',
+    '/brand/icon-maskable-512.png',
+  ]) {
+    const response = await request.get(path)
+    expect(response.status(), path).toBe(200)
+    expect(response.headers()['content-type'], path).toContain('image/png')
+  }
+})
