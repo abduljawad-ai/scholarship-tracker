@@ -1,8 +1,8 @@
 {
   "programId": "ministry-for-europe-and-foreign-affairs-campus-france",
   "seedId": "france-excellence-eiffel-scholarship",
-  "researchedAt": "2026-12-04T02:29:41.080Z",
-  "notes": "The France Excellence Eiffel Scholarship Program is a prestigious initiative managed by Campus France on behalf of the French Ministry for Europe and Foreign Affairs, targeting international students at the master's and PhD levels. The program requires applications to be submitted exclusively through French higher education institutions, with specific age limits and a structured annual campaign timeline.",
+  "researchedAt": "2026-12-05T03:15:07.854Z",
+  "notes": "The France Excellence Eiffel Scholarship Program is a prestigious initiative managed by Campus France on behalf of the French Ministry for Europe and Foreign Affairs, supporting international students at the Master's and PhD levels. Applications must be submitted by French higher education institutions rather than directly by students.",
   "sources": [
     {
       "url": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
@@ -54,7 +54,11 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the program funds master and PhD levels. Applicants for master's programs typically hold a bachelor's, and applicants for PhD programs hold a master's. The draft incorrectly includes the funded levels as applicant stages."
+        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the program is for students enrolling in master's and PhD programs. Applicants for master's should be at the bachelor level, and applicants for PhD should be at the master's level. The current list is inaccurate."
+      },
+      {
+        "field": "details",
+        "problem": "The text states applicants up to 29 years old at master's level, but the draft's eligibility.ageMax field only captures the PhD age limit (35), creating a contradiction and incomplete information."
       }
     ],
     "fixes": {
@@ -66,9 +70,7 @@
     "passedFields": [
       "fundedLevels",
       "eligibility.ageMax",
-      "eligibility.nationalities",
       "eligibility.other",
-      "details",
       "cycles[0].dates.opens",
       "cycles[0].dates.deadline",
       "cycles[0].dates.resultsDate",
@@ -84,7 +86,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 8630,
-    "outputTokens": 2664
+    "inputTokens": 8826,
+    "outputTokens": 2642
   }
 }
