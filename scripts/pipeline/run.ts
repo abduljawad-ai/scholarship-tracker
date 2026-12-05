@@ -14,11 +14,11 @@ export async function runPipeline(options: RunOptions): Promise<RunResult> {
 
   if (!options.dryRun) writeReport(options.config, result.report)
 
-  const clean =
-    result.summary.status === "complete" &&
-    result.summary.failed.length === 0 &&
-    result.summary.published.length > 0
-  if (options.allowLive && !options.dryRun && clean) {
+  // A run that published at least one program did real work. Deterministic
+  // per-seed failures (an unreachable provider page, a model that returns an
+  // empty draft) must not keep the freshness date frozen.
+  const didWork = result.summary.published.length > 0
+  if (options.allowLive && !options.dryRun && didWork) {
     setRunStatusLive(options.config.runStatusPath, options.now)
   }
 

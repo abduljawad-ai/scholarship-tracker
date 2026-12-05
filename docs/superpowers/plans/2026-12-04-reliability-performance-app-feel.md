@@ -1078,13 +1078,15 @@ Create `tests/unit/pipeline-run.test.ts`:
 ```ts
 import { beforeEach, describe, expect, test, vi } from 'vitest'
 
-const setRunStatusLive = vi.fn()
-const writeReport = vi.fn()
-const runOrchestrator = vi.fn()
+const mocks = vi.hoisted(() => ({
+  setRunStatusLive: vi.fn(),
+  writeReport: vi.fn(),
+  runOrchestrator: vi.fn(),
+}))
 
-vi.mock('../../scripts/pipeline/publish', () => ({ setRunStatusLive }))
-vi.mock('../../scripts/pipeline/report', () => ({ writeReport }))
-vi.mock('../../scripts/pipeline/orchestrator', () => ({ runPipeline: runOrchestrator }))
+vi.mock('../../scripts/pipeline/publish', () => ({ setRunStatusLive: mocks.setRunStatusLive }))
+vi.mock('../../scripts/pipeline/report', () => ({ writeReport: mocks.writeReport }))
+vi.mock('../../scripts/pipeline/orchestrator', () => ({ runPipeline: mocks.runOrchestrator }))
 
 const { runPipeline } = await import('../../scripts/pipeline/run')
 
@@ -1099,26 +1101,26 @@ const options = { allowLive: true, dryRun: false, config: { runStatusPath: '/tmp
 
 describe('runPipeline freshness', () => {
   beforeEach(() => {
-    setRunStatusLive.mockReset()
-    runOrchestrator.mockReset()
+    mocks.setRunStatusLive.mockReset()
+    mocks.runOrchestrator.mockReset()
   })
 
   test('advances after a run that published despite failures', async () => {
-    runOrchestrator.mockResolvedValue(result(['a'], ['b', 'c']))
+    mocks.runOrchestrator.mockResolvedValue(result(['a'], ['b', 'c']))
     await runPipeline(options)
-    expect(setRunStatusLive).toHaveBeenCalledOnce()
+    expect(mocks.setRunStatusLive).toHaveBeenCalledOnce()
   })
 
   test('does not advance when nothing was published', async () => {
-    runOrchestrator.mockResolvedValue(result([], ['b']))
+    mocks.runOrchestrator.mockResolvedValue(result([], ['b']))
     await runPipeline(options)
-    expect(setRunStatusLive).not.toHaveBeenCalled()
+    expect(mocks.setRunStatusLive).not.toHaveBeenCalled()
   })
 
   test('never advances in a dry run', async () => {
-    runOrchestrator.mockResolvedValue(result(['a'], []))
+    mocks.runOrchestrator.mockResolvedValue(result(['a'], []))
     await runPipeline({ ...(options as object), dryRun: true } as never)
-    expect(setRunStatusLive).not.toHaveBeenCalled()
+    expect(mocks.setRunStatusLive).not.toHaveBeenCalled()
   })
 })
 ```
