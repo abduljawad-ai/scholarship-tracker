@@ -123,14 +123,14 @@
         "2026-12-02": 344,
         "2026-12-03": 66,
         "2026-12-04": 74,
-        "2026-12-05": 20
+        "2026-12-05": 22
       },
       "tokensByDay": {
         "2026-12-01": 113911,
         "2026-12-02": 816989,
         "2026-12-03": 144750,
         "2026-12-04": 101855,
-        "2026-12-05": 9554
+        "2026-12-05": 18505
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -250,14 +250,14 @@
             "2026-12-02": 43,
             "2026-12-03": 5,
             "2026-12-04": 8,
-            "2026-12-05": 2
+            "2026-12-05": 3
           },
           "tokensByDay": {
             "2026-12-01": 9120,
             "2026-12-02": 101875,
             "2026-12-03": 7771,
             "2026-12-04": 4233,
-            "2026-12-05": 995
+            "2026-12-05": 6159
           },
           "cooldownUntil": "2026-12-01T18:03:08.814Z",
           "lastError": "lease failed",
@@ -272,14 +272,14 @@
             "2026-12-02": 45,
             "2026-12-03": 5,
             "2026-12-04": 8,
-            "2026-12-05": 2
+            "2026-12-05": 3
           },
           "tokensByDay": {
             "2026-12-01": 9154,
             "2026-12-02": 105760,
             "2026-12-03": 11542,
             "2026-12-04": 13846,
-            "2026-12-05": 1018
+            "2026-12-05": 4805
           },
           "cooldownUntil": "2026-12-01T18:02:01.890Z",
           "lastError": "lease failed",
@@ -339,14 +339,14 @@
         "2026-12-02": 401,
         "2026-12-03": 672,
         "2026-12-04": 225,
-        "2026-12-05": 36
+        "2026-12-05": 39
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
         "2026-12-03": 1699392,
         "2026-12-04": 657220,
-        "2026-12-05": 114272
+        "2026-12-05": 124433
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -398,14 +398,14 @@
             "2026-12-02": 122,
             "2026-12-03": 228,
             "2026-12-04": 74,
-            "2026-12-05": 13
+            "2026-12-05": 15
           },
           "tokensByDay": {
             "2026-12-01": 151993,
             "2026-12-02": 85472,
             "2026-12-03": 569990,
             "2026-12-04": 218159,
-            "2026-12-05": 39557
+            "2026-12-05": 46280
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -418,14 +418,14 @@
             "2026-12-02": 119,
             "2026-12-03": 232,
             "2026-12-04": 76,
-            "2026-12-05": 12
+            "2026-12-05": 13
           },
           "tokensByDay": {
             "2026-12-01": 183827,
             "2026-12-02": 71697,
             "2026-12-03": 613109,
             "2026-12-04": 218603,
-            "2026-12-05": 38464
+            "2026-12-05": 41902
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -17363,7 +17363,7 @@
     "european-education-and-culture-executive-agency-eacea": {
       "seedId": "erasmus-mundus-catalogue",
       "programId": "european-education-and-culture-executive-agency-eacea",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -17374,7 +17374,7 @@
         "funding.tuitionCovered",
         "applicantStages"
       ],
-      "attempts": 15,
+      "attempts": 16,
       "notes": "The Erasmus Mundus Joint Masters (EMJM) is a prestigious scholarship program managed by the European Education and Culture Executive Agency (EACEA) under the European Union, offering master's level opportunities for students globally.",
       "sources": [
         "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en"
@@ -17391,7 +17391,7 @@
       "inputTokens": 101763,
       "outputTokens": 21247,
       "lastError": null,
-      "updatedAt": "2026-12-04T02:29:41.080Z"
+      "updatedAt": "2026-12-05T03:15:07.854Z"
     },
     "swedish-institute-si-government-of-sweden": {
       "seedId": "swedish-institute-scholarships-global-professionals",
@@ -17432,23 +17432,21 @@
     "tempus-public-foundation-ministry-of-foreign-affairs-and-tra": {
       "seedId": "stipendium-hungaricum-programme",
       "programId": "tempus-public-foundation-ministry-of-foreign-affairs-and-tra",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
-        "fields",
-        "eligibility.nationalities",
-        "eligibility.other",
         "funding.type",
         "funding.otherBenefits",
+        "guide.steps",
         "guide.documents",
+        "guide.timeline",
         "details",
-        "cycles[0].apply.url",
         "cycles[0].label",
         "applicantStages"
       ],
       "attempts": 16,
-      "notes": "The Stipendium Hungaricum Scholarship Programme, managed by the Tempus Public Foundation, offers international students the opportunity to pursue higher education in Hungary. The program covers tuition fees and provides support for accommodation costs, with a focus on attracting students to study at Hungarian universities across various academic fields and levels.",
+      "notes": "The Stipendium Hungaricum Scholarship Programme, run by the Tempus Public Foundation and Hungary’s Ministry of Foreign Affairs and Trade, offers fully‑funded study opportunities for international students at bachelor, master and PhD levels, covering tuition and accommodation and including a compulsory Hungarian language and culture course. Applications are submitted online, with required documents such as a checklist and medical certificate, and applicants are advised to monitor the Rights and Obligations updates. The 2026/27 cycle is closed and the 2027/28 cycle will open soon.",
       "sources": [
         "https://stipendiumhungaricum.hu/apply/",
         "https://stipendiumhungaricum.hu/"
@@ -17461,12 +17459,12 @@
         "https://stipendiumhungaricum.hu/wp-content/uploads/2025/10/BA_MA_OTM_Call_for_Applications_2026_27.pdf": "1642e705b8dea778ed224b85597bfdce93ea7263b60a65136ebee474cc264a89",
         "https://stipendiumhungaricum.hu/": "eca80ded11248f99feaa3f4218bcc4968d266e4aee3b42e7fd20f2b4a0259158"
       },
-      "lastResearchedAt": "2026-12-04T02:29:41.080Z",
-      "turns": 54,
-      "fetches": 31,
+      "lastResearchedAt": "2026-12-05T03:15:07.854Z",
+      "turns": 58,
+      "fetches": 33,
       "searches": 5,
-      "inputTokens": 141604,
-      "outputTokens": 34681,
+      "inputTokens": 149855,
+      "outputTokens": 38754,
       "lastError": null,
       "updatedAt": "2026-12-05T03:15:07.854Z"
     },

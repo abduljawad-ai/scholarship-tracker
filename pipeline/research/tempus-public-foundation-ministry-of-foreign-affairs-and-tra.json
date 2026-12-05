@@ -1,8 +1,8 @@
 {
   "programId": "tempus-public-foundation-ministry-of-foreign-affairs-and-tra",
   "seedId": "stipendium-hungaricum-programme",
-  "researchedAt": "2026-12-04T02:29:41.080Z",
-  "notes": "The Stipendium Hungaricum Scholarship Programme, managed by the Tempus Public Foundation, offers international students the opportunity to pursue higher education in Hungary. The program covers tuition fees and provides support for accommodation costs, with a focus on attracting students to study at Hungarian universities across various academic fields and levels.",
+  "researchedAt": "2026-12-05T03:15:07.854Z",
+  "notes": "The Stipendium Hungaricum Scholarship Programme, run by the Tempus Public Foundation and Hungary’s Ministry of Foreign Affairs and Trade, offers fully‑funded study opportunities for international students at bachelor, master and PhD levels, covering tuition and accommodation and including a compulsory Hungarian language and culture course. Applications are submitted online, with required documents such as a checklist and medical certificate, and applicants are advised to monitor the Rights and Obligations updates. The 2026/27 cycle is closed and the 2027/28 cycle will open soon.",
   "sources": [
     {
       "url": "https://stipendiumhungaricum.hu/apply/",
@@ -19,22 +19,22 @@
   ],
   "support": [
     {
-      "field": "funding.type",
-      "value": "fully-funded",
-      "sourceUrl": "https://stipendiumhungaricum.hu/",
-      "quote": "As a Stipendium Hungaricum scholarship holder you will be able to focus on your academic advancement, as all your tuition fees will be covered, and your accommodation costs will be supported as well."
+      "field": "guide.steps",
+      "value": "All applications shall be submitted through the online application system of Tempus Public Foundation.",
+      "sourceUrl": "https://stipendiumhungaricum.hu/apply/",
+      "quote": "All applications shall be submitted through the online application system of Tempus Public Foundation."
     },
     {
       "field": "guide.documents",
-      "value": "Medical certificate",
+      "value": "Checklist of the application documents",
       "sourceUrl": "https://stipendiumhungaricum.hu/apply/",
-      "quote": "Medical certificate Click here to download the mandatory medical certificate form."
+      "quote": "Checklist of the application documents"
     },
     {
-      "field": "cycles[0].apply.url",
-      "value": "https://stipendiumhungaricum.hu/apply/",
-      "sourceUrl": "https://stipendiumhungaricum.hu/apply/",
-      "quote": "All applications shall be submitted through the online application system of Tempus Public Foundation."
+      "field": "guide.timeline",
+      "value": "Application is closed for the 2026/27 academic year.",
+      "sourceUrl": "https://stipendiumhungaricum.hu/",
+      "quote": "Application is closed for the 2026/27 academic year."
     }
   ],
   "verifier": {
@@ -42,38 +42,37 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicantStages field incorrectly lists bachelor and master as current stages for applicants, whereas the scholarship is for students to pursue these degrees, not for those who already hold them."
+        "problem": "The applicantStages field should represent the current academic level of the applicant, not the level being funded. For a scholarship to pursue a degree, the applicant must already hold the lower degree."
       }
     ],
     "fixes": {
       "applicantStages": [
         "intermediate",
-        "bachelor"
+        "bachelor",
+        "master"
       ]
     },
     "passedFields": [
       "fundedLevels",
-      "fields",
-      "eligibility.nationalities",
-      "eligibility.other",
       "funding.type",
       "funding.otherBenefits",
+      "guide.steps",
       "guide.documents",
+      "guide.timeline",
       "details",
-      "cycles[0].apply.url",
       "cycles[0].label",
       "applicantStages"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
-    "warning": "same-provider-key",
-    "independent": false
+    "keyLabel": "gemini:2",
+    "warning": null,
+    "independent": true
   },
   "usage": {
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 8120,
-    "outputTokens": 2433
+    "inputTokens": 8251,
+    "outputTokens": 4073
   }
 }
