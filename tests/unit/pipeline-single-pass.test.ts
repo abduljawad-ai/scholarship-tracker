@@ -133,7 +133,10 @@ function reply(body: unknown, keyLabel = 'gemini:1'): AiResponse {
 
 interface Script {
   route?: unknown
+  /** Whole extract turn, when a test needs custom notes/support. */
   extract?: unknown
+  /** Just the draft; wrapped in a finishing turn with the fixture support. */
+  draft?: unknown
   verify?: unknown
   repair?: unknown
   /** Throw on the nth matching call, 1-based. */
@@ -160,7 +163,7 @@ function scripted(script: Script) {
     extractCalls += 1
     if (script.failExtractAt === extractCalls) throw new Error('socket hang up')
     if (script.extract instanceof Error) throw script.extract
-    return reply(script.extract ?? turn(DRAFT, SUPPORT))
+    return reply(script.extract ?? turn(script.draft ?? DRAFT, SUPPORT))
   })
   return { complete, prompts }
 }
@@ -374,5 +377,18 @@ describe('runSinglePass', () => {
     expect(outcome.result.status).toBe('finished')
     expect(outcome.result.pack?.deadlineFirst).toBe(true)
     expect(outcome.result.draft?.cycles[0]!.dates.deadline).toBe('2027-01-15')
+  })
+
+  test('a null draft title fails as an empty draft instead of throwing', async () => {
+    const outcome = await runSinglePass({
+      ...deps(),
+      complete: scripted({ draft: { ...DRAFT, title: null } }).complete,
+    } as never)
+
+    expect(outcome.result.status).toBe('failed')
+    expect(outcome.result.error).toBe('empty draft')
+    // A TypeError would be swallowed by the extract retry and surface as an
+    // "unparsed" warning. A guarded null is a normal empty draft.
+    expect(outcome.result.warnings.join(' ')).not.toContain('unparsed')
   })
 })

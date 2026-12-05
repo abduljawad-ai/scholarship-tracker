@@ -287,7 +287,8 @@ export async function runSinglePass(deps: SinglePassDeps): Promise<SinglePassOut
       result.quoteDrops += gated.dropped
       result.support = gated.support
       draft = gated.draft
-      if (!draft || draft.title.trim() === "" || draft.cycles.length === 0) {
+      // The model can emit `title: null`; a missing title is not a reason to crash.
+      if (!draft || (draft.title ?? "").trim() === "" || draft.cycles.length === 0) {
         draft = null
         result.warnings.push("extract reply had no usable draft")
         continue

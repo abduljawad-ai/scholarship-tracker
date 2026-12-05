@@ -37,7 +37,8 @@ const DraftSchema = z
   .object({
     // Deliberately permissive: the session rejects an empty draft explicitly so
     // an unreadable page fails cleanly instead of burning the whole budget.
-    title: z.string(),
+    // A null title is that explicit empty-draft failure, not a parse error.
+    title: z.string().nullable(),
     provider: z.string().min(1),
     // The system prompt tells the model to leave a fact null when the page
     // does not state it. A null enum or boolean is therefore valid output and

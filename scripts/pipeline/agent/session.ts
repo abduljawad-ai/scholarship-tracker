@@ -307,7 +307,8 @@ export async function runResearchSession(deps: ResearchSessionDeps): Promise<Res
       result.warnings.push(...tools.warnings)
       const draft = gated.draft
       // An unreadable image or a model that gave up must not publish a husk.
-      if (!draft || draft.title.trim() === "" || draft.cycles.length === 0) {
+      // The model can emit `title: null`; a missing title is not a reason to crash.
+      if (!draft || (draft.title ?? "").trim() === "" || draft.cycles.length === 0) {
         result.status = "failed"
         result.error = "empty draft"
         return result

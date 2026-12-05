@@ -1150,6 +1150,8 @@ that kills the session and hides the real cause.
 
 - `scripts/pipeline/single-pass.ts`
 - `scripts/pipeline/agent/session.ts`
+- `scripts/pipeline/agent/prompt.ts`
+- `scripts/pipeline/orchestrator.ts`
 - `tests/unit/pipeline-single-pass.test.ts`
 - `tests/unit/pipeline-agent.test.ts`
 
@@ -1164,6 +1166,16 @@ Find every `draft.title.trim()` in both files and replace with:
 Do not change the surrounding logic: a null title is empty, and empty still
 means `empty draft`.
 
+Two things found while making the test red:
+
+- `DraftSchema.title` was `z.string()`, so a null title was rejected by
+  `parseAgentTurn` before either guard ran (the single-pass retry swallowed the
+  schema error as an "unparsed" warning). Make it `.nullable()` so the explicit
+  empty-draft check is the thing that rejects it, matching the schema comment.
+- The production crash was most likely `orchestrator.ts:659`, where
+  `applyVerifierFixes` can set `title` or `provider` to null before
+  `draft0.title.trim()`. Guard both identity fields there too.
+
 **Step 1 — failing tests**
 
 In `tests/unit/pipeline-single-pass.test.ts`, add:
@@ -1177,6 +1189,9 @@ test('a null draft title fails as an empty draft instead of throwing', async () 
 
   expect(outcome.result.status).toBe('failed')
   expect(outcome.result.error).toBe('empty draft')
+  // The check sits inside the extract retry's try/catch, so a TypeError would
+  // only show as an "unparsed" warning. Assert it is not that.
+  expect(outcome.result.warnings.join(' ')).not.toContain('unparsed')
 })
 ```
 

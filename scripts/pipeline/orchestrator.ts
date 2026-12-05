@@ -656,7 +656,10 @@ export async function runPipeline(options: OrchestratorOptions): Promise<Orchest
         const draft0 = verification.fixes
           ? applyVerifierFixes(result.draft, verification.fixes)
           : result.draft
-        const hasIdentity = draft0.title.trim().length > 0 && draft0.provider.trim().length > 0
+        // Verifier fixes can clear a scalar, so re-read both identity fields
+        // defensively; a null title or provider is an empty card, not a crash.
+        const hasIdentity =
+          (draft0.title ?? "").trim().length > 0 && (draft0.provider ?? "").trim().length > 0
         // A "same-provider-key" warning still means the verifier ran; only a
         // crash / no-verifier / no-excerpt warning means it never looked.
         const w = verification.warning

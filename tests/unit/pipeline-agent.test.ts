@@ -352,6 +352,29 @@ describe('runResearchSession', () => {
     expect(result.draft).toBeNull()
     expect(result.error).toBe('empty draft')
   })
+
+  test('a null draft title is refused, not thrown', async () => {
+    const result = await runResearchSession({
+      ...deps(),
+      complete: scripted([
+        {
+          notes: 'read the page',
+          next: { action: 'fetch', url: SEED.officialUrl, from: 'https://www.chevening.org/' },
+        },
+        {
+          notes: '',
+          next: { action: 'finish' },
+          // The model can emit `"title": null`; the session must refuse it.
+          draft: { ...DRAFT, title: null } as never,
+          support: [],
+        },
+      ]),
+      fetchPage: async () => PAGE,
+    } as never)
+
+    expect(result.status).toBe('failed')
+    expect(result.error).toBe('empty draft')
+  })
 })
 
 describe('createAgentTools', () => {
