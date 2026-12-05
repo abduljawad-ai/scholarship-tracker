@@ -4,7 +4,9 @@ import path from 'node:path'
 import { formatDate } from '../../src/lib/format'
 
 interface SeedProgram {
+  verification: string
   eligibility: { other: string[] }
+  guide: { timeline: string[] } | null
   cycles: Array<{ label: string; dates: { deadline: string | null } }>
 }
 
@@ -61,10 +63,22 @@ test('an upcoming cycle never claims applications are open now', async ({ page }
 })
 
 test('an unverified listing never renders its reported deadline as a date', async ({ page }) => {
-  await page.goto('/listing/ministry-for-europe-and-foreign-affairs-campus-france/')
+  // KAUST is unverified and carries a reported deadline, so the gate is live.
+  const program = seed('king-abdullah-university-of-science-and-technology-kaust')
+  const reported = program.cycles
+    .map((cycle) => cycle.dates.deadline)
+    .filter((deadline): deadline is string => deadline !== null)
+
+  expect(program.verification).toBe('unverified')
+  expect(reported.length).toBeGreaterThan(0)
+
+  await page.goto('/listing/king-abdullah-university-of-science-and-technology-kaust/')
   await expect(page.locator('[data-summary-deadline]')).toHaveText('Not listed')
+  await expect(page.locator('.status-panel__deadline-value').first()).toHaveText('Not listed')
+  for (const deadline of reported) {
+    await expect(page.locator(`time[datetime="${deadline}"]`)).toHaveCount(0)
+  }
   await expect(page.locator('.timeline-list time')).toHaveCount(0)
-  await expect(page.locator('.status-panel__deadline-value')).toHaveText('Not listed')
 })
 
 test('one source panel replaces the per-fact trust UI', async ({ page }) => {
@@ -209,11 +223,16 @@ test('other requirements render as separate rows, never a run-on paragraph', asy
 })
 
 test('the provider timeline appears when it exists', async ({ page }) => {
+  // Read the published timeline, so a data refresh cannot turn this into a
+  // false failure. The first step is the one a reader needs now.
+  const timeline = seed('tempus-public-foundation-ministry-of-foreign-affairs-and-tra').guide?.timeline ?? []
+  expect(timeline.length).toBeGreaterThan(0)
+
   await page.goto('/listing/tempus-public-foundation-ministry-of-foreign-affairs-and-tra/')
   // Every cycle panel is server-rendered; assert against the one on screen.
   const panel = page.locator('[data-cycle-panel]:visible').first()
   await expect(panel.getByText('What happens next')).toBeVisible()
-  await expect(panel.getByText('First selection point')).toBeVisible()
+  await expect(panel.getByText(timeline[0]!)).toBeVisible()
 })
 
 test('a 74-field list does not overflow at 360px', async ({ page }) => {
