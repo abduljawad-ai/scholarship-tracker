@@ -10,6 +10,12 @@ updates:
         update-types:
           - minor
           - patch
+    ignore:
+      # @astrojs/check peers on typescript ^5 || ^6. A TypeScript 7 bump
+      # cannot install; revisit when the checker widens its peer range.
+      - dependency-name: typescript
+        update-types:
+          - version-update:semver-major
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
