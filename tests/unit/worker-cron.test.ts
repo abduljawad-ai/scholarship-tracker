@@ -30,12 +30,12 @@ describe('runCron', () => {
     expect(JSON.parse(String(calls[0]!.init?.body))).toEqual({ ref: 'main' })
   })
 
-  test('dispatches the deploy workflow at the publish slot', async () => {
+  test('dispatches the publish workflow at the publish slot', async () => {
     const { calls, fetchImpl } = recorder()
     await runCron(PUBLISH_CRON, env, fetchImpl)
     expect(calls).toHaveLength(1)
     expect(calls[0]!.url).toBe(
-      'https://api.github.com/repos/owner/repo/actions/workflows/deploy.yml/dispatches',
+      'https://api.github.com/repos/owner/repo/actions/workflows/pages.yml/dispatches',
     )
     expect(calls[0]!.init?.method).toBe('POST')
     expect(JSON.parse(String(calls[0]!.init?.body))).toEqual({ ref: 'main' })

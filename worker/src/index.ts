@@ -30,7 +30,7 @@ async function dispatchWorkflow(env: Env, workflow: string, fetchImpl: FetchLike
 
 export async function runCron(cron: string, env: Env, fetchImpl: FetchLike = fetch): Promise<void> {
   if (cron === DATA_CRON) return dispatchWorkflow(env, 'pipeline.yml', fetchImpl)
-  if (cron === PUBLISH_CRON) return dispatchWorkflow(env, 'deploy.yml', fetchImpl)
+  if (cron === PUBLISH_CRON) return dispatchWorkflow(env, 'pages.yml', fetchImpl)
   throw new Error(`unexpected cron: ${cron}`)
 }
 

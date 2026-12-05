@@ -1,0 +1,85 @@
+name: Publish site
+
+# Publish the static build to GitHub Pages at https://scholarships.is-a.dev.
+# This is the site's only publisher. The Cloudflare Worker that owns the older
+# hostnames is a redirector and is deployed separately by deploy.yml.
+
+on:
+  push:
+    branches: [main]
+  # Backup clock for the 23:30 PKT publish. The cron Worker dispatches this
+  # workflow precisely; GitHub's schedule still fires if the Worker is absent
+  # or late. 18:30 UTC is outside GitHub's worst-delay band (00:00-06:59 UTC).
+  schedule:
+    - cron: '30 18 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Never cancel a publish in flight. A newer pending run replaces an older
+# pending one, so the latest commit still wins.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      skip: ${{ steps.decide.outputs.skip }}
+    steps:
+      - id: decide
+        name: Decide whether this commit publishes now
+        env:
+          COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          set -uo pipefail
+          # Data commits publish once, at 23:30, through the cron Worker. The
+          # marker is a case-insensitive prefix on the subject line.
+          if [ "${GITHUB_EVENT_NAME}" = "push" ]; then
+            subject="$(printf '%s' "${COMMIT_MESSAGE:-}" | head -n1 | tr '[:upper:]' '[:lower:]')"
+            case "$subject" in
+              "[cf-pages-skip]"*)
+                echo "skip=1" >> "$GITHUB_OUTPUT"
+                echo "::notice::Data commit. The site publishes at 23:30 PKT."
+                exit 0
+                ;;
+            esac
+          fi
+          echo "skip=0" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: guard
+    if: needs.guard.outputs.skip != '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
+        with:
+          enablement: true
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
