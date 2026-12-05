@@ -99,6 +99,38 @@ point at the site it is redirecting from.
 GitHub Pages does not apply `public/_headers`; the file is kept for the legacy
 Cloudflare Pages build. The canonical site uses the host's fixed headers.
 
+### Switching on the canonical origin
+
+The redirects must go last: pointing an old hostname at a domain that is not
+live yet breaks the link that still works. In order:
+
+1. Wait for a maintainer to merge the `is-a.dev` pull request, then confirm DNS
+   points at GitHub Pages (`dig +short scholarships.is-a.dev` returns
+   `185.199.108.153` and friends, not Cloudflare's `104.18.x`). GitHub issues
+   the certificate after that.
+2. Set **Enforce HTTPS** in **Settings → Pages** once the certificate is issued,
+   then run **Actions → Publish site → Run workflow** and confirm
+   `https://scholarships.is-a.dev/` returns 200.
+3. Deploy the redirect Worker: `npx wrangler deploy --config wrangler.site.toml`.
+4. Direct-upload the redirect build to both Pages projects:
+
+   ```bash
+   CF_PAGES=1 npm run build
+   npx wrangler pages deploy dist --project-name scholarships-pk
+   npx wrangler pages deploy dist --project-name scholarship-tracker
+   ```
+
+5. Verify every old address ends at the canonical origin with a single 301:
+
+   ```bash
+   curl -sI https://scholarships-pk.pages.dev/ | head -2
+   curl -sI https://scholarship-tracker-6wv.pages.dev/ | head -2
+   curl -sI https://scholarships-pk.jawadabdul786110.workers.dev/ | head -2
+   ```
+
+Do not re-enable the Pages Git builds: they would publish a second copy of the
+site instead of the redirect file.
+
 ## Daily timeline (Asia/Karachi)
 
 The Worker in `worker/` owns two cron triggers. GitHub's schedule stays as a
