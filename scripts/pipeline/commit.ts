@@ -42,6 +42,9 @@ export interface CommitQueueOptions {
 const PUSH_ATTEMPTS = 3
 const PUSH_BACKOFF_MS = [1_000, 2_000, 4_000]
 
+/** Cloudflare Pages skips a build when the head commit starts with this. */
+const PAGES_SKIP = "[CF-Pages-Skip] "
+
 function defaultRunner(): CommitRunner {
   return {
     run(args, cwd) {
@@ -77,7 +80,7 @@ export function createCommitQueue(options: CommitQueueOptions): CommitQueue {
 
     try {
       run(["add", "--", ...paths])
-      run(["commit", "-m", message])
+      run(["commit", "-m", `${PAGES_SKIP}${message}`])
       const sha = run(["rev-parse", "HEAD"]) || null
       pending += 1
 

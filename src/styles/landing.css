@@ -182,14 +182,17 @@ html:has(.landing-page) {
   --color-focus-ring: #4edea3;
 }
 
-/* Ambient rings, echoing the hero wash without another image request. */
+/* Ambient rings, echoing the hero wash without another image request.
+   The width is clamped to the viewport: the ring still bleeds past the left
+   edge, but a wide ring would raise body.scrollWidth even though the root
+   clips it, and full-page screenshots would grow a blank right strip. */
 .landing-page::before {
   content: "";
   position: absolute;
   z-index: -1;
   left: -250px;
   top: -330px;
-  width: 760px;
+  width: min(760px, calc(100vw + 250px));
   height: 760px;
   border-radius: 50%;
   border: 1.5px solid rgb(116 199 181 / 0.22);
@@ -1494,149 +1497,6 @@ html.lp-modal-open .landing-page .lp-search {
 }
 
 /* --------------------------------------------------------------------------
-   First-paint skeleton. The server-rendered feed below is the no-JS view;
-   with JS the skeleton covers the initial parse/render, then steps aside.
-   -------------------------------------------------------------------------- */
-
-.landing-page .lp-skeleton {
-  display: none;
-}
-
-html.has-js:not(.lp-ready) .landing-page .lp-skeleton {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
-}
-
-html.has-js:not(.lp-ready) .landing-page .lp-feed {
-  display: none;
-}
-
-.landing-page .lp-card.lp-skeleton__card {
-  display: flex;
-  flex-direction: column;
-  min-height: 292px;
-  pointer-events: none;
-}
-
-.landing-page .lp-skeleton__pill,
-.landing-page .lp-skeleton__line,
-.landing-page .lp-skeleton__tag,
-.landing-page .lp-skeleton__cta {
-  display: block;
-  border-radius: 999px;
-  background: linear-gradient(
-    90deg,
-    var(--lp-line) 0%,
-    var(--lp-card) 50%,
-    var(--lp-line) 100%
-  );
-  background-size: 220% 100%;
-  animation: lp-shimmer 1.5s ease-in-out infinite;
-}
-
-.landing-page .lp-skeleton__pill {
-  width: 72px;
-  height: 20px;
-}
-
-.landing-page .lp-skeleton__pill--short {
-  width: 92px;
-}
-
-.landing-page .lp-skeleton__provider {
-  margin: 0;
-  line-height: 10px;
-}
-
-.landing-page .lp-skeleton__line {
-  height: 10px;
-}
-
-.landing-page .lp-skeleton__line--provider {
-  width: 62%;
-  height: 10px;
-}
-
-.landing-page .lp-skeleton__title {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 6px;
-  min-height: 56px;
-}
-
-.landing-page .lp-skeleton__line--title {
-  width: 88%;
-  height: 16px;
-}
-
-.landing-page .lp-skeleton__line--title-short {
-  width: 58%;
-}
-
-.landing-page .lp-skeleton__line--place {
-  width: 34%;
-  height: 9px;
-}
-
-.landing-page .lp-skeleton__tag {
-  width: 100px;
-  height: 30px;
-}
-
-.landing-page .lp-skeleton__tag--funding {
-  width: 110px;
-}
-
-.landing-page .lp-skeleton__cta--tag {
-  display: none;
-}
-
-.landing-page .lp-skeleton__line--note {
-  width: 58%;
-  height: 9px;
-}
-
-.landing-page .lp-skeleton__line--deadline-label {
-  width: 50px;
-  height: 9px;
-}
-
-.landing-page .lp-skeleton__line--deadline-date {
-  width: 84px;
-  height: 15px;
-  margin-top: 2px;
-}
-
-.landing-page .lp-skeleton__cta {
-  width: 120px;
-  height: 44px;
-  flex: none;
-}
-
-@keyframes lp-shimmer {
-  from {
-    background-position: 120% 0;
-  }
-
-  to {
-    background-position: -120% 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .landing-page .lp-skeleton__pill,
-  .landing-page .lp-skeleton__line,
-  .landing-page .lp-skeleton__tag,
-  .landing-page .lp-skeleton__cta,
-  .landing-page .lp-filter__menu {
-    animation: none;
-  }
-}
-
-/* --------------------------------------------------------------------------
    Home card: no photo, no provider logo, same information hierarchy
    -------------------------------------------------------------------------- */
 
@@ -2197,14 +2057,6 @@ html.has-js:not(.lp-ready) .landing-page .lp-feed {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  html.has-js:not(.lp-ready) .landing-page .lp-skeleton {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .landing-page .lp-card.lp-skeleton__card {
-    min-height: 307px;
-  }
-
   .landing-page .lp-hero-wash::after {
     background:
       linear-gradient(
@@ -2590,15 +2442,6 @@ html.has-js:not(.lp-ready) .landing-page .lp-feed {
     gap: 12px;
   }
 
-  html.has-js:not(.lp-ready) .landing-page .lp-skeleton {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-
-  .landing-page .lp-card.lp-skeleton__card {
-    min-height: 153px;
-  }
-
   .landing-page .lp-feed .feed-group {
     gap: 1px 9px;
     padding-top: 16px;
@@ -2744,60 +2587,6 @@ html.has-js:not(.lp-ready) .landing-page .lp-feed {
   .landing-page .lp-card__note {
     font-size: 10px;
     line-height: 1.38;
-  }
-
-  .landing-page .lp-skeleton__pill {
-    width: 60px;
-    height: 16px;
-  }
-
-  .landing-page .lp-skeleton__pill--short {
-    width: 77px;
-  }
-
-  .landing-page .lp-skeleton__title {
-    gap: 3px;
-    min-height: 36px;
-  }
-
-  .landing-page .lp-skeleton__line--title {
-    width: 86%;
-    height: 12px;
-  }
-
-  .landing-page .lp-skeleton__line--place {
-    height: 8px;
-  }
-
-  .landing-page .lp-skeleton__tag {
-    width: 76px;
-    height: 24px;
-  }
-
-  .landing-page .lp-skeleton__tag--funding {
-    width: 84px;
-  }
-
-  .landing-page .lp-skeleton__cta--tag {
-    display: block;
-    flex: none;
-    width: 87px;
-    height: 24px;
-  }
-
-  .landing-page .lp-skeleton__line--note {
-    height: 8px;
-  }
-
-  .landing-page .lp-skeleton__line--deadline-label {
-    width: 42px;
-    height: 7px;
-  }
-
-  .landing-page .lp-skeleton__line--deadline-date {
-    width: 60px;
-    height: 10px;
-    margin-top: 1px;
   }
 
   /* The old side column squeezed the title; phones use a block card and put

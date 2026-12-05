@@ -9,6 +9,12 @@ const site = 'https://scholarships-pk.pages.dev'
 
 export default defineConfig({
   site,
+  // Phones have no hover. Prefetch on touchstart/mousedown so the next
+  // document is already in flight while the finger lifts.
+  prefetch: {
+    prefetchAll: true,
+    defaultStrategy: 'tap',
+  },
   integrations: [
     sitemap({
       // A 404 page is not a destination and must not appear in the sitemap.

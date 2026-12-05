@@ -40,6 +40,10 @@ on:
         description: 'Add pending discovery candidates to the seed queue'
         type: boolean
         default: false
+      force:
+        description: 'Run even if today already succeeded'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -69,7 +73,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
       - name: Skip when today's run already succeeded
         id: guard
-        if: github.event_name == 'schedule'
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.force != 'true')
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
@@ -97,7 +101,9 @@ jobs:
             echo "skip=0" >> "$GITHUB_OUTPUT"
           fi
       - name: Research, verify, and commit each scholarship
-        if: github.event_name == 'workflow_dispatch' || steps.guard.outputs.skip != '1'
+        # The Worker dispatches this workflow, so a dispatch must obey the same
+        # guard as a scheduled slot. `force` skips the guard step entirely.
+        if: steps.guard.outputs.skip != '1'
         env:
           PIPELINE_PROFILE: boost
           PIPELINE_PUSH: '1'

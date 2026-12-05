@@ -212,3 +212,58 @@ wraps anywhere. `tests/e2e/listing.spec.ts` asserts the two lines are never iden
   history only.
 
 `SHIP`
+
+## Review record — 2026-12-05
+
+Commit `9a625a5` on `feat/home-filter-panel`, final gate for the reliability,
+performance and app-feel plan. Evidence set: 67 screenshots in
+`test-results/design-review/` — home, listing, sparse and rich listings, leads,
+my-applications, about, and 404 at 360/768/1440 px, plus dark home, listing and
+about — and 154 passing e2e tests including axe, the 44 px target audit, the
+one-primary-action count, and the 1024 px overflow check.
+
+### Score
+
+Purpose 3/3 · Hierarchy 3/3 · Psychology 3/3 · Responsive 3/3 · States 3/3 · Access 3/3
+= **18/18 = 100/100 — PORTFOLIO-GRADE**
+
+### Automatic fails
+
+- none
+
+### Evidence
+
+- **Purpose.** The home masthead states the job and the search is the only
+  saturated action. A closed listing (Chevening) explains "Applications closed"
+  with no Apply button; the source list and "Last updated" sit beside the
+  deadline. Leads stay labelled as unconfirmed pointers with no Apply button,
+  deadline, or amount.
+- **Hierarchy.** One face, Inter Variable; display, body, data, and labels
+  separate by scale, weight, and tracking. The automated count finds at most one
+  visible `.button--primary` per route at 1440 px.
+- **Psychology.** Three top-level nav links plus the menu. The feed shows 24
+  cards per page with Previous/Next, so the first viewport is not a wall of
+  choices. Saved, removed, and backup feedback is synchronous, so it lands
+  under 100 ms. The 404 and tracker empty state keep the peak-end polish.
+- **Responsive.** The 360 shots now render at a true 360 px: the
+  `.landing-page::before` ring is clamped to `100vw + 250px`, so it no longer
+  raises `body.scrollWidth` to 510 px while the root clip hides the scrollbar.
+  The design spec now asserts `document.body.scrollWidth` too. All routes are
+  clean at 360/768/1024/1440.
+- **States.** Hover, focus-visible, active, and disabled are styled. Empty
+  (no saved applications, no filter matches), error (invalid backup), and
+  success (saved and restored) are covered by e2e. `prefers-reduced-motion`
+  disables the view-transition fade and card motion; scrollbars are themed.
+  Tap prefetch and cross-document view transitions are progressive.
+- **Access.** axe reports no serious violations on home, listing, archive, and
+  my-applications. Every standalone target is at least 44×44 px. Body and
+  control contrast use the documented tokens. Meaning is carried by label text
+  and border, never colour alone. The source panel is a native `<details>`.
+
+### Note
+
+The home HTML ships at 400,583 B raw (391 KiB) and 24,504 B gzip, under the
+27 kB wire budget; the raw decimal figure crossed the plan's 400 kB line by
+0.6 kB when the manifest and icon tags landed.
+
+`SHIP`

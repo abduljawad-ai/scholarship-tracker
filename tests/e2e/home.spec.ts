@@ -257,7 +257,10 @@ test('Reset all clears the draft without touching the feed', async ({ page }) =>
   await openPanel(page)
   await page.locator('[data-filter-reset]').click()
   // Reset stages the empty draft: the summary shows the full count.
-  await expect(page.locator('[data-filter-summary]')).toContainText('107 scholarships')
+  const full = await page.evaluate(
+    () => JSON.parse(document.getElementById('program-index')!.textContent!).length as number,
+  )
+  await expect(page.locator('[data-filter-summary]')).toContainText(`${full} scholarships`)
   await page.locator('[data-filter-apply]').click()
   expect(await total(page)).toBeGreaterThan(before)
 })
@@ -339,4 +342,43 @@ test('a closed card carries the red closed badge', async ({ page }) => {
   const [r, g, b] = colour.match(/\d+/g)!.map(Number)
   expect(r).toBeGreaterThan(g)
   expect(r).toBeGreaterThan(b)
+})
+test('the feed is server-rendered and never hidden behind a skeleton', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'domcontentloaded' })
+  // No skeleton in the document at all.
+  await expect(page.locator('.lp-skeleton')).toHaveCount(0)
+  // The first card is visible before the load event, without waiting for JS.
+  await expect(
+    page.locator('#listing-grid article[data-testid="listing-card"]').first(),
+  ).toBeVisible()
+})
+
+test('icons come from one sprite, not repeated inline paths', async ({ page }) => {
+  await page.goto('/')
+  // The sprite defines every icon exactly once.
+  expect(await page.locator('svg.icon-sprite symbol').count()).toBe(27)
+  // Cards reference the sprite instead of carrying their own path data.
+  expect(await page.locator('article[data-testid="listing-card"] svg use').count()).toBeGreaterThan(100)
+  expect(await page.locator('article[data-testid="listing-card"] svg > path').count()).toBe(0)
+})
+
+test('the home feed carries no unconfirmed leads', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.locator('article[data-kind="lead"]')).toHaveCount(0)
+  // The unverified programs that do exist are still shown honestly.
+  await page.goto('/?trust=unverified')
+  await expect(
+    page.locator('article[data-kind="program"][data-group="unverified"]').first(),
+  ).toBeVisible()
+})
+
+test('the hero loads last and reserves its space', async ({ page }) => {
+  await page.goto('/')
+  const img = page.locator('.lp-hero-wash img')
+  await expect(img).toHaveAttribute('loading', 'lazy')
+  await expect(img).toHaveAttribute('fetchpriority', 'low')
+  await expect(img).toHaveAttribute('width', /^\d+$/)
+  await expect(img).toHaveAttribute('height', /^\d+$/)
+  await expect(page.locator('.lp-hero-wash source[type="image/avif"]')).toHaveCount(1)
+  await expect(page.locator('img[fetchpriority="high"]')).toHaveCount(0)
 })

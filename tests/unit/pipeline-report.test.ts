@@ -16,6 +16,7 @@ function report(): RunReport {
     unchanged: ['hec-need-based'],
     skipped: ['sindh-matric::https://www.sindh.gov.pk/'],
     failed: [{ item: 'fulbright::https://www.usefp.org/', error: 'HTTP 500' }],
+    blocked: [],
     paused: [],
     unhealthy: ['daad'],
     review: [
@@ -142,4 +143,11 @@ test('renderSummary reports counts and lists the outcomes', () => {
   expect(markdown).toContain('### Sessions')
   expect(markdown).toContain('| chevening-pakistan | published | passed | 5 | 3 | 1 | 1500 | gemini:1, gemini:2 | gemini/gemini:2 | abcdef1 | - |')
   expect(markdown).toContain('| fulbright | skipped | - | 0 | 0 | 0 | 0 | - | - | - | fresh |')
+})
+
+test('the summary separates blocked sessions from failures', () => {
+  const summary = renderSummary({ ...report(), failed: [], blocked: ['chevening'] })
+
+  expect(summary).toContain('Failed: 0')
+  expect(summary).toContain('Blocked (no page read): 1')
 })

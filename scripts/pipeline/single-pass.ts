@@ -180,7 +180,7 @@ export async function runSinglePass(deps: SinglePassDeps): Promise<SinglePassOut
     config.singlePass.maxCandidates,
   )
   if (candidates.length === 0) {
-    return fail("failed", "no official candidate page")
+    return fail("blocked", "no official candidate page")
   }
 
   // 2. Route. One cheap call only when there is a real choice to make.
@@ -231,7 +231,7 @@ export async function runSinglePass(deps: SinglePassDeps): Promise<SinglePassOut
   result.warnings.push(...prefetched.warnings)
   const pages = prefetched.pages
   if (pages.length === 0) {
-    return fail("failed", "no page read")
+    return fail("blocked", "no page read")
   }
   const pageMap = new Map(pages.map((page) => [page.finalUrl, page]))
 
@@ -287,7 +287,8 @@ export async function runSinglePass(deps: SinglePassDeps): Promise<SinglePassOut
       result.quoteDrops += gated.dropped
       result.support = gated.support
       draft = gated.draft
-      if (!draft || draft.title.trim() === "" || draft.cycles.length === 0) {
+      // The model can emit `title: null`; a missing title is not a reason to crash.
+      if (!draft || (draft.title ?? "").trim() === "" || draft.cycles.length === 0) {
         draft = null
         result.warnings.push("extract reply had no usable draft")
         continue

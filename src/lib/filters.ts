@@ -91,6 +91,39 @@ export interface ProgramIndexEntry {
   sourceUrl?: string
 }
 
+/**
+ * The subset of an index entry the browser actually reads. The island is
+ * built from this, so adding a field to ProgramIndexEntry does not silently
+ * grow every page.
+ */
+export const CLIENT_INDEX_FIELDS = [
+  "programId",
+  "title",
+  "provider",
+  "country",
+  "fundedLevels",
+  "nextDeadline",
+  "fundingType",
+  "fundingScore",
+  "status",
+  "firstSeen",
+  "likelyEligibleFor",
+  "kind",
+  "verification",
+  "cycleStatus",
+] as const
+
+export type ClientIndexEntry = Pick<
+  ProgramIndexEntry,
+  (typeof CLIENT_INDEX_FIELDS)[number]
+>
+
+export function toClientIndexEntry(entry: ProgramIndexEntry): ClientIndexEntry {
+  return Object.fromEntries(
+    CLIENT_INDEX_FIELDS.map((field) => [field, entry[field]]),
+  ) as ClientIndexEntry
+}
+
 /** Maps a funding facet choice onto the stored funding type. */
 const FUNDING_TO_TYPE: Record<FundingFilter, FundingType> = {
   fully: "fully-funded",
@@ -213,7 +246,7 @@ export function toIndexEntryFromLead(lead: Lead): ProgramIndexEntry {
   }
 }
 
-export function matchesQuery(entry: ProgramIndexEntry, query: string): boolean {
+export function matchesQuery(entry: ClientIndexEntry, query: string): boolean {
   const q = query.trim().toLowerCase()
   if (q === "") return true
   const haystack = [
@@ -225,11 +258,11 @@ export function matchesQuery(entry: ProgramIndexEntry, query: string): boolean {
   return haystack.some((s) => s.includes(q))
 }
 
-export function filterIndex(
-  entries: ProgramIndexEntry[],
+export function filterIndex<T extends ClientIndexEntry>(
+  entries: T[],
   filters: FilterState,
-): ProgramIndexEntry[] {
-  const result: ProgramIndexEntry[] = []
+): T[] {
+  const result: T[] = []
 
   for (const entry of entries) {
     if (!matchesQuery(entry, filters.query)) continue
@@ -344,10 +377,10 @@ export function filtersToParams(filters: FilterState): URLSearchParams {
   return params
 }
 
-export function sortIndex(
-  entries: ProgramIndexEntry[],
+export function sortIndex<T extends ClientIndexEntry>(
+  entries: T[],
   sort: IndexSort,
-): ProgramIndexEntry[] {
+): T[] {
   const copy = [...entries]
   if (sort === "newest") {
     copy.sort((a, b) => {
@@ -377,7 +410,7 @@ export function sortIndex(
  * The home feed's group. Trust outranks the cycle: a reported listing is
  * always "unverified", never dressed as an open or upcoming scholarship.
  */
-export function feedGroup(entry: ProgramIndexEntry): FeedGroup {
+export function feedGroup(entry: ClientIndexEntry): FeedGroup {
   if (entry.kind === "lead" || entry.verification === "unverified") return "unverified"
   if (entry.cycleStatus === "open") return "open"
   if (entry.cycleStatus === "upcoming") return "upcoming"
@@ -396,11 +429,11 @@ const GROUP_RANK: Record<FeedGroup, number> = {
  * The chosen sort applies inside each group, so a client re-sort never mixes
  * the groups.
  */
-export function sortGrouped(
-  entries: ProgramIndexEntry[],
+export function sortGrouped<T extends ClientIndexEntry>(
+  entries: T[],
   sort: IndexSort,
-): ProgramIndexEntry[] {
-  const groups: ProgramIndexEntry[][] = [[], [], [], []]
+): T[] {
+  const groups: T[][] = [[], [], [], []]
   for (const entry of entries) groups[GROUP_RANK[feedGroup(entry)]]!.push(entry)
   return groups.flatMap((group) => sortIndex(group, sort))
 }

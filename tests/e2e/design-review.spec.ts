@@ -64,6 +64,10 @@ for (const route of routes) {
 
       const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth)
       expect(scrollWidth).toBeLessThanOrEqual(viewport.width)
+      // The root clip hides a body-level bleed from the scrollbar but not from
+      // full-page screenshots; catch it here so the capture stays viewport-wide.
+      const bodyScrollWidth = await page.evaluate(() => document.body.scrollWidth)
+      expect(bodyScrollWidth).toBeLessThanOrEqual(viewport.width)
 
       await page.screenshot({
         path: join(outputDir, `${route.name}-${viewport.width}.png`),

@@ -30,6 +30,7 @@ export function renderSummary(report: RunReport): string {
     `- Published: ${report.published.length}`,
     `- Unchanged: ${report.unchanged.length}`,
     `- Failed: ${report.failed.length}`,
+    `- Blocked (no page read): ${report.blocked.length}`,
     `- Paused: ${report.paused.length}`,
     `- Review needed: ${report.review.length}`,
     `- Candidates: ${report.candidates}`,

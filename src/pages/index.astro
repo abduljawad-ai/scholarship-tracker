@@ -1,4 +1,5 @@
 ---
+import { Picture } from 'astro:assets'
 import BaseLayout from '../layouts/BaseLayout.astro'
 import EmptyState from '../components/EmptyState.astro'
 import FilterPanel from '../components/FilterPanel.astro'
@@ -6,14 +7,10 @@ import Icon from '../components/Icon.astro'
 import ListingCard from '../components/ListingCard.astro'
 import Pagination from '../components/Pagination.astro'
 import { APP_NAME } from '../lib/constants'
-import { loadPrograms, loadLeadsFrom, visibleLeads } from '../lib/data'
-import {
-  feedGroup,
-  sortIndex,
-  toIndexEntry,
-  toIndexEntryFromLead,
-} from '../lib/filters'
+import { loadPrograms } from '../lib/data'
+import { feedGroup, sortIndex, toClientIndexEntry, toIndexEntry } from '../lib/filters'
 import { formatDate } from '../lib/format'
+import heroDesktop from '../assets/hero-desktop.jpg'
 import '../styles/landing.css'
 
 // Build-time only: the client reads the embedded index below, never data.ts.
@@ -21,10 +18,8 @@ import '../styles/landing.css'
 // and closed. A checked program never sits in the unverified group, and a
 // reported listing never sits in Open or Upcoming.
 const programs = loadPrograms()
-const leads = visibleLeads(loadLeadsFrom('src/data/leads'))
 
 const programEntries = programs.map(toIndexEntry)
-const leadEntries = leads.map(toIndexEntryFromLead)
 
 const openEntries = programEntries.filter((entry) => feedGroup(entry) === 'open')
 const upcomingEntries = programEntries
@@ -35,10 +30,9 @@ const upcomingEntries = programEntries
     if (b.opens === null) return -1
     return a.opens.localeCompare(b.opens)
   })
-const unverifiedEntries = [
-  ...programEntries.filter((entry) => feedGroup(entry) === 'unverified'),
-  ...leadEntries,
-]
+const unverifiedEntries = programEntries.filter(
+  (entry) => feedGroup(entry) === 'unverified',
+)
 const closedEntries = programEntries.filter((entry) => feedGroup(entry) === 'closed')
 
 // The hero states the checked-program count, not the lead count: a lead is a
@@ -96,7 +90,7 @@ const countries = [...new Set(entries.map((entry) => entry.country))].sort((a, b
 )
 
 // Prevent a title from closing the JSON script element.
-const json = JSON.stringify(entries).replace(/</g, '\\u003c')
+const json = JSON.stringify(entries.map(toClientIndexEntry)).replace(/</g, '\\u003c')
 ---
 
 <BaseLayout
@@ -107,19 +101,17 @@ const json = JSON.stringify(entries).replace(/</g, '\\u003c')
   headerVariant="landing"
 >
   <div slot="backdrop" class="lp-hero-wash" aria-hidden="true">
-    <picture>
-      <source srcset="/brand/hero-desktop.avif" type="image/avif" />
-      <source srcset="/brand/hero-desktop.webp" type="image/webp" />
-      <img
-        class="lp-hero-wash__art"
-        src="/brand/hero-desktop.jpg"
-        alt=""
-        width="2064"
-        height="512"
-        decoding="async"
-        fetchpriority="high"
-      />
-    </picture>
+    <Picture
+      src={heroDesktop}
+      formats={['avif', 'webp']}
+      widths={[640, 1280, 2064]}
+      sizes="100vw"
+      alt=""
+      loading="lazy"
+      fetchpriority="low"
+      decoding="async"
+      class="lp-hero-wash__art"
+    />
   </div>
 
   <section class="lp-hero" aria-labelledby="hero-title">
@@ -206,57 +198,6 @@ const json = JSON.stringify(entries).replace(/</g, '\\u003c')
       </p>
     </noscript>
 
-    <!-- With JS, this covers the first parse/render; without it the real cards
-         below are visible and the skeleton is never displayed. -->
-    <div class="lp-skeleton" role="status">
-      <span class="sr-only">Loading scholarships…</span>
-      {Array.from({ length: 6 }, () => (
-        <div class="lp-card lp-skeleton__card" aria-hidden="true">
-          <div class="lp-card__body">
-            <div class="lp-card__top">
-              <span class="lp-skeleton__pill"></span>
-              <span class="lp-skeleton__pill lp-skeleton__pill--short"></span>
-              <span class="lp-card__deadline lp-card__deadline--top">
-                <span class="lp-skeleton__line lp-skeleton__line--deadline-label"></span>
-                <span class="lp-skeleton__line lp-skeleton__line--deadline-date"></span>
-              </span>
-            </div>
-
-            <p class="lp-card__provider lp-skeleton__provider">
-              <span class="lp-skeleton__line lp-skeleton__line--provider"></span>
-            </p>
-            <h3 class="lp-card__title lp-skeleton__title">
-              <span class="lp-skeleton__line lp-skeleton__line--title"></span>
-              <span class="lp-skeleton__line lp-skeleton__line--title lp-skeleton__line--title-short"></span>
-            </h3>
-            <p class="lp-card__place">
-              <span class="lp-skeleton__line lp-skeleton__line--place"></span>
-            </p>
-
-            <div class="lp-card__meta">
-              <ul class="lp-card__tags lp-skeleton__tags">
-                <li class="lp-skeleton__tag"></li>
-                <li class="lp-skeleton__tag lp-skeleton__tag--funding"></li>
-              </ul>
-              <span class="lp-skeleton__cta lp-skeleton__cta--tag"></span>
-            </div>
-
-            <p class="lp-card__note">
-              <span class="lp-skeleton__line lp-skeleton__line--note"></span>
-            </p>
-          </div>
-
-          <div class="lp-card__foot">
-            <div class="lp-card__deadline">
-              <span class="lp-skeleton__line lp-skeleton__line--deadline-label"></span>
-              <span class="lp-skeleton__line lp-skeleton__line--deadline-date"></span>
-            </div>
-            <span class="lp-skeleton__cta lp-skeleton__cta--footer"></span>
-          </div>
-        </div>
-      ))}
-    </div>
-
     <!-- No-JS fallback: every card is rendered on the server, grouped. -->
     <div id="listing-grid" class="feed lp-feed" data-view="grid" data-list-status="all">
       {groups.map((group) => (
@@ -289,13 +230,6 @@ const json = JSON.stringify(entries).replace(/</g, '\\u003c')
   </div>
 
   <script type="application/json" id="program-index" is:inline set:html={json}></script>
-
-  <script is:inline>
-    // Safety net: if the bundle fails, reveal the server-rendered feed anyway.
-    window.addEventListener('load', function () {
-      document.documentElement.classList.add('lp-ready')
-    })
-  </script>
 
   <script>
     import '../scripts/home'

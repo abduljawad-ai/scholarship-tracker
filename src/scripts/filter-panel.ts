@@ -16,7 +16,7 @@ import {
   type FilterState,
   type FundingFilter,
   type IndexSort,
-  type ProgramIndexEntry,
+  type ClientIndexEntry,
   type TrustFilter,
 } from '../lib/filters'
 import { STUDY_LEVELS, type StudyLevel } from '../lib/constants'
@@ -115,10 +115,10 @@ export function initHome(): void {
   let draft: FilterState = applied
   let page = 1
 
-  function readEntries(): ProgramIndexEntry[] {
+  function readEntries(): ClientIndexEntry[] {
     const node = document.getElementById('program-index')
     if (!node?.textContent) return []
-    return JSON.parse(node.textContent) as ProgramIndexEntry[]
+    return JSON.parse(node.textContent) as ClientIndexEntry[]
   }
 
   function initialState(): FilterState {
@@ -482,7 +482,7 @@ export function initHome(): void {
     syncUrl()
   }
 
-  function paintEligibility(visible: ProgramIndexEntry[]): void {
+  function paintEligibility(visible: ClientIndexEntry[]): void {
     for (const entry of visible) {
       const pill = cards.get(entry.programId)?.querySelector<HTMLElement>('[data-eligible-pill]')
       if (!pill) continue
@@ -491,7 +491,7 @@ export function initHome(): void {
     }
   }
 
-  function paintStats(filtered: ProgramIndexEntry[]): void {
+  function paintStats(filtered: ClientIndexEntry[]): void {
     if (!elements.stats) return
     const set = (name: string, value: number) => {
       const node = elements.stats!.querySelector<HTMLElement>(`[data-stat="${name}"]`)

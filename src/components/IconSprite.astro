@@ -1,0 +1,15 @@
+---
+// One hidden sprite per page. Every <Icon> becomes a <use> reference, so the
+// path data appears once instead of once per icon instance.
+import { ICON_NAMES, ICON_PATHS } from '../lib/icons'
+---
+
+<svg class="icon-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+  <defs>
+    {ICON_NAMES.map((name) => (
+      <symbol id={`icon-${name}`} viewBox="0 0 24 24">
+        <path d={ICON_PATHS[name]}></path>
+      </symbol>
+    ))}
+  </defs>
+</svg>

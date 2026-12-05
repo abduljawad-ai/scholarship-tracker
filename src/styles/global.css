@@ -3981,3 +3981,38 @@ legend.field-label {
 .feed-card--lead .feed-card__title a {
   color: var(--color-text);
 }
+
+/* One hidden sprite holds every icon path. Absolute positioning, not
+   display:none: some older browsers refuse to render <use> from a
+   display:none source. */
+.icon-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* Cross-document transitions where supported. No router, no JavaScript:
+   the browser cross-fades the old document into the new one. */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 150ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}
+
+/* Installed on a phone with a notch, the shell must not sit under the cutout.
+   Safe-area insets are 0 in a normal browser tab. */
+.site-header__inner,
+.site-footer__inner {
+  padding-left: max(var(--gutter), env(safe-area-inset-left));
+  padding-right: max(var(--gutter), env(safe-area-inset-right));
+}

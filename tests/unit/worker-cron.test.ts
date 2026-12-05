@@ -1,0 +1,51 @@
+import { describe, expect, test } from 'vitest'
+import { DATA_CRON, PUBLISH_CRON, runCron } from '../../worker/src/index'
+
+const env = {
+  GITHUB_TOKEN: 'token',
+  GITHUB_REPO: 'owner/repo',
+  DEPLOY_HOOK_URL: 'https://api.cloudflare.com/client/v4/pages/webhooks/deploy_hooks/abc',
+}
+
+function recorder(ok = true) {
+  const calls: Array<{ url: string; init?: RequestInit }> = []
+  return {
+    calls,
+    fetchImpl: async (url: string, init?: RequestInit) => {
+      calls.push({ url, init })
+      return new Response(null, { status: ok ? 204 : 500 })
+    },
+  }
+}
+
+describe('runCron', () => {
+  test('dispatches the pipeline workflow at the data slot', async () => {
+    const { calls, fetchImpl } = recorder()
+    await runCron(DATA_CRON, env, fetchImpl)
+    expect(calls).toHaveLength(1)
+    expect(calls[0]!.url).toBe(
+      'https://api.github.com/repos/owner/repo/actions/workflows/pipeline.yml/dispatches',
+    )
+    expect(calls[0]!.init?.method).toBe('POST')
+    expect((calls[0]!.init?.headers as Record<string, string>).authorization).toBe('Bearer token')
+    expect(JSON.parse(String(calls[0]!.init?.body))).toEqual({ ref: 'main' })
+  })
+
+  test('calls the deploy hook at the publish slot', async () => {
+    const { calls, fetchImpl } = recorder()
+    await runCron(PUBLISH_CRON, env, fetchImpl)
+    expect(calls).toHaveLength(1)
+    expect(calls[0]!.url).toBe(env.DEPLOY_HOOK_URL)
+    expect(calls[0]!.init?.method).toBe('POST')
+  })
+
+  test('throws when the dispatch is rejected', async () => {
+    const { fetchImpl } = recorder(false)
+    await expect(runCron(DATA_CRON, env, fetchImpl)).rejects.toThrow('dispatch failed: 500')
+  })
+
+  test('refuses an unknown cron', async () => {
+    const { fetchImpl } = recorder()
+    await expect(runCron('0 0 * * *', env, fetchImpl)).rejects.toThrow('unexpected cron')
+  })
+})
