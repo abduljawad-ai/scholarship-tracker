@@ -89,6 +89,37 @@ that GitHub account, so do that only if the access check does not fix it.
    from the latest `main` commit with branch `main`, command `npm run build`,
    output `dist`, and `NODE_VERSION=24`.
 
+## Daily timeline (Asia/Karachi)
+
+The Worker in `worker/` owns two cron triggers. GitHub's schedule stays as a
+backup, not as the primary clock.
+
+| Time | Cron (UTC) | Actor | Action |
+| --- | --- | --- | --- |
+| 03:17 | `17 22 * * *` | Worker | Dispatch `pipeline.yml` via the GitHub API |
+| 03:17–06:45 | GitHub schedule | Backup | Later slots exit in seconds once a run has succeeded that day |
+| all day | Pipeline | Commit | Data commits carry `[CF-Pages-Skip]`, so no site build runs |
+| 23:30 | `30 18 * * *` | Worker | Call the Deploy Hook; the site builds once with the day's final data |
+
+The site is therefore fresh before 07:00 the next morning without building on
+every data commit. Worker setup and deployment steps are in `worker/README.md`.
+
+### Secrets and hooks
+
+- `GITHUB_TOKEN` (Worker secret): a fine-grained token with **Actions: write**
+  on this repository only.
+- `GITHUB_REPO` (Worker secret): `owner/repo`.
+- `DEPLOY_HOOK_URL` (Worker secret): the Cloudflare Deploy Hook. Anyone with
+  this URL can trigger a build; treat it as a secret and never commit it.
+- `[CF-Pages-Skip]` must be the **prefix** of the commit subject. It is
+  case-insensitive but not position-independent.
+
+### Pausing the duplicate project
+
+`scholarship-tracker` builds the same repository. Pause it in
+**Workers & Pages → scholarship-tracker → Settings → Builds** so each push does
+not trigger two builds. Keep it paused for a week before deleting it.
+
 ## Preview and production behaviour
 
 - Every push to `main` creates a **production** deployment.

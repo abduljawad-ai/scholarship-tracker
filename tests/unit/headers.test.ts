@@ -13,3 +13,10 @@ test('no broad rule caches HTML', () => {
   expect(headers).not.toMatch(/^\*?\/\*$/m)
   expect(headers).not.toMatch(/^\s*\/\*\s*$/m)
 })
+
+test('the runbook documents both cron slots', () => {
+  const runbook = readFileSync(new URL('../../docs/runbook.md', import.meta.url), 'utf8')
+  expect(runbook).toContain('17 22 * * *')
+  expect(runbook).toContain('30 18 * * *')
+  expect(runbook).toContain('[CF-Pages-Skip]')
+})
