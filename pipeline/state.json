@@ -339,14 +339,14 @@
         "2026-12-02": 401,
         "2026-12-03": 672,
         "2026-12-04": 225,
-        "2026-12-05": 58
+        "2026-12-05": 60
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
         "2026-12-03": 1699392,
         "2026-12-04": 657220,
-        "2026-12-05": 176835
+        "2026-12-05": 181848
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -398,14 +398,14 @@
             "2026-12-02": 122,
             "2026-12-03": 228,
             "2026-12-04": 74,
-            "2026-12-05": 22
+            "2026-12-05": 23
           },
           "tokensByDay": {
             "2026-12-01": 151993,
             "2026-12-02": 85472,
             "2026-12-03": 569990,
             "2026-12-04": 218159,
-            "2026-12-05": 63617
+            "2026-12-05": 65674
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -418,14 +418,14 @@
             "2026-12-02": 119,
             "2026-12-03": 232,
             "2026-12-04": 76,
-            "2026-12-05": 21
+            "2026-12-05": 22
           },
           "tokensByDay": {
             "2026-12-01": 183827,
             "2026-12-02": 71697,
             "2026-12-03": 613109,
             "2026-12-04": 218603,
-            "2026-12-05": 65204
+            "2026-12-05": 68160
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -18318,11 +18318,15 @@
     "king-abdullah-university-of-science-and-technology-kaust": {
       "seedId": "kaust-fellowship-saudi-arabia",
       "programId": "king-abdullah-university-of-science-and-technology-kaust",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
-      "passedFields": [],
+      "passedFields": [
+        "fields",
+        "details",
+        "cycles[0].label"
+      ],
       "attempts": 11,
-      "notes": "The provided page excerpt for the KAUST Fellowship resulted in a 404 error, providing no specific details regarding the fellowship's eligibility, funding, or application process. Consequently, the draft reflects the lack of available information.",
+      "notes": "The official KAUST Fellowship page could not be retrieved (404), but the excerpt mentions KAUST as a graduate research university and lists several research divisions such as Biological and Environmental Science and Engineering, Biomedical Sciences Division, Computer, Electrical and Mathematical Science and Engineering, and Physical Science and Engineering Division.",
       "sources": [
         "https://www.kaust.edu.sa/en/study/fellowship"
       ],
@@ -18333,12 +18337,12 @@
         "https://admissions.kaust.edu.sa/fees-funding": "a5d63c906a47c2e98f5f25be951d6753442b28c81674f38861a1be8311abd573",
         "https://admissions.kaust.edu.sa/how-to-apply/admission-timelines": "657ff534c06e0ea90ea52b4cc3ef3bf35e6e1cb5ed0241919bd8886f314ebed3"
       },
-      "lastResearchedAt": "2026-12-04T02:29:41.080Z",
-      "turns": 27,
-      "fetches": 11,
+      "lastResearchedAt": "2026-12-05T03:15:07.854Z",
+      "turns": 30,
+      "fetches": 12,
       "searches": 6,
-      "inputTokens": 59023,
-      "outputTokens": 10100,
+      "inputTokens": 65338,
+      "outputTokens": 12536,
       "lastError": null,
       "updatedAt": "2026-12-05T03:15:07.854Z"
     },
