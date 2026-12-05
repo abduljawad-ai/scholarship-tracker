@@ -1,7 +1,7 @@
 {
   "programId": "gates-cambridge-scholarship",
   "seedId": "program:gates-cambridge-scholarship",
-  "researchedAt": "2026-12-04T02:29:41.080Z",
+  "researchedAt": "2026-12-05T03:15:07.854Z",
   "notes": "The Gates Cambridge Scholarship is a prestigious program offering approximately 70 full-cost scholarships annually to outstanding international students for postgraduate study at the University of Cambridge, with a focus on leadership and social commitment.",
   "sources": [
     {
@@ -44,12 +44,12 @@
     "ok": false,
     "problems": [
       {
-        "field": "eligibility.nationalities",
-        "problem": "The source does not explicitly state that Pakistani students are eligible; it only states 'countries outside the UK'."
+        "field": "applicantStages",
+        "problem": "The applicant must hold a bachelor's degree to apply for a master's or PhD, so applicantStages should be 'bachelor' and 'master' (for PhD applicants), but the current draft lists 'bachelor' and 'master' as the applicant's current stage, which is correct, but the logic for applicantStages needs to be verified against the requirement that they are applying for a postgraduate degree."
       },
       {
-        "field": "applicantStages",
-        "problem": "The draft lists 'master' as an applicant stage for a PhD scholarship, but the source does not specify the required current degree level for applicants."
+        "field": "eligibility.nationalities",
+        "problem": "The source text states 'countries outside the UK', which does not explicitly confirm Pakistan (PK) is eligible, although it is implied. However, the draft lists 'PK' as a specific nationality, which is not explicitly stated in the provided excerpt."
       }
     ],
     "fixes": {
@@ -74,7 +74,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6023,
-    "outputTokens": 1904
+    "inputTokens": 6107,
+    "outputTokens": 2075
   }
 }
