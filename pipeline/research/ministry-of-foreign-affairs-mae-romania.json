@@ -1,8 +1,8 @@
 {
   "programId": "ministry-of-foreign-affairs-mae-romania",
   "seedId": "romanian-government-scholarships",
-  "researchedAt": "2026-12-04T02:29:41.080Z",
-  "notes": "The Ministry of Foreign Affairs (MAE) Scholarships are provided by the Romanian Government for non-EU citizens, requiring candidates to have good academic results with a minimum average of 7 or a 'Good' score.",
+  "researchedAt": "2026-12-05T03:15:07.854Z",
+  "notes": "The Ministry of Foreign Affairs (MAE) Scholarships are provided by the Romanian government for non-EU citizens to study in Romania. The program requires candidates to have achieved a minimum academic average of 7 or a 'Good' score in their previous studies. The application process involves creating an account on the official portal, submitting an application, and awaiting a decision.",
   "sources": [
     {
       "url": "https://scholarships.studyinromania.gov.ro/",
@@ -13,6 +13,12 @@
   ],
   "support": [
     {
+      "field": "eligibility.other",
+      "value": "Non-EU citizens",
+      "sourceUrl": "https://scholarships.studyinromania.gov.ro/",
+      "quote": "The annual scholarship programme for foreign citizens offered by the Romanian state, through the Ministry of Foreign Affairs, based on Government Decision no. 288/1993"
+    },
+    {
       "field": "eligibility.minMarks",
       "value": "7",
       "sourceUrl": "https://scholarships.studyinromania.gov.ro/",
@@ -22,7 +28,7 @@
       "field": "guide.steps",
       "value": "Create an account",
       "sourceUrl": "https://scholarships.studyinromania.gov.ro/",
-      "quote": "1 Create an account"
+      "quote": "1\nCreate an account"
     },
     {
       "field": "cycles[0].apply.url",
@@ -35,38 +41,29 @@
     "ok": false,
     "problems": [
       {
-        "field": "fundedLevels",
-        "problem": "The field is empty but the source indicates the program is for foreign citizens to study in Romania, implying degree levels (bachelor, master, phd) are covered."
-      },
-      {
-        "field": "eligibility.nationalities",
-        "problem": "The field is empty but the source explicitly states the scholarship is for citizens from non-EU countries."
+        "field": "sources[0].lastVerified",
+        "problem": "The date 2026-12-05 is in the future and cannot be verified."
       }
     ],
-    "fixes": {
-      "eligibility.nationalities": [
-        "non-EU"
-      ]
-    },
+    "fixes": {},
     "passedFields": [
       "eligibility.minMarks",
       "eligibility.other",
       "guide.steps",
       "details",
       "cycles[0].apply.url",
-      "cycles[0].label",
-      "eligibility.nationalities"
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:1",
     "warning": "same-provider-key",
     "independent": false
   },
   "usage": {
-    "turns": 4,
+    "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 8547,
-    "outputTokens": 3908
+    "inputTokens": 6486,
+    "outputTokens": 2127
   }
 }
