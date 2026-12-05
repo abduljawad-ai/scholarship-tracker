@@ -156,7 +156,7 @@ test('OpenRouter posts with its required attribution headers', async () => {
 
   const call = readCall(fetchImpl)
   expect(call.url).toBe('https://openrouter.ai/api/v1/chat/completions')
-  expect(call.headers['HTTP-Referer']).toBe('https://scholarships-pk.pages.dev')
+  expect(call.headers['HTTP-Referer']).toBe('https://scholarships-pk.jawadabdul786110.workers.dev')
   expect(call.headers['X-Title']).toBe('Scholarship Tracker')
 })
 

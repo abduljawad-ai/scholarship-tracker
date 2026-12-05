@@ -1,9 +1,12 @@
 # Deployment and operations runbook
 
 This is a static site. There is no server, database, or runtime secret in the public
-app: Cloudflare Pages serves the files produced by `npm run build` from `dist/`.
+app: Cloudflare Workers static assets serve the files produced by `npm run build`
+from `dist/`.
 
-- **Hosting:** Cloudflare Pages, free plan
+- **Hosting:** Cloudflare Workers static assets, free plan
+- **Public URL:** `https://scholarships-pk.jawadabdul786110.workers.dev`
+- **Deploy config:** `wrangler.site.toml`
 - **Source:** GitHub repository, production branch `main`
 - **Build:** `npm run build`
 - **Output:** `dist`
@@ -11,83 +14,62 @@ app: Cloudflare Pages serves the files produced by `npm run build` from `dist/`.
 - **Data:** `src/data/programs/*.json`, validated by `src/lib/schema.ts` on every build
 - **Data status:** `src/data/run-status.json` (`sample` or `live` + last successful run)
 
-## One-time Cloudflare Pages setup (owner)
+### Why not pages.dev
+
+The `*.pages.dev` hostname is assigned Cloudflare edge ranges that Pakistani
+networks blackhole (`188.114.96.0/20` and `2a06:98c1::/32`). Requests to those
+addresses time out on Zong and PTCL, while the same addresses answer from
+outside Pakistan. `*.workers.dev` resolves to the standard Cloudflare ranges
+(`104.x`, `172.67.x`, `2606:4700::`), which work there. Do not move the canonical
+URL back to `*.pages.dev`.
+
+## One-time Cloudflare Workers setup (owner)
 
 1. Push the repository to GitHub.
-2. Open the Cloudflare dashboard → **Workers & Pages** → **Create** →
-   **Pages** → **Connect to Git**, then authorise GitHub and select this repository.
-3. Use these build settings:
-   - **Production branch:** `main`
-   - **Framework preset:** Astro (or None)
-   - **Build command:** `npm run build`
-   - **Build output directory:** `dist`
-   - **Environment variable:** `NODE_VERSION=24`
-4. Save and deploy. **Expected:** the first production deployment succeeds and the
-   build log ends with the page count and `sitemap-index.xml created`.
-5. Open the `*.pages.dev` URL. **Expected:**
-   - `/` returns 200 and shows the demo-data banner
-   - a listing page, `/archive/`, `/about/`, and `/my-applications/` return 200
-   - `/sitemap-index.xml` and `/robots.txt` return 200
-   - the browser console has no errors
-6. Optional custom domain: add it in **Custom domains**. Then replace the
-   placeholder origin before the next deploy (see “Placeholders to replace”).
+2. Add the repository secret `CLOUDFLARE_API_TOKEN` (permission: **Workers
+   Scripts: Edit**).
+3. `.github/workflows/deploy.yml` builds and runs
+   `npx wrangler deploy --config wrangler.site.toml` on every non-data push to
+   `main`. Data commits carry `[CF-Pages-Skip]` and publish through the 23:30
+   cron Worker instead, so a day of data commits becomes one deploy.
+4. **Expected:** the deploy log ends with the worker URL, and `/`, a listing page,
+   `/about/`, `/my-applications/`, `/sitemap-index.xml`, and `/robots.txt` return
+   200, while an unknown path returns 404.
+
+To deploy from a machine already logged in to Wrangler:
+
+```bash
+npm run build
+npx wrangler deploy --config wrangler.site.toml
+```
 
 ### Production origin
 
 The production URL is:
 
 ```text
-https://scholarships-pk.pages.dev
+https://scholarships-pk.jawadabdul786110.workers.dev
 ```
 
 | File | Value |
 | --- | --- |
-| `astro.config.mjs` | `site: 'https://scholarships-pk.pages.dev'` |
-| `public/robots.txt` | `Sitemap: https://scholarships-pk.pages.dev/sitemap-index.xml` |
+| `astro.config.mjs` | `site: 'https://scholarships-pk.jawadabdul786110.workers.dev'` |
+| `public/robots.txt` | `Sitemap: https://scholarships-pk.jawadabdul786110.workers.dev/sitemap-index.xml` |
 
-Both must use the stable production alias. Never use a per-deployment hash URL
-(such as `e4930463.scholarships-pk.pages.dev`): the hash changes on every
-deploy, so canonical links and the sitemap would point at an old frozen build.
-The sitemap and canonical URLs depend on this value. The report-issue links
-point at the project repository. Keep that repository public before launch, or
-the links will return 404 for visitors who are not signed in to GitHub.
+Both must share this origin: the sitemap and canonical URLs depend on it. Never
+use a per-deployment URL. The report-issue links point at the project repository.
+Keep that repository public before launch, or the links will return 404 for
+visitors who are not signed in to GitHub.
 
-The previous project, `scholarship-tracker` (hostname
-`scholarship-tracker-6wv.pages.dev`), still exists and builds from the same
-repository. It is a temporary backup. Delete it in **Workers & Pages** when the
-new project has been stable for a few days, so each push stops triggering two
-builds.
+A custom domain can be attached to the Worker later without moving the site
+again; when that happens, update both values and the deploy workflow.
 
-### Reconnect Git when Cloudflare says the project is disconnected
+### Legacy Pages projects
 
-If the Pages project shows **“This project is disconnected from your Git
-account. This may cause deployments to fail.”**, pushes to `main` will not
-deploy. Cloudflare's documented fix is to check repository access first, then
-reinstall the GitHub app if access is already granted.
-
-The GitHub app is named **Cloudflare Workers and Pages**. It is shared by
-Workers and Pages projects. Uninstalling it affects every project connected to
-that GitHub account, so do that only if the access check does not fix it.
-
-1. Open the Cloudflare dashboard → **Workers & Pages** → the project.
-2. Go to **Settings** → **Builds** → **Git Repository** → **Manage**.
-3. On GitHub, open the **Cloudflare Workers and Pages** app settings.
-   Under **Repository access**, confirm that **Only select repositories**
-   includes `abduljawad-ai/scholarship-tracker`. If it is missing, add it and
-   save. Then retry a deployment.
-4. If access is already granted, reinstall the app:
-   - In the GitHub app settings, choose **Uninstall "Cloudflare Workers and
-     Pages"** → **Uninstall**.
-   - Return to Cloudflare → **Workers & Pages** → **Create application** →
-     **Pages** → **Connect to Git**.
-   - Choose **+ Add account**, select the GitHub account, then **Install &
-     Authorize**. Grant access to `scholarship-tracker`.
-5. Return to the existing project (do not create a duplicate) and use
-   **Retry deployment** on the latest production build, or push an empty commit
-   to `main`.
-6. **Expected:** the warning disappears and a new production deployment builds
-   from the latest `main` commit with branch `main`, command `npm run build`,
-   output `dist`, and `NODE_VERSION=24`.
+`scholarships-pk` and `scholarship-tracker-6wv` still exist as Pages projects and
+build from the same repository. They are unreachable on most Pakistani networks
+because of the blocked ranges above. Treat them as a frozen fallback only; the
+canonical site is the Worker. Pause their Git builds to stop duplicate builds.
 
 ## Daily timeline (Asia/Karachi)
 
@@ -99,9 +81,9 @@ backup, not as the primary clock.
 | 03:17 | `17 22 * * *` | Worker | Dispatch `pipeline.yml` via the GitHub API |
 | 03:17–06:45 | GitHub schedule | Backup | Later slots exit in seconds once a run has succeeded that day |
 | all day | Pipeline | Commit | Data commits carry `[CF-Pages-Skip]`, so no site build runs |
-| 23:30 | `30 18 * * *` | Worker | Call the Deploy Hook; the site builds once with the day's final data |
+| 23:30 | `30 18 * * *` | Worker | Dispatch `deploy.yml`; the site deploys once with the day's final data |
 
-The site is therefore fresh before 07:00 the next morning without building on
+The site is therefore fresh before 07:00 the next morning without deploying on
 every data commit. Worker setup and deployment steps are in `worker/README.md`.
 
 ### Secrets and hooks
@@ -109,10 +91,14 @@ every data commit. Worker setup and deployment steps are in `worker/README.md`.
 - `GITHUB_TOKEN` (Worker secret): a fine-grained token with **Actions: write**
   on this repository only.
 - `GITHUB_REPO` (Worker secret): `owner/repo`.
-- `DEPLOY_HOOK_URL` (Worker secret): the Cloudflare Deploy Hook. Anyone with
-  this URL can trigger a build; treat it as a secret and never commit it.
+- `CLOUDFLARE_API_TOKEN` (GitHub repository secret): **Workers Scripts: Edit**.
+  The `Deploy site` workflow uses it. Without it the deploy step is skipped, so
+  CI stays green but the site does not update.
 - `[CF-Pages-Skip]` must be the **prefix** of the commit subject. It is
-  case-insensitive but not position-independent.
+  case-insensitive but not position-independent. It keeps data commits out of
+  the immediate deploy; the 23:30 cron publishes them in one batch.
+
+The old `DEPLOY_HOOK_URL` Worker secret is no longer used.
 
 ### Pausing the duplicate project
 
@@ -122,29 +108,32 @@ not trigger two builds. Keep it paused for a week before deleting it.
 
 ## Preview and production behaviour
 
-- Every push to `main` creates a **production** deployment.
-- Every other branch and every pull request creates a **preview** deployment with
-  its own URL. Preview deployments are safe to share for review; they are not
-  indexed unless linked.
-- Cloudflare rebuilds automatically. There is no manual publish step.
-- GitHub Actions runs the same checks on every push and PR: typecheck, unit tests,
-  production build, and Playwright end-to-end tests.
+- Every push to `main` that is not a `[CF-Pages-Skip]` data commit deploys
+  production through `.github/workflows/deploy.yml`.
+- Data commits deploy at 23:30 through the cron Worker, once per day.
+- Pull requests run the checks but do not create a deployable preview. To review
+  a branch, run `npm run dev` or `npm run preview` locally.
+- GitHub Actions runs typecheck, unit tests, production build, and Playwright
+  end-to-end tests on every push and PR.
 
 ## Rollback
 
-1. Cloudflare dashboard → **Workers & Pages** → this project → **Deployments**.
-2. Select the last known-good **production** deployment.
-3. Choose **Rollback to this deployment** (Cloudflare may label it **Promote to
-   production**).
-4. **Expected:** the production alias switches to the older build immediately; no
-   rebuild is needed.
+Every deploy uploads a new Worker version, so rollback is instant and needs no
+rebuild.
+
+1. Cloudflare dashboard → **Workers & Pages** → `scholarships-pk` →
+   **Deployments**, or run `npx wrangler deployments list --config wrangler.site.toml`.
+2. Select the last known-good version.
+3. Roll back to it: **Rollback** in the dashboard, or
+   `npx wrangler rollback --config wrangler.site.toml`.
+4. **Expected:** the production hostname serves the older build immediately.
 5. Verify `/`, one listing page, `/archive/`, and `/sitemap-index.xml`.
-6. Fix forward on `main`; do not delete deployments, because they are the rollback
+6. Fix forward on `main`; do not delete versions, because they are the rollback
    history.
 
 If a bad **data** change was published, revert the commit that changed
-`src/data/programs/` and push. Cloudflare rebuilds from the corrected data. Do not
-hand-edit generated files in `dist/`.
+`src/data/programs/` and push. The next deploy builds from the corrected data.
+Do not hand-edit generated files in `dist/`.
 
 ## Manual verification checklist
 
@@ -189,7 +178,7 @@ Expected results:
   dark mode, and a 44 px minimum on every standalone target
 - Local preview: home, listing, archive, about, My Applications, sitemap, and robots
   returned 200; an unknown path returned 404
-- Cloudflare deployment: **live** at `https://scholarships-pk.pages.dev`
+- Cloudflare deployment: **live** at `https://scholarships-pk.jawadabdul786110.workers.dev`
 
 ### First live run recorded on 2026-11-28 (pre-agentic pipeline)
 
@@ -606,11 +595,12 @@ demo banner stays. Never set `mode: "live"` by hand.
 | Symptom | Check |
 | --- | --- |
 | Build fails with “Invalid program file” | The message names the JSON file; fix it against `src/lib/schema.ts`. |
-| Sitemap or canonical URLs use the wrong domain | Update `site` in `astro.config.mjs` and the `Sitemap:` line in `public/robots.txt`. Use the stable `scholarships-pk.pages.dev` alias, never a deployment hash URL. |
-| “This project is disconnected from your Git account” | Reconnect GitHub in **Settings → Builds & deployments → Git repository**; see “Reconnect Git” above. |
+| Sitemap or canonical URLs use the wrong domain | Update `site` in `astro.config.mjs` and the `Sitemap:` line in `public/robots.txt`. Use the stable Worker hostname, never a version or hash URL. |
+| A push did not reach the site | Open the **Deploy site** workflow run. A `[CF-Pages-Skip]` data commit is expected to skip; anything else needs `CLOUDFLARE_API_TOKEN`. |
+| “This project is disconnected from your Git account” | Only affects the legacy Pages projects; the Worker deploys from GitHub Actions. See “Legacy Pages projects” above. |
 | “Report an issue” points at `OWNER/REPO` | Update `PUBLIC_REPO_URL` in `src/lib/constants.ts`. |
 | e2e fails because port 4322 is busy | Stop the stale preview; the Playwright config always builds fresh and refuses to reuse a server. |
-| Cloudflare build uses the wrong Node version | Set `NODE_VERSION=24` in the Pages environment variables. |
+| Deploy workflow fails at `wrangler deploy` | The token lacks **Workers Scripts: Edit**, or `CLOUDFLARE_ACCOUNT_ID` is missing. |
 | Banner says demo data after automation is live | Confirm the robot committed `run-status.json` with `mode: "live"` and a fresh timestamp. |
 | Scheduled workflow fails with “push declined” | Workflow permissions are read-only; set **Settings → Actions → General → Workflow permissions → Read and write**. |
 | Workflow runs but changes nothing | No provider secrets are set, so the pipeline exits 0 by design. Add at least one key. |

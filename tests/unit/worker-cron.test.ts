@@ -4,7 +4,6 @@ import { DATA_CRON, PUBLISH_CRON, runCron } from '../../worker/src/index'
 const env = {
   GITHUB_TOKEN: 'token',
   GITHUB_REPO: 'owner/repo',
-  DEPLOY_HOOK_URL: 'https://api.cloudflare.com/client/v4/pages/webhooks/deploy_hooks/abc',
 }
 
 function recorder(ok = true) {
@@ -31,12 +30,15 @@ describe('runCron', () => {
     expect(JSON.parse(String(calls[0]!.init?.body))).toEqual({ ref: 'main' })
   })
 
-  test('calls the deploy hook at the publish slot', async () => {
+  test('dispatches the deploy workflow at the publish slot', async () => {
     const { calls, fetchImpl } = recorder()
     await runCron(PUBLISH_CRON, env, fetchImpl)
     expect(calls).toHaveLength(1)
-    expect(calls[0]!.url).toBe(env.DEPLOY_HOOK_URL)
+    expect(calls[0]!.url).toBe(
+      'https://api.github.com/repos/owner/repo/actions/workflows/deploy.yml/dispatches',
+    )
     expect(calls[0]!.init?.method).toBe('POST')
+    expect(JSON.parse(String(calls[0]!.init?.body))).toEqual({ ref: 'main' })
   })
 
   test('throws when the dispatch is rejected', async () => {

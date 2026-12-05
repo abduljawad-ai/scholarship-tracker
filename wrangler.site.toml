@@ -1,0 +1,12 @@
+# The public site, served as Workers static assets.
+#
+# Why not Pages: the pages.dev hostname is assigned Cloudflare edge ranges
+# (188.114.96.0/20 and 2a06:98c1::/32) that Pakistani networks blackhole. The
+# Worker hostname resolves to the standard Cloudflare ranges (104.x / 172.67.x
+# / 2606:4700::), which are reachable there. The build output is identical.
+name = "scholarships-pk"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./dist"
+not_found_handling = "404-page"

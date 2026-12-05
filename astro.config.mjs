@@ -2,10 +2,12 @@ import { defineConfig } from 'astro/config'
 import sitemap from '@astrojs/sitemap'
 import tailwindcss from '@tailwindcss/vite'
 
-// Stable production URL (Cloudflare Pages alias). Use the alias, never a
-// per-deployment hash URL: canonical links, the sitemap and robots.txt must
-// keep one origin across deployments.
-const site = 'https://scholarships-pk.pages.dev'
+// Stable production URL. Workers static assets, not pages.dev: the pages.dev
+// hostname is served from Cloudflare ranges that Pakistani networks blackhole
+// (188.114.96.0/20 and 2a06:98c1::/32), while workers.dev uses the standard
+// ranges that work there. Canonical links, the sitemap and robots.txt must
+// share this origin.
+const site = 'https://scholarships-pk.jawadabdul786110.workers.dev'
 
 export default defineConfig({
   site,

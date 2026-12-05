@@ -3,7 +3,6 @@
 export interface Env {
   GITHUB_TOKEN: string
   GITHUB_REPO: string
-  DEPLOY_HOOK_URL: string
 }
 
 export const DATA_CRON = '17 22 * * *'
@@ -11,32 +10,27 @@ export const PUBLISH_CRON = '30 18 * * *'
 
 type FetchLike = (input: string, init?: RequestInit) => Promise<Response>
 
-export async function runCron(cron: string, env: Env, fetchImpl: FetchLike = fetch): Promise<void> {
-  if (cron === DATA_CRON) {
-    const response = await fetchImpl(
-      `https://api.github.com/repos/${env.GITHUB_REPO}/actions/workflows/pipeline.yml/dispatches`,
-      {
-        method: 'POST',
-        headers: {
-          authorization: `Bearer ${env.GITHUB_TOKEN}`,
-          accept: 'application/vnd.github+json',
-          'content-type': 'application/json',
-          'user-agent': 'scholarship-tracker-cron',
-          'x-github-api-version': '2022-11-28',
-        },
-        body: JSON.stringify({ ref: 'main' }),
+async function dispatchWorkflow(env: Env, workflow: string, fetchImpl: FetchLike): Promise<void> {
+  const response = await fetchImpl(
+    `https://api.github.com/repos/${env.GITHUB_REPO}/actions/workflows/${workflow}/dispatches`,
+    {
+      method: 'POST',
+      headers: {
+        authorization: `Bearer ${env.GITHUB_TOKEN}`,
+        accept: 'application/vnd.github+json',
+        'content-type': 'application/json',
+        'user-agent': 'scholarship-tracker-cron',
+        'x-github-api-version': '2022-11-28',
       },
-    )
-    if (!response.ok) throw new Error(`workflow dispatch failed: ${response.status}`)
-    return
-  }
+      body: JSON.stringify({ ref: 'main' }),
+    },
+  )
+  if (!response.ok) throw new Error(`workflow dispatch failed: ${response.status}`)
+}
 
-  if (cron === PUBLISH_CRON) {
-    const response = await fetchImpl(env.DEPLOY_HOOK_URL, { method: 'POST' })
-    if (!response.ok) throw new Error(`deploy hook failed: ${response.status}`)
-    return
-  }
-
+export async function runCron(cron: string, env: Env, fetchImpl: FetchLike = fetch): Promise<void> {
+  if (cron === DATA_CRON) return dispatchWorkflow(env, 'pipeline.yml', fetchImpl)
+  if (cron === PUBLISH_CRON) return dispatchWorkflow(env, 'deploy.yml', fetchImpl)
   throw new Error(`unexpected cron: ${cron}`)
 }
 
