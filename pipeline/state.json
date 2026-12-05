@@ -123,14 +123,14 @@
         "2026-12-02": 344,
         "2026-12-03": 66,
         "2026-12-04": 74,
-        "2026-12-05": 8
+        "2026-12-05": 10
       },
       "tokensByDay": {
         "2026-12-01": 113911,
         "2026-12-02": 816989,
         "2026-12-03": 144750,
         "2026-12-04": 101855,
-        "2026-12-05": 3606
+        "2026-12-05": 4628
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -143,14 +143,14 @@
             "2026-12-02": 44,
             "2026-12-03": 26,
             "2026-12-04": 12,
-            "2026-12-05": 1
+            "2026-12-05": 2
           },
           "tokensByDay": {
             "2026-12-01": 8376,
             "2026-12-02": 102216,
             "2026-12-03": 69800,
             "2026-12-04": 17612,
-            "2026-12-05": 447
+            "2026-12-05": 943
           },
           "cooldownUntil": null,
           "lastError": null,
@@ -167,14 +167,14 @@
             "2026-12-02": 43,
             "2026-12-03": 8,
             "2026-12-04": 11,
-            "2026-12-05": 1
+            "2026-12-05": 2
           },
           "tokensByDay": {
             "2026-12-01": 10260,
             "2026-12-02": 102408,
             "2026-12-03": 16021,
             "2026-12-04": 13992,
-            "2026-12-05": 548
+            "2026-12-05": 1074
           },
           "cooldownUntil": "2026-12-01T18:01:04.926Z",
           "lastError": "lease failed",
@@ -338,14 +338,14 @@
         "2026-12-02": 401,
         "2026-12-03": 672,
         "2026-12-04": 225,
-        "2026-12-05": 12
+        "2026-12-05": 15
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
         "2026-12-03": 1699392,
         "2026-12-04": 657220,
-        "2026-12-05": 38758
+        "2026-12-05": 48100
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -397,14 +397,14 @@
             "2026-12-02": 122,
             "2026-12-03": 228,
             "2026-12-04": 74,
-            "2026-12-05": 4
+            "2026-12-05": 5
           },
           "tokensByDay": {
             "2026-12-01": 151993,
             "2026-12-02": 85472,
             "2026-12-03": 569990,
             "2026-12-04": 218159,
-            "2026-12-05": 11871
+            "2026-12-05": 14889
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -417,14 +417,14 @@
             "2026-12-02": 119,
             "2026-12-03": 232,
             "2026-12-04": 76,
-            "2026-12-05": 4
+            "2026-12-05": 6
           },
           "tokensByDay": {
             "2026-12-01": 183827,
             "2026-12-02": 71697,
             "2026-12-03": 613109,
             "2026-12-04": 218603,
-            "2026-12-05": 13003
+            "2026-12-05": 19327
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -17881,7 +17881,7 @@
     "hec-law-graduates-scholarship-program": {
       "seedId": "hec-law-graduates-scholarship-program",
       "programId": "hec-law-graduates-scholarship-program",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -17893,7 +17893,7 @@
         "cycles[0].label",
         "applicantStages"
       ],
-      "attempts": 6,
+      "attempts": 7,
       "notes": "The Law Graduates Scholarship Program for Balochistan for Study Abroad is a government-funded initiative by the HEC. The program is currently inactive, with no open cycles or deadlines listed on the official page. The project was approved in 2018 for a five-year duration to award 100 scholarships in batches.",
       "sources": [
         "https://www.hec.gov.pk/english/scholarshipsgrants/LGSP/Pages/default.aspx"
@@ -17908,7 +17908,7 @@
       "inputTokens": 20521,
       "outputTokens": 6233,
       "lastError": null,
-      "updatedAt": "2026-12-02T21:13:36.405Z"
+      "updatedAt": "2026-12-05T03:15:07.854Z"
     },
     "ihsan-trust-pakistan": {
       "seedId": "ihsan-trust-student-financial-assistance",
@@ -18592,40 +18592,39 @@
     "hec-us-pakistan-knowledge-corridor": {
       "seedId": "hec-us-pakistan-knowledge-corridor",
       "programId": "hec-us-pakistan-knowledge-corridor",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
-        "eligibility.englishTest",
         "eligibility.nationalities",
-        "eligibility.other",
+        "guide.steps",
         "details",
         "cycles[0].label",
-        "funding.type",
-        "funding.tuitionCovered",
-        "cycles[0].status"
+        "applicantStages"
       ],
       "attempts": 3,
-      "notes": "The US-Pakistan Knowledge Corridor PhD Scholarship Program is an HEC initiative for Pakistani students to pursue PhDs in US universities. The official page provides program details, eligibility criteria (GRE/HAT scores), and objectives, but currently, no active cycle or specific deadline is listed. The page mentions 'Scholarships are Open' but provides no specific dates or application portal link.",
+      "notes": "The US-Pakistan Knowledge Corridor PhD Scholarship Program is a collaborative initiative between the United States and Pakistan, established under the Bilateral Strategic Dialogue to support the development of high-level human capital in Pakistan by funding PhD studies for Pakistani scholars at US universities.",
       "sources": [
-        "https://www.hec.gov.pk/english/scholarshipsgrants/US-Pakcorridor/Pages/default.aspx"
+        "https://www.hec.gov.pk/english/scholarshipsgrants/US-Pakcorridor/Pages/default.aspx",
+        "https://www.hec.gov.pk/english/scholarshipsgrants/Pages/default.aspx"
       ],
       "sourceHashes": {
-        "https://www.hec.gov.pk/english/scholarshipsgrants/US-Pakcorridor/Pages/default.aspx": "41e0917c1f4801074b98e48856586df4978008e0318bb36c2552f3e06cbd2bfc"
+        "https://www.hec.gov.pk/english/scholarshipsgrants/US-Pakcorridor/Pages/default.aspx": "9e76d2bafdb66dd29b56dba5297c52dc691629a50691d5370de3b1d3201d026c",
+        "https://www.hec.gov.pk/english/scholarshipsgrants/Pages/default.aspx": "490d8fd2922a80d869a8d462cdd429565d2bdce7d43e8d2837e36f8f5bf799d7"
       },
-      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
-      "turns": 4,
-      "fetches": 2,
+      "lastResearchedAt": "2026-12-05T03:15:07.854Z",
+      "turns": 8,
+      "fetches": 4,
       "searches": 0,
-      "inputTokens": 8357,
-      "outputTokens": 2496,
+      "inputTokens": 16302,
+      "outputTokens": 4383,
       "lastError": null,
       "updatedAt": "2026-12-05T03:15:07.854Z"
     },
     "hec-post-doctoral-fellowship-programme": {
       "seedId": "hec-post-doctoral-fellowship-programme",
       "programId": "hec-post-doctoral-fellowship-programme",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -18636,7 +18635,7 @@
         "details",
         "cycles[0].label"
       ],
-      "attempts": 7,
+      "attempts": 8,
       "notes": "The Post Doctoral Fellowship Program Phase-III is a national-level initiative by the Higher Education Commission (HEC) of Pakistan, offering 1000 fellowships over five years to faculty members and researchers at public and private universities and R&D organizations.",
       "sources": [
         "https://www.hec.gov.pk/english/scholarshipsgrants/postdoc/Pages/default.aspx",
@@ -18653,7 +18652,7 @@
       "inputTokens": 46518,
       "outputTokens": 15699,
       "lastError": null,
-      "updatedAt": "2026-12-04T02:29:41.080Z"
+      "updatedAt": "2026-12-05T03:15:07.854Z"
     },
     "hec-interim-placement-fresh-phds": {
       "seedId": "hec-interim-placement-fresh-phds",

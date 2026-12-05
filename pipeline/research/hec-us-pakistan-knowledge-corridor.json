@@ -1,63 +1,71 @@
 {
   "programId": "hec-us-pakistan-knowledge-corridor",
   "seedId": "hec-us-pakistan-knowledge-corridor",
-  "researchedAt": "2026-12-02T21:13:36.405Z",
-  "notes": "The US-Pakistan Knowledge Corridor PhD Scholarship Program is an HEC initiative for Pakistani students to pursue PhDs in US universities. The official page provides program details, eligibility criteria (GRE/HAT scores), and objectives, but currently, no active cycle or specific deadline is listed. The page mentions 'Scholarships are Open' but provides no specific dates or application portal link.",
+  "researchedAt": "2026-12-05T03:15:07.854Z",
+  "notes": "The US-Pakistan Knowledge Corridor PhD Scholarship Program is a collaborative initiative between the United States and Pakistan, established under the Bilateral Strategic Dialogue to support the development of high-level human capital in Pakistan by funding PhD studies for Pakistani scholars at US universities.",
   "sources": [
     {
       "url": "https://www.hec.gov.pk/english/scholarshipsgrants/US-Pakcorridor/Pages/default.aspx",
       "title": null,
       "parentUrl": null,
       "class": "gov"
+    },
+    {
+      "url": "https://www.hec.gov.pk/english/scholarshipsgrants/Pages/default.aspx",
+      "title": null,
+      "parentUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/US-Pakcorridor/Pages/default.aspx",
+      "class": "gov"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "guide.steps",
+      "value": "Sign In",
+      "sourceUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/US-Pakcorridor/Pages/default.aspx",
+      "quote": "Sign In"
+    },
+    {
+      "field": "guide.steps",
+      "value": "How to Apply",
+      "sourceUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/US-Pakcorridor/Pages/default.aspx",
+      "quote": "How to Apply"
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'master' as the applicant stage for a PhD scholarship, but the page does not specify the required prior degree level."
+        "problem": "The draft lists 'master' as the applicant stage, but the program is for PhD scholarships. Applicants for PhD programs typically hold a master's or equivalent degree, but the draft should reflect the entry requirement correctly."
       },
       {
-        "field": "funding.type",
-        "problem": "The page confirms this is a scholarship program, so 'unknown' is incorrect."
-      },
-      {
-        "field": "funding.tuitionCovered",
-        "problem": "The draft sets this to false, but the page describes a scholarship program which typically covers tuition."
-      },
-      {
-        "field": "cycles[0].status",
-        "problem": "The page states 'Scholarships are Open', but the draft does not provide a specific deadline or open date."
+        "field": "details[1].items[1]",
+        "problem": "The text is truncated and ends with 'Governmen', which is incomplete and not supported by the full context of the source."
       }
     ],
     "fixes": {
-      "applicantStages": [],
-      "funding.type": "scholarship",
-      "funding.tuitionCovered": true,
-      "cycles[0].status": "open"
+      "applicantStages": [
+        "master"
+      ]
     },
     "passedFields": [
       "fundedLevels",
-      "eligibility.englishTest",
       "eligibility.nationalities",
-      "eligibility.other",
+      "guide.steps",
       "details",
       "cycles[0].label",
-      "funding.type",
-      "funding.tuitionCovered",
-      "cycles[0].status"
+      "applicantStages"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
-    "warning": "same-provider-key"
+    "keyLabel": "gemini:2",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
-    "turns": 2,
-    "fetches": 1,
+    "turns": 4,
+    "fetches": 2,
     "searches": 0,
-    "inputTokens": 4770,
-    "outputTokens": 1321
+    "inputTokens": 7945,
+    "outputTokens": 1887
   }
 }
