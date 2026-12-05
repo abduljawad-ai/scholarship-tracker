@@ -8,9 +8,9 @@ Two Cloudflare cron triggers replace GitHub's best-effort scheduler:
 | `30 18 * * *` | 23:30 | Dispatch `.github/workflows/deploy.yml` on `main` |
 
 The pipeline commits data with a `[CF-Pages-Skip] ` prefix, so data commits do
-not deploy the site. The 23:30 dispatch is the once-a-day publish. The workflow
-guard turns any later GitHub scheduled slot into a no-op once a run has
-succeeded.
+not deploy the site. The 23:30 dispatch is the once-a-day publish; `deploy.yml`
+also has a GitHub schedule at the same time as a backup. The workflow guard turns
+any later GitHub scheduled slot into a no-op once a run has succeeded.
 
 ## Deploy
 

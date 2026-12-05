@@ -8,6 +8,11 @@ name: Deploy site
 on:
   push:
     branches: [main]
+  # Backup clock for the 23:30 PKT publish. The cron Worker dispatches this
+  # workflow precisely; GitHub's schedule still fires if the Worker is absent
+  # or late. 18:30 UTC is outside GitHub's worst-delay band (00:00-06:59 UTC).
+  schedule:
+    - cron: '30 18 * * *'
   workflow_dispatch:
 
 permissions:

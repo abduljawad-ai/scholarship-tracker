@@ -82,6 +82,7 @@ backup, not as the primary clock.
 | 03:17–06:45 | GitHub schedule | Backup | Later slots exit in seconds once a run has succeeded that day |
 | all day | Pipeline | Commit | Data commits carry `[CF-Pages-Skip]`, so no site build runs |
 | 23:30 | `30 18 * * *` | Worker | Dispatch `deploy.yml`; the site deploys once with the day's final data |
+| 23:30 | `30 18 * * *` | GitHub schedule | Backup: `deploy.yml` also runs on a GitHub schedule if the Worker is missing or late |
 
 The site is therefore fresh before 07:00 the next morning without deploying on
 every data commit. Worker setup and deployment steps are in `worker/README.md`.
