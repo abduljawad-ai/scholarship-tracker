@@ -1,8 +1,8 @@
 {
   "programId": "gates-cambridge-trust-bill-melinda-gates-foundation",
   "seedId": "gates-cambridge-scholarship",
-  "researchedAt": "2026-12-04T02:29:41.080Z",
-  "notes": "The Gates Cambridge Scholarship is an international programme at the University of Cambridge for outstanding postgraduate students, founded in 2000 with a gift from the Gates Foundation and guided by values of Community, Learning, Internationality, Compassion and Change.",
+  "researchedAt": "2026-12-05T03:15:07.854Z",
+  "notes": "The Gates Cambridge Scholarship is a prestigious international program established in 2000 by the Gates Foundation, providing funding for outstanding postgraduate students at the University of Cambridge who demonstrate social leadership and a commitment to improving the lives of others.",
   "sources": [
     {
       "url": "https://www.gatescambridge.org/",
@@ -13,52 +13,61 @@
   ],
   "support": [
     {
-      "field": "fundedLevels",
+      "field": "eligibility.nationalities",
       "value": [
-        "master",
-        "phd"
+        "PK"
       ],
+      "sourceUrl": "https://www.gatescambridge.org/",
+      "quote": "Gates Cambridge is an international scholarship programme"
+    },
+    {
+      "field": "funding.type",
+      "value": "fully-funded",
       "sourceUrl": "https://www.gatescambridge.org/",
       "quote": "Gates Cambridge is an international scholarship programme at the University of Cambridge for outstanding postgraduate students"
     },
     {
-      "field": "funding.tuitionCovered",
-      "value": true,
+      "field": "guide.steps",
+      "value": [
+        "Apply"
+      ],
       "sourceUrl": "https://www.gatescambridge.org/",
-      "quote": "Gates Cambridge is an international scholarship programme at the University of Cambridge"
+      "quote": "Apply"
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "fundedLevels",
-        "problem": "The field is empty but the excerpt states the scholarship is for postgraduate students."
+        "field": "applicantStages",
+        "problem": "The applicantStages field incorrectly lists 'master' as a stage for a scholarship that funds master's degrees; it should reflect the level the applicant is currently in (e.g., bachelor)."
       },
       {
-        "field": "funding.tuitionCovered",
-        "problem": "The field is false but the scholarship is a full-cost award for postgraduate study at Cambridge, which covers tuition."
+        "field": "sources[0].lastVerified",
+        "problem": "The date 2026-12-05 is in the future relative to the current context."
       }
     ],
-    "fixes": {
-      "funding.tuitionCovered": true
-    },
+    "fixes": {},
     "passedFields": [
+      "fundedLevels",
+      "fields",
+      "eligibility.nationalities",
+      "eligibility.other",
+      "funding.type",
+      "guide.steps",
       "details",
-      "cycles[0].label",
-      "funding.tuitionCovered",
-      "fundedLevels"
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
-    "warning": null,
-    "independent": true
+    "keyLabel": "gemini:8",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6022,
-    "outputTokens": 2781
+    "inputTokens": 6324,
+    "outputTokens": 1761
   }
 }
