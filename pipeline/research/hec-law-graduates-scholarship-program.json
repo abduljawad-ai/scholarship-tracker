@@ -1,54 +1,70 @@
 {
   "programId": "hec-law-graduates-scholarship-program",
   "seedId": "hec-law-graduates-scholarship-program",
-  "researchedAt": "2026-12-02T21:13:36.405Z",
-  "notes": "The Law Graduates Scholarship Program for Balochistan for Study Abroad is a government-funded initiative by the HEC. The program is currently inactive, with no open cycles or deadlines listed on the official page. The project was approved in 2018 for a five-year duration to award 100 scholarships in batches.",
+  "researchedAt": "2026-12-05T03:15:07.854Z",
+  "notes": "The Law Graduates Scholarship Program for Balochistan for Study Abroad is a government-funded initiative by the Higher Education Commission (HEC) of Pakistan, designed to provide higher education opportunities to law students from Balochistan. The program was established in 2018 to strengthen the judicial system in the province following the 2016 Quetta blast, aiming to award 100 scholarships over five years for study at national and international institutions.",
   "sources": [
     {
       "url": "https://www.hec.gov.pk/english/scholarshipsgrants/LGSP/Pages/default.aspx",
       "title": null,
       "parentUrl": null,
       "class": "gov"
+    },
+    {
+      "url": "https://www.hec.gov.pk/english/scholarshipsgrants/Pages/default.aspx",
+      "title": null,
+      "parentUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/LGSP/Pages/default.aspx",
+      "class": "gov"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "eligibility.other",
+      "value": "Law students from Balochistan",
+      "sourceUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/LGSP/Pages/default.aspx",
+      "quote": "Concept of the project is based on the provision of higher education opportunities to Law students from Balochistan enrolling them in national and international higher learning educational institutions by supporting them financially."
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' as the applicant stage, but the page states the program is for 'Law students' and 'Law graduates', which implies the applicant must hold a law degree (bachelor of law) to pursue higher education."
+        "problem": "The draft lists 'bachelor' as the applicant stage, but the program is for Law Graduates, implying they already hold a bachelor's degree in Law."
       },
       {
         "field": "sources[0].lastVerified",
-        "problem": "The date 2026-12-03 is in the future and cannot be a valid verification date."
+        "problem": "The date 2026-12-05 is in the future and invalid for a verification date."
+      },
+      {
+        "field": "sources[1].lastVerified",
+        "problem": "The date 2026-12-05 is in the future and invalid for a verification date."
       }
     ],
     "fixes": {
       "applicantStages": [
         "bachelor"
-      ],
-      "sources[0].lastVerified": null
+      ]
     },
     "passedFields": [
       "fundedLevels",
       "fields",
       "eligibility.nationalities",
       "eligibility.other",
-      "funding.type",
       "details",
       "cycles[0].label",
       "applicantStages"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
-    "warning": "same-provider-key"
+    "keyLabel": "gemini:2",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
-    "turns": 2,
-    "fetches": 1,
+    "turns": 4,
+    "fetches": 2,
     "searches": 0,
-    "inputTokens": 4425,
-    "outputTokens": 1184
+    "inputTokens": 7665,
+    "outputTokens": 2067
   }
 }
