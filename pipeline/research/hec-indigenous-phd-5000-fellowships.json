@@ -1,52 +1,60 @@
 {
   "programId": "hec-indigenous-phd-5000-fellowships",
   "seedId": "hec-indigenous-phd-5000-fellowships",
-  "researchedAt": "2026-12-02T21:13:36.405Z",
-  "notes": "The Indigenous PhD Fellowship Program Phase-II is a government-funded initiative by the HEC Pakistan. The official page confirms it is a completed/closed program phase. No active application cycle is available.",
+  "researchedAt": "2026-12-05T03:15:07.854Z",
+  "notes": "The Indigenous PhD Fellowship Program Phase-II is a scholarship scheme managed by the Higher Education Commission (HEC) of Pakistan, aimed at developing a critical mass of highly qualified human resources in local universities to improve R&D potential and strengthen the local industrial sector.",
   "sources": [
     {
       "url": "https://www.hec.gov.pk/english/scholarshipsgrants/IPHDFP5000F/Pages/default.aspx",
       "title": null,
       "parentUrl": null,
       "class": "gov"
+    },
+    {
+      "url": "https://www.hec.gov.pk/english/scholarshipsgrants/Pages/default.aspx",
+      "title": null,
+      "parentUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/IPHDFP5000F/Pages/default.aspx",
+      "class": "gov"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "fields",
+      "value": [
+        "all fields of studies taught at the advanced level in local universities"
+      ],
+      "sourceUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/IPHDFP5000F/Pages/default.aspx",
+      "quote": "The specific objective of the 5000 Indigenous Scholarship Scheme is to create a critical mass of highly qualified human resources in all fields of studies taught at the advanced level in local universities."
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'master' as the applicant stage for a PhD fellowship, but the page does not specify the required entry degree level."
-      },
-      {
-        "field": "sources[0].lastVerified",
-        "problem": "The date 2026-12-03 is in the future and cannot be a valid verification date."
+        "problem": "The draft lists 'master' as the applicant stage for a PhD fellowship, but the page does not specify the required entry degree, and it is common for PhD programs to accept applicants with a bachelor's degree (BS) in Pakistan."
       }
     ],
     "fixes": {
-      "applicantStages": [],
-      "sources[0].lastVerified": "2025-05-14"
+      "applicantStages": []
     },
     "passedFields": [
       "fundedLevels",
       "fields",
       "eligibility.nationalities",
-      "eligibility.other",
-      "funding.type",
-      "funding.otherBenefits",
       "details",
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
-    "warning": "same-provider-key"
+    "keyLabel": "gemini:1",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
-    "turns": 2,
-    "fetches": 1,
+    "turns": 4,
+    "fetches": 2,
     "searches": 0,
-    "inputTokens": 4598,
-    "outputTokens": 1284
+    "inputTokens": 7669,
+    "outputTokens": 1764
   }
 }
