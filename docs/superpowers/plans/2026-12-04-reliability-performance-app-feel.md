@@ -1428,8 +1428,17 @@ and add the input:
         default: false
 ```
 
-Keep the existing `concurrency: group: data-pipeline, cancel-in-progress:
-false` so a dispatch and a scheduled run never overlap.
+Also change the run step's condition, which currently short-circuits every
+`workflow_dispatch` past the guard:
+
+```yaml
+      - name: Research, verify, and commit each scholarship
+        if: steps.guard.outputs.skip != '1'
+```
+
+With `force: true` the guard step is skipped, its output is empty, and the run
+proceeds. Keep the existing `concurrency: group: data-pipeline,
+cancel-in-progress: false` so a dispatch and a scheduled run never overlap.
 
 **Step 1 — failing test**
 
