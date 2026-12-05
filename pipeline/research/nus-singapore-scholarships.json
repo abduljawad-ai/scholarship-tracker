@@ -1,8 +1,8 @@
 {
   "programId": "nus-singapore-scholarships",
   "seedId": "nus-singapore-scholarships",
-  "researchedAt": "2026-12-04T02:29:41.080Z",
-  "notes": "The Science & Technology Undergraduate Scholarship is listed on NUS’s scholarships page among other scholarships for fresh­men, but no further details are provided.",
+  "researchedAt": "2026-12-05T03:15:07.854Z",
+  "notes": "The Science & Technology Undergraduate Scholarship is offered by the National University of Singapore (NUS) to international students and Singapore Permanent Residents for undergraduate studies. The program is listed under the university's scholarship offerings for freshmen.",
   "sources": [
     {
       "url": "https://nus.edu.sg/oam/scholarships",
@@ -11,30 +11,60 @@
       "class": "edu"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "eligibility.other",
+      "value": "Freshmen (Singapore Permanent Residents)",
+      "sourceUrl": "https://nus.edu.sg/oam/scholarships",
+      "quote": "Scholarships for Freshmen (Singapore Permanent Residents)"
+    },
+    {
+      "field": "eligibility.other",
+      "value": "Freshmen (International Students)",
+      "sourceUrl": "https://nus.edu.sg/oam/scholarships",
+      "quote": "Scholarships for Freshmen (International Students)"
+    },
+    {
+      "field": "applicantStages",
+      "value": "intermediate",
+      "sourceUrl": "https://nus.edu.sg/oam/scholarships",
+      "quote": "Scholarships for Freshmen (Singapore Permanent Residents)"
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "sources[0].lastVerified",
-        "problem": "The date 2026-12-04 is in the future and cannot be verified."
+        "field": "eligibility.nationalities",
+        "problem": "The source does not confirm that Pakistani students are eligible for this scholarship."
+      },
+      {
+        "field": "applicantStages",
+        "problem": "The applicant stage is not supported by the source; the source only lists the scholarship for freshmen."
       }
     ],
-    "fixes": {},
+    "fixes": {
+      "eligibility.nationalities": [],
+      "applicantStages": []
+    },
     "passedFields": [
       "fundedLevels",
-      "cycles[0].label"
+      "fields",
+      "eligibility.other",
+      "details",
+      "cycles[0].label",
+      "applicantStages"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
-    "warning": null,
-    "independent": true
+    "keyLabel": "gemini:1",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 5855,
-    "outputTokens": 1677
+    "inputTokens": 6124,
+    "outputTokens": 1654
   }
 }

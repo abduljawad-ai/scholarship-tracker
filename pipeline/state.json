@@ -339,14 +339,14 @@
         "2026-12-02": 401,
         "2026-12-03": 672,
         "2026-12-04": 225,
-        "2026-12-05": 69
+        "2026-12-05": 70
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
         "2026-12-03": 1699392,
         "2026-12-04": 657220,
-        "2026-12-05": 205532
+        "2026-12-05": 208505
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -418,14 +418,14 @@
             "2026-12-02": 119,
             "2026-12-03": 232,
             "2026-12-04": 76,
-            "2026-12-05": 24
+            "2026-12-05": 25
           },
           "tokensByDay": {
             "2026-12-01": 183827,
             "2026-12-02": 71697,
             "2026-12-03": 613109,
             "2026-12-04": 218603,
-            "2026-12-05": 72965
+            "2026-12-05": 75938
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -17066,14 +17066,18 @@
     "nus-singapore-scholarships": {
       "seedId": "nus-singapore-scholarships",
       "programId": "nus-singapore-scholarships",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
-        "cycles[0].label"
+        "fields",
+        "eligibility.other",
+        "details",
+        "cycles[0].label",
+        "applicantStages"
       ],
       "attempts": 16,
-      "notes": "The Science & Technology Undergraduate Scholarship is listed on NUS’s scholarships page among other scholarships for fresh­men, but no further details are provided.",
+      "notes": "The Science & Technology Undergraduate Scholarship is offered by the National University of Singapore (NUS) to international students and Singapore Permanent Residents for undergraduate studies. The program is listed under the university's scholarship offerings for freshmen.",
       "sources": [
         "https://nus.edu.sg/oam/scholarships"
       ],
@@ -17085,12 +17089,12 @@
         "https://nus.edu.sg/oam/scholarships/scholarships-for-freshmen-international-students": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "https://nus.edu.sg/oam/scholarships/scholarships-for-freshmen-singapore-permanent-residents/science-technology-undergraduate-scholarship": "1636db5575b3c7cf4ebb4509bba169dc78e120c5ff2c084a2cc68b6f592f9f71"
       },
-      "lastResearchedAt": "2026-12-04T02:29:41.080Z",
-      "turns": 38,
-      "fetches": 20,
+      "lastResearchedAt": "2026-12-05T03:15:07.854Z",
+      "turns": 41,
+      "fetches": 21,
       "searches": 4,
-      "inputTokens": 70995,
-      "outputTokens": 18248,
+      "inputTokens": 77119,
+      "outputTokens": 19902,
       "lastError": null,
       "updatedAt": "2026-12-05T03:15:07.854Z"
     },
