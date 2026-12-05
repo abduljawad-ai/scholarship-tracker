@@ -1,7 +1,7 @@
 {
   "programId": "commonwealth-shared-scholarships",
   "seedId": "commonwealth-shared-scholarships-uk",
-  "researchedAt": "2026-12-04T02:29:41.080Z",
+  "researchedAt": "2026-12-05T03:15:07.854Z",
   "notes": "The Commonwealth Shared Scholarships are managed directly by the Commonwealth Scholarship Commission in the UK. Applicants must use the official CSC website for applications and are advised to prepare answers outside the system before submitting. The application process involves a two-factor authentication system and requires specific reference numbers provided during registration.",
   "sources": [
     {
@@ -42,10 +42,16 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' as the applicant stage, but the source states candidates must apply to study a Master's course and must already hold a degree to be eligible for admission to a Master's program, making 'bachelor' the correct stage for a Master's scholarship applicant."
+        "problem": "The draft lists 'bachelor' as the applicant stage, but the source states these scholarships are for Master's courses only and candidates must apply to study an approved Master's course. If the applicant is already a bachelor holder, this is correct, but the field should be verified against the requirement to hold a degree."
+      },
+      {
+        "field": "cycles[0].dates.deadline",
+        "problem": "The deadline is missing from the draft."
       }
     ],
-    "fixes": {},
+    "fixes": {
+      "cycles[0].dates.deadline": null
+    },
     "passedFields": [
       "fundedLevels",
       "eligibility.other",
@@ -56,7 +62,7 @@
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -64,7 +70,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 8145,
-    "outputTokens": 2336
+    "inputTokens": 8168,
+    "outputTokens": 2503
   }
 }
