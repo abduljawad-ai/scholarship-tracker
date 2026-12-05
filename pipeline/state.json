@@ -123,14 +123,14 @@
         "2026-12-02": 344,
         "2026-12-03": 66,
         "2026-12-04": 74,
-        "2026-12-05": 23
+        "2026-12-05": 26
       },
       "tokensByDay": {
         "2026-12-01": 113911,
         "2026-12-02": 816989,
         "2026-12-03": 144750,
         "2026-12-04": 101855,
-        "2026-12-05": 22815
+        "2026-12-05": 33633
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -143,14 +143,14 @@
             "2026-12-02": 44,
             "2026-12-03": 26,
             "2026-12-04": 12,
-            "2026-12-05": 3
+            "2026-12-05": 4
           },
           "tokensByDay": {
             "2026-12-01": 8376,
             "2026-12-02": 102216,
             "2026-12-03": 69800,
             "2026-12-04": 17612,
-            "2026-12-05": 1501
+            "2026-12-05": 4801
           },
           "cooldownUntil": null,
           "lastError": null,
@@ -167,14 +167,14 @@
             "2026-12-02": 43,
             "2026-12-03": 8,
             "2026-12-04": 11,
-            "2026-12-05": 3
+            "2026-12-05": 4
           },
           "tokensByDay": {
             "2026-12-01": 10260,
             "2026-12-02": 102408,
             "2026-12-03": 16021,
             "2026-12-04": 13992,
-            "2026-12-05": 1538
+            "2026-12-05": 5484
           },
           "cooldownUntil": "2026-12-01T18:01:04.926Z",
           "lastError": "lease failed",
@@ -315,14 +315,14 @@
             "2026-12-02": 39,
             "2026-12-03": 4,
             "2026-12-04": 8,
-            "2026-12-05": 2
+            "2026-12-05": 3
           },
           "tokensByDay": {
             "2026-12-01": 52119,
             "2026-12-02": 100883,
             "2026-12-03": 7839,
             "2026-12-04": 16902,
-            "2026-12-05": 967
+            "2026-12-05": 4539
           },
           "cooldownUntil": "2026-12-01T18:02:37.848Z",
           "lastError": "lease failed",
@@ -339,14 +339,14 @@
         "2026-12-02": 401,
         "2026-12-03": 672,
         "2026-12-04": 225,
-        "2026-12-05": 50
+        "2026-12-05": 52
       },
       "tokensByDay": {
         "2026-12-01": 551015,
         "2026-12-02": 339769,
         "2026-12-03": 1699392,
         "2026-12-04": 657220,
-        "2026-12-05": 155726
+        "2026-12-05": 161305
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -418,14 +418,14 @@
             "2026-12-02": 119,
             "2026-12-03": 232,
             "2026-12-04": 76,
-            "2026-12-05": 18
+            "2026-12-05": 20
           },
           "tokensByDay": {
             "2026-12-01": 183827,
             "2026-12-02": 71697,
             "2026-12-03": 613109,
             "2026-12-04": 218603,
-            "2026-12-05": 57402
+            "2026-12-05": 62981
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -17790,27 +17790,29 @@
       "status": "published",
       "verification": "partial",
       "passedFields": [
+        "eligibility.other",
         "funding.type",
         "funding.otherBenefits",
-        "details",
+        "guide.steps",
+        "guide.tips",
         "cycles[0].label"
       ],
-      "attempts": 12,
-      "notes": "The Mastercard Foundation Scholars Program, run by the Mastercard Foundation, offers comprehensive financial, psychosocial, and academic support—including tuition, accommodation, books, mentoring, counselling, leadership development, and a return air ticket—to scholars from underrepresented backgrounds through partner universities and NGOs worldwide. Each partner sets its own application deadline and manages the process, and the Foundation does not fund candidates outside the program.",
+      "attempts": 13,
+      "notes": "The Mastercard Foundation Scholars Program provides comprehensive financial, academic, and psychosocial support to students from underrepresented backgrounds through a network of partner universities and NGOs globally, with application processes managed individually by each partner institution.",
       "sources": [
         "https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/"
       ],
       "sourceHashes": {
-        "https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/": "7ea16f9f93cbac1dbb635203f9169aed35db6e9f44e8e8ac33f53f69dad7a51f"
+        "https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/": "da89d8e438c7afdf4d83d328e8b74764237f79211168abf6e59f73fba0474fe7"
       },
-      "lastResearchedAt": "2026-12-04T02:19:05.746Z",
-      "turns": 27,
-      "fetches": 9,
+      "lastResearchedAt": "2026-12-05T03:15:07.854Z",
+      "turns": 30,
+      "fetches": 10,
       "searches": 7,
-      "inputTokens": 64320,
-      "outputTokens": 12799,
+      "inputTokens": 70923,
+      "outputTokens": 15721,
       "lastError": null,
-      "updatedAt": "2026-12-04T02:19:05.746Z"
+      "updatedAt": "2026-12-05T03:15:07.854Z"
     },
     "university-of-sydney": {
       "seedId": "usyd-international-scholarships",
@@ -17976,7 +17978,7 @@
     "international-cooperation-and-development-fund-taiwanicdf": {
       "seedId": "taiwan-icdf-higher-education-scholarship",
       "programId": "international-cooperation-and-development-fund-taiwanicdf",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fields",
@@ -17984,7 +17986,7 @@
         "details",
         "cycles[0].label"
       ],
-      "attempts": 15,
+      "attempts": 16,
       "notes": "The TaiwanICDF International Higher Education Scholarship Program is an initiative by the International Cooperation and Development Fund to support international students in various academic fields including Agriculture, Public Health, Education, ICT, Environment, and SMEs.",
       "sources": [
         "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2"
@@ -18008,7 +18010,7 @@
       "inputTokens": 133127,
       "outputTokens": 27403,
       "lastError": null,
-      "updatedAt": "2026-12-04T02:29:41.080Z"
+      "updatedAt": "2026-12-05T03:15:07.854Z"
     },
     "ytb-islamic-development-bank-isdb-joint-scholarship-program-": {
       "seedId": "program:ytb-islamic-development-bank-isdb-joint-scholarship-program-",
@@ -18315,10 +18317,10 @@
     "king-abdullah-university-of-science-and-technology-kaust": {
       "seedId": "kaust-fellowship-saudi-arabia",
       "programId": "king-abdullah-university-of-science-and-technology-kaust",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [],
-      "attempts": 10,
+      "attempts": 11,
       "notes": "The provided page excerpt for the KAUST Fellowship resulted in a 404 error, providing no specific details regarding the fellowship's eligibility, funding, or application process. Consequently, the draft reflects the lack of available information.",
       "sources": [
         "https://www.kaust.edu.sa/en/study/fellowship"
@@ -18337,7 +18339,7 @@
       "inputTokens": 59023,
       "outputTokens": 10100,
       "lastError": null,
-      "updatedAt": "2026-12-04T02:29:41.080Z"
+      "updatedAt": "2026-12-05T03:15:07.854Z"
     },
     "oead-austrian-agency-for-education-and-internationalisation": {
       "seedId": "austrian-development-cooperation-scholarships",
