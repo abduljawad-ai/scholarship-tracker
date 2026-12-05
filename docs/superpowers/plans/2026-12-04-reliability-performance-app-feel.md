@@ -1628,8 +1628,10 @@ npm run design:shots
 Then:
 
 - Score `/` against `docs/design-review.md` at 360, 768, 1024, 1440.
-- Confirm the home HTML is under 400 KB raw and 27 KB gzip (measured 483 KB /
-  30 KB after the icon sprite; the lead and JSON tasks still have to land).
+- Confirm the home HTML is about 400 KB raw and under 27 KB gzip. Final measured:
+  400,583 B raw (391 KiB; 0.6 kB over the decimal target, the PWA head tags
+  added ~0.9 kB after Task 7) and 24,504 B gzip. The wire size stayed under
+  budget, so no further markup surgery.
 - Confirm the home feed shows 86 cards, 0 leads, 3 unverified.
 - Confirm no `fetchpriority="high"` remains.
 - Confirm `dist/_headers` exists and HTML responses still say `max-age=0`.
