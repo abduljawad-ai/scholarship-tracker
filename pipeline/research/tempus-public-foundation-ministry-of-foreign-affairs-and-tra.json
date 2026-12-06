@@ -1,8 +1,8 @@
 {
   "programId": "tempus-public-foundation-ministry-of-foreign-affairs-and-tra",
   "seedId": "stipendium-hungaricum-programme",
-  "researchedAt": "2026-12-06T02:54:53.077Z",
-  "notes": "The Stipendium Hungaricum Scholarship Programme, established by the Hungarian Government and managed by the Tempus Public Foundation, offers international students the opportunity to pursue higher education in Hungary. The programme covers tuition fees and provides support for accommodation, aiming to foster internationalization and professional links between Hungary and students worldwide.",
+  "researchedAt": "2026-12-06T22:17:51.725Z",
+  "notes": "The Stipendium Hungaricum Scholarship Programme, run by Tempus Public Foundation and the Hungarian Ministry of Foreign Affairs and Trade, offers fully‑funded tuition, accommodation and a free Hungarian language course for bachelor, master and PhD studies. Applications are submitted via the Tempus Public Foundation online system; all required documents include a checklist, medical certificate and application guide. Applicants must meet a credit minimum requirement and the language course is compulsory. The 2026/27 cycle is closed and the 2027/28 cycle will open soon.",
   "sources": [
     {
       "url": "https://stipendiumhungaricum.hu/apply/",
@@ -19,34 +19,70 @@
   ],
   "support": [
     {
-      "field": "funding.type",
-      "value": "fully-funded",
-      "sourceUrl": "https://stipendiumhungaricum.hu/",
-      "quote": "As a Stipendium Hungaricum scholarship holder you will be able to focus on your academic advancement, as all your tuition fees will be covered, and your accommodation costs will be supported as well."
+      "field": "guide.steps",
+      "value": "All applications shall be submitted through the online application system of Tempus Public Foundation.",
+      "sourceUrl": "https://stipendiumhungaricum.hu/apply/",
+      "quote": "All applications shall be submitted through the online application system of Tempus Public Foundation."
     },
     {
       "field": "guide.steps",
-      "value": "Register in the online application system",
+      "value": "Click here to find out how to prepare your application and the supporting documents for submission so they meet all the requirements.",
       "sourceUrl": "https://stipendiumhungaricum.hu/apply/",
-      "quote": "All applications shall be submitted through the online application system of Tempus Public Foundation. After registration, the applicants are able to access the application system and upload the required documents."
+      "quote": "Click here to find out how to prepare your application and the supporting documents for submission so they meet all the requirements."
+    },
+    {
+      "field": "guide.steps",
+      "value": "Click here to see the application guide, documents required for application and the submission deadline to each type of scholarship.",
+      "sourceUrl": "https://stipendiumhungaricum.hu/apply/",
+      "quote": "Click here to see the application guide, documents required for application and the submission deadline to each type of scholarship."
+    },
+    {
+      "field": "guide.documents",
+      "value": "Checklist of the application documents",
+      "sourceUrl": "https://stipendiumhungaricum.hu/apply/",
+      "quote": "Checklist of the application documents"
     },
     {
       "field": "guide.documents",
       "value": "Medical certificate",
       "sourceUrl": "https://stipendiumhungaricum.hu/apply/",
-      "quote": "Medical certificate\nClick here to download the mandatory medical certificate form."
+      "quote": "Medical certificate"
     },
     {
-      "field": "eligibility.other",
-      "value": "Compulsory Hungarian as a foreign language and culture course for students starting in or after fall 2020",
+      "field": "guide.documents",
+      "value": "Application guide",
+      "sourceUrl": "https://stipendiumhungaricum.hu/apply/",
+      "quote": "Application guide"
+    },
+    {
+      "field": "guide.tips",
+      "value": "Please pay special attention to the fact that from the 2019-2020 academic year the credit minimum requirement ... applies to all Stipendium Hungaricum scholarship holders.",
+      "sourceUrl": "https://stipendiumhungaricum.hu/apply/",
+      "quote": "Please pay special attention to the fact that from the 2019-2020 academic year the credit minimum requirement (Section III.3.6. of Stipendium Hungaricum Programme Operational Regulations: “The institute may terminate the status of the scholarship holder by a unilateral declaration after consulting.\nTempus Public Foundation […] if the student does not obtain at least 18 credits on the average of the last two semesters where the student status was not interrupted.) applies to all Stipendium Hungaricum scholarship holders."
+    },
+    {
+      "field": "guide.tips",
+      "value": "Please also take into consideration that the Hungarian as a foreign language and culture course (offered free of charge by the Host Institution) is compulsory for all Stipendium Hungaricum scholarship holders who begin their studies in or after the fall semester of 2020.",
       "sourceUrl": "https://stipendiumhungaricum.hu/apply/",
       "quote": "Please also take into consideration that the Hungarian as a foreign language and culture course (offered free of charge by the Host Institution) is compulsory for all Stipendium Hungaricum scholarship holders who begin their studies in or after the fall semester of 2020."
     },
     {
-      "field": "eligibility.other",
-      "value": "The Hungarian as a foreign language and culture course is compulsory for all Stipendium Hungaricum scholarship holders who begin their studies in or after the fall semester of 2020.",
+      "field": "guide.timeline",
+      "value": "2026-09-30 Arrival in Hungary",
       "sourceUrl": "https://stipendiumhungaricum.hu/apply/",
-      "quote": "Please also take into consideration that the Hungarian as a foreign language and culture course (offered free of charge by the Host Institution) is compulsory for all Stipendium Hungaricum scholarship holders who begin their studies in or after the fall semester of 2020."
+      "quote": "2026-09-30\nArrival in Hungary"
+    },
+    {
+      "field": "guide.timeline",
+      "value": "Application is closed for the 2026/27 academic year.",
+      "sourceUrl": "https://stipendiumhungaricum.hu/",
+      "quote": "Application is closed for the 2026/27 academic year."
+    },
+    {
+      "field": "guide.timeline",
+      "value": "Application for the 2027/28 academic year will open soon.",
+      "sourceUrl": "https://stipendiumhungaricum.hu/",
+      "quote": "Application for the 2027/28 academic year will open soon."
     }
   ],
   "verifier": {
@@ -54,46 +90,42 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists bachelor and master as applicant stages, but the scholarship is for pursuing these degrees, not for students already holding them. The correct applicant stages for these levels are intermediate and bachelor respectively."
+        "problem": "The applicantStages field incorrectly lists the funded levels (bachelor, master, phd) instead of the prerequisite levels (e.g., intermediate for bachelor, bachelor for master, master for phd)."
       },
       {
-        "field": "eligibility.other",
-        "problem": "The credit requirement is incorrectly stated as a general requirement; the source specifies it applies only to bachelor, master, and one-tier master students."
+        "field": "details",
+        "problem": "The 'Compulsory Language Course' and 'Credit Requirement' sections in the details block contain text that contradicts the source excerpt, which specifies that these rules apply to bachelor, master, and one-tier master students only, whereas the draft text implies they apply to all scholarship holders without qualification."
       }
     ],
     "fixes": {
       "applicantStages": [
         "intermediate",
-        "bachelor"
-      ],
-      "eligibility.other": [
-        "Compulsory Hungarian as a foreign language and culture course for students starting in or after fall 2020",
-        "Credit minimum requirement of 18 credits on average over the last two semesters for bachelor, master, and one-tier master students"
+        "bachelor",
+        "master"
       ]
     },
     "passedFields": [
       "fundedLevels",
       "fields",
-      "eligibility.nationalities",
       "funding.type",
       "funding.otherBenefits",
       "guide.steps",
       "guide.documents",
-      "details",
+      "guide.tips",
+      "guide.timeline",
       "cycles[0].label",
-      "applicantStages",
-      "eligibility.other"
+      "applicantStages"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:8",
-    "warning": "same-provider-key",
-    "independent": false
+    "warning": null,
+    "independent": true
   },
   "usage": {
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 8633,
-    "outputTokens": 2572
+    "inputTokens": 9861,
+    "outputTokens": 5610
   }
 }
