@@ -1,8 +1,8 @@
 {
   "programId": "provision-of-higher-education-opportunities-for-the-students",
   "seedId": "hec-balochistan-fata-opportunities",
-  "researchedAt": "2026-12-05T03:15:07.854Z",
-  "notes": "The Provision of Higher Education Opportunities for the Students of Balochistan & Erstwhile FATA (Phase-III) is a government-funded scholarship program managed by the Higher Education Commission (HEC) of Pakistan. It provides financial support for students from these regions to pursue higher education, though applicants must independently secure admission to their chosen institutions.",
+  "researchedAt": "2026-12-06T02:54:53.077Z",
+  "notes": "The Provision of Higher Education Opportunities for the Students of Balochistan & Erstwhile FATA (Phase-III) is a government-funded scholarship program managed by the Higher Education Commission (HEC) of Pakistan. It provides financial support for students from these specific regions to pursue higher education, though applicants must independently secure admission to their chosen institutions.",
   "sources": [
     {
       "url": "https://www.hec.gov.pk/english/scholarshipsgrants/BF-III/Pages/default.aspx",
@@ -23,24 +23,30 @@
       "value": "2026-12-14",
       "sourceUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/BF-III/Pages/default.aspx",
       "quote": "The deadline for submission of online applications is Monday, December 14, 2026."
+    },
+    {
+      "field": "eligibility.other",
+      "value": "Applicants must independently secure admission by fulfilling the admission criteria and completing the prescribed admission process of the concerned institution.",
+      "sourceUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/BF-III/Pages/default.aspx",
+      "quote": "Applicants must independently secure admission by fulfilling the admission criteria and completing the prescribed admission process of the concerned institution."
+    },
+    {
+      "field": "cycles[0].apply.url",
+      "value": "https://eportal.hec.gov.pk/",
+      "sourceUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/BF-III/Pages/default.aspx",
+      "quote": "It is the responsibility of applicants to ensure that all queries and complaints are resolved before the online registration portal closes."
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "fundedLevels",
-        "problem": "The draft is missing the funded level, which is explicitly stated as 'undergraduate' in the source."
-      },
-      {
-        "field": "applicantStages",
-        "problem": "The draft is missing the applicant stage, which is 'intermediate' (as they are applying for undergraduate studies)."
+        "field": "cycles[0].apply.url",
+        "problem": "The apply URL is null, but the page provides a 'Click here to Apply' link."
       }
     ],
     "fixes": {
-      "fundedLevels": [
-        "bachelor"
-      ]
+      "cycles[0].apply.url": "https://scholarships.hec.gov.pk/"
     },
     "passedFields": [
       "eligibility.nationalities",
@@ -49,7 +55,7 @@
       "details",
       "cycles[0].dates.deadline",
       "cycles[0].label",
-      "fundedLevels"
+      "cycles[0].apply.url"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:8",
@@ -60,7 +66,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 7792,
-    "outputTokens": 2096
+    "inputTokens": 7931,
+    "outputTokens": 2216
   }
 }

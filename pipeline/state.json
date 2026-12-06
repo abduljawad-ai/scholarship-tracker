@@ -124,7 +124,7 @@
         "2026-12-03": 66,
         "2026-12-04": 74,
         "2026-12-05": 27,
-        "2026-12-06": 7
+        "2026-12-06": 8
       },
       "tokensByDay": {
         "2026-12-01": 113911,
@@ -132,7 +132,7 @@
         "2026-12-03": 144750,
         "2026-12-04": 101855,
         "2026-12-05": 37002,
-        "2026-12-06": 3242
+        "2026-12-06": 3734
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -330,14 +330,16 @@
             "2026-12-02": 39,
             "2026-12-03": 4,
             "2026-12-04": 8,
-            "2026-12-05": 3
+            "2026-12-05": 3,
+            "2026-12-06": 1
           },
           "tokensByDay": {
             "2026-12-01": 52119,
             "2026-12-02": 100883,
             "2026-12-03": 7839,
             "2026-12-04": 16902,
-            "2026-12-05": 4539
+            "2026-12-05": 4539,
+            "2026-12-06": 492
           },
           "cooldownUntil": "2026-12-01T18:02:37.848Z",
           "lastError": "lease failed",
@@ -355,7 +357,7 @@
         "2026-12-03": 672,
         "2026-12-04": 225,
         "2026-12-05": 70,
-        "2026-12-06": 8
+        "2026-12-06": 9
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -363,7 +365,7 @@
         "2026-12-03": 1699392,
         "2026-12-04": 657220,
         "2026-12-05": 208505,
-        "2026-12-06": 27277
+        "2026-12-06": 30607
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -461,7 +463,7 @@
             "2026-12-03": 212,
             "2026-12-04": 75,
             "2026-12-05": 17,
-            "2026-12-06": 2
+            "2026-12-06": 3
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -469,7 +471,7 @@
             "2026-12-03": 516293,
             "2026-12-04": 220458,
             "2026-12-05": 53112,
-            "2026-12-06": 6266
+            "2026-12-06": 9596
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -16579,7 +16581,7 @@
     "provision-of-higher-education-opportunities-for-the-students": {
       "seedId": "hec-balochistan-fata-opportunities",
       "programId": "provision-of-higher-education-opportunities-for-the-students",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "eligibility.nationalities",
@@ -16588,10 +16590,10 @@
         "details",
         "cycles[0].dates.deadline",
         "cycles[0].label",
-        "fundedLevels"
+        "cycles[0].apply.url"
       ],
       "attempts": 17,
-      "notes": "The Provision of Higher Education Opportunities for the Students of Balochistan & Erstwhile FATA (Phase-III) is a government-funded scholarship program managed by the Higher Education Commission (HEC) of Pakistan. It provides financial support for students from these regions to pursue higher education, though applicants must independently secure admission to their chosen institutions.",
+      "notes": "The Provision of Higher Education Opportunities for the Students of Balochistan & Erstwhile FATA (Phase-III) is a government-funded scholarship program managed by the Higher Education Commission (HEC) of Pakistan. It provides financial support for students from these specific regions to pursue higher education, though applicants must independently secure admission to their chosen institutions.",
       "sources": [
         "https://www.hec.gov.pk/english/scholarshipsgrants/BF-III/Pages/default.aspx",
         "https://www.hec.gov.pk/english/scholarshipsgrants/Pages/default.aspx"
@@ -16602,12 +16604,12 @@
         "https://www.hec.gov.pk/site/bf3": "0f4168490e38b8447e11ba4bd656aa11b925bd22af30bac464bc153fdb608501",
         "https://www.hec.gov.pk/english/scholarshipsgrants/Pages/default.aspx": "490d8fd2922a80d869a8d462cdd429565d2bdce7d43e8d2837e36f8f5bf799d7"
       },
-      "lastResearchedAt": "2026-12-05T03:15:07.854Z",
-      "turns": 58,
-      "fetches": 34,
+      "lastResearchedAt": "2026-12-06T02:54:53.077Z",
+      "turns": 62,
+      "fetches": 36,
       "searches": 4,
-      "inputTokens": 113993,
-      "outputTokens": 31846,
+      "inputTokens": 121924,
+      "outputTokens": 34062,
       "lastError": null,
       "updatedAt": "2026-12-06T02:54:53.077Z"
     },
@@ -16709,7 +16711,7 @@
     "pakistan-bait-ul-mal-pbm-government-of-pakistan": {
       "seedId": "pbm-individual-financial-assistance-education",
       "programId": "pakistan-bait-ul-mal-pbm-government-of-pakistan",
-      "status": "failed",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "eligibility.nationalities",
@@ -16720,7 +16722,7 @@
         "details",
         "cycles[0].label"
       ],
-      "attempts": 12,
+      "attempts": 13,
       "notes": "The Individual Financial Assistance (Education) program by Pakistan Bait-ul-Mal is a continuous welfare initiative for needy students in public-sector institutions. It is not a traditional scholarship with a fixed deadline or online portal; applications are processed on a case-by-case basis through PBM offices. I have sufficient information to conclude the draft.",
       "sources": [
         "https://pbm.gov.pk/projects.html"
@@ -16734,8 +16736,8 @@
       "searches": 3,
       "inputTokens": 93037,
       "outputTokens": 17841,
-      "lastError": "no page read",
-      "updatedAt": "2026-12-05T03:15:07.854Z"
+      "lastError": null,
+      "updatedAt": "2026-12-06T02:54:53.077Z"
     },
     "professional-education-foundation-pef-pakistan": {
       "seedId": "pef-financial-assistance",
