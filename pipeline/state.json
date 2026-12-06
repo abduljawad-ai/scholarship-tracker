@@ -377,7 +377,7 @@
         "2026-12-04": 225,
         "2026-12-05": 70,
         "2026-12-06": 53,
-        "2026-12-07": 49
+        "2026-12-07": 51
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -386,7 +386,7 @@
         "2026-12-04": 657220,
         "2026-12-05": 208505,
         "2026-12-06": 158978,
-        "2026-12-07": 148211
+        "2026-12-07": 153445
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -440,7 +440,7 @@
             "2026-12-04": 74,
             "2026-12-05": 28,
             "2026-12-06": 17,
-            "2026-12-07": 16
+            "2026-12-07": 17
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -449,7 +449,7 @@
             "2026-12-04": 218159,
             "2026-12-05": 79455,
             "2026-12-06": 52890,
-            "2026-12-07": 44442
+            "2026-12-07": 46540
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -489,7 +489,7 @@
             "2026-12-04": 75,
             "2026-12-05": 17,
             "2026-12-06": 18,
-            "2026-12-07": 16
+            "2026-12-07": 17
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -498,7 +498,7 @@
             "2026-12-04": 220458,
             "2026-12-05": 53112,
             "2026-12-06": 54755,
-            "2026-12-07": 50790
+            "2026-12-07": 53926
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -19159,19 +19159,28 @@
     "gates-cambridge-scholarship": {
       "seedId": "program:gates-cambridge-scholarship",
       "programId": "gates-cambridge-scholarship",
-      "status": "researching",
-      "verification": null,
-      "passedFields": [],
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fundedLevels",
+        "funding.type",
+        "details",
+        "cycles[0].label"
+      ],
       "attempts": 1,
-      "notes": null,
-      "sources": [],
-      "sourceHashes": {},
-      "lastResearchedAt": null,
-      "turns": 0,
-      "fetches": 0,
+      "notes": "The Gates Cambridge Scholarship, offered by the Gates Cambridge Trust in the UK, provides around 70 fully funded postgraduate scholarships each year to international applicants for any subject at Cambridge, with selection based on intellectual ability, course choice, commitment to improving lives, and leadership potential.",
+      "sources": [
+        "https://www.gatescambridge.org/programme/the-scholarship/"
+      ],
+      "sourceHashes": {
+        "https://www.gatescambridge.org/programme/the-scholarship/": "17743eb57c2db4f27d7d59f633aec92986ea30b217fc7a9b5b9d4073878357f8"
+      },
+      "lastResearchedAt": "2026-12-06T22:17:51.725Z",
+      "turns": 3,
+      "fetches": 1,
       "searches": 0,
-      "inputTokens": 0,
-      "outputTokens": 0,
+      "inputTokens": 6078,
+      "outputTokens": 3338,
       "lastError": null,
       "updatedAt": "2026-12-06T22:17:51.725Z"
     }
