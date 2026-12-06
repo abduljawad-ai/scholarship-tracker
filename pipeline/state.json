@@ -358,7 +358,7 @@
         "2026-12-03": 672,
         "2026-12-04": 225,
         "2026-12-05": 70,
-        "2026-12-06": 27
+        "2026-12-06": 30
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -366,7 +366,7 @@
         "2026-12-03": 1699392,
         "2026-12-04": 657220,
         "2026-12-05": 208505,
-        "2026-12-06": 90602
+        "2026-12-06": 98268
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -419,7 +419,7 @@
             "2026-12-03": 228,
             "2026-12-04": 74,
             "2026-12-05": 28,
-            "2026-12-06": 9
+            "2026-12-06": 11
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -427,7 +427,7 @@
             "2026-12-03": 569990,
             "2026-12-04": 218159,
             "2026-12-05": 79455,
-            "2026-12-06": 30750
+            "2026-12-06": 36682
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -441,7 +441,7 @@
             "2026-12-03": 232,
             "2026-12-04": 76,
             "2026-12-05": 25,
-            "2026-12-06": 9
+            "2026-12-06": 10
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -449,7 +449,7 @@
             "2026-12-03": 613109,
             "2026-12-04": 218603,
             "2026-12-05": 75938,
-            "2026-12-06": 29112
+            "2026-12-06": 30846
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -17393,15 +17393,17 @@
     "european-education-and-culture-executive-agency-eacea": {
       "seedId": "erasmus-mundus-catalogue",
       "programId": "european-education-and-culture-executive-agency-eacea",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
-        "details",
+        "applicantStages",
+        "eligibility.nationalities",
+        "cycles[0].apply.url",
         "cycles[0].label"
       ],
       "attempts": 17,
-      "notes": "The Erasmus Mundus Catalogue page provides a brief overview of the Erasmus Mundus Joint Masters (EMJM) scholarship, indicating it is a master’s level opportunity managed by the European Education and Culture Executive Agency.",
+      "notes": "The Erasmus Mundus Joint Masters (EMJM) is a prestigious scholarship program managed by the European Education and Culture Executive Agency (EACEA) under the European Union, offering master's level opportunities for international students.",
       "sources": [
         "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en"
       ],
@@ -17410,12 +17412,12 @@
         "https://www.intermaths.eu/home/news/applications-open-erasmus-mundus-emjm-intermaths-2025": "4be4d0e208fc3765fbb5a1ec0748fcdef8e56dd07b172d74aab81379ae96a44f",
         "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters": "1cc7dbe4a59c751cbf0e8d11772e22329e5948940ad4275412bb56d74d1407c3"
       },
-      "lastResearchedAt": "2026-12-05T03:15:07.854Z",
-      "turns": 41,
-      "fetches": 15,
+      "lastResearchedAt": "2026-12-06T02:54:53.077Z",
+      "turns": 44,
+      "fetches": 16,
       "searches": 6,
-      "inputTokens": 108387,
-      "outputTokens": 23586,
+      "inputTokens": 114662,
+      "outputTokens": 24977,
       "lastError": null,
       "updatedAt": "2026-12-06T02:54:53.077Z"
     },
@@ -18245,7 +18247,7 @@
     "gates-cambridge-trust-bill-melinda-gates-foundation": {
       "seedId": "gates-cambridge-scholarship",
       "programId": "gates-cambridge-trust-bill-melinda-gates-foundation",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -18257,7 +18259,7 @@
         "details",
         "cycles[0].label"
       ],
-      "attempts": 16,
+      "attempts": 17,
       "notes": "The Gates Cambridge Scholarship is a prestigious international program established in 2000 by the Gates Foundation, providing funding for outstanding postgraduate students at the University of Cambridge who demonstrate social leadership and a commitment to improving the lives of others.",
       "sources": [
         "https://www.gatescambridge.org/"
@@ -18277,7 +18279,7 @@
       "inputTokens": 158276,
       "outputTokens": 35813,
       "lastError": null,
-      "updatedAt": "2026-12-05T03:15:07.854Z"
+      "updatedAt": "2026-12-06T02:54:53.077Z"
     },
     "irish-research-council-research-ireland": {
       "seedId": "government-of-ireland-postgraduate-scholarship",
@@ -19132,38 +19134,6 @@
       "outputTokens": 1263,
       "lastError": null,
       "updatedAt": "2026-12-02T21:13:36.405Z"
-    },
-    "gates-cambridge-scholarship": {
-      "seedId": "program:gates-cambridge-scholarship",
-      "programId": "gates-cambridge-scholarship",
-      "status": "published",
-      "verification": "partial",
-      "passedFields": [
-        "fundedLevels",
-        "fields",
-        "eligibility.other",
-        "funding.type",
-        "funding.otherBenefits",
-        "details",
-        "cycles[0].label",
-        "eligibility.nationalities"
-      ],
-      "attempts": 1,
-      "notes": "The Gates Cambridge Scholarship is a prestigious program offering approximately 70 full-cost scholarships annually to outstanding international students for postgraduate study at the University of Cambridge, with a focus on leadership and social commitment.",
-      "sources": [
-        "https://www.gatescambridge.org/programme/the-scholarship/"
-      ],
-      "sourceHashes": {
-        "https://www.gatescambridge.org/programme/the-scholarship/": "17743eb57c2db4f27d7d59f633aec92986ea30b217fc7a9b5b9d4073878357f8"
-      },
-      "lastResearchedAt": "2026-12-05T03:15:07.854Z",
-      "turns": 3,
-      "fetches": 1,
-      "searches": 0,
-      "inputTokens": 6107,
-      "outputTokens": 2075,
-      "lastError": null,
-      "updatedAt": "2026-12-05T03:15:07.854Z"
     }
   },
   "lastSuccessfulRun": "2026-11-29T15:19:40.113Z"

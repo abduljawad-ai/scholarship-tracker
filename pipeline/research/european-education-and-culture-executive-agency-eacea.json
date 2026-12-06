@@ -1,8 +1,8 @@
 {
   "programId": "european-education-and-culture-executive-agency-eacea",
   "seedId": "erasmus-mundus-catalogue",
-  "researchedAt": "2026-12-05T03:15:07.854Z",
-  "notes": "The Erasmus Mundus Catalogue page provides a brief overview of the Erasmus Mundus Joint Masters (EMJM) scholarship, indicating it is a master’s level opportunity managed by the European Education and Culture Executive Agency.",
+  "researchedAt": "2026-12-06T02:54:53.077Z",
+  "notes": "The Erasmus Mundus Joint Masters (EMJM) is a prestigious scholarship program managed by the European Education and Culture Executive Agency (EACEA) under the European Union, offering master's level opportunities for international students.",
   "sources": [
     {
       "url": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
@@ -11,37 +11,44 @@
       "class": "official-provider"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "cycles[0].apply.url",
+      "value": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
+      "sourceUrl": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
+      "quote": "Erasmus Mundus Catalogue"
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "applicantStages",
-        "problem": "The page does not specify the applicant's current stage as bachelor; it only mentions master's programmes."
+        "field": "details",
+        "problem": "The text 'Master’s opportunities for all' is not supported by the provided page excerpt."
       },
       {
-        "field": "cycles",
-        "problem": "The cycle 2024-2025 is outdated and the page does not provide specific dates for current or future cycles."
+        "field": "sources[0].lastVerified",
+        "problem": "The date 2026-12-06 is in the future and cannot be verified."
       }
     ],
-    "fixes": {
-      "applicantStages": []
-    },
+    "fixes": {},
     "passedFields": [
       "fundedLevels",
-      "details",
+      "applicantStages",
+      "eligibility.nationalities",
+      "cycles[0].apply.url",
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
-    "warning": null,
-    "independent": true
+    "keyLabel": "gemini:1",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6624,
-    "outputTokens": 2339
+    "inputTokens": 6275,
+    "outputTokens": 1391
   }
 }
