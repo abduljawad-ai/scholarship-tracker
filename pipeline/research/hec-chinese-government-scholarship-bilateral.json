@@ -1,13 +1,19 @@
 {
   "programId": "hec-chinese-government-scholarship-bilateral",
   "seedId": "hec-chinese-government-scholarship-bilateral",
-  "researchedAt": "2026-12-02T21:13:36.405Z",
-  "notes": "The official HEC page for the Chinese Government Scholarship Program 2027-28 has been read. It confirms the program is for Pakistani students to pursue Bachelor's, Master's, and PhD degrees in China. The page provides the deadline and the requirement to apply through both the CSC and HEC portals.",
+  "researchedAt": "2026-12-06T02:54:53.077Z",
+  "notes": "The Chinese Government Scholarship Program 2027-28, facilitated by the Higher Education Commission (HEC) of Pakistan and the China Scholarship Council, offers 61 total seats for Pakistani students to pursue Bachelor's, Master's, and PhD degrees in China. Applicants must submit their applications through the HEC scholarship portal by January 5, 2027, and are responsible for following the specific requirements for Type-A nominations.",
   "sources": [
     {
       "url": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/CGS.aspx",
       "title": null,
       "parentUrl": null,
+      "class": "gov"
+    },
+    {
+      "url": "https://www.hec.gov.pk/english/scholarshipsgrants/lao/CGSP/Pages/default.aspx",
+      "title": null,
+      "parentUrl": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/CGS.aspx",
       "class": "gov"
     }
   ],
@@ -17,6 +23,18 @@
       "value": "2027-01-05",
       "sourceUrl": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/CGS.aspx",
       "quote": "HEC SCHOLARSHIP PORTAL DEADLINE: TUESDAY, 05 JANUARY 2027 (04:00 PM PAKISTAN STANDARD TIME)"
+    },
+    {
+      "field": "guide.steps",
+      "value": "Submit application on HEC scholarship portal",
+      "sourceUrl": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/CGS.aspx",
+      "quote": "Note that only applications marked as submitted on HEC scholarship portal will be considered for nominations process, applications status marked as saved will not be considered."
+    },
+    {
+      "field": "guide.timeline",
+      "value": "HEC scholarship portal deadline: Tuesday, 05 January 2027 (04:00 PM Pakistan Standard Time)",
+      "sourceUrl": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/CGS.aspx",
+      "quote": "HEC SCHOLARSHIP PORTAL DEADLINE: TUESDAY, 05 JANUARY 2027 (04:00 PM PAKISTAN STANDARD TIME)"
     }
   ],
   "verifier": {
@@ -24,35 +42,31 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicantStages field incorrectly lists the levels being funded (bachelor, master, phd) instead of the prerequisite levels (intermediate, bachelor, master). While the draft lists these, it is inconsistent with the requirement to map applicant stages to the level below the funded degree."
+        "problem": "The applicantStages field incorrectly lists bachelor and master as current stages for applicants seeking those same levels, rather than the prerequisite levels (intermediate for bachelor, bachelor for master)."
       }
     ],
-    "fixes": {
-      "applicantStages": [
-        "intermediate",
-        "bachelor",
-        "master"
-      ]
-    },
+    "fixes": {},
     "passedFields": [
       "fundedLevels",
+      "fields",
       "eligibility.nationalities",
       "eligibility.other",
-      "funding.type",
+      "guide.steps",
+      "guide.timeline",
       "details",
       "cycles[0].dates.deadline",
-      "cycles[0].label",
-      "applicantStages"
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
-    "warning": "same-provider-key"
+    "keyLabel": "gemini:1",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
-    "turns": 2,
-    "fetches": 1,
+    "turns": 3,
+    "fetches": 2,
     "searches": 0,
-    "inputTokens": 4518,
-    "outputTokens": 1643
+    "inputTokens": 8187,
+    "outputTokens": 2817
   }
 }
