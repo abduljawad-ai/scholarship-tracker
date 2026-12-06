@@ -1,7 +1,7 @@
 {
   "programId": "schwarzman-college-tsinghua-university",
   "seedId": "schwarzman-scholars-program",
-  "researchedAt": "2026-12-06T02:54:53.077Z",
+  "researchedAt": "2026-12-06T22:17:51.725Z",
   "notes": "The Schwarzman Scholars Program is a prestigious, fully funded one-year master's degree in global affairs at Tsinghua University in Beijing, China, designed to cultivate future global leaders through an immersive curriculum and leadership development.",
   "sources": [
     {
@@ -30,11 +30,15 @@
     "problems": [
       {
         "field": "eligibility.nationalities",
-        "problem": "The provided excerpt does not confirm that Pakistani students are eligible."
+        "problem": "The provided page excerpt does not confirm that Pakistani students are eligible."
+      },
+      {
+        "field": "sources[0].lastVerified",
+        "problem": "The date 2026-12-07 is in the future."
       }
     ],
     "fixes": {
-      "eligibility.nationalities": []
+      "eligibility.nationalities": null
     },
     "passedFields": [
       "fundedLevels",
@@ -45,7 +49,7 @@
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:1",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -53,7 +57,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 5985,
-    "outputTokens": 1388
+    "inputTokens": 6013,
+    "outputTokens": 1621
   }
 }
