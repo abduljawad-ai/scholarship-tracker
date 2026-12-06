@@ -1,8 +1,8 @@
 {
   "programId": "lums-national-outreach-programme",
   "seedId": "lums-national-outreach-programme",
-  "researchedAt": "2026-12-05T03:15:07.854Z",
-  "notes": "The LUMS National Outreach Programme (NOP) is a scholarship initiative established in 2001 by the Lahore University of Management Sciences (LUMS) in Pakistan. It provides comprehensive financial assistance to academically exceptional students with outstanding Matriculation and FA/FSc results, enabling them to pursue undergraduate studies at the university.",
+  "researchedAt": "2026-12-06T02:54:53.077Z",
+  "notes": "The LUMS National Outreach Programme (NOP) is a scholarship initiative established in 2001 by the Lahore University of Management Sciences (LUMS) to provide financial assistance for undergraduate studies to academically exceptional students across Pakistan who have completed their Matriculation and FA/FSc.",
   "sources": [
     {
       "url": "https://nop.lums.edu.pk/",
@@ -31,10 +31,10 @@
       "quote": "Fill out the NOP Online Application before the deadline!"
     },
     {
-      "field": "guide.steps",
-      "value": "Fill out the NOP Online Application before the deadline!",
+      "field": "cycles[0].apply.url",
+      "value": "https://nop.lums.edu.pk/",
       "sourceUrl": "https://nop.lums.edu.pk/",
-      "quote": "Fill out the NOP Online Application before the deadline!"
+      "quote": "Apply Now"
     }
   ],
   "verifier": {
@@ -42,21 +42,18 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicant stages are incorrectly identified as matric and intermediate. The NOP is for students currently in their final year of Matriculation or FA/FSc (Intermediate) to apply for undergraduate studies, meaning they are at the matric or intermediate level, but the draft lists them as the stages themselves rather than the current status of the applicant."
+        "problem": "The draft lists 'matric' and 'intermediate' as applicant stages, but the source indicates the programme identifies students with these results to pursue undergraduate studies, implying they are applicants at the end of these stages or graduates, not necessarily currently enrolled in both."
       },
       {
-        "field": "guide.steps",
-        "problem": "The draft text 'Fill out the NOP Online Application before the deadline' is missing the exclamation mark present in the source text."
+        "field": "cycles[0].apply.url",
+        "problem": "The draft has a null value for the apply URL, but the source page contains an 'Apply Now' button/link."
       }
     ],
     "fixes": {
       "applicantStages": [
-        "matric",
         "intermediate"
       ],
-      "guide.steps": [
-        "Fill out the NOP Online Application before the deadline!"
-      ]
+      "cycles[0].apply.url": "https://nop.lums.edu.pk/"
     },
     "passedFields": [
       "fundedLevels",
@@ -65,14 +62,15 @@
       "eligibility.other",
       "funding.type",
       "funding.otherBenefits",
+      "guide.steps",
       "details",
       "cycles[0].dates.deadline",
       "cycles[0].label",
       "applicantStages",
-      "guide.steps"
+      "cycles[0].apply.url"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:1",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -80,7 +78,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 8334,
-    "outputTokens": 1988
+    "inputTokens": 8260,
+    "outputTokens": 1968
   }
 }
