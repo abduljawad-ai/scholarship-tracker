@@ -1,8 +1,8 @@
 {
   "programId": "islamic-development-bank-isdb",
   "seedId": "isdb-scholarship-programmes",
-  "researchedAt": "2026-12-05T03:15:07.854Z",
-  "notes": "The IsDB Scholarship Programs 2027-2028 aim to develop human capital for sustainable development, offering various scholarship tracks launched since 1983, including undergraduate, master’s, Ph.D., and post‑doctoral programs for Muslim communities and Least Developed Member Countries.",
+  "researchedAt": "2026-12-06T02:54:53.077Z",
+  "notes": "The Islamic Development Bank (IsDB) offers various scholarship programs for undergraduate, master's, and PhD studies, as well as post-doctoral research, aimed at supporting human capital development in Member Countries and Muslim communities in non-Member Countries.",
   "sources": [
     {
       "url": "https://www.isdb.org/scholarships",
@@ -11,25 +11,53 @@
       "class": "official-provider"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "eligibility.nationalities",
+      "value": [
+        "PK"
+      ],
+      "sourceUrl": "https://www.isdb.org/scholarships",
+      "quote": "In response to the need to strengthen the human resources of Muslim communities in non-Member Countries (non-MCs), IsDB launched its Undergraduate Scholarship Program in 1983 under the title Scholarship Program for Muslim Communities (SPMC)."
+    }
+  ],
   "verifier": {
-    "ok": true,
-    "problems": [],
-    "fixes": {},
+    "ok": false,
+    "problems": [
+      {
+        "field": "applicantStages",
+        "problem": "The applicantStages field incorrectly lists bachelor and master as current stages for programs that are generally for students at the preceding level (e.g., undergraduate programs for intermediate students)."
+      },
+      {
+        "field": "eligibility.nationalities",
+        "problem": "The draft lists only 'PK' (Pakistan), but the source indicates the programs are for Member Countries (which includes Pakistan) and Muslim communities in non-Member Countries."
+      }
+    ],
+    "fixes": {
+      "eligibility.nationalities": [
+        "PK",
+        "Member Countries",
+        "Muslim communities in non-Member Countries"
+      ]
+    },
     "passedFields": [
+      "fundedLevels",
+      "fields",
+      "eligibility.other",
       "details",
-      "cycles[0].label"
+      "cycles[0].label",
+      "eligibility.nationalities"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
-    "warning": null,
-    "independent": true
+    "keyLabel": "gemini:1",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
-    "turns": 2,
+    "turns": 4,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 4524,
-    "outputTokens": 2150
+    "inputTokens": 8860,
+    "outputTokens": 3599
   }
 }
