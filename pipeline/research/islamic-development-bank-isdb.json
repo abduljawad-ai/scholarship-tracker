@@ -1,8 +1,8 @@
 {
   "programId": "islamic-development-bank-isdb",
   "seedId": "isdb-scholarship-programmes",
-  "researchedAt": "2026-12-06T02:54:53.077Z",
-  "notes": "The Islamic Development Bank (IsDB) offers various scholarship programs for undergraduate, master's, and PhD studies, as well as post-doctoral research, aimed at supporting human capital development in Member Countries and Muslim communities in non-Member Countries.",
+  "researchedAt": "2026-12-06T22:17:51.725Z",
+  "notes": "The IsDB Scholarship Programs 2027-2028 are announced by the Islamic Development Bank to support undergraduate, master’s and PhD studies, building on programs launched since 1983 for Muslim communities and member countries.",
   "sources": [
     {
       "url": "https://www.isdb.org/scholarships",
@@ -11,53 +11,31 @@
       "class": "official-provider"
     }
   ],
-  "support": [
-    {
-      "field": "eligibility.nationalities",
-      "value": [
-        "PK"
-      ],
-      "sourceUrl": "https://www.isdb.org/scholarships",
-      "quote": "In response to the need to strengthen the human resources of Muslim communities in non-Member Countries (non-MCs), IsDB launched its Undergraduate Scholarship Program in 1983 under the title Scholarship Program for Muslim Communities (SPMC)."
-    }
-  ],
+  "support": [],
   "verifier": {
     "ok": false,
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicantStages field incorrectly lists bachelor and master as current stages for programs that are generally for students at the preceding level (e.g., undergraduate programs for intermediate students)."
-      },
-      {
-        "field": "eligibility.nationalities",
-        "problem": "The draft lists only 'PK' (Pakistan), but the source indicates the programs are for Member Countries (which includes Pakistan) and Muslim communities in non-Member Countries."
+        "problem": "The applicantStages field incorrectly lists the funded levels (bachelor, master, phd) instead of the prerequisite levels (e.g., intermediate for bachelor, bachelor for master, master for phd)."
       }
     ],
-    "fixes": {
-      "eligibility.nationalities": [
-        "PK",
-        "Member Countries",
-        "Muslim communities in non-Member Countries"
-      ]
-    },
+    "fixes": {},
     "passedFields": [
       "fundedLevels",
-      "fields",
-      "eligibility.other",
       "details",
-      "cycles[0].label",
-      "eligibility.nationalities"
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
-    "warning": "same-provider-key",
-    "independent": false
+    "keyLabel": "gemini:2",
+    "warning": null,
+    "independent": true
   },
   "usage": {
-    "turns": 4,
+    "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 8860,
-    "outputTokens": 3599
+    "inputTokens": 6324,
+    "outputTokens": 2312
   }
 }

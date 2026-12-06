@@ -377,7 +377,7 @@
         "2026-12-04": 225,
         "2026-12-05": 70,
         "2026-12-06": 53,
-        "2026-12-07": 38
+        "2026-12-07": 40
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -386,7 +386,7 @@
         "2026-12-04": 657220,
         "2026-12-05": 208505,
         "2026-12-06": 158978,
-        "2026-12-07": 120189
+        "2026-12-07": 125190
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -440,7 +440,7 @@
             "2026-12-04": 74,
             "2026-12-05": 28,
             "2026-12-06": 17,
-            "2026-12-07": 12
+            "2026-12-07": 14
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -449,7 +449,7 @@
             "2026-12-04": 218159,
             "2026-12-05": 79455,
             "2026-12-06": 52890,
-            "2026-12-07": 35187
+            "2026-12-07": 40188
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -17073,7 +17073,7 @@
       "status": "blocked",
       "verification": null,
       "passedFields": [],
-      "attempts": 17,
+      "attempts": 18,
       "notes": "The National Scholarship Programme of the Slovak Republic is a government-funded program managed by SAIA. I have identified the official website and need to fetch the specific details regarding eligibility and deadlines.",
       "sources": [
         "https://www.stipendia.sk/en/"
@@ -17086,7 +17086,7 @@
       "inputTokens": 166857,
       "outputTokens": 30277,
       "lastError": "no page read",
-      "updatedAt": "2026-12-06T02:54:53.077Z"
+      "updatedAt": "2026-12-06T22:17:51.725Z"
     },
     "poland-nawa-banach-scholarship": {
       "seedId": "poland-nawa-banach-scholarship",
@@ -18108,23 +18108,20 @@
     "islamic-development-bank-isdb": {
       "seedId": "isdb-scholarship-programmes",
       "programId": "islamic-development-bank-isdb",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
-        "fields",
-        "eligibility.other",
         "details",
-        "cycles[0].label",
-        "eligibility.nationalities"
+        "cycles[0].label"
       ],
       "attempts": 18,
-      "notes": "The Islamic Development Bank (IsDB) offers various scholarship programs for undergraduate, master's, and PhD studies, as well as post-doctoral research, aimed at supporting human capital development in Member Countries and Muslim communities in non-Member Countries.",
+      "notes": "The IsDB Scholarship Programs 2027-2028 are announced by the Islamic Development Bank to support undergraduate, master’s and PhD studies, building on programs launched since 1983 for Muslim communities and member countries.",
       "sources": [
         "https://www.isdb.org/scholarships"
       ],
       "sourceHashes": {
-        "https://www.isdb.org/scholarships": "b633c0e40acf9de233f5cc059f6cd630839e21d73ccaaee7f92a52c741ca1886",
+        "https://www.isdb.org/scholarships": "b6d02ffff60b8f90372c6126254703e308a5a3eea2354c4b9a002f59b0d47e63",
         "https://www.isdb.org/sites/default/files/media/documents/2025-01/Booklet%20-%20MERIT%20SCHOLARSHIP%20PROGRAM%20FOR%20HIGH%20TECHNOLOGY%20%28MSP%29%20FOR%20IsDB%20MEMBER%20COUNTRIES.pdf": "1f22adf2073b482c6600dc9e5942cb025b391b5c1e74ad5d82814e9a04e6d905",
         "https://www.isdb.org/scholarships/scholarship-call-for-applicants": "30f0862ab634e751087a8c9437b916ab848aede97638d4846580b8d59b59a4f1",
         "https://www.isdb.org/scholarships/scholarship-programs": "4e093667ff50182cf9d30b1f1e77ba903868cd9eb0948ed7fbb22fe5a4059ae1",
@@ -18132,12 +18129,12 @@
         "https://www.isdb.org/islamic-republic-of-pakistan": "025a4a88b31d3f30d9693ebc2995dd45b3cb57cf2828e9ffd322abc5432de280",
         "https://www.isdb.org/scholarships/call-for-applicants": "5e75b2f2c3523ea7d7e1bbc66d9531fa7a5d0ea2650a1f886bdd3e5b9a90cf1c"
       },
-      "lastResearchedAt": "2026-12-06T02:54:53.077Z",
-      "turns": 70,
-      "fetches": 24,
+      "lastResearchedAt": "2026-12-06T22:17:51.725Z",
+      "turns": 73,
+      "fetches": 25,
       "searches": 21,
-      "inputTokens": 159974,
-      "outputTokens": 35546,
+      "inputTokens": 166298,
+      "outputTokens": 37858,
       "lastError": null,
       "updatedAt": "2026-12-06T22:17:51.725Z"
     },
