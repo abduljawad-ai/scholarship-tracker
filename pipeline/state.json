@@ -358,7 +358,7 @@
         "2026-12-03": 672,
         "2026-12-04": 225,
         "2026-12-05": 70,
-        "2026-12-06": 22
+        "2026-12-06": 26
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -366,7 +366,7 @@
         "2026-12-03": 1699392,
         "2026-12-04": 657220,
         "2026-12-05": 208505,
-        "2026-12-06": 72606
+        "2026-12-06": 86712
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -419,7 +419,7 @@
             "2026-12-03": 228,
             "2026-12-04": 74,
             "2026-12-05": 28,
-            "2026-12-06": 8
+            "2026-12-06": 9
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -427,7 +427,7 @@
             "2026-12-03": 569990,
             "2026-12-04": 218159,
             "2026-12-05": 79455,
-            "2026-12-06": 27415
+            "2026-12-06": 30750
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -441,7 +441,7 @@
             "2026-12-03": 232,
             "2026-12-04": 76,
             "2026-12-05": 25,
-            "2026-12-06": 7
+            "2026-12-06": 9
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -449,7 +449,7 @@
             "2026-12-03": 613109,
             "2026-12-04": 218603,
             "2026-12-05": 75938,
-            "2026-12-06": 21538
+            "2026-12-06": 29112
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -464,7 +464,7 @@
             "2026-12-03": 212,
             "2026-12-04": 75,
             "2026-12-05": 17,
-            "2026-12-06": 7
+            "2026-12-06": 8
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -472,7 +472,7 @@
             "2026-12-03": 516293,
             "2026-12-04": 220458,
             "2026-12-05": 53112,
-            "2026-12-06": 23653
+            "2026-12-06": 26850
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -17266,7 +17266,7 @@
     "punjab-higher-education-department-phec": {
       "seedId": "punjab-honhaar-undergraduate-scholarship",
       "programId": "punjab-higher-education-department-phec",
-      "status": "researching",
+      "status": "blocked",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -17292,7 +17292,7 @@
       "searches": 8,
       "inputTokens": 71419,
       "outputTokens": 17189,
-      "lastError": null,
+      "lastError": "no page read",
       "updatedAt": "2026-12-06T02:54:53.077Z"
     },
     "ghulam-ishaq-khan-institute-of-engineering-sciences-and-tech": {
@@ -17393,14 +17393,14 @@
     "european-education-and-culture-executive-agency-eacea": {
       "seedId": "erasmus-mundus-catalogue",
       "programId": "european-education-and-culture-executive-agency-eacea",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
         "details",
         "cycles[0].label"
       ],
-      "attempts": 16,
+      "attempts": 17,
       "notes": "The Erasmus Mundus Catalogue page provides a brief overview of the Erasmus Mundus Joint Masters (EMJM) scholarship, indicating it is a master’s level opportunity managed by the European Education and Culture Executive Agency.",
       "sources": [
         "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en"
@@ -17417,7 +17417,7 @@
       "inputTokens": 108387,
       "outputTokens": 23586,
       "lastError": null,
-      "updatedAt": "2026-12-05T03:15:07.854Z"
+      "updatedAt": "2026-12-06T02:54:53.077Z"
     },
     "swedish-institute-si-government-of-sweden": {
       "seedId": "swedish-institute-scholarships-global-professionals",
@@ -17458,21 +17458,23 @@
     "tempus-public-foundation-ministry-of-foreign-affairs-and-tra": {
       "seedId": "stipendium-hungaricum-programme",
       "programId": "tempus-public-foundation-ministry-of-foreign-affairs-and-tra",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
+        "fields",
+        "eligibility.nationalities",
         "funding.type",
         "funding.otherBenefits",
         "guide.steps",
         "guide.documents",
-        "guide.timeline",
         "details",
         "cycles[0].label",
-        "applicantStages"
+        "applicantStages",
+        "eligibility.other"
       ],
       "attempts": 17,
-      "notes": "The Stipendium Hungaricum Scholarship Programme, run by the Tempus Public Foundation and Hungary’s Ministry of Foreign Affairs and Trade, offers fully‑funded study opportunities for international students at bachelor, master and PhD levels, covering tuition and accommodation and including a compulsory Hungarian language and culture course. Applications are submitted online, with required documents such as a checklist and medical certificate, and applicants are advised to monitor the Rights and Obligations updates. The 2026/27 cycle is closed and the 2027/28 cycle will open soon.",
+      "notes": "The Stipendium Hungaricum Scholarship Programme, established by the Hungarian Government and managed by the Tempus Public Foundation, offers international students the opportunity to pursue higher education in Hungary. The programme covers tuition fees and provides support for accommodation, aiming to foster internationalization and professional links between Hungary and students worldwide.",
       "sources": [
         "https://stipendiumhungaricum.hu/apply/",
         "https://stipendiumhungaricum.hu/"
@@ -17485,12 +17487,12 @@
         "https://stipendiumhungaricum.hu/wp-content/uploads/2025/10/BA_MA_OTM_Call_for_Applications_2026_27.pdf": "1642e705b8dea778ed224b85597bfdce93ea7263b60a65136ebee474cc264a89",
         "https://stipendiumhungaricum.hu/": "eca80ded11248f99feaa3f4218bcc4968d266e4aee3b42e7fd20f2b4a0259158"
       },
-      "lastResearchedAt": "2026-12-05T03:15:07.854Z",
-      "turns": 58,
-      "fetches": 33,
+      "lastResearchedAt": "2026-12-06T02:54:53.077Z",
+      "turns": 62,
+      "fetches": 35,
       "searches": 5,
-      "inputTokens": 149855,
-      "outputTokens": 38754,
+      "inputTokens": 158488,
+      "outputTokens": 41326,
       "lastError": null,
       "updatedAt": "2026-12-06T02:54:53.077Z"
     },
