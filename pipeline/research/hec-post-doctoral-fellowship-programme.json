@@ -1,8 +1,8 @@
 {
   "programId": "hec-post-doctoral-fellowship-programme",
   "seedId": "hec-post-doctoral-fellowship-programme",
-  "researchedAt": "2026-12-05T03:15:07.854Z",
-  "notes": "The Post Doctoral Fellowship Program Phase-III is a national initiative by the Higher Education Commission (HEC) of Pakistan, offering 1000 fellowships over five years to faculty members and researchers at public and private universities and R&D organizations.",
+  "researchedAt": "2026-12-06T02:54:53.077Z",
+  "notes": "The Post Doctoral Fellowship Program Phase-III is a national-level initiative by the Higher Education Commission (HEC) of Pakistan, offering 1000 fellowships over five years to faculty members and researchers in public and private sectors to conduct post-doctoral research at top 200 QS world-ranked universities.",
   "sources": [
     {
       "url": "https://www.hec.gov.pk/english/scholarshipsgrants/postdoc/Pages/default.aspx",
@@ -18,12 +18,6 @@
     }
   ],
   "support": [
-    {
-      "field": "eligibility.other",
-      "value": "Faculty members of public sector universities and institutes, private universities are given 15 percent slots and 15 percent of these slots are kept for public sector R&D organizations (recognized by Pakistan Council of Science and Technology).",
-      "sourceUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/postdoc/Pages/default.aspx",
-      "quote": "Seventy percent slots are reserved for faculty members of public sector universities and institutes, private universities are given 15 percent slots and 15 percent of these slots are kept for public sector R&D organizations (recognized by Pakistan Council of Science and Technology)."
-    },
     {
       "field": "guide.documents",
       "value": "Research Proposal as per format",
@@ -42,11 +36,11 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicant must already hold a PhD to apply for a Post Doctoral Fellowship, so the applicant stage should be 'phd' (as they are already PhD holders), but the draft lists 'phd' as the funded level. The applicant stage should reflect the current status of the applicant, which is a PhD holder."
+        "problem": "The applicant must already hold a PhD to apply for a Post Doctoral Fellowship, therefore the applicant stage should be 'phd' (as they are already PhD holders) but the draft implies they are currently pursuing a PhD."
       },
       {
         "field": "cycles[0].apply.url",
-        "problem": "The draft has null for the apply URL, but the source explicitly provides the application portal: https://pdfp.hec.gov.pk"
+        "problem": "The URL for the application portal is mentioned in the text as pdfp.hec.gov.pk but is missing from the structured data."
       }
     ],
     "fixes": {
@@ -71,7 +65,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 8082,
-    "outputTokens": 2393
+    "inputTokens": 8036,
+    "outputTokens": 2514
   }
 }
