@@ -358,7 +358,7 @@
         "2026-12-03": 672,
         "2026-12-04": 225,
         "2026-12-05": 70,
-        "2026-12-06": 49
+        "2026-12-06": 50
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -366,7 +366,7 @@
         "2026-12-03": 1699392,
         "2026-12-04": 657220,
         "2026-12-05": 208505,
-        "2026-12-06": 148289
+        "2026-12-06": 151314
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -441,7 +441,7 @@
             "2026-12-03": 232,
             "2026-12-04": 76,
             "2026-12-05": 25,
-            "2026-12-06": 16
+            "2026-12-06": 17
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -449,7 +449,7 @@
             "2026-12-03": 613109,
             "2026-12-04": 218603,
             "2026-12-05": 75938,
-            "2026-12-06": 45456
+            "2026-12-06": 48481
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -19140,19 +19140,28 @@
     "gates-cambridge-scholarship": {
       "seedId": "program:gates-cambridge-scholarship",
       "programId": "gates-cambridge-scholarship",
-      "status": "researching",
-      "verification": null,
-      "passedFields": [],
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fundedLevels",
+        "funding.type",
+        "details",
+        "cycles[0].label"
+      ],
       "attempts": 1,
-      "notes": null,
-      "sources": [],
-      "sourceHashes": {},
-      "lastResearchedAt": null,
-      "turns": 0,
-      "fetches": 0,
+      "notes": "The Gates Cambridge Scholarship, offered by the Gates Cambridge Trust in the UK, provides around 70 fully funded postgraduate scholarships each year to international applicants for any subject at Cambridge, with selection based on intellectual ability, course choice, commitment to improving lives, and leadership potential.",
+      "sources": [
+        "https://www.gatescambridge.org/programme/the-scholarship/"
+      ],
+      "sourceHashes": {
+        "https://www.gatescambridge.org/programme/the-scholarship/": "17743eb57c2db4f27d7d59f633aec92986ea30b217fc7a9b5b9d4073878357f8"
+      },
+      "lastResearchedAt": "2026-12-06T02:54:53.077Z",
+      "turns": 3,
+      "fetches": 1,
       "searches": 0,
-      "inputTokens": 0,
-      "outputTokens": 0,
+      "inputTokens": 6053,
+      "outputTokens": 3228,
       "lastError": null,
       "updatedAt": "2026-12-06T02:54:53.077Z"
     }
