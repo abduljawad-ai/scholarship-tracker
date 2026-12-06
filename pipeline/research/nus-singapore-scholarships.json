@@ -1,8 +1,8 @@
 {
   "programId": "nus-singapore-scholarships",
   "seedId": "nus-singapore-scholarships",
-  "researchedAt": "2026-12-05T03:15:07.854Z",
-  "notes": "The Science & Technology Undergraduate Scholarship is offered by the National University of Singapore (NUS) to international students and Singapore Permanent Residents for undergraduate studies. The program is listed under the university's scholarship offerings for freshmen.",
+  "researchedAt": "2026-12-06T02:54:53.077Z",
+  "notes": "The Science & Technology Undergraduate Scholarship is listed on NUS's scholarships page for both Singapore citizens and international students, but the excerpt provides no specific details on eligibility, funding amount, application dates, or required documents.",
   "sources": [
     {
       "url": "https://nus.edu.sg/oam/scholarships",
@@ -11,60 +11,30 @@
       "class": "edu"
     }
   ],
-  "support": [
-    {
-      "field": "eligibility.other",
-      "value": "Freshmen (Singapore Permanent Residents)",
-      "sourceUrl": "https://nus.edu.sg/oam/scholarships",
-      "quote": "Scholarships for Freshmen (Singapore Permanent Residents)"
-    },
-    {
-      "field": "eligibility.other",
-      "value": "Freshmen (International Students)",
-      "sourceUrl": "https://nus.edu.sg/oam/scholarships",
-      "quote": "Scholarships for Freshmen (International Students)"
-    },
-    {
-      "field": "applicantStages",
-      "value": "intermediate",
-      "sourceUrl": "https://nus.edu.sg/oam/scholarships",
-      "quote": "Scholarships for Freshmen (Singapore Permanent Residents)"
-    }
-  ],
+  "support": [],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "eligibility.nationalities",
-        "problem": "The source does not confirm that Pakistani students are eligible for this scholarship."
-      },
-      {
-        "field": "applicantStages",
-        "problem": "The applicant stage is not supported by the source; the source only lists the scholarship for freshmen."
+        "field": "sources[0].lastVerified",
+        "problem": "The date 2026-12-06 is in the future and cannot be a verification date."
       }
     ],
-    "fixes": {
-      "eligibility.nationalities": [],
-      "applicantStages": []
-    },
+    "fixes": {},
     "passedFields": [
       "fundedLevels",
-      "fields",
-      "eligibility.other",
-      "details",
-      "cycles[0].label",
-      "applicantStages"
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
-    "warning": "same-provider-key",
-    "independent": false
+    "keyLabel": "gemini:8",
+    "warning": null,
+    "independent": true
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6124,
-    "outputTokens": 1654
+    "inputTokens": 5870,
+    "outputTokens": 1733
   }
 }
