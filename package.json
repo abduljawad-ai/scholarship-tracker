@@ -4,6 +4,9 @@
   "private": true,
   "license": "MIT",
   "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
@@ -16,8 +19,7 @@
     "pipeline": "tsx scripts/pipeline/main.ts",
     "pipeline:full": "bash scripts/run-pipeline-full.sh",
     "keys": "tsx --env-file=.env scripts/pipeline/keys.ts",
-    "eval": "tsx scripts/pipeline/eval.ts",
-    "migrate:data": "tsx scripts/pipeline/migrate-data-v2.ts"
+    "eval": "tsx scripts/pipeline/eval.ts"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",

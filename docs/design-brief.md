@@ -3,7 +3,7 @@
 Last updated: 2026-11-29
 Owner: design-lead
 Status: approved for the public site
-Design direction: Civic Scholar (see `new ui/stitch_scholarship_tracker_ui_redesign/civic_scholar/DESIGN.md`)
+Design direction: Civic Scholar (the local design source in `new ui/` is not committed)
 
 ## 1. Job
 

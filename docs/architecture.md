@@ -13,11 +13,13 @@ is no server, database, or account system at runtime.
 - **The tracker is local.** Saved applications and notes live in `localStorage`.
   Export/import is the only way data leaves the device, and the user starts it.
 - **Hosting is GitHub Pages** on the custom domain `https://scholarships.is-a.dev`.
-  The build output in `dist/` is uploaded by `.github/workflows/pages.yml`. The
-  old `workers.dev` and `pages.dev` hostnames are kept alive by a small Cloudflare
+  The build output in `dist/` is uploaded by `.github/workflows/pages.yml`. Until
+  the is-a.dev record is live, the old Pages projects answer with a temporary 302
+  to the Worker, which serves the current build. After the switch, the old
+  `workers.dev` and `pages.dev` hostnames are kept alive by a small Cloudflare
   Worker (`worker-site/`, `wrangler.site.toml`) that 301s every request to the
-  canonical origin. `pages.dev` was dropped because some Pakistani networks
-  blackhole its edge ranges.
+  canonical origin. `pages.dev` was dropped as a primary host because some
+  Pakistani networks blackhole its edge ranges.
 - **Freshness is visible.** `src/data/run-status.json` carries `mode` and
   `lastSuccessfulRun`. The banner is rendered at build time and re-evaluated in
   the browser, and it can be dismissed for the session.

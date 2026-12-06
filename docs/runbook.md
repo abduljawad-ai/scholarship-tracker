@@ -112,7 +112,10 @@ live yet breaks the link that still works. In order:
    then run **Actions → Publish site → Run workflow** and confirm
    `https://scholarships.is-a.dev/` returns 200.
 3. Deploy the redirect Worker: `npx wrangler deploy --config wrangler.site.toml`.
-4. Direct-upload the redirect build to both Pages projects:
+4. Remove the temporary project redirect in the Cloudflare dashboard (Pages →
+   project → Redirects) for both projects. It answers with a 302 to the Worker
+   today and wins over `_redirects`; while it stays, the 301 file is never served.
+5. Direct-upload the redirect build to both Pages projects:
 
    ```bash
    CF_PAGES=1 npm run build
@@ -120,7 +123,7 @@ live yet breaks the link that still works. In order:
    npx wrangler pages deploy dist --project-name scholarship-tracker
    ```
 
-5. Verify every old address ends at the canonical origin with a single 301:
+6. Verify every old address ends at the canonical origin with a single 301:
 
    ```bash
    curl -sI https://scholarships-pk.pages.dev/ | head -2
@@ -128,16 +131,20 @@ live yet breaks the link that still works. In order:
    curl -sI https://scholarships-pk.jawadabdul786110.workers.dev/ | head -2
    ```
 
+   A `302` here means step 4 was missed.
+
 Do not re-enable the Pages Git builds: they would publish a second copy of the
-site instead of the redirect file.
+site instead of the redirect file. Confirm both projects have automatic builds
+off before the upload, even though the Git connection stays.
 
 ### After the switch
 
 Once the 301s are verified, the redirect no longer needs to live in this repo.
 Remove `worker-site/`, `wrangler.site.toml`, `.github/workflows/deploy.yml`, the
-`CF_PAGES` hook in `astro.config.mjs`, `public/_headers`, and the legacy-host
-sections of this runbook. Keep the Cloudflare Pages project names reserved —
-never delete `scholarships-pk` — and keep `public/CNAME` and
+`CF_PAGES` hook in `astro.config.mjs`, `public/_headers`, the local
+`is-a-dev/scholarships.json` mirror, and the legacy-host sections of this
+runbook. Keep the Cloudflare Pages project names reserved — never delete
+`scholarships-pk` — and keep `public/CNAME` and
 `tests/unit/canonical.test.ts`.
 
 ## Daily timeline (Asia/Karachi)
