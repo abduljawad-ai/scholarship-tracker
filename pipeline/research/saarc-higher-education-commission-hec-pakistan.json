@@ -1,8 +1,8 @@
 {
   "programId": "saarc-higher-education-commission-hec-pakistan",
   "seedId": "hec-saarc-chair-fellowship-scholarship",
-  "researchedAt": "2026-12-05T03:15:07.854Z",
-  "notes": "The Bangladesh University of Professionals (BUP) offers scholarships for students from SAARC countries, including Pakistan, for the 2026-27 academic session. The program provides an 80% tuition fee waiver for up to four Pakistani students, with specific eligibility and admission requirements determined by the university.",
+  "researchedAt": "2026-12-06T02:54:53.077Z",
+  "notes": "The Bangladesh University of Professionals (BUP) offers scholarships for students from SAARC countries, including Pakistan, for the 2026-27 academic session. The program provides an 80% tuition fee waiver for selected students, with specific eligibility and admission requirements determined by the university.",
   "sources": [
     {
       "url": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/SAARC-Scholarship.aspx",
@@ -27,9 +27,17 @@
       "quote": "For Pakistan, BUP has announced four (04) seats with an 80% tuition fee waiver."
     },
     {
+      "field": "funding.otherBenefits",
+      "value": [
+        "80% tuition fee waiver"
+      ],
+      "sourceUrl": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/SAARC-Scholarship.aspx",
+      "quote": "Under the special scholarship arrangement, an 80% tuition fee waiver is available"
+    },
+    {
       "field": "guide.steps",
       "value": [
-        "Interested Pakistani students may apply directly to BUP"
+        "Interested Pakistani students may apply directly to BUP subject to the University's eligibility and admission requirements."
       ],
       "sourceUrl": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/SAARC-Scholarship.aspx",
       "quote": "Interested Pakistani students may apply directly to BUP subject to the University's eligibility and admission requirements."
@@ -48,17 +56,14 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' as an applicant stage for a scholarship that funds bachelor degrees, which is incorrect unless the student is already enrolled. The page does not specify the applicant's current stage, so this should be null or restricted to the appropriate entry level."
+        "problem": "The applicantStages field incorrectly includes bachelor and master, which are the levels being funded, rather than the prerequisite levels for applicants."
       },
       {
-        "field": "cycles[0].apply.fee",
-        "problem": "The draft lists the fee as 'US$180 per semester', but the page states this is the reduced tuition fee after the waiver, not an application fee."
+        "field": "details",
+        "problem": "The details block contains a contradiction regarding the number of seats: it states 'four (04) seats' initially, then mentions 'applicable to a maximum of two students' later in the same paragraph."
       }
     ],
-    "fixes": {
-      "applicantStages": null,
-      "cycles[0].apply.fee": null
-    },
+    "fixes": {},
     "passedFields": [
       "fundedLevels",
       "fields",
@@ -69,7 +74,6 @@
       "funding.otherBenefits",
       "guide.steps",
       "guide.tips",
-      "details",
       "cycles[0].label"
     ],
     "provider": "gemini",
@@ -81,7 +85,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 8584,
-    "outputTokens": 2857
+    "inputTokens": 8798,
+    "outputTokens": 3014
   }
 }
