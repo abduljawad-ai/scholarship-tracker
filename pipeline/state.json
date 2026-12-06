@@ -377,7 +377,7 @@
         "2026-12-04": 225,
         "2026-12-05": 70,
         "2026-12-06": 53,
-        "2026-12-07": 37
+        "2026-12-07": 38
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -386,7 +386,7 @@
         "2026-12-04": 657220,
         "2026-12-05": 208505,
         "2026-12-06": 158978,
-        "2026-12-07": 116877
+        "2026-12-07": 120189
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -489,7 +489,7 @@
             "2026-12-04": 75,
             "2026-12-05": 17,
             "2026-12-06": 18,
-            "2026-12-07": 10
+            "2026-12-07": 11
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -498,7 +498,7 @@
             "2026-12-04": 220458,
             "2026-12-05": 53112,
             "2026-12-06": 54755,
-            "2026-12-07": 33592
+            "2026-12-07": 36904
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -17558,34 +17558,35 @@
     "ministry-of-foreign-affairs-mae-romania": {
       "seedId": "romanian-government-scholarships",
       "programId": "ministry-of-foreign-affairs-mae-romania",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "eligibility.minMarks",
         "eligibility.other",
         "guide.steps",
         "details",
+        "cycles[0].apply.url",
         "cycles[0].label"
       ],
       "attempts": 18,
-      "notes": "The Ministry of Foreign Affairs (MAE) Scholarships are provided by the Romanian government for non-EU citizens. The program requires candidates to have good academic results, specifically a minimum average of 7 or a 'Good' score in their previous studies. The application process involves creating an account on the official portal, submitting the application, and awaiting results.",
+      "notes": "The Ministry of Foreign Affairs (MAE) Scholarships are provided by the Romanian government for non-EU citizens, requiring candidates to have good academic results with a minimum average of 7 or a 'Good' score.",
       "sources": [
         "https://scholarships.studyinromania.gov.ro/"
       ],
       "sourceHashes": {
-        "https://scholarships.studyinromania.gov.ro/": "3f31f4e7ecb72d983c849e7f2152b9bb85afd6d6e09883b1c6d144c532054ac8",
+        "https://scholarships.studyinromania.gov.ro/": "311885a0bd16f2e302e76fe709c6d8760df01baac2e49e72bbaa4071eef34a61",
         "https://studyinromania.gov.ro/mfa_2026-2027": "6cffaa97678a7266ff7d3f9a000a71f0eb9bda3b3cada011beb73283477dc97d",
         "https://scholarships.studyinromania.gov.ro/?page=about-the-programme": "bc34cafd4f444dfa8724656af2e06786f35a2f19849a67425fb9ef9670115f89",
         "https://scholarships.studyinromania.gov.ro/scholarship-auth": "a7c66b913f2a868630c096ef737e8bfe82eb0f410aaf98929f9ca92f86b9563b",
         "https://scholarships.studyinromania.gov.ro/scholarship-faq": "94aebfde4d42be57f41644c2bd61cf69c134ed66c5662b90993efc87a3bb9145",
         "https://scholarships.studyinromania.gov.ro/scholarship-about": "32277fcc1798dac5fab08ffb26142eec0a4a283886253b9d58a8c43c2608f370"
       },
-      "lastResearchedAt": "2026-12-06T02:54:53.077Z",
-      "turns": 97,
-      "fetches": 32,
+      "lastResearchedAt": "2026-12-06T22:17:51.725Z",
+      "turns": 101,
+      "fetches": 33,
       "searches": 9,
-      "inputTokens": 200918,
-      "outputTokens": 47662,
+      "inputTokens": 209513,
+      "outputTokens": 51238,
       "lastError": null,
       "updatedAt": "2026-12-06T22:17:51.725Z"
     },
@@ -18035,7 +18036,7 @@
     "international-cooperation-and-development-fund-taiwanicdf": {
       "seedId": "taiwan-icdf-higher-education-scholarship",
       "programId": "international-cooperation-and-development-fund-taiwanicdf",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fields",
@@ -18043,7 +18044,7 @@
         "details",
         "cycles[0].label"
       ],
-      "attempts": 17,
+      "attempts": 18,
       "notes": "The TaiwanICDF International Higher Education Scholarship Program is an initiative by the International Cooperation and Development Fund in Taiwan, offering support across various academic fields including Agriculture, Public Health, Education, ICT, Environment, and SME development.",
       "sources": [
         "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2"
@@ -18067,7 +18068,7 @@
       "inputTokens": 146400,
       "outputTokens": 31334,
       "lastError": null,
-      "updatedAt": "2026-12-06T02:54:53.077Z"
+      "updatedAt": "2026-12-06T22:17:51.725Z"
     },
     "ytb-islamic-development-bank-isdb-joint-scholarship-program-": {
       "seedId": "program:ytb-islamic-development-bank-isdb-joint-scholarship-program-",
