@@ -1,8 +1,8 @@
 {
   "programId": "university-of-british-columbia-ubc",
   "seedId": "ubc-international-scholars-program",
-  "researchedAt": "2026-12-06T02:54:53.077Z",
-  "notes": "The provided page excerpt only contains navigation links for UBC’s website and does not include specific information about the International Scholars Program such as eligibility, funding amount, application dates, or required documents.",
+  "researchedAt": "2026-12-06T22:17:51.725Z",
+  "notes": "The International Scholars Program is listed on UBC's website under the section for scholarships and awards for international students, but the excerpt provides no specific details about eligibility, funding amounts, application dates, or required documents.",
   "sources": [
     {
       "url": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/",
@@ -11,48 +11,26 @@
       "class": "official-provider"
     }
   ],
-  "support": [
-    {
-      "field": "fundedLevels",
-      "value": [
-        "bachelor"
-      ],
-      "sourceUrl": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/",
-      "quote": "Undergraduate Programs and Admissions"
-    },
-    {
-      "field": "applicantStages",
-      "value": [
-        "intermediate"
-      ],
-      "sourceUrl": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/",
-      "quote": "International high schools"
-    }
-  ],
+  "support": [],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "fundedLevels",
-        "problem": "The funded level is missing; the source indicates this is an undergraduate program."
+        "field": "cycles[0].status",
+        "problem": "The status is set to upcoming, but the provided source does not confirm this status or provide any cycle information."
       },
       {
-        "field": "applicantStages",
-        "problem": "The applicant stage is missing; the source indicates this is for students applying to UBC."
+        "field": "sources[0].lastVerified",
+        "problem": "The date 2026-12-07 is in the future and cannot be a valid last verified date."
       }
     ],
-    "fixes": {
-      "fundedLevels": [
-        "bachelor"
-      ]
-    },
+    "fixes": {},
     "passedFields": [
-      "cycles[0].label",
-      "fundedLevels",
-      "applicantStages"
+      "details",
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:1",
     "warning": null,
     "independent": true
   },
@@ -60,7 +38,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6329,
-    "outputTokens": 1931
+    "inputTokens": 6397,
+    "outputTokens": 1724
   }
 }
