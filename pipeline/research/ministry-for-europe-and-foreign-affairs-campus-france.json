@@ -1,8 +1,8 @@
 {
   "programId": "ministry-for-europe-and-foreign-affairs-campus-france",
   "seedId": "france-excellence-eiffel-scholarship",
-  "researchedAt": "2026-12-06T02:54:53.077Z",
-  "notes": "The France Excellence Eiffel Scholarship Program is a prestigious initiative managed by Campus France on behalf of the French Ministry for Europe and Foreign Affairs, targeting international students at the master's and PhD levels. Applications must be submitted by French higher education institutions rather than directly by students, and the program maintains strict age limits and specific submission deadlines.",
+  "researchedAt": "2026-12-06T22:17:51.725Z",
+  "notes": "The France Excellence Eiffel Scholarship Program is a prestigious initiative managed by Campus France on behalf of the Ministry for Europe and Foreign Affairs, targeting international students at the master's and PhD levels. The program requires applications to be submitted exclusively by French higher education institutions, with specific age limits of 29 for master's and 35 for PhD candidates.",
   "sources": [
     {
       "url": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
@@ -19,8 +19,8 @@
   ],
   "support": [
     {
-      "field": "eligibility.ageMax",
-      "value": 35,
+      "field": "eligibility.other",
+      "value": "Applicants up to 29 years old at master’s level.",
       "sourceUrl": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
       "quote": "rages applicants from foreign countries up to 29 years old at master’s level, and applicants up to 35 years old at PhD level."
     },
@@ -54,23 +54,17 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the program is for students applying to enroll in master's or PhD programs. The correct applicant stages should be 'bachelor' (for master's applicants) and 'master' (for PhD applicants). However, the draft incorrectly includes 'master' as an applicant stage for master's level funding."
-      },
-      {
-        "field": "eligibility.nationalities",
-        "problem": "The draft claims 'all' nationalities are eligible, but the program is specifically for 'foreign' students, and the provided excerpt lists specific countries, implying it is not open to all nationalities (e.g., French citizens are excluded)."
+        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the scholarship is for students to enroll in master's and PhD programs. Applicants for a master's degree should be at the bachelor stage, and applicants for a PhD should be at the master's stage. The current list is redundant and potentially misleading."
       }
     ],
     "fixes": {
       "applicantStages": [
         "bachelor",
         "master"
-      ],
-      "eligibility.nationalities": null
+      ]
     },
     "passedFields": [
       "fundedLevels",
-      "eligibility.ageMax",
       "eligibility.other",
       "details",
       "cycles[0].dates.opens",
@@ -88,7 +82,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 8737,
-    "outputTokens": 2728
+    "inputTokens": 8851,
+    "outputTokens": 2844
   }
 }
