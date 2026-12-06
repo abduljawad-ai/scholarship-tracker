@@ -1,7 +1,6 @@
 import { rmSync, writeFileSync } from 'node:fs'
 import { defineConfig } from 'astro/config'
 import sitemap from '@astrojs/sitemap'
-import tailwindcss from '@tailwindcss/vite'
 
 // Stable production URL. The site is published to GitHub Pages at this address:
 // a free, neutral subdomain with no personal name in it. Canonical links, the
@@ -49,7 +48,4 @@ export default defineConfig({
       filter: (page) => !page.includes('/404') && !page.includes('/leads'),
     }),
   ],
-  vite: {
-    plugins: [tailwindcss()],
-  },
 })

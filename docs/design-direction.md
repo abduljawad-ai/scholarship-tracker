@@ -63,7 +63,7 @@ Type scale (rem tokens; px shown at a 16px root). Line heights are unitless toke
 
 ## Spacing and radii
 
-Spacing tokens: `--space-1` 4px, `--space-2` 8px, `--space-3` 12px, `--space-4` 16px, `--space-5` 24px, `--space-6` 32px, `--space-7` 40px, `--space-8` 48px, `--space-9` 64px, `--space-10` 80px, `--space-11` 96px, `--space-12` 128px. All in rem (base 0.25rem); Tailwind v4's `--spacing` is wired to `--space-1`, so utilities inherit the same scale.
+Spacing tokens: `--space-1` 4px, `--space-2` 8px, `--space-3` 12px, `--space-4` 16px, `--space-5` 24px, `--space-6` 32px, `--space-7` 40px, `--space-8` 48px, `--space-9` 64px, `--space-10` 80px, `--space-11` 96px, `--space-12` 128px. All in rem, base 0.25rem.
 
 Radius tokens: `--radius-small` 8px (controls), `--radius-medium` 12px (cards, inputs), `--radius-large` 16px (panels), `--radius-pill` 999px (status pills, chips).
 

@@ -68,7 +68,11 @@ Calm, plain-spoken, and specific. Short sentences. No hype. No "unlock your futu
 - Verification is visible, not loud: the page-level source list, a "last checked" date, and a deadline countdown pill. No fact wears a verified, provisional or unverified badge.
 - Generous space around text. Cards group by proximity and a hairline border; borders are not the primary grouping device.
 - Light and dark modes use the same semantic tokens. Dark mode is a first-class palette, not an inversion.
-- No gradients, no glassmorphism, no photography, no Material Symbols, no emoji as icons.
+- No gradients, no glassmorphism, no Material Symbols, no emoji as icons.
+- Hero exception (approved 2026-12-06): the home backdrop photograph stays as
+  the one approved image. Provider logos may be added as manually reviewed
+  marks, each beside a link to the provider's official page. No other
+  photography.
 
 ## 8. Palette
 
