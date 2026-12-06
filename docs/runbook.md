@@ -131,6 +131,15 @@ live yet breaks the link that still works. In order:
 Do not re-enable the Pages Git builds: they would publish a second copy of the
 site instead of the redirect file.
 
+### After the switch
+
+Once the 301s are verified, the redirect no longer needs to live in this repo.
+Remove `worker-site/`, `wrangler.site.toml`, `.github/workflows/deploy.yml`, the
+`CF_PAGES` hook in `astro.config.mjs`, `public/_headers`, and the legacy-host
+sections of this runbook. Keep the Cloudflare Pages project names reserved —
+never delete `scholarships-pk` — and keep `public/CNAME` and
+`tests/unit/canonical.test.ts`.
+
 ## Daily timeline (Asia/Karachi)
 
 The Worker in `worker/` owns two cron triggers. GitHub's schedule stays as a
