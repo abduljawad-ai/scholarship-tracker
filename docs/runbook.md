@@ -145,7 +145,8 @@ Remove `worker-site/`, `wrangler.site.toml`, `.github/workflows/deploy.yml`, the
 `is-a-dev/scholarships.json` mirror, and the legacy-host sections of this
 runbook. Keep the Cloudflare Pages project names reserved — never delete
 `scholarships-pk` — and keep `public/CNAME` and
-`tests/unit/canonical.test.ts`.
+`tests/unit/canonical.test.ts`. Point the README preview badge and screenshot
+link at the canonical origin, and drop the "registration in review" note.
 
 ## Daily timeline (Asia/Karachi)
 
