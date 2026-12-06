@@ -1,8 +1,8 @@
 {
   "programId": "schwarzman-college-tsinghua-university",
   "seedId": "schwarzman-scholars-program",
-  "researchedAt": "2026-12-05T03:15:07.854Z",
-  "notes": "The Schwarzman Scholars program is a prestigious, fully funded one-year master's degree in global affairs at Tsinghua University in Beijing, China, designed to foster leadership development and an understanding of China's role in global trends.",
+  "researchedAt": "2026-12-06T02:54:53.077Z",
+  "notes": "The Schwarzman Scholars Program is a prestigious, fully funded one-year master's degree in global affairs at Tsinghua University in Beijing, China, designed to cultivate future global leaders through an immersive curriculum and leadership development.",
   "sources": [
     {
       "url": "https://www.schwarzmanscholars.org/",
@@ -14,33 +14,32 @@
   "support": [
     {
       "field": "fundedLevels",
-      "value": [
-        "master"
-      ],
+      "value": "master",
       "sourceUrl": "https://www.schwarzmanscholars.org/",
-      "quote": "Schwarzman Scholars is a prestigious one-year, fully funded master’s program in global affairs at Tsinghua University, one of the world's top universities."
+      "quote": "Schwarzman Scholars is a prestigious one-year, fully funded master’s program in global affairs at Tsinghua University"
     },
     {
       "field": "funding.type",
       "value": "fully-funded",
       "sourceUrl": "https://www.schwarzmanscholars.org/",
-      "quote": "Schwarzman Scholars is a prestigious one-year, fully funded master’s program in global affairs at Tsinghua University, one of the world's top universities."
+      "quote": "Schwarzman Scholars is a prestigious one-year, fully funded master’s program in global affairs at Tsinghua University"
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "sources[0].lastVerified",
-        "problem": "The date 2026-12-05 is in the future and cannot be a valid verification date."
+        "field": "eligibility.nationalities",
+        "problem": "The provided excerpt does not confirm that Pakistani students are eligible."
       }
     ],
-    "fixes": {},
+    "fixes": {
+      "eligibility.nationalities": []
+    },
     "passedFields": [
       "fundedLevels",
       "applicantStages",
       "fields",
-      "eligibility.nationalities",
       "funding.type",
       "details",
       "cycles[0].label"
@@ -54,7 +53,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6033,
-    "outputTokens": 1615
+    "inputTokens": 5985,
+    "outputTokens": 1388
   }
 }
