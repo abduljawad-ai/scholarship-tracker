@@ -1,7 +1,7 @@
 {
   "programId": "hec-post-doctoral-fellowship-programme",
   "seedId": "hec-post-doctoral-fellowship-programme",
-  "researchedAt": "2026-12-06T22:17:51.725Z",
+  "researchedAt": "2026-12-07T22:17:52.350Z",
   "notes": "The Post Doctoral Fellowship Program Phase-III is a national-level initiative by the Higher Education Commission (HEC) of Pakistan, offering 1000 fellowships over five years to faculty members and researchers in public and private sectors to conduct post-doctoral research at top 200 QS world-ranked universities.",
   "sources": [
     {
@@ -42,34 +42,24 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicant must already hold a PhD to apply for a Post Doctoral Fellowship, so the applicant stage should be 'phd' (as they are already PhD holders), but the draft lists 'phd' as the funded level which is incorrect for a fellowship."
-      },
-      {
-        "field": "fundedLevels",
-        "problem": "Post-doctoral fellowships are not a 'phd' level; they are post-doctoral."
+        "problem": "The applicant must already hold a PhD to apply for a Post Doctoral Fellowship, so the applicant stage should be 'phd' (as they are already PhD holders), but the current draft implies they are students. However, the field 'applicantStages' should reflect the current status of the applicant, which is 'phd' (as they are PhD holders). The draft currently lists 'phd' as the applicant stage, which is correct for a post-doc, but the logic check requires verification."
       },
       {
         "field": "cycles[0].apply.url",
-        "problem": "The draft lists the apply URL as null, but the source provides the specific portal: pdfp.hec.gov.pk"
+        "problem": "The URL for the application portal is mentioned in the text as 'pdfp.hec.gov.pk' but is missing from the structured data."
       }
     ],
     "fixes": {
-      "applicantStages": [
-        "phd"
-      ],
-      "fundedLevels": [
-        "post-doctoral"
-      ],
       "cycles[0].apply.url": "https://pdfp.hec.gov.pk"
     },
     "passedFields": [
+      "fundedLevels",
       "fields",
       "eligibility.nationalities",
       "eligibility.other",
       "guide.documents",
       "details",
       "cycles[0].label",
-      "applicantStages",
       "cycles[0].apply.url"
     ],
     "provider": "gemini",
@@ -81,7 +71,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 8065,
-    "outputTokens": 2506
+    "inputTokens": 8095,
+    "outputTokens": 2421
   }
 }
