@@ -1,8 +1,8 @@
 {
   "programId": "gates-cambridge-scholarship",
   "seedId": "program:gates-cambridge-scholarship",
-  "researchedAt": "2026-12-06T22:17:51.725Z",
-  "notes": "The Gates Cambridge Scholarship, offered by the Gates Cambridge Trust in the UK, provides around 70 fully funded postgraduate scholarships each year to international applicants for any subject at Cambridge, with selection based on intellectual ability, course choice, commitment to improving lives, and leadership potential.",
+  "researchedAt": "2026-12-07T22:17:52.350Z",
+  "notes": "The Gates Cambridge Scholarship, offered by the Gates Cambridge Trust in the United Kingdom, provides around 70 fully-funded postgraduate scholarships each year to outstanding international applicants for any subject at Cambridge. Approximately two‑thirds of the awards go to PhD students, with the remainder for other postgraduate degrees. Selection is based on intellectual ability, course choice, commitment to improving lives, and leadership potential.",
   "sources": [
     {
       "url": "https://www.gatescambridge.org/programme/the-scholarship/",
@@ -11,35 +11,19 @@
       "class": "official-provider"
     }
   ],
-  "support": [
-    {
-      "field": "details[0].text",
-      "value": "Each year Gates Cambridge offers around 70 full-cost scholarships to outstanding applicants from countries outside the UK to pursue a postgraduate degree in any subject available at the University of Cambridge.",
-      "sourceUrl": "https://www.gatescambridge.org/programme/the-scholarship/",
-      "quote": "Each year Gates Cambridge offers around 70 full-cost scholarships to outstanding applicants from countries outside the UK to pursue a postgraduate degree in any subject available at the University of Cambridge."
-    },
-    {
-      "field": "details[1].items",
-      "value": "outstanding intellectual ability; reasons for choice of course; a commitment to improving the lives of others; leadership potential",
-      "sourceUrl": "https://www.gatescambridge.org/programme/the-scholarship/",
-      "quote": "The selection criteria are:\noutstanding intellectual ability\nreasons for choice of course\na commitment to improving the lives of others\nleadership potential"
-    }
-  ],
+  "support": [],
   "verifier": {
     "ok": false,
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicantStages field incorrectly includes 'master' as a current stage for a scholarship that funds PhDs, and 'bachelor' is not the only stage for a master's degree (which requires a bachelor's degree). The current values are inconsistent with the requirement that applicants must be pursuing a postgraduate degree."
-      },
-      {
-        "field": "sources[0].lastVerified",
-        "problem": "The lastVerified date is in the future (2026-12-07)."
+        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the scholarship is for postgraduate study (master/PhD). Applicants must hold a bachelor's degree to apply for a master's, and a master's (or equivalent) to apply for a PhD. The current stages are incorrect."
       }
     ],
     "fixes": {},
     "passedFields": [
       "fundedLevels",
+      "eligibility.nationalities",
       "funding.type",
       "details",
       "cycles[0].label"
@@ -53,7 +37,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6078,
-    "outputTokens": 3338
+    "inputTokens": 5886,
+    "outputTokens": 2767
   }
 }

@@ -126,7 +126,7 @@
         "2026-12-05": 27,
         "2026-12-06": 21,
         "2026-12-07": 23,
-        "2026-12-08": 21
+        "2026-12-08": 22
       },
       "tokensByDay": {
         "2026-12-01": 113911,
@@ -136,7 +136,7 @@
         "2026-12-05": 37002,
         "2026-12-06": 25391,
         "2026-12-07": 36027,
-        "2026-12-08": 23208
+        "2026-12-08": 26891
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -311,7 +311,7 @@
             "2026-12-05": 3,
             "2026-12-06": 2,
             "2026-12-07": 3,
-            "2026-12-08": 2
+            "2026-12-08": 3
           },
           "tokensByDay": {
             "2026-12-01": 9154,
@@ -321,7 +321,7 @@
             "2026-12-05": 4805,
             "2026-12-06": 1101,
             "2026-12-07": 4349,
-            "2026-12-08": 1015
+            "2026-12-08": 4698
           },
           "cooldownUntil": "2026-12-01T18:02:01.890Z",
           "lastError": "lease failed",
@@ -396,7 +396,7 @@
         "2026-12-05": 70,
         "2026-12-06": 53,
         "2026-12-07": 51,
-        "2026-12-08": 60
+        "2026-12-08": 62
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -406,7 +406,7 @@
         "2026-12-05": 208505,
         "2026-12-06": 158978,
         "2026-12-07": 153445,
-        "2026-12-08": 164920
+        "2026-12-08": 169890
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -461,7 +461,7 @@
             "2026-12-05": 28,
             "2026-12-06": 17,
             "2026-12-07": 17,
-            "2026-12-08": 17
+            "2026-12-08": 18
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -471,7 +471,7 @@
             "2026-12-05": 79455,
             "2026-12-06": 52890,
             "2026-12-07": 46540,
-            "2026-12-08": 47560
+            "2026-12-08": 49421
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -514,7 +514,7 @@
             "2026-12-05": 17,
             "2026-12-06": 18,
             "2026-12-07": 17,
-            "2026-12-08": 23
+            "2026-12-08": 24
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -524,7 +524,7 @@
             "2026-12-05": 53112,
             "2026-12-06": 54755,
             "2026-12-07": 53926,
-            "2026-12-08": 63463
+            "2026-12-08": 66572
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -19192,19 +19192,29 @@
     "gates-cambridge-scholarship": {
       "seedId": "program:gates-cambridge-scholarship",
       "programId": "gates-cambridge-scholarship",
-      "status": "researching",
-      "verification": null,
-      "passedFields": [],
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fundedLevels",
+        "eligibility.nationalities",
+        "funding.type",
+        "details",
+        "cycles[0].label"
+      ],
       "attempts": 1,
-      "notes": null,
-      "sources": [],
-      "sourceHashes": {},
-      "lastResearchedAt": null,
-      "turns": 0,
-      "fetches": 0,
+      "notes": "The Gates Cambridge Scholarship, offered by the Gates Cambridge Trust in the United Kingdom, provides around 70 fully-funded postgraduate scholarships each year to outstanding international applicants for any subject at Cambridge. Approximately two‑thirds of the awards go to PhD students, with the remainder for other postgraduate degrees. Selection is based on intellectual ability, course choice, commitment to improving lives, and leadership potential.",
+      "sources": [
+        "https://www.gatescambridge.org/programme/the-scholarship/"
+      ],
+      "sourceHashes": {
+        "https://www.gatescambridge.org/programme/the-scholarship/": "17743eb57c2db4f27d7d59f633aec92986ea30b217fc7a9b5b9d4073878357f8"
+      },
+      "lastResearchedAt": "2026-12-07T22:17:52.350Z",
+      "turns": 3,
+      "fetches": 1,
       "searches": 0,
-      "inputTokens": 0,
-      "outputTokens": 0,
+      "inputTokens": 5886,
+      "outputTokens": 2767,
       "lastError": null,
       "updatedAt": "2026-12-07T22:17:52.350Z"
     }
