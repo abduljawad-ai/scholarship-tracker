@@ -248,6 +248,18 @@ test('a card carries one source line, not a trust score', async ({ page }) => {
   await expect(card.getByText(/Trust \d+\/100/)).toHaveCount(0)
 })
 
+test('a mapped provider shows its official logo and official link', async ({ page }) => {
+  await page.goto('/')
+  const card = page.locator('#card-hec-need-based')
+  await expect(card).toBeVisible()
+  const logo = card.locator('img[data-provider-logo]')
+  await expect(logo).toBeVisible()
+  await expect(logo).toHaveAttribute('src', /\/logos\/providers\/hec\.svg$/)
+  const link = card.locator('a[data-provider-link]')
+  await expect(link).toHaveAttribute('href', /^https:\/\/www\.hec\.gov\.pk\//)
+  await expect(link).toHaveAttribute('target', '_blank')
+})
+
 test('the nav no longer lists Archive or Unconfirmed', async ({ page }) => {
   await page.goto('/')
   const nav = page.locator('.site-nav')

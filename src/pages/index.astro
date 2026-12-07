@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro'
 import Icon from '../components/v2/Icon.astro'
 import { APP_NAME } from '../lib/constants'
 import { loadPrograms } from '../lib/data'
+import { getProviderLogo } from '../lib/provider-logos'
 import { toCardView } from '../lib/v2'
 import { formatDate } from '../lib/format'
 
@@ -161,6 +162,7 @@ const fundingFacets = [
     <div id="listing-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
       {cards.map((card) => {
         const program = card.program
+        const logo = getProviderLogo(program.provider)
         const deadline = card.deadline
         const datePrefix =
           deadline.state === 'upcoming'
@@ -196,10 +198,33 @@ const fundingFacets = [
           >
             <div class="flex-1 flex flex-col gap-3">
               <div class="flex items-center justify-between gap-2">
-                <div class="flex items-center gap-3 min-w-0">
-                  <span aria-hidden="true" class="w-10 h-10 rounded-md border border-light-outline-variant bg-light-surface-variant text-light-primary font-label text-label-sm inline-flex items-center justify-center shrink-0">{card.initials}</span>
-                  <span title={program.provider} class="font-label text-label-lg text-light-on-surface-variant uppercase tracking-wide truncate">{program.provider}</span>
-                </div>
+                <a
+                  href={program.officialUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-provider-link
+                  title={`${program.provider} — official page`}
+                  class="flex items-center gap-3 min-w-0 min-h-[44px] hover:text-light-primary"
+                >
+                  {logo ? (
+                    <span aria-hidden="true" class="w-10 h-10 rounded-md border border-light-outline-variant bg-light-surface-variant p-1 inline-flex items-center justify-center shrink-0">
+                      <img
+                        src={logo.file}
+                        alt=""
+                        width="40"
+                        height="40"
+                        loading="lazy"
+                        decoding="async"
+                        data-provider-logo
+                        class="max-w-full max-h-full object-contain"
+                      />
+                    </span>
+                  ) : (
+                    <span aria-hidden="true" class="w-10 h-10 rounded-md border border-light-outline-variant bg-light-surface-variant text-light-primary font-label text-label-sm inline-flex items-center justify-center shrink-0">{card.initials}</span>
+                  )}
+                  <span class="font-label text-label-lg text-light-on-surface-variant uppercase tracking-wide truncate">{program.provider}</span>
+                  <span class="sr-only"> (official page)</span>
+                </a>
                 <p class="flex items-center gap-1 shrink-0">
                   {card.verified ? (
                     <a href="/about/" title="Verified against official provider portal" class="inline-flex items-center gap-1 px-2.5 py-0.5 bg-light-surface-variant text-light-primary rounded-full font-label text-label-sm hover:underline">
