@@ -1,19 +1,13 @@
 {
   "programId": "oead-austrian-agency-for-education-and-internationalisation",
   "seedId": "austrian-development-cooperation-scholarships",
-  "researchedAt": "2026-12-02T21:13:36.405Z",
-  "notes": "The OeAD (Austrian Agency for Education and Internationalisation) manages the grants.at database, which serves as the central repository for scholarships and research grants in Austria. While the database is accessible, specific program details for the 'Ernst Mach Grant - worldwide' were not extractable from the provided landing page excerpt, which focuses on the general organizational structure and navigation of the OeAD portal.",
+  "researchedAt": "2026-12-07T22:17:52.350Z",
+  "notes": "The only information available from the provided page excerpt is a list of navigation items on the OeAD grants website, which does not contain specific details about the Ernst Mach Grant such as eligibility, funding amounts, application dates, or procedures. Consequently, the draft contains minimal fields with unknown values left empty or null.",
   "sources": [
     {
       "url": "https://grants.at/en",
       "title": null,
       "parentUrl": null,
-      "class": "official-provider"
-    },
-    {
-      "url": "https://grants.at/en/?m=1&s=1&q=Ernst%20Mach%20Grant%20worldwide",
-      "title": null,
-      "parentUrl": "https://grants.at/en",
       "class": "official-provider"
     }
   ],
@@ -22,25 +16,34 @@
     "ok": false,
     "problems": [
       {
-        "field": "details",
-        "problem": "The provided excerpts do not contain information about the Ernst Mach Grant specifically, only general information about the OeAD."
+        "field": "title",
+        "problem": "The title 'Ernst Mach Grant - worldwide' is not supported by the provided source, which is a general database landing page."
+      },
+      {
+        "field": "cycles",
+        "problem": "The cycle information is invented; the provided source is a general database landing page and does not contain specific scholarship cycle data."
+      },
+      {
+        "field": "sources[0].lastVerified",
+        "problem": "The date 2026-12-08 is in the future and cannot be a verification date."
       }
     ],
     "fixes": {
-      "details": null
+      "title": null
     },
     "passedFields": [
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
-    "warning": "same-provider-key"
+    "keyLabel": "gemini:2",
+    "warning": null,
+    "independent": true
   },
   "usage": {
-    "turns": 14,
+    "turns": 3,
     "fetches": 1,
-    "searches": 3,
-    "inputTokens": 35339,
-    "outputTokens": 10198
+    "searches": 0,
+    "inputTokens": 6464,
+    "outputTokens": 1846
   }
 }

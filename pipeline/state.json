@@ -396,7 +396,7 @@
         "2026-12-05": 70,
         "2026-12-06": 53,
         "2026-12-07": 51,
-        "2026-12-08": 50
+        "2026-12-08": 52
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -406,7 +406,7 @@
         "2026-12-05": 208505,
         "2026-12-06": 158978,
         "2026-12-07": 153445,
-        "2026-12-08": 142233
+        "2026-12-08": 147279
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -461,7 +461,7 @@
             "2026-12-05": 28,
             "2026-12-06": 17,
             "2026-12-07": 17,
-            "2026-12-08": 14
+            "2026-12-08": 15
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -471,7 +471,7 @@
             "2026-12-05": 79455,
             "2026-12-06": 52890,
             "2026-12-07": 46540,
-            "2026-12-08": 42654
+            "2026-12-08": 44765
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -514,7 +514,7 @@
             "2026-12-05": 17,
             "2026-12-06": 18,
             "2026-12-07": 17,
-            "2026-12-08": 18
+            "2026-12-08": 19
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -524,7 +524,7 @@
             "2026-12-05": 53112,
             "2026-12-06": 54755,
             "2026-12-07": 53926,
-            "2026-12-08": 51298
+            "2026-12-08": 54233
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -17143,13 +17143,13 @@
     "nus-singapore-scholarships": {
       "seedId": "nus-singapore-scholarships",
       "programId": "nus-singapore-scholarships",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
         "cycles[0].label"
       ],
-      "attempts": 18,
+      "attempts": 19,
       "notes": "The Science & Technology Undergraduate Scholarship is listed on NUS's scholarships page but the excerpt provides no specific details about eligibility, application dates, or funding specifics.",
       "sources": [
         "https://nus.edu.sg/oam/scholarships"
@@ -17169,7 +17169,7 @@
       "inputTokens": 88848,
       "outputTokens": 23651,
       "lastError": null,
-      "updatedAt": "2026-12-06T22:17:51.725Z"
+      "updatedAt": "2026-12-07T22:17:52.350Z"
     },
     "unsw-international-scholarships": {
       "seedId": "unsw-international-scholarships",
@@ -18436,27 +18436,26 @@
     "oead-austrian-agency-for-education-and-internationalisation": {
       "seedId": "austrian-development-cooperation-scholarships",
       "programId": "oead-austrian-agency-for-education-and-internationalisation",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "cycles[0].label"
       ],
       "attempts": 7,
-      "notes": "The OeAD (Austrian Agency for Education and Internationalisation) manages the grants.at database, which serves as the central repository for scholarships and research grants in Austria. While the database is accessible, specific program details for the 'Ernst Mach Grant - worldwide' were not extractable from the provided landing page excerpt, which focuses on the general organizational structure and navigation of the OeAD portal.",
+      "notes": "The only information available from the provided page excerpt is a list of navigation items on the OeAD grants website, which does not contain specific details about the Ernst Mach Grant such as eligibility, funding amounts, application dates, or procedures. Consequently, the draft contains minimal fields with unknown values left empty or null.",
       "sources": [
-        "https://grants.at/en",
-        "https://grants.at/en/?m=1&s=1&q=Ernst%20Mach%20Grant%20worldwide"
+        "https://grants.at/en"
       ],
       "sourceHashes": {
-        "https://grants.at/en": "4e00c8ac3e7cb9cff8a9751f75d041b7a3dd99a83acfe13f7a24550500b01b68",
+        "https://grants.at/en": "8809b893efb51494af8ba8a70569a18d381523df65fb2f264c23c50b8b7aa98c",
         "https://grants.at/en/?m=1&s=1&q=Ernst%20Mach%20Grant%20worldwide": "4e00c8ac3e7cb9cff8a9751f75d041b7a3dd99a83acfe13f7a24550500b01b68"
       },
-      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
-      "turns": 32,
-      "fetches": 3,
+      "lastResearchedAt": "2026-12-07T22:17:52.350Z",
+      "turns": 35,
+      "fetches": 4,
       "searches": 13,
-      "inputTokens": 62434,
-      "outputTokens": 17129,
+      "inputTokens": 68898,
+      "outputTokens": 18975,
       "lastError": null,
       "updatedAt": "2026-12-07T22:17:52.350Z"
     },
