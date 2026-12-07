@@ -225,7 +225,7 @@ function cycleRows(cycle: Cycle): Array<{ label: string; value: string; iso?: st
               </span>
               {verified ? (
                 <span role="img" class="inline-flex items-center justify-center text-[color:var(--c-open)] shrink-0" title="Verified against official provider portal" aria-label="Verified against official provider portal">
-                  <span class="seal" aria-hidden="true"></span>
+                  <Icon name="verified-seal" size={20} />
                 </span>
               ) : (
                 <span class="inline-flex items-center gap-1 px-2 py-0.5 bg-[color:var(--card)] border border-[color:var(--c-shut)] text-[color:var(--c-shut)] font-mono text-[10px] uppercase tracking-wider">

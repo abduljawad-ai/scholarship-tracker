@@ -296,8 +296,8 @@ Purpose 3/3 · Hierarchy 3/3 · Psychology 3/3 · Responsive 3/3 · States 3/3 �
   Leads stay pointers with no deadline, amount, or Apply button.
 - **Hierarchy.** Three faces with distinct jobs: Lato for headings and body, Newsreader
   for the display line, Red Hat Mono for labels, metadata, and tabular numerals.
-  Registration crop marks, a status dial, and numbered section rules give the page a
-  print-record scan path. One saturated action per viewport, confirmed by the automated
+  Registration crop marks, a verified-seal mark, and numbered section rules give the
+  page a print-record scan path. One saturated action per viewport, confirmed by the automated
   count. Cards are square with a 3 px status spine; no pill or rounded shape survives.
 - **Psychology.** Four top-level nav links. The filter panel groups at most seven
   decisions per facet; the feed is one continuous list. Saved, removed, and backup
@@ -312,7 +312,7 @@ Purpose 3/3 · Hierarchy 3/3 · Psychology 3/3 · Responsive 3/3 · States 3/3 �
   interactive borders use `--ink-60` (≥3:1) while decorative hairlines stay `--ink-18`.
   Empty (no saved applications, no filter matches), error (invalid backup), and success
   (saved and restored) are covered by e2e. `prefers-reduced-motion` disables the card
-  shift, seal rise, and meter growth; scrollbars are themed in the ledger palette.
+  shift and the meter growth; scrollbars are themed in the ledger palette.
 - **Access.** axe reports no serious violations on home, listing, and my-applications;
   the listing verified seal carries `role="img"` so its label is permitted. Every
   standalone target measures at least 44×44 px. Measured text pairs: open 5.27:1,

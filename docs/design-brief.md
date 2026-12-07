@@ -113,7 +113,7 @@ All documented text pairs are at least 4.5:1; control borders at least 3:1. See 
 
 ## 10. Motion
 
-Minimal. Fades and small shifts only. Rising seal marks and a growing meter are the only loops, and both run once on entry. No parallax, no bouncing cards, no autoplay. Every transition is disabled under `prefers-reduced-motion: reduce`. Feedback appears under 100ms; anything slower shows progress.
+Minimal. Fades and small shifts only. The growing meter is the only loop, and it runs once on entry. No parallax, no bouncing cards, no autoplay. Every transition is disabled under `prefers-reduced-motion: reduce`. Feedback appears under 100ms; anything slower shows progress.
 
 ## 11. Token sheet
 
@@ -125,9 +125,11 @@ These are the names to use for the published surface. The values live in `src/st
 ```
 
 Component classes: `.page-shell` (dot grid), `.crop` (registration marks), `.stamp` (double-ring
-mark), `.u` (stamped underline), `.dial` (status dial), `.meter` (segmented bar), `.sec`
+mark), `.u` (stamped underline), `.meter` (segmented bar), `.sec`
 (numbered section rule), `.rule`, `.lattice`, `.ledger-card` (status spine), `.cut-btn` (cut-corner
-primary), `.ledger-chip`, `.seal`, `.nav-link`.
+primary), `.ledger-chip`, `.nav-link`. The verified seal is the `verified-seal` sprite icon
+(a rosette with a check), and the unverified mark is `unverified-seal` (the same rosette with an
+exclamation), never a warning triangle.
 
 The older Material tokens (`--v2-*`, `--color-*` in `src/styles/global.css`) remain defined
 because legacy utilities such as `light-*` still resolve to them, but no published surface should
