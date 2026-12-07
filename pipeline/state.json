@@ -396,7 +396,7 @@
         "2026-12-05": 70,
         "2026-12-06": 53,
         "2026-12-07": 51,
-        "2026-12-08": 43
+        "2026-12-08": 44
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -406,7 +406,7 @@
         "2026-12-05": 208505,
         "2026-12-06": 158978,
         "2026-12-07": 153445,
-        "2026-12-08": 123155
+        "2026-12-08": 126291
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -514,7 +514,7 @@
             "2026-12-05": 17,
             "2026-12-06": 18,
             "2026-12-07": 17,
-            "2026-12-08": 14
+            "2026-12-08": 15
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -524,7 +524,7 @@
             "2026-12-05": 53112,
             "2026-12-06": 54755,
             "2026-12-07": 53926,
-            "2026-12-08": 39741
+            "2026-12-08": 42877
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -17866,7 +17866,7 @@
     "mastercard-foundation": {
       "seedId": "mastercard-foundation-scholars-program",
       "programId": "mastercard-foundation",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "eligibility.other",
@@ -17876,7 +17876,7 @@
         "guide.tips",
         "cycles[0].label"
       ],
-      "attempts": 13,
+      "attempts": 14,
       "notes": "The Mastercard Foundation Scholars Program provides comprehensive financial, academic, and psychosocial support to students from underrepresented backgrounds through a network of partner universities and NGOs globally, with application processes managed individually by each partner institution.",
       "sources": [
         "https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/"
@@ -17891,7 +17891,7 @@
       "inputTokens": 70923,
       "outputTokens": 15721,
       "lastError": null,
-      "updatedAt": "2026-12-05T03:15:07.854Z"
+      "updatedAt": "2026-12-07T22:17:52.350Z"
     },
     "university-of-sydney": {
       "seedId": "usyd-international-scholarships",
@@ -18131,20 +18131,22 @@
     "islamic-development-bank-isdb": {
       "seedId": "isdb-scholarship-programmes",
       "programId": "islamic-development-bank-isdb",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
         "details",
-        "cycles[0].label"
+        "cycles[0].label",
+        "cycles[0].status",
+        "cycles[0].apply.url"
       ],
       "attempts": 19,
-      "notes": "The IsDB Scholarship Programs 2027-2028 are announced by the Islamic Development Bank to support undergraduate, master’s and PhD studies, building on programs launched since 1983 for Muslim communities and member countries.",
+      "notes": "The Islamic Development Bank (IsDB) announced its Scholarship Programs for the academic year 2027‑2028, continuing a history of undergraduate, master’s and Ph.D. scholarships aimed at strengthening human capital in Muslim communities and member countries.",
       "sources": [
         "https://www.isdb.org/scholarships"
       ],
       "sourceHashes": {
-        "https://www.isdb.org/scholarships": "b6d02ffff60b8f90372c6126254703e308a5a3eea2354c4b9a002f59b0d47e63",
+        "https://www.isdb.org/scholarships": "e064cb85e67ba198f538226c83e7e95a7ea137086430f254bfa3875c2c80619f",
         "https://www.isdb.org/sites/default/files/media/documents/2025-01/Booklet%20-%20MERIT%20SCHOLARSHIP%20PROGRAM%20FOR%20HIGH%20TECHNOLOGY%20%28MSP%29%20FOR%20IsDB%20MEMBER%20COUNTRIES.pdf": "1f22adf2073b482c6600dc9e5942cb025b391b5c1e74ad5d82814e9a04e6d905",
         "https://www.isdb.org/scholarships/scholarship-call-for-applicants": "30f0862ab634e751087a8c9437b916ab848aede97638d4846580b8d59b59a4f1",
         "https://www.isdb.org/scholarships/scholarship-programs": "4e093667ff50182cf9d30b1f1e77ba903868cd9eb0948ed7fbb22fe5a4059ae1",
@@ -18152,12 +18154,12 @@
         "https://www.isdb.org/islamic-republic-of-pakistan": "025a4a88b31d3f30d9693ebc2995dd45b3cb57cf2828e9ffd322abc5432de280",
         "https://www.isdb.org/scholarships/call-for-applicants": "5e75b2f2c3523ea7d7e1bbc66d9531fa7a5d0ea2650a1f886bdd3e5b9a90cf1c"
       },
-      "lastResearchedAt": "2026-12-06T22:17:51.725Z",
-      "turns": 73,
-      "fetches": 25,
+      "lastResearchedAt": "2026-12-07T22:17:52.350Z",
+      "turns": 76,
+      "fetches": 26,
       "searches": 21,
-      "inputTokens": 166298,
-      "outputTokens": 37858,
+      "inputTokens": 172678,
+      "outputTokens": 40663,
       "lastError": null,
       "updatedAt": "2026-12-07T22:17:52.350Z"
     },
