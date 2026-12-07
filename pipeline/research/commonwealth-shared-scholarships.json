@@ -1,7 +1,7 @@
 {
   "programId": "commonwealth-shared-scholarships",
   "seedId": "commonwealth-shared-scholarships-uk",
-  "researchedAt": "2026-12-06T22:17:51.725Z",
+  "researchedAt": "2026-12-07T22:17:52.350Z",
   "notes": "The Commonwealth Shared Scholarships are managed by the Commonwealth Scholarship Commission in the UK (CSC UK) and are intended for international students from eligible Commonwealth countries to pursue Master's level studies in the UK. Applicants must use the official CSC website for all applications and are advised to prepare their materials in advance due to high system traffic near deadlines.",
   "sources": [
     {
@@ -41,20 +41,22 @@
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].dates.deadline",
-        "problem": "The deadline is not specified in the provided excerpts."
+        "field": "applicantStages",
+        "problem": "The draft lists 'bachelor' as the applicant stage for a Master's scholarship, but the source indicates candidates must apply to study a Master's course, implying they must already hold a bachelor's degree. The field should be empty or null if the specific entry requirement is not explicitly stated as a current stage."
+      },
+      {
+        "field": "guide.tips",
+        "problem": "The second tip is incomplete and cuts off mid-sentence: 'Please remember to keep this email with your reference and passcode safe and be aware that'."
       }
     ],
     "fixes": {
-      "cycles[0].dates.deadline": null
+      "applicantStages": []
     },
     "passedFields": [
       "fundedLevels",
-      "applicantStages",
       "eligibility.nationalities",
       "eligibility.other",
       "guide.steps",
-      "guide.tips",
       "details",
       "cycles[0].apply.url",
       "cycles[0].label"
@@ -65,10 +67,10 @@
     "independent": false
   },
   "usage": {
-    "turns": 4,
+    "turns": 3,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 8121,
-    "outputTokens": 2512
+    "inputTokens": 5553,
+    "outputTokens": 1533
   }
 }
