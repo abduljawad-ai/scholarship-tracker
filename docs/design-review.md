@@ -40,7 +40,8 @@ Any one of these means the slice cannot ship, regardless of score:
 ### Hierarchy (3)
 
 - [ ] Display, text, and data are distinguishable by scale, weight and tracking
-      (the approved brief uses one face, Inter Variable, for all three).
+      (the approved brief uses Lato for text, Newsreader for the display line, and
+      Red Hat Mono for data and labels).
 - [ ] Scale contrast guides the scan path.
 - [ ] The primary button is the only saturated one.
 
@@ -265,5 +266,69 @@ Purpose 3/3 · Hierarchy 3/3 · Psychology 3/3 · Responsive 3/3 · States 3/3 �
 The home HTML ships at 400,583 B raw (391 KiB) and 24,504 B gzip, under the
 27 kB wire budget; the raw decimal figure crossed the plan's 400 kB line by
 0.6 kB when the manifest and icon tags landed.
+
+`SHIP`
+
+## Review record — 2026-12-07
+
+Branch `feat/ui-v2`, final gate for the v2.1 "ledger edition" reskin against the
+`new ui/v2.1` export. Evidence set: 67 screenshots in `test-results/design-review/` —
+home, listing, listing-sparse, listing-rich, leads, my-applications, about, and 404 at
+360/768/1440 px, plus dark home, listing and about — and 152 passing e2e tests
+including axe, the 44 px target audit, the one-primary-action count, and the 1024 px
+overflow check. Unit suite: 526 passing.
+
+### Score
+
+Purpose 3/3 · Hierarchy 3/3 · Psychology 3/3 · Responsive 3/3 · States 3/3 · Access 3/3
+= **18/18 = 100/100 — PORTFOLIO-GRADE**
+
+### Automatic fails
+
+- none
+
+### Evidence
+
+- **Purpose.** The home masthead names the job and the search is the only saturated
+  action. Each record card carries its cycle state, deadline (or "Not listed"), funding
+  ("Not confirmed" when unknown), and one page-level source line. Apply appears only for
+  an open or upcoming cycle with a real URL; a cycle without one explains the absence.
+  Leads stay pointers with no deadline, amount, or Apply button.
+- **Hierarchy.** Three faces with distinct jobs: Lato for headings and body, Newsreader
+  for the display line, Red Hat Mono for labels, metadata, and tabular numerals.
+  Registration crop marks, a status dial, and numbered section rules give the page a
+  print-record scan path. One saturated action per viewport, confirmed by the automated
+  count. Cards are square with a 3 px status spine; no pill or rounded shape survives.
+- **Psychology.** Four top-level nav links. The filter panel groups at most seven
+  decisions per facet; the feed is one continuous list. Saved, removed, and backup
+  feedback is synchronous, so it lands under 100 ms. The tracker empty state, the 404,
+  and the stamped source panel keep the peak-end polish.
+- **Responsive.** 360/768/1440 pixel shots clean, and the 1024 px overflow assertion
+  passes. The filter panel is `w-full sm:w-[min(92vw,680px)]`, so it never spills at
+  360. Cards stack to one column at 360/768 and two at 1440; the listing moves its
+  "Before you apply" rail beside the sheet at 1440. No horizontal overflow on any route,
+  in either theme.
+- **States.** Hover, focus-visible, active, and disabled are styled for every control;
+  interactive borders use `--ink-60` (≥3:1) while decorative hairlines stay `--ink-18`.
+  Empty (no saved applications, no filter matches), error (invalid backup), and success
+  (saved and restored) are covered by e2e. `prefers-reduced-motion` disables the card
+  shift, seal rise, and meter growth; scrollbars are themed in the ledger palette.
+- **Access.** axe reports no serious violations on home, listing, and my-applications;
+  the listing verified seal carries `role="img"` so its label is permitted. Every
+  standalone target measures at least 44×44 px. Measured text pairs: open 5.27:1,
+  upcoming 4.54:1, closed 5.74:1, stamp 5.11:1, muted ink 5.78:1 on paper; dark pairs
+  are all above 6:1. Meaning is carried by a dot, a label and a colour together, never
+  colour alone.
+
+### Notes
+
+- Provider marks are white-on-transparent, so they sit on `--logo-plate` (dark in both
+  themes); coloured marks sit on `--paper`. The plate is a token, never a raw hex.
+- Long eligibility requirements are no longer truncated with an ellipsis; the chip
+  wraps. A missing deadline still reads exactly "Not listed", and a closed cycle never
+  prints a date it does not have.
+- The Material `--v2-*` tokens and `light-*` utilities remain defined in
+  `src/styles/v2.css` and `tailwind.config.mjs` so nothing breaks, but no `.astro`
+  surface uses them any more.
 
 `SHIP`

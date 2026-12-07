@@ -285,7 +285,7 @@ export function eligibilityChips(program: Program, now: Date): EligibilityChip[]
     if (trimmed === '') continue
     chips.push({
       icon: 'user-check',
-      label: trimmed.length > 46 ? `${trimmed.slice(0, 43)}…` : trimmed,
+      label: trimmed,
       detail: trimmed,
     })
   }

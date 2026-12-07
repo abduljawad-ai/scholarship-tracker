@@ -13,20 +13,17 @@ const links = [
 ]
 
 function isCurrent(href: string): boolean {
-  if (href === '/') return path === '/'
-  if (href === '/my-applications/') {
-    return path.startsWith('/my-applications') || path.startsWith('/listing')
-  }
+  if (href === '/') return path === '/' || path.startsWith('/listing')
   return path.startsWith(href)
 }
 ---
 
-<header class="bg-light-background border-b border-light-outline-variant">
-  <div class="max-w-7xl mx-auto px-6 lg:px-8 py-4 flex items-center justify-between gap-4">
+<header class="bg-[color:var(--paper)]/90 border-b border-[color:var(--ink-18)]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 sm:py-4 flex items-center justify-between gap-3 sm:gap-4">
     <a href="/" class="inline-flex items-center gap-0.5 min-h-[44px] min-w-0">
       <span class="sr-only">S</span>
       <svg viewBox="63 100 386 312" class="w-6 h-5 sm:w-7 sm:h-6 shrink-0" aria-hidden="true" focusable="false"><g transform="translate(256 256) scale(1) translate(-256 -256)"><path d="M446.00 268.10L446.00 196.70L256.00 101.70L66.00 196.70L256.00 291.70L303.20 315.30L256.00 338.90L66.00 243.90L66.00 315.30L256.00 410.30L446.00 315.30L256.00 220.30L208.80 196.70L256.00 173.10Z" fill="#1B4332"></path><path d="M63.03 196.00L255.69 292.33L303.04 316.00L448.97 316.00L256.31 219.67L208.96 196.00Z" fill="#4C7A62"></path><path d="M303.04 314.60L255.30 338.47L255.30 411.43L448.97 314.60Z" fill="#1B4332"></path><path d="M256.70 338.47L65.30 242.77L65.30 315.73L256.70 411.43Z" fill="#FB7B54"></path><path d="M208.96 197.40L256.70 173.53L256.70 100.57L63.03 197.40Z" fill="#012D1D"></path><path d="M255.30 173.53L446.70 269.23L446.70 196.27L255.30 100.57Z" fill="#1B4332"></path></g></svg>
-      <span class="font-headline text-[22px] sm:text-headline-lg leading-none font-bold text-light-primary tracking-tight">cholarship <span class="font-normal text-light-primary-container tracking-normal">Tracker</span></span>
+      <span class="font-headline text-[18px] sm:text-[22px] lg:text-headline-lg leading-none font-bold text-[color:var(--ink)] tracking-tight whitespace-nowrap">cholarship <span class="font-normal text-[color:var(--c-open)] tracking-normal">Tracker</span></span>
     </a>
 
     <nav aria-label="Primary navigation" class="site-nav hidden md:flex items-center gap-8">
@@ -34,55 +31,50 @@ function isCurrent(href: string): boolean {
         <a
           href={link.href}
           aria-current={isCurrent(link.href) ? 'page' : undefined}
-          class:list={[
-            'nav-link min-h-[44px] min-w-[44px] inline-flex items-center justify-center font-body text-body-md hover:text-light-primary',
-            isCurrent(link.href)
-              ? 'text-light-primary font-bold'
-              : 'text-light-on-surface-variant',
-          ]}
+          class="nav-link min-h-[44px] min-w-[44px] inline-flex items-center justify-center font-body text-body-md text-[color:var(--ink-60)] hover:text-[color:var(--ink)]"
         >
           {link.label}
           {link.href === '/my-applications/' && (
             <span
               id="nav-saved-count"
               hidden
-              class="ml-1.5 px-1.5 py-0.5 bg-light-secondary-container text-light-on-secondary-container rounded-full font-mono text-mono-sm tabular-nums"
+              class="ml-1.5 px-1.5 py-0.5 bg-[color:var(--stamp)] text-white font-mono text-[10px] tabular-nums"
             >0</span>
           )}
         </a>
       ))}
     </nav>
 
-    <div class="flex items-center gap-2">
-      <span class="hidden sm:inline-block px-3.5 py-1 bg-light-surface-variant text-light-primary rounded-full font-label text-label-sm tabular-nums">{activeCount} Active</span>
+    <div class="flex items-center gap-2 sm:gap-3">
+      <span class="stamp tabular-nums !text-[10px] sm:!text-[11px] !px-2 sm:!px-2.5 shrink-0">{activeCount} Active</span>
 
       <details class="lp-menu relative">
         <summary
-          class="lp-menu__button min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-full text-light-on-surface-variant hover:bg-light-surface-container cursor-pointer"
+          class="lp-menu__button min-h-[44px] min-w-[44px] inline-flex items-center justify-center text-[color:var(--ink-60)] hover:text-[color:var(--ink)] cursor-pointer"
           aria-label="Open menu"
         >
           <Icon name="menu" size={20} />
         </summary>
-        <div class="lp-menu__panel absolute right-0 top-full mt-2 z-40 w-60 bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-3 shadow-lg flex flex-col gap-1">
-          <p class="px-2 pt-1 pb-1.5 font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Menu</p>
+        <div class="lp-menu__panel absolute right-0 top-full mt-2 z-40 w-64 bg-[color:var(--card)] border border-[color:var(--ink-18)] p-3 flex flex-col gap-1 shadow-lg">
+          <p class="px-2 pt-1 pb-1.5 font-mono text-[10px] text-[color:var(--ink-60)] uppercase tracking-[0.14em]">Menu</p>
           {links.map((link) => (
             <a
               href={link.href}
               aria-current={isCurrent(link.href) ? 'page' : undefined}
-              class="min-h-[44px] px-2 inline-flex items-center rounded-md font-body text-body-sm text-light-on-surface hover:bg-light-surface-container"
+              class="min-h-[44px] px-2 inline-flex items-center font-body text-body-sm text-[color:var(--ink)] hover:bg-[color:var(--paper)]"
             >
               {link.label}
             </a>
           ))}
-          <a href="/leads/" class="min-h-[44px] px-2 inline-flex items-center rounded-md font-body text-body-sm text-light-on-surface hover:bg-light-surface-container">
+          <a href="/leads/" class="min-h-[44px] px-2 inline-flex items-center font-body text-body-sm text-[color:var(--ink)] hover:bg-[color:var(--paper)]">
             Unconfirmed leads
           </a>
 
-          <div class="lp-menu__theme mt-2 pt-3 border-t border-light-outline-variant flex flex-col gap-1" role="group" aria-label="Theme">
-            <p class="px-2 pb-1 font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Theme</p>
-            <button type="button" data-theme-choice="system" class="min-h-[44px] px-2 rounded-md text-left font-body text-body-sm text-light-on-surface hover:bg-light-surface-container">System</button>
-            <button type="button" data-theme-choice="light" class="min-h-[44px] px-2 rounded-md text-left font-body text-body-sm text-light-on-surface hover:bg-light-surface-container">Light mode</button>
-            <button type="button" data-theme-choice="dark" class="min-h-[44px] px-2 rounded-md text-left font-body text-body-sm text-light-on-surface hover:bg-light-surface-container">Dark mode</button>
+          <div class="lp-menu__theme mt-2 pt-3 border-t border-[color:var(--ink-18)] flex flex-col gap-1" role="group" aria-label="Theme">
+            <p class="px-2 pb-1 font-mono text-[10px] text-[color:var(--ink-60)] uppercase tracking-[0.14em]">Theme</p>
+            <button type="button" data-theme-choice="system" class="min-h-[44px] px-2 text-left font-body text-body-sm text-[color:var(--ink)] hover:bg-[color:var(--paper)]">System</button>
+            <button type="button" data-theme-choice="light" class="min-h-[44px] px-2 text-left font-body text-body-sm text-[color:var(--ink)] hover:bg-[color:var(--paper)]">Light mode</button>
+            <button type="button" data-theme-choice="dark" class="min-h-[44px] px-2 text-left font-body text-body-sm text-[color:var(--ink)] hover:bg-[color:var(--paper)]">Dark mode</button>
           </div>
         </div>
       </details>

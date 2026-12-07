@@ -10,35 +10,35 @@ import { APP_NAME } from '../lib/constants'
   noindex
   bodyClass="not-found-page"
 >
-  <div class="max-w-3xl w-full mx-auto px-6 lg:px-8 py-12 flex flex-col gap-6">
-    <section aria-labelledby="not-found-title" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-6 sm:p-8 flex flex-col gap-4">
-      <p aria-hidden="true" class="font-mono text-display-lg text-light-surface-variant tabular-nums leading-none">404</p>
+  <div class="max-w-3xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col gap-6">
+    <section aria-labelledby="not-found-title" class="bg-[color:var(--card)] border border-[color:var(--ink-18)] p-6 sm:p-8 flex flex-col gap-4">
+      <p aria-hidden="true" class="font-mono text-display-lg text-[color:var(--ink-18)] tabular-nums leading-none">404</p>
       <div class="flex flex-col gap-2">
-        <p class="inline-flex items-center gap-1.5 self-start px-3 py-1 bg-light-surface-container text-light-on-surface-variant rounded-full font-label text-label-sm uppercase tracking-wider">
+        <p class="inline-flex items-center gap-1.5 self-start px-3 py-1 bg-[color:var(--paper)] border border-[color:var(--ink-18)] text-[color:var(--ink)] font-mono text-[11px] uppercase tracking-wider">
           <Icon name="alert" size={14} />
           Missing notice
         </p>
-        <h1 id="not-found-title" class="font-headline text-display-lg-mobile sm:text-display-lg text-light-on-surface">
+        <h1 id="not-found-title" class="font-headline text-display-lg-mobile sm:text-display-lg text-[color:var(--ink)]">
           Page not found
         </h1>
-        <p class="font-body text-body-md text-light-on-surface-variant max-w-[58ch]">
+        <p class="font-body text-body-md text-[color:var(--ink-60)] max-w-[58ch]">
           That page does not exist. It may have moved, or the scholarship may have closed and is
           now listed under Closed on the home feed.
         </p>
       </div>
 
       <div class="flex flex-wrap items-center gap-3 pt-2">
-        <a href="/" data-primary-action class="min-h-[44px] px-6 inline-flex items-center gap-2 bg-light-primary text-light-on-primary rounded-full font-label text-label-lg hover:bg-light-primary-container">
+        <a href="/" data-primary-action class="cut-btn min-h-[44px] px-6 inline-flex items-center gap-2 bg-[color:var(--ink)] text-[color:var(--paper)] font-mono text-[12px] uppercase tracking-wider hover:bg-[color:var(--c-open)]">
           Browse scholarships
           <Icon name="arrow-right" size={18} />
         </a>
-        <a href="/?cycle=closed" class="min-h-[44px] px-5 inline-flex items-center border border-light-outline rounded-full font-label text-label-sm text-light-on-surface hover:bg-light-surface-container">
+        <a href="/?cycle=closed" class="min-h-[44px] px-5 inline-flex items-center border border-[color:var(--ink-60)] font-mono text-[11px] text-[color:var(--ink)] hover:bg-[color:var(--paper)]">
           Browse closed cycles
         </a>
       </div>
 
-      <p class="font-body text-body-sm text-light-on-surface-variant pt-2 border-t border-light-outline-variant">
-        Looking for something you saved? Open <a href="/my-applications/" class="text-light-primary underline underline-offset-2">My Applications</a> —
+      <p class="font-body text-body-sm text-[color:var(--ink-60)] pt-2 border-t border-[color:var(--ink-18)]">
+        Looking for something you saved? Open <a href="/my-applications/" class="text-[color:var(--c-open)] underline underline-offset-2">My Applications</a> —
         the list stays on this device.
       </p>
     </section>

@@ -50,33 +50,33 @@ const activeProviders = providers.filter((provider) => provider.active > 0).leng
   canonicalPath="/providers/"
   bodyClass="providers-page"
 >
-  <div class="max-w-7xl w-full mx-auto px-6 lg:px-8 py-8 flex flex-col gap-8">
+  <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col gap-8">
     <section aria-labelledby="providers-title" class="flex flex-col gap-4">
-      <p class="inline-flex items-center gap-1.5 self-start px-3 py-1 bg-light-surface-variant text-light-primary rounded-full font-label text-label-sm uppercase tracking-wider">
+      <p class="inline-flex items-center gap-1.5 self-start px-3 py-1 bg-[color:var(--paper)] border border-[color:var(--ink-18)] text-[color:var(--ink)] font-mono text-[11px] uppercase tracking-wider">
         <Icon name="building" size={14} />
         Directory · Providers
       </p>
       <div class="flex flex-col gap-2 max-w-3xl">
-        <h1 id="providers-title" class="font-headline text-display-lg-mobile sm:text-display-lg text-light-on-surface text-balance">
+        <h1 id="providers-title" class="font-headline text-display-lg-mobile sm:text-display-lg text-[color:var(--ink)] text-balance">
           Every provider in the register
         </h1>
-        <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+        <p class="font-body text-body-md text-[color:var(--ink-60)] text-pretty">
           Government bodies, universities and foundations whose scholarships are listed here.
           Open a provider to see its scholarships in the directory.
         </p>
       </div>
       <dl class="grid grid-cols-2 sm:grid-cols-3 gap-3 max-w-2xl pt-2">
-        <div class="bg-light-surface-container-low border border-light-outline-variant rounded-lg px-4 py-3">
-          <dt class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Providers</dt>
-          <dd class="font-headline text-headline-md text-light-on-surface tabular-nums mt-0.5">{providers.length}</dd>
+        <div class="bg-[color:var(--paper)] border border-[color:var(--ink-18)] px-4 py-3">
+          <dt class="font-mono text-[11px] text-[color:var(--ink-60)] uppercase tracking-wider">Providers</dt>
+          <dd class="font-headline text-headline-md text-[color:var(--ink)] tabular-nums mt-0.5">{providers.length}</dd>
         </div>
-        <div class="bg-light-surface-container-low border border-light-outline-variant rounded-lg px-4 py-3">
-          <dt class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">With open cycles</dt>
-          <dd class="font-headline text-headline-md text-light-on-surface tabular-nums mt-0.5">{activeProviders}</dd>
+        <div class="bg-[color:var(--paper)] border border-[color:var(--ink-18)] px-4 py-3">
+          <dt class="font-mono text-[11px] text-[color:var(--ink-60)] uppercase tracking-wider">With open cycles</dt>
+          <dd class="font-headline text-headline-md text-[color:var(--ink)] tabular-nums mt-0.5">{activeProviders}</dd>
         </div>
-        <div class="bg-light-surface-container-low border border-light-outline-variant rounded-lg px-4 py-3">
-          <dt class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Countries</dt>
-          <dd class="font-headline text-headline-md text-light-on-surface tabular-nums mt-0.5">{countryCount}</dd>
+        <div class="bg-[color:var(--paper)] border border-[color:var(--ink-18)] px-4 py-3">
+          <dt class="font-mono text-[11px] text-[color:var(--ink-60)] uppercase tracking-wider">Countries</dt>
+          <dd class="font-headline text-headline-md text-[color:var(--ink)] tabular-nums mt-0.5">{countryCount}</dd>
         </div>
       </dl>
     </section>
@@ -84,18 +84,18 @@ const activeProviders = providers.filter((provider) => provider.active > 0).leng
     <section aria-labelledby="provider-list-title" class="flex flex-col gap-4">
       <div class="flex flex-wrap items-end justify-between gap-3">
         <div class="flex flex-col gap-1">
-          <h2 id="provider-list-title" class="font-headline text-headline-md text-light-on-surface">All providers</h2>
-          <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-provider-summary>
+          <h2 id="provider-list-title" class="font-headline text-headline-md text-[color:var(--ink)]">All providers</h2>
+          <p class="font-mono text-mono-sm text-[color:var(--ink-60)] tabular-nums" data-provider-summary>
             {providers.length} providers
           </p>
         </div>
         <label class="flex flex-col gap-1 w-full sm:w-72">
-          <span class="font-label text-label-sm text-light-on-surface-variant">Find a provider</span>
+          <span class="font-mono text-[11px] text-[color:var(--ink-60)]">Find a provider</span>
           <input
             type="search"
             data-provider-search
             placeholder="Search by name or country"
-            class="min-h-[44px] px-3.5 bg-light-surface-container-lowest border border-light-outline rounded-lg font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant"
+            class="min-h-[44px] px-3.5 bg-[color:var(--card)] border border-[color:var(--ink-18)] font-body text-body-md text-[color:var(--ink)] placeholder:text-[color:var(--ink-60)]"
           />
         </label>
       </div>
@@ -107,10 +107,10 @@ const activeProviders = providers.filter((provider) => provider.active > 0).leng
             data-provider-card
             data-provider-name={provider.name.toLowerCase()}
             data-provider-meta={`${provider.countries.join(' ')} ${provider.type}`.toLowerCase()}
-            class="min-h-[44px] bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-4 flex items-center gap-3.5 hover:border-light-primary"
+            class="min-h-[44px] bg-[color:var(--card)] border border-[color:var(--ink-18)] p-4 flex items-center gap-3.5 hover:border-[color:var(--ink)]"
           >
             {provider.logo ? (
-              <span aria-hidden="true" class={`w-12 h-12 rounded-lg border p-1.5 inline-flex items-center justify-center shrink-0 ${provider.logo.tone === 'dark' ? 'border-light-inverse-surface bg-light-inverse-surface' : 'border-light-outline-variant bg-light-surface-variant'}`}>
+              <span aria-hidden="true" class={`w-12 h-12 border p-1.5 inline-flex items-center justify-center shrink-0 ${provider.logo.tone === 'dark' ? 'border-[color:var(--logo-plate)] bg-[color:var(--logo-plate)]' : 'border-[color:var(--ink-18)] bg-[color:var(--paper)]'}`}>
                 <img
                   data-provider-directory-logo
                   src={provider.logo.file}
@@ -123,16 +123,16 @@ const activeProviders = providers.filter((provider) => provider.active > 0).leng
                 />
               </span>
             ) : (
-              <span aria-hidden="true" class="w-12 h-12 rounded-lg border border-light-outline-variant bg-light-surface-variant text-light-primary font-label text-label-lg inline-flex items-center justify-center shrink-0">
+              <span aria-hidden="true" class="w-12 h-12 border border-[color:var(--ink-18)] bg-[color:var(--paper)] text-[color:var(--c-open)] font-mono text-[12px] inline-flex items-center justify-center shrink-0">
                 {provider.initials}
               </span>
             )}
             <span class="min-w-0 flex flex-col gap-0.5">
-              <span class="font-title text-title-md text-light-on-surface truncate">{provider.name}</span>
-              <span class="font-body text-body-sm text-light-on-surface-variant truncate">
+              <span class="font-headline text-title-md text-[color:var(--ink)] truncate">{provider.name}</span>
+              <span class="font-body text-body-sm text-[color:var(--ink-60)] truncate">
                 {provider.countries.join(' / ')} · {provider.type.replace(' provider', '')}
               </span>
-              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
+              <span class="font-mono text-mono-sm text-[color:var(--ink-60)] tabular-nums">
                 {provider.total} {provider.total === 1 ? 'scholarship' : 'scholarships'}
                 {provider.active > 0 ? ` · ${provider.active} open or upcoming` : ' · archive only'}
               </span>
@@ -141,17 +141,17 @@ const activeProviders = providers.filter((provider) => provider.active > 0).leng
         ))}
       </div>
 
-      <p role="status" data-provider-empty hidden class="font-body text-body-md text-light-on-surface-variant">
+      <p role="status" data-provider-empty hidden class="font-body text-body-md text-[color:var(--ink-60)]">
         No provider matches that search. Try a shorter name.
       </p>
     </section>
 
-    <section aria-labelledby="providers-end-title" class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-6 flex flex-wrap items-center justify-between gap-4">
+    <section aria-labelledby="providers-end-title" class="bg-[color:var(--paper)] border border-[color:var(--ink-18)] p-6 flex flex-wrap items-center justify-between gap-4">
       <div class="flex flex-col gap-1">
-        <p class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Start here</p>
-        <h2 id="providers-end-title" class="font-headline text-headline-md text-light-on-surface">Compare the scholarships themselves</h2>
+        <p class="font-mono text-[11px] text-[color:var(--ink-60)] uppercase tracking-wider">Start here</p>
+        <h2 id="providers-end-title" class="font-headline text-headline-md text-[color:var(--ink)]">Compare the scholarships themselves</h2>
       </div>
-      <a href="/" data-primary-action class="min-h-[44px] px-6 inline-flex items-center gap-2 bg-light-primary text-light-on-primary rounded-full font-label text-label-lg hover:bg-light-primary-container">
+      <a href="/" data-primary-action class="cut-btn min-h-[44px] px-6 inline-flex items-center gap-2 bg-[color:var(--ink)] text-[color:var(--paper)] font-mono text-[12px] uppercase tracking-wider hover:bg-[color:var(--c-open)]">
         Browse scholarships
         <Icon name="arrow-right" size={18} />
       </a>

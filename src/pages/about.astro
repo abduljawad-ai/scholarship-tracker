@@ -20,43 +20,43 @@ const exampleSources = example?.sources ?? []
   canonicalPath="/about/"
   bodyClass="about-page"
 >
-  <div class="max-w-5xl w-full mx-auto px-6 lg:px-8 py-8 flex flex-col gap-8">
+  <div class="max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col gap-8">
     <section aria-labelledby="about-title" class="grid grid-cols-1 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] gap-6 items-start">
       <div class="flex flex-col gap-3">
-        <p class="inline-flex items-center gap-1.5 self-start px-3 py-1 bg-light-surface-variant text-light-primary rounded-full font-label text-label-sm uppercase tracking-wider">
+        <p class="inline-flex items-center gap-1.5 self-start px-3 py-1 bg-[color:var(--paper)] border border-[color:var(--ink-18)] text-[color:var(--ink)] font-mono text-[11px] uppercase tracking-wider">
           <Icon name="shield-check" size={14} />
           About · The method
         </p>
-        <h1 id="about-title" class="font-headline text-display-lg-mobile sm:text-display-lg text-light-on-surface text-balance">
+        <h1 id="about-title" class="font-headline text-display-lg-mobile sm:text-display-lg text-[color:var(--ink)] text-balance">
           How Scholarship Tracker works
         </h1>
-        <p class="font-body text-body-md text-light-on-surface-variant max-w-[62ch] text-pretty sm:text-[16px] sm:leading-6">
+        <p class="font-body text-body-md text-[color:var(--ink-60)] max-w-[62ch] text-pretty sm:text-[16px] sm:leading-6">
           A free, independent directory of scholarships for Pakistani students. Every listing is
           built from official pages and documents, and shows the pages it came from and the date it
           was last checked.
         </p>
       </div>
 
-      <aside aria-labelledby="about-slip-title" class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-5 flex flex-col gap-3">
+      <aside aria-labelledby="about-slip-title" class="bg-[color:var(--paper)] border border-[color:var(--ink-18)] p-5 flex flex-col gap-3">
         <div class="flex items-center justify-between gap-3">
-          <p class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">What this is not</p>
-          <span class="inline-flex items-center gap-1 px-2.5 py-0.5 bg-light-surface-variant text-light-primary rounded-full font-label text-label-sm">
+          <p class="font-mono text-[11px] text-[color:var(--ink-60)] uppercase tracking-wider">What this is not</p>
+          <span class="inline-flex items-center gap-1 px-2.5 py-0.5 bg-[color:var(--paper)] text-[color:var(--c-open)] font-mono text-[11px]">
             <Icon name="check-circle" size={13} />
             No account
           </span>
         </div>
-        <h2 id="about-slip-title" class="font-headline text-headline-md text-light-on-surface">No ads. No agents. No account.</h2>
-        <ul class="flex flex-col gap-2 font-body text-body-sm text-light-on-surface">
+        <h2 id="about-slip-title" class="font-headline text-headline-md text-[color:var(--ink)]">No ads. No agents. No account.</h2>
+        <ul class="flex flex-col gap-2 font-body text-body-sm text-[color:var(--ink)]">
           <li class="flex items-start gap-2">
-            <Icon name="check" class="text-light-primary shrink-0 mt-1" size={14} />
+            <Icon name="check" class="text-[color:var(--c-open)] shrink-0 mt-1" size={14} />
             <span>No paid placement and no advertising trackers.</span>
           </li>
           <li class="flex items-start gap-2">
-            <Icon name="check" class="text-light-primary shrink-0 mt-1" size={14} />
+            <Icon name="check" class="text-[color:var(--c-open)] shrink-0 mt-1" size={14} />
             <span>No “application agent” and no processing fee.</span>
           </li>
           <li class="flex items-start gap-2">
-            <Icon name="check" class="text-light-primary shrink-0 mt-1" size={14} />
+            <Icon name="check" class="text-[color:var(--c-open)] shrink-0 mt-1" size={14} />
             <span>No server copy of your saved applications.</span>
           </li>
         </ul>
@@ -65,16 +65,16 @@ const exampleSources = example?.sources ?? []
 
     <section id="method" aria-labelledby="method-title" class="flex flex-col gap-4">
       <div class="flex flex-col gap-1">
-        <p class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">The method</p>
-        <h2 id="method-title" class="font-headline text-headline-lg text-light-on-surface">Four steps, no shortcuts</h2>
+        <p class="font-mono text-[11px] text-[color:var(--ink-60)] uppercase tracking-wider">The method</p>
+        <h2 id="method-title" class="font-headline text-headline-lg text-[color:var(--ink)]">Four steps, no shortcuts</h2>
       </div>
 
       <ol class="flex flex-col gap-3">
-        <li class="grid grid-cols-[auto_minmax(0,1fr)] gap-4 bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5">
-          <span class="font-mono text-mono-sm text-light-primary tabular-nums pt-1">01</span>
+        <li class="grid grid-cols-[auto_minmax(0,1fr)] gap-4 bg-[color:var(--card)] border border-[color:var(--ink-18)] p-5">
+          <span class="font-mono text-mono-sm text-[color:var(--c-open)] tabular-nums pt-1">01</span>
           <div class="flex flex-col gap-2">
-            <h3 class="font-headline text-headline-md text-light-on-surface">Start on the provider's own page</h3>
-            <p class="font-body text-body-md text-light-on-surface-variant">
+            <h3 class="font-headline text-headline-md text-[color:var(--ink)]">Start on the provider's own page</h3>
+            <p class="font-body text-body-md text-[color:var(--ink-60)]">
               Every listing links to the official sources used — the provider's own page,
               prospectus or application PDF. News articles and scholarship aggregators are never
               treated as facts. They can help us discover a programme, but a published detail must
@@ -83,88 +83,88 @@ const exampleSources = example?.sources ?? []
           </div>
         </li>
 
-        <li class="grid grid-cols-[auto_minmax(0,1fr)] gap-4 bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5">
-          <span class="font-mono text-mono-sm text-light-primary tabular-nums pt-1">02</span>
+        <li class="grid grid-cols-[auto_minmax(0,1fr)] gap-4 bg-[color:var(--card)] border border-[color:var(--ink-18)] p-5">
+          <span class="font-mono text-mono-sm text-[color:var(--c-open)] tabular-nums pt-1">02</span>
           <div class="flex flex-col gap-2">
-            <h3 class="font-headline text-headline-md text-light-on-surface">Keep the source list, not just a summary</h3>
-            <p class="font-body text-body-md text-light-on-surface-variant">
+            <h3 class="font-headline text-headline-md text-[color:var(--ink)]">Keep the source list, not just a summary</h3>
+            <p class="font-body text-body-md text-[color:var(--ink-60)]">
               Every listing carries one compact list of the pages it was read from. Open “Where
               this comes from” and you can open each page yourself. Here is a real list from the
               published data:
             </p>
             {example ? (
-              <figure class="bg-light-surface-container-low border border-light-outline-variant rounded-lg p-4 flex flex-col gap-2.5">
+              <figure class="bg-[color:var(--paper)] border border-[color:var(--ink-18)] p-4 flex flex-col gap-2.5">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                  <span class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Where this comes from</span>
-                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 bg-light-surface-variant text-light-primary rounded-full font-label text-label-sm tabular-nums">
+                  <span class="font-mono text-[11px] text-[color:var(--ink-60)] uppercase tracking-wider">Where this comes from</span>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 bg-[color:var(--paper)] text-[color:var(--c-open)] font-mono text-[11px] tabular-nums">
                     {exampleSources.length} {exampleSources.length === 1 ? 'page' : 'pages'}
                   </span>
                 </div>
                 <ul class="flex flex-col gap-1.5">
                   {exampleSources.map((source) => (
                     <li class="min-w-0">
-                      <a href={source.url} rel="noopener noreferrer" class="block min-h-[44px] py-2 font-body text-body-sm text-light-primary underline underline-offset-2 [overflow-wrap:anywhere]">
+                      <a href={source.url} rel="noopener noreferrer" class="block min-h-[44px] py-2 font-body text-body-sm text-[color:var(--c-open)] underline underline-offset-2 [overflow-wrap:anywhere]">
                         {source.title ?? source.url}
                       </a>
                     </li>
                   ))}
                 </ul>
-                <figcaption class="font-body text-body-sm text-light-on-surface-variant">
-                  <a href={`/listing/${example.programId}/`} class="min-h-[44px] inline-flex items-center text-light-primary underline underline-offset-2">
+                <figcaption class="font-body text-body-sm text-[color:var(--ink-60)]">
+                  <a href={`/listing/${example.programId}/`} class="min-h-[44px] inline-flex items-center text-[color:var(--c-open)] underline underline-offset-2">
                     See the list on {example.title}
                   </a>
                 </figcaption>
               </figure>
             ) : (
-              <p class="font-body text-body-md text-light-on-surface-variant">Each scholarship page lists the official pages it was built from.</p>
+              <p class="font-body text-body-md text-[color:var(--ink-60)]">Each scholarship page lists the official pages it was built from.</p>
             )}
           </div>
         </li>
 
-        <li class="grid grid-cols-[auto_minmax(0,1fr)] gap-4 bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5">
-          <span class="font-mono text-mono-sm text-light-primary tabular-nums pt-1">03</span>
+        <li class="grid grid-cols-[auto_minmax(0,1fr)] gap-4 bg-[color:var(--card)] border border-[color:var(--ink-18)] p-5">
+          <span class="font-mono text-mono-sm text-[color:var(--c-open)] tabular-nums pt-1">03</span>
           <div class="flex flex-col gap-2">
-            <h3 class="font-headline text-headline-md text-light-on-surface">One list per scholarship, no score</h3>
-            <p class="font-body text-body-md text-light-on-surface-variant">
+            <h3 class="font-headline text-headline-md text-[color:var(--ink)]">One list per scholarship, no score</h3>
+            <p class="font-body text-body-md text-[color:var(--ink-60)]">
               We do not score listings and we do not label individual facts as verified or
               provisional. A listing either has an official page behind each detail, or it says
               plainly that a detail is missing. You see the same source list we worked from, so you
               can judge it yourself.
             </p>
-            <ul class="flex flex-col gap-1.5 font-body text-body-md text-light-on-surface">
+            <ul class="flex flex-col gap-1.5 font-body text-body-md text-[color:var(--ink)]">
               <li class="flex items-start gap-2">
-                <Icon name="check" class="text-light-primary shrink-0 mt-1" size={14} />
+                <Icon name="check" class="text-[color:var(--c-open)] shrink-0 mt-1" size={14} />
                 <span>A missing deadline is written as “Not listed”, never as a guessed date.</span>
               </li>
               <li class="flex items-start gap-2">
-                <Icon name="check" class="text-light-primary shrink-0 mt-1" size={14} />
+                <Icon name="check" class="text-[color:var(--c-open)] shrink-0 mt-1" size={14} />
                 <span>A missing funding amount is written as “Not confirmed”, never as a number.</span>
               </li>
               <li class="flex items-start gap-2">
-                <Icon name="check" class="text-light-primary shrink-0 mt-1" size={14} />
+                <Icon name="check" class="text-[color:var(--c-open)] shrink-0 mt-1" size={14} />
                 <span>An Apply button appears only when the provider's application link is listed.</span>
               </li>
             </ul>
-            <p class="font-body text-body-md text-light-on-surface-variant">
+            <p class="font-body text-body-md text-[color:var(--ink-60)]">
               Items reported only by a newspaper, a blog, or an aggregator are not published as
-              listings. They sit on the <a href="/leads/" class="text-light-primary underline underline-offset-2">Unconfirmed</a> shelf
+              listings. They sit on the <a href="/leads/" class="text-[color:var(--c-open)] underline underline-offset-2">Unconfirmed</a> shelf
               as pointers — a title, a provider, and where we saw it — with no deadline and no
               Apply button.
             </p>
           </div>
         </li>
 
-        <li class="grid grid-cols-[auto_minmax(0,1fr)] gap-4 bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5">
-          <span class="font-mono text-mono-sm text-light-primary tabular-nums pt-1">04</span>
+        <li class="grid grid-cols-[auto_minmax(0,1fr)] gap-4 bg-[color:var(--card)] border border-[color:var(--ink-18)] p-5">
+          <span class="font-mono text-mono-sm text-[color:var(--c-open)] tabular-nums pt-1">04</span>
           <div class="flex flex-col gap-2">
-            <h3 class="font-headline text-headline-md text-light-on-surface">Send you to the official application</h3>
-            <p class="font-body text-body-md text-light-on-surface-variant">
+            <h3 class="font-headline text-headline-md text-[color:var(--ink)]">Send you to the official application</h3>
+            <p class="font-body text-body-md text-[color:var(--ink-60)]">
               We do not process applications and we do not charge for listings. When a cycle is open
               and the provider's application URL is listed, the listing shows one Apply button that
               goes straight to the provider's portal. When it is not safe to apply, the page explains
               why instead of showing a dead button.
             </p>
-            <p class="font-body text-body-md text-light-on-surface-variant">
+            <p class="font-body text-body-md text-[color:var(--ink-60)]">
               “Likely eligible” is a conservative guide based on the study levels a scholarship
               accepts. It is not the provider's decision, and it never replaces their rules.
             </p>
@@ -173,15 +173,15 @@ const exampleSources = example?.sources ?? []
       </ol>
     </section>
 
-    <section aria-labelledby="privacy" class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-6 flex flex-col gap-2">
-      <p class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Your data</p>
-      <h2 id="privacy" class="font-headline text-headline-md text-light-on-surface">Your applications stay on your device</h2>
-      <p class="font-body text-body-md text-light-on-surface-variant max-w-[68ch]">
+    <section aria-labelledby="privacy" class="bg-[color:var(--paper)] border border-[color:var(--ink-18)] p-6 flex flex-col gap-2">
+      <p class="font-mono text-[11px] text-[color:var(--ink-60)] uppercase tracking-wider">Your data</p>
+      <h2 id="privacy" class="font-headline text-headline-md text-[color:var(--ink)]">Your applications stay on your device</h2>
+      <p class="font-body text-body-md text-[color:var(--ink-60)] max-w-[68ch]">
         My Applications uses your browser's local storage. There is no account, no email address,
         and no copy on a server. Export a backup code before clearing site data or moving to
         another device, and keep that code private because it contains your notes.
       </p>
-      <p class="font-body text-body-md text-light-on-surface-variant max-w-[68ch]">
+      <p class="font-body text-body-md text-[color:var(--ink-60)] max-w-[68ch]">
         There are no advertising trackers. Never share personal details anywhere on this site —
         CNIC or passport numbers, phone numbers, email addresses, your address or documents. It
         does not need them, and it will never ask.
@@ -189,33 +189,33 @@ const exampleSources = example?.sources ?? []
     </section>
 
     <section aria-labelledby="limits" class="flex flex-col gap-2">
-      <p class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Limits</p>
-      <h2 id="limits" class="font-headline text-headline-md text-light-on-surface">Independence and limits</h2>
-      <p class="font-body text-body-md text-light-on-surface-variant max-w-[68ch]">
+      <p class="font-mono text-[11px] text-[color:var(--ink-60)] uppercase tracking-wider">Limits</p>
+      <h2 id="limits" class="font-headline text-headline-md text-[color:var(--ink)]">Independence and limits</h2>
+      <p class="font-body text-body-md text-[color:var(--ink-60)] max-w-[68ch]">
         {APP_NAME} is independent and not affiliated with any scholarship provider. We do not
         charge for listings and we do not process applications. Scholarship details can change at
         any time, so always confirm eligibility, documents and deadlines on the provider's
         official page before you apply or pay anything.
       </p>
-      <p class="font-body text-body-md text-light-on-surface-variant max-w-[68ch]">
+      <p class="font-body text-body-md text-[color:var(--ink-60)] max-w-[68ch]">
         This is an early public build. The listings currently shown are a small seed set used to
         test the system; coverage will grow as the research robot runs. If something looks wrong or
         out of date, please tell us.
       </p>
       <p class="pt-1">
-        <a href={reportHref} target="_blank" rel="noopener noreferrer" class="min-h-[44px] inline-flex items-center gap-1.5 font-label text-label-lg text-light-primary underline underline-offset-2">
+        <a href={reportHref} target="_blank" rel="noopener noreferrer" class="min-h-[44px] inline-flex items-center gap-1.5 font-mono text-[12px] text-[color:var(--c-open)] underline underline-offset-2">
           Report an issue or correction
           <Icon name="external" size={16} />
         </a>
       </p>
     </section>
 
-    <section aria-labelledby="about-end-title" class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-6 flex flex-wrap items-center justify-between gap-4">
+    <section aria-labelledby="about-end-title" class="bg-[color:var(--paper)] border border-[color:var(--ink-18)] p-6 flex flex-wrap items-center justify-between gap-4">
       <div class="flex flex-col gap-1">
-        <p class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Start here</p>
-        <h2 id="about-end-title" class="font-headline text-headline-md text-light-on-surface">Browse the register</h2>
+        <p class="font-mono text-[11px] text-[color:var(--ink-60)] uppercase tracking-wider">Start here</p>
+        <h2 id="about-end-title" class="font-headline text-headline-md text-[color:var(--ink)]">Browse the register</h2>
       </div>
-      <a href="/" data-primary-action class="min-h-[44px] px-6 inline-flex items-center gap-2 bg-light-primary text-light-on-primary rounded-full font-label text-label-lg hover:bg-light-primary-container">
+      <a href="/" data-primary-action class="cut-btn min-h-[44px] px-6 inline-flex items-center gap-2 bg-[color:var(--ink)] text-[color:var(--paper)] font-mono text-[12px] uppercase tracking-wider hover:bg-[color:var(--c-open)]">
         Browse scholarships
         <Icon name="arrow-right" size={18} />
       </a>

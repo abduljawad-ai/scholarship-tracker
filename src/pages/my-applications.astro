@@ -37,85 +37,85 @@ const json = JSON.stringify(data).replace(/</g, '\\u003c')
   canonicalPath="/my-applications/"
   bodyClass="tracker-page"
 >
-  <div class="max-w-5xl w-full mx-auto px-6 lg:px-8 py-8 flex flex-col gap-8">
+  <div class="max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col gap-8">
     <section aria-labelledby="tracker-title" class="grid grid-cols-1 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] gap-6 items-start">
       <div class="flex flex-col gap-3">
-        <p class="inline-flex items-center gap-1.5 self-start px-3 py-1 bg-light-surface-variant text-light-primary rounded-full font-label text-label-sm uppercase tracking-wider">
+        <p class="inline-flex items-center gap-1.5 self-start px-3 py-1 bg-[color:var(--paper)] border border-[color:var(--ink-18)] text-[color:var(--ink)] font-mono text-[11px] uppercase tracking-wider">
           <Icon name="bookmark" size={14} />
           On this device only
         </p>
-        <h1 id="tracker-title" class="font-headline text-display-lg-mobile sm:text-display-lg text-light-on-surface text-balance">
+        <h1 id="tracker-title" class="font-headline text-display-lg-mobile sm:text-display-lg text-[color:var(--ink)] text-balance">
           My applications
         </h1>
-        <p class="font-body text-body-md text-light-on-surface-variant max-w-[62ch] text-pretty">
+        <p class="font-body text-body-md text-[color:var(--ink-60)] max-w-[62ch] text-pretty">
           Keep track of saved scholarships, application statuses, notes and deadlines. There is no
           account and nothing leaves this browser.
         </p>
       </div>
 
-      <aside aria-labelledby="tracker-slip-title" class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-5 flex flex-col gap-3">
+      <aside aria-labelledby="tracker-slip-title" class="bg-[color:var(--paper)] border border-[color:var(--ink-18)] p-5 flex flex-col gap-3">
         <div class="flex items-center justify-between gap-3">
-          <p class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Your file</p>
-          <span class="inline-flex items-center gap-1 px-2.5 py-0.5 bg-light-surface-variant text-light-primary rounded-full font-label text-label-sm">
+          <p class="font-mono text-[11px] text-[color:var(--ink-60)] uppercase tracking-wider">Your file</p>
+          <span class="inline-flex items-center gap-1 px-2.5 py-0.5 bg-[color:var(--paper)] text-[color:var(--c-open)] font-mono text-[11px]">
             <Icon name="shield-check" size={13} />
             On this device
           </span>
         </div>
-        <h2 id="tracker-slip-title" class="font-headline text-headline-md text-light-on-surface">No login. No server copy.</h2>
-        <ul class="flex flex-col gap-2 font-body text-body-sm text-light-on-surface">
+        <h2 id="tracker-slip-title" class="font-headline text-headline-md text-[color:var(--ink)]">No login. No server copy.</h2>
+        <ul class="flex flex-col gap-2 font-body text-body-sm text-[color:var(--ink)]">
           <li class="flex items-start gap-2">
-            <Icon name="check" class="text-light-primary shrink-0 mt-1" size={14} />
+            <Icon name="check" class="text-[color:var(--c-open)] shrink-0 mt-1" size={14} />
             <span>Saved in this browser's local storage.</span>
           </li>
           <li class="flex items-start gap-2">
-            <Icon name="check" class="text-light-primary shrink-0 mt-1" size={14} />
+            <Icon name="check" class="text-[color:var(--c-open)] shrink-0 mt-1" size={14} />
             <span>No account, email address or tracking.</span>
           </li>
           <li class="flex items-start gap-2">
-            <Icon name="check" class="text-light-primary shrink-0 mt-1" size={14} />
+            <Icon name="check" class="text-[color:var(--c-open)] shrink-0 mt-1" size={14} />
             <span>Export a backup before clearing site data.</span>
           </li>
         </ul>
-        <a href="/about/#privacy" class="min-h-[44px] inline-flex items-center font-label text-label-sm text-light-primary underline underline-offset-2">How your data stays private</a>
+        <a href="/about/#privacy" class="min-h-[44px] inline-flex items-center font-mono text-[11px] text-[color:var(--c-open)] underline underline-offset-2">How your data stays private</a>
       </aside>
     </section>
 
     <noscript>
-      <p class="freshness-banner flex flex-wrap items-center gap-3 px-4 py-3 bg-light-surface-container-low border border-light-outline-variant rounded-lg font-body text-body-sm text-light-on-surface">
+      <p class="freshness-banner flex flex-wrap items-center gap-3 px-4 py-3 bg-[color:var(--paper)] border border-[color:var(--ink-18)] font-body text-body-sm text-[color:var(--ink)]">
         My Applications needs JavaScript because your saved applications live in this browser. The
         rest of the site still works without it.
       </p>
     </noscript>
 
     <section aria-labelledby="saved-title" class="flex flex-col gap-4">
-      <div class="flex flex-wrap items-baseline justify-between gap-3 pb-3 border-b border-light-outline-variant">
-        <h2 id="saved-title" class="font-headline text-headline-lg text-light-on-surface">Saved applications</h2>
-        <p class="font-body text-body-sm text-light-on-surface-variant">Only you can see this list — it is stored on this device.</p>
+      <div class="flex flex-wrap items-baseline justify-between gap-3 pb-3 border-b border-[color:var(--ink-18)]">
+        <h2 id="saved-title" class="font-headline text-headline-lg text-[color:var(--ink)]">Saved applications</h2>
+        <p class="font-body text-body-sm text-[color:var(--ink-60)]">Only you can see this list — it is stored on this device.</p>
       </div>
 
       <div id="tracker-list" class="grid grid-cols-1 md:grid-cols-2 gap-4" hidden></div>
 
-      <div data-testid="tracker-empty" tabindex="-1" hidden class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-8 text-center flex flex-col items-center gap-3">
-        <Icon name="bookmark" class="text-light-on-surface-variant" size={28} />
-        <p class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Empty file</p>
-        <h3 class="font-headline text-headline-md text-light-on-surface">No saved applications yet</h3>
-        <p class="font-body text-body-sm text-light-on-surface-variant max-w-[52ch]">
-          Open any scholarship and choose <strong class="text-light-on-surface">Save to My Applications</strong> to
+      <div data-testid="tracker-empty" tabindex="-1" hidden class="bg-[color:var(--paper)] border border-[color:var(--ink-18)] p-8 text-center flex flex-col items-center gap-3">
+        <Icon name="bookmark" class="text-[color:var(--ink-60)]" size={28} />
+        <p class="font-mono text-[11px] text-[color:var(--ink-60)] uppercase tracking-wider">Empty file</p>
+        <h3 class="font-headline text-headline-md text-[color:var(--ink)]">No saved applications yet</h3>
+        <p class="font-body text-body-sm text-[color:var(--ink-60)] max-w-[52ch]">
+          Open any scholarship and choose <strong class="text-[color:var(--ink)]">Save to My Applications</strong> to
           track it here. Everything stays on this device.
         </p>
-        <a href="/" data-primary-action class="min-h-[44px] px-6 inline-flex items-center gap-2 bg-light-primary text-light-on-primary rounded-full font-label text-label-lg hover:bg-light-primary-container">
+        <a href="/" data-primary-action class="cut-btn min-h-[44px] px-6 inline-flex items-center gap-2 bg-[color:var(--ink)] text-[color:var(--paper)] font-mono text-[12px] uppercase tracking-wider hover:bg-[color:var(--c-open)]">
           Browse scholarships
           <Icon name="arrow-right" size={18} />
         </a>
       </div>
     </section>
 
-    <section aria-labelledby="backup-title" class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-6 flex flex-col gap-4">
+    <section aria-labelledby="backup-title" class="bg-[color:var(--paper)] border border-[color:var(--ink-18)] p-6 flex flex-col gap-4">
       <div class="flex flex-col gap-1">
-        <h2 id="backup-title" class="font-headline text-headline-lg text-light-on-surface">Backup and restore</h2>
-        <p class="font-body text-body-sm text-light-on-surface-variant">A private code, not a cloud account.</p>
+        <h2 id="backup-title" class="font-headline text-headline-lg text-[color:var(--ink)]">Backup and restore</h2>
+        <p class="font-body text-body-sm text-[color:var(--ink-60)]">A private code, not a cloud account.</p>
       </div>
-      <p class="font-body text-body-md text-light-on-surface-variant max-w-[68ch]">
+      <p class="font-body text-body-md text-[color:var(--ink-60)] max-w-[68ch]">
         Export a backup code before clearing site data or moving to another device. The code
         contains your notes, so keep it private. Importing replaces the applications saved in this
         browser.
@@ -127,7 +127,7 @@ const json = JSON.stringify(data).replace(/</g, '\\u003c')
           data-testid="export-tracker"
           data-export-button
           disabled
-          class="min-h-[44px] px-5 inline-flex items-center gap-2 rounded-full font-label text-label-lg border border-light-outline text-light-on-surface disabled:opacity-50 disabled:cursor-not-allowed"
+          class="min-h-[44px] px-5 inline-flex items-center gap-2 font-mono text-[12px] border border-[color:var(--ink-18)] text-[color:var(--ink)] disabled:opacity-50 disabled:cursor-not-allowed"
         >
           <Icon name="download" size={18} />
           Export backup
@@ -135,25 +135,25 @@ const json = JSON.stringify(data).replace(/</g, '\\u003c')
       </div>
 
       <div data-testid="export-output" hidden class="flex flex-col gap-1.5">
-        <label class="font-label text-label-sm text-light-on-surface-variant" for="export-code">Backup code</label>
-        <textarea id="export-code" data-testid="export-code" readonly rows="4" class="w-full rounded-lg border-light-outline bg-light-surface-container-lowest font-mono text-mono-sm text-light-on-surface"></textarea>
-        <p class="font-body text-body-sm text-light-on-surface-variant">Copy this code and keep it private.</p>
+        <label class="font-mono text-[11px] text-[color:var(--ink-60)]" for="export-code">Backup code</label>
+        <textarea id="export-code" data-testid="export-code" readonly rows="4" class="w-full border-[color:var(--ink-60)] bg-[color:var(--card)] font-mono text-mono-sm text-[color:var(--ink)]"></textarea>
+        <p class="font-body text-body-sm text-[color:var(--ink-60)]">Copy this code and keep it private.</p>
       </div>
 
       <div class="flex flex-col gap-1.5">
-        <label class="font-label text-label-sm text-light-on-surface-variant" for="import-code">Paste a backup code</label>
-        <textarea id="import-code" data-testid="import-code" rows="4" class="w-full rounded-lg border-light-outline bg-light-surface-container-lowest font-mono text-mono-sm text-light-on-surface"></textarea>
+        <label class="font-mono text-[11px] text-[color:var(--ink-60)]" for="import-code">Paste a backup code</label>
+        <textarea id="import-code" data-testid="import-code" rows="4" class="w-full border-[color:var(--ink-60)] bg-[color:var(--card)] font-mono text-mono-sm text-[color:var(--ink)]"></textarea>
       </div>
 
       <div class="flex flex-wrap items-center gap-3">
-        <button type="button" data-testid="import-tracker" class="min-h-[44px] px-5 inline-flex items-center gap-2 border border-light-outline rounded-full font-label text-label-lg text-light-on-surface hover:bg-light-surface-container">
+        <button type="button" data-testid="import-tracker" class="min-h-[44px] px-5 inline-flex items-center gap-2 border border-[color:var(--ink-60)] font-mono text-[12px] text-[color:var(--ink)] hover:bg-[color:var(--paper)]">
           <Icon name="upload" size={18} />
           Import backup
         </button>
       </div>
 
-      <p role="alert" data-testid="import-error" hidden class="px-3 py-2 bg-light-error-container text-light-on-error-container rounded-lg font-body text-body-sm"></p>
-      <p role="status" data-testid="import-success" hidden class="px-3 py-2 bg-light-surface-variant text-light-primary rounded-lg font-body text-body-sm">Backup imported.</p>
+      <p role="alert" data-testid="import-error" hidden class="px-3 py-2 bg-[color:var(--card)] border border-[color:var(--c-shut)] text-[color:var(--c-shut)] font-body text-body-sm"></p>
+      <p role="status" data-testid="import-success" hidden class="px-3 py-2 bg-[color:var(--paper)] text-[color:var(--c-open)] font-body text-body-sm">Backup imported.</p>
     </section>
   </div>
 

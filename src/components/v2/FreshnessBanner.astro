@@ -10,7 +10,7 @@ const fingerprint = `${status.mode}:${status.lastSuccessfulRun ?? 'none'}`
 ---
 
 <aside
-  class="freshness-banner flex flex-wrap items-center gap-3 px-4 py-3 bg-light-surface-container-low border border-light-outline-variant rounded-lg font-body text-body-sm text-light-on-surface"
+  class="freshness-banner flex flex-wrap items-center gap-3 px-4 py-3 bg-[color:var(--card)] border border-[color:var(--ink-18)] font-body text-body-sm text-[color:var(--ink)]"
   data-freshness-banner
   data-mode={status.mode}
   data-last-successful-run={status.lastSuccessfulRun ?? ''}
@@ -20,15 +20,15 @@ const fingerprint = `${status.mode}:${status.lastSuccessfulRun ?? 'none'}`
   aria-label="Data status"
   hidden={state === 'fresh'}
 >
-  <span class="inline-flex items-center gap-2 font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">
-    <span class="w-2 h-2 rounded-full bg-light-secondary-container inline-block" aria-hidden="true"></span>
+  <span class="inline-flex items-center gap-2 font-mono text-[10px] text-[color:var(--ink-60)] uppercase tracking-[0.14em]">
+    <span class="w-2 h-2 bg-[color:var(--stamp)] inline-block" aria-hidden="true"></span>
     Data status
   </span>
   <p class="freshness-banner__message flex-1 min-w-[12rem]" data-freshness-message>{message}</p>
-  <a class="min-h-[44px] inline-flex items-center font-label text-label-sm text-light-primary underline" href="/about/">How we verify</a>
+  <a class="min-h-[44px] inline-flex items-center font-mono text-[12px] text-[color:var(--ink)] underline underline-offset-4 decoration-[color:var(--ink-18)]" href="/about/">How we verify</a>
   <button
     type="button"
-    class="freshness-banner__dismiss min-h-[44px] px-3 inline-flex items-center rounded-full border border-light-outline font-label text-label-sm text-light-on-surface"
+    class="freshness-banner__dismiss min-h-[44px] px-3 inline-flex items-center border border-[color:var(--ink-60)] font-mono text-[12px] text-[color:var(--ink)] hover:bg-[color:var(--paper)]"
     data-freshness-dismiss
     aria-label="Dismiss data status notice"
   >

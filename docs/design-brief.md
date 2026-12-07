@@ -1,9 +1,9 @@
 # Design brief — Scholarship Tracker
 
-Last updated: 2026-11-29
+Last updated: 2026-12-07
 Owner: design-lead
 Status: approved for the public site
-Design direction: Civic Scholar (the local design source in `new ui/` is not committed)
+Design direction: Civic Scholar, ledger edition (the local design source in `new ui/v2.1` is not committed)
 
 ## 1. Job
 
@@ -62,9 +62,10 @@ Calm, plain-spoken, and specific. Short sentences. No hype. No "unlock your futu
 
 ## 7. Art direction
 
-- Civic Scholar: warm parchment surfaces, white raised cards, a disciplined forest-emerald accent, and deep slate text. The subject is guidance and trust, not finance or entertainment.
-- One saturated accent for the primary action. Everything else is neutral or a tint of the accent.
-- One typeface: Inter Variable, for headings and body. Hierarchy comes from weight, tracking and scale, not from a second face.
+- Civic Scholar, ledger edition: warm parchment surfaces, white record cards with cut corners, a dot-grid paper backdrop, hairline rules, stamp-red marks, and a disciplined forest-emerald status accent. The subject is guidance and trust, not finance or entertainment.
+- Every panel reads like a printed official record: mono labels, tabular numerals, crop marks around the hero, and a status spine on each card. Nothing is rounded; controls are square, pills are gone.
+- One saturated accent for the primary action. Everything else is neutral or a status tint.
+- Type: Lato for headings and body, Newsreader for the display line, Red Hat Mono for labels, metadata and numerals. Hierarchy comes from weight, tracking and scale, not from extra faces.
 - Verification is visible, not loud: the page-level source list, a "last checked" date, and a deadline countdown pill. No fact wears a verified, provisional or unverified badge.
 - Generous space around text. Cards group by proximity and a hairline border; borders are not the primary grouping device.
 - Light and dark modes use the same semantic tokens. Dark mode is a first-class palette, not an inversion.
@@ -76,69 +77,62 @@ Calm, plain-spoken, and specific. Short sentences. No hype. No "unlock your futu
 
 ## 8. Palette
 
-Use the tokens in `src/styles/global.css`. Do not add raw hex values to components.
+Use the ledger tokens in `src/styles/v2.css`. Do not add raw hex values to components.
 
-| Role | Light | Dark |
-| --- | --- | --- |
-| Background | `#fbfaf7` | `#0f131c` |
-| Surface | `#ffffff` | `#111827` |
-| Muted surface | `#f3f4f1` | `#162032` |
-| Text | `#0f172a` | `#f1f5f9` |
-| Muted text | `#475569` | `#94a3b8` |
-| Accent | `#064e3b` | `#4edea3` |
-| Accent hover / active | `#047857` | `#10b981` |
-| Accent tint surface | `#ecfdf5` | `#064e3b` |
-| Accent contrast | `#ffffff` | `#042f1f` |
-| Border (decorative) | `#e5e7eb` | `#1e293b` |
-| Control border | `#7c8c9e` | `#64748b` |
+| Role | Token | Light | Dark |
+| --- | --- | --- | --- |
+| Paper (page) | `--paper` | `#f4f1ea` | `#0a0a0a` |
+| Card | `--card` | `#fbfaf7` | `#141414` |
+| Ink (text) | `--ink` | `#0e2a22` | `#eeeeee` |
+| Muted ink | `--ink-60` | ink at 72% | ink at 68% |
+| Hairline | `--ink-18` | ink at 18% | ink at 16% |
+| Dot grid | `--dot` | ink at 10% | ink at 7% |
+| Stamp (mark, saved) | `--stamp` | `#b53d17` | `#fab283` |
+| Open | `--c-open` | `#177245` | `#7fd88f` |
+| Upcoming | `--c-soon` / `--c-soon-text` | `#d96b1b` / `#b84d08` | `#f5a742` |
+| Closed | `--c-shut` | `#b91c1c` | `#e06c75` |
+| Provider logo plate | `--logo-plate` | `#12211c` | `#0f0f0f` |
 
-Status tokens, each with a surface, text and border value:
+A provider logo file is white-on-transparent, so it sits on the dark `--logo-plate` in both
+themes; a logo with its own colour sits on `--paper`. The plate is a token, never a raw hex.
 
-| Status | Light surface / text / border | Dark surface / text / border |
-| --- | --- | --- |
-| Urgent | `#fef2f2` / `#991b1b` | `#4c0519` / `#fda4af` |
-| Funding | `#e0f2fe` / `#0369a1` | `#0c4a6e` / `#7dd3fc` |
-
-The verified, provisional and unverified tokens stay defined in `src/styles/global.css`
-because the lead pages and the eyebrow label still use that green, but no published fact is
-labelled with them any more. The source list is the proof, not a badge.
+Status tokens carry meaning with a dot, a label and a colour together, never colour alone.
 
 All documented text pairs are at least 4.5:1; control borders at least 3:1. See `docs/design-direction.md` for the measured table.
 
 ## 9. Type and space
 
-- Headings and body: Inter Variable. Headings 700 with negative tracking (`-0.02em` at display sizes); body 400; labels 600–700 with slight positive tracking.
-- Body text is 16px minimum. Measure 45–75ch. Body leading 1.5–1.625.
+- Headings and body: Lato. Display lines: Newsreader. Labels, metadata and numerals: Red Hat Mono. The faces are loaded through `tailwind.config.mjs` (`font-headline`, `font-display`, `font-body`, `font-mono`).
+- Type scale (Tailwind): `display-lg` 36/42, `display-lg-mobile` 28/34, `headline-lg` 24/30, `headline-md` 18/24, `title-md` 16/22, `body-md` 15/22, `body-sm` 13/19, `label-lg` 14/20, `label-sm` 12/16, `mono-sm` 12/16.
+- Body text is 16px minimum in prose. Measure 45–75ch. Body leading 1.5–1.625.
 - Badges, chips, provider names and metadata may use 11–13px; prose and card titles may not.
-- Type scale: `--type-xs` 11px, `--type-sm` 13px, `--type-base` 16px, `--type-lg` 17px, `--type-xl` 20px, `--type-2xl` 24px, `--type-3xl` 30px, `--type-4xl` 36px, `--type-5xl` 44px. Fluid `clamp()` only for the hero heading.
 - Numerals in dates, money and counts use `font-variant-numeric: tabular-nums`.
-- Spacing: 4px base (`--space-1` to `--space-12`). Radius: 8px controls, 12px cards, 16px panels, 999px pills.
+- Spacing: 4px base (`--space-1` to `--space-12`). Corner radius is 0 everywhere; cut corners on primary controls come from `--cut`. No pills, no rounded cards.
+- The `.ledger-card` spine is 3px: `--c-open`, `--c-soon`, `--c-shut` by cycle state.
 - Hierarchy comes from contrast of scale, weight, and space, not from making everything bigger.
 
 ## 10. Motion
 
-Minimal. Fades and small shifts only. No parallax, no bouncing cards, no autoplay. Every transition is disabled under `prefers-reduced-motion: reduce`. Feedback appears under 100ms; anything slower shows progress.
+Minimal. Fades and small shifts only. Rising seal marks and a growing meter are the only loops, and both run once on entry. No parallax, no bouncing cards, no autoplay. Every transition is disabled under `prefers-reduced-motion: reduce`. Feedback appears under 100ms; anything slower shows progress.
 
 ## 11. Token sheet
 
-These are the names to use. The values live in `src/styles/global.css`.
+These are the names to use for the published surface. The values live in `src/styles/v2.css`.
 
 ```css
---color-bg; --color-surface; --color-surface-alt;
---color-text; --color-text-muted;
---color-accent; --color-accent-strong; --color-accent-soft; --color-accent-contrast;
---color-border; --color-control-border; --color-focus-ring;
---color-verified-surface; --color-verified-text; --color-verified-border;
---color-provisional-surface; --color-provisional-text; --color-provisional-border;
---color-unverified-surface; --color-unverified-text; --color-unverified-border;
---color-urgent-surface; --color-urgent-text;
---color-funding-surface; --color-funding-text;
---shadow-card; --shadow-raised;
---font-body; --font-heading;
---type-xs; --type-sm; --type-base; --type-lg; --type-xl; --type-2xl; --type-3xl; --type-4xl; --type-5xl;
---space-1; --space-2; --space-3; --space-4; --space-5; --space-6;
---radius-small; --radius-medium; --radius-large; --radius-pill;
+--paper; --card; --ink; --ink-60; --ink-18; --dot;
+--stamp; --c-open; --c-soon; --c-soon-text; --c-shut; --cut; --logo-plate;
 ```
+
+Component classes: `.page-shell` (dot grid), `.crop` (registration marks), `.stamp` (double-ring
+mark), `.u` (stamped underline), `.dial` (status dial), `.meter` (segmented bar), `.sec`
+(numbered section rule), `.rule`, `.lattice`, `.ledger-card` (status spine), `.cut-btn` (cut-corner
+primary), `.ledger-chip`, `.seal`, `.nav-link`.
+
+The older Material tokens (`--v2-*`, `--color-*` in `src/styles/global.css`) remain defined
+because legacy utilities such as `light-*` still resolve to them, but no published surface should
+use them for new work. The verified, provisional and unverified tokens stay defined for the lead
+pages and the eyebrow label; no published fact is labelled with them.
 
 ## 12. Definition of done
 
