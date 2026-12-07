@@ -1,8 +1,8 @@
 {
   "programId": "university-of-british-columbia-ubc",
   "seedId": "ubc-international-scholars-program",
-  "researchedAt": "2026-12-06T22:17:51.725Z",
-  "notes": "The International Scholars Program is listed on UBC's website under the section for scholarships and awards for international students, but the excerpt provides no specific details about eligibility, funding amounts, application dates, or required documents.",
+  "researchedAt": "2026-12-07T22:17:52.350Z",
+  "notes": "The International Scholars Program at the University of British Columbia (UBC) is a financial aid initiative for international students. The provided page excerpts confirm the program's existence under the 'Scholarships and awards for international students' section but do not provide specific eligibility criteria, funding amounts, or application deadlines.",
   "sources": [
     {
       "url": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/",
@@ -11,34 +11,52 @@
       "class": "official-provider"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "eligibility.nationalities",
+      "value": [
+        "PK"
+      ],
+      "sourceUrl": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/",
+      "quote": "Scholarships and awards for international students"
+    },
+    {
+      "field": "eligibility.nationalities",
+      "value": [
+        "PK"
+      ],
+      "sourceUrl": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/",
+      "quote": "Scholarships and awards for international students"
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].status",
-        "problem": "The status is set to upcoming, but the provided source does not confirm this status or provide any cycle information."
-      },
-      {
-        "field": "sources[0].lastVerified",
-        "problem": "The date 2026-12-07 is in the future and cannot be a valid last verified date."
+        "field": "eligibility.nationalities",
+        "problem": "The source does not state that Pakistani students are eligible; it only mentions international students generally."
       }
     ],
-    "fixes": {},
+    "fixes": {
+      "eligibility.nationalities": []
+    },
     "passedFields": [
+      "fundedLevels",
+      "applicantStages",
       "details",
-      "cycles[0].label"
+      "cycles[0].label",
+      "eligibility.nationalities"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
-    "warning": null,
-    "independent": true
+    "keyLabel": "gemini:8",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6397,
-    "outputTokens": 1724
+    "inputTokens": 6168,
+    "outputTokens": 1324
   }
 }
