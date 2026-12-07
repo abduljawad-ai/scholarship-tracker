@@ -1,8 +1,8 @@
 {
   "programId": "mastercard-foundation",
   "seedId": "mastercard-foundation-scholars-program",
-  "researchedAt": "2026-12-05T03:15:07.854Z",
-  "notes": "The Mastercard Foundation Scholars Program provides comprehensive financial, academic, and psychosocial support to students from underrepresented backgrounds through a network of partner universities and NGOs globally, with application processes managed individually by each partner institution.",
+  "researchedAt": "2026-12-07T22:17:52.350Z",
+  "notes": "The Mastercard Foundation Scholars Program is a global initiative implemented through partner universities and NGOs to provide comprehensive financial, academic, and psychosocial support to students from underrepresented backgrounds, with application processes managed individually by each partner institution.",
   "sources": [
     {
       "url": "https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/",
@@ -13,8 +13,14 @@
   ],
   "support": [
     {
+      "field": "eligibility.other",
+      "value": "Students from underrepresented backgrounds",
+      "sourceUrl": "https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/",
+      "quote": "The Mastercard Foundation Scholars Program is implemented through our partner universities and NGOs that serve young people from underrepresented backgrounds."
+    },
+    {
       "field": "funding.otherBenefits",
-      "value": "accommodation",
+      "value": "tuition fees",
       "sourceUrl": "https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/",
       "quote": "Financial support includes, but is not limited to, tuition fees, accommodation, books and other academic materials, mentoring, counselling, leadership development, and a return air ticket to a Mastercard Foundation Scholar’s country of origin, if necessary."
     },
@@ -23,12 +29,6 @@
       "value": "Research the application guidelines or contact the institution of their choice directly for more information.",
       "sourceUrl": "https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/",
       "quote": "We recommend that applicants research the application guidelines or contact the institution of their choice directly for more information."
-    },
-    {
-      "field": "guide.tips",
-      "value": "Check the Program website of the partner institution(s) of your choice for the specific deadline.",
-      "sourceUrl": "https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/",
-      "quote": "Please check the Program website of the partner institution(s) of your choice for the specific deadline."
     }
   ],
   "verifier": {
@@ -36,11 +36,11 @@
     "problems": [
       {
         "field": "fundedLevels",
-        "problem": "The draft is missing the funded levels (secondary, undergraduate, master's) explicitly mentioned in the source."
+        "problem": "The draft is missing the funded levels (secondary, undergraduate, master) explicitly mentioned in the source."
       },
       {
         "field": "details",
-        "problem": "The details block lists 'Middle East' as a partner location, but the source text says 'Middle East' is a location where they have partners, which is consistent, but the list is incomplete compared to the source text which also includes 'Africa'."
+        "problem": "The details block for Financial Support Coverage includes 'tuition fees' as a separate item, but the draft's 'funding.tuitionCovered' field is already set to true, and the list in the details block is redundant with the 'funding.otherBenefits' field."
       }
     ],
     "fixes": {},
@@ -49,7 +49,6 @@
       "funding.type",
       "funding.otherBenefits",
       "guide.steps",
-      "guide.tips",
       "cycles[0].label"
     ],
     "provider": "gemini",
@@ -61,7 +60,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6603,
-    "outputTokens": 2922
+    "inputTokens": 6669,
+    "outputTokens": 2147
   }
 }
