@@ -1,0 +1,79 @@
+---
+// One page-level provenance list, exactly as the v2 detail page shows it.
+// There is no trust score and no per-fact URL: this list is the proof.
+import Icon from './Icon.astro'
+import { formatDate } from '../../lib/format'
+import type { ProgramSource } from '../../lib/schema'
+
+interface Props {
+  sources: ProgramSource[]
+  checkedAt: string | null
+  verified: boolean
+}
+
+const { sources, checkedAt, verified } = Astro.props
+
+function hostOf(url: string): string {
+  try {
+    return new URL(url).hostname.replace(/^www\./, '')
+  } catch {
+    return url
+  }
+}
+
+/** The page path names a source when it carries no title. "/" adds nothing. */
+function pathOf(url: string): string | null {
+  try {
+    const path = new URL(url).pathname.replace(/\/+$/, '')
+    return path === '' ? null : path.replace(/^\/+/, '/')
+  } catch {
+    return null
+  }
+}
+---
+
+<details class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5" data-testid="sources-panel">
+  <summary class="min-h-[44px] flex items-center justify-between gap-4 cursor-pointer font-headline text-headline-md text-light-on-surface list-none">
+    <span class="inline-flex items-center gap-2 min-w-0">
+      <Icon name="link" class="text-light-primary" size={20} />
+      <span>Where this comes from ({sources.length})</span>
+    </span>
+    <span class:list={['font-label text-label-sm shrink-0', verified ? 'text-light-on-surface-variant' : 'text-light-secondary']}>
+      {verified ? 'Official sources' : 'Unverified reports'}
+    </span>
+  </summary>
+
+  <ul class="mt-4 pt-4 border-t border-light-outline-variant flex flex-col gap-2">
+    {sources.map((source) => {
+      const host = hostOf(source.url)
+      // A missing title must not print the host twice. Name the page by its
+      // path instead, so two sources on one domain stay distinguishable.
+      const title = source.title ?? host
+      const detail = source.title !== null ? host : pathOf(source.url)
+      return (
+        <li>
+          <a
+            href={source.url}
+            rel="noopener noreferrer"
+            target="_blank"
+            data-source-link
+            class="min-h-[44px] px-3 py-2 -mx-3 rounded-md flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-body-sm hover:bg-light-surface-container-low"
+          >
+            <span class="font-label text-light-on-surface min-w-0 break-words">{title}</span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
+              {detail !== null ? `${detail} · ` : ''}
+              {source.lastVerified !== '' ? `Checked ${formatDate(source.lastVerified)}` : ''}
+            </span>
+          </a>
+        </li>
+      )
+    })}
+  </ul>
+
+  {checkedAt !== null && (
+    <p class="mt-3 font-body text-body-sm text-light-on-surface-variant">
+      Last checked {formatDate(checkedAt)}. Confirm anything important on the official page before
+      you apply.
+    </p>
+  )}
+</details>

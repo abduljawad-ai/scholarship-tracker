@@ -7,7 +7,7 @@ interface SeedProgram {
   verification: string
   eligibility: { other: string[] }
   guide: { timeline: string[] } | null
-  cycles: Array<{ label: string; dates: { deadline: string | null } }>
+  cycles: Array<{ cycleId: string; label: string; dates: { deadline: string | null } }>
 }
 
 /**
@@ -23,6 +23,7 @@ function seed(programId: string): SeedProgram {
 test('a listing with no application link shows no Apply button', async ({ page }) => {
   await page.goto('/listing/dutch-ministry-of-education-culture-and-science-nuffic/')
   await expect(page.getByRole('link', { name: /^Apply/i })).toHaveCount(0)
+  await expect(page.locator('[data-summary-apply]')).toHaveText('No apply link')
   await expect(page.getByText(/No application link listed/i).first()).toBeVisible()
 })
 
@@ -40,16 +41,15 @@ test('a listing never claims the reader is likely eligible', async ({ page }) =>
 
 test('funding renders from the program record', async ({ page }) => {
   await page.goto('/listing/chevening-pakistan/')
-  await expect(page.getByRole('heading', { name: /^Funding$/ })).toBeVisible()
-  // The verified record confirms full funding and covered tuition; an
-  // unconfirmed stipend is never invented to fill the gap.
+  await expect(page.getByRole('heading', { name: /^Funding$/ }).first()).toBeVisible()
   await expect(page.getByText(/^Fully funded$/).first()).toBeVisible()
-  await expect(page.getByText(/Tuition fees covered/i).first()).toBeVisible()
+  await expect(page.getByText(/Tuition covered/i).first()).toBeVisible()
 })
 
 test('a missing deadline says Not listed, never a guessed date', async ({ page }) => {
   await page.goto('/listing/daad-epos/')
   await expect(page.getByText('Not listed').first()).toBeVisible()
+  await expect(page.locator('[data-summary-deadline]')).toHaveText('Not listed')
 })
 
 test('an upcoming cycle never claims applications are open now', async ({ page }) => {
@@ -57,9 +57,7 @@ test('an upcoming cycle never claims applications are open now', async ({ page }
   await expect(page.locator('[data-summary-status-text]')).toHaveText('Upcoming')
   await expect(page.locator('[data-summary-apply]')).toHaveText('Not open yet')
   // The application page is still one click away, but the label says what it is.
-  await expect(page.locator('.apply-bar .button--primary')).toContainText(
-    'Open the Annual application page',
-  )
+  await expect(page.locator('[data-primary-action]')).toContainText('Apply for Annual')
 })
 
 test('an unverified listing never renders its reported deadline as a date', async ({ page }) => {
@@ -74,20 +72,19 @@ test('an unverified listing never renders its reported deadline as a date', asyn
 
   await page.goto('/listing/king-abdullah-university-of-science-and-technology-kaust/')
   await expect(page.locator('[data-summary-deadline]')).toHaveText('Not listed')
-  await expect(page.locator('.status-panel__deadline-value').first()).toHaveText('Not listed')
   for (const deadline of reported) {
     await expect(page.locator(`time[datetime="${deadline}"]`)).toHaveCount(0)
   }
-  await expect(page.locator('.timeline-list time')).toHaveCount(0)
+  await expect(page.locator('[data-cycle-panel] time')).toHaveCount(0)
 })
 
 test('one source panel replaces the per-fact trust UI', async ({ page }) => {
   await page.goto('/listing/chevening-pakistan/')
-  const panel = page.locator('.sources-panel')
+  const panel = page.getByTestId('sources-panel')
   await expect(panel.getByText(/Where this comes from \(\d+\)/)).toBeVisible()
 
   await panel.locator('summary').click()
-  const links = panel.locator('.sources-panel__link')
+  const links = panel.locator('[data-source-link]')
   await expect(links.first()).toBeVisible()
   expect(await links.count()).toBeGreaterThan(0)
 
@@ -124,8 +121,9 @@ test('guide, documents, and sources render', async ({ page }) => {
 test('tracker save persists across reload', async ({ page }) => {
   await page.goto('/listing/chevening-pakistan/')
   await page.getByRole('button', { name: /save/i }).click()
+  await expect(page.getByRole('button', { name: /saved/i })).toHaveAttribute('aria-pressed', 'true')
   await page.reload()
-  await expect(page.getByText(/saved/i).first()).toBeVisible()
+  await expect(page.getByRole('button', { name: /saved/i })).toHaveAttribute('aria-pressed', 'true')
 })
 
 test('archived-only program page shows a closed cycle and no Apply button', async ({ page }) => {
@@ -143,47 +141,40 @@ test('share link is hydrated in every cycle panel', async ({ page }) => {
   const hrefs = await links.evaluateAll((els) => els.map((e) => (e as HTMLAnchorElement).getAttribute('href') ?? ''))
   for (const href of hrefs) {
     expect(href).toMatch(/^https:\/\/wa\.me\/\?text=/)
-    expect(href).toContain('erasmus-mundus-joint-masters')
+    expect(decodeURIComponent(href)).toContain('erasmus-mundus-joint-masters')
   }
 })
 
-test('the detail page uses the landing shell and answer-first summary', async ({ page }) => {
+test('the detail page uses the v2 shell and answer-first summary', async ({ page }) => {
   await page.goto('/listing/chevening-pakistan/')
 
-  await expect(page.locator('body')).toHaveClass(/landing-page/)
   await expect(page.locator('body')).toHaveClass(/listing-page/)
-  await expect(page.locator('.site-header')).toHaveClass(/site-header--landing/)
-  await expect(page.locator('.detail-summary__title')).toHaveText(/Chevening/)
-  await expect(page.locator('.detail-answer')).toHaveCount(3)
-  await expect(page.locator('.detail-summary__flag')).toBeVisible()
-  await expect(page.locator('.sources-panel')).toBeVisible()
+  await expect(page.locator('header')).toBeVisible()
+  await expect(page.locator('#scholarship-title')).toHaveText(/Chevening/)
+  await expect(page.locator('[data-summary-deadline]')).toHaveCount(1)
+  await expect(page.locator('[data-summary-apply]')).toHaveCount(1)
+  await expect(page.getByTestId('sources-panel')).toBeVisible()
 
   const family = await page.locator('body').evaluate((el) => getComputedStyle(el).fontFamily)
-  expect(family).toContain('Inter Variable')
+  expect(family).toContain('Lato')
 })
 
 test('a rich listing renders the permanent reading sections', async ({ page }) => {
   await page.goto('/listing/daad-epos/')
   for (const name of [/key dates/i, /funding/i, /eligibility/i, /documents/i, /how to apply/i]) {
-    await expect(page.getByRole('heading', { name })).toBeVisible()
+    await expect(page.getByRole('heading', { name }).first()).toBeVisible()
   }
-  await expect(page.locator('.funding-panel__value')).toHaveText('€992')
-  await expect(page.getByText('€992 a month')).toBeVisible()
-  await expect(page.getByText('Tuition fees covered')).toBeVisible()
-  await expect(page.getByText('Travel allowance')).toBeVisible()
-  await expect(page.getByText('Good to know')).toBeVisible()
+  await expect(page.getByText('€992 a month').first()).toBeVisible()
+  await expect(page.getByText(/Tuition covered/i).first()).toBeVisible()
+  await expect(page.getByText(/Travel allowance/i).first()).toBeVisible()
 })
 
 test('a sparse listing omits sections it has no data for', async ({ page }) => {
   await page.goto('/listing/knight-hennessy-scholars-stanford/')
-  await expect(page.getByRole('heading', { name: /key dates/i })).toBeVisible()
+  await expect(page.getByRole('heading', { name: /key dates/i }).first()).toBeVisible()
   await expect(page.getByRole('heading', { name: /documents/i })).toHaveCount(0)
   await expect(page.getByRole('heading', { name: /how to apply/i })).toHaveCount(0)
   await expect(page.getByRole('heading', { name: /more from the official page/i })).toHaveCount(0)
-  const emptyBodies = await page.locator('.section-card__body').evaluateAll((els) =>
-    els.filter((el) => (el.textContent ?? '').trim().length === 0).length,
-  )
-  expect(emptyBodies).toBe(0)
 })
 
 test('eligibility omits missing facts instead of printing Not listed rows', async ({ page }) => {
@@ -195,15 +186,14 @@ test('eligibility omits missing facts instead of printing Not listed rows', asyn
 
 test('eligibility names the country, not the stored ISO code', async ({ page }) => {
   await page.goto('/listing/daad-epos/')
-  const openTo = page.locator('.elig-meta__item', { hasText: 'Open to' }).locator('.elig-meta__value')
-  await expect(openTo).toHaveText('Pakistan')
+  await expect(page.locator('#cycle-2027-eligibility').getByText('Open to Pakistan')).toBeVisible()
 })
 
 test('a cycle with no dates shows one honest deadline cell, not four empty ones', async ({
   page,
 }) => {
   await page.goto('/listing/daad-epos/')
-  const cells = page.locator('.timeline-list > div')
+  const cells = page.locator('#cycle-2027-dates dl > div')
   await expect(cells).toHaveCount(1)
   await expect(cells.first()).toContainText('Deadline')
   await expect(cells.first()).toContainText('Not listed')
@@ -215,7 +205,7 @@ test('other requirements render as separate rows, never a run-on paragraph', asy
 }) => {
   const requirements = seed('daad-epos').eligibility.other
   await page.goto('/listing/daad-epos/')
-  const rows = page.locator('.requirement-list > li')
+  const rows = page.locator('#cycle-2027-eligibility .requirement-list > li')
   await expect(rows).toHaveCount(requirements.length)
   for (const [index, requirement] of requirements.entries()) {
     await expect(rows.nth(index)).toHaveText(requirement)
@@ -229,10 +219,8 @@ test('the provider timeline appears when it exists', async ({ page }) => {
   expect(timeline.length).toBeGreaterThan(0)
 
   await page.goto('/listing/tempus-public-foundation-ministry-of-foreign-affairs-and-tra/')
-  // Every cycle panel is server-rendered; assert against the one on screen.
-  const panel = page.locator('[data-cycle-panel]:visible').first()
-  await expect(panel.getByText('What happens next')).toBeVisible()
-  await expect(panel.getByText(timeline[0]!)).toBeVisible()
+  await expect(page.getByText('What happens next').first()).toBeVisible()
+  await expect(page.getByText(timeline[0]!).first()).toBeVisible()
 })
 
 test('a 74-field list does not overflow at 360px', async ({ page }) => {
@@ -243,11 +231,11 @@ test('a 74-field list does not overflow at 360px', async ({ page }) => {
   expect(scrollWidth).toBeLessThanOrEqual(360)
 })
 
-test('the reading rail and jump links only point at rendered sections', async ({ page }) => {
+test('every jump link points at a rendered section', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/listing/knight-hennessy-scholars-stanford/')
 
-  const links = page.locator('.detail-toc a')
+  const links = page.locator('nav[aria-label="Section navigation"] a')
   expect(await links.count()).toBeGreaterThan(0)
   for (const href of await links.evaluateAll((els) =>
     els.map((el) => (el as HTMLAnchorElement).getAttribute('href') ?? ''),
@@ -255,30 +243,9 @@ test('the reading rail and jump links only point at rendered sections', async ({
     expect(href.startsWith('#')).toBe(true)
     await expect(page.locator(href)).toHaveCount(1)
   }
-
-  // A program with two cycles renders one rail per panel; only the active
-  // panel is visible, so scope the assertion to that rail.
-  const rail = await page
-    .locator('.detail-rail:visible')
-    .first()
-    .evaluate((el) => getComputedStyle(el).position)
-  expect(rail).toBe('sticky')
 })
 
-test('the mobile jump list appears and the rail follows the reading sheet', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 })
-  await page.goto('/listing/chevening-pakistan/')
-
-  await expect(page.locator('.detail-jump')).toBeVisible()
-  const sheet = await page.locator('.detail-sheet').boundingBox()
-  const rail = await page.locator('.detail-rail').boundingBox()
-  expect(sheet!.y).toBeLessThan(rail!.y)
-})
-
-test('changing cycle updates the summary and keeps panels readable without JS', async ({
-  page,
-  browser,
-}) => {
+test('every cycle is readable on the page, with no tabs and without JS', async ({ page, browser }) => {
   const [current, next] = seed('iba-karachi-nthp').cycles
   expect(current?.dates.deadline).not.toBeNull()
   expect(next?.dates.deadline).not.toBeNull()
@@ -286,8 +253,9 @@ test('changing cycle updates the summary and keeps panels readable without JS', 
   const nextDeadline = formatDate(next!.dates.deadline!)
 
   await page.goto('/listing/iba-karachi-nthp/')
-  await page.getByRole('tab', { name: next!.label }).click()
-  await expect(page.locator('[data-summary-deadline]').first()).toHaveText(nextDeadline)
+  await expect(page.getByRole('tab')).toHaveCount(0)
+  await expect(page.getByText(currentDeadline).first()).toBeVisible()
+  await expect(page.getByText(nextDeadline).first()).toBeVisible()
 
   const noJs = await browser.newContext({ javaScriptEnabled: false })
   const noJsPage = await noJs.newPage()
@@ -300,7 +268,7 @@ test('changing cycle updates the summary and keeps panels readable without JS', 
 test('an open cycle with a real URL shows one primary Apply action', async ({ page }) => {
   await page.goto('/listing/fauji-foundation-pakistan/')
   await expect(page.getByRole('link', { name: /^Apply/i })).toBeVisible()
-  const visiblePrimary = await page.locator('.button--primary').evaluateAll((els) =>
+  const visiblePrimary = await page.locator('[data-primary-action]').evaluateAll((els) =>
     els.filter((el) => el.getClientRects().length > 0).length,
   )
   expect(visiblePrimary).toBe(1)

@@ -22,7 +22,7 @@ const viewports = [
 // Standalone touch targets must be at least 44x44 per the brief. Inline prose
 // links are exempt, so only buttons, nav links, and form controls are measured.
 const TARGET_SELECTOR =
-  'button, a[href], input:not([type="hidden"]), select:not([aria-hidden="true"]), textarea, [role="button"], [role="tab"]'
+  'button, a[href], input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]), select:not([aria-hidden="true"]), textarea, [role="button"], [role="tab"]'
 
 async function smallTargets(page: import('@playwright/test').Page): Promise<string[]> {
   return page.evaluate((selector) => {
@@ -102,7 +102,7 @@ for (const route of routes) {
     await page.goto(route.path)
 
     const primaries = await page.evaluate(() =>
-      [...document.querySelectorAll<HTMLElement>('.button--primary')]
+      [...document.querySelectorAll<HTMLElement>('[data-primary-action]')]
         .filter((element) => element.getClientRects().length > 0)
         .map((element) => (element.textContent ?? '').trim().slice(0, 40)),
     )

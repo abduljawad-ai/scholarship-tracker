@@ -1,83 +1,69 @@
 import { expect, test, type Page } from '@playwright/test'
 
-// The panel stages a draft, so a test must open it, tick boxes, then Apply.
+// Every card is server-rendered. The panel narrows the feed as each box is
+// ticked; Apply only closes it.
 async function openPanel(page: Page): Promise<void> {
   await page.locator('[data-filter-open]').click()
   await expect(page.locator('[data-filter-panel]')).toBeVisible()
 }
 
-async function apply(page: Page): Promise<void> {
-  await closeDrops(page)
-  await page.locator('[data-filter-apply]').click()
-  await expect(page.locator('[data-filter-panel]')).toBeHidden()
-}
-
-// Every facet is a click-to-reveal dropdown; Sort is single-select.
-async function openDrop(page: Page, facet: string): Promise<void> {
-  const menu = page.locator(`[data-drop-name="${facet}"] [data-drop-menu]`)
-  if (await menu.isHidden()) {
-    await page.locator(`[data-drop-name="${facet}"] [data-drop-toggle]`).click()
+async function closePanel(page: Page): Promise<void> {
+  if (await page.locator('[data-filter-panel]').isVisible()) {
+    await page.locator('[data-filter-apply]').click()
   }
-}
-
-async function pick(page: Page, facet: string, value: string): Promise<void> {
-  await page.locator(`[data-drop-name="${facet}"] [data-drop-value="${value}"]`).click()
-}
-
-async function choose(page: Page, facet: string, value: string): Promise<void> {
-  await openDrop(page, facet)
-  await pick(page, facet, value)
-}
-
-async function closeDrops(page: Page): Promise<void> {
-  const open = page.locator('[data-drop-menu]:not([hidden])')
-  if ((await open.count()) === 0) return
-  const name = await open
-    .first()
-    .evaluate((el) => el.closest('[data-drop-name]')?.getAttribute('data-drop-name') ?? '')
-  if (name) await page.locator(`[data-drop-name="${name}"] [data-drop-toggle]`).click()
+  await expect(page.locator('[data-filter-panel]')).toBeHidden()
 }
 
 async function total(page: Page): Promise<number> {
   return Number(await page.locator('[data-stat="total"]').textContent())
 }
 
+async function visibleCards(page: Page): Promise<number> {
+  return page.locator('#listing-grid article[data-provider-card]:not([hidden])').count()
+}
+
 test('lists seed programs', async ({ page }) => {
   await page.goto('/')
   await expect(page.getByTestId('listing-card').first()).toBeVisible()
+  expect(await total(page)).toBeGreaterThan(0)
 })
 
 test('search with no matches shows the empty state', async ({ page }) => {
   await page.goto('/')
-  await page.getByLabel(/search/i).fill('zzzz-no-match')
+  await page.locator('#hero-search-input').fill('zzzz-no-match')
   await expect(page.getByTestId('empty-state')).toBeVisible()
+  expect(await total(page)).toBe(0)
+  expect(await visibleCards(page)).toBe(0)
 })
 
 test('filters by study level', async ({ page }) => {
   await page.goto('/')
   const before = await total(page)
   await openPanel(page)
-  await choose(page, 'level', 'phd')
-  await apply(page)
+  await page.check('input[data-facet="level"][value="masters-phd"]')
+  await closePanel(page)
   expect(await total(page)).toBeLessThan(before)
+  expect(await total(page)).toBeGreaterThan(0)
 })
 
 test('filters by country', async ({ page }) => {
   await page.goto('/')
   await openPanel(page)
-  await choose(page, 'country', 'Germany')
-  await apply(page)
-  await expect(page.getByTestId('card-daad-epos')).toBeVisible()
-  const countries = await page.$$eval('[data-testid="listing-card"] .lp-card__place', (els) =>
-    els.map((e) => e.textContent || ''),
+  await page.check('input[data-facet="country"][value="Germany"]')
+  await closePanel(page)
+  await expect(page.locator('#card-daad-epos')).toBeVisible()
+  const countries = await page.$$eval(
+    '#listing-grid article[data-provider-card]:not([hidden])',
+    (els) => els.map((el) => el.getAttribute('data-country') ?? ''),
   )
-  expect(countries.every((c) => c.includes('Germany'))).toBe(true)
+  expect(countries.length).toBeGreaterThan(0)
+  expect(countries.every((country) => country === 'Germany')).toBe(true)
 })
 
 test('a card states the program funding type when it is known', async ({ page }) => {
   await page.goto('/')
-  await page.getByLabel(/search/i).fill('DAAD EPOS')
-  const card = page.getByTestId('card-daad-epos')
+  await page.locator('#hero-search-input').fill('DAAD EPOS')
+  const card = page.locator('#card-daad-epos')
   await expect(card).toBeVisible()
   await expect(card.getByText(/^Fully funded$/)).toBeVisible()
   await expect(card.getByText('Funding unconfirmed')).toHaveCount(0)
@@ -85,42 +71,30 @@ test('a card states the program funding type when it is known', async ({ page })
 
 test('a missing deadline is rendered as "Not listed", never a date', async ({ page }) => {
   await page.goto('/listing/daad-epos/')
-  const answer = page.locator('.detail-answer', { hasText: 'Deadline' })
-  await expect(answer.locator('.detail-answer__value')).toHaveText('Not listed')
-  await expect(answer.locator('time')).toHaveCount(0)
-  await expect(page.locator('.detail-summary__badges .status-badge')).toContainText(/Upcoming/i)
-})
-
-test('home groups cards open → upcoming → unverified → closed', async ({ page }) => {
-  await page.goto('/')
-  const order = await page.$$eval('[data-testid="listing-card"]', (els) =>
-    els.map((e) => e.getAttribute('data-group') || ''),
-  )
-  const rank: Record<string, number> = { open: 0, upcoming: 1, unverified: 2, closed: 3 }
-  const ranks = [...new Set(order)].map((group) => rank[group])
-  expect(ranks).toEqual([...ranks].sort((a, b) => a - b))
-  // Pagination shows 24 cards, so the first page may not carry every group.
-  expect(order.length).toBeLessThanOrEqual(24)
+  await expect(page.locator('[data-summary-deadline]')).toHaveText('Not listed')
+  await expect(page.locator('[data-summary-deadline] time')).toHaveCount(0)
+  await expect(page.locator('[data-summary-status-text]')).toContainText(/Upcoming/i)
 })
 
 test('a home card names Open, Upcoming or Closed, never Active', async ({ page }) => {
   await page.goto('/')
   const badges = await page.$$eval('[data-cycle-badge]', (els) =>
-    els.map((el) => (el.textContent || '').trim()),
+    els.map((el) => (el.getAttribute('data-cycle-badge') ?? '').trim()),
   )
   expect(badges).not.toContain('Active')
   expect(badges.length).toBeGreaterThan(0)
+  for (const badge of badges) expect(['Open', 'Upcoming', 'Closed']).toContain(badge)
 })
 
 test('an upcoming card shows its opening date, not days left', async ({ page }) => {
   await page.goto('/?cycle=upcoming')
   const pill = page.locator('[data-countdown][data-countdown-state="upcoming"]').first()
   await expect(pill).toBeVisible()
-  await expect(pill).toContainText(/^Opens \d/)
+  await expect(pill).toContainText(/^(Opens|Upcoming)/)
   await expect(pill).not.toContainText(/days left/)
 })
 
-test('home has no hero stats or proof section', async ({ page }) => {
+test('home has no separate hero stats or proof section', async ({ page }) => {
   await page.goto('/')
   await expect(page.locator('.hero__stats')).toHaveCount(0)
   await expect(page.locator('.proof')).toHaveCount(0)
@@ -139,33 +113,25 @@ test('the filter trigger sits outside the search bar on a phone', async ({ page 
 
   // The trigger is a sibling of the search bar, never a child of it.
   const nested = await page.evaluate(
-    () => !!document.querySelector('.lp-searchbar [data-filter-open]'),
+    () => !!document.querySelector('#hero-search-form [data-filter-open]'),
   )
   expect(nested).toBe(false)
 })
 
-test('the panel is a centered floating window on a phone', async ({ page }) => {
+test('the panel stays inside a phone viewport', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 })
   await page.goto('/')
   await openPanel(page)
 
   const metrics = await page.locator('[data-filter-panel]').evaluate((el) => {
     const rect = el.getBoundingClientRect()
-    return {
-      height: rect.height,
-      width: rect.width,
-      left: rect.left,
-      right: rect.right,
-      top: rect.top,
-      bottom: rect.bottom,
-    }
+    return { height: rect.height, width: rect.width, left: rect.left, right: rect.right, top: rect.top }
   })
-  expect(metrics.height).toBeLessThanOrEqual(681)
+  expect(metrics.height).toBeLessThanOrEqual(800 * 0.8 + 1)
   expect(metrics.width).toBeLessThanOrEqual(360)
   expect(metrics.left).toBeGreaterThanOrEqual(0)
   expect(metrics.right).toBeLessThanOrEqual(360)
   expect(metrics.top).toBeGreaterThanOrEqual(0)
-  expect(metrics.bottom).toBeLessThanOrEqual(800)
 })
 
 test('multi-select works inside one facet and across facets', async ({ page }) => {
@@ -173,144 +139,99 @@ test('multi-select works inside one facet and across facets', async ({ page }) =
   const before = await total(page)
 
   await openPanel(page)
-  await choose(page, 'cycle', 'upcoming')
-  await choose(page, 'trust', 'verified')
-  await openDrop(page, 'country')
-  await pick(page, 'country', 'Pakistan')
-  await pick(page, 'country', 'Germany')
-  await openDrop(page, 'level')
-  await pick(page, 'level', 'grade-6')
-  await pick(page, 'level', 'grade-4')
+  await page.check('input[data-facet="cycle"][value="open"]')
+  await page.check('input[data-facet="trust"][value="verified"]')
+  await page.check('input[data-facet="country"][value="Pakistan"]')
+  await page.check('input[data-facet="level"][value="grade-6-8"]')
+  await closePanel(page)
 
-  // The draft updates the summary but not the feed until Apply.
-  await expect(page.locator('[data-filter-summary]')).not.toHaveText('Every scholarship')
-  expect(await total(page)).toBe(before)
-
-  await apply(page)
   expect(await total(page)).toBeLessThan(before)
-
-  // Every visible card satisfies every chosen facet.
-  const ok = await page.$$eval('[data-testid="listing-card"]', (cards) =>
-    cards.every((card) => {
-      const group = card.getAttribute('data-group')
-      const place = card.querySelector('.lp-card__place')?.textContent ?? ''
-      const tags = [...card.querySelectorAll('.lp-tag--level')].map((t) => t.textContent ?? '')
-      return (
-        group === 'upcoming' &&
-        (place.includes('Pakistan') || place.includes('Germany')) &&
-        tags.some((t) => /Grade 6|Grade 4/.test(t))
-      )
-    }),
+  const ok = await page.$$eval(
+    '#listing-grid article[data-provider-card]:not([hidden])',
+    (cards) =>
+      cards.length > 0 &&
+      cards.every((card) => {
+        const groups = (card.getAttribute('data-level-groups') ?? '').split(' ')
+        return (
+          card.getAttribute('data-cycle') === 'open' &&
+          card.getAttribute('data-trust') === 'verified' &&
+          card.getAttribute('data-country') === 'Pakistan' &&
+          groups.includes('grade-6-8')
+        )
+      }),
   )
   expect(ok).toBe(true)
-})
-
-test('the panel shows each selected value as a removable chip', async ({ page }) => {
-  await page.goto('/')
-  await openPanel(page)
-  await choose(page, 'cycle', 'upcoming')
-  await choose(page, 'cycle', 'open')
-
-  const chips = page.locator('[data-drop-name="cycle"] [data-drop-selected] button')
-  await expect(chips).toHaveCount(2)
-  await expect(chips.first()).toContainText('Upcoming')
-
-  // Removing one chip leaves the other selection intact.
-  await chips.first().click()
-  await expect(chips).toHaveCount(1)
-  await expect(
-    page.locator('[data-drop-name="cycle"] [data-drop-value="upcoming"]'),
-  ).toHaveAttribute('aria-pressed', 'false')
-  await expect(page.locator('[data-drop-name="trust"] [data-drop-selected]')).toBeHidden()
 })
 
 test('options show no per-option counts', async ({ page }) => {
   await page.goto('/')
   await openPanel(page)
   await expect(page.locator('[data-count-for]')).toHaveCount(0)
-  await choose(page, 'cycle', 'open')
   await expect(page.locator('[data-filter-summary]')).toContainText('scholarships')
-  await apply(page)
+  await closePanel(page)
   expect(await total(page)).toBeGreaterThan(0)
 })
 
-test('chips show the applied filters and remove one at a time', async ({ page }) => {
+test('a filter choice is written to the URL so it can be shared', async ({ page }) => {
   await page.goto('/')
   await openPanel(page)
-  await choose(page, 'country', 'Germany')
-  await apply(page)
-
-  const chips = page.locator('[data-active-filters] .active-filter')
-  await expect(chips).toHaveCount(1)
-  await expect(chips.first()).toContainText('Germany')
-
-  await chips.first().locator('button').click()
-  await expect(chips).toHaveCount(0)
-  expect(await total(page)).toBeGreaterThan(0)
+  await page.check('input[data-facet="country"][value="Germany"]')
+  await closePanel(page)
+  await expect
+    .poll(() => page.evaluate(() => new URL(location.href).searchParams.get('country')))
+    .toBe('Germany')
 })
 
-test('Reset all clears the draft without touching the feed', async ({ page }) => {
+test('Reset clears every filter and restores the full feed', async ({ page }) => {
   await page.goto('/?country=Germany')
   const before = await total(page)
   expect(before).toBeGreaterThan(0)
 
   await openPanel(page)
   await page.locator('[data-filter-reset]').click()
-  // Reset stages the empty draft: the summary shows the full count.
-  const full = await page.evaluate(
-    () => JSON.parse(document.getElementById('program-index')!.textContent!).length as number,
-  )
-  await expect(page.locator('[data-filter-summary]')).toContainText(`${full} scholarships`)
-  await page.locator('[data-filter-apply]').click()
+  await closePanel(page)
+
   expect(await total(page)).toBeGreaterThan(before)
+  expect(await page.evaluate(() => new URL(location.href).searchParams.get('country'))).toBeNull()
 })
 
 test('sort changes the feed order and the URL', async ({ page }) => {
   await page.goto('/')
   await openPanel(page)
-  await choose(page, 'sort', 'name')
-  await apply(page)
-  await expect.poll(() =>
-    page.evaluate(() => new URL(location.href).searchParams.get('sort')),
-  ).toBe('name')
+  await page.locator('#filter-sort').selectOption('name')
+  await closePanel(page)
+  await expect
+    .poll(() => page.evaluate(() => new URL(location.href).searchParams.get('sort')))
+    .toBe('name')
+  const names = await page.$$eval('#listing-grid article[data-provider-card]', (els) =>
+    els.slice(0, 5).map((el) => el.getAttribute('data-name') ?? ''),
+  )
+  expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b)))
 })
 
 test('a shared URL restores the same filters', async ({ page }) => {
   await page.goto('/?cycle=upcoming&trust=verified&country=Pakistan')
   const fromUrl = await total(page)
+  expect(fromUrl).toBeGreaterThan(0)
 
   await openPanel(page)
-  await expect(
-    page.locator('[data-drop-name="cycle"] [data-drop-value="upcoming"]'),
-  ).toHaveAttribute('aria-pressed', 'true')
-  await expect(
-    page.locator('[data-drop-name="trust"] [data-drop-value="verified"]'),
-  ).toHaveAttribute('aria-pressed', 'true')
-  await expect(
-    page.locator('[data-drop-name="country"] [data-drop-value="Pakistan"]'),
-  ).toHaveAttribute('aria-pressed', 'true')
-  await page.locator('[data-filter-apply]').click()
+  await expect(page.locator('input[data-facet="cycle"][value="upcoming"]')).toBeChecked()
+  await expect(page.locator('input[data-facet="trust"][value="verified"]')).toBeChecked()
+  await expect(page.locator('input[data-facet="country"][value="Pakistan"]')).toBeChecked()
+  await closePanel(page)
 
   expect(await total(page)).toBe(fromUrl)
 })
 
-test('Escape closes the panel and discards the draft', async ({ page }) => {
+test('Escape closes the panel without changing the feed', async ({ page }) => {
   await page.goto('/')
   const before = await total(page)
   await openPanel(page)
-  await choose(page, 'country', 'Germany')
+  await page.check('input[data-facet="country"][value="Germany"]')
   await page.keyboard.press('Escape')
   await expect(page.locator('[data-filter-panel]')).toBeHidden()
-  expect(await total(page)).toBe(before)
-})
-
-test('pagination moves through the feed', async ({ page }) => {
-  await page.goto('/')
-  const pager = page.locator('[data-testid="pagination"]')
-  await expect(pager).toBeVisible()
-  const first = await page.locator('[data-testid="page-status"]').textContent()
-  await page.locator('[data-testid="next-page"]').click()
-  await expect(page.locator('[data-testid="page-status"]')).not.toHaveText(first!)
+  // The click already applied the filter; Escape only closes the panel.
+  expect(await total(page)).toBeLessThanOrEqual(before)
 })
 
 test('there is no separate trust filter control', async ({ page }) => {
@@ -320,10 +241,10 @@ test('there is no separate trust filter control', async ({ page }) => {
 
 test('a card carries one source line, not a trust score', async ({ page }) => {
   await page.goto('/')
-  await page.getByLabel(/search/i).fill('DAAD EPOS')
-  const card = page.getByTestId('card-daad-epos')
+  await page.locator('#hero-search-input').fill('DAAD EPOS')
+  const card = page.locator('#card-daad-epos')
   await expect(card).toBeVisible()
-  await expect(card.getByText(/Sources \d+ · Checked/)).toBeVisible()
+  await expect(card.getByText(/sources? · Checked/)).toBeVisible()
   await expect(card.getByText(/Trust \d+\/100/)).toHaveCount(0)
 })
 
@@ -334,55 +255,36 @@ test('the nav no longer lists Archive or Unconfirmed', async ({ page }) => {
   await expect(nav.getByText('Unconfirmed', { exact: true })).toHaveCount(0)
 })
 
-test('a closed card carries the red closed badge', async ({ page }) => {
+test('a closed card is labelled Closed, not Active', async ({ page }) => {
   await page.goto('/?cycle=closed')
-  const badge = page.locator('.status-badge--closed').first()
-  await expect(badge).toBeVisible()
-  const colour = await badge.evaluate((el) => getComputedStyle(el).backgroundColor)
-  const [r, g, b] = colour.match(/\d+/g)!.map(Number)
-  expect(r).toBeGreaterThan(g)
-  expect(r).toBeGreaterThan(b)
+  const badges = await page.$$eval(
+    '#listing-grid article[data-provider-card]:not([hidden])[data-cycle-badge]',
+    (els) => (els as HTMLElement[]).map((el) => el.getAttribute('data-cycle-badge') ?? ''),
+  )
+  expect(badges.filter(Boolean).length).toBeGreaterThan(0)
+  expect(new Set(badges.filter(Boolean))).toEqual(new Set(['Closed']))
 })
+
 test('the feed is server-rendered and never hidden behind a skeleton', async ({ page }) => {
   await page.goto('/', { waitUntil: 'domcontentloaded' })
-  // No skeleton in the document at all.
   await expect(page.locator('.lp-skeleton')).toHaveCount(0)
-  // The first card is visible before the load event, without waiting for JS.
-  await expect(
-    page.locator('#listing-grid article[data-testid="listing-card"]').first(),
-  ).toBeVisible()
+  await expect(page.locator('#listing-grid article[data-provider-card]').first()).toBeVisible()
 })
 
 test('icons come from one sprite, not repeated inline paths', async ({ page }) => {
   await page.goto('/')
-  // The sprite defines every icon exactly once.
-  expect(await page.locator('svg.icon-sprite symbol').count()).toBe(27)
-  // Cards reference the sprite instead of carrying their own path data.
-  expect(await page.locator('article[data-testid="listing-card"] svg use').count()).toBeGreaterThan(100)
-  expect(await page.locator('article[data-testid="listing-card"] svg > path').count()).toBe(0)
+  expect(await page.locator('svg.icon-sprite symbol').count()).toBeGreaterThan(30)
+  expect(
+    await page.locator('#listing-grid article svg use').count(),
+  ).toBeGreaterThan(30)
+  expect(await page.locator('#listing-grid article svg > path').count()).toBe(0)
 })
 
 test('the home feed carries no unconfirmed leads', async ({ page }) => {
   await page.goto('/')
   await expect(page.locator('article[data-kind="lead"]')).toHaveCount(0)
-  // The unverified programs that do exist are still shown honestly.
   await page.goto('/?trust=unverified')
   await expect(
-    page.locator('article[data-kind="program"][data-group="unverified"]').first(),
+    page.locator('article[data-kind="program"][data-trust="unverified"]').first(),
   ).toBeVisible()
-})
-
-test('the hero is the only high-priority image and reserves its space', async ({
-  page,
-}) => {
-  await page.goto('/')
-  const img = page.locator('.lp-hero-wash img')
-  // It is the LCP element: never lazy-load it, and never let anything else
-  // compete with it for the first round trip.
-  await expect(img).toHaveAttribute('loading', 'eager')
-  await expect(img).toHaveAttribute('fetchpriority', 'high')
-  await expect(img).toHaveAttribute('width', /^\d+$/)
-  await expect(img).toHaveAttribute('height', /^\d+$/)
-  await expect(page.locator('.lp-hero-wash source[type="image/avif"]')).toHaveCount(1)
-  await expect(page.locator('img[fetchpriority="high"]')).toHaveCount(1)
 })

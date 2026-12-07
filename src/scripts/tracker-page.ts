@@ -137,6 +137,18 @@ function element<K extends keyof HTMLElementTagNameMap>(
   return node
 }
 
+/** A sprite icon, built without any interpolated content. */
+function icon(name: string, className = 'icon'): SVGSVGElement {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+  svg.setAttribute('class', className)
+  svg.setAttribute('aria-hidden', 'true')
+  svg.setAttribute('focusable', 'false')
+  const use = document.createElementNS('http://www.w3.org/2000/svg', 'use')
+  use.setAttribute('href', `#i-${name}`)
+  svg.append(use)
+  return svg
+}
+
 function init(): void {
   const list = document.querySelector<HTMLElement>('#tracker-list')
   const empty = document.querySelector<HTMLElement>('[data-testid="tracker-empty"]')
@@ -173,6 +185,14 @@ function init(): void {
     saveTracker(state)
   }
 
+  function paintNavCount(): void {
+    const navCount = document.getElementById('nav-saved-count')
+    if (!navCount) return
+    const unique = new Set(state.entries.map((entry) => entry.programId))
+    navCount.textContent = String(unique.size)
+    navCount.hidden = unique.size === 0
+  }
+
   function updateEntry(
     programId: string,
     cycleId: string,
@@ -191,34 +211,82 @@ function init(): void {
     const titleId = `tracker-title-${entry.programId}-${entry.cycleId}`
     const statusId = `tracker-status-${entry.programId}-${entry.cycleId}`
     const noteId = `tracker-note-${entry.programId}-${entry.cycleId}`
+    const title = program?.title ?? entry.programId
 
-    const article = element('article', 'tracker-entry')
+    const article = element(
+      'article',
+      'bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 flex flex-col gap-3.5',
+    )
     article.dataset.testid = 'tracker-entry'
     article.setAttribute('aria-labelledby', titleId)
 
-    const head = element('div', 'tracker-entry__head')
-    const heading = element('h3', 'tracker-entry__title')
+    const head = element('div', 'flex items-start justify-between gap-2')
+    const headingWrap = element('div', 'min-w-0 flex flex-col gap-0.5')
+    const heading = element('h3', 'font-title text-title-md text-light-on-surface')
     heading.id = titleId
-    const title = element('a', undefined, program?.title ?? entry.programId)
-    title.href = `/listing/${entry.programId}/`
-    heading.append(title)
-    head.append(heading)
-    if (program) head.append(element('p', 'tracker-entry__provider', program.provider))
+    const link = element('a', 'hover:text-light-primary', title)
+    link.href = `/listing/${entry.programId}/`
+    heading.append(link)
+    headingWrap.append(heading)
+    if (program) {
+      headingWrap.append(
+        element('p', 'font-body text-body-sm text-light-on-surface-variant', program.provider),
+      )
+    }
+    head.append(headingWrap)
 
-    const meta = element('div', 'tracker-entry__meta')
-    meta.append(element('span', 'badge', cycle?.label ?? 'Cycle details unavailable'))
+    const removeIcon = element(
+      'button',
+      'min-h-[44px] min-w-[44px] inline-flex items-center justify-center text-light-on-surface-variant hover:text-light-error rounded-md shrink-0',
+    )
+    removeIcon.type = 'button'
+    removeIcon.dataset.testid = 'tracker-remove'
+    removeIcon.setAttribute('aria-label', `Remove ${title} from My Applications`)
+    removeIcon.append(icon('trash', 'icon text-[18px]'))
+    removeIcon.addEventListener('click', () => {
+      persist(removeEntry(state, entry.programId, entry.cycleId))
+      render()
+      if (state.entries.length === 0) empty!.focus()
+      else list!.querySelector<HTMLElement>('a')?.focus()
+    })
+    head.append(removeIcon)
+    article.append(head)
+
+    const meta = element('div', 'flex flex-wrap items-center gap-1.5')
+    meta.append(
+      element(
+        'span',
+        'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface',
+        cycle?.label ?? 'Cycle details unavailable',
+      ),
+    )
     if (cycle) {
-      const badge = element('span', 'badge', cycleStatusLabel(cycle.status))
+      const badge = element(
+        'span',
+        `inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-label text-label-sm ${
+          cycle.status === 'open'
+            ? 'bg-light-surface-variant text-light-primary'
+            : cycle.status === 'upcoming'
+              ? 'bg-light-surface-container-high text-light-on-surface'
+              : 'bg-light-surface-container text-light-on-surface-variant'
+        }`,
+      )
       badge.dataset.status = cycle.status
+      badge.textContent = cycleStatusLabel(cycle.status)
       meta.append(badge)
     }
-    head.append(meta)
-    article.append(head)
+    article.append(meta)
 
     const countdown = countdownFor(cycle)
     const countdownNode = element(
       'p',
-      `tracker-entry__countdown tracker-entry__countdown--${countdown.tone}`,
+      `font-mono text-mono-sm tabular-nums ${
+        countdown.tone === 'urgent'
+          ? 'text-light-error'
+          : countdown.tone === 'muted'
+            ? 'text-light-on-surface-variant'
+            : 'text-light-primary'
+      }`,
     )
     countdownNode.dataset.testid = 'tracker-countdown'
     countdownNode.append(element('span', undefined, countdown.text))
@@ -229,14 +297,19 @@ function init(): void {
     }
     article.append(countdownNode)
 
-    const fields = element('div', 'tracker-entry__fields')
+    const fields = element('div', 'grid grid-cols-1 sm:grid-cols-2 gap-3')
 
-    const statusField = element('div', 'field')
-    const statusLabel = element('label', 'field-label', 'Application status')
-    statusLabel.htmlFor = statusId
-    const select = element('select')
+    const statusField = element('label', 'flex flex-col gap-1 min-w-0')
+    statusField.append(
+      element('span', 'font-label text-label-sm text-light-on-surface-variant', 'Application status'),
+    )
+    const select = element(
+      'select',
+      'min-h-[44px] w-full rounded-lg border-light-outline bg-light-surface-container-lowest font-body text-body-md text-light-on-surface',
+    )
     select.id = statusId
     select.dataset.testid = 'tracker-status'
+    select.setAttribute('aria-label', `Application status for ${title}`)
     for (const status of STATUSES) {
       const option = element('option', undefined, STATUS_LABELS[status])
       option.value = status
@@ -252,15 +325,18 @@ function init(): void {
         updatedAt: new Date().toISOString(),
       }))
     })
-    statusField.append(statusLabel, select)
+    statusField.append(select)
 
-    const noteField = element('div', 'field')
-    const noteLabel = element('label', 'field-label', 'Notes')
-    noteLabel.htmlFor = noteId
-    const note = element('textarea')
+    const noteField = element('label', 'flex flex-col gap-1 min-w-0')
+    noteField.append(element('span', 'font-label text-label-sm text-light-on-surface-variant', 'Notes'))
+    const note = element(
+      'textarea',
+      'w-full rounded-lg border-light-outline bg-light-surface-container-lowest font-body text-body-sm text-light-on-surface',
+    )
     note.id = noteId
-    note.rows = 3
+    note.rows = 2
     note.dataset.testid = 'tracker-note'
+    note.setAttribute('aria-label', `Notes for ${title}`)
     note.value = entry.note
     note.addEventListener('input', () => {
       updateEntry(entry.programId, entry.cycleId, (current) => ({
@@ -269,28 +345,10 @@ function init(): void {
         updatedAt: new Date().toISOString(),
       }))
     })
-    noteField.append(noteLabel, note)
+    noteField.append(note)
 
     fields.append(statusField, noteField)
     article.append(fields)
-
-    const actions = element('div', 'tracker-entry__actions')
-    const remove = element('button', 'button--quiet', 'Remove')
-    remove.type = 'button'
-    remove.dataset.testid = 'tracker-remove'
-    remove.setAttribute(
-      'aria-label',
-      `Remove ${program?.title ?? entry.programId} from My Applications`,
-    )
-    remove.addEventListener('click', () => {
-      persist(removeEntry(state, entry.programId, entry.cycleId))
-      render()
-      // The clicked button no longer exists; keep keyboard focus in the list.
-      if (state.entries.length === 0) empty!.focus()
-      else list!.querySelector<HTMLElement>('a')?.focus()
-    })
-    actions.append(remove)
-    article.append(actions)
 
     return article
   }
@@ -309,9 +367,15 @@ function init(): void {
     // While the file is empty, export is a quiet, disabled secondary action.
     // Once an entry exists, it becomes the page's one primary action.
     exportButton!.disabled = isEmpty
-    exportButton!.classList.toggle('button--primary', !isEmpty)
-    exportButton!.classList.toggle('button--quiet', isEmpty)
+    exportButton!.classList.toggle('bg-light-primary', !isEmpty)
+    exportButton!.classList.toggle('text-light-on-primary', !isEmpty)
+    exportButton!.classList.toggle('hover:bg-light-primary-container', !isEmpty)
+    exportButton!.classList.toggle('border', isEmpty)
+    exportButton!.classList.toggle('border-light-outline', isEmpty)
+    exportButton!.classList.toggle('text-light-on-surface', isEmpty)
     if (isEmpty) exportOutput!.hidden = true
+
+    paintNavCount()
   }
 
   exportButton.addEventListener('click', () => {

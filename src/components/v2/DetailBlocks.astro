@@ -1,0 +1,102 @@
+---
+// Renders the optional "More from the official page" blocks. Only the five
+// known block shapes are drawn; anything else was already filtered out.
+import { normalizeDetailBlocks } from '../../lib/details'
+
+interface Props {
+  blocks: unknown
+}
+
+const views = normalizeDetailBlocks(Astro.props.blocks)
+---
+
+{views.length > 0 && (
+  <section class="flex flex-col gap-3">
+    <h3 class="font-headline text-headline-md text-light-on-surface">More from the official page</h3>
+    <div class="flex flex-col gap-3">
+      {views.map((block) => {
+        if (block.type === 'heading') {
+          return <h4 class="font-title text-title-md text-light-on-surface">{block.heading}</h4>
+        }
+        if (block.type === 'paragraph') {
+          return (
+            <div class="flex flex-col gap-1">
+              {block.heading && (
+                <h4 class="font-title text-title-md text-light-on-surface">{block.heading}</h4>
+              )}
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty">{block.text}</p>
+            </div>
+          )
+        }
+        if (block.type === 'bullets') {
+          const ListTag = block.ordered ? 'ol' : 'ul'
+          return (
+            <div class="flex flex-col gap-1">
+              {block.heading && (
+                <h4 class="font-title text-title-md text-light-on-surface">{block.heading}</h4>
+              )}
+              <ListTag
+                class:list={[
+                  'font-body text-body-md text-light-on-surface-variant flex flex-col gap-1 pl-5',
+                  block.ordered ? 'list-decimal' : 'list-disc',
+                ]}
+              >
+                {block.items.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ListTag>
+            </div>
+          )
+        }
+        if (block.type === 'key-values') {
+          return (
+            <div class="flex flex-col gap-1">
+              {block.heading && (
+                <h4 class="font-title text-title-md text-light-on-surface">{block.heading}</h4>
+              )}
+              <dl class="border border-light-outline-variant rounded-lg divide-y divide-light-outline-variant">
+                {block.rows.map(([label, value]) => (
+                  <div class="px-4 py-2.5 flex flex-wrap items-baseline justify-between gap-2">
+                    <dt class="font-label text-label-sm text-light-on-surface-variant">{label}</dt>
+                    <dd class="font-body text-body-sm text-light-on-surface text-right break-words">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          )
+        }
+        return (
+          <div class="flex flex-col gap-1 min-w-0">
+            {block.heading && (
+              <h4 class="font-title text-title-md text-light-on-surface">{block.heading}</h4>
+            )}
+            <div class="overflow-x-auto max-w-full">
+              <table class="w-full border border-light-outline-variant rounded-lg text-body-sm">
+                <thead class="bg-light-surface-container-low">
+                  <tr>
+                    {block.columns.map((column) => (
+                      <th scope="col" class="px-3 py-2 text-left font-label text-label-sm text-light-on-surface">
+                        {column}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant">
+                  {block.rows.map((row) => (
+                    <tr>
+                      {row.map((cell) => (
+                        <td class="px-3 py-2 align-top font-body text-body-sm text-light-on-surface-variant">
+                          {cell}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )
+      })}
+    </div>
+  </section>
+)}

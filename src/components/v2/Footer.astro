@@ -1,0 +1,19 @@
+---
+import { APP_NAME, PUBLIC_REPO_URL } from '../../lib/constants'
+
+const reportURL = `${PUBLIC_REPO_URL}/issues`
+---
+
+<footer class="bg-light-surface-container-low border-t border-light-outline-variant mt-8">
+  <div class="max-w-7xl mx-auto px-6 lg:px-8 py-5 flex flex-wrap items-center justify-between gap-4">
+    <div class="min-w-0">
+      <p class="font-label text-label-lg text-light-on-surface">{APP_NAME}</p>
+      <p class="font-body text-body-sm text-light-on-surface-variant">Official sources only · Saved locally on your device · No account or tracking.</p>
+    </div>
+    <nav aria-label="Footer" class="flex flex-wrap items-center gap-x-5 gap-y-1">
+      <a href="/about/" class="min-h-[44px] inline-flex items-center font-label text-label-sm text-light-primary underline">How we check</a>
+      <a href="/leads/" class="min-h-[44px] inline-flex items-center font-label text-label-sm text-light-primary underline">Unconfirmed leads</a>
+      <a href={reportURL} rel="noopener noreferrer" class="min-h-[44px] inline-flex items-center font-label text-label-sm text-light-primary underline">Report a problem</a>
+    </nav>
+  </div>
+</footer>

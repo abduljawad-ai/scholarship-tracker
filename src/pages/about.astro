@@ -1,6 +1,6 @@
 ---
-import Icon from '../components/Icon.astro'
 import BaseLayout from '../layouts/BaseLayout.astro'
+import Icon from '../components/v2/Icon.astro'
 import { APP_NAME, PUBLIC_REPO_URL } from '../lib/constants'
 import { loadPrograms } from '../lib/data'
 
@@ -9,8 +9,8 @@ const reportHref = `${PUBLIC_REPO_URL}/issues/new?title=${encodeURIComponent('Co
 // One real listing, so the method page shows the same source list a student
 // finds behind "Where this comes from".
 const example = loadPrograms()
-  .filter((program) => (program.sources?.length ?? 0) > 0)
-  .sort((a, b) => (b.sources?.length ?? 0) - (a.sources?.length ?? 0))[0]
+  .filter((program) => program.sources.length > 0)
+  .sort((a, b) => b.sources.length - a.sources.length)[0]
 const exampleSources = example?.sources ?? []
 ---
 
@@ -18,175 +18,207 @@ const exampleSources = example?.sources ?? []
   title={`How it works | ${APP_NAME}`}
   description="How Scholarship Tracker sources, checks and labels scholarship information for Pakistani students — and how your data stays on your device."
   canonicalPath="/about/"
+  bodyClass="about-page"
 >
-  <article>
-    <section class="page-intro" aria-labelledby="about-title">
-      <div class="page-intro__copy">
-        <p class="eyebrow eyebrow--pill">
-          <Icon name="shield" size={14} />
-          About
+  <div class="max-w-5xl w-full mx-auto px-6 lg:px-8 py-8 flex flex-col gap-8">
+    <section aria-labelledby="about-title" class="grid grid-cols-1 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] gap-6 items-start">
+      <div class="flex flex-col gap-3">
+        <p class="inline-flex items-center gap-1.5 self-start px-3 py-1 bg-light-surface-variant text-light-primary rounded-full font-label text-label-sm uppercase tracking-wider">
+          <Icon name="shield-check" size={14} />
+          About · The method
         </p>
-        <h1 id="about-title">How Scholarship Tracker works</h1>
-        <p class="lede">
+        <h1 id="about-title" class="font-headline text-display-lg-mobile sm:text-display-lg text-light-on-surface text-balance">
+          How Scholarship Tracker works
+        </h1>
+        <p class="font-body text-body-md text-light-on-surface-variant max-w-[62ch] text-pretty sm:text-[16px] sm:leading-6">
           A free, independent directory of scholarships for Pakistani students. Every listing is
-          built from official pages and documents, and shows the pages it came from and the date
-          it was last checked.
+          built from official pages and documents, and shows the pages it came from and the date it
+          was last checked.
         </p>
       </div>
 
-      <aside class="intro-slip" aria-labelledby="about-slip-title">
-        <div class="intro-slip__head">
-          <p class="mono-label">What this is not</p>
-          <span class="status-badge status-badge--verified">
+      <aside aria-labelledby="about-slip-title" class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-5 flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-3">
+          <p class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">What this is not</p>
+          <span class="inline-flex items-center gap-1 px-2.5 py-0.5 bg-light-surface-variant text-light-primary rounded-full font-label text-label-sm">
             <Icon name="check-circle" size={13} />
             No account
           </span>
         </div>
-        <h2 id="about-slip-title">No ads. No agents. No account.</h2>
-        <ul>
-          <li>No paid placement and no advertising trackers.</li>
-          <li>No “application agent” and no processing fee.</li>
-          <li>No server copy of your saved applications.</li>
+        <h2 id="about-slip-title" class="font-headline text-headline-md text-light-on-surface">No ads. No agents. No account.</h2>
+        <ul class="flex flex-col gap-2 font-body text-body-sm text-light-on-surface">
+          <li class="flex items-start gap-2">
+            <Icon name="check" class="text-light-primary shrink-0 mt-1" size={14} />
+            <span>No paid placement and no advertising trackers.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <Icon name="check" class="text-light-primary shrink-0 mt-1" size={14} />
+            <span>No “application agent” and no processing fee.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <Icon name="check" class="text-light-primary shrink-0 mt-1" size={14} />
+            <span>No server copy of your saved applications.</span>
+          </li>
         </ul>
-        <a href="#method">Read the method</a>
       </aside>
     </section>
 
-    <section class="method" id="method" aria-labelledby="method-title">
-      <h2 id="method-title" class="sr-only">The method</h2>
-
-      <div class="method__step">
-        <p class="method__number">01</p>
-        <div class="method__body">
-          <h2>Start on the provider's own page</h2>
-          <p>
-            Every listing links to the official sources used — the provider's own page,
-            prospectus or application PDF. News articles and scholarship aggregators are never
-            treated as facts. They can help us discover a programme, but a published detail must
-            be confirmed on the provider's own material.
-          </p>
-        </div>
+    <section id="method" aria-labelledby="method-title" class="flex flex-col gap-4">
+      <div class="flex flex-col gap-1">
+        <p class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">The method</p>
+        <h2 id="method-title" class="font-headline text-headline-lg text-light-on-surface">Four steps, no shortcuts</h2>
       </div>
 
-      <div class="method__step">
-        <p class="method__number">02</p>
-        <div class="method__body">
-          <h2>Keep the source list, not just a summary</h2>
-          <p>
-            Every listing carries one compact list of the pages it was read from. Tap “Where this
-            comes from” and you can open each page yourself. Here is a real list from the published
-            data:
-          </p>
-          {example ? (
-            <figure class="method-specimen">
-              <div class="figure-meta">
-                <span class="mono-label">Where this comes from</span>
-                <span class="status-badge status-badge--verified">
-                  {exampleSources.length} {exampleSources.length === 1 ? 'page' : 'pages'}
-                </span>
-              </div>
-              <ul class="detail-list">
-                {exampleSources.map((source) => (
-                  <li>
-                    <a href={source.url} rel="noopener noreferrer">
-                      {source.title ?? source.url}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-              <figcaption>
-                <a href={`/listing/${example.programId}/`}>
-                  See the list on {example.title}
-                </a>
-              </figcaption>
-            </figure>
-          ) : (
-            <p>Each scholarship page lists the official pages it was built from.</p>
-          )}
-        </div>
-      </div>
+      <ol class="flex flex-col gap-3">
+        <li class="grid grid-cols-[auto_minmax(0,1fr)] gap-4 bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5">
+          <span class="font-mono text-mono-sm text-light-primary tabular-nums pt-1">01</span>
+          <div class="flex flex-col gap-2">
+            <h3 class="font-headline text-headline-md text-light-on-surface">Start on the provider's own page</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant">
+              Every listing links to the official sources used — the provider's own page,
+              prospectus or application PDF. News articles and scholarship aggregators are never
+              treated as facts. They can help us discover a programme, but a published detail must
+              be confirmed on the provider's own material.
+            </p>
+          </div>
+        </li>
 
-      <div class="method__step">
-        <p class="method__number">03</p>
-        <div class="method__body">
-          <h2>One list per scholarship, no score</h2>
-          <p>
-            We do not score listings and we do not label individual facts as verified or
-            provisional. A listing either has an official page behind each detail, or it says
-            plainly that a detail is missing. You see the same source list we worked from, so you
-            can judge it yourself.
-          </p>
-          <ul class="detail-list">
-            <li>A missing deadline is written as “Not listed”, never as a guessed date.</li>
-            <li>A missing funding amount is written as “Not confirmed”, never as a number.</li>
-            <li>An Apply button appears only when the provider's application link is listed.</li>
-          </ul>
-          <p>
-            Items reported only by a newspaper, a blog, or an aggregator are not published as
-            listings. They sit on the <a href="/leads/">Unconfirmed</a> shelf as pointers — a
-            title, a provider, and where we saw it — with no deadline and no Apply button.
-          </p>
-        </div>
-      </div>
+        <li class="grid grid-cols-[auto_minmax(0,1fr)] gap-4 bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5">
+          <span class="font-mono text-mono-sm text-light-primary tabular-nums pt-1">02</span>
+          <div class="flex flex-col gap-2">
+            <h3 class="font-headline text-headline-md text-light-on-surface">Keep the source list, not just a summary</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant">
+              Every listing carries one compact list of the pages it was read from. Open “Where
+              this comes from” and you can open each page yourself. Here is a real list from the
+              published data:
+            </p>
+            {example ? (
+              <figure class="bg-light-surface-container-low border border-light-outline-variant rounded-lg p-4 flex flex-col gap-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Where this comes from</span>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 bg-light-surface-variant text-light-primary rounded-full font-label text-label-sm tabular-nums">
+                    {exampleSources.length} {exampleSources.length === 1 ? 'page' : 'pages'}
+                  </span>
+                </div>
+                <ul class="flex flex-col gap-1.5">
+                  {exampleSources.map((source) => (
+                    <li class="min-w-0">
+                      <a href={source.url} rel="noopener noreferrer" class="block min-h-[44px] py-2 font-body text-body-sm text-light-primary underline underline-offset-2 [overflow-wrap:anywhere]">
+                        {source.title ?? source.url}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                <figcaption class="font-body text-body-sm text-light-on-surface-variant">
+                  <a href={`/listing/${example.programId}/`} class="min-h-[44px] inline-flex items-center text-light-primary underline underline-offset-2">
+                    See the list on {example.title}
+                  </a>
+                </figcaption>
+              </figure>
+            ) : (
+              <p class="font-body text-body-md text-light-on-surface-variant">Each scholarship page lists the official pages it was built from.</p>
+            )}
+          </div>
+        </li>
 
-      <div class="method__step">
-        <p class="method__number">04</p>
-        <div class="method__body">
-          <h2>Send you to the official application</h2>
-          <p>
-            We do not process applications and we do not charge for listings. When a cycle is open
-            and the provider's application URL is listed, the listing shows one Apply button that
-            goes straight to the provider's portal. When it is not safe to apply, the page explains
-            why instead of showing a dead button.
-          </p>
-          <p>
-            “Likely eligible” is a conservative guide based on the study levels a scholarship
-            accepts. It is not the provider's decision, and it never replaces their rules.
-          </p>
-        </div>
-      </div>
+        <li class="grid grid-cols-[auto_minmax(0,1fr)] gap-4 bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5">
+          <span class="font-mono text-mono-sm text-light-primary tabular-nums pt-1">03</span>
+          <div class="flex flex-col gap-2">
+            <h3 class="font-headline text-headline-md text-light-on-surface">One list per scholarship, no score</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant">
+              We do not score listings and we do not label individual facts as verified or
+              provisional. A listing either has an official page behind each detail, or it says
+              plainly that a detail is missing. You see the same source list we worked from, so you
+              can judge it yourself.
+            </p>
+            <ul class="flex flex-col gap-1.5 font-body text-body-md text-light-on-surface">
+              <li class="flex items-start gap-2">
+                <Icon name="check" class="text-light-primary shrink-0 mt-1" size={14} />
+                <span>A missing deadline is written as “Not listed”, never as a guessed date.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <Icon name="check" class="text-light-primary shrink-0 mt-1" size={14} />
+                <span>A missing funding amount is written as “Not confirmed”, never as a number.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <Icon name="check" class="text-light-primary shrink-0 mt-1" size={14} />
+                <span>An Apply button appears only when the provider's application link is listed.</span>
+              </li>
+            </ul>
+            <p class="font-body text-body-md text-light-on-surface-variant">
+              Items reported only by a newspaper, a blog, or an aggregator are not published as
+              listings. They sit on the <a href="/leads/" class="text-light-primary underline underline-offset-2">Unconfirmed</a> shelf
+              as pointers — a title, a provider, and where we saw it — with no deadline and no
+              Apply button.
+            </p>
+          </div>
+        </li>
+
+        <li class="grid grid-cols-[auto_minmax(0,1fr)] gap-4 bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5">
+          <span class="font-mono text-mono-sm text-light-primary tabular-nums pt-1">04</span>
+          <div class="flex flex-col gap-2">
+            <h3 class="font-headline text-headline-md text-light-on-surface">Send you to the official application</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant">
+              We do not process applications and we do not charge for listings. When a cycle is open
+              and the provider's application URL is listed, the listing shows one Apply button that
+              goes straight to the provider's portal. When it is not safe to apply, the page explains
+              why instead of showing a dead button.
+            </p>
+            <p class="font-body text-body-md text-light-on-surface-variant">
+              “Likely eligible” is a conservative guide based on the study levels a scholarship
+              accepts. It is not the provider's decision, and it never replaces their rules.
+            </p>
+          </div>
+        </li>
+      </ol>
     </section>
 
-    <section class="detail-section" aria-labelledby="privacy">
-      <h2 id="privacy">Your applications stay on your device</h2>
-      <p>
+    <section aria-labelledby="privacy" class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-6 flex flex-col gap-2">
+      <p class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Your data</p>
+      <h2 id="privacy" class="font-headline text-headline-md text-light-on-surface">Your applications stay on your device</h2>
+      <p class="font-body text-body-md text-light-on-surface-variant max-w-[68ch]">
         My Applications uses your browser's local storage. There is no account, no email address,
         and no copy on a server. Export a backup code before clearing site data or moving to
         another device, and keep that code private because it contains your notes.
       </p>
-      <p>
+      <p class="font-body text-body-md text-light-on-surface-variant max-w-[68ch]">
         There are no advertising trackers. Never share personal details anywhere on this site —
-        CNIC or passport numbers, phone numbers, email addresses, your address or documents. It does
-        not need them, and it will never ask.
+        CNIC or passport numbers, phone numbers, email addresses, your address or documents. It
+        does not need them, and it will never ask.
       </p>
     </section>
 
-    <section class="detail-section" aria-labelledby="limits">
-      <h2 id="limits">Independence and limits</h2>
-      <p>
+    <section aria-labelledby="limits" class="flex flex-col gap-2">
+      <p class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Limits</p>
+      <h2 id="limits" class="font-headline text-headline-md text-light-on-surface">Independence and limits</h2>
+      <p class="font-body text-body-md text-light-on-surface-variant max-w-[68ch]">
         {APP_NAME} is independent and not affiliated with any scholarship provider. We do not
         charge for listings and we do not process applications. Scholarship details can change at
         any time, so always confirm eligibility, documents and deadlines on the provider's
         official page before you apply or pay anything.
       </p>
-      <p>
+      <p class="font-body text-body-md text-light-on-surface-variant max-w-[68ch]">
         This is an early public build. The listings currently shown are a small seed set used to
         test the system; coverage will grow as the research robot runs. If something looks wrong or
         out of date, please tell us.
       </p>
-      <p>
-        <a class="report-link" href={reportHref} target="_blank" rel="noopener noreferrer">
+      <p class="pt-1">
+        <a href={reportHref} target="_blank" rel="noopener noreferrer" class="min-h-[44px] inline-flex items-center gap-1.5 font-label text-label-lg text-light-primary underline underline-offset-2">
           Report an issue or correction
+          <Icon name="external" size={16} />
         </a>
       </p>
     </section>
 
-    <div class="method__end">
-      <div>
-        <p class="mono-label">Start here</p>
-        <h2>Browse the register</h2>
+    <section aria-labelledby="about-end-title" class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-6 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex flex-col gap-1">
+        <p class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Start here</p>
+        <h2 id="about-end-title" class="font-headline text-headline-md text-light-on-surface">Browse the register</h2>
       </div>
-      <a class="button--primary" href="/">Browse scholarships</a>
-    </div>
-  </article>
+      <a href="/" data-primary-action class="min-h-[44px] px-6 inline-flex items-center gap-2 bg-light-primary text-light-on-primary rounded-full font-label text-label-lg hover:bg-light-primary-container">
+        Browse scholarships
+        <Icon name="arrow-right" size={18} />
+      </a>
+    </section>
+  </div>
 </BaseLayout>

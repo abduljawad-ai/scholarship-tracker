@@ -1,0 +1,146 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import Icon from '../components/v2/Icon.astro'
+import { APP_NAME } from '../lib/constants'
+import { loadPrograms } from '../lib/data'
+import { isActive } from '../lib/selectors'
+import { providerInitials, providerTypeLabel } from '../lib/v2'
+
+const programs = loadPrograms()
+
+interface ProviderRow {
+  name: string
+  type: string
+  countries: string[]
+  total: number
+  active: number
+  initials: string
+}
+
+const grouped = new Map<string, ProviderRow>()
+for (const program of programs) {
+  const existing = grouped.get(program.provider)
+  if (existing) {
+    existing.total += 1
+    if (isActive(program)) existing.active += 1
+    if (!existing.countries.includes(program.country)) existing.countries.push(program.country)
+    continue
+  }
+  grouped.set(program.provider, {
+    name: program.provider,
+    type: providerTypeLabel(program.providerType),
+    countries: [program.country],
+    total: 1,
+    active: isActive(program) ? 1 : 0,
+    initials: providerInitials(program.provider),
+  })
+}
+
+const providers = [...grouped.values()].sort((a, b) => a.name.localeCompare(b.name))
+const countryCount = new Set(programs.map((program) => program.country)).size
+const activeProviders = providers.filter((provider) => provider.active > 0).length
+---
+
+<BaseLayout
+  title={`Providers | ${APP_NAME}`}
+  description="Every government body, university and foundation in the scholarship directory, with the scholarships each one offers for Pakistani students."
+  canonicalPath="/providers/"
+  bodyClass="providers-page"
+>
+  <div class="max-w-7xl w-full mx-auto px-6 lg:px-8 py-8 flex flex-col gap-8">
+    <section aria-labelledby="providers-title" class="flex flex-col gap-4">
+      <p class="inline-flex items-center gap-1.5 self-start px-3 py-1 bg-light-surface-variant text-light-primary rounded-full font-label text-label-sm uppercase tracking-wider">
+        <Icon name="building" size={14} />
+        Directory · Providers
+      </p>
+      <div class="flex flex-col gap-2 max-w-3xl">
+        <h1 id="providers-title" class="font-headline text-display-lg-mobile sm:text-display-lg text-light-on-surface text-balance">
+          Every provider in the register
+        </h1>
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+          Government bodies, universities and foundations whose scholarships are listed here.
+          Open a provider to see its scholarships in the directory.
+        </p>
+      </div>
+      <dl class="grid grid-cols-2 sm:grid-cols-3 gap-3 max-w-2xl pt-2">
+        <div class="bg-light-surface-container-low border border-light-outline-variant rounded-lg px-4 py-3">
+          <dt class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Providers</dt>
+          <dd class="font-headline text-headline-md text-light-on-surface tabular-nums mt-0.5">{providers.length}</dd>
+        </div>
+        <div class="bg-light-surface-container-low border border-light-outline-variant rounded-lg px-4 py-3">
+          <dt class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">With open cycles</dt>
+          <dd class="font-headline text-headline-md text-light-on-surface tabular-nums mt-0.5">{activeProviders}</dd>
+        </div>
+        <div class="bg-light-surface-container-low border border-light-outline-variant rounded-lg px-4 py-3">
+          <dt class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Countries</dt>
+          <dd class="font-headline text-headline-md text-light-on-surface tabular-nums mt-0.5">{countryCount}</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="provider-list-title" class="flex flex-col gap-4">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div class="flex flex-col gap-1">
+          <h2 id="provider-list-title" class="font-headline text-headline-md text-light-on-surface">All providers</h2>
+          <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-provider-summary>
+            {providers.length} providers
+          </p>
+        </div>
+        <label class="flex flex-col gap-1 w-full sm:w-72">
+          <span class="font-label text-label-sm text-light-on-surface-variant">Find a provider</span>
+          <input
+            type="search"
+            data-provider-search
+            placeholder="Search by name or country"
+            class="min-h-[44px] px-3.5 bg-light-surface-container-lowest border border-light-outline rounded-lg font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant"
+          />
+        </label>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" data-provider-grid>
+        {providers.map((provider) => (
+          <a
+            href={`/?q=${encodeURIComponent(provider.name)}`}
+            data-provider-card
+            data-provider-name={provider.name.toLowerCase()}
+            data-provider-meta={`${provider.countries.join(' ')} ${provider.type}`.toLowerCase()}
+            class="min-h-[44px] bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-4 flex items-center gap-3.5 hover:border-light-primary"
+          >
+            <span aria-hidden="true" class="w-12 h-12 rounded-lg border border-light-outline-variant bg-light-surface-variant text-light-primary font-label text-label-lg inline-flex items-center justify-center shrink-0">
+              {provider.initials}
+            </span>
+            <span class="min-w-0 flex flex-col gap-0.5">
+              <span class="font-title text-title-md text-light-on-surface truncate">{provider.name}</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant truncate">
+                {provider.countries.join(' / ')} · {provider.type.replace(' provider', '')}
+              </span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
+                {provider.total} {provider.total === 1 ? 'scholarship' : 'scholarships'}
+                {provider.active > 0 ? ` · ${provider.active} open or upcoming` : ' · archive only'}
+              </span>
+            </span>
+          </a>
+        ))}
+      </div>
+
+      <p role="status" data-provider-empty hidden class="font-body text-body-md text-light-on-surface-variant">
+        No provider matches that search. Try a shorter name.
+      </p>
+    </section>
+
+    <section aria-labelledby="providers-end-title" class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-6 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex flex-col gap-1">
+        <p class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Start here</p>
+        <h2 id="providers-end-title" class="font-headline text-headline-md text-light-on-surface">Compare the scholarships themselves</h2>
+      </div>
+      <a href="/" data-primary-action class="min-h-[44px] px-6 inline-flex items-center gap-2 bg-light-primary text-light-on-primary rounded-full font-label text-label-lg hover:bg-light-primary-container">
+        Browse scholarships
+        <Icon name="arrow-right" size={18} />
+      </a>
+    </section>
+  </div>
+
+  <script>
+    import '../scripts/providers-v2'
+  </script>
+</BaseLayout>

@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro'
-import EmptyState from '../../components/EmptyState.astro'
+import Icon from '../../components/v2/Icon.astro'
 import { APP_NAME } from '../../lib/constants'
 import { loadLeads } from '../../lib/leads'
 
@@ -22,183 +22,93 @@ const foundViaLabel: Record<string, string> = {
   title={`Unconfirmed scholarships | ${APP_NAME}`}
   description="Scholarships reported elsewhere that the robot has not yet confirmed on an official page. These are pointers, not verified listings."
   noindex
+  bodyClass="leads-page"
 >
-  <section class="page-intro" aria-labelledby="leads-title">
-    <div class="page-intro__copy">
-      <p class="eyebrow">Reported elsewhere</p>
-      <h1 id="leads-title">Unconfirmed scholarships</h1>
-      <p class="lede">
-        These are pointers the robot found on other websites. They are not verified against an
-        official page yet, so this page shows no deadline, no amount, and no Apply button.
-      </p>
-    </div>
-
-    <aside class="intro-slip" aria-labelledby="leads-slip-title">
-      <p class="mono-label">How to read this page</p>
-      <h2 id="leads-slip-title">A pointer, not a promise</h2>
-      <p>
-        Open the page where the lead was found and check the provider's own website. If the lead
-        is later confirmed on an official page, it moves to the main listing and disappears from
-        here.
-      </p>
-      <a class="button--primary" href="/">Browse scholarships</a>
-    </aside>
-  </section>
-
-  {leads.length === 0 ? (
-    <EmptyState
-      eyebrow="Nothing yet"
-      title="No unconfirmed leads right now"
-      body="The robot has not found a third-party report that is worth showing. The verified listing is the place to start."
-      visible
-      clearable={false}
-    />
-  ) : (
-    <section class="leads-register" aria-labelledby="leads-heading">
-      <div class="leads-register__head">
-        <h2 id="leads-heading" class="mono-label">Unconfirmed leads</h2>
-        <p class="results-count" data-testid="leads-count">
-          {leads.length} {leads.length === 1 ? 'lead' : 'leads'}
+  <div class="max-w-5xl w-full mx-auto px-6 lg:px-8 py-8 flex flex-col gap-8">
+    <section aria-labelledby="leads-title" class="grid grid-cols-1 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] gap-6 items-start">
+      <div class="flex flex-col gap-3">
+        <p class="inline-flex items-center gap-1.5 self-start px-3 py-1 bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant rounded-full font-label text-label-sm uppercase tracking-wider">
+          <Icon name="alert" size={14} />
+          Reported elsewhere
+        </p>
+        <h1 id="leads-title" class="font-headline text-display-lg-mobile sm:text-display-lg text-light-on-surface text-balance">
+          Unconfirmed scholarships
+        </h1>
+        <p class="font-body text-body-md text-light-on-surface-variant max-w-[62ch] text-pretty">
+          These are pointers the robot found on other websites. They are not verified against an
+          official page yet, so this page shows no deadline, no amount, and no Apply button.
         </p>
       </div>
 
-      <ul class="lead-list" role="list">
-        {leads.map((lead) => (
-          <li class="lead-card" data-testid="lead-card">
-            <div class="lead-card__top">
-              <span class="stamp lead-stamp--third-party">Unconfirmed pointer</span>
-            </div>
-
-            <h3 class="lead-card__title">
-              <a href={lead.sourceUrl} rel="noopener noreferrer">{lead.title}</a>
-            </h3>
-
-            <p class="lead-card__meta">
-              {lead.provider}
-              {lead.country && <> · {lead.country}</>}
-              {' · '}Found via {foundViaLabel[lead.foundVia] ?? lead.foundVia}
-            </p>
-
-            <p class="lead-card__note">
-              This lead has not been confirmed on an official page. Check the provider's own
-              website before you rely on anything you read.
-            </p>
-          </li>
-        ))}
-      </ul>
+      <aside aria-labelledby="leads-slip-title" class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-5 flex flex-col gap-3">
+        <p class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">How to read this page</p>
+        <h2 id="leads-slip-title" class="font-headline text-headline-md text-light-on-surface">A pointer, not a promise</h2>
+        <p class="font-body text-body-sm text-light-on-surface">
+          Open the page where the lead was found and check the provider's own website. If the lead
+          is later confirmed on an official page, it moves to the main listing and disappears from
+          here.
+        </p>
+        <a href="/" data-primary-action class="min-h-[44px] px-5 inline-flex items-center justify-center gap-2 bg-light-primary text-light-on-primary rounded-full font-label text-label-lg hover:bg-light-primary-container">
+          Browse verified scholarships
+          <Icon name="arrow-right" size={17} />
+        </a>
+      </aside>
     </section>
-  )}
+
+    {leads.length === 0 ? (
+      <section aria-labelledby="leads-empty-title" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-8 text-center flex flex-col items-center gap-3">
+        <Icon name="search-x" class="text-light-on-surface-variant" size={28} />
+        <h2 id="leads-empty-title" class="font-headline text-headline-md text-light-on-surface">No unconfirmed leads right now</h2>
+        <p class="font-body text-body-sm text-light-on-surface-variant max-w-[52ch]">
+          The robot has not found a third-party report that is worth showing. The verified listing
+          is the place to start.
+        </p>
+      </section>
+    ) : (
+      <section aria-labelledby="leads-heading" class="flex flex-col gap-4">
+        <div class="flex flex-wrap items-baseline justify-between gap-3 pb-3 border-b border-light-outline-variant">
+          <h2 id="leads-heading" class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Unconfirmed leads</h2>
+          <p data-testid="leads-count" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
+            {leads.length} {leads.length === 1 ? 'lead' : 'leads'}
+          </p>
+        </div>
+
+        <ul role="list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {leads.map((lead) => (
+            <li data-testid="lead-card" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 flex flex-col gap-2.5">
+              <span class="inline-flex items-center gap-1 self-start px-2.5 py-0.5 bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant rounded-full font-label text-label-sm">
+                <Icon name="alert" size={12} />
+                Unconfirmed pointer
+              </span>
+              <h3 class="font-title text-title-md text-light-on-surface text-pretty">{lead.title}</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant">
+                {lead.provider}
+                {lead.country && <> · {lead.country}</>}
+                {' · '}Found via {foundViaLabel[lead.foundVia] ?? lead.foundVia}
+              </p>
+              <a
+                href={lead.sourceUrl}
+                rel="noopener noreferrer"
+                class="mt-auto pt-2 min-h-[44px] inline-flex items-center gap-1.5 font-label text-label-lg text-light-primary underline underline-offset-2 break-words"
+              >
+                Open where this was found
+                <Icon name="external" size={16} />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <section aria-labelledby="leads-end-title" class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-6 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex flex-col gap-1">
+        <p class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Start here</p>
+        <h2 id="leads-end-title" class="font-headline text-headline-md text-light-on-surface">Use the verified register</h2>
+      </div>
+      <a href="/" class="min-h-[44px] px-6 inline-flex items-center gap-2 bg-light-surface-container-lowest border border-light-outline rounded-full font-label text-label-lg text-light-on-surface hover:bg-light-surface-container">
+        Browse scholarships
+        <Icon name="arrow-right" size={18} />
+      </a>
+    </section>
+  </div>
 </BaseLayout>
-
-<style>
-  .leads-register {
-    margin-block: var(--space-8) var(--space-12);
-  }
-
-  .leads-register__head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: var(--space-3);
-    padding-block-end: var(--space-3);
-    border-block-end: 1px solid var(--color-border);
-  }
-
-  .lead-list {
-    display: grid;
-    gap: var(--space-4);
-    margin: var(--space-5) 0 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .lead-card {
-    padding: var(--space-5);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-medium);
-    background: var(--color-surface);
-  }
-
-  .lead-card__top {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-3);
-    margin-block-end: var(--space-3);
-  }
-
-  .lead-stamp--third-party,
-  .lead-stamp--unverified {
-    background: var(--color-surface-alt);
-    color: var(--color-text);
-    border: 1px solid var(--color-border);
-  }
-
-  .lead-card__score {
-    color: var(--color-text-muted);
-    font-size: var(--type-sm);
-  }
-
-  .lead-card__title {
-    margin: 0 0 var(--space-2);
-    font-size: var(--type-xl);
-    line-height: 1.25;
-  }
-
-  .lead-card__title a {
-    color: var(--color-text);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.18em;
-  }
-
-  .lead-card__title a:hover {
-    color: var(--color-accent);
-  }
-
-  .lead-card__meta {
-    margin: 0 0 var(--space-3);
-    color: var(--color-text-muted);
-    font-size: var(--type-sm);
-  }
-
-  .lead-card__note {
-    max-width: 62ch;
-    margin: 0 0 var(--space-4);
-  }
-
-  .lead-card__breakdown {
-    border-block-start: 1px solid var(--color-border);
-    padding-block-start: var(--space-3);
-  }
-
-  .lead-card__breakdown summary {
-    min-height: 44px;
-    display: inline-flex;
-    align-items: center;
-    cursor: pointer;
-    font-weight: 600;
-  }
-
-  .lead-card__breakdown ul {
-    display: grid;
-    gap: var(--space-2);
-    margin: var(--space-3) 0 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .lead-card__breakdown li {
-    display: flex;
-    justify-content: space-between;
-    gap: var(--space-4);
-    font-size: var(--type-sm);
-    color: var(--color-text-muted);
-  }
-
-  .lead-card__points {
-    flex: none;
-    font-variant-numeric: tabular-nums;
-    color: var(--color-text);
-  }
-</style>

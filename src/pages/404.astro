@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro'
+import Icon from '../components/v2/Icon.astro'
 import { APP_NAME } from '../lib/constants'
 ---
 
@@ -7,27 +8,39 @@ import { APP_NAME } from '../lib/constants'
   title={`Page not found | ${APP_NAME}`}
   description="This page does not exist. Browse current scholarships or the closed cycles still listed on the home feed."
   noindex
+  bodyClass="not-found-page"
 >
-  <section class="missing" aria-labelledby="not-found-title">
-    <div class="missing__stamp" aria-hidden="true">404</div>
-
-    <div class="missing__copy">
-      <p class="eyebrow">Missing notice</p>
-      <h1 id="not-found-title">Page not found</h1>
-      <p class="lede">
-        That page does not exist. It may have moved, or the scholarship may have closed and is now
-        listed under Closed on the home feed.
-      </p>
-
-      <div class="missing__actions">
-        <a class="button--primary" href="/">Browse scholarships</a>
-        <a class="button--quiet" href="/?cycle=closed">Browse closed cycles</a>
+  <div class="max-w-3xl w-full mx-auto px-6 lg:px-8 py-12 flex flex-col gap-6">
+    <section aria-labelledby="not-found-title" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-6 sm:p-8 flex flex-col gap-4">
+      <p aria-hidden="true" class="font-mono text-display-lg text-light-surface-variant tabular-nums leading-none">404</p>
+      <div class="flex flex-col gap-2">
+        <p class="inline-flex items-center gap-1.5 self-start px-3 py-1 bg-light-surface-container text-light-on-surface-variant rounded-full font-label text-label-sm uppercase tracking-wider">
+          <Icon name="alert" size={14} />
+          Missing notice
+        </p>
+        <h1 id="not-found-title" class="font-headline text-display-lg-mobile sm:text-display-lg text-light-on-surface">
+          Page not found
+        </h1>
+        <p class="font-body text-body-md text-light-on-surface-variant max-w-[58ch]">
+          That page does not exist. It may have moved, or the scholarship may have closed and is
+          now listed under Closed on the home feed.
+        </p>
       </div>
 
-      <p class="missing__note">
-        Looking for something you saved? Open <a href="/my-applications/">My Applications</a> —
+      <div class="flex flex-wrap items-center gap-3 pt-2">
+        <a href="/" data-primary-action class="min-h-[44px] px-6 inline-flex items-center gap-2 bg-light-primary text-light-on-primary rounded-full font-label text-label-lg hover:bg-light-primary-container">
+          Browse scholarships
+          <Icon name="arrow-right" size={18} />
+        </a>
+        <a href="/?cycle=closed" class="min-h-[44px] px-5 inline-flex items-center border border-light-outline rounded-full font-label text-label-sm text-light-on-surface hover:bg-light-surface-container">
+          Browse closed cycles
+        </a>
+      </div>
+
+      <p class="font-body text-body-sm text-light-on-surface-variant pt-2 border-t border-light-outline-variant">
+        Looking for something you saved? Open <a href="/my-applications/" class="text-light-primary underline underline-offset-2">My Applications</a> —
         the list stays on this device.
       </p>
-    </div>
-  </section>
+    </section>
+  </div>
 </BaseLayout>

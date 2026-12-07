@@ -1,0 +1,17 @@
+---
+interface Props {
+  name: string
+  class?: string
+  /** Font-size in px; the icon inherits the colour of its parent. */
+  size?: number
+}
+
+const { name, class: className = '', size } = Astro.props
+---
+
+<svg
+  class:list={['icon', className]}
+  style={size ? `font-size:${size}px` : undefined}
+  aria-hidden="true"
+  focusable="false"
+><use href={`#i-${name}`}></use></svg>

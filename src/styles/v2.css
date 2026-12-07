@@ -1,0 +1,205 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Civic Scholar v2 palette.
+ *
+ * The v2 design source uses `light-*` utility names in both its light and dark
+ * exports. Rather than duplicate every class in a dark variant, the utilities
+ * resolve to these variables and the variables switch with the site theme.
+ */
+:root {
+  --v2-primary: #012d1d;
+  --v2-on-primary: #ffffff;
+  --v2-primary-container: #1b4332;
+  --v2-on-primary-container: #86af99;
+  --v2-secondary: #a53c19;
+  --v2-on-secondary: #ffffff;
+  --v2-secondary-container: #fb7b54;
+  --v2-on-secondary-container: #6b1a00;
+  --v2-tertiary: #401b1b;
+  --v2-on-tertiary: #ffffff;
+  --v2-tertiary-container: #5a302f;
+  --v2-on-tertiary-container: #d29895;
+  --v2-error: #ba1a1a;
+  --v2-on-error: #ffffff;
+  --v2-error-container: #ffdad6;
+  --v2-on-error-container: #93000a;
+  --v2-background: #f9f9f6;
+  --v2-on-background: #1a1c1b;
+  --v2-surface: #f9f9f6;
+  --v2-surface-dim: #dadad7;
+  --v2-surface-bright: #f9f9f6;
+  --v2-surface-container-lowest: #ffffff;
+  --v2-surface-container-low: #f4f4f1;
+  --v2-surface-container: #eeeeeb;
+  --v2-surface-container-high: #e8e8e5;
+  --v2-surface-container-highest: #e2e3e0;
+  --v2-on-surface: #1a1c1b;
+  --v2-surface-variant: #dde4de;
+  --v2-on-surface-variant: #414844;
+  --v2-outline: #717973;
+  --v2-outline-variant: #c1c8c2;
+  --v2-inverse-surface: #2f312f;
+  --v2-inverse-on-surface: #f1f1ee;
+  --v2-inverse-primary: #a5d0b9;
+
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --v2-primary: #a5d0b9;
+  --v2-on-primary: #0e3727;
+  --v2-primary-container: #1b4332;
+  --v2-on-primary-container: #86af99;
+  --v2-secondary: #ffb59f;
+  --v2-on-secondary: #5f1600;
+  --v2-secondary-container: #882705;
+  --v2-on-secondary-container: #ffa084;
+  --v2-tertiary: #f5b7b4;
+  --v2-on-tertiary: #4c2524;
+  --v2-tertiary-container: #5a302f;
+  --v2-on-tertiary-container: #d29895;
+  --v2-error: #ffb4ab;
+  --v2-on-error: #690005;
+  --v2-error-container: #93000a;
+  --v2-on-error-container: #ffdad6;
+  --v2-background: #121412;
+  --v2-on-background: #e2e3e0;
+  --v2-surface: #121412;
+  --v2-surface-dim: #121412;
+  --v2-surface-bright: #383a38;
+  --v2-surface-container-lowest: #0d0f0d;
+  --v2-surface-container-low: #1a1c1b;
+  --v2-surface-container: #1e201e;
+  --v2-surface-container-high: #282a29;
+  --v2-surface-container-highest: #333533;
+  --v2-on-surface: #e2e3e0;
+  --v2-surface-variant: #414844;
+  --v2-on-surface-variant: #c1c8c2;
+  --v2-outline: #8b938d;
+  --v2-outline-variant: #414844;
+  --v2-inverse-surface: #e2e3e0;
+  --v2-inverse-on-surface: #2f312f;
+  --v2-inverse-primary: #3f6653;
+
+  color-scheme: dark;
+}
+
+@layer base {
+  /* The utility-first reset lets `.flex`/`.grid` beat the UA `[hidden]` rule,
+     so a hidden panel would still paint. Hidden means hidden. */
+  [hidden] {
+    display: none !important;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--v2-primary);
+    color: var(--v2-on-primary);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--v2-primary-container);
+    outline-offset: 2px;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary {
+    list-style: none;
+  }
+
+  /* The browser default scrollbar never belongs to this palette. */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--v2-outline) var(--v2-surface-container-low);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--v2-surface-container-low);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border: 2px solid var(--v2-surface-container-low);
+    border-radius: 999px;
+    background: var(--v2-outline);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--v2-primary-container);
+  }
+}
+
+@layer components {
+  .icon {
+    width: 1em;
+    height: 1em;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: square;
+    stroke-linejoin: miter;
+    vertical-align: middle;
+  }
+
+  .skip-link {
+    position: fixed;
+    top: 8px;
+    left: 8px;
+    z-index: 100;
+    padding: 12px 18px;
+    border-radius: 4px;
+    background: var(--v2-primary);
+    color: var(--v2-on-primary);
+    font-family: 'Lato', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    transform: translateY(-160%);
+  }
+
+  .skip-link:focus {
+    transform: translateY(0);
+  }
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
