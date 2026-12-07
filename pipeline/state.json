@@ -396,7 +396,7 @@
         "2026-12-05": 70,
         "2026-12-06": 53,
         "2026-12-07": 51,
-        "2026-12-08": 38
+        "2026-12-08": 40
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -406,7 +406,7 @@
         "2026-12-05": 208505,
         "2026-12-06": 158978,
         "2026-12-07": 153445,
-        "2026-12-08": 109421
+        "2026-12-08": 116381
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -461,7 +461,7 @@
             "2026-12-05": 28,
             "2026-12-06": 17,
             "2026-12-07": 17,
-            "2026-12-08": 9
+            "2026-12-08": 10
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -471,7 +471,7 @@
             "2026-12-05": 79455,
             "2026-12-06": 52890,
             "2026-12-07": 46540,
-            "2026-12-08": 28127
+            "2026-12-08": 32197
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -487,7 +487,7 @@
             "2026-12-05": 25,
             "2026-12-06": 18,
             "2026-12-07": 17,
-            "2026-12-08": 16
+            "2026-12-08": 17
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -497,7 +497,7 @@
             "2026-12-05": 75938,
             "2026-12-06": 51333,
             "2026-12-07": 52979,
-            "2026-12-08": 43391
+            "2026-12-08": 46281
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -17504,22 +17504,23 @@
     "tempus-public-foundation-ministry-of-foreign-affairs-and-tra": {
       "seedId": "stipendium-hungaricum-programme",
       "programId": "tempus-public-foundation-ministry-of-foreign-affairs-and-tra",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
         "fields",
+        "eligibility.nationalities",
         "funding.type",
         "funding.otherBenefits",
         "guide.steps",
         "guide.documents",
-        "guide.tips",
-        "guide.timeline",
+        "details",
         "cycles[0].label",
-        "applicantStages"
+        "applicantStages",
+        "eligibility.other"
       ],
       "attempts": 19,
-      "notes": "The Stipendium Hungaricum Scholarship Programme, run by Tempus Public Foundation and the Hungarian Ministry of Foreign Affairs and Trade, offers fully‑funded tuition, accommodation and a free Hungarian language course for bachelor, master and PhD studies. Applications are submitted via the Tempus Public Foundation online system; all required documents include a checklist, medical certificate and application guide. Applicants must meet a credit minimum requirement and the language course is compulsory. The 2026/27 cycle is closed and the 2027/28 cycle will open soon.",
+      "notes": "The Stipendium Hungaricum Scholarship Programme, established by the Hungarian Government and managed by the Tempus Public Foundation, offers international students the opportunity to pursue higher education in Hungary. The programme covers tuition fees and provides support for accommodation, aiming to foster internationalization and professional links between Hungary and students worldwide.",
       "sources": [
         "https://stipendiumhungaricum.hu/apply/",
         "https://stipendiumhungaricum.hu/"
@@ -17532,12 +17533,12 @@
         "https://stipendiumhungaricum.hu/wp-content/uploads/2025/10/BA_MA_OTM_Call_for_Applications_2026_27.pdf": "1642e705b8dea778ed224b85597bfdce93ea7263b60a65136ebee474cc264a89",
         "https://stipendiumhungaricum.hu/": "eca80ded11248f99feaa3f4218bcc4968d266e4aee3b42e7fd20f2b4a0259158"
       },
-      "lastResearchedAt": "2026-12-06T22:17:51.725Z",
-      "turns": 66,
-      "fetches": 37,
+      "lastResearchedAt": "2026-12-07T22:17:52.350Z",
+      "turns": 70,
+      "fetches": 39,
       "searches": 5,
-      "inputTokens": 168349,
-      "outputTokens": 46936,
+      "inputTokens": 176991,
+      "outputTokens": 49763,
       "lastError": null,
       "updatedAt": "2026-12-07T22:17:52.350Z"
     },
