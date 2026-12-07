@@ -1,8 +1,8 @@
 {
   "programId": "nus-singapore-scholarships",
   "seedId": "nus-singapore-scholarships",
-  "researchedAt": "2026-12-06T22:17:51.725Z",
-  "notes": "The Science & Technology Undergraduate Scholarship is listed on NUS's scholarships page but the excerpt provides no specific details about eligibility, application dates, or funding specifics.",
+  "researchedAt": "2026-12-07T22:17:52.350Z",
+  "notes": "The Science & Technology Undergraduate Scholarship is offered by the National University of Singapore (NUS) to freshmen who are Singapore Permanent Residents or international students, specifically targeting those pursuing undergraduate studies in science and technology fields.",
   "sources": [
     {
       "url": "https://nus.edu.sg/oam/scholarships",
@@ -16,25 +16,31 @@
     "ok": false,
     "problems": [
       {
-        "field": "sources[0].lastVerified",
-        "problem": "The date 2026-12-07 is in the future and cannot be a verification date."
+        "field": "eligibility.nationalities",
+        "problem": "The provided source does not confirm that Pakistani students are eligible for this scholarship."
       }
     ],
-    "fixes": {},
+    "fixes": {
+      "eligibility.nationalities": null
+    },
     "passedFields": [
       "fundedLevels",
+      "applicantStages",
+      "fields",
+      "eligibility.other",
+      "details",
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
-    "warning": null,
-    "independent": true
+    "keyLabel": "gemini:8",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
-    "turns": 3,
+    "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 5859,
-    "outputTokens": 2016
+    "inputTokens": 3805,
+    "outputTokens": 728
   }
 }
