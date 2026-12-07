@@ -106,43 +106,45 @@ const statusDotClass = {
             </button>
           </div>
 
-          <section id="filter-menu-panel" data-filter-panel role="dialog" aria-label="Filter scholarships" hidden class="text-left absolute right-0 top-full mt-2 z-30 w-full sm:w-[min(92vw,680px)] max-h-[80vh] overflow-y-auto bg-[color:var(--card)] border border-[color:var(--ink)] p-4 sm:p-5 shadow-lg flex-col gap-3.5">
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 items-start">
-              <div class="flex flex-col gap-3">
-                <fieldset class="flex flex-col gap-0.5">
+          <section id="filter-menu-panel" data-filter-panel role="dialog" aria-label="Filter scholarships" hidden class="text-left fixed left-2 right-2 sm:left-auto sm:right-6 top-[4.5rem] sm:top-20 z-40 w-auto sm:w-[min(92vw,680px)] max-h-[min(640px,calc(100dvh-5.5rem))] overflow-hidden bg-[color:var(--card)] border border-[color:var(--ink)] p-3 sm:p-5 shadow-xl flex-col gap-3 sm:gap-3.5">
+            <div data-filter-facets class="grid grid-cols-2 sm:grid-cols-4 grid-rows-[auto_minmax(0,1fr)] sm:grid-rows-1 gap-3 sm:gap-4 items-stretch min-h-0 flex-1 overflow-y-auto overscroll-contain pe-1 sm:overflow-visible sm:pe-0">
+              <div class="flex flex-col gap-3 min-h-0">
+                <fieldset class="flex flex-col gap-0.5 min-h-0">
                   <legend class="font-mono text-[11px] text-[color:var(--ink-60)] uppercase tracking-wider mb-1">Cycle</legend>
                   <label class="min-h-[44px] flex items-center gap-2 font-body text-body-sm text-[color:var(--ink)] cursor-pointer"><input type="checkbox" data-facet="cycle" value="open" class="border-[color:var(--ink-60)] text-[color:var(--ink)]" /><span>Open</span></label>
                   <label class="min-h-[44px] flex items-center gap-2 font-body text-body-sm text-[color:var(--ink)] cursor-pointer"><input type="checkbox" data-facet="cycle" value="upcoming" class="border-[color:var(--ink-60)] text-[color:var(--ink)]" /><span>Upcoming</span></label>
                   <label class="min-h-[44px] flex items-center gap-2 font-body text-body-sm text-[color:var(--ink)] cursor-pointer"><input type="checkbox" data-facet="cycle" value="closed" class="border-[color:var(--ink-60)] text-[color:var(--ink)]" /><span>Closed</span></label>
                 </fieldset>
-                <fieldset class="flex flex-col gap-0.5">
+                <fieldset class="flex flex-col gap-0.5 min-h-0">
                   <legend class="font-mono text-[11px] text-[color:var(--ink-60)] uppercase tracking-wider mb-1">Trust</legend>
                   <label class="min-h-[44px] flex items-center gap-2 font-body text-body-sm text-[color:var(--ink)] cursor-pointer"><input type="checkbox" data-facet="trust" value="verified" class="border-[color:var(--ink-60)] text-[color:var(--ink)]" /><span>Verified</span></label>
                   <label class="min-h-[44px] flex items-center gap-2 font-body text-body-sm text-[color:var(--ink)] cursor-pointer"><input type="checkbox" data-facet="trust" value="unverified" class="border-[color:var(--ink-60)] text-[color:var(--ink)]" /><span>Unverified</span></label>
                 </fieldset>
               </div>
 
-              <fieldset class="flex flex-col gap-0.5">
+              <fieldset class="flex flex-col gap-0.5 min-h-0">
                 <legend class="font-mono text-[11px] text-[color:var(--ink-60)] uppercase tracking-wider mb-1">Study level</legend>
                 {levelGroups.map((group) => (
                   <label class="min-h-[44px] flex items-center gap-2 font-body text-body-sm text-[color:var(--ink)] cursor-pointer"><input type="checkbox" data-facet="level" value={group.key} class="border-[color:var(--ink-60)] text-[color:var(--ink)]" /><span>{group.label}</span></label>
                 ))}
               </fieldset>
 
-              <fieldset class="flex flex-col gap-0.5">
+              <fieldset class="flex flex-col gap-0.5 min-h-0">
                 <legend class="font-mono text-[11px] text-[color:var(--ink-60)] uppercase tracking-wider mb-1">Funding</legend>
                 {fundingFacets.map((facet) => (
                   <label class="min-h-[44px] flex items-center gap-2 font-body text-body-sm text-[color:var(--ink)] cursor-pointer"><input type="checkbox" data-facet="funding" value={facet.value} class="border-[color:var(--ink-60)] text-[color:var(--ink)]" /><span>{facet.label}</span></label>
                 ))}
               </fieldset>
 
-              <div class="flex flex-col gap-3 min-w-0">
-                <fieldset class="flex flex-col gap-0.5 min-w-0">
+              <div class="flex flex-col gap-3 min-w-0 min-h-0">
+                <fieldset class="flex flex-col gap-0.5 min-w-0 min-h-0">
                   <legend class="font-mono text-[11px] text-[color:var(--ink-60)] uppercase tracking-wider mb-1">Country</legend>
                   <input id="country-filter-input" data-country-find type="search" aria-label="Filter country list" placeholder="Filter..." class="w-full min-h-[44px] px-2.5 py-1 bg-[color:var(--paper)] border border-[color:var(--ink-60)] font-body text-body-sm text-[color:var(--ink)] mb-1" />
-                  {countries.map((country) => (
-                    <label class="country-option min-h-[44px] flex items-center gap-2 font-body text-body-sm text-[color:var(--ink)] cursor-pointer" data-country-option={country.toLowerCase()}><input type="checkbox" data-facet="country" value={country} class="border-[color:var(--ink-60)] text-[color:var(--ink)]" /><span>{country}</span></label>
-                  ))}
+                  <div class="flex flex-col gap-0.5 min-h-[88px] flex-1 overflow-y-auto overscroll-contain pe-1" data-country-list>
+                    {countries.map((country) => (
+                      <label class="country-option min-h-[44px] flex items-center gap-2 font-body text-body-sm text-[color:var(--ink)] cursor-pointer" data-country-option={country.toLowerCase()}><input type="checkbox" data-facet="country" value={country} class="border-[color:var(--ink-60)] text-[color:var(--ink)]" /><span>{country}</span></label>
+                    ))}
+                  </div>
                 </fieldset>
               </div>
             </div>
@@ -150,12 +152,12 @@ const statusDotClass = {
             <div class="pt-3 border-t border-[color:var(--ink-18)] flex flex-wrap items-center justify-between gap-2">
               <div class="flex flex-wrap items-center gap-2.5">
                 <select id="filter-sort" aria-label="Sort scholarships by" class="min-h-[44px] px-3 py-1 bg-[color:var(--paper)] border border-[color:var(--ink-60)] font-mono text-[12px] text-[color:var(--ink)]">
-                  <option value="added">Sort: Newly added</option>
-                  <option value="deadline">Sort: Closest deadline</option>
-                  <option value="name">Sort: Name A–Z</option>
-                  <option value="funding">Sort: Best funded</option>
+                  <option value="added">Newest</option>
+                  <option value="deadline">Deadline</option>
+                  <option value="name">Name A–Z</option>
+                  <option value="funding">Best funded</option>
                 </select>
-                <span id="filter-summary-text" data-filter-summary class="font-mono text-[12px] text-[color:var(--ink-60)] tabular-nums">{total} scholarships</span>
+                <span id="filter-summary-text" data-filter-summary class="hidden sm:inline font-mono text-[12px] text-[color:var(--ink-60)] tabular-nums">{total} scholarships</span>
               </div>
               <div class="flex items-center gap-2">
                 <button type="button" data-filter-reset class="min-h-[44px] px-3.5 bg-[color:var(--card)] border border-[color:var(--ink-60)] font-mono text-[12px] uppercase tracking-wider text-[color:var(--ink)] hover:border-[color:var(--ink)]">Reset</button>

@@ -134,6 +134,34 @@ test('the panel stays inside a phone viewport', async ({ page }) => {
   expect(metrics.top).toBeGreaterThanOrEqual(0)
 })
 
+test('the filter card stays put and only the country list scrolls', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/')
+  await openPanel(page)
+
+  const metrics = await page.locator('[data-filter-panel]').evaluate((panel) => {
+    const facets = panel.querySelector<HTMLElement>('[data-filter-facets]')!
+    const list = panel.querySelector<HTMLElement>('[data-country-list]')!
+    const footer = panel.lastElementChild as HTMLElement
+    const box = panel.getBoundingClientRect()
+    return {
+      panelScrolls: panel.scrollHeight > panel.clientHeight + 1,
+      facetsScroll: facets.scrollHeight > facets.clientHeight + 1,
+      listScrolls: list.scrollHeight > list.clientHeight + 1,
+      footerVisible: footer.getBoundingClientRect().bottom <= box.bottom + 1,
+      inViewport: box.bottom <= window.innerHeight + 1 && box.top >= 0,
+    }
+  })
+
+  // The card is a fixed overlay: it never scrolls itself, the facet groups stay
+  // whole, the country list is the one scroll region, and Apply never drifts out.
+  expect(metrics.panelScrolls).toBe(false)
+  expect(metrics.facetsScroll).toBe(false)
+  expect(metrics.listScrolls).toBe(true)
+  expect(metrics.footerVisible).toBe(true)
+  expect(metrics.inViewport).toBe(true)
+})
+
 test('multi-select works inside one facet and across facets', async ({ page }) => {
   await page.goto('/')
   const before = await total(page)
