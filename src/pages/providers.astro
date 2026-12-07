@@ -110,7 +110,7 @@ const activeProviders = providers.filter((provider) => provider.active > 0).leng
             class="min-h-[44px] bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-4 flex items-center gap-3.5 hover:border-light-primary"
           >
             {provider.logo ? (
-              <span aria-hidden="true" class="w-12 h-12 rounded-lg border border-light-outline-variant bg-light-surface-variant p-1.5 inline-flex items-center justify-center shrink-0">
+              <span aria-hidden="true" class={`w-12 h-12 rounded-lg border p-1.5 inline-flex items-center justify-center shrink-0 ${provider.logo.tone === 'dark' ? 'border-light-inverse-surface bg-light-inverse-surface' : 'border-light-outline-variant bg-light-surface-variant'}`}>
                 <img
                   data-provider-directory-logo
                   src={provider.logo.file}

@@ -8,8 +8,8 @@ const manifest = loadProviderLogos()
 
 function magic(file: string): string {
   const bytes = readFileSync(join(root, 'public', file))
-  const head = bytes.subarray(0, 16).toString('latin1')
-  if (head.startsWith('<svg') || head.includes('<svg')) return 'svg'
+  const head = bytes.subarray(0, 1024).toString('latin1')
+  if (head.includes('<svg')) return 'svg'
   if (head.startsWith('\x89PNG')) return 'png'
   if (head.startsWith('\xFF\xD8')) return 'jpeg'
   if (head.startsWith('RIFF')) return 'webp'
@@ -67,6 +67,12 @@ describe('provider logos manifest', () => {
       expect(logo.sourcePage, id).toMatch(/^https:\/\//)
       expect(logo.sourceAsset, id).toMatch(/^https:\/\//)
       expect(logo.checked, id).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+    }
+  })
+
+  test('a logo tone, when set, is light or dark', () => {
+    for (const [id, logo] of Object.entries(manifest.logos)) {
+      if ('tone' in logo) expect(['light', 'dark'], id).toContain(logo.tone)
     }
   })
 

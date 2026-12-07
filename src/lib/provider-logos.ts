@@ -6,10 +6,15 @@ import manifestData from '../data/provider-logos.json'
 
 export type ProviderLogoFormat = 'svg' | 'png' | 'jpeg' | 'webp'
 
+// The plate the mark sits on. A white official mark needs a dark plate to stay
+// legible on the light card surface; every other mark uses the light plate.
+export type ProviderLogoTone = 'light' | 'dark'
+
 export interface ProviderLogo {
   id: string
   file: string
   format: ProviderLogoFormat
+  tone?: ProviderLogoTone
   sourcePage: string
   sourceAsset: string
   checked: string

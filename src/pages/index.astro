@@ -207,7 +207,7 @@ const fundingFacets = [
                   class="flex items-center gap-3 min-w-0 min-h-[44px] hover:text-light-primary"
                 >
                   {logo ? (
-                    <span aria-hidden="true" class="w-10 h-10 rounded-md border border-light-outline-variant bg-light-surface-variant p-1 inline-flex items-center justify-center shrink-0">
+                    <span aria-hidden="true" class={`w-10 h-10 rounded-md border p-1 inline-flex items-center justify-center shrink-0 ${logo.tone === 'dark' ? 'border-light-inverse-surface bg-light-inverse-surface' : 'border-light-outline-variant bg-light-surface-variant'}`}>
                       <img
                         src={logo.file}
                         alt=""

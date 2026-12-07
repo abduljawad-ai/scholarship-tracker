@@ -201,7 +201,7 @@ function cycleRows(cycle: Cycle): Array<{ label: string; value: string; iso?: st
     <!-- Summary -->
     <section aria-labelledby="scholarship-title" class:list={['bg-light-surface-container-lowest border rounded-xl p-6 flex flex-col gap-5', verified ? 'border-light-outline-variant' : 'border-light-secondary']}>
       <div class="flex flex-col sm:flex-row sm:items-stretch gap-5">
-        <div class="w-28 h-28 sm:w-40 sm:h-auto sm:self-stretch rounded-xl border border-light-outline-variant bg-light-surface-container-low shrink-0 flex flex-col items-center justify-center gap-1 p-2" aria-hidden="true">
+        <div class={`w-28 h-28 sm:w-40 sm:h-auto sm:self-stretch rounded-xl border shrink-0 flex flex-col items-center justify-center gap-1 p-2 ${logo?.tone === 'dark' ? 'border-light-inverse-surface bg-light-inverse-surface' : 'border-light-outline-variant bg-light-surface-container-low'}`} aria-hidden="true">
           {logo ? (
             <img
               data-listing-logo
