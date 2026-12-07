@@ -1,7 +1,7 @@
 {
   "programId": "gates-cambridge-trust-bill-melinda-gates-foundation",
   "seedId": "gates-cambridge-scholarship",
-  "researchedAt": "2026-12-06T22:17:51.725Z",
+  "researchedAt": "2026-12-07T22:17:52.350Z",
   "notes": "The Gates Cambridge Scholarship is a prestigious international program at the University of Cambridge, established in 2000 with a gift from the Gates Foundation. It supports outstanding postgraduate students who demonstrate social leadership and a commitment to improving the lives of others, guided by values of community, learning, internationality, compassion, and change.",
   "sources": [
     {
@@ -36,14 +36,6 @@
       ],
       "sourceUrl": "https://www.gatescambridge.org/",
       "quote": "Apply"
-    },
-    {
-      "field": "eligibility.nationalities",
-      "value": [
-        "PK"
-      ],
-      "sourceUrl": "https://www.gatescambridge.org/",
-      "quote": "Gates Cambridge is an international scholarship programme"
     }
   ],
   "verifier": {
@@ -51,25 +43,19 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the scholarship is for postgraduate study (master/PhD). Applicants for a master's degree must hold a bachelor's, and applicants for a PhD must hold a master's or equivalent. The draft incorrectly includes the funded levels as applicant stages."
-      },
-      {
-        "field": "eligibility.nationalities",
-        "problem": "The excerpt states the scholarship is 'international', but does not explicitly confirm that Pakistani students are eligible."
+        "problem": "The applicantStages field is incorrectly set to bachelor and master. The scholarship is for postgraduate study, meaning applicants must already hold a bachelor's degree to apply for a master's, or a master's to apply for a PhD. The current values are not supported as the required entry level."
       }
     ],
-    "fixes": {
-      "eligibility.nationalities": null
-    },
+    "fixes": {},
     "passedFields": [
       "fundedLevels",
       "fields",
+      "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
       "guide.steps",
       "details",
-      "cycles[0].label",
-      "eligibility.nationalities"
+      "cycles[0].label"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:1",
@@ -80,7 +66,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6328,
-    "outputTokens": 1772
+    "inputTokens": 6295,
+    "outputTokens": 1736
   }
 }
