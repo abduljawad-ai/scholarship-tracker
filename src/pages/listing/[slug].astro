@@ -9,6 +9,7 @@ import { loadPrograms } from '../../lib/data'
 import { hasGuideContent } from '../../lib/detail'
 import { normalizeDetailBlocks } from '../../lib/details'
 import { formatDate, fundingLabel, studyLevelLabel } from '../../lib/format'
+import { getProviderLogo } from '../../lib/provider-logos'
 import type { Cycle, Program } from '../../lib/schema'
 import {
   checkedIso,
@@ -63,6 +64,7 @@ const checked = checkedIso(program)
 const updated = lastUpdatedLabel(program)
 const flag = flagCode(program.country)
 const initials = providerInitials(program.provider)
+const logo = getProviderLogo(program.provider)
 const typeLabel = providerTypeLabel(program.providerType)
 const eligibility = eligibilityRows(program)
 const otherRequirements = program.eligibility.other
@@ -199,9 +201,24 @@ function cycleRows(cycle: Cycle): Array<{ label: string; value: string; iso?: st
     <!-- Summary -->
     <section aria-labelledby="scholarship-title" class:list={['bg-light-surface-container-lowest border rounded-xl p-6 flex flex-col gap-5', verified ? 'border-light-outline-variant' : 'border-light-secondary']}>
       <div class="flex flex-col sm:flex-row sm:items-stretch gap-5">
-        <div class="w-28 h-28 sm:w-40 sm:h-auto sm:self-stretch rounded-xl border border-light-outline-variant bg-light-surface-container-low shrink-0 flex flex-col items-center justify-center gap-1" aria-hidden="true">
-          <Icon name="building" class="text-light-primary" size={40} />
-          <span class="font-mono text-mono-sm text-light-on-surface-variant">{initials}</span>
+        <div class="w-28 h-28 sm:w-40 sm:h-auto sm:self-stretch rounded-xl border border-light-outline-variant bg-light-surface-container-low shrink-0 flex flex-col items-center justify-center gap-1 p-2" aria-hidden="true">
+          {logo ? (
+            <img
+              data-listing-logo
+              src={logo.file}
+              alt=""
+              width="160"
+              height="160"
+              loading="lazy"
+              decoding="async"
+              class="max-w-[80%] max-h-24 sm:max-h-32 object-contain"
+            />
+          ) : (
+            <>
+              <Icon name="building" class="text-light-primary" size={40} />
+              <span class="font-mono text-mono-sm text-light-on-surface-variant">{initials}</span>
+            </>
+          )}
         </div>
 
         <div class="flex-1 min-w-0 flex flex-col gap-3.5">

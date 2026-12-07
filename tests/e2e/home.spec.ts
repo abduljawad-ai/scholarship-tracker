@@ -300,3 +300,8 @@ test('the home feed carries no unconfirmed leads', async ({ page }) => {
     page.locator('article[data-kind="program"][data-trust="unverified"]').first(),
   ).toBeVisible()
 })
+
+test('the providers directory shows provider logos', async ({ page }) => {
+  await page.goto('/providers/')
+  await expect(page.locator('[data-provider-directory-logo]').first()).toBeVisible()
+})

@@ -273,3 +273,10 @@ test('an open cycle with a real URL shows one primary Apply action', async ({ pa
   )
   expect(visiblePrimary).toBe(1)
 })
+
+test('the listing hero shows the provider logo when one exists', async ({ page }) => {
+  await page.goto('/listing/hec-need-based/')
+  const logo = page.locator('[data-listing-logo]')
+  await expect(logo).toBeVisible()
+  await expect(logo).toHaveAttribute('src', /\/logos\/providers\/hec\.svg$/)
+})
