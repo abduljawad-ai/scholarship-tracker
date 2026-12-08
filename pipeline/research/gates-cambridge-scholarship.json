@@ -1,8 +1,8 @@
 {
   "programId": "gates-cambridge-scholarship",
   "seedId": "program:gates-cambridge-scholarship",
-  "researchedAt": "2026-12-07T22:17:52.350Z",
-  "notes": "The Gates Cambridge Scholarship, offered by the Gates Cambridge Trust in the United Kingdom, provides around 70 fully-funded postgraduate scholarships each year to outstanding international applicants for any subject at Cambridge. Approximately two‑thirds of the awards go to PhD students, with the remainder for other postgraduate degrees. Selection is based on intellectual ability, course choice, commitment to improving lives, and leadership potential.",
+  "researchedAt": "2026-12-08T22:17:55.486Z",
+  "notes": "The Gates Cambridge Scholarship is a prestigious, fully-funded program for international students to pursue postgraduate degrees at the University of Cambridge, focusing on leadership and a commitment to improving the lives of others.",
   "sources": [
     {
       "url": "https://www.gatescambridge.org/programme/the-scholarship/",
@@ -11,33 +11,65 @@
       "class": "official-provider"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "eligibility.nationalities",
+      "value": [
+        "PK"
+      ],
+      "sourceUrl": "https://www.gatescambridge.org/programme/the-scholarship/",
+      "quote": "Each year Gates Cambridge offers around 70 full-cost scholarships to outstanding applicants from countries outside the UK"
+    },
+    {
+      "field": "funding.type",
+      "value": "fully-funded",
+      "sourceUrl": "https://www.gatescambridge.org/programme/the-scholarship/",
+      "quote": "Each year Gates Cambridge offers around 70 full-cost scholarships"
+    },
+    {
+      "field": "eligibility.other",
+      "value": [
+        "outstanding intellectual ability",
+        "reasons for choice of course",
+        "a commitment to improving the lives of others",
+        "leadership potential"
+      ],
+      "sourceUrl": "https://www.gatescambridge.org/programme/the-scholarship/",
+      "quote": "The selection criteria are: outstanding intellectual ability reasons for choice of course a commitment to improving the lives of others leadership potential"
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the scholarship is for postgraduate study (master/PhD). Applicants must hold a bachelor's degree to apply for a master's, and a master's (or equivalent) to apply for a PhD. The current stages are incorrect."
+        "problem": "The applicantStages field incorrectly lists 'master' as a stage for a scholarship that funds master's degrees. Applicants for a master's degree must hold a bachelor's degree."
+      },
+      {
+        "field": "sources[0].lastVerified",
+        "problem": "The lastVerified date is in the future (2026-12-09)."
       }
     ],
     "fixes": {},
     "passedFields": [
       "fundedLevels",
+      "fields",
       "eligibility.nationalities",
+      "eligibility.other",
       "funding.type",
       "details",
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
-    "warning": null,
-    "independent": true
+    "keyLabel": "gemini:8",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 5886,
-    "outputTokens": 2767
+    "inputTokens": 6086,
+    "outputTokens": 2047
   }
 }
