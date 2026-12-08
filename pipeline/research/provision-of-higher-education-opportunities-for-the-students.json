@@ -1,7 +1,7 @@
 {
   "programId": "provision-of-higher-education-opportunities-for-the-students",
   "seedId": "hec-balochistan-fata-opportunities",
-  "researchedAt": "2026-12-07T22:17:52.350Z",
+  "researchedAt": "2026-12-08T22:17:55.486Z",
   "notes": "The Provision of Higher Education Opportunities for the Students of Balochistan & Erstwhile FATA (Phase-III) is a government-funded scholarship program managed by the Higher Education Commission (HEC) of Pakistan. It provides financial support for students from these specific regions to pursue higher education, though applicants must independently secure admission to their chosen institutions.",
   "sources": [
     {
@@ -41,11 +41,22 @@
     "ok": false,
     "problems": [
       {
+        "field": "fundedLevels",
+        "problem": "The draft does not specify the funded level, which is undergraduate studies."
+      },
+      {
+        "field": "applicantStages",
+        "problem": "The draft does not specify the applicant stage, which is intermediate (or equivalent)."
+      },
+      {
         "field": "cycles[0].apply.url",
         "problem": "The apply URL is null, but the page provides a link to apply."
       }
     ],
     "fixes": {
+      "fundedLevels": [
+        "bachelor"
+      ],
       "cycles[0].apply.url": "https://scholarships.hec.gov.pk/"
     },
     "passedFields": [
@@ -55,10 +66,11 @@
       "details",
       "cycles[0].dates.deadline",
       "cycles[0].label",
+      "fundedLevels",
       "cycles[0].apply.url"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -66,7 +78,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 7927,
-    "outputTokens": 2300
+    "inputTokens": 7967,
+    "outputTokens": 2281
   }
 }
