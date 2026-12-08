@@ -1,8 +1,8 @@
 {
   "programId": "ministry-of-foreign-affairs-brunei-darussalam",
   "seedId": "brunei-darussalam-government-scholarship",
-  "researchedAt": "2026-12-02T21:13:36.405Z",
-  "notes": "The Brunei Darussalam Government Scholarship (BDGS) is open to international students, including Pakistanis, for Diploma, Undergraduate, and Postgraduate studies. The 2026/2027 application cycle opens on 15 December 2025 and closes on 15 February 2026. Benefits include tuition exemption, airfare, monthly allowances, and accommodation.",
+  "researchedAt": "2026-12-08T22:17:55.486Z",
+  "notes": "The Government of Brunei Darussalam Scholarship (BDGS) is an international scholarship program for undergraduate, diploma, and postgraduate master's studies at designated Bruneian institutions. It is intended for international students who have not previously studied in Brunei.",
   "sources": [
     {
       "url": "https://www.mfa.gov.bn/pages/online-bdgs.aspx",
@@ -19,57 +19,67 @@
       "quote": "The closing date for application of the Scholarship is 15 February 2026."
     },
     {
+      "field": "guide.documents",
+      "value": "Identification Cards",
+      "sourceUrl": "https://www.mfa.gov.bn/pages/online-bdgs.aspx",
+      "quote": "- Identification Cards"
+    },
+    {
       "field": "eligibility.ageMax",
       "value": 35,
       "sourceUrl": "https://www.mfa.gov.bn/pages/online-bdgs.aspx",
-      "quote": "Not exceed the age of 25, for Undergraduate and Diploma programmes, and the age of 35, for Postgraduate Master's Degree programmes"
+      "quote": "Not exceed the age of 25, for Undergraduate and Diploma programmes, and the age of 35, for Postgraduate Master's Degree programmes, on the first day of July on the year when the course/programme starts."
+    },
+    {
+      "field": "guide.timeline",
+      "value": "2026-02-15",
+      "sourceUrl": "https://www.mfa.gov.bn/pages/online-bdgs.aspx",
+      "quote": "The closing date for application of the Scholarship is 15 February 2026."
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].dates.deadline",
-        "problem": "The provided deadline of 2026-02-15 is not supported by the text; the text does not specify a deadline date."
-      },
-      {
-        "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' as an applicant stage for a scholarship that funds bachelor degrees; applicants for bachelor degrees should be 'intermediate'."
+        "field": "eligibility.ageMax",
+        "problem": "The draft lists a single ageMax of 35, but the source specifies different age limits based on the program level (25 for Undergraduate/Diploma, 35 for Master's)."
       },
       {
         "field": "details",
-        "problem": "The details block contains information about age limits that is partially redundant and potentially misleading compared to the eligibility object."
+        "problem": "The list of participating institutions is missing Universiti Brunei Darussalam (UBD), which is explicitly mentioned in the source."
+      },
+      {
+        "field": "cycles[0].dates.opens",
+        "problem": "The draft leaves the opening date as null, but the source states the application opens on 15 December 2025."
       }
     ],
     "fixes": {
-      "cycles[0].dates.deadline": null,
-      "applicantStages": [
-        "intermediate"
-      ]
+      "eligibility.ageMax": null,
+      "cycles[0].dates.opens": "2025-12-15"
     },
     "passedFields": [
       "fundedLevels",
+      "applicantStages",
       "fields",
-      "eligibility.ageMax",
       "eligibility.englishTest",
       "eligibility.nationalities",
       "eligibility.other",
-      "funding.type",
-      "funding.monthlyStipend",
-      "funding.currency",
-      "funding.otherBenefits",
+      "guide.documents",
+      "guide.timeline",
+      "cycles[0].dates.deadline",
       "cycles[0].label",
-      "applicantStages"
+      "cycles[0].dates.opens"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
-    "warning": "same-provider-key"
+    "keyLabel": "gemini:8",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
-    "turns": 2,
+    "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6034,
-    "outputTokens": 2270
+    "inputTokens": 7099,
+    "outputTokens": 2622
   }
 }
