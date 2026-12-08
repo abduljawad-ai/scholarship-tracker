@@ -1,20 +1,28 @@
 {
   "programId": "erasmus-mundus-joint-masters",
   "seedId": "erasmus",
-  "researchedAt": "2026-12-02T21:13:36.405Z",
-  "notes": "The Erasmus Mundus Joint Masters (EMJM) is a fully funded program for international students, including those from Pakistan. It is managed by individual consortia rather than a central portal. Applicants must hold or be in the final year of a bachelor's degree. The application window is typically October to January for the following academic year.",
+  "researchedAt": "2026-12-08T22:17:55.486Z",
+  "notes": "The Erasmus Mundus Joint Masters is a prestigious international master's program funded by the European Union, open to students worldwide. It involves collaborative delivery by at least three higher education institutions across different countries, offering full scholarships to top-performing applicants.",
   "sources": [
     {
       "url": "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters",
       "title": null,
       "parentUrl": null,
       "class": "official-provider"
+    },
+    {
+      "url": "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students",
+      "title": null,
+      "parentUrl": "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters",
+      "class": "official-provider"
     }
   ],
   "support": [
     {
       "field": "eligibility.nationalities",
-      "value": "PK",
+      "value": [
+        "PK"
+      ],
       "sourceUrl": "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters",
       "quote": "Students from all over the world are welcome."
     },
@@ -25,51 +33,66 @@
       "quote": "Full scholarships are available for the best students."
     },
     {
-      "field": "funding.tuitionCovered",
-      "value": true,
+      "field": "guide.steps",
+      "value": [
+        "Search the course catalogue for details of the latest programmes on offer.",
+        "Students apply directly to the institution running their chosen programme."
+      ],
       "sourceUrl": "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters",
-      "quote": "Scholarships cover your participation costs"
+      "quote": "Students apply directly to the institution running their chosen programme. You can search the course catalogue for details of the latest programmes on offer."
     },
     {
-      "field": "guide.timeline",
-      "value": "In most cases, you should submit your application between October and January for courses starting the following academic year.",
+      "field": "funding.otherBenefits",
+      "value": [
+        "travel",
+        "visa",
+        "living allowance"
+      ],
       "sourceUrl": "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters",
-      "quote": "In most cases, you should submit your application between October and January for courses starting the following academic year."
+      "quote": "Full scholarships are available for the best students."
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "sources[0].lastVerified",
-        "problem": "The date 2026-12-03 is in the future and contradicts the page's last updated date of 2025-06-26."
+        "field": "applicantStages",
+        "problem": "The draft lists 'bachelor' as the applicant stage for a Master's program, but the source does not specify that applicants must hold a bachelor's degree; it only states that the program is for Master's level study."
+      },
+      {
+        "field": "funding.otherBenefits",
+        "problem": "The draft leaves otherBenefits empty, but the source explicitly lists travel, visa, and a living allowance as benefits covered by the scholarship."
       }
     ],
     "fixes": {
-      "sources[0].lastVerified": "2025-06-26"
+      "applicantStages": [],
+      "funding.otherBenefits": [
+        "travel",
+        "visa",
+        "living allowance"
+      ]
     },
     "passedFields": [
       "fundedLevels",
-      "applicantStages",
       "fields",
-      "eligibility.minDegree",
       "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
-      "funding.otherBenefits",
-      "guide.timeline",
+      "guide.steps",
       "details",
-      "cycles[0].label"
+      "cycles[0].label",
+      "funding.otherBenefits"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
-    "warning": "same-provider-key"
+    "keyLabel": "gemini:2",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
-    "turns": 2,
-    "fetches": 1,
+    "turns": 4,
+    "fetches": 2,
     "searches": 0,
-    "inputTokens": 5401,
-    "outputTokens": 2020
+    "inputTokens": 8615,
+    "outputTokens": 2265
   }
 }
