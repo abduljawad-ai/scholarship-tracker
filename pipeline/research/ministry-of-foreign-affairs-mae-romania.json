@@ -1,8 +1,8 @@
 {
   "programId": "ministry-of-foreign-affairs-mae-romania",
   "seedId": "romanian-government-scholarships",
-  "researchedAt": "2026-12-07T22:17:52.350Z",
-  "notes": "The Ministry of Foreign Affairs (MAE) Scholarships are provided by the Romanian government for non-EU citizens. The program requires candidates to have good academic results, specifically a minimum average of 7 or a 'Good' score in their previous studies. The application process involves creating an account on the official portal, submitting an application, and awaiting results.",
+  "researchedAt": "2026-12-08T22:17:55.486Z",
+  "notes": "The Ministry of Foreign Affairs (MAE) Scholarships are provided by the Romanian government to non-EU citizens, requiring candidates to have good academic results with a minimum average of 7 or a 'Good' score.",
   "sources": [
     {
       "url": "https://scholarships.studyinromania.gov.ro/",
@@ -12,6 +12,12 @@
     }
   ],
   "support": [
+    {
+      "field": "eligibility.other",
+      "value": "Non-EU citizens",
+      "sourceUrl": "https://scholarships.studyinromania.gov.ro/",
+      "quote": "The annual scholarship programme for foreign citizens offered by the Romanian state, through the Ministry of Foreign Affairs, based on Government Decision no. 288/1993"
+    },
     {
       "field": "eligibility.minMarks",
       "value": "7",
@@ -29,48 +35,27 @@
       "value": "https://scholarships.studyinromania.gov.ro/",
       "sourceUrl": "https://scholarships.studyinromania.gov.ro/",
       "quote": "Apply for Romania Government Scholarships | Study in Romania"
-    },
-    {
-      "field": "eligibility.nationalities",
-      "value": [
-        "non-EU"
-      ],
-      "sourceUrl": "https://scholarships.studyinromania.gov.ro/",
-      "quote": "Each year, the Romanian Government, through the Ministry of Foreign Affairs, provides a number of scholarships to citizens from non-EU countries."
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "fundedLevels",
-        "problem": "The funded levels are missing from the draft."
-      },
-      {
-        "field": "applicantStages",
-        "problem": "The applicant stages are missing from the draft."
-      },
-      {
-        "field": "eligibility.nationalities",
-        "problem": "The draft lists an empty array for nationalities, but the source specifies non-EU citizens."
+        "field": "sources[0].lastVerified",
+        "problem": "The date 2026-12-09 is in the future and cannot be verified."
       }
     ],
-    "fixes": {
-      "eligibility.nationalities": [
-        "Non-EU"
-      ]
-    },
+    "fixes": {},
     "passedFields": [
       "eligibility.minMarks",
       "eligibility.other",
       "guide.steps",
       "details",
       "cycles[0].apply.url",
-      "cycles[0].label",
-      "eligibility.nationalities"
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -78,7 +63,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6403,
-    "outputTokens": 2220
+    "inputTokens": 6462,
+    "outputTokens": 1990
   }
 }
