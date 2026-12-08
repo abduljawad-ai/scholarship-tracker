@@ -415,7 +415,7 @@
         "2026-12-06": 53,
         "2026-12-07": 51,
         "2026-12-08": 63,
-        "2026-12-09": 35
+        "2026-12-09": 39
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -426,7 +426,7 @@
         "2026-12-06": 158978,
         "2026-12-07": 153445,
         "2026-12-08": 173090,
-        "2026-12-09": 113670
+        "2026-12-09": 126189
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -482,7 +482,7 @@
             "2026-12-06": 17,
             "2026-12-07": 17,
             "2026-12-08": 18,
-            "2026-12-09": 12
+            "2026-12-09": 13
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -493,7 +493,7 @@
             "2026-12-06": 52890,
             "2026-12-07": 46540,
             "2026-12-08": 49421,
-            "2026-12-09": 37848
+            "2026-12-09": 39907
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -510,7 +510,7 @@
             "2026-12-06": 18,
             "2026-12-07": 17,
             "2026-12-08": 21,
-            "2026-12-09": 11
+            "2026-12-09": 13
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -521,7 +521,7 @@
             "2026-12-06": 51333,
             "2026-12-07": 52979,
             "2026-12-08": 57097,
-            "2026-12-09": 37643
+            "2026-12-09": 44231
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -539,7 +539,7 @@
             "2026-12-06": 18,
             "2026-12-07": 17,
             "2026-12-08": 24,
-            "2026-12-09": 12
+            "2026-12-09": 13
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -550,7 +550,7 @@
             "2026-12-06": 54755,
             "2026-12-07": 53926,
             "2026-12-08": 66572,
-            "2026-12-09": 38179
+            "2026-12-09": 42051
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -17616,7 +17616,7 @@
     "ministry-of-foreign-affairs-mae-romania": {
       "seedId": "romanian-government-scholarships",
       "programId": "ministry-of-foreign-affairs-mae-romania",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "eligibility.minMarks",
@@ -17627,7 +17627,7 @@
         "cycles[0].label",
         "eligibility.nationalities"
       ],
-      "attempts": 19,
+      "attempts": 20,
       "notes": "The Ministry of Foreign Affairs (MAE) Scholarships are provided by the Romanian government for non-EU citizens. The program requires candidates to have good academic results, specifically a minimum average of 7 or a 'Good' score in their previous studies. The application process involves creating an account on the official portal, submitting an application, and awaiting results.",
       "sources": [
         "https://scholarships.studyinromania.gov.ro/"
@@ -17647,7 +17647,7 @@
       "inputTokens": 215916,
       "outputTokens": 53458,
       "lastError": null,
-      "updatedAt": "2026-12-07T22:17:52.350Z"
+      "updatedAt": "2026-12-08T22:17:55.486Z"
     },
     "aga-khan-development-network-akdn": {
       "seedId": "akf-international-scholarship-programme",
@@ -18168,7 +18168,7 @@
     "islamic-development-bank-isdb": {
       "seedId": "isdb-scholarship-programmes",
       "programId": "islamic-development-bank-isdb",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -18177,7 +18177,7 @@
         "cycles[0].status",
         "cycles[0].apply.url"
       ],
-      "attempts": 19,
+      "attempts": 20,
       "notes": "The Islamic Development Bank (IsDB) announced its Scholarship Programs for the academic year 2027‑2028, continuing a history of undergraduate, master’s and Ph.D. scholarships aimed at strengthening human capital in Muslim communities and member countries.",
       "sources": [
         "https://www.isdb.org/scholarships"
@@ -18198,7 +18198,7 @@
       "inputTokens": 172678,
       "outputTokens": 40663,
       "lastError": null,
-      "updatedAt": "2026-12-07T22:17:52.350Z"
+      "updatedAt": "2026-12-08T22:17:55.486Z"
     },
     "ministry-of-higher-education-kuwait-hec-pakistan": {
       "seedId": "hec-kuwait-government-scholarship",
@@ -18267,32 +18267,35 @@
     "ministry-for-europe-and-foreign-affairs-campus-france": {
       "seedId": "france-excellence-eiffel-scholarship",
       "programId": "ministry-for-europe-and-foreign-affairs-campus-france",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
+        "eligibility.ageMax",
+        "eligibility.other",
         "details",
+        "cycles[0].dates.opens",
         "cycles[0].dates.deadline",
         "cycles[0].dates.resultsDate",
         "cycles[0].label",
         "applicantStages"
       ],
       "attempts": 18,
-      "notes": "The France Excellence Eiffel Scholarship Program, administered by Campus France, targets foreign applicants up to 29 years old for master's studies and up to 35 for PhD, with an application window opening in October 2026, deadline on 6 January 2027, and results announced from 12 April 2027.",
+      "notes": "The France Excellence Eiffel Scholarship Program is a prestigious initiative managed by Campus France on behalf of the French Ministry for Europe and Foreign Affairs, targeting international students at the master's and PhD levels. The program requires applications to be submitted exclusively through French higher education institutions, with specific age limits and a structured annual campaign timeline.",
       "sources": [
         "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
         "https://www.campusfrance.org/en"
       ],
       "sourceHashes": {
-        "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program": "e751b4c437e9691e9b1c233f04df0f883f001cfca79e34818dcaafc55813660b",
-        "https://www.campusfrance.org/en": "179b87c10b01705122c9db60aae890ecdf634b9938bfeef66169c709c139aa8c"
+        "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program": "177f4b04119d0da0c3e1b1dbb6f2c5782e49df02074e28b72966b3efcf84c85c",
+        "https://www.campusfrance.org/en": "83a1a92887d6eb4508a7c1d3125b03e5600858496ed0d96499ee6c71dcdc0457"
       },
-      "lastResearchedAt": "2026-12-07T22:17:52.350Z",
-      "turns": 62,
-      "fetches": 27,
+      "lastResearchedAt": "2026-12-08T22:17:55.486Z",
+      "turns": 66,
+      "fetches": 29,
       "searches": 10,
-      "inputTokens": 152520,
-      "outputTokens": 41061,
+      "inputTokens": 161353,
+      "outputTokens": 43830,
       "lastError": null,
       "updatedAt": "2026-12-08T22:17:55.486Z"
     },
@@ -18334,7 +18337,7 @@
     "gates-cambridge-trust-bill-melinda-gates-foundation": {
       "seedId": "gates-cambridge-scholarship",
       "programId": "gates-cambridge-trust-bill-melinda-gates-foundation",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -18346,7 +18349,7 @@
         "details",
         "cycles[0].label"
       ],
-      "attempts": 19,
+      "attempts": 20,
       "notes": "The Gates Cambridge Scholarship is a prestigious international program at the University of Cambridge, established in 2000 with a gift from the Gates Foundation. It supports outstanding postgraduate students who demonstrate social leadership and a commitment to improving the lives of others, guided by values of community, learning, internationality, compassion, and change.",
       "sources": [
         "https://www.gatescambridge.org/"
@@ -18366,7 +18369,7 @@
       "inputTokens": 177200,
       "outputTokens": 41059,
       "lastError": null,
-      "updatedAt": "2026-12-07T22:17:52.350Z"
+      "updatedAt": "2026-12-08T22:17:55.486Z"
     },
     "irish-research-council-research-ireland": {
       "seedId": "government-of-ireland-postgraduate-scholarship",
@@ -19219,35 +19222,6 @@
       "outputTokens": 1263,
       "lastError": null,
       "updatedAt": "2026-12-02T21:13:36.405Z"
-    },
-    "gates-cambridge-scholarship": {
-      "seedId": "program:gates-cambridge-scholarship",
-      "programId": "gates-cambridge-scholarship",
-      "status": "published",
-      "verification": "partial",
-      "passedFields": [
-        "fundedLevels",
-        "eligibility.nationalities",
-        "funding.type",
-        "details",
-        "cycles[0].label"
-      ],
-      "attempts": 1,
-      "notes": "The Gates Cambridge Scholarship, offered by the Gates Cambridge Trust in the United Kingdom, provides around 70 fully-funded postgraduate scholarships each year to outstanding international applicants for any subject at Cambridge. Approximately two‑thirds of the awards go to PhD students, with the remainder for other postgraduate degrees. Selection is based on intellectual ability, course choice, commitment to improving lives, and leadership potential.",
-      "sources": [
-        "https://www.gatescambridge.org/programme/the-scholarship/"
-      ],
-      "sourceHashes": {
-        "https://www.gatescambridge.org/programme/the-scholarship/": "17743eb57c2db4f27d7d59f633aec92986ea30b217fc7a9b5b9d4073878357f8"
-      },
-      "lastResearchedAt": "2026-12-07T22:17:52.350Z",
-      "turns": 3,
-      "fetches": 1,
-      "searches": 0,
-      "inputTokens": 5886,
-      "outputTokens": 2767,
-      "lastError": null,
-      "updatedAt": "2026-12-07T22:17:52.350Z"
     }
   },
   "lastSuccessfulRun": "2026-11-29T15:19:40.113Z"

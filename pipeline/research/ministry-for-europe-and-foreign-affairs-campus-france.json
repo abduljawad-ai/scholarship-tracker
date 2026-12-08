@@ -1,8 +1,8 @@
 {
   "programId": "ministry-for-europe-and-foreign-affairs-campus-france",
   "seedId": "france-excellence-eiffel-scholarship",
-  "researchedAt": "2026-12-07T22:17:52.350Z",
-  "notes": "The France Excellence Eiffel Scholarship Program, administered by Campus France, targets foreign applicants up to 29 years old for master's studies and up to 35 for PhD, with an application window opening in October 2026, deadline on 6 January 2027, and results announced from 12 April 2027.",
+  "researchedAt": "2026-12-08T22:17:55.486Z",
+  "notes": "The France Excellence Eiffel Scholarship Program is a prestigious initiative managed by Campus France on behalf of the French Ministry for Europe and Foreign Affairs, targeting international students at the master's and PhD levels. The program requires applications to be submitted exclusively through French higher education institutions, with specific age limits and a structured annual campaign timeline.",
   "sources": [
     {
       "url": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
@@ -18,6 +18,24 @@
     }
   ],
   "support": [
+    {
+      "field": "eligibility.ageMax",
+      "value": 35,
+      "sourceUrl": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
+      "quote": "rages applicants from foreign countries up to 29 years old at master’s level, and applicants up to 35 years old at PhD level."
+    },
+    {
+      "field": "eligibility.other",
+      "value": "Only applications submitted by French higher education institutions are accepted.",
+      "sourceUrl": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
+      "quote": "Only applications submitted by French higher education institutions are accepted."
+    },
+    {
+      "field": "cycles[0].dates.opens",
+      "value": "2026-10-01",
+      "sourceUrl": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
+      "quote": "Opening of the call for applications: October 2026"
+    },
     {
       "field": "cycles[0].dates.deadline",
       "value": "2027-01-06",
@@ -35,39 +53,42 @@
     "ok": false,
     "problems": [
       {
-        "field": "eligibility.nationalities",
-        "problem": "The scholarship is for foreign students generally; the draft incorrectly restricts it to Pakistani students (PK) without evidence."
+        "field": "applicantStages",
+        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the program is for students to enroll in master's and PhD programs. Applicants for master's should be at the bachelor level, and applicants for PhD should be at the master's level."
       },
       {
-        "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the program is for students to enroll in master's and PhD programs; the applicant stages should reflect the degrees held (e.g., bachelor for master's applicants)."
+        "field": "eligibility.nationalities",
+        "problem": "The draft claims 'all' nationalities are eligible, but the source page lists specific countries and regions, implying it is not open to all."
       }
     ],
     "fixes": {
-      "eligibility.nationalities": null,
       "applicantStages": [
         "bachelor",
         "master"
-      ]
+      ],
+      "eligibility.nationalities": null
     },
     "passedFields": [
       "fundedLevels",
+      "eligibility.ageMax",
+      "eligibility.other",
       "details",
+      "cycles[0].dates.opens",
       "cycles[0].dates.deadline",
       "cycles[0].dates.resultsDate",
       "cycles[0].label",
       "applicantStages"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
-    "warning": null,
-    "independent": true
+    "keyLabel": "gemini:1",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 8415,
-    "outputTokens": 3529
+    "inputTokens": 8833,
+    "outputTokens": 2769
   }
 }
