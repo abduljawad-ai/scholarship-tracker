@@ -1,7 +1,7 @@
 {
   "programId": "schwarzman-college-tsinghua-university",
   "seedId": "schwarzman-scholars-program",
-  "researchedAt": "2026-12-07T22:17:52.350Z",
+  "researchedAt": "2026-12-08T22:17:55.486Z",
   "notes": "The Schwarzman Scholars Program is a prestigious, fully funded one-year master's degree in global affairs at Tsinghua University in Beijing, China, designed to cultivate future global leaders through an immersive curriculum and leadership development.",
   "sources": [
     {
@@ -23,6 +23,12 @@
       "value": "fully-funded",
       "sourceUrl": "https://www.schwarzmanscholars.org/",
       "quote": "Schwarzman Scholars is a prestigious one-year, fully funded master’s program in global affairs at Tsinghua University"
+    },
+    {
+      "field": "eligibility.nationalities",
+      "value": [],
+      "sourceUrl": "https://www.schwarzmanscholars.org/",
+      "quote": "Schwarzman Scholars is the first scholarship created to respond to the geopolitical landscape of the 21st century."
     }
   ],
   "verifier": {
@@ -30,15 +36,11 @@
     "problems": [
       {
         "field": "eligibility.nationalities",
-        "problem": "The provided page excerpt does not confirm that Pakistani students are eligible."
-      },
-      {
-        "field": "sources[0].lastVerified",
-        "problem": "The date 2026-12-08 is in the future and cannot be a valid verification date."
+        "problem": "The provided excerpt does not confirm that Pakistani students are eligible for this scholarship."
       }
     ],
     "fixes": {
-      "eligibility.nationalities": null
+      "eligibility.nationalities": []
     },
     "passedFields": [
       "fundedLevels",
@@ -46,10 +48,11 @@
       "fields",
       "funding.type",
       "details",
-      "cycles[0].label"
+      "cycles[0].label",
+      "eligibility.nationalities"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -57,7 +60,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6020,
-    "outputTokens": 1644
+    "inputTokens": 5988,
+    "outputTokens": 1457
   }
 }
