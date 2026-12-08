@@ -415,7 +415,7 @@
         "2026-12-06": 53,
         "2026-12-07": 51,
         "2026-12-08": 63,
-        "2026-12-09": 59
+        "2026-12-09": 65
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -426,7 +426,7 @@
         "2026-12-06": 158978,
         "2026-12-07": 153445,
         "2026-12-08": 173090,
-        "2026-12-09": 180578
+        "2026-12-09": 195648
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -482,7 +482,7 @@
             "2026-12-06": 17,
             "2026-12-07": 17,
             "2026-12-08": 18,
-            "2026-12-09": 20
+            "2026-12-09": 22
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -493,7 +493,7 @@
             "2026-12-06": 52890,
             "2026-12-07": 46540,
             "2026-12-08": 49421,
-            "2026-12-09": 57341
+            "2026-12-09": 61890
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -510,7 +510,7 @@
             "2026-12-06": 18,
             "2026-12-07": 17,
             "2026-12-08": 21,
-            "2026-12-09": 20
+            "2026-12-09": 22
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -521,7 +521,7 @@
             "2026-12-06": 51333,
             "2026-12-07": 52979,
             "2026-12-08": 57097,
-            "2026-12-09": 62600
+            "2026-12-09": 67334
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -539,7 +539,7 @@
             "2026-12-06": 18,
             "2026-12-07": 17,
             "2026-12-08": 24,
-            "2026-12-09": 19
+            "2026-12-09": 21
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -550,7 +550,7 @@
             "2026-12-06": 54755,
             "2026-12-07": 53926,
             "2026-12-08": 66572,
-            "2026-12-09": 60637
+            "2026-12-09": 66424
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -17172,15 +17172,16 @@
     "nus-singapore-scholarships": {
       "seedId": "nus-singapore-scholarships",
       "programId": "nus-singapore-scholarships",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
-        "applicantStages",
         "fields",
         "eligibility.other",
         "details",
-        "cycles[0].label"
+        "cycles[0].label",
+        "eligibility.nationalities",
+        "applicantStages"
       ],
       "attempts": 20,
       "notes": "The Science & Technology Undergraduate Scholarship is offered by the National University of Singapore (NUS) to freshmen who are Singapore Permanent Residents or international students, specifically targeting those pursuing undergraduate studies in science and technology fields.",
@@ -17195,12 +17196,12 @@
         "https://nus.edu.sg/oam/scholarships/scholarships-for-freshmen-international-students": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "https://nus.edu.sg/oam/scholarships/scholarships-for-freshmen-singapore-permanent-residents/science-technology-undergraduate-scholarship": "1636db5575b3c7cf4ebb4509bba169dc78e120c5ff2c084a2cc68b6f592f9f71"
       },
-      "lastResearchedAt": "2026-12-07T22:17:52.350Z",
-      "turns": 49,
-      "fetches": 24,
+      "lastResearchedAt": "2026-12-08T22:17:55.486Z",
+      "turns": 52,
+      "fetches": 25,
       "searches": 4,
-      "inputTokens": 92653,
-      "outputTokens": 24379,
+      "inputTokens": 98701,
+      "outputTokens": 25860,
       "lastError": null,
       "updatedAt": "2026-12-08T22:17:55.486Z"
     },
@@ -17964,7 +17965,7 @@
     "university-of-british-columbia-ubc": {
       "seedId": "ubc-international-scholars-program",
       "programId": "university-of-british-columbia-ubc",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -17973,7 +17974,7 @@
         "cycles[0].label",
         "eligibility.nationalities"
       ],
-      "attempts": 19,
+      "attempts": 20,
       "notes": "The International Scholars Program at the University of British Columbia (UBC) is a financial aid initiative for international students. The provided page excerpts confirm the program's existence under the 'Scholarships and awards for international students' section but do not provide specific eligibility criteria, funding amounts, or application deadlines.",
       "sources": [
         "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/"
@@ -17989,7 +17990,7 @@
       "inputTokens": 105196,
       "outputTokens": 24662,
       "lastError": null,
-      "updatedAt": "2026-12-07T22:17:52.350Z"
+      "updatedAt": "2026-12-08T22:17:55.486Z"
     },
     "hec-law-graduates-scholarship-program": {
       "seedId": "hec-law-graduates-scholarship-program",
@@ -18516,7 +18517,7 @@
         "funding.monthlyStipend",
         "applicantStages"
       ],
-      "attempts": 19,
+      "attempts": 20,
       "notes": "Confirmed University of Melbourne Graduate Research Scholarships for international and domestic students. Provides full fee offset and living allowance. Application is integrated with the course application; no separate application required. No specific deadline found as it is a rolling/integrated process.",
       "sources": [
         "https://scholarships.unimelb.edu.au/awards/graduate-research-scholarships"
@@ -18531,7 +18532,7 @@
       "inputTokens": 23421,
       "outputTokens": 10885,
       "lastError": "no page read",
-      "updatedAt": "2026-12-07T22:17:52.350Z"
+      "updatedAt": "2026-12-08T22:17:55.486Z"
     },
     "university-of-toronto": {
       "seedId": "utoronto-lester-b-pearson-scholarship",
@@ -19220,6 +19221,25 @@
       "outputTokens": 1263,
       "lastError": null,
       "updatedAt": "2026-12-02T21:13:36.405Z"
+    },
+    "gates-cambridge-scholarship": {
+      "seedId": "program:gates-cambridge-scholarship",
+      "programId": "gates-cambridge-scholarship",
+      "status": "researching",
+      "verification": null,
+      "passedFields": [],
+      "attempts": 1,
+      "notes": null,
+      "sources": [],
+      "sourceHashes": {},
+      "lastResearchedAt": null,
+      "turns": 0,
+      "fetches": 0,
+      "searches": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "lastError": null,
+      "updatedAt": "2026-12-08T22:17:55.486Z"
     }
   },
   "lastSuccessfulRun": "2026-11-29T15:19:40.113Z"

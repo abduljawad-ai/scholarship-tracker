@@ -1,7 +1,7 @@
 {
   "programId": "nus-singapore-scholarships",
   "seedId": "nus-singapore-scholarships",
-  "researchedAt": "2026-12-07T22:17:52.350Z",
+  "researchedAt": "2026-12-08T22:17:55.486Z",
   "notes": "The Science & Technology Undergraduate Scholarship is offered by the National University of Singapore (NUS) to freshmen who are Singapore Permanent Residents or international students, specifically targeting those pursuing undergraduate studies in science and technology fields.",
   "sources": [
     {
@@ -11,13 +11,34 @@
       "class": "edu"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "eligibility.nationalities",
+      "value": [
+        "PK"
+      ],
+      "sourceUrl": "https://nus.edu.sg/oam/scholarships",
+      "quote": "Scholarships for Freshmen (International Students)"
+    },
+    {
+      "field": "applicantStages",
+      "value": [
+        "intermediate"
+      ],
+      "sourceUrl": "https://nus.edu.sg/oam/scholarships",
+      "quote": "Scholarships for Freshmen (Singapore Permanent Residents)"
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
         "field": "eligibility.nationalities",
-        "problem": "The provided source does not confirm that Pakistani students are eligible for this scholarship."
+        "problem": "The source does not explicitly state that Pakistani students are eligible; it only lists 'International Students' as a category."
+      },
+      {
+        "field": "applicantStages",
+        "problem": "The draft lists 'intermediate' as the applicant stage, but the scholarship is for freshmen (students entering university), which typically requires a completed intermediate level."
       }
     ],
     "fixes": {
@@ -25,22 +46,23 @@
     },
     "passedFields": [
       "fundedLevels",
-      "applicantStages",
       "fields",
       "eligibility.other",
       "details",
-      "cycles[0].label"
+      "cycles[0].label",
+      "eligibility.nationalities",
+      "applicantStages"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:1",
     "warning": "same-provider-key",
     "independent": false
   },
   "usage": {
-    "turns": 2,
+    "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 3805,
-    "outputTokens": 728
+    "inputTokens": 6048,
+    "outputTokens": 1481
   }
 }
