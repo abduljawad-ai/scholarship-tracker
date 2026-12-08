@@ -1,8 +1,8 @@
 {
   "programId": "commonwealth-shared-scholarships",
   "seedId": "commonwealth-shared-scholarships-uk",
-  "researchedAt": "2026-12-07T22:17:52.350Z",
-  "notes": "The Commonwealth Shared Scholarships are managed by the Commonwealth Scholarship Commission in the UK (CSC UK) and are intended for international students from eligible Commonwealth countries to pursue Master's level studies in the UK. Applicants must use the official CSC website for all applications and are advised to prepare their materials in advance due to high system traffic near deadlines.",
+  "researchedAt": "2026-12-08T22:17:55.486Z",
+  "notes": "The Commonwealth Shared Scholarship programme is a Master's level initiative offered by the Commonwealth Scholarship Commission in the UK, designed to support talented individuals from Commonwealth countries to contribute to sustainable development upon returning to their home countries.",
   "sources": [
     {
       "url": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/",
@@ -19,22 +19,28 @@
   ],
   "support": [
     {
-      "field": "guide.steps",
-      "value": "Prepare answers outside of the system and then add them to the form once they have been finalised.",
+      "field": "fundedLevels",
+      "value": "master",
       "sourceUrl": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/",
-      "quote": "Please prepare answers outside of the system and then add them to the form once they have been finalised."
-    },
-    {
-      "field": "guide.tips",
-      "value": "Candidates are advised to complete and submit applications as early as possible because the online application system will be very busy in the days leading up to the application deadline.",
-      "sourceUrl": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/",
-      "quote": "Candidates are advised to complete and submit applications as early as possible because the online application system will be very busy in the days leading up to the application deadline."
+      "quote": "The Commonwealth Shared Scholarship programme is one of three Master’s programmes offered by the Commonwealth Scholarship Commission."
     },
     {
       "field": "cycles[0].apply.url",
       "value": "https://cscuk.fcdo.gov.uk/",
       "sourceUrl": "https://cscuk.fcdo.gov.uk/scholarships-filter-search/",
       "quote": "Applications for Commonwealth Scholarships are only managed directly by the CSC which can be accessed via the application pages on the CSC website: https://cscuk.fcdo.gov.uk/"
+    },
+    {
+      "field": "cycles[0].dates.deadline",
+      "value": "2020-12-10",
+      "sourceUrl": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/",
+      "quote": "To ensure everyone has the opportunity to complete and submit their application, the deadline has been extended to 16:00 GMT on Thursday 10 December."
+    },
+    {
+      "field": "applicantStages",
+      "value": "bachelor",
+      "sourceUrl": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/",
+      "quote": "The Commonwealth Shared Scholarship programme is one of three Master’s programmes offered by the Commonwealth Scholarship Commission."
     }
   ],
   "verifier": {
@@ -42,35 +48,39 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' as the applicant stage for a Master's scholarship, but the source indicates candidates must apply to study a Master's course, implying they must already hold a bachelor's degree. The field should be empty or null if the specific entry requirement is not explicitly stated as a current stage."
+        "problem": "The draft lists 'bachelor' as the applicant stage, but the source indicates the program is for postgraduate students, implying they must already hold a bachelor's degree."
       },
       {
-        "field": "guide.tips",
-        "problem": "The second tip is incomplete and cuts off mid-sentence: 'Please remember to keep this email with your reference and passcode safe and be aware that'."
+        "field": "cycles[0].dates.deadline",
+        "problem": "The deadline is missing from the draft despite being mentioned in the source."
       }
     ],
     "fixes": {
-      "applicantStages": []
+      "applicantStages": [
+        "bachelor"
+      ]
     },
     "passedFields": [
       "fundedLevels",
+      "fields",
       "eligibility.nationalities",
       "eligibility.other",
-      "guide.steps",
       "details",
       "cycles[0].apply.url",
-      "cycles[0].label"
+      "cycles[0].label",
+      "applicantStages",
+      "cycles[0].dates.deadline"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key",
     "independent": false
   },
   "usage": {
-    "turns": 3,
+    "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 5553,
-    "outputTokens": 1533
+    "inputTokens": 8295,
+    "outputTokens": 2500
   }
 }
