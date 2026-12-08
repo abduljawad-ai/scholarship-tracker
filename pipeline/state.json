@@ -409,7 +409,7 @@
         "2026-12-06": 53,
         "2026-12-07": 51,
         "2026-12-08": 63,
-        "2026-12-09": 3
+        "2026-12-09": 6
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -420,7 +420,7 @@
         "2026-12-06": 158978,
         "2026-12-07": 153445,
         "2026-12-08": 173090,
-        "2026-12-09": 10382
+        "2026-12-09": 18842
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -476,7 +476,7 @@
             "2026-12-06": 17,
             "2026-12-07": 17,
             "2026-12-08": 18,
-            "2026-12-09": 1
+            "2026-12-09": 2
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -487,7 +487,7 @@
             "2026-12-06": 52890,
             "2026-12-07": 46540,
             "2026-12-08": 49421,
-            "2026-12-09": 3215
+            "2026-12-09": 5717
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -504,7 +504,7 @@
             "2026-12-06": 18,
             "2026-12-07": 17,
             "2026-12-08": 21,
-            "2026-12-09": 1
+            "2026-12-09": 2
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -515,7 +515,7 @@
             "2026-12-06": 51333,
             "2026-12-07": 52979,
             "2026-12-08": 57097,
-            "2026-12-09": 3549
+            "2026-12-09": 6458
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -533,7 +533,7 @@
             "2026-12-06": 18,
             "2026-12-07": 17,
             "2026-12-08": 24,
-            "2026-12-09": 1
+            "2026-12-09": 2
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -544,7 +544,7 @@
             "2026-12-06": 54755,
             "2026-12-07": 53926,
             "2026-12-08": 66572,
-            "2026-12-09": 3618
+            "2026-12-09": 6667
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -16415,7 +16415,7 @@
     "sindh-endowment-fund": {
       "seedId": "sindh-endowment",
       "programId": "sindh-endowment-fund",
-      "status": "researching",
+      "status": "blocked",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -16434,19 +16434,19 @@
         "https://seef.sindh.gov.pk/apply-online-seef-scholarship-program-2026": "1bb45f57f5b650c72ee2275d8ef89900300d82c7f898aa3d0a2c294bc0aea31d"
       },
       "lastResearchedAt": "2026-12-02T21:13:36.405Z",
-      "turns": 27,
+      "turns": 28,
       "fetches": 10,
       "searches": 3,
-      "inputTokens": 48031,
-      "outputTokens": 12716,
-      "lastError": null,
+      "inputTokens": 48360,
+      "outputTokens": 12942,
+      "lastError": "no page read",
       "updatedAt": "2026-12-08T22:17:55.486Z"
     },
     "sindh-matric-scholarship": {
       "seedId": "sindh-matric",
       "programId": "sindh-matric-scholarship",
-      "status": "researching",
-      "verification": "failed",
+      "status": "published",
+      "verification": "partial",
       "passedFields": [
         "fundedLevels",
         "applicantStages",
@@ -16458,22 +16458,22 @@
         "cycles[0].label"
       ],
       "attempts": 23,
-      "notes": "The Sindh School Education Scholarship Program (SSESP) is a government-funded initiative by the Sindh Education Foundation, Government of Sindh, specifically targeting students in Class VIII for scholarship opportunities.",
+      "notes": "The Sindh School Education Scholarship Program (SSESP) is a government-led initiative by the Sindh Education Foundation, Government of Sindh, providing scholarships for students in Class VIII. The program maintains an online portal for application and result management.",
       "sources": [
         "https://www.sef.org.pk/scholarship",
         "https://sef.org.pk/ssesp/apply"
       ],
       "sourceHashes": {
-        "https://www.sef.org.pk/scholarship": "7a107d410ca5eec26cbdaf75f15f8bf1c1bbb2aa033fe9bf612fc28211c1247c",
+        "https://www.sef.org.pk/scholarship": "0121f30a1d78f9f08848c5349cea73fc1686476279d480cbd2a1ef46d3806b46",
         "https://sef.org.pk/ssesp/apply": "16be4378975976dbeb73edb018940d71694f203d5bf36b8f1efed3703c7a3c0b",
         "https://sef.org.pk/public/files/1726474878.pdf": "613bf2f763baff50c27316c716af3c7f50822f50862729b849b7792d6045a78d"
       },
-      "lastResearchedAt": "2026-12-04T02:29:41.080Z",
-      "turns": 70,
-      "fetches": 27,
+      "lastResearchedAt": "2026-12-08T22:17:55.486Z",
+      "turns": 74,
+      "fetches": 29,
       "searches": 15,
-      "inputTokens": 127163,
-      "outputTokens": 32325,
+      "inputTokens": 134235,
+      "outputTokens": 34268,
       "lastError": null,
       "updatedAt": "2026-12-08T22:17:55.486Z"
     },
@@ -16515,7 +16515,7 @@
     "habib-university-karachi": {
       "seedId": "habib-university-scholarships-aid",
       "programId": "habib-university-karachi",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -16529,7 +16529,7 @@
         "details",
         "cycles[0].label"
       ],
-      "attempts": 5,
+      "attempts": 6,
       "notes": "Habib University offers undergraduate scholarships and financial aid for students admitted to their various BS and BA programs. Financial support is provided through specific programs like HU TOPS and HU EOP, alongside general grants and semester-based academic achievement scholarships. Applications are processed through the university's e-application portal at the time of admission.",
       "sources": [
         "https://habib.edu.pk/admissions/student-finance/",
@@ -16546,7 +16546,7 @@
       "inputTokens": 22586,
       "outputTokens": 6721,
       "lastError": null,
-      "updatedAt": "2026-12-05T03:15:07.854Z"
+      "updatedAt": "2026-12-08T22:17:55.486Z"
     },
     "higher-education-commission-hec-pakistan-bisp": {
       "seedId": "hec-ehsaas-undergraduate-scholarships",

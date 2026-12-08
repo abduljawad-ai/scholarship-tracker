@@ -1,8 +1,8 @@
 {
   "programId": "sindh-matric-scholarship",
   "seedId": "sindh-matric",
-  "researchedAt": "2026-12-04T02:29:41.080Z",
-  "notes": "The Sindh School Education Scholarship Program (SSESP) is a government-led initiative by the Sindh Education Foundation, Government of Sindh, providing scholarships for students currently in Class VIII.",
+  "researchedAt": "2026-12-08T22:17:55.486Z",
+  "notes": "The Sindh School Education Scholarship Program (SSESP) is a government-led initiative by the Sindh Education Foundation, Government of Sindh, providing scholarships for students in Class VIII. The program maintains an online portal for application and result management.",
   "sources": [
     {
       "url": "https://www.sef.org.pk/scholarship",
@@ -19,26 +19,16 @@
   ],
   "support": [
     {
-      "field": "applicantStages",
-      "value": [
-        "grade-8"
-      ],
-      "sourceUrl": "https://www.sef.org.pk/scholarship",
-      "quote": "SSESP Scholarships for Class VIII - Last Date to Apply: 25 February 2026"
-    },
-    {
       "field": "cycles[0].dates.deadline",
       "value": "2026-02-25",
       "sourceUrl": "https://www.sef.org.pk/scholarship",
       "quote": "SSESP Scholarships for Class VIII - Last Date to Apply: 25 February 2026"
     },
     {
-      "field": "guide.steps",
-      "value": [
-        "Log on to the SSESP Portal to apply"
-      ],
+      "field": "applicantStages",
+      "value": "grade-8",
       "sourceUrl": "https://www.sef.org.pk/scholarship",
-      "quote": "Candidates may check Result by logging on SSESP Portal"
+      "quote": "SSESP Scholarships for Class VIII"
     }
   ],
   "verifier": {
@@ -46,16 +36,14 @@
     "problems": [
       {
         "field": "cycles[0].status",
-        "problem": "The status is marked as closed, but the page indicates the application cycle for 2026-27 is active or has results announced, and the deadline provided in the draft is in the past relative to the current context."
+        "problem": "The page indicates the result for AY 2026-27 has been announced, meaning the cycle is closed, but the deadline date provided is in the past relative to the verification date, and the status should be verified against the current state."
       },
       {
-        "field": "guide.steps",
-        "problem": "The step 'Log on to the SSESP Portal to apply' is based on a quote about checking results, not applying."
+        "field": "sources[1].url",
+        "problem": "The URL https://sef.org.pk/ssesp/apply returns a 404 error in the provided excerpts."
       }
     ],
-    "fixes": {
-      "guide.steps": []
-    },
+    "fixes": {},
     "passedFields": [
       "fundedLevels",
       "applicantStages",
@@ -75,7 +63,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 7173,
-    "outputTokens": 1941
+    "inputTokens": 7072,
+    "outputTokens": 1943
   }
 }
