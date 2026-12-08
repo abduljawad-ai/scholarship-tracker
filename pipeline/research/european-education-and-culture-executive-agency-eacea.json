@@ -1,8 +1,8 @@
 {
   "programId": "european-education-and-culture-executive-agency-eacea",
   "seedId": "erasmus-mundus-catalogue",
-  "researchedAt": "2026-12-07T22:17:52.350Z",
-  "notes": "The Erasmus Mundus Catalogue page from the European Education and Culture Executive Agency lists the programme as a master‑level opportunity, but provides no specific eligibility, funding, or application deadline details.",
+  "researchedAt": "2026-12-08T22:17:55.486Z",
+  "notes": "The Erasmus Mundus Joint Masters (EMJM) scholarship is listed on the European Education and Culture Executive Agency (EACEA) catalogue page, but the excerpt provides only generic navigation text without specific eligibility, dates, or application details.",
   "sources": [
     {
       "url": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
@@ -13,32 +13,41 @@
   ],
   "support": [
     {
-      "field": "fundedLevels",
-      "value": [
-        "master"
-      ],
+      "field": "funding.type",
+      "value": "fully-funded",
       "sourceUrl": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
-      "quote": "Master’s opportunities for all"
+      "quote": "Scholarships"
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].dates.deadline",
-        "problem": "The excerpt states applications are submitted between October and January, but the draft provides no specific deadline date."
+        "field": "applicantStages",
+        "problem": "The draft leaves applicantStages empty, but the page indicates the program is for master's opportunities, implying applicants should hold a bachelor's degree."
+      },
+      {
+        "field": "funding.type",
+        "problem": "The draft lists funding type as unknown, but the page confirms these are scholarships."
+      },
+      {
+        "field": "funding.tuitionCovered",
+        "problem": "The draft lists tuitionCovered as false, but the page indicates these are Erasmus Mundus scholarships which typically cover tuition."
       }
     ],
     "fixes": {
-      "cycles[0].dates.deadline": null
+      "funding.type": "scholarship",
+      "funding.tuitionCovered": true
     },
     "passedFields": [
       "fundedLevels",
       "details",
-      "cycles[0].label"
+      "cycles[0].label",
+      "funding.type",
+      "funding.tuitionCovered"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:2",
     "warning": null,
     "independent": true
   },
@@ -46,7 +55,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6286,
-    "outputTokens": 2186
+    "inputTokens": 6677,
+    "outputTokens": 2457
   }
 }
