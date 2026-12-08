@@ -127,7 +127,7 @@
         "2026-12-06": 21,
         "2026-12-07": 23,
         "2026-12-08": 22,
-        "2026-12-09": 5
+        "2026-12-09": 6
       },
       "tokensByDay": {
         "2026-12-01": 113911,
@@ -138,7 +138,7 @@
         "2026-12-06": 25391,
         "2026-12-07": 36027,
         "2026-12-08": 26891,
-        "2026-12-09": 2722
+        "2026-12-09": 3224
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -323,7 +323,8 @@
             "2026-12-05": 3,
             "2026-12-06": 2,
             "2026-12-07": 3,
-            "2026-12-08": 3
+            "2026-12-08": 3,
+            "2026-12-09": 1
           },
           "tokensByDay": {
             "2026-12-01": 9154,
@@ -333,7 +334,8 @@
             "2026-12-05": 4805,
             "2026-12-06": 1101,
             "2026-12-07": 4349,
-            "2026-12-08": 4698
+            "2026-12-08": 4698,
+            "2026-12-09": 502
           },
           "cooldownUntil": "2026-12-01T18:02:01.890Z",
           "lastError": "lease failed",
@@ -409,7 +411,7 @@
         "2026-12-06": 53,
         "2026-12-07": 51,
         "2026-12-08": 63,
-        "2026-12-09": 6
+        "2026-12-09": 9
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -420,7 +422,7 @@
         "2026-12-06": 158978,
         "2026-12-07": 153445,
         "2026-12-08": 173090,
-        "2026-12-09": 18842
+        "2026-12-09": 28941
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -476,7 +478,7 @@
             "2026-12-06": 17,
             "2026-12-07": 17,
             "2026-12-08": 18,
-            "2026-12-09": 2
+            "2026-12-09": 3
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -487,7 +489,7 @@
             "2026-12-06": 52890,
             "2026-12-07": 46540,
             "2026-12-08": 49421,
-            "2026-12-09": 5717
+            "2026-12-09": 8658
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -504,7 +506,7 @@
             "2026-12-06": 18,
             "2026-12-07": 17,
             "2026-12-08": 21,
-            "2026-12-09": 2
+            "2026-12-09": 3
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -515,7 +517,7 @@
             "2026-12-06": 51333,
             "2026-12-07": 52979,
             "2026-12-08": 57097,
-            "2026-12-09": 6458
+            "2026-12-09": 9905
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -533,7 +535,7 @@
             "2026-12-06": 18,
             "2026-12-07": 17,
             "2026-12-08": 24,
-            "2026-12-09": 2
+            "2026-12-09": 3
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -544,7 +546,7 @@
             "2026-12-06": 54755,
             "2026-12-07": 53926,
             "2026-12-08": 66572,
-            "2026-12-09": 6667
+            "2026-12-09": 10378
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -16515,7 +16517,7 @@
     "habib-university-karachi": {
       "seedId": "habib-university-scholarships-aid",
       "programId": "habib-university-karachi",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -16525,26 +16527,26 @@
         "funding.type",
         "funding.otherBenefits",
         "guide.steps",
-        "guide.tips",
         "details",
-        "cycles[0].label"
+        "cycles[0].label",
+        "applicantStages"
       ],
       "attempts": 6,
-      "notes": "Habib University offers undergraduate scholarships and financial aid for students admitted to their various BS and BA programs. Financial support is provided through specific programs like HU TOPS and HU EOP, alongside general grants and semester-based academic achievement scholarships. Applications are processed through the university's e-application portal at the time of admission.",
+      "notes": "Habib University offers a comprehensive financial aid and scholarship program for undergraduate students, including merit-based scholarships and need-based grants. The university provides personalized financial aid plans and supports students through specific programs like HU TOPS and HU EOP for local boards, while also offering semester-based performance scholarships for existing students.",
       "sources": [
         "https://habib.edu.pk/admissions/student-finance/",
         "https://habib.edu.pk/"
       ],
       "sourceHashes": {
         "https://habib.edu.pk/admissions/student-finance/": "f89ea579aedb4104052d4cc5075b5ac9f3f9a6460bfd7724a0c9926b99c9d6ba",
-        "https://habib.edu.pk/": "c40d49f2bbd423ade60403b3d22fc70581e4b2d679abec9a636568717baaf7e3"
+        "https://habib.edu.pk/": "05dc5f73cd731c298713d7a2f1e3ed7b87bd48b13ab2150efa5b0a249f3a7f6e"
       },
-      "lastResearchedAt": "2026-12-05T03:15:07.854Z",
-      "turns": 10,
-      "fetches": 5,
+      "lastResearchedAt": "2026-12-08T22:17:55.486Z",
+      "turns": 14,
+      "fetches": 7,
       "searches": 0,
-      "inputTokens": 22586,
-      "outputTokens": 6721,
+      "inputTokens": 30767,
+      "outputTokens": 9141,
       "lastError": null,
       "updatedAt": "2026-12-08T22:17:55.486Z"
     },
