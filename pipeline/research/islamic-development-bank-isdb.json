@@ -1,8 +1,8 @@
 {
   "programId": "islamic-development-bank-isdb",
   "seedId": "isdb-scholarship-programmes",
-  "researchedAt": "2026-12-07T22:17:52.350Z",
-  "notes": "The Islamic Development Bank (IsDB) announced its Scholarship Programs for the academic year 2027‑2028, continuing a history of undergraduate, master’s and Ph.D. scholarships aimed at strengthening human capital in Muslim communities and member countries.",
+  "researchedAt": "2026-12-08T22:17:55.486Z",
+  "notes": "The Islamic Development Bank (IsDB) announced the opening of applications for its Scholarship Programs for the Academic Year 2027-2028, emphasizing human capital development and outlining its historic scholarship initiatives since 1983.",
   "sources": [
     {
       "url": "https://www.isdb.org/scholarships",
@@ -13,16 +13,10 @@
   ],
   "support": [
     {
-      "field": "cycles[0].status",
-      "value": "open",
+      "field": "eligibility.nationalities",
+      "value": "PK",
       "sourceUrl": "https://www.isdb.org/scholarships",
-      "quote": "The Islamic Development Bank (IsDB) is pleased to announce the opening of applications for its Scholarship Programs for the Academic Year 2027-2028."
-    },
-    {
-      "field": "cycles[0].apply.url",
-      "value": "https://www.isdb.org/scholarships",
-      "sourceUrl": "https://www.isdb.org/scholarships",
-      "quote": "To apply please click here"
+      "quote": "In response to the need to strengthen the human resources of Muslim communities in non-Member Countries (non-MCs), IsDB launched its Undergraduate Scholarship Program in 1983"
     }
   ],
   "verifier": {
@@ -30,26 +24,21 @@
     "problems": [
       {
         "field": "cycles[0].status",
-        "problem": "The page states applications are open, but the status is not explicitly confirmed as 'open' in the data structure without a deadline or link."
+        "problem": "The page states applications are open, but the draft does not provide a specific deadline or application URL, making the status unverifiable as 'open' without further details."
       },
       {
-        "field": "cycles[0].apply.url",
-        "problem": "The apply URL is missing despite the page providing a link to apply."
+        "field": "eligibility.nationalities",
+        "problem": "The excerpt mentions Member Countries (MCs) and non-Member Countries (non-MCs) but does not explicitly confirm Pakistan is eligible for the 2027-2028 cycle."
       }
     ],
-    "fixes": {
-      "cycles[0].status": "open",
-      "cycles[0].apply.url": "https://www.isdb.org/scholarships"
-    },
+    "fixes": {},
     "passedFields": [
-      "fundedLevels",
       "details",
       "cycles[0].label",
-      "cycles[0].status",
-      "cycles[0].apply.url"
+      "eligibility.nationalities"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:2",
     "warning": null,
     "independent": true
   },
@@ -57,7 +46,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6380,
-    "outputTokens": 2805
+    "inputTokens": 6062,
+    "outputTokens": 3025
   }
 }
