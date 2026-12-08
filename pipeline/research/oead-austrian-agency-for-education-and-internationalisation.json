@@ -1,8 +1,8 @@
 {
   "programId": "oead-austrian-agency-for-education-and-internationalisation",
   "seedId": "austrian-development-cooperation-scholarships",
-  "researchedAt": "2026-12-07T22:17:52.350Z",
-  "notes": "The only information available from the provided page excerpt is a list of navigation items on the OeAD grants website, which does not contain specific details about the Ernst Mach Grant such as eligibility, funding amounts, application dates, or procedures. Consequently, the draft contains minimal fields with unknown values left empty or null.",
+  "researchedAt": "2026-12-08T22:17:55.486Z",
+  "notes": "The page excerpt provides only a navigation list for the OeAD website and does not contain specific details about the Ernst Mach Grant such as eligibility, funding amounts, deadlines, or application procedures.",
   "sources": [
     {
       "url": "https://grants.at/en",
@@ -17,15 +17,15 @@
     "problems": [
       {
         "field": "title",
-        "problem": "The title 'Ernst Mach Grant - worldwide' is not supported by the provided source, which is a general database landing page."
+        "problem": "The title 'Ernst Mach Grant - worldwide' is not supported by the provided excerpt, which is a general database landing page."
       },
       {
         "field": "cycles",
-        "problem": "The cycle information is invented; the provided source is a general database landing page and does not contain specific scholarship cycle data."
+        "problem": "The cycle '2024-2025' is not supported by the provided excerpt."
       },
       {
         "field": "sources[0].lastVerified",
-        "problem": "The date 2026-12-08 is in the future and cannot be a verification date."
+        "problem": "The date '2026-12-09' is in the future and cannot be a verification date."
       }
     ],
     "fixes": {
@@ -35,15 +35,15 @@
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:1",
     "warning": null,
     "independent": true
   },
   "usage": {
-    "turns": 3,
+    "turns": 4,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6464,
-    "outputTokens": 1846
+    "inputTokens": 8630,
+    "outputTokens": 2958
   }
 }
