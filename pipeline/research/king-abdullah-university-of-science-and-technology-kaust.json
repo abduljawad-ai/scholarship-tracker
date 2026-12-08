@@ -1,8 +1,8 @@
 {
   "programId": "king-abdullah-university-of-science-and-technology-kaust",
   "seedId": "kaust-fellowship-saudi-arabia",
-  "researchedAt": "2026-12-07T22:17:52.350Z",
-  "notes": "The provided page excerpt for the KAUST Fellowship is a 404 error page, which contains general information about the university's divisions and research focus but lacks specific details regarding the fellowship's eligibility, funding, application process, or deadlines.",
+  "researchedAt": "2026-12-08T22:17:55.486Z",
+  "notes": "The KAUST Fellowship is a graduate research award offered by King Abdullah University of Science and Technology in Saudi Arabia. The official page provides limited information, listing various science and engineering divisions but no specific eligibility, funding, or application dates.",
   "sources": [
     {
       "url": "https://www.kaust.edu.sa/en/study/fellowship",
@@ -17,30 +17,34 @@
     "problems": [
       {
         "field": "title",
-        "problem": "The provided URL is a 404 error page and does not support the existence of a specific 'KAUST Fellowship' program."
+        "problem": "The provided URL is a 404 error page and does not confirm the existence of a 'KAUST Fellowship' program."
       },
       {
-        "field": "sources[0].lastVerified",
-        "problem": "The date 2026-12-08 is in the future."
+        "field": "fields",
+        "problem": "The page excerpt is a 404 error page and does not support these specific fields as part of a fellowship program."
+      },
+      {
+        "field": "details",
+        "problem": "The details block contains information that cannot be verified because the source URL is a 404 error page."
       }
     ],
     "fixes": {
-      "title": null
+      "title": null,
+      "fields": []
     },
     "passedFields": [
-      "fields",
-      "details"
+      "cycles[0].label"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:2",
-    "warning": "same-provider-key",
-    "independent": false
+    "warning": null,
+    "independent": true
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6330,
-    "outputTokens": 1191
+    "inputTokens": 6352,
+    "outputTokens": 2410
   }
 }
