@@ -1,7 +1,7 @@
 {
   "programId": "saarc-higher-education-commission-hec-pakistan",
   "seedId": "hec-saarc-chair-fellowship-scholarship",
-  "researchedAt": "2026-12-07T22:17:52.350Z",
+  "researchedAt": "2026-12-08T22:17:55.486Z",
   "notes": "The Bangladesh University of Professionals (BUP) offers scholarships for students from SAARC countries, including Pakistan, for the 2026-27 academic session. The program provides an 80% tuition fee waiver for selected students, with specific eligibility and admission requirements determined by the university.",
   "sources": [
     {
@@ -56,11 +56,11 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists bachelor and master as applicant stages, but the scholarship is for admission to the university, implying the applicant must hold the previous degree (e.g., intermediate for bachelor, bachelor for master). The draft incorrectly includes the funded levels as applicant stages."
+        "problem": "The applicantStages field incorrectly includes bachelor and master levels, which are the levels being funded, rather than the prerequisite levels for applicants."
       },
       {
         "field": "details",
-        "problem": "The details block contains a contradiction regarding the number of seats. It states 'four (04) seats' but then mentions 'applicable to a maximum of two students from each SAARC country', which contradicts the source text provided."
+        "problem": "The details block contains a contradiction regarding the number of seats (4 vs 2) and the eligibility criteria for the number of students."
       }
     ],
     "fixes": {},
@@ -77,7 +77,7 @@
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -85,7 +85,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 8830,
-    "outputTokens": 2941
+    "inputTokens": 8785,
+    "outputTokens": 2974
   }
 }
