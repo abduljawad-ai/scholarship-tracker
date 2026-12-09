@@ -1,8 +1,8 @@
 {
   "programId": "higher-education-commission-hec-pakistan-bisp",
   "seedId": "hec-ehsaas-undergraduate-scholarships",
-  "researchedAt": "2026-12-02T21:13:36.405Z",
-  "notes": "The BISP Undergraduate Scholarship (formerly Ehsaas) is an HEC-managed program for low-income students. I have confirmed eligibility criteria, including that it is for newly admitted students in public sector universities. The program excludes distance learning, self-finance, and associate degree programs. No active application cycle or deadline is currently listed on the official HEC portal.",
+  "researchedAt": "2026-12-09T22:17:52.893Z",
+  "notes": "The BISP Undergraduate Scholarship, provided by the Higher Education Commission (HEC) of Pakistan, aims to provide financial support to deserving students to increase access to higher education and promote gender equity.",
   "sources": [
     {
       "url": "https://www.hec.gov.pk/english/scholarshipsgrants/Ehsaas/Pages/default.aspx",
@@ -11,54 +11,58 @@
       "class": "gov"
     },
     {
-      "url": "https://www.hec.gov.pk/english/scholarshipsgrants/Ehsaas/Pages/Eligibility-Criteria.aspx",
+      "url": "https://www.hec.gov.pk/english/scholarshipsgrants/Pages/default.aspx",
       "title": null,
       "parentUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/Ehsaas/Pages/default.aspx",
       "class": "gov"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "eligibility.other",
+      "value": "Financially deserving students",
+      "sourceUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/Ehsaas/Pages/default.aspx",
+      "quote": "the priority of Government of Pakistan is to work on such programs which give drive to provide access to financially deserving and also encourages gender equity."
+    },
+    {
+      "field": "applicantStages",
+      "value": "intermediate",
+      "sourceUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/Ehsaas/Pages/default.aspx",
+      "quote": "Education beyond intermediate is one of the ways to overcome poverty."
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].status",
-        "problem": "The status is marked as closed, but the provided excerpts do not contain information to verify the current status of the scholarship cycle."
-      },
-      {
-        "field": "eligibility.other",
-        "problem": "The draft includes 'Newly admitted students of Fall session' but the source specifically states 'Fall 2021 session'."
+        "field": "applicantStages",
+        "problem": "The draft lists 'intermediate' as the applicant stage, but the scholarship is for undergraduate students who are already enrolled in or entering university, not students currently in intermediate."
       }
     ],
     "fixes": {
-      "cycles[0].status": null,
-      "eligibility.other": [
-        "Newly admitted students of Fall 2021 session in HEC recognized public sector university",
-        "Must fulfill criteria of need",
-        "Admissions secured on merit",
-        "Not availing any other scholarship or continuous grant",
-        "Not enrolled in distant learning programs or affiliated colleges",
-        "Not on self-sustain/self-support/self-finance basis"
+      "applicantStages": [
+        "bachelor"
       ]
     },
     "passedFields": [
       "fundedLevels",
-      "applicantStages",
-      "eligibility.minDegree",
+      "fields",
       "eligibility.nationalities",
+      "eligibility.other",
       "details",
       "cycles[0].label",
-      "eligibility.other"
+      "applicantStages"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
-    "warning": "same-provider-key"
+    "keyLabel": "gemini:2",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
-    "turns": 4,
+    "turns": 3,
     "fetches": 2,
-    "searches": 1,
-    "inputTokens": 9842,
-    "outputTokens": 1636
+    "searches": 0,
+    "inputTokens": 7210,
+    "outputTokens": 1700
   }
 }
