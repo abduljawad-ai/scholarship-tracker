@@ -433,7 +433,7 @@
         "2026-12-07": 51,
         "2026-12-08": 63,
         "2026-12-09": 68,
-        "2026-12-10": 27
+        "2026-12-10": 33
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -445,7 +445,7 @@
         "2026-12-07": 153445,
         "2026-12-08": 173090,
         "2026-12-09": 203647,
-        "2026-12-10": 83903
+        "2026-12-10": 101790
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -502,7 +502,7 @@
             "2026-12-07": 17,
             "2026-12-08": 18,
             "2026-12-09": 23,
-            "2026-12-10": 8
+            "2026-12-10": 10
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -514,7 +514,7 @@
             "2026-12-07": 46540,
             "2026-12-08": 49421,
             "2026-12-09": 64723,
-            "2026-12-10": 24501
+            "2026-12-10": 31007
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -532,7 +532,7 @@
             "2026-12-07": 17,
             "2026-12-08": 21,
             "2026-12-09": 23,
-            "2026-12-10": 10
+            "2026-12-10": 11
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -544,7 +544,7 @@
             "2026-12-07": 52979,
             "2026-12-08": 57097,
             "2026-12-09": 70398,
-            "2026-12-10": 33163
+            "2026-12-10": 35004
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -563,7 +563,7 @@
             "2026-12-07": 17,
             "2026-12-08": 24,
             "2026-12-09": 22,
-            "2026-12-10": 9
+            "2026-12-10": 12
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -575,7 +575,7 @@
             "2026-12-07": 53926,
             "2026-12-08": 66572,
             "2026-12-09": 68526,
-            "2026-12-10": 26239
+            "2026-12-10": 35779
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -9284,7 +9284,7 @@
     "saarc-higher-education-commission-hec-pakistan": {
       "seedId": "hec-saarc-chair-fellowship-scholarship",
       "programId": "saarc-higher-education-commission-hec-pakistan",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -9296,24 +9296,26 @@
         "funding.otherBenefits",
         "guide.steps",
         "guide.tips",
-        "cycles[0].label"
+        "details",
+        "cycles[0].label",
+        "funding.tuitionCovered"
       ],
       "attempts": 21,
-      "notes": "The Bangladesh University of Professionals (BUP) offers scholarships for students from SAARC countries, including Pakistan, for the 2026-27 academic session. The program provides an 80% tuition fee waiver for selected students, with specific eligibility and admission requirements determined by the university.",
+      "notes": "The Bangladesh University of Professionals (BUP) offers a scholarship program for students from SAARC countries, including Pakistan, for the 2026-27 academic session. The scholarship provides an 80% tuition fee waiver, reducing the cost to US$180 per semester, and is available for a limited number of seats per country. Applicants are required to apply directly to the university and must meet the institution's specific admission and eligibility criteria.",
       "sources": [
         "https://www.hec.gov.pk/english/HECAnnouncements/Pages/SAARC-Scholarship.aspx",
         "https://www.hec.gov.pk/english/HECAnnouncements/Pages/Announcements.aspx"
       ],
       "sourceHashes": {
         "https://www.hec.gov.pk/english/HECAnnouncements/Pages/SAARC-Scholarship.aspx": "0ca6f529b9a9b76912d53b83987de310c2d71b33cbd7c706d5c8dbe23fc81780",
-        "https://www.hec.gov.pk/english/HECAnnouncements/Pages/Announcements.aspx": "8e5f07cb24a5c68f19afd4c8732eab5ec04bb24b7d7794f9903b99858ba68a66"
+        "https://www.hec.gov.pk/english/HECAnnouncements/Pages/Announcements.aspx": "bfbadd4e38ac6e097569686469d41d3e0794aaa36009d06b419ecc3900781522"
       },
-      "lastResearchedAt": "2026-12-08T22:17:55.486Z",
-      "turns": 59,
-      "fetches": 30,
+      "lastResearchedAt": "2026-12-09T22:17:52.893Z",
+      "turns": 63,
+      "fetches": 32,
       "searches": 0,
-      "inputTokens": 122858,
-      "outputTokens": 43025,
+      "inputTokens": 131434,
+      "outputTokens": 45825,
       "lastError": null,
       "updatedAt": "2026-12-09T22:17:52.893Z"
     },
@@ -9409,7 +9411,7 @@
     "professional-education-foundation-pef-pakistan": {
       "seedId": "pef-financial-assistance",
       "programId": "professional-education-foundation-pef-pakistan",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -9419,7 +9421,7 @@
         "funding.type",
         "cycles[0].label"
       ],
-      "attempts": 7,
+      "attempts": 8,
       "notes": "The Professional Education Foundation (PEF) provides interest-free loans for professional education in Pakistan. The website outlines a clear selection process involving institutional admission, financial verification, and committee review. It does not list specific application deadlines or a direct online application portal URL, as funding is coordinated through partner universities.",
       "sources": [
         "https://thepef.com/"
@@ -9435,7 +9437,7 @@
       "inputTokens": 65104,
       "outputTokens": 8409,
       "lastError": null,
-      "updatedAt": "2026-12-02T21:13:36.405Z"
+      "updatedAt": "2026-12-09T22:17:52.893Z"
     },
     "peef-master-level-scholarships": {
       "seedId": "peef-master-level-scholarships",
@@ -9838,7 +9840,7 @@
     "sukkur-iba-university": {
       "seedId": "sukkur-iba-nthp",
       "programId": "sukkur-iba-university",
-      "status": "researching",
+      "status": "blocked",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -9862,12 +9864,12 @@
         "https://nthp.iba-suk.edu.pk/Admission/Admission": "15f1faaf6881118d07cfe8ffe37f9c9c44c9ea04e28313aaca1edf8b6cdd722e"
       },
       "lastResearchedAt": "2026-12-02T21:13:36.405Z",
-      "turns": 81,
+      "turns": 82,
       "fetches": 6,
       "searches": 4,
-      "inputTokens": 124354,
-      "outputTokens": 27642,
-      "lastError": null,
+      "inputTokens": 124663,
+      "outputTokens": 27848,
+      "lastError": "no page read",
       "updatedAt": "2026-12-09T22:17:52.893Z"
     },
     "fauji-foundation-pakistan": {
@@ -10833,12 +10835,12 @@
     "dalda-foundation-trust": {
       "seedId": "dalda-foundation-scholarships",
       "programId": "dalda-foundation-trust",
-      "status": "failed",
+      "status": "researching",
       "verification": "failed",
       "passedFields": [
         "eligibility.nationalities"
       ],
-      "attempts": 19,
+      "attempts": 20,
       "notes": "The provided official page for the Dalda Foundation Trust contains information regarding HR professional development and educational institutions, but it does not contain specific details regarding the Dalda Foundation Trust Scholarship program, its eligibility, funding, or application cycles.",
       "sources": [
         "https://daldafoundation.pk/"
@@ -10853,8 +10855,8 @@
       "searches": 2,
       "inputTokens": 244831,
       "outputTokens": 53788,
-      "lastError": "no passed fields",
-      "updatedAt": "2026-12-08T22:17:55.486Z"
+      "lastError": null,
+      "updatedAt": "2026-12-09T22:17:52.893Z"
     },
     "ministry-for-europe-and-foreign-affairs-campus-france": {
       "seedId": "france-excellence-eiffel-scholarship",
