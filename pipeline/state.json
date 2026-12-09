@@ -434,7 +434,7 @@
         "2026-12-07": 51,
         "2026-12-08": 63,
         "2026-12-09": 68,
-        "2026-12-10": 110
+        "2026-12-10": 115
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -446,7 +446,7 @@
         "2026-12-07": 153445,
         "2026-12-08": 173090,
         "2026-12-09": 203647,
-        "2026-12-10": 322954
+        "2026-12-10": 335009
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -503,7 +503,7 @@
             "2026-12-07": 17,
             "2026-12-08": 18,
             "2026-12-09": 23,
-            "2026-12-10": 35
+            "2026-12-10": 36
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -515,7 +515,7 @@
             "2026-12-07": 46540,
             "2026-12-08": 49421,
             "2026-12-09": 64723,
-            "2026-12-10": 108045
+            "2026-12-10": 109805
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -533,7 +533,7 @@
             "2026-12-07": 17,
             "2026-12-08": 21,
             "2026-12-09": 23,
-            "2026-12-10": 37
+            "2026-12-10": 38
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -545,7 +545,7 @@
             "2026-12-07": 52979,
             "2026-12-08": 57097,
             "2026-12-09": 70398,
-            "2026-12-10": 105067
+            "2026-12-10": 107356
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -564,7 +564,7 @@
             "2026-12-07": 17,
             "2026-12-08": 24,
             "2026-12-09": 22,
-            "2026-12-10": 38
+            "2026-12-10": 41
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -576,7 +576,7 @@
             "2026-12-07": 53926,
             "2026-12-08": 66572,
             "2026-12-09": 68526,
-            "2026-12-10": 109842
+            "2026-12-10": 117848
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -11787,19 +11787,31 @@
     "gates-cambridge-scholarship": {
       "seedId": "program:gates-cambridge-scholarship",
       "programId": "gates-cambridge-scholarship",
-      "status": "researching",
-      "verification": null,
-      "passedFields": [],
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fundedLevels",
+        "fields",
+        "eligibility.nationalities",
+        "eligibility.other",
+        "funding.type",
+        "details",
+        "cycles[0].label"
+      ],
       "attempts": 1,
-      "notes": null,
-      "sources": [],
-      "sourceHashes": {},
-      "lastResearchedAt": null,
-      "turns": 0,
-      "fetches": 0,
+      "notes": "The Gates Cambridge Scholarship is a prestigious, fully-funded program for international students to pursue postgraduate degrees at the University of Cambridge, focusing on leadership and a commitment to improving the lives of others.",
+      "sources": [
+        "https://www.gatescambridge.org/programme/the-scholarship/"
+      ],
+      "sourceHashes": {
+        "https://www.gatescambridge.org/programme/the-scholarship/": "17743eb57c2db4f27d7d59f633aec92986ea30b217fc7a9b5b9d4073878357f8"
+      },
+      "lastResearchedAt": "2026-12-09T22:17:52.893Z",
+      "turns": 3,
+      "fetches": 1,
       "searches": 0,
-      "inputTokens": 0,
-      "outputTokens": 0,
+      "inputTokens": 6057,
+      "outputTokens": 1949,
       "lastError": null,
       "updatedAt": "2026-12-09T22:17:52.893Z"
     }
