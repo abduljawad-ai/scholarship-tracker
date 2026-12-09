@@ -434,7 +434,7 @@
         "2026-12-07": 51,
         "2026-12-08": 63,
         "2026-12-09": 68,
-        "2026-12-10": 107
+        "2026-12-10": 108
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -446,7 +446,7 @@
         "2026-12-07": 153445,
         "2026-12-08": 173090,
         "2026-12-09": 203647,
-        "2026-12-10": 314658
+        "2026-12-10": 317730
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -503,7 +503,7 @@
             "2026-12-07": 17,
             "2026-12-08": 18,
             "2026-12-09": 23,
-            "2026-12-10": 33
+            "2026-12-10": 34
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -515,7 +515,7 @@
             "2026-12-07": 46540,
             "2026-12-08": 49421,
             "2026-12-09": 64723,
-            "2026-12-10": 102669
+            "2026-12-10": 105741
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -10506,36 +10506,27 @@
     "university-of-sydney": {
       "seedId": "usyd-international-scholarships",
       "programId": "university-of-sydney",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
-        "fundedLevels",
-        "fields",
-        "eligibility.nationalities",
-        "eligibility.other",
-        "funding.type",
-        "funding.currency",
-        "funding.otherBenefits",
-        "cycles[0].label",
-        "applicantStages",
-        "cycles[0].dates.deadline"
+        "details",
+        "cycles[0].label"
       ],
       "attempts": 7,
-      "notes": "I have successfully fetched the official page for the Vice-Chancellor's International Scholarships Scheme at the University of Sydney. The scholarship is for international students (including Pakistanis) applying for undergraduate or postgraduate coursework degrees. It is merit-based, automatic (no application required), and offers various amounts up to $60,000. I have all the necessary information to finish.",
+      "notes": "The official University of Sydney scholarships page provides only generic information about the availability of many scholarships each year, without specific details on the Vice-Chancellor's International Scholarships Scheme such as eligibility, funding amount, or application dates.",
       "sources": [
-        "https://www.sydney.edu.au/scholarships/",
-        "https://www.sydney.edu.au/scholarships/e/vice-chancellor-international-scholarships-scheme.html"
+        "https://www.sydney.edu.au/scholarships/"
       ],
       "sourceHashes": {
         "https://www.sydney.edu.au/scholarships/e/vice-chancellor-international-scholarships-scheme.html": "f5f6cb4b986f5d7c6e4be30f4a5a31f2eed73109ae54d53bb4f77218d0b74d78",
         "https://www.sydney.edu.au/scholarships/": "f7ec8e613118fcd2cff6fe237494194543ce69b1d15591b117eb8096ce2628c1"
       },
-      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
-      "turns": 8,
-      "fetches": 3,
+      "lastResearchedAt": "2026-12-09T22:17:52.893Z",
+      "turns": 11,
+      "fetches": 4,
       "searches": 2,
-      "inputTokens": 17624,
-      "outputTokens": 4284,
+      "inputTokens": 23870,
+      "outputTokens": 6524,
       "lastError": null,
       "updatedAt": "2026-12-09T22:17:52.893Z"
     },
@@ -11794,6 +11785,25 @@
       "outputTokens": 1263,
       "lastError": null,
       "updatedAt": "2026-12-02T21:13:36.405Z"
+    },
+    "gates-cambridge-scholarship": {
+      "seedId": "program:gates-cambridge-scholarship",
+      "programId": "gates-cambridge-scholarship",
+      "status": "researching",
+      "verification": null,
+      "passedFields": [],
+      "attempts": 1,
+      "notes": null,
+      "sources": [],
+      "sourceHashes": {},
+      "lastResearchedAt": null,
+      "turns": 0,
+      "fetches": 0,
+      "searches": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "lastError": null,
+      "updatedAt": "2026-12-09T22:17:52.893Z"
     }
   },
   "lastSuccessfulRun": "2026-11-29T15:19:40.113Z"
