@@ -1,28 +1,34 @@
 {
   "programId": "knight-hennessy-scholars-stanford",
   "seedId": "knight-hennessy-scholars-stanford",
-  "researchedAt": "2026-12-02T21:13:36.405Z",
-  "notes": "Knight-Hennessy Scholars is a graduate-level program at Stanford University open to all nationalities, including Pakistan. It provides full funding for up to three years of graduate study. Applicants must apply to both the KHS program and a Stanford graduate degree program. The 2027 cohort application is closed; the 2028 cohort application opens in summer 2027.",
+  "researchedAt": "2026-12-09T22:17:52.893Z",
+  "notes": "Knight-Hennessy Scholars is a fully-endowed, multidisciplinary leadership development program at Stanford University that supports graduate students across all seven schools.",
   "sources": [
     {
       "url": "https://knight-hennessy.stanford.edu/",
       "title": null,
       "parentUrl": null,
       "class": "edu"
-    },
-    {
-      "url": "https://knight-hennessy.stanford.edu/admission/preparing-your-applications/application-deadlines",
-      "title": null,
-      "parentUrl": "https://knight-hennessy.stanford.edu/",
-      "class": "edu"
     }
   ],
   "support": [
     {
-      "field": "cycles[0].dates.deadline",
-      "value": "2026-10-06",
-      "sourceUrl": "https://knight-hennessy.stanford.edu/admission/preparing-your-applications/application-deadlines",
-      "quote": "The Knight-Hennessy Scholars application deadline is October 6, 2026, 1:00pm Pacific Time."
+      "field": "funding.type",
+      "value": "fully-funded",
+      "sourceUrl": "https://knight-hennessy.stanford.edu/",
+      "quote": "Knight-Hennessy Scholars is a fully-endowed, multidisciplinary leadership developme"
+    },
+    {
+      "field": "guide.documents",
+      "value": "Resume",
+      "sourceUrl": "https://knight-hennessy.stanford.edu/",
+      "quote": "Resume"
+    },
+    {
+      "field": "guide.documents",
+      "value": "Video Statement",
+      "sourceUrl": "https://knight-hennessy.stanford.edu/",
+      "quote": "Video Statement"
     }
   ],
   "verifier": {
@@ -30,39 +36,33 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'master' as an applicant stage, but the program is for graduate students; applicants must hold a bachelor's degree to apply for graduate study."
+        "problem": "The draft lists 'bachelor', 'master', and 'phd' as applicant stages, but the program is for graduate students enrolling in a graduate degree program at Stanford. Applicants must already hold a bachelor's degree to apply for a graduate program."
       },
       {
-        "field": "details",
-        "problem": "The details section contains information about the 2027 cohort application deadline that contradicts the provided source, which states the application is closed."
+        "field": "sources[0].lastVerified",
+        "problem": "The date 2026-12-10 is in the future."
       }
     ],
-    "fixes": {
-      "applicantStages": [
-        "bachelor"
-      ]
-    },
+    "fixes": {},
     "passedFields": [
       "fundedLevels",
       "fields",
-      "eligibility.minDegree",
       "eligibility.nationalities",
-      "eligibility.other",
       "funding.type",
-      "funding.otherBenefits",
-      "cycles[0].dates.deadline",
-      "cycles[0].label",
-      "applicantStages"
+      "guide.documents",
+      "details",
+      "cycles[0].label"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:8",
-    "warning": "same-provider-key"
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
-    "turns": 8,
-    "fetches": 2,
-    "searches": 1,
-    "inputTokens": 20994,
-    "outputTokens": 2621
+    "turns": 3,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 6319,
+    "outputTokens": 1926
   }
 }

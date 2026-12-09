@@ -434,7 +434,7 @@
         "2026-12-07": 51,
         "2026-12-08": 63,
         "2026-12-09": 68,
-        "2026-12-10": 69
+        "2026-12-10": 70
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -446,7 +446,7 @@
         "2026-12-07": 153445,
         "2026-12-08": 173090,
         "2026-12-09": 203647,
-        "2026-12-10": 213766
+        "2026-12-10": 216976
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -533,7 +533,7 @@
             "2026-12-07": 17,
             "2026-12-08": 21,
             "2026-12-09": 23,
-            "2026-12-10": 23
+            "2026-12-10": 24
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -545,7 +545,7 @@
             "2026-12-07": 52979,
             "2026-12-08": 57097,
             "2026-12-09": 70398,
-            "2026-12-10": 69651
+            "2026-12-10": 72861
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -9651,36 +9651,32 @@
     "knight-hennessy-scholars-stanford": {
       "seedId": "knight-hennessy-scholars-stanford",
       "programId": "knight-hennessy-scholars-stanford",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
         "fields",
-        "eligibility.minDegree",
         "eligibility.nationalities",
-        "eligibility.other",
         "funding.type",
-        "funding.otherBenefits",
-        "cycles[0].dates.deadline",
-        "cycles[0].label",
-        "applicantStages"
+        "guide.documents",
+        "details",
+        "cycles[0].label"
       ],
       "attempts": 8,
-      "notes": "Knight-Hennessy Scholars is a graduate-level program at Stanford University open to all nationalities, including Pakistan. It provides full funding for up to three years of graduate study. Applicants must apply to both the KHS program and a Stanford graduate degree program. The 2027 cohort application is closed; the 2028 cohort application opens in summer 2027.",
+      "notes": "Knight-Hennessy Scholars is a fully-endowed, multidisciplinary leadership development program at Stanford University that supports graduate students across all seven schools.",
       "sources": [
-        "https://knight-hennessy.stanford.edu/",
-        "https://knight-hennessy.stanford.edu/admission/preparing-your-applications/application-deadlines"
+        "https://knight-hennessy.stanford.edu/"
       ],
       "sourceHashes": {
         "https://knight-hennessy.stanford.edu/": "dc67fa9368c51ce9c52ba0e40a431d3a8893b86b38330e920b6e285cf004b268",
         "https://knight-hennessy.stanford.edu/admission/preparing-your-applications/application-deadlines": "9e7d5329d7f9efb6acf4849083b9d59093bc626dff50e6c96c16c3513e96ac75"
       },
-      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
-      "turns": 52,
-      "fetches": 4,
+      "lastResearchedAt": "2026-12-09T22:17:52.893Z",
+      "turns": 55,
+      "fetches": 5,
       "searches": 4,
-      "inputTokens": 86463,
-      "outputTokens": 15474,
+      "inputTokens": 92782,
+      "outputTokens": 17400,
       "lastError": null,
       "updatedAt": "2026-12-09T22:17:52.893Z"
     },
@@ -10244,7 +10240,7 @@
     "aga-khan-development-network-akdn": {
       "seedId": "akf-international-scholarship-programme",
       "programId": "aga-khan-development-network-akdn",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -10257,7 +10253,7 @@
         "details",
         "cycles[0].label"
       ],
-      "attempts": 4,
+      "attempts": 5,
       "notes": "The Aga Khan Foundation International Scholarship Programme (AKF ISP) provides 50% grant and 50% loan for postgraduate studies (Master's and PhD) to students from select countries, including Pakistan. The application process is decentralized through local AKF offices. The 2026-2027 cycle is closed; the next cycle opens in early 2027.",
       "sources": [
         "https://the.akdn/en/what-we-do/developing-human-capacity/education/international-scholarships"
@@ -10272,7 +10268,7 @@
       "inputTokens": 13079,
       "outputTokens": 4997,
       "lastError": null,
-      "updatedAt": "2026-12-02T21:13:36.405Z"
+      "updatedAt": "2026-12-09T22:17:52.893Z"
     },
     "state-secretariat-for-education-research-and-innovation-seri": {
       "seedId": "swiss-government-excellence-scholarships",
