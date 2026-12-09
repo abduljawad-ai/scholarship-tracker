@@ -1,22 +1,46 @@
 {
   "programId": "institute-of-business-administration-iba-karachi",
   "seedId": "iba-karachi-financial-assistance",
-  "researchedAt": "2026-12-02T21:13:36.405Z",
-  "notes": "I have reviewed the official IBA Karachi Financial Assistance page. The program covers need-based scholarships, Qarz-e-Hasna, and fee installments for students. Applications are submitted online via their portal. The page does not provide specific deadlines or eligibility criteria details, directing users to individual program pages instead.",
+  "researchedAt": "2026-12-09T22:17:52.893Z",
+  "notes": "The Institute of Business Administration (IBA) Karachi offers a comprehensive financial assistance program for its students, including fee installments, Qarz-e-Hasna, and need-based scholarships, with approximately 43% of students receiving aid in the 2025-2026 academic year.",
   "sources": [
     {
       "url": "https://www.iba.edu.pk/financialassistance/",
       "title": null,
       "parentUrl": null,
       "class": "edu"
+    },
+    {
+      "url": "https://www.iba.edu.pk/",
+      "title": null,
+      "parentUrl": "https://www.iba.edu.pk/financialassistance/",
+      "class": "edu"
     }
   ],
   "support": [
     {
+      "field": "eligibility.other",
+      "value": "Must be a deserving student",
+      "sourceUrl": "https://www.iba.edu.pk/financialassistance/",
+      "quote": "Committed to supporting deserving students by offering need-based scholarships."
+    },
+    {
+      "field": "guide.steps",
+      "value": "Review the relevant program guidelines",
+      "sourceUrl": "https://www.iba.edu.pk/financialassistance/",
+      "quote": "Students are encouraged to review the relevant program guidelines and published application timelines before submitting their applications."
+    },
+    {
+      "field": "guide.tips",
+      "value": "Review the relevant program guidelines and published application timelines before submitting their applications.",
+      "sourceUrl": "https://www.iba.edu.pk/financialassistance/",
+      "quote": "Students are encouraged to review the relevant program guidelines and published application timelines before submitting their applications."
+    },
+    {
       "field": "cycles[0].apply.url",
       "value": "https://www.iba.edu.pk/financialassistance/",
       "sourceUrl": "https://www.iba.edu.pk/financialassistance/",
-      "quote": "Need-based scholarship applications are submitted online through the official Financial Assistance application portal."
+      "quote": "The Financial Assistance department at IBA Karachi administers these programs and provides guidance to students regarding available financial support and the associated application processes."
     }
   ],
   "verifier": {
@@ -24,34 +48,33 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the page indicates financial assistance is for enrolled students at IBA, which includes both levels. However, the draft implies these are the stages of the applicant, which is correct for enrolled students, but the list should be verified against the specific programs. The current list is acceptable, but the draft lacks specific eligibility criteria for these stages."
-      },
-      {
-        "field": "details",
-        "problem": "The details block mentions the National Talent Hunt Program (NTHP) as a principal program, but the FAQ section clarifies that NTHP operates as a separate admissions and scholarship pathway, contradicting the grouping in the paragraph."
+        "problem": "The draft lists bachelor, master, and phd as applicant stages, but financial aid is for students already enrolled in these programs at IBA, not for prospective applicants at these levels."
       }
     ],
-    "fixes": {
-      "details": null
-    },
+    "fixes": {},
     "passedFields": [
       "fundedLevels",
+      "fields",
       "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
       "funding.otherBenefits",
+      "guide.steps",
+      "guide.tips",
+      "details",
       "cycles[0].apply.url",
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
-    "warning": "same-provider-key"
+    "keyLabel": "gemini:8",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
-    "turns": 2,
-    "fetches": 1,
+    "turns": 3,
+    "fetches": 2,
     "searches": 0,
-    "inputTokens": 5181,
-    "outputTokens": 1636
+    "inputTokens": 5796,
+    "outputTokens": 1409
   }
 }
