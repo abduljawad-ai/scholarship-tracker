@@ -1,82 +1,126 @@
 {
   "programId": "swedish-institute-si-government-of-sweden",
   "seedId": "swedish-institute-scholarships-global-professionals",
-  "researchedAt": "2026-12-02T21:13:36.405Z",
-  "notes": "The SI Scholarship for Global Professionals is a fully-funded master's scholarship for citizens of 34 countries, including Pakistan. It covers tuition, living expenses, and travel. The application process involves applying to a Swedish master's program via University Admissions first, followed by a separate scholarship application to SI. The 2027 cycle dates are confirmed.",
+  "researchedAt": "2026-12-09T22:17:52.893Z",
+  "notes": "The SI Scholarship for Global Professionals is a fully funded master’s level scholarship offered by the Swedish Institute (government of Sweden) to ambitious professionals worldwide. Applicants must submit a CV, proof of work and leadership experience, and two reference letters using SI templates within the application window of 8 Feb 2027 to 24 Feb 2027.",
   "sources": [
     {
       "url": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
       "title": null,
       "parentUrl": null,
       "class": "official-provider"
+    },
+    {
+      "url": "https://si.se/en/apply/scholarships/",
+      "title": null,
+      "parentUrl": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
+      "class": "official-provider"
     }
   ],
   "support": [
     {
-      "field": "cycles[0].dates.deadline",
-      "value": "2027-02-24",
-      "sourceUrl": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
-      "quote": "8-24 February 2027: Application portal for the SI Scholarships is open for two weeks. Please note that the application portal closes at 14:59 CET on the final day."
-    },
-    {
       "field": "cycles[0].dates.opens",
       "value": "2027-02-08",
       "sourceUrl": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
-      "quote": "8-24 February 2027: Application portal for the SI Scholarships is open for two weeks."
+      "quote": "2. Apply for a Global Professionals scholarship - 8 Feb 2027 - 24 Feb 2027"
     },
     {
-      "field": "cycles[0].dates.resultsDate",
-      "value": "2027-04-22",
+      "field": "cycles[0].dates.deadline",
+      "value": "2027-02-24",
       "sourceUrl": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
-      "quote": "22 April 2027: SI Scholarship announcement."
+      "quote": "2. Apply for a Global Professionals scholarship - 8 Feb 2027 - 24 Feb 2027"
+    },
+    {
+      "field": "eligibility.other",
+      "value": "Must provide proof of work and leadership experience using SI template",
+      "sourceUrl": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
+      "quote": "Proof of work and leadership experience You must use SI’s provided template for proof of work and leadership experience 2027/2028."
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
+        "field": "applicantStages",
+        "problem": "The draft is missing the required applicant stage (bachelor's degree holders)."
+      },
+      {
         "field": "eligibility.nationalities",
-        "problem": "The provided source lists 34 specific countries, and Pakistan is not among them."
+        "problem": "The draft is missing the list of 34 eligible countries."
       },
       {
-        "field": "funding.monthlyStipend",
-        "problem": "The provided source does not specify a monthly stipend amount of 12000 SEK."
+        "field": "eligibility.other",
+        "problem": "The draft is missing mandatory eligibility criteria such as work experience and leadership experience."
       },
       {
-        "field": "funding.otherBenefits",
-        "problem": "The source does not mention a travel grant of 15,000 SEK."
+        "field": "details",
+        "problem": "The details block contains information about Stockholm School of Economics and Konstfack which is not supported by the provided excerpts."
       }
     ],
     "fixes": {
-      "eligibility.nationalities": null,
-      "funding.monthlyStipend": null,
-      "funding.otherBenefits": [
-        "Membership in the SI Network for Global Professionals"
+      "eligibility.nationalities": [
+        "Armenia",
+        "Azerbaijan",
+        "Bangladesh",
+        "Belarus",
+        "Bolivia",
+        "Brazil",
+        "Colombia",
+        "Ecuador",
+        "Egypt",
+        "Ethiopia",
+        "Georgia",
+        "Guatemala",
+        "Indonesia",
+        "Iraq",
+        "Jordan",
+        "Kenya",
+        "Liberia",
+        "Malaysia",
+        "Mexico",
+        "Moldova",
+        "Morocco",
+        "Nigeria",
+        "Peru",
+        "Philippines",
+        "Rwanda",
+        "Senegal",
+        "South Africa",
+        "Tanzania",
+        "Thailand",
+        "Uganda",
+        "Ukraine",
+        "Uzbekistan",
+        "Vietnam",
+        "Zambia"
+      ],
+      "eligibility.other": [
+        "Must be a citizen of one of the 34 eligible countries",
+        "Must apply for an eligible master's programme",
+        "Must be liable to pay tuition fees at University Admissions",
+        "Must have demonstrated work experience",
+        "Must have demonstrated leadership experience"
       ]
     },
     "passedFields": [
       "fundedLevels",
-      "applicantStages",
-      "fields",
-      "eligibility.other",
       "funding.type",
-      "funding.currency",
-      "details",
       "cycles[0].dates.opens",
       "cycles[0].dates.deadline",
-      "cycles[0].dates.resultsDate",
       "cycles[0].label",
-      "funding.otherBenefits"
+      "eligibility.nationalities",
+      "eligibility.other"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
-    "warning": "same-provider-key"
+    "keyLabel": "gemini:2",
+    "warning": null,
+    "independent": true
   },
   "usage": {
-    "turns": 2,
-    "fetches": 1,
+    "turns": 4,
+    "fetches": 2,
     "searches": 0,
-    "inputTokens": 5753,
-    "outputTokens": 1977
+    "inputTokens": 8855,
+    "outputTokens": 6187
   }
 }
