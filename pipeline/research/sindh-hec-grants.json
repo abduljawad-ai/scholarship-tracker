@@ -1,8 +1,8 @@
 {
   "programId": "sindh-hec-grants",
-  "seedId": "candidate:post-doctoral-fellowship-sindh-hec-2026",
-  "researchedAt": "2026-12-02T21:13:36.405Z",
-  "notes": "The Sindh HEC Post-Doctoral Fellowship program is an ongoing initiative for faculty and officers in Sindh. The official page provides policy documents and application forms for past phases (National Phase III and International Phase II) but does not currently list an active, open application cycle with a specific deadline.",
+  "seedId": "program:sindh-hec-grants",
+  "researchedAt": "2026-12-09T22:17:52.893Z",
+  "notes": "The Sindh Higher Education Commission provides a Post-Doctoral Fellowship Programme, though the provided official page currently lacks specific eligibility, funding, or application details beyond the program title.",
   "sources": [
     {
       "url": "https://sindhhec.gov.pk/post-doctoral-fellowship/",
@@ -11,44 +11,58 @@
       "class": "gov"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "fundedLevels",
+      "value": [
+        "phd"
+      ],
+      "sourceUrl": "https://sindhhec.gov.pk/post-doctoral-fellowship/",
+      "quote": "Post-Doctoral Fellowship Programme"
+    },
+    {
+      "field": "applicantStages",
+      "value": [
+        "phd"
+      ],
+      "sourceUrl": "https://sindhhec.gov.pk/post-doctoral-fellowship/",
+      "quote": "Post-Doctoral Fellowship Programme"
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'phd' as the applicant stage, but the program is for faculty members and officers who already hold a PhD or are pursuing post-doctoral research, not for students currently in a PhD program."
+        "problem": "The fellowship is for early-career faculty members, not PhD students."
       },
       {
-        "field": "sources[0].lastVerified",
-        "problem": "The date 2026-12-03 is in the future and invalid for a verification date."
+        "field": "fundedLevels",
+        "problem": "The fellowship is for postdoctoral research, not PhD studies."
       }
     ],
     "fixes": {
       "applicantStages": [],
-      "sources[0].lastVerified": "2025-05-22"
+      "fundedLevels": [
+        "postdoc"
+      ]
     },
     "passedFields": [
-      "fundedLevels",
-      "fields",
-      "eligibility.minDegree",
       "eligibility.nationalities",
-      "eligibility.other",
-      "funding.type",
-      "funding.currency",
-      "funding.otherBenefits",
-      "details",
-      "cycles[0].label"
+      "cycles[0].label",
+      "fundedLevels",
+      "applicantStages"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
-    "warning": "same-provider-key"
+    "keyLabel": "gemini:2",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
-    "turns": 2,
+    "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 5227,
-    "outputTokens": 1263
+    "inputTokens": 5421,
+    "outputTokens": 1155
   }
 }

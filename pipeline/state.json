@@ -434,7 +434,7 @@
         "2026-12-07": 51,
         "2026-12-08": 63,
         "2026-12-09": 68,
-        "2026-12-10": 115
+        "2026-12-10": 116
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -446,7 +446,7 @@
         "2026-12-07": 153445,
         "2026-12-08": 173090,
         "2026-12-09": 203647,
-        "2026-12-10": 335009
+        "2026-12-10": 337521
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -503,7 +503,7 @@
             "2026-12-07": 17,
             "2026-12-08": 18,
             "2026-12-09": 23,
-            "2026-12-10": 36
+            "2026-12-10": 37
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -515,7 +515,7 @@
             "2026-12-07": 46540,
             "2026-12-08": 49421,
             "2026-12-09": 64723,
-            "2026-12-10": 109805
+            "2026-12-10": 112317
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -11753,34 +11753,28 @@
     "sindh-hec-grants": {
       "seedId": "program:sindh-hec-grants",
       "programId": "sindh-hec-grants",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
-        "fundedLevels",
-        "fields",
-        "eligibility.minDegree",
         "eligibility.nationalities",
-        "eligibility.other",
-        "funding.type",
-        "funding.currency",
-        "funding.otherBenefits",
-        "details",
-        "cycles[0].label"
+        "cycles[0].label",
+        "fundedLevels",
+        "applicantStages"
       ],
       "attempts": 2,
-      "notes": "The Sindh HEC Post-Doctoral Fellowship program is an ongoing initiative for faculty and officers in Sindh. The official page provides policy documents and application forms for past phases (National Phase III and International Phase II) but does not currently list an active, open application cycle with a specific deadline.",
+      "notes": "The Sindh Higher Education Commission provides a Post-Doctoral Fellowship Programme, though the provided official page currently lacks specific eligibility, funding, or application details beyond the program title.",
       "sources": [
         "https://sindhhec.gov.pk/post-doctoral-fellowship/"
       ],
       "sourceHashes": {
         "https://sindhhec.gov.pk/post-doctoral-fellowship/": "555d6865305f7c29731b5a172b8cb4ba0b2f5073a9792eb52f7e9add86d29d28"
       },
-      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
-      "turns": 2,
-      "fetches": 1,
+      "lastResearchedAt": "2026-12-09T22:17:52.893Z",
+      "turns": 5,
+      "fetches": 2,
       "searches": 0,
-      "inputTokens": 5227,
-      "outputTokens": 1263,
+      "inputTokens": 10648,
+      "outputTokens": 2418,
       "lastError": null,
       "updatedAt": "2026-12-09T22:17:52.893Z"
     },
