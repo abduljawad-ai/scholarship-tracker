@@ -1,53 +1,67 @@
 {
   "programId": "national-university-of-computer-and-emerging-sciences-fast-n",
   "seedId": "fast-nuces-financial-aid-study-loans",
-  "researchedAt": "2026-12-02T21:13:36.405Z",
-  "notes": "FAST-NUCES offers various internal and external financial assistance programs. Internal options include merit-based scholarships for top position holders and interest-free study loans for indigent students. External options include government-funded programs (Sindh, Balochistan, Punjab, HEC) and alumni/community-based funds. No specific application deadlines are listed on the official page as these are managed internally.",
+  "researchedAt": "2026-12-09T22:17:52.893Z",
+  "notes": "The FAST-NUCES Financial Assistance and Scholarships program provides support for students at the National University of Computer and Emerging Sciences in Pakistan. The official portal lists scholarship opportunities, though specific eligibility criteria and application deadlines are not detailed in the provided excerpts.",
   "sources": [
     {
       "url": "https://nu.edu.pk/Admissions/Scholarship",
       "title": null,
       "parentUrl": null,
       "class": "edu"
+    },
+    {
+      "url": "https://nu.edu.pk/",
+      "title": null,
+      "parentUrl": "https://nu.edu.pk/Admissions/Scholarship",
+      "class": "edu"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "cycles[0].apply.url",
+      "value": "https://nu.edu.pk/Admissions/Scholarship",
+      "sourceUrl": "https://nu.edu.pk/Admissions/Scholarship",
+      "quote": "Financial Assistance/Scholarships"
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "applicantStages",
-        "problem": "The draft lists bachelor, master, and phd as applicant stages, but the source only explicitly mentions merit scholarships for bachelor students and does not confirm eligibility for master or PhD applicants."
+        "field": "fundedLevels",
+        "problem": "The provided excerpts do not confirm that the university offers financial assistance for bachelor, master, and phd levels specifically."
       },
       {
-        "field": "details",
-        "problem": "The details block regarding 'Study Loan' mentions repayment terms (three months after graduation, four years completion) which are not present in the provided source excerpt."
+        "field": "applicantStages",
+        "problem": "The provided excerpts do not confirm the applicant stages."
+      },
+      {
+        "field": "fields",
+        "problem": "The provided excerpts do not confirm the specific fields of study supported by the scholarship."
       }
     ],
     "fixes": {
-      "applicantStages": [
-        "intermediate"
-      ]
+      "fundedLevels": [],
+      "applicantStages": [],
+      "fields": []
     },
     "passedFields": [
-      "fundedLevels",
-      "fields",
       "eligibility.nationalities",
-      "eligibility.other",
-      "funding.type",
-      "funding.otherBenefits",
-      "cycles[0].label",
-      "applicantStages"
+      "details",
+      "cycles[0].apply.url",
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
-    "warning": "same-provider-key"
+    "keyLabel": "gemini:1",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
-    "turns": 2,
-    "fetches": 1,
+    "turns": 4,
+    "fetches": 2,
     "searches": 0,
-    "inputTokens": 5747,
-    "outputTokens": 1727
+    "inputTokens": 7753,
+    "outputTokens": 1662
   }
 }

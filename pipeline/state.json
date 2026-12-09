@@ -128,7 +128,7 @@
         "2026-12-07": 23,
         "2026-12-08": 22,
         "2026-12-09": 25,
-        "2026-12-10": 24
+        "2026-12-10": 25
       },
       "tokensByDay": {
         "2026-12-01": 113911,
@@ -140,7 +140,7 @@
         "2026-12-07": 36027,
         "2026-12-08": 26891,
         "2026-12-09": 35098,
-        "2026-12-10": 16516
+        "2026-12-10": 17019
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -158,7 +158,7 @@
             "2026-12-07": 3,
             "2026-12-08": 3,
             "2026-12-09": 4,
-            "2026-12-10": 3
+            "2026-12-10": 4
           },
           "tokensByDay": {
             "2026-12-01": 8376,
@@ -170,7 +170,7 @@
             "2026-12-07": 7562,
             "2026-12-08": 1579,
             "2026-12-09": 4647,
-            "2026-12-10": 1597
+            "2026-12-10": 2100
           },
           "cooldownUntil": null,
           "lastError": null,
@@ -434,7 +434,7 @@
         "2026-12-07": 51,
         "2026-12-08": 63,
         "2026-12-09": 68,
-        "2026-12-10": 56
+        "2026-12-10": 57
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -446,7 +446,7 @@
         "2026-12-07": 153445,
         "2026-12-08": 173090,
         "2026-12-09": 203647,
-        "2026-12-10": 173085
+        "2026-12-10": 176288
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -533,7 +533,7 @@
             "2026-12-07": 17,
             "2026-12-08": 21,
             "2026-12-09": 23,
-            "2026-12-10": 18
+            "2026-12-10": 19
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -545,7 +545,7 @@
             "2026-12-07": 52979,
             "2026-12-08": 57097,
             "2026-12-09": 70398,
-            "2026-12-10": 55936
+            "2026-12-10": 59139
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -10010,32 +10010,30 @@
     "national-university-of-computer-and-emerging-sciences-fast-n": {
       "seedId": "fast-nuces-financial-aid-study-loans",
       "programId": "national-university-of-computer-and-emerging-sciences-fast-n",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
-        "fundedLevels",
-        "fields",
         "eligibility.nationalities",
-        "eligibility.other",
-        "funding.type",
-        "funding.otherBenefits",
-        "cycles[0].label",
-        "applicantStages"
+        "details",
+        "cycles[0].apply.url",
+        "cycles[0].label"
       ],
       "attempts": 5,
-      "notes": "FAST-NUCES offers various internal and external financial assistance programs. Internal options include merit-based scholarships for top position holders and interest-free study loans for indigent students. External options include government-funded programs (Sindh, Balochistan, Punjab, HEC) and alumni/community-based funds. No specific application deadlines are listed on the official page as these are managed internally.",
+      "notes": "The FAST-NUCES Financial Assistance and Scholarships program provides support for students at the National University of Computer and Emerging Sciences in Pakistan. The official portal lists scholarship opportunities, though specific eligibility criteria and application deadlines are not detailed in the provided excerpts.",
       "sources": [
-        "https://nu.edu.pk/Admissions/Scholarship"
+        "https://nu.edu.pk/Admissions/Scholarship",
+        "https://nu.edu.pk/"
       ],
       "sourceHashes": {
-        "https://nu.edu.pk/Admissions/Scholarship": "88133cbd16c07b041d144eba4fc908cf2975f819b3415ddc9cc00b25d1bce332"
+        "https://nu.edu.pk/Admissions/Scholarship": "88133cbd16c07b041d144eba4fc908cf2975f819b3415ddc9cc00b25d1bce332",
+        "https://nu.edu.pk/": "9468d96af9fbd5c6242a21d9b885e127f34b0b0e47616b42a7249abb077a124f"
       },
-      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
-      "turns": 8,
-      "fetches": 4,
+      "lastResearchedAt": "2026-12-09T22:17:52.893Z",
+      "turns": 12,
+      "fetches": 6,
       "searches": 0,
-      "inputTokens": 18574,
-      "outputTokens": 5169,
+      "inputTokens": 26327,
+      "outputTokens": 6831,
       "lastError": null,
       "updatedAt": "2026-12-09T22:17:52.893Z"
     },
