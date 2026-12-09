@@ -1,7 +1,7 @@
 {
   "programId": "gates-cambridge-trust-bill-melinda-gates-foundation",
   "seedId": "gates-cambridge-scholarship",
-  "researchedAt": "2026-12-08T22:17:55.486Z",
+  "researchedAt": "2026-12-09T22:17:52.893Z",
   "notes": "The Gates Cambridge Scholarship is an international program at the University of Cambridge for outstanding postgraduate students who demonstrate social leadership and a commitment to improving the lives of others. Established in 2000 with a gift from the Gates Foundation, the program supports students across various postgraduate levels.",
   "sources": [
     {
@@ -36,7 +36,7 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicantStages field incorrectly lists 'master' as an applicant stage for a scholarship that funds master's degrees. Applicants for a master's degree must hold a bachelor's degree."
+        "problem": "The applicantStages field incorrectly lists 'bachelor' and 'master' as the current stage for applicants. The scholarship is for postgraduate study, meaning applicants must hold a bachelor's degree to apply for a master's, or a master's degree to apply for a PhD. The current draft incorrectly implies students currently in bachelor or master programs are the target audience without specifying the requirement of holding the degree."
       }
     ],
     "fixes": {},
@@ -52,7 +52,7 @@
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -60,7 +60,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6268,
-    "outputTokens": 1705
+    "inputTokens": 6312,
+    "outputTokens": 1754
   }
 }
