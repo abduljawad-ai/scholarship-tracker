@@ -1,8 +1,8 @@
 {
   "programId": "nus-singapore-scholarships",
   "seedId": "nus-singapore-scholarships",
-  "researchedAt": "2026-12-08T22:17:55.486Z",
-  "notes": "The Science & Technology Undergraduate Scholarship is offered by the National University of Singapore (NUS) to freshmen who are Singapore Permanent Residents or international students, specifically targeting those pursuing undergraduate studies in science and technology fields.",
+  "researchedAt": "2026-12-09T22:17:52.893Z",
+  "notes": "The Science & Technology Undergraduate Scholarship is listed on the NUS scholarships page under both Singapore citizen and international student sections, but the excerpt provides no specific details on eligibility, funding amount, application dates, or required documents.",
   "sources": [
     {
       "url": "https://nus.edu.sg/oam/scholarships",
@@ -11,58 +11,29 @@
       "class": "edu"
     }
   ],
-  "support": [
-    {
-      "field": "eligibility.nationalities",
-      "value": [
-        "PK"
-      ],
-      "sourceUrl": "https://nus.edu.sg/oam/scholarships",
-      "quote": "Scholarships for Freshmen (International Students)"
-    },
-    {
-      "field": "applicantStages",
-      "value": [
-        "intermediate"
-      ],
-      "sourceUrl": "https://nus.edu.sg/oam/scholarships",
-      "quote": "Scholarships for Freshmen (Singapore Permanent Residents)"
-    }
-  ],
+  "support": [],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "eligibility.nationalities",
-        "problem": "The source does not explicitly state that Pakistani students are eligible; it only lists 'International Students' as a category."
-      },
-      {
-        "field": "applicantStages",
-        "problem": "The draft lists 'intermediate' as the applicant stage, but the scholarship is for freshmen (students entering university), which typically requires a completed intermediate level."
+        "field": "sources[0].lastVerified",
+        "problem": "The date 2026-12-10 is in the future and cannot be a verification date."
       }
     ],
-    "fixes": {
-      "eligibility.nationalities": null
-    },
+    "fixes": {},
     "passedFields": [
-      "fundedLevels",
-      "fields",
-      "eligibility.other",
-      "details",
-      "cycles[0].label",
-      "eligibility.nationalities",
-      "applicantStages"
+      "fundedLevels"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
-    "warning": "same-provider-key",
-    "independent": false
+    "keyLabel": "gemini:8",
+    "warning": null,
+    "independent": true
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6048,
-    "outputTokens": 1481
+    "inputTokens": 5863,
+    "outputTokens": 1904
   }
 }
