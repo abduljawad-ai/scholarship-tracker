@@ -431,7 +431,7 @@
         "2026-12-07": 51,
         "2026-12-08": 63,
         "2026-12-09": 68,
-        "2026-12-10": 10
+        "2026-12-10": 13
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -443,7 +443,7 @@
         "2026-12-07": 153445,
         "2026-12-08": 173090,
         "2026-12-09": 203647,
-        "2026-12-10": 28070
+        "2026-12-10": 37563
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -500,7 +500,7 @@
             "2026-12-07": 17,
             "2026-12-08": 18,
             "2026-12-09": 23,
-            "2026-12-10": 2
+            "2026-12-10": 3
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -512,7 +512,7 @@
             "2026-12-07": 46540,
             "2026-12-08": 49421,
             "2026-12-09": 64723,
-            "2026-12-10": 5765
+            "2026-12-10": 8745
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -530,7 +530,7 @@
             "2026-12-07": 17,
             "2026-12-08": 21,
             "2026-12-09": 23,
-            "2026-12-10": 4
+            "2026-12-10": 5
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -542,7 +542,7 @@
             "2026-12-07": 52979,
             "2026-12-08": 57097,
             "2026-12-09": 70398,
-            "2026-12-10": 12209
+            "2026-12-10": 15605
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -561,7 +561,7 @@
             "2026-12-07": 17,
             "2026-12-08": 24,
             "2026-12-09": 22,
-            "2026-12-10": 4
+            "2026-12-10": 5
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -573,7 +573,7 @@
             "2026-12-07": 53926,
             "2026-12-08": 66572,
             "2026-12-09": 68526,
-            "2026-12-10": 10096
+            "2026-12-10": 13213
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -9904,33 +9904,33 @@
     "aga-khan-university-aku-karachi": {
       "seedId": "aku-financial-assistance-programme",
       "programId": "aga-khan-university-aku-karachi",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
+        "fields",
         "eligibility.nationalities",
         "eligibility.other",
         "funding.type",
-        "funding.otherBenefits",
-        "details",
-        "cycles[0].label",
-        "applicantStages"
+        "cycles[0].label"
       ],
       "attempts": 7,
-      "notes": "The Aga Khan University (AKU) offers need-based financial assistance for admitted students. The assistance is determined after admission and consists of a combination of grants and interest-free loans. The application procedure is linked from the official page.",
+      "notes": "The Aga Khan University (AKU) in Pakistan provides financial assistance to selected students who are unable to afford the tuition fees for their programmes. The university offers specific application forms for both new and onboard students, with procedures for application and award of financial assistance.",
       "sources": [
-        "https://www.aku.edu/admissions/fees-and-funding/Pages/financial-assistance-pk.aspx"
+        "https://www.aku.edu/admissions/fees-and-funding/Pages/financial-assistance-pk.aspx",
+        "https://www.aku.edu/admissions/fees-and-funding/Pages/home.aspx"
       ],
       "sourceHashes": {
         "https://www.aku.edu/admissions/fees-and-funding/Pages/financial-assistance-pk.aspx": "cad0493abbc81380b2d8dc36124fd5afe27b1dafb925148c4e47e03d15a91ea6",
-        "https://www.aku.edu/admissions/fees-and-funding/Pages/financial-assistance-pk-procedure.aspx": "e8c0f76bd19bf5f36d1a3362e13444c00ddc564f3df53c487d6a433f2d7d1c3a"
+        "https://www.aku.edu/admissions/fees-and-funding/Pages/financial-assistance-pk-procedure.aspx": "e8c0f76bd19bf5f36d1a3362e13444c00ddc564f3df53c487d6a433f2d7d1c3a",
+        "https://www.aku.edu/admissions/fees-and-funding/Pages/home.aspx": "ce87fab97da1ececc12256ddeca4b2d912a5e6e7724641a75f5c914c50c0cb41"
       },
-      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
-      "turns": 14,
-      "fetches": 6,
+      "lastResearchedAt": "2026-12-09T22:17:52.893Z",
+      "turns": 18,
+      "fetches": 8,
       "searches": 1,
-      "inputTokens": 28670,
-      "outputTokens": 9306,
+      "inputTokens": 36833,
+      "outputTokens": 11334,
       "lastError": null,
       "updatedAt": "2026-12-09T22:17:52.893Z"
     },
