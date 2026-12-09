@@ -1,7 +1,7 @@
 {
   "programId": "tempus-public-foundation-ministry-of-foreign-affairs-and-tra",
   "seedId": "stipendium-hungaricum-programme",
-  "researchedAt": "2026-12-08T22:17:55.486Z",
+  "researchedAt": "2026-12-09T22:17:52.893Z",
   "notes": "The Stipendium Hungaricum Scholarship Programme, established by the Hungarian Government and managed by the Tempus Public Foundation, offers international students the opportunity to pursue higher education in Hungary. The programme covers tuition fees and provides support for accommodation, aiming to foster internationalization and professional links between Hungary and students worldwide.",
   "sources": [
     {
@@ -44,15 +44,9 @@
     },
     {
       "field": "eligibility.other",
-      "value": "The credit minimum requirement applies to all Stipendium Hungaricum scholarship holders.",
+      "value": "The credit minimum requirement applies to all Stipendium Hungaricum scholarship holders (bachelor, master, and one-tier master students).",
       "sourceUrl": "https://stipendiumhungaricum.hu/apply/",
-      "quote": "Please pay special attention to the fact that from the 2019-2020 academic year the credit minimum requirement (Section III.3.6. of Stipendium Hungaricum Programme Operational Regulations: “The institute may terminate the status of the scholarship holder by a unilateral declaration after consulting. Tempus Public Foundation […] if the student does not obtain at least 18 credits on the average of the last two semesters where the student status was not interrupted.) applies to all Stipendium Hungaricum scholarship holders."
-    },
-    {
-      "field": "eligibility.other",
-      "value": "The Hungarian as a foreign language and culture course is compulsory for all Stipendium Hungaricum scholarship holders who begin their studies in or after the fall semester of 2020.",
-      "sourceUrl": "https://stipendiumhungaricum.hu/apply/",
-      "quote": "Please also take into consideration that the Hungarian as a foreign language and culture course (offered free of charge by the Host Institution) is compulsory for all Stipendium Hungaricum scholarship holders who begin their studies in or after the fall semester of 2020."
+      "quote": "Please pay special attention to the fact that from the 2019-2020 academic year the credit minimum requirement (Section III.3.6. of Stipendium Hungaricum Programme Operational Regulations: “The institute may terminate the status of the scholarship holder by a unilateral declaration after consulting."
     }
   ],
   "verifier": {
@@ -60,17 +54,21 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists bachelor and master as applicant stages, but these are the levels being funded. Applicants for bachelor programs are typically at the intermediate stage, and applicants for master programs are at the bachelor stage."
+        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but these are the levels being funded. Applicants for bachelor programs are typically at the 'intermediate' stage, and applicants for master programs are at the 'bachelor' stage."
       },
       {
         "field": "eligibility.other",
-        "problem": "The draft includes the credit requirement as a general eligibility rule, but the source states it applies only to bachelor, master, and one-tier master students, not all scholarship holders."
+        "problem": "The draft includes the credit requirement as a general eligibility criterion, but the source specifies it applies only to bachelor, master, and one-tier master students."
       }
     ],
     "fixes": {
       "applicantStages": [
         "intermediate",
         "bachelor"
+      ],
+      "eligibility.other": [
+        "Compulsory Hungarian as a foreign language and culture course for students starting in or after fall 2020",
+        "Credit minimum requirement of 18 credits on average over the last two semesters for bachelor, master and one-tier master students"
       ]
     },
     "passedFields": [
@@ -87,7 +85,7 @@
       "eligibility.other"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -95,7 +93,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 8641,
-    "outputTokens": 2804
+    "inputTokens": 8646,
+    "outputTokens": 2670
   }
 }
