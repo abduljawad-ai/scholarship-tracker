@@ -128,7 +128,7 @@
         "2026-12-07": 23,
         "2026-12-08": 22,
         "2026-12-09": 25,
-        "2026-12-10": 14
+        "2026-12-10": 15
       },
       "tokensByDay": {
         "2026-12-01": 113911,
@@ -140,7 +140,7 @@
         "2026-12-07": 36027,
         "2026-12-08": 26891,
         "2026-12-09": 35098,
-        "2026-12-10": 6888
+        "2026-12-10": 7363
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -369,7 +369,7 @@
             "2026-12-07": 3,
             "2026-12-08": 2,
             "2026-12-09": 3,
-            "2026-12-10": 1
+            "2026-12-10": 2
           },
           "tokensByDay": {
             "2026-12-01": 8700,
@@ -380,7 +380,8 @@
             "2026-12-06": 988,
             "2026-12-07": 4686,
             "2026-12-08": 1126,
-            "2026-12-09": 4969
+            "2026-12-09": 4969,
+            "2026-12-10": 475
           },
           "cooldownUntil": "2026-12-01T18:02:44.934Z",
           "lastError": "lease failed",
@@ -433,7 +434,7 @@
         "2026-12-07": 51,
         "2026-12-08": 63,
         "2026-12-09": 68,
-        "2026-12-10": 35
+        "2026-12-10": 36
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -445,7 +446,7 @@
         "2026-12-07": 153445,
         "2026-12-08": 173090,
         "2026-12-09": 203647,
-        "2026-12-10": 106190
+        "2026-12-10": 109112
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -502,7 +503,7 @@
             "2026-12-07": 17,
             "2026-12-08": 18,
             "2026-12-09": 23,
-            "2026-12-10": 10
+            "2026-12-10": 11
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -514,7 +515,7 @@
             "2026-12-07": 46540,
             "2026-12-08": 49421,
             "2026-12-09": 64723,
-            "2026-12-10": 31007
+            "2026-12-10": 33929
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -9411,41 +9412,40 @@
     "professional-education-foundation-pef-pakistan": {
       "seedId": "pef-financial-assistance",
       "programId": "professional-education-foundation-pef-pakistan",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
-        "fundedLevels",
-        "fields",
         "eligibility.nationalities",
         "eligibility.other",
-        "funding.type",
+        "guide.tips",
+        "details",
         "cycles[0].label"
       ],
       "attempts": 8,
-      "notes": "The Professional Education Foundation (PEF) provides interest-free loans for professional education in Pakistan. The website outlines a clear selection process involving institutional admission, financial verification, and committee review. It does not list specific application deadlines or a direct online application portal URL, as funding is coordinated through partner universities.",
+      "notes": "The Professional Education Foundation (PEF) provides scholarships for students in Pakistan based on financial need and academic performance. Eligibility is restricted to those with a monthly family income of PKR 75,000 or less, with selection determined by a scoring system that balances HSc marks and financial need, while providing an additional point for orphan applicants.",
       "sources": [
         "https://thepef.com/"
       ],
       "sourceHashes": {
-        "https://thepef.com/": "9cb9a2c14c73d0c1900771d94b9605902a22852aacdd2e9ffe3a79f9c3fdecc3",
+        "https://thepef.com/": "653641ddb22085540e12fc19bd0920ff2b71db9f981750479147a5aab38035e7",
         "https://thepef.com/scholarship": "48f296374a7015868b81afda4faa6a3523743d6232dac8b0e661cfb73f6f10ef"
       },
-      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
-      "turns": 25,
-      "fetches": 9,
+      "lastResearchedAt": "2026-12-09T22:17:52.893Z",
+      "turns": 28,
+      "fetches": 10,
       "searches": 5,
-      "inputTokens": 65104,
-      "outputTokens": 8409,
+      "inputTokens": 70876,
+      "outputTokens": 10213,
       "lastError": null,
       "updatedAt": "2026-12-09T22:17:52.893Z"
     },
     "peef-master-level-scholarships": {
       "seedId": "peef-master-level-scholarships",
       "programId": "peef-master-level-scholarships",
-      "status": "blocked",
+      "status": "researching",
       "verification": null,
       "passedFields": [],
-      "attempts": 20,
+      "attempts": 21,
       "notes": "The Punjab Educational Endowment Fund (PEEF) provides scholarships for students in Punjab, Pakistan. The official page provides general information but does not list specific current deadlines or a centralized application portal, as applications are processed through educational institutions.",
       "sources": [
         "https://www.peef.org.pk/peef-scholarships"
@@ -9457,8 +9457,8 @@
       "searches": 2,
       "inputTokens": 209201,
       "outputTokens": 67257,
-      "lastError": "no page read",
-      "updatedAt": "2026-12-08T22:17:55.486Z"
+      "lastError": null,
+      "updatedAt": "2026-12-09T22:17:52.893Z"
     },
     "peef-chief-minister-merit-scholarship": {
       "seedId": "peef-chief-minister-merit-scholarship",
