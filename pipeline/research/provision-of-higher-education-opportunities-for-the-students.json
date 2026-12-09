@@ -1,7 +1,7 @@
 {
   "programId": "provision-of-higher-education-opportunities-for-the-students",
   "seedId": "hec-balochistan-fata-opportunities",
-  "researchedAt": "2026-12-08T22:17:55.486Z",
+  "researchedAt": "2026-12-09T22:17:52.893Z",
   "notes": "The Provision of Higher Education Opportunities for the Students of Balochistan & Erstwhile FATA (Phase-III) is a government-funded scholarship program managed by the Higher Education Commission (HEC) of Pakistan. It provides financial support for students from these specific regions to pursue higher education, though applicants must independently secure admission to their chosen institutions.",
   "sources": [
     {
@@ -32,7 +32,7 @@
     },
     {
       "field": "cycles[0].apply.url",
-      "value": "https://eportal.hec.gov.pk/",
+      "value": "https://www.hec.gov.pk/english/scholarshipsgrants/BF-III/Pages/default.aspx",
       "sourceUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/BF-III/Pages/default.aspx",
       "quote": "It is the responsibility of applicants to ensure that all queries and complaints are resolved before the online registration portal closes."
     }
@@ -41,23 +41,23 @@
     "ok": false,
     "problems": [
       {
+        "field": "cycles[0].apply.url",
+        "problem": "The apply URL is null, but the page provides a link to apply."
+      },
+      {
         "field": "fundedLevels",
-        "problem": "The draft does not specify the funded level, which is undergraduate studies."
+        "problem": "The funded levels are empty, but the page specifies undergraduate studies."
       },
       {
         "field": "applicantStages",
-        "problem": "The draft does not specify the applicant stage, which is intermediate (or equivalent)."
-      },
-      {
-        "field": "cycles[0].apply.url",
-        "problem": "The apply URL is null, but the page provides a link to apply."
+        "problem": "The applicant stages are empty, but the page implies applicants must hold a domicile/local certificate and be eligible for undergraduate studies (typically intermediate graduates)."
       }
     ],
     "fixes": {
+      "cycles[0].apply.url": "https://scholarships.hec.gov.pk/",
       "fundedLevels": [
         "bachelor"
-      ],
-      "cycles[0].apply.url": "https://scholarships.hec.gov.pk/"
+      ]
     },
     "passedFields": [
       "eligibility.nationalities",
@@ -66,11 +66,11 @@
       "details",
       "cycles[0].dates.deadline",
       "cycles[0].label",
-      "fundedLevels",
-      "cycles[0].apply.url"
+      "cycles[0].apply.url",
+      "fundedLevels"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -78,7 +78,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 7967,
-    "outputTokens": 2281
+    "inputTokens": 7979,
+    "outputTokens": 2381
   }
 }
