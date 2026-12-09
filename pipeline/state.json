@@ -434,7 +434,7 @@
         "2026-12-07": 51,
         "2026-12-08": 63,
         "2026-12-09": 68,
-        "2026-12-10": 87
+        "2026-12-10": 89
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -446,7 +446,7 @@
         "2026-12-07": 153445,
         "2026-12-08": 173090,
         "2026-12-09": 203647,
-        "2026-12-10": 263969
+        "2026-12-10": 268832
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -533,7 +533,7 @@
             "2026-12-07": 17,
             "2026-12-08": 21,
             "2026-12-09": 23,
-            "2026-12-10": 29
+            "2026-12-10": 30
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -545,7 +545,7 @@
             "2026-12-07": 52979,
             "2026-12-08": 57097,
             "2026-12-09": 70398,
-            "2026-12-10": 85951
+            "2026-12-10": 87904
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -564,7 +564,7 @@
             "2026-12-07": 17,
             "2026-12-08": 24,
             "2026-12-09": 22,
-            "2026-12-10": 29
+            "2026-12-10": 30
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -576,7 +576,7 @@
             "2026-12-07": 53926,
             "2026-12-08": 66572,
             "2026-12-09": 68526,
-            "2026-12-10": 85826
+            "2026-12-10": 88736
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -11002,21 +11002,20 @@
     "world-bank-government-of-japan": {
       "seedId": "world-bank-jjwbgsp-scholarship",
       "programId": "world-bank-government-of-japan",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
         "fields",
-        "eligibility.minDegree",
         "eligibility.nationalities",
         "eligibility.other",
-        "funding.type",
-        "funding.otherBenefits",
+        "guide.tips",
         "details",
-        "cycles[0].label"
+        "cycles[0].label",
+        "funding.tuitionCovered"
       ],
       "attempts": 7,
-      "notes": "The JJ/WBGSP is a master's level scholarship for mid-career professionals from developing countries, including Pakistan. The official page confirms the program is active and provides links to application guidelines for two windows, though specific dates for the current cycle are not explicitly listed on the landing page beyond the mention that they have been announced.",
+      "notes": "The Joint Japan/World Bank Graduate Scholarship Program (JJ/WBGSP) provides funding for graduate-level studies, with specific application windows for developing country nationals and Japanese nationals. The program is currently active, though specific application windows for certain cohorts have closed.",
       "sources": [
         "https://www.worldbank.org/en/programs/scholarships"
       ],
@@ -11024,12 +11023,12 @@
         "https://www.worldbank.org/en/programs/scholarships": "6c07d0ffb4bf734e754a8dac35922e58a4e2d1edc62bc5c4af61d8aa9ddb1184",
         "https://thedocs.worldbank.org/en/doc/fb18adc82a2cc6746503a520fe18a3f9-0050052026/original/2027-Application-Guidelines-for-DevelopingCountryNationals-W1.pdf": "f626a99bf384488764ab394b71e59392f9eec00704b1b7f2e713c7d90481d56c"
       },
-      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
-      "turns": 22,
-      "fetches": 5,
+      "lastResearchedAt": "2026-12-09T22:17:52.893Z",
+      "turns": 25,
+      "fetches": 6,
       "searches": 2,
-      "inputTokens": 46087,
-      "outputTokens": 8339,
+      "inputTokens": 52524,
+      "outputTokens": 9933,
       "lastError": null,
       "updatedAt": "2026-12-09T22:17:52.893Z"
     },
