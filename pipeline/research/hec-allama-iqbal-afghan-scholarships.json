@@ -1,8 +1,8 @@
 {
   "programId": "hec-allama-iqbal-afghan-scholarships",
   "seedId": "hec-allama-iqbal-afghan-scholarships",
-  "researchedAt": "2026-12-02T21:13:36.405Z",
-  "notes": "The Allama Muhammad Iqbal Scholarships for Afghan Students (Phase-III) is a government-funded program by Pakistan aimed at supporting 4,500 Afghan students across undergraduate, MS/M.Phil, and PhD levels in fields such as Medicine, Engineering, Agriculture, and Management. The scholarship covers tuition, living allowances, book allowances, and hostel dues, with specific age and academic requirements for each level of study.",
+  "researchedAt": "2026-12-09T22:17:52.893Z",
+  "notes": "The Allama Muhammad Iqbal Scholarships for Afghan Students (Phase-III) is a government-funded initiative by Pakistan to provide 4,500 scholarships to Afghan students for undergraduate, graduate, and PhD studies in fields such as Medicine, Engineering, Agriculture, Management, and Computer Science.",
   "sources": [
     {
       "url": "https://www.hec.gov.pk/english/scholarshipsgrants/amisp/Pages/default.aspx",
@@ -11,7 +11,7 @@
       "class": "gov"
     },
     {
-      "url": "https://www.hec.gov.pk/english/scholarshipsgrants/amisp/Pages/Eligibility-Criteria.aspx",
+      "url": "https://www.hec.gov.pk/english/scholarshipsgrants/Pages/default.aspx",
       "title": null,
       "parentUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/amisp/Pages/default.aspx",
       "class": "gov"
@@ -19,8 +19,16 @@
   ],
   "support": [
     {
-      "field": "funding.otherBenefits",
-      "value": "Living Allowance, Book Allowance, and Hostel Dues & University Tuition fee.",
+      "field": "eligibility.nationalities",
+      "value": [
+        "AF"
+      ],
+      "sourceUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/amisp/Pages/default.aspx",
+      "quote": "Government of Pakistan is offering scholarships to Afghan youth"
+    },
+    {
+      "field": "funding.type",
+      "value": "fully-funded",
       "sourceUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/amisp/Pages/default.aspx",
       "quote": "4500 Afghan Scholarship Covers Living Allowance, Book Allowance, and Hostel Dues & University Tuition fee."
     }
@@ -30,15 +38,10 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicantStages field incorrectly lists 'bachelor' and 'master' as stages for applicants, whereas the scholarship is for students to pursue these degrees, meaning they should be at the 'intermediate' and 'bachelor' stages respectively."
+        "problem": "The applicantStages field incorrectly lists bachelor and master as current stages for a scholarship that funds those same levels, without evidence that this is a financial aid program for currently enrolled students."
       }
     ],
-    "fixes": {
-      "applicantStages": [
-        "intermediate",
-        "bachelor"
-      ]
-    },
+    "fixes": {},
     "passedFields": [
       "fundedLevels",
       "fields",
@@ -47,18 +50,18 @@
       "funding.type",
       "funding.otherBenefits",
       "details",
-      "cycles[0].label",
-      "applicantStages"
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
-    "warning": "same-provider-key"
+    "keyLabel": "gemini:1",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
-    "turns": 12,
-    "fetches": 10,
+    "turns": 4,
+    "fetches": 2,
     "searches": 0,
-    "inputTokens": 28756,
-    "outputTokens": 4411
+    "inputTokens": 7854,
+    "outputTokens": 2368
   }
 }
