@@ -1,8 +1,8 @@
 {
   "programId": "chevening",
-  "seedId": "candidate:chevening-sids-scholarship-2026",
-  "researchedAt": "2026-12-02T21:13:36.405Z",
-  "notes": "The Chevening SIDS Scholarship is exclusively for citizens of Small Island Developing States (SIDS). Pakistan is not a SIDS country, therefore Pakistani students are ineligible for this specific scholarship.",
+  "seedId": "program:chevening",
+  "researchedAt": "2026-12-09T22:17:52.893Z",
+  "notes": "The Chevening SIDS Scholarship offers outstanding individuals from Small Island Developing States a one‑year master’s degree in the UK, with all standard Chevening benefits plus additional support. Applicants must apply through the regular Chevening process and study courses that address national development priorities such as human rights, climate change, economic growth, and supportive societies.",
   "sources": [
     {
       "url": "https://www.chevening.org/sids-chevening-scholarship/",
@@ -17,30 +17,25 @@
     "problems": [
       {
         "field": "details",
-        "problem": "The details block contains a statement about Pakistan not being a SIDS country which is not mentioned in the provided source text."
+        "problem": "The benefits paragraph is truncated and incomplete."
       }
     ],
-    "fixes": {
-      "details": null
-    },
+    "fixes": {},
     "passedFields": [
       "fundedLevels",
-      "applicantStages",
       "fields",
-      "eligibility.other",
-      "funding.type",
-      "funding.otherBenefits",
       "cycles[0].label"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:1",
-    "warning": "same-provider-key"
+    "warning": null,
+    "independent": true
   },
   "usage": {
-    "turns": 2,
+    "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 5219,
-    "outputTokens": 1178
+    "inputTokens": 6736,
+    "outputTokens": 2883
   }
 }
