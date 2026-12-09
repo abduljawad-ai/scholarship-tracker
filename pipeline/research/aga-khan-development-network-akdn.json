@@ -1,8 +1,8 @@
 {
   "programId": "aga-khan-development-network-akdn",
   "seedId": "akf-international-scholarship-programme",
-  "researchedAt": "2026-12-02T21:13:36.405Z",
-  "notes": "The Aga Khan Foundation International Scholarship Programme (AKF ISP) provides 50% grant and 50% loan for postgraduate studies (Master's and PhD) to students from select countries, including Pakistan. The application process is decentralized through local AKF offices. The 2026-2027 cycle is closed; the next cycle opens in early 2027.",
+  "researchedAt": "2026-12-09T22:17:52.893Z",
+  "notes": "The Aga Khan Foundation International Scholarship Programme (AKF ISP), established in 1969, supports postgraduate study for Pakistani and other eligible nationals, offering limited awards each cycle with a focus on merit, financial need, and leadership potential. Applicants must hold a bachelor’s degree, be admitted to a reputable postgraduate institution, and demonstrate a multi‑source funding plan. The 2026‑2027 cycle is closed and the next cycle opens early 2027.",
   "sources": [
     {
       "url": "https://the.akdn/en/what-we-do/developing-human-capacity/education/international-scholarships",
@@ -13,16 +13,16 @@
   ],
   "support": [
     {
-      "field": "eligibility.ageMax",
-      "value": "30",
+      "field": "funding.type",
+      "value": "partial",
       "sourceUrl": "https://the.akdn/en/what-we-do/developing-human-capacity/education/international-scholarships",
-      "quote": "Note: preference is given to young professionals under 30 years of age."
+      "quote": "Awards are provided according to need, but please consider the AKF ISP a resource of last resort and secure multiple sources of funding to reduce the amount you request."
     },
     {
-      "field": "cycles[0].label",
-      "value": "2026-2027",
+      "field": "funding.tuitionCovered",
+      "value": true,
       "sourceUrl": "https://the.akdn/en/what-we-do/developing-human-capacity/education/international-scholarships",
-      "quote": "The 2026-2027 application cycle is now closed."
+      "quote": "demonstrate a thoughtful, reliable, multi-source funding plan that covers all years of study**;"
     }
   ],
   "verifier": {
@@ -30,32 +30,46 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' as the applicant stage for a Master's/PhD scholarship, but the source states applicants must hold a Bachelor's degree to be eligible, meaning they are graduates, not current bachelor students."
+        "problem": "The applicantStages field is incorrectly set to 'bachelor'. The page states applicants must hold a Bachelor's degree to apply for Master's or PhD programs, meaning the applicant stage should be 'master' (for PhD) or 'bachelor' (for Master's, but they must already hold it, so the stage is the level they have completed)."
+      },
+      {
+        "field": "funding.type",
+        "problem": "The funding type is 'unknown' but the page explicitly states it is 'half grant and half loan'."
+      },
+      {
+        "field": "funding.tuitionCovered",
+        "problem": "The field is set to false, but the page states the award covers tuition expenses."
       }
     ],
     "fixes": {
-      "applicantStages": []
+      "applicantStages": [
+        "bachelor",
+        "master"
+      ],
+      "funding.type": "loan-grant",
+      "funding.tuitionCovered": true
     },
     "passedFields": [
       "fundedLevels",
-      "eligibility.ageMax",
       "eligibility.minDegree",
       "eligibility.nationalities",
       "eligibility.other",
-      "funding.type",
-      "funding.otherBenefits",
       "details",
-      "cycles[0].label"
+      "cycles[0].label",
+      "applicantStages",
+      "funding.type",
+      "funding.tuitionCovered"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:2",
-    "warning": "same-provider-key"
+    "warning": null,
+    "independent": true
   },
   "usage": {
-    "turns": 2,
+    "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 5272,
-    "outputTokens": 1817
+    "inputTokens": 6678,
+    "outputTokens": 3429
   }
 }

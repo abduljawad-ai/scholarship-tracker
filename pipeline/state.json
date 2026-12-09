@@ -434,7 +434,7 @@
         "2026-12-07": 51,
         "2026-12-08": 63,
         "2026-12-09": 68,
-        "2026-12-10": 77
+        "2026-12-10": 78
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -446,7 +446,7 @@
         "2026-12-07": 153445,
         "2026-12-08": 173090,
         "2026-12-09": 203647,
-        "2026-12-10": 235965
+        "2026-12-10": 239675
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -503,7 +503,7 @@
             "2026-12-07": 17,
             "2026-12-08": 18,
             "2026-12-09": 23,
-            "2026-12-10": 25
+            "2026-12-10": 26
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -515,7 +515,7 @@
             "2026-12-07": 46540,
             "2026-12-08": 49421,
             "2026-12-09": 64723,
-            "2026-12-10": 79264
+            "2026-12-10": 82974
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -10240,33 +10240,33 @@
     "aga-khan-development-network-akdn": {
       "seedId": "akf-international-scholarship-programme",
       "programId": "aga-khan-development-network-akdn",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
-        "eligibility.ageMax",
         "eligibility.minDegree",
         "eligibility.nationalities",
         "eligibility.other",
-        "funding.type",
-        "funding.otherBenefits",
         "details",
-        "cycles[0].label"
+        "cycles[0].label",
+        "applicantStages",
+        "funding.type",
+        "funding.tuitionCovered"
       ],
       "attempts": 5,
-      "notes": "The Aga Khan Foundation International Scholarship Programme (AKF ISP) provides 50% grant and 50% loan for postgraduate studies (Master's and PhD) to students from select countries, including Pakistan. The application process is decentralized through local AKF offices. The 2026-2027 cycle is closed; the next cycle opens in early 2027.",
+      "notes": "The Aga Khan Foundation International Scholarship Programme (AKF ISP), established in 1969, supports postgraduate study for Pakistani and other eligible nationals, offering limited awards each cycle with a focus on merit, financial need, and leadership potential. Applicants must hold a bachelor’s degree, be admitted to a reputable postgraduate institution, and demonstrate a multi‑source funding plan. The 2026‑2027 cycle is closed and the next cycle opens early 2027.",
       "sources": [
         "https://the.akdn/en/what-we-do/developing-human-capacity/education/international-scholarships"
       ],
       "sourceHashes": {
         "https://the.akdn/en/what-we-do/developing-human-capacity/education/international-scholarships": "b3cfb0009023853a7e2496950cb6597227a7323be9686feca3dc332b52fa81a0"
       },
-      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
-      "turns": 6,
-      "fetches": 3,
+      "lastResearchedAt": "2026-12-09T22:17:52.893Z",
+      "turns": 9,
+      "fetches": 4,
       "searches": 0,
-      "inputTokens": 13079,
-      "outputTokens": 4997,
+      "inputTokens": 19757,
+      "outputTokens": 8426,
       "lastError": null,
       "updatedAt": "2026-12-09T22:17:52.893Z"
     },
