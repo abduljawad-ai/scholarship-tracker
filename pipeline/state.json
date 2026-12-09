@@ -128,7 +128,7 @@
         "2026-12-07": 23,
         "2026-12-08": 22,
         "2026-12-09": 25,
-        "2026-12-10": 36
+        "2026-12-10": 37
       },
       "tokensByDay": {
         "2026-12-01": 113911,
@@ -140,7 +140,7 @@
         "2026-12-07": 36027,
         "2026-12-08": 26891,
         "2026-12-09": 35098,
-        "2026-12-10": 57710
+        "2026-12-10": 61305
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -305,7 +305,7 @@
             "2026-12-07": 3,
             "2026-12-08": 3,
             "2026-12-09": 3,
-            "2026-12-10": 4
+            "2026-12-10": 5
           },
           "tokensByDay": {
             "2026-12-01": 9120,
@@ -317,7 +317,7 @@
             "2026-12-07": 4311,
             "2026-12-08": 3732,
             "2026-12-09": 4582,
-            "2026-12-10": 5570
+            "2026-12-10": 9165
           },
           "cooldownUntil": "2026-12-01T18:03:08.814Z",
           "lastError": "lease failed",
@@ -434,7 +434,7 @@
         "2026-12-07": 51,
         "2026-12-08": 63,
         "2026-12-09": 68,
-        "2026-12-10": 104
+        "2026-12-10": 107
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -446,7 +446,7 @@
         "2026-12-07": 153445,
         "2026-12-08": 173090,
         "2026-12-09": 203647,
-        "2026-12-10": 308168
+        "2026-12-10": 314658
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -503,7 +503,7 @@
             "2026-12-07": 17,
             "2026-12-08": 18,
             "2026-12-09": 23,
-            "2026-12-10": 32
+            "2026-12-10": 33
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -515,7 +515,7 @@
             "2026-12-07": 46540,
             "2026-12-08": 49421,
             "2026-12-09": 64723,
-            "2026-12-10": 100915
+            "2026-12-10": 102669
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -564,7 +564,7 @@
             "2026-12-07": 17,
             "2026-12-08": 24,
             "2026-12-09": 22,
-            "2026-12-10": 36
+            "2026-12-10": 38
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -576,7 +576,7 @@
             "2026-12-07": 53926,
             "2026-12-08": 66572,
             "2026-12-09": 68526,
-            "2026-12-10": 105106
+            "2026-12-10": 109842
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -9796,23 +9796,15 @@
     "unsw-international-scholarships": {
       "seedId": "unsw-international-scholarships",
       "programId": "unsw-international-scholarships",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
-        "fundedLevels",
-        "eligibility.nationalities",
-        "eligibility.other",
-        "funding.type",
-        "funding.otherBenefits",
-        "details",
-        "cycles[0].label",
-        "applicantStages"
+        "cycles[0].label"
       ],
       "attempts": 9,
-      "notes": "The UNSW International Student Award is a tuition-based scholarship for international students, including those from Pakistan. It provides a 20% contribution towards tuition fees for students commencing in 2026 and 2027. The application requires a personal statement of up to 500 words submitted via the UNSW Applicant Portal. The award is not deferrable and cannot be combined with certain other tuition arrangements.",
+      "notes": "The UNSW Scholarships homepage provides navigation but contains no specific details about the International Student Award, such as eligibility, funding, application dates, or process. Consequently, all fields that require factual information are left empty or set to null, and no support citations are needed.",
       "sources": [
-        "https://www.scholarships.unsw.edu.au/",
-        "https://www.scholarships.unsw.edu.au/international-student-award"
+        "https://www.scholarships.unsw.edu.au/"
       ],
       "sourceHashes": {
         "https://www.scholarships.unsw.edu.au/international-student-award": "666c4edcc198b67943b32bd21892a8d29d428de2a3349be1d0e5307e5f475322",
@@ -9820,12 +9812,12 @@
         "https://www.scholarships.unsw.edu.au/": "98dd73f6d1b203dfae6190403d23fc5a047dd7aae50ed90de90d6227d62a0b03",
         "https://www.scholarships.unsw.edu.au/international-student-award#apply": "666c4edcc198b67943b32bd21892a8d29d428de2a3349be1d0e5307e5f475322"
       },
-      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
-      "turns": 24,
-      "fetches": 9,
+      "lastResearchedAt": "2026-12-09T22:17:52.893Z",
+      "turns": 27,
+      "fetches": 10,
       "searches": 10,
-      "inputTokens": 61291,
-      "outputTokens": 8801,
+      "inputTokens": 67625,
+      "outputTokens": 10798,
       "lastError": null,
       "updatedAt": "2026-12-09T22:17:52.893Z"
     },
@@ -11739,9 +11731,9 @@
       "updatedAt": "2026-12-09T22:17:52.893Z"
     },
     "chevening": {
-      "seedId": "candidate:chevening-sids-scholarship-2026",
+      "seedId": "program:chevening",
       "programId": "chevening",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -11752,7 +11744,7 @@
         "funding.otherBenefits",
         "cycles[0].label"
       ],
-      "attempts": 1,
+      "attempts": 2,
       "notes": "The Chevening SIDS Scholarship is exclusively for citizens of Small Island Developing States (SIDS). Pakistan is not a SIDS country, therefore Pakistani students are ineligible for this specific scholarship.",
       "sources": [
         "https://www.chevening.org/sids-chevening-scholarship/"
@@ -11767,7 +11759,7 @@
       "inputTokens": 5219,
       "outputTokens": 1178,
       "lastError": null,
-      "updatedAt": "2026-12-02T21:13:36.405Z"
+      "updatedAt": "2026-12-09T22:17:52.893Z"
     },
     "sindh-hec-grants": {
       "seedId": "candidate:post-doctoral-fellowship-sindh-hec-2026",
