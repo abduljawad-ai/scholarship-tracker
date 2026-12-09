@@ -128,7 +128,7 @@
         "2026-12-07": 23,
         "2026-12-08": 22,
         "2026-12-09": 25,
-        "2026-12-10": 37
+        "2026-12-10": 38
       },
       "tokensByDay": {
         "2026-12-01": 113911,
@@ -140,7 +140,7 @@
         "2026-12-07": 36027,
         "2026-12-08": 26891,
         "2026-12-09": 35098,
-        "2026-12-10": 61305
+        "2026-12-10": 65360
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -337,7 +337,7 @@
             "2026-12-07": 3,
             "2026-12-08": 3,
             "2026-12-09": 3,
-            "2026-12-10": 4
+            "2026-12-10": 5
           },
           "tokensByDay": {
             "2026-12-01": 9154,
@@ -349,7 +349,7 @@
             "2026-12-07": 4349,
             "2026-12-08": 4698,
             "2026-12-09": 4816,
-            "2026-12-10": 5625
+            "2026-12-10": 9680
           },
           "cooldownUntil": "2026-12-01T18:02:01.890Z",
           "lastError": "lease failed",
@@ -434,7 +434,7 @@
         "2026-12-07": 51,
         "2026-12-08": 63,
         "2026-12-09": 68,
-        "2026-12-10": 108
+        "2026-12-10": 110
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -446,7 +446,7 @@
         "2026-12-07": 153445,
         "2026-12-08": 173090,
         "2026-12-09": 203647,
-        "2026-12-10": 317730
+        "2026-12-10": 322954
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -503,7 +503,7 @@
             "2026-12-07": 17,
             "2026-12-08": 18,
             "2026-12-09": 23,
-            "2026-12-10": 34
+            "2026-12-10": 35
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -515,7 +515,7 @@
             "2026-12-07": 46540,
             "2026-12-08": 49421,
             "2026-12-09": 64723,
-            "2026-12-10": 105741
+            "2026-12-10": 108045
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -533,7 +533,7 @@
             "2026-12-07": 17,
             "2026-12-08": 21,
             "2026-12-09": 23,
-            "2026-12-10": 36
+            "2026-12-10": 37
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -545,7 +545,7 @@
             "2026-12-07": 52979,
             "2026-12-08": 57097,
             "2026-12-09": 70398,
-            "2026-12-10": 102147
+            "2026-12-10": 105067
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -10533,16 +10533,14 @@
     "university-of-british-columbia-ubc": {
       "seedId": "ubc-international-scholars-program",
       "programId": "university-of-british-columbia-ubc",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
-        "fundedLevels",
-        "applicantStages",
-        "details",
-        "cycles[0].label"
+        "cycles[0].label",
+        "eligibility.nationalities"
       ],
       "attempts": 21,
-      "notes": "The International Scholars Program at the University of British Columbia (UBC) is a financial aid initiative for international students. The provided page excerpts confirm the program's existence under the 'Scholarships and awards for international students' section but do not provide specific eligibility criteria, funding amounts, or application deadlines.",
+      "notes": "The International Scholars Program at UBC is listed under scholarships for international students, but the provided excerpt contains only navigation links and no specific details about eligibility, funding, application dates, or requirements.",
       "sources": [
         "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/"
       ],
@@ -10550,12 +10548,12 @@
         "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/": "b9d58dd7f0135807090d30725b793491a8b23595d6a0a73a00cf88e0f0a42b24",
         "https://undergraduatescholarships.ubc.ca/prog/2027_international_scholars_program_application/": "968f410b3e708c634d5dfdd18bd5ee2f52899abcee4a9b6aeabd3252f6a17b44"
       },
-      "lastResearchedAt": "2026-12-08T22:17:55.486Z",
-      "turns": 49,
-      "fetches": 21,
+      "lastResearchedAt": "2026-12-09T22:17:52.893Z",
+      "turns": 52,
+      "fetches": 22,
       "searches": 3,
-      "inputTokens": 111367,
-      "outputTokens": 25898,
+      "inputTokens": 117723,
+      "outputTokens": 27575,
       "lastError": null,
       "updatedAt": "2026-12-09T22:17:52.893Z"
     },
@@ -11753,9 +11751,9 @@
       "updatedAt": "2026-12-09T22:17:52.893Z"
     },
     "sindh-hec-grants": {
-      "seedId": "candidate:post-doctoral-fellowship-sindh-hec-2026",
+      "seedId": "program:sindh-hec-grants",
       "programId": "sindh-hec-grants",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -11769,7 +11767,7 @@
         "details",
         "cycles[0].label"
       ],
-      "attempts": 1,
+      "attempts": 2,
       "notes": "The Sindh HEC Post-Doctoral Fellowship program is an ongoing initiative for faculty and officers in Sindh. The official page provides policy documents and application forms for past phases (National Phase III and International Phase II) but does not currently list an active, open application cycle with a specific deadline.",
       "sources": [
         "https://sindhhec.gov.pk/post-doctoral-fellowship/"
@@ -11784,7 +11782,7 @@
       "inputTokens": 5227,
       "outputTokens": 1263,
       "lastError": null,
-      "updatedAt": "2026-12-02T21:13:36.405Z"
+      "updatedAt": "2026-12-09T22:17:52.893Z"
     },
     "gates-cambridge-scholarship": {
       "seedId": "program:gates-cambridge-scholarship",

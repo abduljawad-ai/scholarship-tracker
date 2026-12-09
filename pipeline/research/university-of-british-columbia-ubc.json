@@ -1,8 +1,8 @@
 {
   "programId": "university-of-british-columbia-ubc",
   "seedId": "ubc-international-scholars-program",
-  "researchedAt": "2026-12-08T22:17:55.486Z",
-  "notes": "The International Scholars Program at the University of British Columbia (UBC) is a financial aid initiative for international students. The provided page excerpts confirm the program's existence under the 'Scholarships and awards for international students' section but do not provide specific eligibility criteria, funding amounts, or application deadlines.",
+  "researchedAt": "2026-12-09T22:17:52.893Z",
+  "notes": "The International Scholars Program at UBC is listed under scholarships for international students, but the provided excerpt contains only navigation links and no specific details about eligibility, funding, application dates, or requirements.",
   "sources": [
     {
       "url": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/",
@@ -26,28 +26,30 @@
     "problems": [
       {
         "field": "eligibility.nationalities",
-        "problem": "The source text 'Scholarships and awards for international students' does not confirm that Pakistani students are eligible."
+        "problem": "The source does not state that the program is restricted to Pakistani students; it is for international students generally."
+      },
+      {
+        "field": "sources[0].lastVerified",
+        "problem": "The date 2026-12-10 is in the future and cannot be a valid verification date."
       }
     ],
     "fixes": {
       "eligibility.nationalities": []
     },
     "passedFields": [
-      "fundedLevels",
-      "applicantStages",
-      "details",
-      "cycles[0].label"
+      "cycles[0].label",
+      "eligibility.nationalities"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
-    "warning": "same-provider-key",
-    "independent": false
+    "keyLabel": "gemini:1",
+    "warning": null,
+    "independent": true
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6171,
-    "outputTokens": 1236
+    "inputTokens": 6356,
+    "outputTokens": 1677
   }
 }
