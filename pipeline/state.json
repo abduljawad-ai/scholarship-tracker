@@ -128,7 +128,7 @@
         "2026-12-07": 23,
         "2026-12-08": 22,
         "2026-12-09": 25,
-        "2026-12-10": 30
+        "2026-12-10": 31
       },
       "tokensByDay": {
         "2026-12-01": 113911,
@@ -140,7 +140,7 @@
         "2026-12-07": 36027,
         "2026-12-08": 26891,
         "2026-12-09": 35098,
-        "2026-12-10": 36686
+        "2026-12-10": 40941
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -369,7 +369,7 @@
             "2026-12-07": 3,
             "2026-12-08": 2,
             "2026-12-09": 3,
-            "2026-12-10": 3
+            "2026-12-10": 4
           },
           "tokensByDay": {
             "2026-12-01": 8700,
@@ -381,7 +381,7 @@
             "2026-12-07": 4686,
             "2026-12-08": 1126,
             "2026-12-09": 4969,
-            "2026-12-10": 1002
+            "2026-12-10": 5257
           },
           "cooldownUntil": "2026-12-01T18:02:44.934Z",
           "lastError": "lease failed",
@@ -434,7 +434,7 @@
         "2026-12-07": 51,
         "2026-12-08": 63,
         "2026-12-09": 68,
-        "2026-12-10": 73
+        "2026-12-10": 77
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -446,7 +446,7 @@
         "2026-12-07": 153445,
         "2026-12-08": 173090,
         "2026-12-09": 203647,
-        "2026-12-10": 225310
+        "2026-12-10": 235965
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -503,7 +503,7 @@
             "2026-12-07": 17,
             "2026-12-08": 18,
             "2026-12-09": 23,
-            "2026-12-10": 24
+            "2026-12-10": 25
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -515,7 +515,7 @@
             "2026-12-07": 46540,
             "2026-12-08": 49421,
             "2026-12-09": 64723,
-            "2026-12-10": 76981
+            "2026-12-10": 79264
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -533,7 +533,7 @@
             "2026-12-07": 17,
             "2026-12-08": 21,
             "2026-12-09": 23,
-            "2026-12-10": 25
+            "2026-12-10": 27
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -545,7 +545,7 @@
             "2026-12-07": 52979,
             "2026-12-08": 57097,
             "2026-12-09": 70398,
-            "2026-12-10": 75964
+            "2026-12-10": 81191
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -564,7 +564,7 @@
             "2026-12-07": 17,
             "2026-12-08": 24,
             "2026-12-09": 22,
-            "2026-12-10": 24
+            "2026-12-10": 25
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -576,7 +576,7 @@
             "2026-12-07": 53926,
             "2026-12-08": 66572,
             "2026-12-09": 68526,
-            "2026-12-10": 72365
+            "2026-12-10": 75510
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -10649,7 +10649,7 @@
     "schwarzman-college-tsinghua-university": {
       "seedId": "schwarzman-scholars-program",
       "programId": "schwarzman-college-tsinghua-university",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -10660,7 +10660,7 @@
         "cycles[0].label",
         "eligibility.nationalities"
       ],
-      "attempts": 20,
+      "attempts": 21,
       "notes": "The Schwarzman Scholars Program is a prestigious, fully funded one-year master's degree in global affairs at Tsinghua University in Beijing, China, designed to cultivate future global leaders through an immersive curriculum and leadership development.",
       "sources": [
         "https://www.schwarzmanscholars.org/"
@@ -10678,7 +10678,7 @@
       "inputTokens": 130496,
       "outputTokens": 33519,
       "lastError": null,
-      "updatedAt": "2026-12-08T22:17:55.486Z"
+      "updatedAt": "2026-12-09T22:17:52.893Z"
     },
     "international-cooperation-and-development-fund-taiwanicdf": {
       "seedId": "taiwan-icdf-higher-education-scholarship",
@@ -10756,20 +10756,26 @@
     "islamic-development-bank-isdb": {
       "seedId": "isdb-scholarship-programmes",
       "programId": "islamic-development-bank-isdb",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
+        "fundedLevels",
+        "fields",
+        "eligibility.nationalities",
+        "eligibility.other",
+        "guide.steps",
         "details",
+        "cycles[0].apply.url",
         "cycles[0].label",
-        "eligibility.nationalities"
+        "cycles[0].status"
       ],
       "attempts": 21,
-      "notes": "The Islamic Development Bank (IsDB) announced the opening of applications for its Scholarship Programs for the Academic Year 2027-2028, emphasizing human capital development and outlining its historic scholarship initiatives since 1983.",
+      "notes": "The Islamic Development Bank (IsDB) has announced the opening of applications for its 2027-2028 scholarship programs, which include undergraduate, master's, and PhD/post-doctoral research opportunities for students from Member Countries and Muslim communities in non-Member Countries.",
       "sources": [
         "https://www.isdb.org/scholarships"
       ],
       "sourceHashes": {
-        "https://www.isdb.org/scholarships": "d5a2c9898ea6a92e6c6e6a295ed14cc454708f92b6356624a06916d2ff92398b",
+        "https://www.isdb.org/scholarships": "4f1ad907b96003182a297d410a8b003d3aed2974224ae1790815c6a0390cc88d",
         "https://www.isdb.org/sites/default/files/media/documents/2025-01/Booklet%20-%20MERIT%20SCHOLARSHIP%20PROGRAM%20FOR%20HIGH%20TECHNOLOGY%20%28MSP%29%20FOR%20IsDB%20MEMBER%20COUNTRIES.pdf": "1f22adf2073b482c6600dc9e5942cb025b391b5c1e74ad5d82814e9a04e6d905",
         "https://www.isdb.org/scholarships/scholarship-call-for-applicants": "30f0862ab634e751087a8c9437b916ab848aede97638d4846580b8d59b59a4f1",
         "https://www.isdb.org/scholarships/scholarship-programs": "4e093667ff50182cf9d30b1f1e77ba903868cd9eb0948ed7fbb22fe5a4059ae1",
@@ -10777,12 +10783,12 @@
         "https://www.isdb.org/islamic-republic-of-pakistan": "025a4a88b31d3f30d9693ebc2995dd45b3cb57cf2828e9ffd322abc5432de280",
         "https://www.isdb.org/scholarships/call-for-applicants": "5e75b2f2c3523ea7d7e1bbc66d9531fa7a5d0ea2650a1f886bdd3e5b9a90cf1c"
       },
-      "lastResearchedAt": "2026-12-08T22:17:55.486Z",
-      "turns": 79,
-      "fetches": 27,
+      "lastResearchedAt": "2026-12-09T22:17:52.893Z",
+      "turns": 82,
+      "fetches": 28,
       "searches": 21,
-      "inputTokens": 178740,
-      "outputTokens": 43688,
+      "inputTokens": 185236,
+      "outputTokens": 45522,
       "lastError": null,
       "updatedAt": "2026-12-09T22:17:52.893Z"
     },
