@@ -1,60 +1,72 @@
 {
   "programId": "ghulam-ishaq-khan-institute-of-engineering-sciences-and-tech",
   "seedId": "giki-undergraduate-scholarships",
-  "researchedAt": "2026-12-02T21:13:36.405Z",
-  "notes": "I have reviewed the GIKI Undergraduate Scholarships and Financial Assistance page. It lists 16 different scholarship programs, including merit-based, need-based, and government-sponsored options. Most applications occur after admission, though some (like GIKI Merit Scholarship) are awarded at the time of admission. No specific calendar deadlines are provided, as they are subject to annual confirmation.",
+  "researchedAt": "2026-12-09T22:17:52.893Z",
+  "notes": "The GIKI Undergraduate Scholarships and Financial Assistance page lists eleven scholarship options for the 2025-26 academic year, covering fully or partially funded tuition for eligible Pakistani students based on domicile, income, merit, gender, or need. Scholarships are available for engineering and management sciences programs and are awarded after admission or based on test rankings.",
   "sources": [
     {
       "url": "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/",
       "title": null,
       "parentUrl": null,
       "class": "edu"
+    },
+    {
+      "url": "https://giki.edu.pk/",
+      "title": null,
+      "parentUrl": "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/",
+      "class": "edu"
     }
   ],
   "support": [
     {
-      "field": "cycles[0].apply.url",
-      "value": "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/",
+      "field": "details",
+      "value": "At the time of admission",
       "sourceUrl": "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/",
-      "quote": "Students desirous of getting financial assistance may submit financial assistance form available at the Institute website along with the admission form"
+      "quote": "At the time of admission"
+    },
+    {
+      "field": "applicantStages",
+      "value": "bachelor",
+      "sourceUrl": "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/",
+      "quote": "A summary of scholarship opportunities available to GIK Institute undergraduate students."
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "details",
-        "problem": "The details section contains specific claims about scholarship types (CMEEF, CM-Honhaar, etc.) and statistics (40-50 students) that are not present in the provided page excerpt."
+        "field": "applicantStages",
+        "problem": "The draft lists 'intermediate' as the applicant stage, but the scholarship is for students already admitted to the university (undergraduate level)."
       },
       {
-        "field": "cycles[0].apply.fee",
-        "problem": "The application fee is not mentioned in the provided page excerpt."
+        "field": "details",
+        "problem": "The table row for 'Ihsan Trust Scholarship' has an incomplete 'How to Apply' field ('At') compared to the source text."
       }
     ],
     "fixes": {
-      "cycles[0].apply.fee": null
+      "applicantStages": [
+        "bachelor"
+      ]
     },
     "passedFields": [
       "fundedLevels",
-      "applicantStages",
       "fields",
-      "eligibility.minDegree",
       "eligibility.nationalities",
       "eligibility.other",
-      "funding.type",
-      "funding.otherBenefits",
-      "cycles[0].apply.url",
-      "cycles[0].label"
+      "cycles[0].label",
+      "applicantStages",
+      "details"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
-    "warning": "same-provider-key"
+    "keyLabel": "gemini:8",
+    "warning": null,
+    "independent": true
   },
   "usage": {
-    "turns": 2,
-    "fetches": 1,
+    "turns": 4,
+    "fetches": 2,
     "searches": 0,
-    "inputTokens": 6214,
-    "outputTokens": 1867
+    "inputTokens": 9538,
+    "outputTokens": 3672
   }
 }
