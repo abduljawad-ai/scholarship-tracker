@@ -128,7 +128,7 @@
         "2026-12-07": 23,
         "2026-12-08": 22,
         "2026-12-09": 25,
-        "2026-12-10": 15
+        "2026-12-10": 16
       },
       "tokensByDay": {
         "2026-12-01": 113911,
@@ -140,7 +140,7 @@
         "2026-12-07": 36027,
         "2026-12-08": 26891,
         "2026-12-09": 35098,
-        "2026-12-10": 7363
+        "2026-12-10": 7818
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -400,7 +400,7 @@
             "2026-12-07": 2,
             "2026-12-08": 2,
             "2026-12-09": 3,
-            "2026-12-10": 1
+            "2026-12-10": 2
           },
           "tokensByDay": {
             "2026-12-01": 52119,
@@ -412,7 +412,7 @@
             "2026-12-07": 921,
             "2026-12-08": 528,
             "2026-12-09": 4626,
-            "2026-12-10": 541
+            "2026-12-10": 996
           },
           "cooldownUntil": "2026-12-01T18:02:37.848Z",
           "lastError": "lease failed",
@@ -434,7 +434,7 @@
         "2026-12-07": 51,
         "2026-12-08": 63,
         "2026-12-09": 68,
-        "2026-12-10": 36
+        "2026-12-10": 39
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -446,7 +446,7 @@
         "2026-12-07": 153445,
         "2026-12-08": 173090,
         "2026-12-09": 203647,
-        "2026-12-10": 109112
+        "2026-12-10": 117148
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -503,7 +503,7 @@
             "2026-12-07": 17,
             "2026-12-08": 18,
             "2026-12-09": 23,
-            "2026-12-10": 11
+            "2026-12-10": 12
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -515,7 +515,7 @@
             "2026-12-07": 46540,
             "2026-12-08": 49421,
             "2026-12-09": 64723,
-            "2026-12-10": 33929
+            "2026-12-10": 36955
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -533,7 +533,7 @@
             "2026-12-07": 17,
             "2026-12-08": 21,
             "2026-12-09": 23,
-            "2026-12-10": 12
+            "2026-12-10": 13
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -545,7 +545,7 @@
             "2026-12-07": 52979,
             "2026-12-08": 57097,
             "2026-12-09": 70398,
-            "2026-12-10": 37501
+            "2026-12-10": 40505
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -564,7 +564,7 @@
             "2026-12-07": 17,
             "2026-12-08": 24,
             "2026-12-09": 22,
-            "2026-12-10": 13
+            "2026-12-10": 14
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -576,7 +576,7 @@
             "2026-12-07": 53926,
             "2026-12-08": 66572,
             "2026-12-09": 68526,
-            "2026-12-10": 37682
+            "2026-12-10": 39688
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -9463,10 +9463,10 @@
     "peef-chief-minister-merit-scholarship": {
       "seedId": "peef-chief-minister-merit-scholarship",
       "programId": "peef-chief-minister-merit-scholarship",
-      "status": "blocked",
+      "status": "researching",
       "verification": null,
       "passedFields": [],
-      "attempts": 20,
+      "attempts": 21,
       "notes": "The PEEF Commonwealth Master's Scholarship (CMMS) is a collaborative program between the Punjab Educational Endowment Fund and the Commonwealth Scholarship Commission (CSC). The official page confirms the program exists but currently lists no active application cycle, deadline, or specific application portal, as the program is subject to the Commonwealth Scholarship Commission's annual announcements.",
       "sources": [
         "https://www.peef.org.pk/cmms"
@@ -9478,8 +9478,8 @@
       "searches": 1,
       "inputTokens": 205286,
       "outputTokens": 57642,
-      "lastError": "no page read",
-      "updatedAt": "2026-12-08T22:17:55.486Z"
+      "lastError": null,
+      "updatedAt": "2026-12-09T22:17:52.893Z"
     },
     "lahore-university-of-management-sciences-lums": {
       "seedId": "lums-financial-aid-program",
@@ -10631,28 +10631,26 @@
         "eligibility.nationalities",
         "eligibility.other",
         "funding.type",
-        "guide.steps",
-        "cycles[0].label",
-        "applicantStages"
+        "details",
+        "cycles[0].label"
       ],
-      "attempts": 4,
-      "notes": "Ihsan Trust provides interest-free loans (Qarz-e-Hasna) for higher education in Pakistan. The program is need-cum-merit based and requires students to apply through their university's financial aid office. Repayment is mandatory and begins during the study period as a token amount, with the full balance cleared within 3-5 years post-graduation. No specific application deadline is listed as it is an ongoing institutional partnership model.",
+      "attempts": 5,
+      "notes": "The Ihsan Trust Qarz-e-Hasna is an interest-free educational loan program designed to assist needy and deserving students enrolled in universities and professional bodies across Pakistan. The program aims to increase financial inclusion and support students in completing their education through a revolving loan model with a high repayment rate.",
       "sources": [
-        "https://ihsantrust.org/",
-        "https://ihsantrust.org/how-we-work/"
+        "https://ihsantrust.org/"
       ],
       "sourceHashes": {
         "https://ihsantrust.org/how-we-work/": "d608ea9b1a1ba1fd544dd37ffff3d2924c3b5694784eebab3245d9375bbe6b8e",
         "https://ihsantrust.org/": "cccc66c512c5044d42ca24c2406e4e7f9c70c66e8d161e1de9b76e87c42bad9f"
       },
-      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
-      "turns": 22,
-      "fetches": 4,
+      "lastResearchedAt": "2026-12-09T22:17:52.893Z",
+      "turns": 25,
+      "fetches": 5,
       "searches": 3,
-      "inputTokens": 44416,
-      "outputTokens": 6096,
+      "inputTokens": 50805,
+      "outputTokens": 7743,
       "lastError": null,
-      "updatedAt": "2026-12-02T21:13:36.405Z"
+      "updatedAt": "2026-12-09T22:17:52.893Z"
     },
     "schwarzman-college-tsinghua-university": {
       "seedId": "schwarzman-scholars-program",
