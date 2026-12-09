@@ -434,7 +434,7 @@
         "2026-12-07": 51,
         "2026-12-08": 63,
         "2026-12-09": 68,
-        "2026-12-10": 98
+        "2026-12-10": 99
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -446,7 +446,7 @@
         "2026-12-07": 153445,
         "2026-12-08": 173090,
         "2026-12-09": 203647,
-        "2026-12-10": 293633
+        "2026-12-10": 296930
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -564,7 +564,7 @@
             "2026-12-07": 17,
             "2026-12-08": 24,
             "2026-12-09": 22,
-            "2026-12-10": 33
+            "2026-12-10": 34
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -576,7 +576,7 @@
             "2026-12-07": 53926,
             "2026-12-08": 66572,
             "2026-12-09": 68526,
-            "2026-12-10": 97367
+            "2026-12-10": 100664
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -10421,33 +10421,34 @@
     "dutch-ministry-of-education-culture-and-science-nuffic": {
       "seedId": "netherlands-nl-scholarship",
       "programId": "dutch-ministry-of-education-culture-and-science-nuffic",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
+        "fields",
         "eligibility.nationalities",
         "eligibility.other",
         "funding.type",
         "funding.currency",
         "funding.otherBenefits",
+        "guide.steps",
         "details",
-        "cycles[0].label",
-        "applicantStages"
+        "cycles[0].label"
       ],
       "attempts": 7,
-      "notes": "The NL Scholarship is a partial scholarship (€5,000) for non-EEA students (including Pakistanis) pursuing bachelor's or master's degrees in the Netherlands. It is not a full-tuition scholarship. Applications are managed by individual participating institutions, not a central portal. The 2027-2028 cycle is open, but specific deadlines vary by institution.",
+      "notes": "The NL Scholarship is a partial funding opportunity provided by the Dutch Ministry of Education, Culture and Science in collaboration with Dutch research universities and universities of applied sciences for non-EEA students pursuing bachelor's or master's degrees in the Netherlands.",
       "sources": [
         "https://www.studyinnl.org/finances/nl-scholarship"
       ],
       "sourceHashes": {
         "https://www.studyinnl.org/finances/nl-scholarship": "05536478e8c1f32706c1e380bf17e94f901c10478a01315ff0c016eec7e8bebd"
       },
-      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
-      "turns": 6,
-      "fetches": 3,
+      "lastResearchedAt": "2026-12-09T22:17:52.893Z",
+      "turns": 9,
+      "fetches": 4,
       "searches": 0,
-      "inputTokens": 12816,
-      "outputTokens": 4756,
+      "inputTokens": 19439,
+      "outputTokens": 6874,
       "lastError": null,
       "updatedAt": "2026-12-09T22:17:52.893Z"
     },
