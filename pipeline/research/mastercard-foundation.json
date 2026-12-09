@@ -1,7 +1,7 @@
 {
   "programId": "mastercard-foundation",
   "seedId": "mastercard-foundation-scholars-program",
-  "researchedAt": "2026-12-08T22:17:55.486Z",
+  "researchedAt": "2026-12-09T22:17:52.893Z",
   "notes": "The Mastercard Foundation Scholars Program is a global initiative implemented through partner universities and NGOs to provide comprehensive financial, academic, and psychosocial support to students from underrepresented backgrounds, with application processes managed individually by each partner institution.",
   "sources": [
     {
@@ -36,11 +36,11 @@
     "problems": [
       {
         "field": "fundedLevels",
-        "problem": "The draft is missing the funded levels (secondary, undergraduate, master's) explicitly mentioned in the source."
+        "problem": "The draft is missing the funded levels (secondary, undergraduate, master) explicitly mentioned in the source."
       },
       {
         "field": "details",
-        "problem": "The details block for Financial Support Coverage includes 'tuition fees' as a bullet point, but the draft's 'funding.otherBenefits' list already includes it, and the details block is redundant or potentially inconsistent with the structured data."
+        "problem": "The details block for Financial Support Coverage includes 'tuition fees' as a bullet point, but the draft's funding.tuitionCovered field is already set to true, and the bulleted list repeats information already provided in the funding object."
       }
     ],
     "fixes": {},
@@ -60,7 +60,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6604,
-    "outputTokens": 3466
+    "inputTokens": 6662,
+    "outputTokens": 2164
   }
 }
