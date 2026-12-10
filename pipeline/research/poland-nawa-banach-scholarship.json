@@ -1,8 +1,8 @@
 {
   "programId": "poland-nawa-banach-scholarship",
   "seedId": "poland-nawa-banach-scholarship",
-  "researchedAt": "2026-12-05T03:15:07.854Z",
-  "notes": "The official NAWA page for the Stefan Banach Scholarship Programme lists navigation items such as offers for academic years, calls for applications, FAQs, and cooperation projects, but does not provide specific details on eligibility, funding amounts, application deadlines, or procedures within the excerpt.",
+  "researchedAt": "2026-12-10T22:17:53.594Z",
+  "notes": "The Stefan Banach Scholarship Programme, administered by the Polish National Agency for Academic Exchange (NAWA) and the MFA Poland, is an international scholarship offering for the 2026/2027 academic year. The official page lists the offer but provides no specific details on eligibility, funding amounts, or application deadlines.",
   "sources": [
     {
       "url": "https://nawa.gov.pl/en/students/foreign-students/the-banach-scholarship-programme",
@@ -11,17 +11,25 @@
       "class": "gov"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "cycles[0].label",
+      "value": "2026/2027",
+      "sourceUrl": "https://nawa.gov.pl/en/students/foreign-students/the-banach-scholarship-programme",
+      "quote": "Offer for the 2026/2027 academic year"
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
         "field": "sources[0].lastVerified",
-        "problem": "The date 2026-12-05 is in the future and cannot be a verification date."
+        "problem": "The date 2026-12-11 is in the future and cannot be a valid last verified date."
       }
     ],
     "fixes": {},
     "passedFields": [
+      "details",
       "cycles[0].label"
     ],
     "provider": "gemini",
@@ -33,7 +41,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6584,
-    "outputTokens": 1846
+    "inputTokens": 6441,
+    "outputTokens": 2023
   }
 }
