@@ -1,8 +1,8 @@
 {
   "programId": "ministry-for-europe-and-foreign-affairs-campus-france",
   "seedId": "france-excellence-eiffel-scholarship",
-  "researchedAt": "2026-12-09T22:17:52.893Z",
-  "notes": "The France Excellence Eiffel Scholarship Program is a prestigious initiative managed by Campus France for international students pursuing Master's or PhD degrees in France. Applications are exclusively submitted by French higher education institutions, and the program has specific age limits and a defined annual campaign timeline.",
+  "researchedAt": "2026-12-10T22:17:53.594Z",
+  "notes": "The France Excellence Eiffel Scholarship Program is a prestigious initiative managed by Campus France on behalf of the French Ministry for Europe and Foreign Affairs, targeting international students at the master's and PhD levels. The program requires applications to be submitted exclusively through French higher education institutions, with specific age limits and a structured annual campaign timeline.",
   "sources": [
     {
       "url": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
@@ -18,6 +18,12 @@
     }
   ],
   "support": [
+    {
+      "field": "eligibility.ageMax",
+      "value": 35,
+      "sourceUrl": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
+      "quote": "rages applicants from foreign countries up to 29 years old at master’s level, and applicants up to 35 years old at PhD level."
+    },
     {
       "field": "eligibility.other",
       "value": "Only applications submitted by French higher education institutions are accepted.",
@@ -48,16 +54,23 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'master' as an applicant stage for a scholarship that funds master's degrees, which contradicts the requirement that applicants must hold a lower degree (bachelor) to enroll in a master's program."
+        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the program is for students to enroll in master's and PhD programs. Applicants for master's must hold a bachelor's, and applicants for PhD must hold a master's. The draft incorrectly includes the funded levels as applicant stages."
+      },
+      {
+        "field": "eligibility.nationalities",
+        "problem": "The draft claims 'all' nationalities are eligible, but the program is specifically for 'foreign' students, and the source lists specific countries, implying it is not open to French nationals."
       }
     ],
     "fixes": {
       "applicantStages": [
-        "bachelor"
-      ]
+        "bachelor",
+        "master"
+      ],
+      "eligibility.nationalities": null
     },
     "passedFields": [
       "fundedLevels",
+      "eligibility.ageMax",
       "eligibility.other",
       "details",
       "cycles[0].dates.opens",
@@ -75,7 +88,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 8615,
-    "outputTokens": 2651
+    "inputTokens": 8851,
+    "outputTokens": 2742
   }
 }
