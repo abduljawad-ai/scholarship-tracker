@@ -129,7 +129,7 @@
         "2026-12-08": 22,
         "2026-12-09": 25,
         "2026-12-10": 38,
-        "2026-12-11": 28
+        "2026-12-11": 29
       },
       "tokensByDay": {
         "2026-12-01": 113911,
@@ -142,7 +142,7 @@
         "2026-12-08": 26891,
         "2026-12-09": 35098,
         "2026-12-10": 65360,
-        "2026-12-11": 40536
+        "2026-12-11": 43883
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -316,7 +316,7 @@
             "2026-12-08": 3,
             "2026-12-09": 3,
             "2026-12-10": 5,
-            "2026-12-11": 3
+            "2026-12-11": 4
           },
           "tokensByDay": {
             "2026-12-01": 9120,
@@ -329,7 +329,7 @@
             "2026-12-08": 3732,
             "2026-12-09": 4582,
             "2026-12-10": 9165,
-            "2026-12-11": 5477
+            "2026-12-11": 8824
           },
           "cooldownUntil": "2026-12-01T18:03:08.814Z",
           "lastError": "lease failed",
@@ -453,7 +453,7 @@
         "2026-12-08": 63,
         "2026-12-09": 68,
         "2026-12-10": 117,
-        "2026-12-11": 53
+        "2026-12-11": 57
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -466,7 +466,7 @@
         "2026-12-08": 173090,
         "2026-12-09": 203647,
         "2026-12-10": 340796,
-        "2026-12-11": 158590
+        "2026-12-11": 166564
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -524,7 +524,7 @@
             "2026-12-08": 18,
             "2026-12-09": 23,
             "2026-12-10": 37,
-            "2026-12-11": 21
+            "2026-12-11": 23
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -537,7 +537,7 @@
             "2026-12-08": 49421,
             "2026-12-09": 64723,
             "2026-12-10": 112317,
-            "2026-12-11": 59547
+            "2026-12-11": 64892
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -556,7 +556,7 @@
             "2026-12-08": 21,
             "2026-12-09": 23,
             "2026-12-10": 39,
-            "2026-12-11": 21
+            "2026-12-11": 23
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -569,13 +569,13 @@
             "2026-12-08": 57097,
             "2026-12-09": 70398,
             "2026-12-10": 110631,
-            "2026-12-11": 66448
+            "2026-12-11": 69077
           },
-          "cooldownUntil": null,
+          "cooldownUntil": "2026-12-10T22:36:41.257Z",
           "lastError": "lease failed",
           "fingerprint": "63c436fd852eb9ba",
           "disabledAt": null,
-          "lastFailureKind": "request"
+          "lastFailureKind": "quota"
         },
         "gemini:8": {
           "callsByDay": {
@@ -4367,7 +4367,7 @@
     "slovak-republic-national-scholarship": {
       "seedId": "slovak-republic-national-scholarship",
       "programId": "slovak-republic-national-scholarship",
-      "status": "researching",
+      "status": "blocked",
       "verification": null,
       "passedFields": [],
       "attempts": 22,
@@ -4382,18 +4382,18 @@
       "searches": 6,
       "inputTokens": 166857,
       "outputTokens": 30277,
-      "lastError": null,
+      "lastError": "no page read",
       "updatedAt": "2026-12-10T22:17:53.594Z"
     },
     "poland-nawa-banach-scholarship": {
       "seedId": "poland-nawa-banach-scholarship",
       "programId": "poland-nawa-banach-scholarship",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "cycles[0].label"
       ],
-      "attempts": 13,
+      "attempts": 14,
       "notes": "The official NAWA page for the Stefan Banach Scholarship Programme lists navigation items such as offers for academic years, calls for applications, FAQs, and cooperation projects, but does not provide specific details on eligibility, funding amounts, application deadlines, or procedures within the excerpt.",
       "sources": [
         "https://nawa.gov.pl/en/students/foreign-students/the-banach-scholarship-programme"
@@ -4411,7 +4411,7 @@
       "inputTokens": 75938,
       "outputTokens": 13689,
       "lastError": null,
-      "updatedAt": "2026-12-05T03:15:07.854Z"
+      "updatedAt": "2026-12-10T22:17:53.594Z"
     },
     "nus-singapore-scholarships": {
       "seedId": "nus-singapore-scholarships",
@@ -5120,29 +5120,28 @@
     "mastercard-foundation": {
       "seedId": "mastercard-foundation-scholars-program",
       "programId": "mastercard-foundation",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
-        "eligibility.other",
         "funding.type",
         "funding.otherBenefits",
-        "guide.steps",
+        "details",
         "cycles[0].label"
       ],
       "attempts": 17,
-      "notes": "The Mastercard Foundation Scholars Program is a global initiative implemented through partner universities and NGOs to provide comprehensive financial, academic, and psychosocial support to students from underrepresented backgrounds, with application processes managed individually by each partner institution.",
+      "notes": "The Mastercard Foundation Scholars Program, run by the Mastercard Foundation, offers fully‑funded scholarships that include tuition, accommodation, books, mentoring, counselling, leadership development and a return air ticket. It is delivered through partner universities and NGOs worldwide, with each partner setting its own application deadline.",
       "sources": [
         "https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/"
       ],
       "sourceHashes": {
-        "https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/": "17fe9bac7f2a841445da2a3870bde4e21bca31dbbd605ca213895bc2697ae1bc"
+        "https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/": "62615d324dd58b69f3f15990242f967cb6467fb19985d59a6fd98566d76e875b"
       },
-      "lastResearchedAt": "2026-12-09T22:17:52.893Z",
-      "turns": 39,
-      "fetches": 13,
+      "lastResearchedAt": "2026-12-10T22:17:53.594Z",
+      "turns": 42,
+      "fetches": 14,
       "searches": 7,
-      "inputTokens": 90858,
-      "outputTokens": 23498,
+      "inputTokens": 97118,
+      "outputTokens": 25930,
       "lastError": null,
       "updatedAt": "2026-12-10T22:17:53.594Z"
     },
@@ -5642,13 +5641,13 @@
     "king-abdullah-university-of-science-and-technology-kaust": {
       "seedId": "kaust-fellowship-saudi-arabia",
       "programId": "king-abdullah-university-of-science-and-technology-kaust",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fields",
         "details"
       ],
-      "attempts": 16,
+      "attempts": 17,
       "notes": "The provided page excerpt for the KAUST Fellowship is a 404 error page, which contains general information about the university's divisions and research focus but lacks specific details regarding the fellowship's eligibility, funding, application process, or deadlines.",
       "sources": [
         "https://www.kaust.edu.sa/en/study/fellowship"
@@ -5667,17 +5666,17 @@
       "inputTokens": 96887,
       "outputTokens": 21478,
       "lastError": null,
-      "updatedAt": "2026-12-09T22:17:52.893Z"
+      "updatedAt": "2026-12-10T22:17:53.594Z"
     },
     "oead-austrian-agency-for-education-and-internationalisation": {
       "seedId": "austrian-development-cooperation-scholarships",
       "programId": "oead-austrian-agency-for-education-and-internationalisation",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "cycles[0].label"
       ],
-      "attempts": 9,
+      "attempts": 10,
       "notes": "The Ernst Mach Grant is listed on the OeAD grants portal (grants.at) as a worldwide scholarship offered by the Austrian Agency for Education and Internationalisation, but the excerpt provides no specific details on eligibility, funding, deadlines, or application process.",
       "sources": [
         "https://grants.at/en"
@@ -5693,7 +5692,7 @@
       "inputTokens": 83945,
       "outputTokens": 23644,
       "lastError": null,
-      "updatedAt": "2026-12-09T22:17:52.893Z"
+      "updatedAt": "2026-12-10T22:17:53.594Z"
     },
     "university-of-melbourne": {
       "seedId": "unimelb-graduate-research-scholarships",
