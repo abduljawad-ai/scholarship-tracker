@@ -1,8 +1,8 @@
 {
   "programId": "national-university-of-computer-and-emerging-sciences-fast-n",
   "seedId": "fast-nuces-financial-aid-study-loans",
-  "researchedAt": "2026-12-09T22:17:52.893Z",
-  "notes": "The FAST-NUCES Financial Assistance and Scholarships program provides support for students at the National University of Computer and Emerging Sciences in Pakistan. The official portal lists scholarship opportunities, though specific eligibility criteria and application deadlines are not detailed in the provided excerpts.",
+  "researchedAt": "2026-12-10T22:17:53.594Z",
+  "notes": "The National University of Computer and Emerging Sciences (FAST-NUCES) provides information regarding financial assistance and scholarships on its official admissions portal, alongside specific academic requirements for its PhD programs.",
   "sources": [
     {
       "url": "https://nu.edu.pk/Admissions/Scholarship",
@@ -29,39 +29,38 @@
     "ok": false,
     "problems": [
       {
-        "field": "fundedLevels",
-        "problem": "The provided excerpts do not confirm that the university offers financial assistance for bachelor, master, and phd levels specifically."
-      },
-      {
         "field": "applicantStages",
-        "problem": "The provided excerpts do not confirm the applicant stages."
+        "problem": "The applicant stage for a PhD scholarship is typically a Master's degree holder, not a PhD student, unless the scholarship is for currently enrolled students. The draft incorrectly lists phd as the applicant stage."
       },
       {
         "field": "fields",
-        "problem": "The provided excerpts do not confirm the specific fields of study supported by the scholarship."
+        "problem": "The provided fields (Computer Science, Civil Engineering, Electrical Engineering) are not explicitly listed as the only fields covered by the scholarship in the provided excerpts."
       }
     ],
     "fixes": {
-      "fundedLevels": [],
-      "applicantStages": [],
+      "applicantStages": [
+        "master"
+      ],
       "fields": []
     },
     "passedFields": [
+      "fundedLevels",
       "eligibility.nationalities",
       "details",
       "cycles[0].apply.url",
-      "cycles[0].label"
+      "cycles[0].label",
+      "applicantStages"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key",
     "independent": false
   },
   "usage": {
-    "turns": 4,
+    "turns": 3,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 7753,
-    "outputTokens": 1662
+    "inputTokens": 5162,
+    "outputTokens": 997
   }
 }
