@@ -1,7 +1,7 @@
 {
   "programId": "commonwealth-shared-scholarships",
   "seedId": "commonwealth-shared-scholarships-uk",
-  "researchedAt": "2026-12-09T22:17:52.893Z",
+  "researchedAt": "2026-12-10T22:17:53.594Z",
   "notes": "The Commonwealth Shared Scholarship programme is a Master's level initiative offered by the Commonwealth Scholarship Commission in the UK, designed to support talented individuals from Commonwealth countries to contribute to sustainable development upon returning to their home countries.",
   "sources": [
     {
@@ -29,12 +29,6 @@
       "value": "https://cscuk.fcdo.gov.uk/",
       "sourceUrl": "https://cscuk.fcdo.gov.uk/scholarships-filter-search/",
       "quote": "Applications for Commonwealth Scholarships are only managed directly by the CSC which can be accessed via the application pages on the CSC website: https://cscuk.fcdo.gov.uk/"
-    },
-    {
-      "field": "cycles[0].dates.deadline",
-      "value": "2020-12-10",
-      "sourceUrl": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/",
-      "quote": "To ensure everyone has the opportunity to complete and submit their application, the deadline has been extended to 16:00 GMT on Thursday 10 December."
     }
   ],
   "verifier": {
@@ -42,16 +36,16 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' as the applicant stage for a Master's scholarship, but the source indicates the program is for 'postgraduate students', implying they must already hold a bachelor's degree."
+        "problem": "The draft lists 'bachelor' as the applicant stage, but the source indicates the program is for postgraduate students, implying they must already hold a bachelor's degree."
       },
       {
-        "field": "cycles[0].dates.deadline",
-        "problem": "The deadline is missing despite the source mentioning a specific date."
+        "field": "cycles[0].status",
+        "problem": "The draft lists the status as 'upcoming', but the source mentions a deadline that has passed (10 December), making the current status unclear or expired."
       }
     ],
     "fixes": {
       "applicantStages": [
-        "master"
+        "bachelor"
       ]
     },
     "passedFields": [
@@ -62,11 +56,10 @@
       "details",
       "cycles[0].apply.url",
       "cycles[0].label",
-      "applicantStages",
-      "cycles[0].dates.deadline"
+      "applicantStages"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:1",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -74,7 +67,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 8301,
-    "outputTokens": 2516
+    "inputTokens": 8310,
+    "outputTokens": 2621
   }
 }
