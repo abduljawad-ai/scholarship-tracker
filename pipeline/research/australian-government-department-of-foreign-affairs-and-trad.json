@@ -1,8 +1,8 @@
 {
   "programId": "australian-government-department-of-foreign-affairs-and-trad",
   "seedId": "australia-awards-pakistan-intake",
-  "researchedAt": "2026-12-04T02:19:05.746Z",
-  "notes": "The Australia Awards Scholarships for Pakistan are a government-funded program currently closed for applications, with the next cycle expected to reopen in early 2027.",
+  "researchedAt": "2026-12-10T22:17:53.594Z",
+  "notes": "The official website for the Australia Awards Scholarships for Pakistan is currently inaccessible due to a verification challenge, preventing the extraction of specific program details, eligibility criteria, or application timelines.",
   "sources": [
     {
       "url": "https://australiaawardspakistan.org/",
@@ -11,34 +11,21 @@
       "class": "official-provider"
     }
   ],
-  "support": [
-    {
-      "field": "cycles[0].status",
-      "value": "upcoming",
-      "sourceUrl": "https://australiaawardspakistan.org/",
-      "quote": "Applications for Australia Awards Scholarships will reopen in early 2027"
-    }
-  ],
+  "support": [],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "fundedLevels",
-        "problem": "The funded levels are missing despite the source confirming the existence of Australia Awards Scholarships."
-      },
-      {
-        "field": "funding.type",
-        "problem": "The funding type is unknown, but the source indicates these are Australia Awards Scholarships, which are fully funded."
+        "field": "sources[0].lastVerified",
+        "problem": "The date 2026-12-11 is in the future and cannot be verified."
       }
     ],
     "fixes": {},
     "passedFields": [
-      "eligibility.nationalities",
-      "details",
-      "cycles[0].label"
+      "eligibility.nationalities"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -46,7 +33,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 5998,
-    "outputTokens": 1276
+    "inputTokens": 4752,
+    "outputTokens": 948
   }
 }
