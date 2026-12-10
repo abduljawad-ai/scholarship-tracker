@@ -453,7 +453,7 @@
         "2026-12-08": 63,
         "2026-12-09": 68,
         "2026-12-10": 117,
-        "2026-12-11": 49
+        "2026-12-11": 52
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -466,7 +466,7 @@
         "2026-12-08": 173090,
         "2026-12-09": 203647,
         "2026-12-10": 340796,
-        "2026-12-11": 148615
+        "2026-12-11": 155589
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -524,7 +524,7 @@
             "2026-12-08": 18,
             "2026-12-09": 23,
             "2026-12-10": 37,
-            "2026-12-11": 19
+            "2026-12-11": 20
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -537,7 +537,7 @@
             "2026-12-08": 49421,
             "2026-12-09": 64723,
             "2026-12-10": 112317,
-            "2026-12-11": 54836
+            "2026-12-11": 56546
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -556,7 +556,7 @@
             "2026-12-08": 21,
             "2026-12-09": 23,
             "2026-12-10": 39,
-            "2026-12-11": 19
+            "2026-12-11": 21
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -569,7 +569,7 @@
             "2026-12-08": 57097,
             "2026-12-09": 70398,
             "2026-12-10": 110631,
-            "2026-12-11": 61184
+            "2026-12-11": 66448
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -5120,7 +5120,7 @@
     "mastercard-foundation": {
       "seedId": "mastercard-foundation-scholars-program",
       "programId": "mastercard-foundation",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "eligibility.other",
@@ -5129,7 +5129,7 @@
         "guide.steps",
         "cycles[0].label"
       ],
-      "attempts": 16,
+      "attempts": 17,
       "notes": "The Mastercard Foundation Scholars Program is a global initiative implemented through partner universities and NGOs to provide comprehensive financial, academic, and psychosocial support to students from underrepresented backgrounds, with application processes managed individually by each partner institution.",
       "sources": [
         "https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/"
@@ -5144,7 +5144,7 @@
       "inputTokens": 90858,
       "outputTokens": 23498,
       "lastError": null,
-      "updatedAt": "2026-12-09T22:17:52.893Z"
+      "updatedAt": "2026-12-10T22:17:53.594Z"
     },
     "university-of-sydney": {
       "seedId": "usyd-international-scholarships",
@@ -5301,16 +5301,18 @@
     "international-cooperation-and-development-fund-taiwanicdf": {
       "seedId": "taiwan-icdf-higher-education-scholarship",
       "programId": "international-cooperation-and-development-fund-taiwanicdf",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
-      "passedFields": [],
+      "passedFields": [
+        "cycles[0].label"
+      ],
       "attempts": 22,
-      "notes": "The provided page excerpt lists navigation elements for the TaiwanICDF Scholarship Program, including sections like Eligibility, Application Procedure, and Themes, but does not contain specific details about eligibility criteria, funding amounts, application dates, or other program specifics.",
+      "notes": "The TaiwanICDF International Higher Education Scholarship Program page provides navigation headings such as Eligibility, Application Procedure, and Regulations but does not include specific details on eligibility criteria, funding amounts, application dates, or required documents.",
       "sources": [
         "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2"
       ],
       "sourceHashes": {
-        "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2": "86e60e530c2bf558f82c02a478db5e14c481bb2f0d422a6499dbf0b498c44acd",
+        "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2": "91949504ae017f96730a8bed6677fd889358cc2bc7ddbd241aa7bef7a9571cb6",
         "https://www.icdf.org.tw/wSite/ct?xItem=12505&ctNode=31561&mp=2": "7cdcc7924a2b28239f21e2f80d691f06be9988cf41c567e0f41dd892f11a96c7",
         "https://www.icdf.org.tw/wSite/np?ctNode=31562&mp=2": "62166f68e8d209ea5b61bbfa0402841bca93ff8c5057ad8623b6df8996d133c8",
         "https://www.icdf.org.tw/wSite/DownloadFile?file=f1796030405941.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v1.pdf&type=attach": "907553a864151b55c01dddaa5317ef00a5f043fe87097ad3f427fc07f727ff84",
@@ -5321,12 +5323,12 @@
         "https://www.icdf.org.tw/wSite/np?ctNode=31566&mp=2": "ed24fbd6e5e8ff897495c5c48b5265d02d79c64daa9c0e81c39df7e9cd2dd534",
         "https://web.icdf.org.tw/ICDF%5FTSP/WelcomeStart.aspx": "5db1dbf7a458ef1cee35a56bb0ca70ec2ba3e9761d6d11d3cd34088bf3a63416"
       },
-      "lastResearchedAt": "2026-12-09T22:17:52.893Z",
-      "turns": 78,
-      "fetches": 34,
+      "lastResearchedAt": "2026-12-10T22:17:53.594Z",
+      "turns": 81,
+      "fetches": 35,
       "searches": 13,
-      "inputTokens": 173186,
-      "outputTokens": 39037,
+      "inputTokens": 179598,
+      "outputTokens": 41049,
       "lastError": null,
       "updatedAt": "2026-12-10T22:17:53.594Z"
     },
