@@ -453,7 +453,7 @@
         "2026-12-08": 63,
         "2026-12-09": 68,
         "2026-12-10": 117,
-        "2026-12-11": 65
+        "2026-12-11": 67
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -466,7 +466,7 @@
         "2026-12-08": 173090,
         "2026-12-09": 203647,
         "2026-12-10": 340796,
-        "2026-12-11": 185769
+        "2026-12-11": 190643
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -524,7 +524,7 @@
             "2026-12-08": 18,
             "2026-12-09": 23,
             "2026-12-10": 37,
-            "2026-12-11": 31
+            "2026-12-11": 33
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -537,7 +537,7 @@
             "2026-12-08": 49421,
             "2026-12-09": 64723,
             "2026-12-10": 112317,
-            "2026-12-11": 84097
+            "2026-12-11": 88971
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -6415,19 +6415,29 @@
     "gates-cambridge-scholarship": {
       "seedId": "program:gates-cambridge-scholarship",
       "programId": "gates-cambridge-scholarship",
-      "status": "researching",
-      "verification": null,
-      "passedFields": [],
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fundedLevels",
+        "eligibility.nationalities",
+        "funding.type",
+        "details",
+        "cycles[0].label"
+      ],
       "attempts": 1,
-      "notes": null,
-      "sources": [],
-      "sourceHashes": {},
-      "lastResearchedAt": null,
-      "turns": 0,
-      "fetches": 0,
+      "notes": "The Gates Cambridge Scholarship, offered by the Gates Cambridge Trust in the United Kingdom, provides around 70 fully funded postgraduate scholarships each year to international applicants for any subject at Cambridge. Approximately two‑thirds are for PhD study and the selection is based on intellectual ability, course choice, commitment to improving lives and leadership potential.",
+      "sources": [
+        "https://www.gatescambridge.org/programme/the-scholarship/"
+      ],
+      "sourceHashes": {
+        "https://www.gatescambridge.org/programme/the-scholarship/": "17743eb57c2db4f27d7d59f633aec92986ea30b217fc7a9b5b9d4073878357f8"
+      },
+      "lastResearchedAt": "2026-12-10T22:17:53.594Z",
+      "turns": 3,
+      "fetches": 1,
       "searches": 0,
-      "inputTokens": 0,
-      "outputTokens": 0,
+      "inputTokens": 5830,
+      "outputTokens": 2762,
       "lastError": null,
       "updatedAt": "2026-12-10T22:17:53.594Z"
     }
