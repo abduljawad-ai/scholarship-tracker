@@ -1,7 +1,7 @@
 {
   "programId": "hec-post-doctoral-fellowship-programme",
   "seedId": "hec-post-doctoral-fellowship-programme",
-  "researchedAt": "2026-12-09T22:17:52.893Z",
+  "researchedAt": "2026-12-10T22:17:53.594Z",
   "notes": "The Post Doctoral Fellowship Program Phase-III is a national-level initiative by the Higher Education Commission (HEC) of Pakistan, offering 1000 fellowships over five years to faculty members and researchers in public and private sectors to conduct post-doctoral research at top 200 QS world-ranked universities.",
   "sources": [
     {
@@ -29,6 +29,12 @@
       "value": "Valid Invitation/acceptance letter in the relevant field from top 200 QS world-ranked universities",
       "sourceUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/postdoc/Pages/default.aspx",
       "quote": "Valid Invitation/acceptance letter in the relevant field from top 200 QS world-ranked universities."
+    },
+    {
+      "field": "cycles[0].apply.url",
+      "value": "https://pdfp.hec.gov.pk",
+      "sourceUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/postdoc/Pages/default.aspx",
+      "quote": "pdfp.hec.gov.pk"
     }
   ],
   "verifier": {
@@ -36,28 +42,28 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicant must already hold a PhD to apply for a Post Doctoral Fellowship, therefore the applicant stage should be 'phd' (as they are already PhD holders), but the current draft implies they are students. However, the field 'applicantStages' is for the current level, and since they are faculty/researchers, 'phd' is correct, but the draft lists 'phd' as the funded level which is incorrect as it is a Post-Doc."
+        "problem": "The applicant must hold a PhD degree to apply for a Post Doctoral Fellowship, therefore the applicant stage should be 'phd' (as they are already PhD holders), but the draft implies they are currently pursuing a PhD."
       },
       {
-        "field": "fundedLevels",
-        "problem": "The program is for Post-Doctoral fellowships, not PhD studies. 'phd' is an incorrect level."
+        "field": "cycles[0].apply.url",
+        "problem": "The URL for the application portal is mentioned in the text as 'pdfp.hec.gov.pk' but is missing from the structured data."
       }
     ],
     "fixes": {
-      "fundedLevels": [
-        "post-doc"
-      ]
+      "cycles[0].apply.url": "https://pdfp.hec.gov.pk"
     },
     "passedFields": [
+      "fundedLevels",
       "fields",
       "eligibility.nationalities",
       "eligibility.other",
       "guide.documents",
       "details",
-      "cycles[0].label"
+      "cycles[0].label",
+      "cycles[0].apply.url"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:1",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -65,7 +71,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 8076,
-    "outputTokens": 2505
+    "inputTokens": 8038,
+    "outputTokens": 2388
   }
 }
