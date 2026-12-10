@@ -1,8 +1,8 @@
 {
   "programId": "ghulam-ishaq-khan-institute-of-engineering-sciences-and-tech",
   "seedId": "giki-undergraduate-scholarships",
-  "researchedAt": "2026-12-09T22:17:52.893Z",
-  "notes": "The GIKI Undergraduate Scholarships and Financial Assistance page lists eleven scholarship options for the 2025-26 academic year, covering fully or partially funded tuition for eligible Pakistani students based on domicile, income, merit, gender, or need. Scholarships are available for engineering and management sciences programs and are awarded after admission or based on test rankings.",
+  "researchedAt": "2026-12-10T22:17:53.594Z",
+  "notes": "The GIKI Undergraduate Scholarships and Financial Assistance page lists a variety of fully or partially funded scholarships for the 2025-26 academic year, targeting students domiciled in KP, Punjab, or rural areas, as well as merit‑based and need‑based awards for engineering and management programs.",
   "sources": [
     {
       "url": "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/",
@@ -17,30 +17,17 @@
       "class": "edu"
     }
   ],
-  "support": [
-    {
-      "field": "details",
-      "value": "At the time of admission",
-      "sourceUrl": "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/",
-      "quote": "At the time of admission"
-    },
-    {
-      "field": "applicantStages",
-      "value": "bachelor",
-      "sourceUrl": "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/",
-      "quote": "A summary of scholarship opportunities available to GIK Institute undergraduate students."
-    }
-  ],
+  "support": [],
   "verifier": {
     "ok": false,
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'intermediate' as the applicant stage, but the scholarship is for students already admitted to the university (undergraduate level)."
+        "problem": "The draft lists 'intermediate' as the applicant stage, but the scholarship is for students already admitted to or studying at the university level."
       },
       {
         "field": "details",
-        "problem": "The table row for 'Ihsan Trust Scholarship' has an incomplete 'How to Apply' field ('At') compared to the source text."
+        "problem": "The details table includes a column 'How to Apply' which was omitted from the draft's table structure, and the draft includes rows that are not fully supported by the provided text (e.g., the specific number of seats for some items)."
       }
     ],
     "fixes": {
@@ -53,12 +40,12 @@
       "fields",
       "eligibility.nationalities",
       "eligibility.other",
+      "funding.type",
       "cycles[0].label",
-      "applicantStages",
-      "details"
+      "applicantStages"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:1",
     "warning": null,
     "independent": true
   },
@@ -66,7 +53,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 9538,
-    "outputTokens": 3672
+    "inputTokens": 9436,
+    "outputTokens": 3389
   }
 }
