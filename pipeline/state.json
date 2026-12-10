@@ -129,7 +129,7 @@
         "2026-12-08": 22,
         "2026-12-09": 25,
         "2026-12-10": 38,
-        "2026-12-11": 31
+        "2026-12-11": 34
       },
       "tokensByDay": {
         "2026-12-01": 113911,
@@ -142,7 +142,7 @@
         "2026-12-08": 26891,
         "2026-12-09": 35098,
         "2026-12-10": 65360,
-        "2026-12-11": 50750
+        "2026-12-11": 61086
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -161,7 +161,7 @@
             "2026-12-08": 3,
             "2026-12-09": 4,
             "2026-12-10": 5,
-            "2026-12-11": 4
+            "2026-12-11": 5
           },
           "tokensByDay": {
             "2026-12-01": 8376,
@@ -174,7 +174,7 @@
             "2026-12-08": 1579,
             "2026-12-09": 4647,
             "2026-12-10": 5448,
-            "2026-12-11": 5264
+            "2026-12-11": 8408
           },
           "cooldownUntil": null,
           "lastError": null,
@@ -197,7 +197,7 @@
             "2026-12-08": 3,
             "2026-12-09": 3,
             "2026-12-10": 5,
-            "2026-12-11": 4
+            "2026-12-11": 5
           },
           "tokensByDay": {
             "2026-12-01": 10260,
@@ -210,7 +210,7 @@
             "2026-12-08": 5426,
             "2026-12-09": 1556,
             "2026-12-10": 5481,
-            "2026-12-11": 4921
+            "2026-12-11": 8639
           },
           "cooldownUntil": "2026-12-01T18:01:04.926Z",
           "lastError": "lease failed",
@@ -417,7 +417,7 @@
             "2026-12-08": 2,
             "2026-12-09": 3,
             "2026-12-10": 4,
-            "2026-12-11": 3
+            "2026-12-11": 4
           },
           "tokensByDay": {
             "2026-12-01": 52119,
@@ -430,7 +430,7 @@
             "2026-12-08": 528,
             "2026-12-09": 4626,
             "2026-12-10": 9489,
-            "2026-12-11": 4060
+            "2026-12-11": 7534
           },
           "cooldownUntil": "2026-12-01T18:02:37.848Z",
           "lastError": "lease failed",
@@ -453,7 +453,7 @@
         "2026-12-08": 63,
         "2026-12-09": 68,
         "2026-12-10": 117,
-        "2026-12-11": 61
+        "2026-12-11": 63
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -466,7 +466,7 @@
         "2026-12-08": 173090,
         "2026-12-09": 203647,
         "2026-12-10": 340796,
-        "2026-12-11": 176404
+        "2026-12-11": 181311
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -524,7 +524,7 @@
             "2026-12-08": 18,
             "2026-12-09": 23,
             "2026-12-10": 37,
-            "2026-12-11": 27
+            "2026-12-11": 29
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -537,7 +537,7 @@
             "2026-12-08": 49421,
             "2026-12-09": 64723,
             "2026-12-10": 112317,
-            "2026-12-11": 74732
+            "2026-12-11": 79639
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -4417,12 +4417,12 @@
     "nus-singapore-scholarships": {
       "seedId": "nus-singapore-scholarships",
       "programId": "nus-singapore-scholarships",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels"
       ],
-      "attempts": 21,
+      "attempts": 22,
       "notes": "The Science & Technology Undergraduate Scholarship is listed on the NUS scholarships page under both Singapore citizen and international student sections, but the excerpt provides no specific details on eligibility, funding amount, application dates, or required documents.",
       "sources": [
         "https://nus.edu.sg/oam/scholarships"
@@ -4442,7 +4442,7 @@
       "inputTokens": 104564,
       "outputTokens": 27764,
       "lastError": null,
-      "updatedAt": "2026-12-09T22:17:52.893Z"
+      "updatedAt": "2026-12-10T22:17:53.594Z"
     },
     "unsw-international-scholarships": {
       "seedId": "unsw-international-scholarships",
@@ -5179,11 +5179,12 @@
       "status": "published",
       "verification": "partial",
       "passedFields": [
+        "details",
         "cycles[0].label",
         "eligibility.nationalities"
       ],
-      "attempts": 21,
-      "notes": "The International Scholars Program at UBC is listed under scholarships for international students, but the provided excerpt contains only navigation links and no specific details about eligibility, funding, application dates, or requirements.",
+      "attempts": 22,
+      "notes": "The International Scholars Program is listed on UBC's website under the scholarships for international students. The page excerpt only provides navigation items, showing the program name but no specific details about eligibility, funding, dates, or application process.",
       "sources": [
         "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/"
       ],
@@ -5191,14 +5192,14 @@
         "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/": "b9d58dd7f0135807090d30725b793491a8b23595d6a0a73a00cf88e0f0a42b24",
         "https://undergraduatescholarships.ubc.ca/prog/2027_international_scholars_program_application/": "968f410b3e708c634d5dfdd18bd5ee2f52899abcee4a9b6aeabd3252f6a17b44"
       },
-      "lastResearchedAt": "2026-12-09T22:17:52.893Z",
-      "turns": 52,
-      "fetches": 22,
+      "lastResearchedAt": "2026-12-10T22:17:53.594Z",
+      "turns": 55,
+      "fetches": 23,
       "searches": 3,
-      "inputTokens": 117723,
-      "outputTokens": 27575,
+      "inputTokens": 124094,
+      "outputTokens": 29585,
       "lastError": null,
-      "updatedAt": "2026-12-09T22:17:52.893Z"
+      "updatedAt": "2026-12-10T22:17:53.594Z"
     },
     "hec-law-graduates-scholarship-program": {
       "seedId": "hec-law-graduates-scholarship-program",
@@ -5714,7 +5715,7 @@
         "funding.monthlyStipend",
         "applicantStages"
       ],
-      "attempts": 21,
+      "attempts": 22,
       "notes": "Confirmed University of Melbourne Graduate Research Scholarships for international and domestic students. Provides full fee offset and living allowance. Application is integrated with the course application; no separate application required. No specific deadline found as it is a rolling/integrated process.",
       "sources": [
         "https://scholarships.unimelb.edu.au/awards/graduate-research-scholarships"
@@ -5729,7 +5730,7 @@
       "inputTokens": 23421,
       "outputTokens": 10885,
       "lastError": "no page read",
-      "updatedAt": "2026-12-09T22:17:52.893Z"
+      "updatedAt": "2026-12-10T22:17:53.594Z"
     },
     "university-of-toronto": {
       "seedId": "utoronto-lester-b-pearson-scholarship",
@@ -6409,6 +6410,25 @@
       "outputTokens": 2418,
       "lastError": null,
       "updatedAt": "2026-12-09T22:17:52.893Z"
+    },
+    "gates-cambridge-scholarship": {
+      "seedId": "program:gates-cambridge-scholarship",
+      "programId": "gates-cambridge-scholarship",
+      "status": "researching",
+      "verification": null,
+      "passedFields": [],
+      "attempts": 1,
+      "notes": null,
+      "sources": [],
+      "sourceHashes": {},
+      "lastResearchedAt": null,
+      "turns": 0,
+      "fetches": 0,
+      "searches": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "lastError": null,
+      "updatedAt": "2026-12-10T22:17:53.594Z"
     }
   },
   "lastSuccessfulRun": "2026-11-29T15:19:40.113Z"
