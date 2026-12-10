@@ -1,7 +1,7 @@
 {
   "programId": "hec-chinese-government-scholarship-bilateral",
   "seedId": "hec-chinese-government-scholarship-bilateral",
-  "researchedAt": "2026-12-09T22:17:52.893Z",
+  "researchedAt": "2026-12-10T22:17:53.594Z",
   "notes": "The Chinese Government Scholarship Program 2027-28, facilitated by the Higher Education Commission (HEC) of Pakistan and the China Scholarship Council, offers 61 total seats for Pakistani students to pursue Bachelor's, Master's, and PhD degrees in China. Applicants must submit their applications through the HEC scholarship portal by January 5, 2027, and are responsible for following the specific requirements for Type-A nominations.",
   "sources": [
     {
@@ -42,7 +42,7 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicantStages field incorrectly lists 'bachelor' and 'master' as current stages for applicants seeking those same levels, which contradicts the requirement that applicants must hold the degree below the one they are applying for."
+        "problem": "The applicantStages field incorrectly lists the funded levels (bachelor, master) instead of the required prior academic stages (intermediate, bachelor)."
       }
     ],
     "fixes": {},
@@ -63,10 +63,10 @@
     "independent": false
   },
   "usage": {
-    "turns": 4,
+    "turns": 3,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 8538,
-    "outputTokens": 3090
+    "inputTokens": 8181,
+    "outputTokens": 2748
   }
 }
