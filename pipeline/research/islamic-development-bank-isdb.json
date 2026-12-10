@@ -1,8 +1,8 @@
 {
   "programId": "islamic-development-bank-isdb",
   "seedId": "isdb-scholarship-programmes",
-  "researchedAt": "2026-12-09T22:17:52.893Z",
-  "notes": "The Islamic Development Bank (IsDB) has announced the opening of applications for its 2027-2028 scholarship programs, which include undergraduate, master's, and PhD/post-doctoral research opportunities for students from Member Countries and Muslim communities in non-Member Countries.",
+  "researchedAt": "2026-12-10T22:17:53.594Z",
+  "notes": "The Islamic Development Bank (IsDB) announced the opening of applications for its Scholarship Programs for the Academic Year 2027-2028, encouraging all eligible candidates to apply.",
   "sources": [
     {
       "url": "https://www.isdb.org/scholarships",
@@ -13,58 +13,38 @@
   ],
   "support": [
     {
-      "field": "guide.steps",
-      "value": "To apply please click here",
-      "sourceUrl": "https://www.isdb.org/scholarships",
-      "quote": "To apply please click here"
-    },
-    {
       "field": "cycles[0].apply.url",
       "value": "https://www.isdb.org/scholarships",
       "sourceUrl": "https://www.isdb.org/scholarships",
       "quote": "To apply please click here"
-    },
-    {
-      "field": "cycles[0].status",
-      "value": "open",
-      "sourceUrl": "https://www.isdb.org/scholarships",
-      "quote": "The Islamic Development Bank (IsDB) is pleased to announce the opening of applications for its Scholarship Programs for the Academic Year 2027-2028."
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "applicantStages",
-        "problem": "The applicantStages field incorrectly lists bachelor and master as current stages for programs that fund those same levels, contradicting the requirement to be one stage below the funded level."
-      },
-      {
-        "field": "cycles[0].status",
-        "problem": "The status is set to open, but the provided text does not confirm that the application portal is currently accepting submissions."
+        "field": "cycles[0].apply.url",
+        "problem": "The draft leaves the apply URL as null, but the page provides a link to apply."
       }
     ],
-    "fixes": {},
+    "fixes": {
+      "cycles[0].apply.url": "https://www.isdb.org/scholarships"
+    },
     "passedFields": [
-      "fundedLevels",
-      "fields",
-      "eligibility.nationalities",
-      "eligibility.other",
-      "guide.steps",
       "details",
-      "cycles[0].apply.url",
       "cycles[0].label",
-      "cycles[0].status"
+      "cycles[0].apply.url"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
-    "warning": "same-provider-key",
-    "independent": false
+    "keyLabel": "gemini:2",
+    "warning": null,
+    "independent": true
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6496,
-    "outputTokens": 1834
+    "inputTokens": 6062,
+    "outputTokens": 2132
   }
 }
