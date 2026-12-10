@@ -1,8 +1,8 @@
 {
   "programId": "oead-austrian-agency-for-education-and-internationalisation",
   "seedId": "austrian-development-cooperation-scholarships",
-  "researchedAt": "2026-12-09T22:17:52.893Z",
-  "notes": "The Ernst Mach Grant is listed on the OeAD grants portal (grants.at) as a worldwide scholarship offered by the Austrian Agency for Education and Internationalisation, but the excerpt provides no specific details on eligibility, funding, deadlines, or application process.",
+  "researchedAt": "2026-12-10T22:17:53.594Z",
+  "notes": "The Ernst Mach Grant is listed on the OeAD grants portal, but the provided excerpt contains only navigation items and no specific details about eligibility, funding, deadlines, or application procedures.",
   "sources": [
     {
       "url": "https://grants.at/en",
@@ -16,18 +16,22 @@
     "ok": false,
     "problems": [
       {
-        "field": "eligibility.nationalities",
-        "problem": "The provided source does not confirm that Pakistani students are eligible for the Ernst Mach Grant."
+        "field": "title",
+        "problem": "The provided source does not contain information about an 'Ernst Mach Grant'."
+      },
+      {
+        "field": "sources[0].lastVerified",
+        "problem": "The date 2026-12-11 is in the future."
       }
     ],
     "fixes": {
-      "eligibility.nationalities": []
+      "title": null
     },
     "passedFields": [
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:2",
     "warning": null,
     "independent": true
   },
@@ -35,7 +39,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6417,
-    "outputTokens": 1711
+    "inputTokens": 6399,
+    "outputTokens": 1698
   }
 }
