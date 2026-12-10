@@ -1,8 +1,8 @@
 {
   "programId": "schwarzman-college-tsinghua-university",
   "seedId": "schwarzman-scholars-program",
-  "researchedAt": "2026-12-09T22:17:52.893Z",
-  "notes": "Schwarzman Scholars is a one‑year, fully funded master’s program in global affairs at Tsinghua University in China, aimed at building a global community of future leaders.",
+  "researchedAt": "2026-12-10T22:17:53.594Z",
+  "notes": "The Schwarzman Scholars Program is a prestigious, fully funded one-year master's degree in global affairs at Tsinghua University in Beijing, China, designed to cultivate future global leaders through an immersive curriculum and leadership development.",
   "sources": [
     {
       "url": "https://www.schwarzmanscholars.org/",
@@ -14,65 +14,46 @@
   "support": [
     {
       "field": "fundedLevels",
-      "value": [
-        "master"
-      ],
+      "value": "master",
       "sourceUrl": "https://www.schwarzmanscholars.org/",
-      "quote": "fully funded master’s program"
-    },
-    {
-      "field": "fields",
-      "value": [
-        "global affairs"
-      ],
-      "sourceUrl": "https://www.schwarzmanscholars.org/",
-      "quote": "global affairs"
+      "quote": "Schwarzman Scholars is a prestigious one-year, fully funded master’s program in global affairs at Tsinghua University"
     },
     {
       "field": "funding.type",
       "value": "fully-funded",
       "sourceUrl": "https://www.schwarzmanscholars.org/",
-      "quote": "fully funded master’s program"
-    },
-    {
-      "field": "funding.tuitionCovered",
-      "value": true,
-      "sourceUrl": "https://www.schwarzmanscholars.org/",
-      "quote": "fully funded master’s program"
-    },
-    {
-      "field": "details[0].text",
-      "value": "Schwarzman Scholars is a prestigious one-year, fully funded master’s program in global affairs at Tsinghua University, one of the world's top universities.",
-      "sourceUrl": "https://www.schwarzmanscholars.org/",
-      "quote": "Schwarzman Scholars is a prestigious one-year, fully funded master’s program in global affairs at Tsinghua University, one of the world's top universities."
+      "quote": "Schwarzman Scholars is a prestigious one-year, fully funded master’s program in global affairs at Tsinghua University"
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "sources[0].lastVerified",
-        "problem": "The date 2026-12-10 is in the future and cannot be a valid verification date."
+        "field": "eligibility.nationalities",
+        "problem": "The provided page excerpt does not confirm that Pakistani students are eligible."
       }
     ],
-    "fixes": {},
+    "fixes": {
+      "eligibility.nationalities": []
+    },
     "passedFields": [
       "fundedLevels",
+      "applicantStages",
       "fields",
       "funding.type",
       "details",
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
-    "warning": null,
-    "independent": true
+    "keyLabel": "gemini:2",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6034,
-    "outputTokens": 2981
+    "inputTokens": 5986,
+    "outputTokens": 1384
   }
 }
