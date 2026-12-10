@@ -453,7 +453,7 @@
         "2026-12-08": 63,
         "2026-12-09": 68,
         "2026-12-10": 117,
-        "2026-12-11": 48
+        "2026-12-11": 49
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -466,7 +466,7 @@
         "2026-12-08": 173090,
         "2026-12-09": 203647,
         "2026-12-10": 340796,
-        "2026-12-11": 145688
+        "2026-12-11": 148615
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -556,7 +556,7 @@
             "2026-12-08": 21,
             "2026-12-09": 23,
             "2026-12-10": 39,
-            "2026-12-11": 18
+            "2026-12-11": 19
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -569,7 +569,7 @@
             "2026-12-08": 57097,
             "2026-12-09": 70398,
             "2026-12-10": 110631,
-            "2026-12-11": 58257
+            "2026-12-11": 61184
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -5541,38 +5541,34 @@
     "gates-cambridge-trust-bill-melinda-gates-foundation": {
       "seedId": "gates-cambridge-scholarship",
       "programId": "gates-cambridge-trust-bill-melinda-gates-foundation",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
-        "fields",
-        "eligibility.nationalities",
-        "eligibility.other",
-        "funding.type",
-        "guide.steps",
-        "guide.timeline",
         "details",
-        "cycles[0].label"
+        "cycles[0].label",
+        "funding.tuitionCovered",
+        "eligibility.nationalities"
       ],
       "attempts": 22,
-      "notes": "The Gates Cambridge Scholarship is an international program at the University of Cambridge for outstanding postgraduate students who demonstrate social leadership and a commitment to improving the lives of others. Established in 2000 with a gift from the Gates Foundation, the program supports students across various postgraduate levels.",
+      "notes": "The Gates Cambridge Scholarship is an international programme at the University of Cambridge supporting outstanding postgraduate students with a focus on social leadership and improving lives, founded in 2000 with a Gates Foundation gift and guided by values of Community, Learning, Internationality, Compassion and Change.",
       "sources": [
         "https://www.gatescambridge.org/"
       ],
       "sourceHashes": {
         "https://www.gatescambridge.org/apply/timeline/": "1c3c27db28054783ef3ac64cbe5d80444546ef5a0278387608e50d0173e257ef",
         "https://www.gatescambridge.org/apply/": "2e577ef3f233892fd6a18bbfad3adfc1d4256e48b852e90074d8657fb579746b",
-        "https://www.gatescambridge.org/": "d5b5a4eb5cc44edd00b0a49affefeb1fda3365c1ab2e336c7fccd7d8f1e2e251",
+        "https://www.gatescambridge.org/": "b56164bbd62925a92d882a98c6b69ebfdf2170a425e5287b850f106723b6b435",
         "https://www.gatescambridge.org/apply/how-to-apply/": "2d3901c97b1c0b4315b7e2037abaec28d95e02f1ff6de51107e27853247e2128",
         "https://www.gatescambridge.org/apply/eligibility/": "8386ceb0c064e9a03c0bc3009c7bea0197965736e4defd5946db04e173122396",
         "https://www.gatescambridge.org/apply/eligibility": "8386ceb0c064e9a03c0bc3009c7bea0197965736e4defd5946db04e173122396"
       },
-      "lastResearchedAt": "2026-12-09T22:17:52.893Z",
-      "turns": 91,
-      "fetches": 48,
+      "lastResearchedAt": "2026-12-10T22:17:53.594Z",
+      "turns": 94,
+      "fetches": 49,
       "searches": 4,
-      "inputTokens": 189780,
-      "outputTokens": 44518,
+      "inputTokens": 196002,
+      "outputTokens": 47036,
       "lastError": null,
       "updatedAt": "2026-12-10T22:17:53.594Z"
     },
