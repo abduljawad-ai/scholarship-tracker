@@ -453,7 +453,7 @@
         "2026-12-08": 63,
         "2026-12-09": 68,
         "2026-12-10": 117,
-        "2026-12-11": 63
+        "2026-12-11": 65
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -466,7 +466,7 @@
         "2026-12-08": 173090,
         "2026-12-09": 203647,
         "2026-12-10": 340796,
-        "2026-12-11": 181311
+        "2026-12-11": 185769
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -524,7 +524,7 @@
             "2026-12-08": 18,
             "2026-12-09": 23,
             "2026-12-10": 37,
-            "2026-12-11": 29
+            "2026-12-11": 31
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -537,7 +537,7 @@
             "2026-12-08": 49421,
             "2026-12-09": 64723,
             "2026-12-10": 112317,
-            "2026-12-11": 79639
+            "2026-12-11": 84097
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -4417,13 +4417,14 @@
     "nus-singapore-scholarships": {
       "seedId": "nus-singapore-scholarships",
       "programId": "nus-singapore-scholarships",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
-        "fundedLevels"
+        "fundedLevels",
+        "cycles[0].label"
       ],
       "attempts": 22,
-      "notes": "The Science & Technology Undergraduate Scholarship is listed on the NUS scholarships page under both Singapore citizen and international student sections, but the excerpt provides no specific details on eligibility, funding amount, application dates, or required documents.",
+      "notes": "The Science & Technology Undergraduate Scholarship is listed on NUS's scholarships page but no specific details about eligibility, funding, application dates, or process are provided in the excerpt.",
       "sources": [
         "https://nus.edu.sg/oam/scholarships"
       ],
@@ -4435,12 +4436,12 @@
         "https://nus.edu.sg/oam/scholarships/scholarships-for-freshmen-international-students": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "https://nus.edu.sg/oam/scholarships/scholarships-for-freshmen-singapore-permanent-residents/science-technology-undergraduate-scholarship": "1636db5575b3c7cf4ebb4509bba169dc78e120c5ff2c084a2cc68b6f592f9f71"
       },
-      "lastResearchedAt": "2026-12-09T22:17:52.893Z",
-      "turns": 55,
-      "fetches": 26,
+      "lastResearchedAt": "2026-12-10T22:17:53.594Z",
+      "turns": 58,
+      "fetches": 27,
       "searches": 4,
-      "inputTokens": 104564,
-      "outputTokens": 27764,
+      "inputTokens": 110427,
+      "outputTokens": 29503,
       "lastError": null,
       "updatedAt": "2026-12-10T22:17:53.594Z"
     },
