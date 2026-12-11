@@ -1,8 +1,8 @@
 {
   "programId": "mastercard-foundation",
   "seedId": "mastercard-foundation-scholars-program",
-  "researchedAt": "2026-12-10T22:17:53.594Z",
-  "notes": "The Mastercard Foundation Scholars Program, run by the Mastercard Foundation, offers fully‑funded scholarships that include tuition, accommodation, books, mentoring, counselling, leadership development and a return air ticket. It is delivered through partner universities and NGOs worldwide, with each partner setting its own application deadline.",
+  "researchedAt": "2026-12-11T22:18:07.551Z",
+  "notes": "The Mastercard Foundation Scholars Program is a global initiative implemented through partner universities and NGOs to support students from underrepresented backgrounds. It provides comprehensive financial, academic, and psychosocial support, with application processes managed individually by each partner institution.",
   "sources": [
     {
       "url": "https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/",
@@ -11,32 +11,71 @@
       "class": "official-provider"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "eligibility.other",
+      "value": "Students from underrepresented backgrounds",
+      "sourceUrl": "https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/",
+      "quote": "The Mastercard Foundation Scholars Program is implemented through our partner universities and NGOs that serve young people from underrepresented backgrounds."
+    },
+    {
+      "field": "funding.otherBenefits",
+      "value": "tuition fees",
+      "sourceUrl": "https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/",
+      "quote": "Financial support includes, but is not limited to, tuition fees, accommodation, books and other academic materials, mentoring, counselling, leadership development, and a return air ticket to a Mastercard Foundation Scholar’s country of origin, if necessary."
+    },
+    {
+      "field": "guide.steps",
+      "value": "Research the application guidelines or contact the institution of their choice directly for more information.",
+      "sourceUrl": "https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/",
+      "quote": "We recommend that applicants research the application guidelines or contact the institution of their choice directly for more information."
+    },
+    {
+      "field": "guide.tips",
+      "value": "Check the Program website of the partner institution(s) of your choice for the specific deadline.",
+      "sourceUrl": "https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/",
+      "quote": "Please check the Program website of the partner institution(s) of your choice for the specific deadline."
+    },
+    {
+      "field": "fundedLevels",
+      "value": "intermediate, bachelor, master",
+      "sourceUrl": "https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/",
+      "quote": "The Mastercard Foundation Scholars Program provides scholarships at the secondary, undergraduate, and master’s levels."
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].status",
-        "problem": "The status 'upcoming' is an assumption; the page indicates the program is ongoing through various partners with no single global cycle status."
+        "field": "fundedLevels",
+        "problem": "The page states the program provides scholarships at the secondary, undergraduate, and master’s levels. These must be mapped to the required format: matric, intermediate, bachelor, master."
+      },
+      {
+        "field": "sources[0].lastVerified",
+        "problem": "The date 2026-12-12 is in the future and invalid for a verification date."
       }
     ],
     "fixes": {},
     "passedFields": [
+      "eligibility.other",
       "funding.type",
       "funding.otherBenefits",
+      "guide.steps",
+      "guide.tips",
       "details",
-      "cycles[0].label"
+      "cycles[0].label",
+      "fundedLevels"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
-    "warning": null,
-    "independent": true
+    "keyLabel": "gemini:8",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6260,
-    "outputTokens": 2432
+    "inputTokens": 6762,
+    "outputTokens": 2372
   }
 }
