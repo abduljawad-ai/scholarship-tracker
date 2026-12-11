@@ -1,8 +1,8 @@
 {
   "programId": "nus-singapore-scholarships",
   "seedId": "nus-singapore-scholarships",
-  "researchedAt": "2026-12-10T22:17:53.594Z",
-  "notes": "The Science & Technology Undergraduate Scholarship is listed on NUS's scholarships page but no specific details about eligibility, funding, application dates, or process are provided in the excerpt.",
+  "researchedAt": "2026-12-11T22:18:07.551Z",
+  "notes": "The Science & Technology Undergraduate Scholarship is offered by the National University of Singapore for students pursuing undergraduate studies in science and technology fields.",
   "sources": [
     {
       "url": "https://nus.edu.sg/oam/scholarships",
@@ -16,25 +16,42 @@
     "ok": false,
     "problems": [
       {
+        "field": "title",
+        "problem": "The provided source page does not mention a 'Science & Technology Undergraduate Scholarship'."
+      },
+      {
+        "field": "eligibility.nationalities",
+        "problem": "The provided source page does not confirm eligibility for Pakistani students."
+      },
+      {
+        "field": "fields",
+        "problem": "The provided source page does not list these specific fields for a scholarship."
+      },
+      {
         "field": "sources[0].lastVerified",
-        "problem": "The date 2026-12-11 is in the future and cannot be a valid verification date."
+        "problem": "The date 2026-12-12 is in the future."
       }
     ],
-    "fixes": {},
+    "fixes": {
+      "title": null,
+      "eligibility.nationalities": [],
+      "fields": []
+    },
     "passedFields": [
       "fundedLevels",
+      "applicantStages",
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
-    "warning": null,
-    "independent": true
+    "keyLabel": "gemini:8",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 5863,
-    "outputTokens": 1739
+    "inputTokens": 4755,
+    "outputTokens": 1191
   }
 }

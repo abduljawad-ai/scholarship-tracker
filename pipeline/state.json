@@ -472,7 +472,7 @@
         "2026-12-09": 68,
         "2026-12-10": 117,
         "2026-12-11": 69,
-        "2026-12-12": 71
+        "2026-12-12": 72
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -486,7 +486,7 @@
         "2026-12-09": 203647,
         "2026-12-10": 340796,
         "2026-12-11": 195414,
-        "2026-12-12": 214261
+        "2026-12-12": 216591
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -614,7 +614,7 @@
             "2026-12-09": 22,
             "2026-12-10": 41,
             "2026-12-11": 11,
-            "2026-12-12": 26
+            "2026-12-12": 27
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -628,7 +628,7 @@
             "2026-12-09": 68526,
             "2026-12-10": 117848,
             "2026-12-11": 32595,
-            "2026-12-12": 79109
+            "2026-12-12": 81439
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -4446,31 +4446,32 @@
     "nus-singapore-scholarships": {
       "seedId": "nus-singapore-scholarships",
       "programId": "nus-singapore-scholarships",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
+        "applicantStages",
         "cycles[0].label"
       ],
       "attempts": 23,
-      "notes": "The Science & Technology Undergraduate Scholarship is listed on NUS's scholarships page but no specific details about eligibility, funding, application dates, or process are provided in the excerpt.",
+      "notes": "The Science & Technology Undergraduate Scholarship is offered by the National University of Singapore for students pursuing undergraduate studies in science and technology fields.",
       "sources": [
         "https://nus.edu.sg/oam/scholarships"
       ],
       "sourceHashes": {
-        "https://nus.edu.sg/oam/scholarships": "bc41cb1075d237f74f6245bd41c633edd9f37e82dc643a1f5e651cf08ec2233e",
+        "https://nus.edu.sg/oam/scholarships": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "https://nus.edu.sg/oam/docs/default-source/nus-publications/scholarshipfinancialaid.pdf": "2df5968241d7425c24dc5659c5acba9fec401523eb082e2cfe3fbf3a17c55495",
         "https://nus.edu.sg/oam/scholarships/freshmen-international-qualifications": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "https://nus.edu.sg/oam/scholarships/scholarships-for-freshmen-singapore-permanent-residents/nus-international-undergraduate-scholarship": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "https://nus.edu.sg/oam/scholarships/scholarships-for-freshmen-international-students": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "https://nus.edu.sg/oam/scholarships/scholarships-for-freshmen-singapore-permanent-residents/science-technology-undergraduate-scholarship": "1636db5575b3c7cf4ebb4509bba169dc78e120c5ff2c084a2cc68b6f592f9f71"
       },
-      "lastResearchedAt": "2026-12-10T22:17:53.594Z",
-      "turns": 58,
-      "fetches": 27,
+      "lastResearchedAt": "2026-12-11T22:18:07.551Z",
+      "turns": 61,
+      "fetches": 28,
       "searches": 4,
-      "inputTokens": 110427,
-      "outputTokens": 29503,
+      "inputTokens": 115182,
+      "outputTokens": 30694,
       "lastError": null,
       "updatedAt": "2026-12-11T22:18:07.551Z"
     },
@@ -5763,7 +5764,7 @@
         "funding.monthlyStipend",
         "applicantStages"
       ],
-      "attempts": 22,
+      "attempts": 23,
       "notes": "Confirmed University of Melbourne Graduate Research Scholarships for international and domestic students. Provides full fee offset and living allowance. Application is integrated with the course application; no separate application required. No specific deadline found as it is a rolling/integrated process.",
       "sources": [
         "https://scholarships.unimelb.edu.au/awards/graduate-research-scholarships"
@@ -5778,7 +5779,7 @@
       "inputTokens": 23421,
       "outputTokens": 10885,
       "lastError": "no page read",
-      "updatedAt": "2026-12-10T22:17:53.594Z"
+      "updatedAt": "2026-12-11T22:18:07.551Z"
     },
     "university-of-toronto": {
       "seedId": "utoronto-lester-b-pearson-scholarship",
