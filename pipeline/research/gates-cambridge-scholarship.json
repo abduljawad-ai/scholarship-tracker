@@ -1,8 +1,8 @@
 {
   "programId": "gates-cambridge-scholarship",
   "seedId": "program:gates-cambridge-scholarship",
-  "researchedAt": "2026-12-10T22:17:53.594Z",
-  "notes": "The Gates Cambridge Scholarship, offered by the Gates Cambridge Trust in the United Kingdom, provides around 70 fully funded postgraduate scholarships each year to international applicants for any subject at Cambridge. Approximately two‑thirds are for PhD study and the selection is based on intellectual ability, course choice, commitment to improving lives and leadership potential.",
+  "researchedAt": "2026-12-11T22:18:07.551Z",
+  "notes": "The Gates Cambridge Scholarship is a prestigious, fully-funded program for international students to pursue postgraduate degrees at the University of Cambridge, focusing on leadership and a commitment to improving the lives of others.",
   "sources": [
     {
       "url": "https://www.gatescambridge.org/programme/the-scholarship/",
@@ -11,37 +11,65 @@
       "class": "official-provider"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "eligibility.nationalities",
+      "value": [
+        "PK"
+      ],
+      "sourceUrl": "https://www.gatescambridge.org/programme/the-scholarship/",
+      "quote": "Each year Gates Cambridge offers around 70 full-cost scholarships to outstanding applicants from countries outside the UK"
+    },
+    {
+      "field": "funding.type",
+      "value": "fully-funded",
+      "sourceUrl": "https://www.gatescambridge.org/programme/the-scholarship/",
+      "quote": "Each year Gates Cambridge offers around 70 full-cost scholarships"
+    },
+    {
+      "field": "eligibility.other",
+      "value": [
+        "outstanding intellectual ability",
+        "reasons for choice of course",
+        "a commitment to improving the lives of others",
+        "leadership potential"
+      ],
+      "sourceUrl": "https://www.gatescambridge.org/programme/the-scholarship/",
+      "quote": "The selection criteria are: outstanding intellectual ability reasons for choice of course a commitment to improving the lives of others leadership potential"
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicant must hold a bachelor's degree to apply for a PhD, and a bachelor's degree to apply for a master's. The current draft lists 'bachelor' and 'master' as applicant stages, which is inconsistent with the requirement to hold a degree to pursue a postgraduate degree."
+        "problem": "The applicantStages field incorrectly includes 'master' as a current stage for a scholarship that funds master's degrees. Applicants for a master's degree must hold a bachelor's degree."
       },
       {
-        "field": "cycles[0].status",
-        "problem": "The status 'upcoming' is an assumption not supported by the provided text."
+        "field": "sources[0].lastVerified",
+        "problem": "The lastVerified date is in the future (2026-12-12)."
       }
     ],
     "fixes": {},
     "passedFields": [
       "fundedLevels",
+      "fields",
       "eligibility.nationalities",
+      "eligibility.other",
       "funding.type",
       "details",
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
-    "warning": null,
-    "independent": true
+    "keyLabel": "gemini:1",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 5830,
-    "outputTokens": 2762
+    "inputTokens": 6087,
+    "outputTokens": 1951
   }
 }
