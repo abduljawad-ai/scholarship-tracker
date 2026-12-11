@@ -15,10 +15,9 @@ is no server, database, or account system at runtime.
 - **Hosting is Cloudflare Workers** at
   `https://scholarships-pk.jawadabdul786110.workers.dev`. `.github/workflows/pages.yml`
   builds `dist/` and uploads it as Workers static assets (`wrangler.site.toml`).
-  The main front door, `https://scholarships.jawadabdul786110.workers.dev`, is a
-  small Worker (`front-door/`) that 301s to the canonical host; the two Pages
-  projects are extra aliases. If the canonical host is ever blocked, only the
-  front-door target changes. `pages.dev` is never the only copy because some Pakistani
+  The readable front door, `https://scholarships-pk.pages.dev`, is a Pages project
+  that 301s to the canonical host; if the canonical host is ever blocked, only
+  that redirect changes. `pages.dev` is never the only copy because some Pakistani
   networks blackhole its edge ranges. is-a.dev rejected the registration (the site
   is not software-development related), and `scholarships.workers.dev` cannot
   exist because Cloudflare owns that zone and worker URLs need a worker name.
@@ -67,10 +66,8 @@ publishes the day's data once, at 07:00 PKT, through the cron Worker in
 - **Site:** `.github/workflows/pages.yml` builds and uploads to Cloudflare Workers
   on pushes to `main` that are not data commits, and on the 07:00 schedule. It
   needs the `CLOUDFLARE_API_TOKEN` repository secret and fails loudly without it.
-- **Front door:** the `scholarships` Worker in `front-door/` 301s every path to
-  the canonical host. The `scholarships-pk` and `scholarship-tracker` Pages
-  projects hold `_redirects` files with the same target; their Git builds stay
-  paused.
+- **Front door:** the `scholarships-pk` Pages project holds one `_redirects` file
+  that 301s every path to the canonical Worker host. Its Git builds stay paused.
 - **Cron:** `worker/` dispatches the pipeline at 03:17 PKT and the site publish at
   07:00 PKT.
 - **Runbook:** [docs/runbook.md](runbook.md) covers setup, rollback, and

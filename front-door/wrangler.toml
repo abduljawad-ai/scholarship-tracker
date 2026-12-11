@@ -1,8 +1,0 @@
-name = "scholarships"
-main = "src/index.ts"
-compatibility_date = "2026-12-01"
-
-# The stable front door. Cloudflare owns workers.dev, so the root
-# scholarships.workers.dev cannot be registered; this is the closest address
-# that can exist: scholarships.<account-subdomain>.workers.dev. It 301s to
-# whichever host is currently serving the site.
