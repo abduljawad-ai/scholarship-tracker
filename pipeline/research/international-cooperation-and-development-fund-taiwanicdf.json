@@ -1,8 +1,8 @@
 {
   "programId": "international-cooperation-and-development-fund-taiwanicdf",
   "seedId": "taiwan-icdf-higher-education-scholarship",
-  "researchedAt": "2026-12-10T22:17:53.594Z",
-  "notes": "The TaiwanICDF International Higher Education Scholarship Program page provides navigation headings such as Eligibility, Application Procedure, and Regulations but does not include specific details on eligibility criteria, funding amounts, application dates, or required documents.",
+  "researchedAt": "2026-12-11T22:18:07.551Z",
+  "notes": "The TaiwanICDF International Higher Education Scholarship Program is an initiative by the International Cooperation and Development Fund to support international students in various academic fields including Agriculture, Public Health, Education, ICT, Environment, and SMEs.",
   "sources": [
     {
       "url": "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2",
@@ -11,29 +11,45 @@
       "class": "official-provider"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "fields",
+      "value": "Agriculture",
+      "sourceUrl": "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2",
+      "quote": "Agriculture"
+    },
+    {
+      "field": "guide.steps",
+      "value": "Eligibility",
+      "sourceUrl": "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2",
+      "quote": "1. Eligibility"
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
         "field": "sources[0].lastVerified",
-        "problem": "The date 2026-12-11 is in the future and cannot be a valid verification date."
+        "problem": "The date 2026-12-12 is in the future and cannot be a valid verification date."
       }
     ],
     "fixes": {},
     "passedFields": [
+      "fields",
+      "guide.steps",
+      "details",
       "cycles[0].label"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:1",
-    "warning": null,
-    "independent": true
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6412,
-    "outputTokens": 2012
+    "inputTokens": 6739,
+    "outputTokens": 2219
   }
 }
