@@ -1,7 +1,7 @@
 {
   "programId": "national-university-of-computer-and-emerging-sciences-fast-n",
   "seedId": "fast-nuces-financial-aid-study-loans",
-  "researchedAt": "2026-12-10T22:17:53.594Z",
+  "researchedAt": "2026-12-11T22:18:07.551Z",
   "notes": "The National University of Computer and Emerging Sciences (FAST-NUCES) provides information regarding financial assistance and scholarships on its official admissions portal, alongside specific academic requirements for its PhD programs.",
   "sources": [
     {
@@ -30,18 +30,17 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicant stage for a PhD scholarship is typically a Master's degree holder, not a PhD student, unless the scholarship is for currently enrolled students. The draft incorrectly lists phd as the applicant stage."
+        "problem": "The applicantStages field is set to 'phd', but for a scholarship to pursue a PhD, the applicant must hold a master's degree. The draft incorrectly repeats the funded level."
       },
       {
         "field": "fields",
-        "problem": "The provided fields (Computer Science, Civil Engineering, Electrical Engineering) are not explicitly listed as the only fields covered by the scholarship in the provided excerpts."
+        "problem": "The fields 'Computer Science' and 'Civil Engineering' are not explicitly supported as being covered by the 'FAST PHD Fellowship' in the provided excerpts."
       }
     ],
     "fixes": {
       "applicantStages": [
         "master"
-      ],
-      "fields": []
+      ]
     },
     "passedFields": [
       "fundedLevels",
@@ -57,10 +56,10 @@
     "independent": false
   },
   "usage": {
-    "turns": 3,
+    "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 5162,
-    "outputTokens": 997
+    "inputTokens": 7742,
+    "outputTokens": 1711
   }
 }
