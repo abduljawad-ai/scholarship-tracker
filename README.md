@@ -8,18 +8,18 @@
 </p>
 
 <p align="center">
-  <a href="https://scholarships-pk.jawadabdul786110.workers.dev"><img src="https://img.shields.io/badge/preview-live-047857?style=flat-square" alt="Preview site"></a>
+  <a href="https://scholarships-pk.pages.dev"><img src="https://img.shields.io/badge/preview-live-047857?style=flat-square" alt="Preview site"></a>
   <a href="https://github.com/abduljawad-ai/scholarship-tracker/actions/workflows/ci.yml"><img src="https://github.com/abduljawad-ai/scholarship-tracker/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/abduljawad-ai/scholarship-tracker?style=flat-square&color=064e3b" alt="License"></a>
 </p>
 
 <p align="center">
-  <a href="https://scholarships-pk.jawadabdul786110.workers.dev">
+  <a href="https://scholarships-pk.pages.dev">
     <img src="docs/assets/home.webp" alt="Scholarship Tracker home page: search, filters, and scholarship cards" width="900">
   </a>
 </p>
 
-> **Canonical address:** `https://scholarships.is-a.dev` — registration is in review. Until it goes live, the preview link above serves the same build.
+> **Canonical address:** `https://scholarships-pk.jawadabdul786110.workers.dev`. The short entry point, `https://scholarships-pk.pages.dev`, permanently redirects there; if the running host is ever blocked, repoint that one front door and every shared link keeps working.
 
 ## What it does
 
@@ -43,7 +43,7 @@
 - **Freshness is visible.** Every page shows the last successful check, and a
   closed cycle stays in the archive with no Apply button.
 
-Unconfirmed leads are kept separate on the [leads page](https://scholarships-pk.jawadabdul786110.workers.dev/leads/).
+Unconfirmed leads are kept separate on the [leads page](https://scholarships-pk.pages.dev/leads/).
 They are pointers, not facts: no deadline, no amount, and never an Apply button.
 
 ## Pages

@@ -31,4 +31,5 @@ The old `DEPLOY_HOOK_URL` secret is no longer read; delete it with
 
 After 03:17 PKT, check the Worker's cron log and the Actions run list. After
 07:00 PKT, check that the `Publish site` workflow ran and that
-`https://scholarships.is-a.dev` serves the day's data.
+`https://scholarships-pk.jawadabdul786110.workers.dev` serves the day's data
+(the `scholarships-pk.pages.dev` front door 301s there).

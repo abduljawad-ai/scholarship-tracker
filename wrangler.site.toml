@@ -1,8 +1,11 @@
-# The site itself is published to GitHub Pages at https://scholarships.is-a.dev
-# (see .github/workflows/pages.yml). This Worker exists only so the older
-# hostnames keep working: it answers every request with a permanent redirect to
-# the canonical origin. Serving the build here as well would put the same page
-# at two addresses, so no assets are attached.
+# The site is published to Cloudflare Workers at
+# https://scholarships-pk.jawadabdul786110.workers.dev.
+# `npm run build` writes dist/, and pages.yml uploads it after the checks pass.
+# The readable front door at https://scholarships-pk.pages.dev 301s here; when
+# the running host changes, repoint that front door instead of every link.
 name = "scholarships-pk"
 compatibility_date = "2026-12-01"
-main = "worker-site/src/index.ts"
+
+[assets]
+directory = "./dist"
+not_found_handling = "404-page"

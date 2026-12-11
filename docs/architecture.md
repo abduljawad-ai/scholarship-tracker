@@ -12,14 +12,15 @@ is no server, database, or account system at runtime.
   malformed listing. A build that fails validation does not deploy.
 - **The tracker is local.** Saved applications and notes live in `localStorage`.
   Export/import is the only way data leaves the device, and the user starts it.
-- **Hosting is GitHub Pages** on the custom domain `https://scholarships.is-a.dev`.
-  The build output in `dist/` is uploaded by `.github/workflows/pages.yml`. Until
-  the is-a.dev record is live, the old Pages projects answer with a temporary 302
-  to the Worker, which serves the current build. After the switch, the old
-  `workers.dev` and `pages.dev` hostnames are kept alive by a small Cloudflare
-  Worker (`worker-site/`, `wrangler.site.toml`) that 301s every request to the
-  canonical origin. `pages.dev` was dropped as a primary host because some
-  Pakistani networks blackhole its edge ranges.
+- **Hosting is Cloudflare Workers** at
+  `https://scholarships-pk.jawadabdul786110.workers.dev`. `.github/workflows/pages.yml`
+  builds `dist/` and uploads it as Workers static assets (`wrangler.site.toml`).
+  The readable front door, `https://scholarships-pk.pages.dev`, is a Pages project
+  that 301s to the canonical host; if the canonical host is ever blocked, only
+  that redirect changes. `pages.dev` is never the only copy because some Pakistani
+  networks blackhole its edge ranges. is-a.dev rejected the registration (the site
+  is not software-development related), and `scholarships.workers.dev` cannot
+  exist because Cloudflare owns that zone and worker URLs need a worker name.
 - **Freshness is visible.** `src/data/run-status.json` carries `mode` and
   `lastSuccessfulRun`. The banner is rendered at build time and re-evaluated in
   the browser, and it can be dismissed for the session.
@@ -62,11 +63,11 @@ publishes the day's data once, at 07:00 PKT, through the cron Worker in
 
 ## Deploy
 
-- **Site:** `.github/workflows/pages.yml` builds and publishes to GitHub Pages on
-  pushes to `main` that are not data commits, and on the 07:00 schedule.
-- **Redirects:** `.github/workflows/deploy.yml` deploys the small Worker in
-  `worker-site/` that 301s the old `workers.dev` and `pages.dev` hostnames to
-  `https://scholarships.is-a.dev`.
+- **Site:** `.github/workflows/pages.yml` builds and uploads to Cloudflare Workers
+  on pushes to `main` that are not data commits, and on the 07:00 schedule. It
+  needs the `CLOUDFLARE_API_TOKEN` repository secret and fails loudly without it.
+- **Front door:** the `scholarships-pk` Pages project holds one `_redirects` file
+  that 301s every path to the canonical Worker host. Its Git builds stay paused.
 - **Cron:** `worker/` dispatches the pipeline at 03:17 PKT and the site publish at
   07:00 PKT.
 - **Runbook:** [docs/runbook.md](runbook.md) covers setup, rollback, and

@@ -12,7 +12,7 @@ function usageOf(body: unknown): TokenUsage | undefined {
   return { inputTokens, outputTokens }
 }
 
-const REFERER = "https://scholarships.is-a.dev"
+const REFERER = "https://scholarships-pk.jawadabdul786110.workers.dev"
 const TITLE = "Scholarship Tracker"
 
 export function createOpenRouterProvider(

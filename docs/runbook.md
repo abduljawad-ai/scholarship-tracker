@@ -1,10 +1,11 @@
 # Deployment and operations runbook
 
 This is a static site. There is no server, database, or runtime secret in the public
-app: GitHub Pages serves the files produced by `npm run build` from `dist/`.
+app: Cloudflare Workers serves the files produced by `npm run build` from `dist/`.
 
-- **Hosting:** GitHub Pages, free plan
-- **Public URL:** `https://scholarships.is-a.dev`
+- **Hosting:** Cloudflare Workers static assets (free plan)
+- **Canonical URL:** `https://scholarships-pk.jawadabdul786110.workers.dev`
+- **Front door:** `https://scholarships-pk.pages.dev` (301 to the canonical host)
 - **Deploy workflow:** `.github/workflows/pages.yml`
 - **Source:** GitHub repository, production branch `main`
 - **Build:** `npm run build`
@@ -13,140 +14,75 @@ app: GitHub Pages serves the files produced by `npm run build` from `dist/`.
 - **Data:** `src/data/programs/*.json`, validated by `src/lib/schema.ts` on every build
 - **Data status:** `src/data/run-status.json` (`sample` or `live` + last successful run)
 
-### Why the site is not on pages.dev or workers.dev
+is-a.dev rejected the registration because the site is not software-development
+related, so `scholarships.is-a.dev` cannot be claimed. `scholarships.workers.dev`
+cannot exist either: Cloudflare owns that zone, and every worker URL is
+`<worker-name>.<account-subdomain>.workers.dev`.
 
-The `*.pages.dev` hostname is assigned Cloudflare edge ranges that Pakistani
-networks blackhole (`188.114.96.0/20` and `2a06:98c1::/32`). Requests to those
-addresses time out on Zong and PTCL, while the same addresses answer from
-outside Pakistan. Do not move the canonical URL back to `*.pages.dev`.
-
-`*.workers.dev` was the replacement and does work on those networks, but the
-account subdomain carries the owner's Gmail username, and the address is long
-enough that students read it as a scam. `scholarships.is-a.dev` is free, short,
-neutral, and served by GitHub Pages over Fastly. It is the canonical origin.
-
-The older hostnames are replaced by 301 redirects to it once the canonical origin
-is live, so no address is served twice.
+`workers.dev` is the canonical host because it serves root-relative paths.
+`*.pages.dev` is kept only as the readable front door: some Pakistani networks
+blackhole the Pages edge ranges, so the front door must never be the only copy.
+If the canonical host is ever blocked, repoint the front door at the new host;
+every shared link keeps working.
 
 ## One-time setup (owner)
 
-1. Claim `scholarships.is-a.dev`: fork `is-a-dev/register`, add the file in
-   `is-a-dev/scholarships.json` to `domains/`, and open the pull request.
-2. In the repository, **Settings → Pages → Build and deployment → Source**:
-   **GitHub Actions**. Enable it once here: the workflow cannot create the Pages
-   site with the default `GITHUB_TOKEN`, so the `configure-pages` step fails
-   until the site exists.
-3. In **Settings → Pages**, set the custom domain to `scholarships.is-a.dev`.
-   Leave **Enforce HTTPS** on once the certificate is issued.
-4. `.github/workflows/pages.yml` builds and publishes on every non-data push to
+1. Add the repository secret `CLOUDFLARE_API_TOKEN` with **Workers Scripts:
+   Edit**. `.github/workflows/pages.yml` uses it to upload `dist/` on every
+   publish. Without it the publish step fails loudly; the site is never left
+   silently stale.
+2. `.github/workflows/pages.yml` builds and publishes on every non-data push to
    `main`. Data commits carry `[CF-Pages-Skip]` and publish through the 07:00
    cron Worker instead, so a day of data commits becomes one publish.
-5. Add the repository secret `CLOUDFLARE_API_TOKEN` (permission: **Workers
-   Scripts: Edit**). `.github/workflows/deploy.yml` uses it to keep the redirect
-   Worker current; without it that workflow skips and stays green.
-6. **Expected:** `/`, a listing page, `/about/`, `/my-applications/`,
+3. Keep the `scholarships-pk` Pages project as the front door. Its Git builds
+   stay paused; upload its `_redirects` by hand when the canonical host changes.
+4. **Expected:** `/`, a listing page, `/about/`, `/my-applications/`,
    `/sitemap-index.xml`, and `/robots.txt` return 200 on the canonical origin,
-   an unknown path returns 404, and both older hostnames return 301.
+   an unknown path returns 404, and the front door returns a single 301.
 
 To publish by hand:
 
 ```bash
+npm ci
+npm run check
 npm run build
+npx wrangler deploy --config wrangler.site.toml
 ```
-
-Then push, or run **Actions → Publish site → Run workflow**.
 
 ### Production origin
 
-The production URL is:
-
-```text
-https://scholarships.is-a.dev
-```
-
 | File | Value |
 | --- | --- |
-| `astro.config.mjs` | `site: 'https://scholarships.is-a.dev'` |
-| `public/robots.txt` | `Sitemap: https://scholarships.is-a.dev/sitemap-index.xml` |
+| `astro.config.mjs` | `const site = 'https://scholarships-pk.jawadabdul786110.workers.dev'` |
+| `public/robots.txt` | `Sitemap: https://scholarships-pk.jawadabdul786110.workers.dev/sitemap-index.xml` |
+| `wrangler.site.toml` | `[assets] directory = "./dist"` |
 
-Both must share this origin: the sitemap and canonical URLs depend on it. Never
-use a per-deployment URL. The report-issue links point at the project repository.
-Keep that repository public before launch, or the links will return 404 for
-visitors who are not signed in to GitHub.
+All three must share this origin. Never use a per-deployment URL.
 
-`is-a.dev` is a free subdomain owned by the service. If it is ever withdrawn,
-the same build can be pointed at a domain you own by changing these two values
-and the Pages custom domain.
+### Front door
 
-### Legacy hostnames
+`https://scholarships-pk.pages.dev` is a Cloudflare Pages project with Git builds
+paused. It holds one file, `_redirects`:
 
-Three older addresses still resolve, and all of them must end at the canonical
-origin:
+```text
+/* https://scholarships-pk.jawadabdul786110.workers.dev/:splat 301
+```
 
-| Hostname | Owner | Behaviour |
-| --- | --- | --- |
-| `scholarships-pk.pages.dev` | Cloudflare Pages project `scholarships-pk` | Git builds paused; direct-upload the `_redirects` build (301) when the canonical domain is live |
-| `scholarships-pk.jawadabdul786110.workers.dev` | Cloudflare Worker `scholarships-pk` | `worker-site/src/index.ts` answers every request with 301 |
-| `scholarship-tracker-6wv.pages.dev` | Cloudflare Pages project | Git builds paused; direct-upload the same 301 `_redirects` |
+Upload it with:
 
-The `pages.dev` project must never be deleted. The name is globally unique on
-`pages.dev`, and releasing it would let anyone publish a fake scholarship page
-on the exact link that was shared with officials, universities and schools.
+```bash
+mkdir -p /tmp/front-door
+printf '/* https://scholarships-pk.jawadabdul786110.workers.dev/:splat 301\n' > /tmp/front-door/_redirects
+npx wrangler pages deploy /tmp/front-door --project-name scholarships-pk --commit-dirty=true
+```
 
-Every build deletes `_redirects` unless `CF_PAGES=1`, so a redirect can never
-point at the site it is redirecting from.
+Never delete the project: the name is globally unique, and releasing it would let
+someone publish a fake scholarship page on a link that was shared. Never
+re-enable its Git builds. `scholarship-tracker-6wv.pages.dev` is a second legacy
+project and should point at the same canonical host.
 
-GitHub Pages does not apply `public/_headers`; the file is kept for the legacy
-Cloudflare Pages build. The canonical site uses the host's fixed headers.
-
-### Switching on the canonical origin
-
-The redirects must go last: pointing an old hostname at a domain that is not
-live yet breaks the link that still works. In order:
-
-1. Wait for a maintainer to merge the `is-a.dev` pull request, then confirm DNS
-   points at GitHub Pages (`dig +short scholarships.is-a.dev` returns
-   `185.199.108.153` and friends, not Cloudflare's `104.18.x`). GitHub issues
-   the certificate after that.
-2. Set **Enforce HTTPS** in **Settings → Pages** once the certificate is issued,
-   then run **Actions → Publish site → Run workflow** and confirm
-   `https://scholarships.is-a.dev/` returns 200.
-3. Deploy the redirect Worker: `npx wrangler deploy --config wrangler.site.toml`.
-4. Remove the temporary project redirect in the Cloudflare dashboard (Pages →
-   project → Redirects) for both projects. It answers with a 302 to the Worker
-   today and wins over `_redirects`; while it stays, the 301 file is never served.
-5. Direct-upload the redirect build to both Pages projects:
-
-   ```bash
-   CF_PAGES=1 npm run build
-   npx wrangler pages deploy dist --project-name scholarships-pk
-   npx wrangler pages deploy dist --project-name scholarship-tracker
-   ```
-
-6. Verify every old address ends at the canonical origin with a single 301:
-
-   ```bash
-   curl -sI https://scholarships-pk.pages.dev/ | head -2
-   curl -sI https://scholarship-tracker-6wv.pages.dev/ | head -2
-   curl -sI https://scholarships-pk.jawadabdul786110.workers.dev/ | head -2
-   ```
-
-   A `302` here means step 4 was missed.
-
-Do not re-enable the Pages Git builds: they would publish a second copy of the
-site instead of the redirect file. Confirm both projects have automatic builds
-off before the upload, even though the Git connection stays.
-
-### After the switch
-
-Once the 301s are verified, the redirect no longer needs to live in this repo.
-Remove `worker-site/`, `wrangler.site.toml`, `.github/workflows/deploy.yml`, the
-`CF_PAGES` hook in `astro.config.mjs`, `public/_headers`, the local
-`is-a-dev/scholarships.json` mirror, and the legacy-host sections of this
-runbook. Keep the Cloudflare Pages project names reserved — never delete
-`scholarships-pk` — and keep `public/CNAME` and
-`tests/unit/canonical.test.ts`. Point the README preview badge and screenshot
-link at the canonical origin, and drop the "registration in review" note.
+`public/_headers` is applied by the Workers host; the front door needs no headers
+of its own.
 
 ## Daily timeline (Asia/Karachi)
 
@@ -170,9 +106,9 @@ data commit. Worker setup and deployment steps are in `worker/README.md`.
   on this repository only.
 - `GITHUB_REPO` (Worker secret): `owner/repo`.
 - `CLOUDFLARE_API_TOKEN` (GitHub repository secret): **Workers Scripts: Edit**.
-  The `Deploy redirect worker` workflow uses it. Without it that workflow skips,
-  so CI stays green but the old hostnames stop redirecting. Publishing to Pages
-  needs no secret.
+  The **Publish site** workflow uses it to upload `dist/`. Without it the deploy
+  step fails on purpose; a green run that published nothing is how the site went
+  stale before.
 - `[CF-Pages-Skip]` must be the **prefix** of the commit subject. It is
   case-insensitive but not position-independent. It keeps data commits out of
   the immediate publish; the 07:00 cron publishes them in one batch.
@@ -181,11 +117,11 @@ The old `DEPLOY_HOOK_URL` Worker secret is no longer used.
 
 ### Pausing the duplicate projects
 
-Both `scholarships-pk` and `scholarship-tracker` build the same repository. Their
-Git builds are paused (`deployments_enabled: false`) so each push does not
-trigger two builds and consume the Pages build quota. Keep the projects: never
-delete `scholarships-pk`, and use `wrangler pages deploy` for a one-off redirect
-upload instead of re-enabling Git builds.
+Both `scholarships-pk` and `scholarship-tracker` Pages projects still exist, but
+they are not publishers. Their Git builds are paused
+(`deployments_enabled: false`) so each push does not trigger a build. Keep the
+projects: never delete `scholarships-pk`, and use `wrangler pages deploy` only
+for the front-door `_redirects` upload.
 
 ## Preview and production behaviour
 
@@ -199,14 +135,12 @@ upload instead of re-enabling Git builds.
 
 ## Rollback
 
-Every publish is a new Pages deployment, and every Worker deploy is a new
-version, so rollback needs no rebuild.
+Every publish is a new Workers version, so rollback needs no rebuild.
 
-1. **Pages:** **Settings → Pages** lists recent deployments; re-run an older one
-   from the Actions run that produced it.
-2. **Redirect Worker:** Cloudflare dashboard → **Workers & Pages** →
-   `scholarships-pk` → **Deployments**, or
+1. **Site:** Cloudflare dashboard → **Workers & Pages** → `scholarships-pk` →
+   **Deployments**, or
    `npx wrangler deployments list --config wrangler.site.toml`, then **Rollback**.
+2. **Front door:** it only holds a 301, so edit `_redirects` and upload it again.
 3. **Expected:** the canonical origin serves the older build immediately.
 4. Verify `/`, one listing page, `/archive/`, and `/sitemap-index.xml`.
 5. Fix forward on `main`; do not delete versions, because they are the rollback
@@ -259,7 +193,7 @@ Expected results:
   dark mode, and a 44 px minimum on every standalone target
 - Local preview: home, listing, archive, about, My Applications, sitemap, and robots
   returned 200; an unknown path returned 404
-- Cloudflare deployment: **live** at `https://scholarships-pk.jawadabdul786110.workers.dev` on 2026-11-28. The redirect Worker in `worker-site/` replaces it with a 301 once deployed.
+- Cloudflare deployment: **live** at `https://scholarships-pk.jawadabdul786110.workers.dev` on 2026-11-28. The readable front door `https://scholarships-pk.pages.dev` now 301s there.
 
 ### First live run recorded on 2026-11-28 (pre-agentic pipeline)
 
@@ -676,13 +610,13 @@ demo banner stays. Never set `mode: "live"` by hand.
 | Symptom | Check |
 | --- | --- |
 | Build fails with “Invalid program file” | The message names the JSON file; fix it against `src/lib/schema.ts`. |
-| Sitemap or canonical URLs use the wrong domain | Update `site` in `astro.config.mjs` and the `Sitemap:` line in `public/robots.txt`. Use `https://scholarships.is-a.dev`, never a version or hash URL. |
+| Sitemap or canonical URLs use the wrong domain | Update `site` in `astro.config.mjs` and the `Sitemap:` line in `public/robots.txt`. Use `https://scholarships-pk.jawadabdul786110.workers.dev`, never a version or hash URL. |
 | A push did not reach the site | Open the **Publish site** workflow run. A `[CF-Pages-Skip]` data commit is expected to skip. |
-| An old hostname serves the site instead of redirecting | The redirect Worker is behind. Open the **Deploy redirect worker** run; it needs `CLOUDFLARE_API_TOKEN`. |
-| “This project is disconnected from your Git account” | Only affects the legacy Cloudflare Pages projects; the site publishes from GitHub Actions. See “Legacy hostnames” above. |
+| The front door serves an old page instead of redirecting | Re-upload its `_redirects` file (see “Front door”). The Pages project must keep Git builds paused. |
+| “This project is disconnected from your Git account” | Only affects the legacy Cloudflare Pages projects; the site publishes from GitHub Actions to the Worker. |
 | “Report an issue” points at `OWNER/REPO` | Update `PUBLIC_REPO_URL` in `src/lib/constants.ts`. |
 | e2e fails because port 4322 is busy | Stop the stale preview; the Playwright config always builds fresh and refuses to reuse a server. |
-| Redirect Worker deploy fails at `wrangler deploy` | The token lacks **Workers Scripts: Edit**, or `CLOUDFLARE_ACCOUNT_ID` is missing. |
+| The site deploy fails at `wrangler deploy` | The token lacks **Workers Scripts: Edit**, or `CLOUDFLARE_ACCOUNT_ID` is missing. |
 | Banner says demo data after automation is live | Confirm the robot committed `run-status.json` with `mode: "live"` and a fresh timestamp. |
 | Scheduled workflow fails with “push declined” | Workflow permissions are read-only; set **Settings → Actions → General → Workflow permissions → Read and write**. |
 | Workflow runs but changes nothing | No provider secrets are set, so the pipeline exits 0 by design. Add at least one key. |

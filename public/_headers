@@ -1,5 +1,6 @@
-# Security headers for the legacy Cloudflare Pages host. GitHub Pages does not
-# apply this file, so the canonical site relies on the host's fixed headers.
+# Security and cache headers for the Cloudflare Workers host. Workers static
+# assets apply this file as-is; the readable front door only redirects, so it
+# needs no headers of its own.
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
