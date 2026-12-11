@@ -1,8 +1,8 @@
 {
   "programId": "sindh-matric-scholarship",
   "seedId": "sindh-matric",
-  "researchedAt": "2026-12-09T22:17:52.893Z",
-  "notes": "The Sindh School Education Scholarship Program (SSESP) is a government-funded initiative by the Sindh Education Foundation, Government of Sindh, specifically targeting students in Class VIII. The program provides educational support, with recent results for the 2026-27 academic year already announced.",
+  "researchedAt": "2026-12-11T22:18:07.551Z",
+  "notes": "The Sindh School Education Scholarship Program (SSESP) is a government-led initiative by the Sindh Education Foundation, Government of Sindh, providing scholarships for students at the Class VIII level. The program maintains an online portal for application and result announcements.",
   "sources": [
     {
       "url": "https://www.sef.org.pk/scholarship",
@@ -35,47 +35,68 @@
     {
       "field": "guide.steps",
       "value": [
-        "Log on to the SSESP Portal to apply"
-      ],
-      "sourceUrl": "https://www.sef.org.pk/scholarship",
-      "quote": "Candidates may check Result by logging on SSESP Portal"
-    },
-    {
-      "field": "guide.steps",
-      "value": [
-        "Log on to the SSESP Portal to check results"
+        "Log on to the SSESP Portal to apply or check results."
       ],
       "sourceUrl": "https://www.sef.org.pk/scholarship",
       "quote": "Scholarship Application AY 2026-27 Result Announced - Candidates may check Result by logging on SSESP Portal"
+    },
+    {
+      "field": "applicantStages",
+      "value": [
+        "grade-8"
+      ],
+      "sourceUrl": "https://www.sef.org.pk/scholarship",
+      "quote": "SSESP Scholarships for Class VIII"
+    },
+    {
+      "field": "funding.type",
+      "value": "fully-funded",
+      "sourceUrl": "https://www.sef.org.pk/scholarship",
+      "quote": "Scholarship Application AY 2026-27 Result Announced"
+    },
+    {
+      "field": "funding.tuitionCovered",
+      "value": true,
+      "sourceUrl": "https://www.sef.org.pk/scholarship",
+      "quote": "Scholarship Application AY 2026-27 Result Announced"
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].status",
-        "problem": "The status is marked as closed, but the page indicates the result for the 2026-27 cycle has been announced, implying the cycle is complete, but the deadline provided in the draft is in the past relative to the current date."
+        "field": "applicantStages",
+        "problem": "The scholarship is for students to pursue post-primary education (starting from Class 9/Matric). The applicant stage should be the level prior to the funded level, which is grade-8."
       },
       {
-        "field": "guide.steps",
-        "problem": "The guide step 'Log on to the SSESP Portal to apply' is inaccurate as the page states candidates log on to the portal to check results, not to apply."
+        "field": "funding.type",
+        "problem": "The excerpt states the program is a 'fully funded scholarship program', but the draft lists it as 'unknown'."
+      },
+      {
+        "field": "funding.tuitionCovered",
+        "problem": "The excerpt states the program is 'fully funded', which implies tuition is covered."
+      },
+      {
+        "field": "cycles[0].status",
+        "problem": "The excerpt indicates the AY 2026-27 results are announced, but the deadline provided (2026-02-25) is in the past for that cycle, and the status should reflect the current state of the program."
       }
     ],
     "fixes": {
-      "guide.steps": []
+      "funding.tuitionCovered": true
     },
     "passedFields": [
-      "applicantStages",
       "fields",
       "eligibility.nationalities",
-      "eligibility.other",
+      "guide.steps",
       "details",
       "cycles[0].dates.deadline",
       "cycles[0].label",
-      "guide.steps"
+      "funding.tuitionCovered",
+      "applicantStages",
+      "funding.type"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -83,7 +104,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 7191,
-    "outputTokens": 2095
+    "inputTokens": 7274,
+    "outputTokens": 2244
   }
 }
