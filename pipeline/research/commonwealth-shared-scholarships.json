@@ -1,8 +1,8 @@
 {
   "programId": "commonwealth-shared-scholarships",
   "seedId": "commonwealth-shared-scholarships-uk",
-  "researchedAt": "2026-12-10T22:17:53.594Z",
-  "notes": "The Commonwealth Shared Scholarship programme is a Master's level initiative offered by the Commonwealth Scholarship Commission in the UK, designed to support talented individuals from Commonwealth countries to contribute to sustainable development upon returning to their home countries.",
+  "researchedAt": "2026-12-11T22:18:07.551Z",
+  "notes": "The Commonwealth Shared Scholarships are managed by the Commonwealth Scholarship Commission in the UK (CSC UK) and are intended for international students from eligible Commonwealth countries to pursue Master's level studies in the UK. Applicants must use the official CSC website for all applications and are advised to prepare their materials in advance due to high system traffic near deadlines.",
   "sources": [
     {
       "url": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/",
@@ -19,10 +19,16 @@
   ],
   "support": [
     {
-      "field": "fundedLevels",
-      "value": "master",
+      "field": "guide.steps",
+      "value": "Prepare answers outside of the system and then add them to the form once they have been finalised.",
       "sourceUrl": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/",
-      "quote": "The Commonwealth Shared Scholarship programme is one of three Master’s programmes offered by the Commonwealth Scholarship Commission."
+      "quote": "Please prepare answers outside of the system and then add them to the form once they have been finalised."
+    },
+    {
+      "field": "guide.tips",
+      "value": "Candidates are advised to complete and submit applications as early as possible because the online application system will be very busy in the days leading up to the application deadline.",
+      "sourceUrl": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/",
+      "quote": "Candidates are advised to complete and submit applications as early as possible because the online application system will be very busy in the days leading up to the application deadline."
     },
     {
       "field": "cycles[0].apply.url",
@@ -36,30 +42,28 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' as the applicant stage, but the source indicates the program is for postgraduate students, implying they must already hold a bachelor's degree."
+        "problem": "The scholarship is for Master's study, so the applicant stage should be bachelor, but the draft correctly identifies bachelor. However, the draft lists 'master' in fundedLevels and 'bachelor' in applicantStages, which is correct. The issue is that the draft does not specify the eligibility for Pakistani students explicitly in the eligibility section beyond the nationality list, and the source does not confirm Pakistan is eligible for this specific cycle."
       },
       {
-        "field": "cycles[0].status",
-        "problem": "The draft lists the status as 'upcoming', but the source mentions a deadline that has passed (10 December), making the current status unclear or expired."
+        "field": "cycles[0].dates.deadline",
+        "problem": "The deadline is missing from the draft."
       }
     ],
     "fixes": {
-      "applicantStages": [
-        "bachelor"
-      ]
+      "cycles[0].dates.deadline": null
     },
     "passedFields": [
       "fundedLevels",
-      "fields",
       "eligibility.nationalities",
       "eligibility.other",
+      "guide.steps",
+      "guide.tips",
       "details",
       "cycles[0].apply.url",
-      "cycles[0].label",
-      "applicantStages"
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -67,7 +71,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 8310,
-    "outputTokens": 2621
+    "inputTokens": 8210,
+    "outputTokens": 2589
   }
 }
