@@ -472,7 +472,7 @@
         "2026-12-09": 68,
         "2026-12-10": 117,
         "2026-12-11": 69,
-        "2026-12-12": 46
+        "2026-12-12": 47
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -486,7 +486,7 @@
         "2026-12-09": 203647,
         "2026-12-10": 340796,
         "2026-12-11": 195414,
-        "2026-12-12": 144575
+        "2026-12-12": 147329
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -545,7 +545,7 @@
             "2026-12-09": 23,
             "2026-12-10": 37,
             "2026-12-11": 35,
-            "2026-12-12": 16
+            "2026-12-12": 17
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -559,7 +559,7 @@
             "2026-12-09": 64723,
             "2026-12-10": 112317,
             "2026-12-11": 93742,
-            "2026-12-12": 46830
+            "2026-12-12": 49584
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -4705,27 +4705,30 @@
     "australian-government-department-of-foreign-affairs-and-trad": {
       "seedId": "australia-awards-pakistan-intake",
       "programId": "australian-government-department-of-foreign-affairs-and-trad",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
-        "eligibility.nationalities"
+        "eligibility.nationalities",
+        "details",
+        "cycles[0].label",
+        "cycles[0].dates.opens"
       ],
       "attempts": 9,
-      "notes": "The official website for the Australia Awards Scholarships for Pakistan is currently inaccessible due to a verification challenge, preventing the extraction of specific program details, eligibility criteria, or application timelines.",
+      "notes": "The Australia Awards Scholarships for Pakistan are currently closed, with the next application cycle scheduled to reopen in early 2027. The program is managed by the Australian Government Department of Foreign Affairs and Trade (DFAT) and focuses on supporting scholars to contribute to development in Pakistan.",
       "sources": [
         "https://australiaawardspakistan.org/"
       ],
       "sourceHashes": {
-        "https://australiaawardspakistan.org/": "ec19877dc124a3f17a2543dbb11f50aba62ac4f60f356fcdb3700d387f2148e0",
+        "https://australiaawardspakistan.org/": "1656dea358880004135e90088b04bd91f41124424a3020dc53d183d607049ae6",
         "https://australiaawardspakistan.org/application-documentation-for-intake-2027/": "1a1ca38f4685b76c60f108c36f2b6681736aae4b1d5fe108b4fa5dfb9ec5b1b0",
         "https://australiaawardspakistan.org/wp-content/uploads/sites/7/2026/01/Country-Profile-Intake-2027.pdf": "a9b2319d0a90a899f8cac78e15cd033df939a69c345cf0a16ee1e1ae733533de"
       },
-      "lastResearchedAt": "2026-12-10T22:17:53.594Z",
-      "turns": 29,
-      "fetches": 9,
+      "lastResearchedAt": "2026-12-11T22:18:07.551Z",
+      "turns": 32,
+      "fetches": 10,
       "searches": 6,
-      "inputTokens": 54120,
-      "outputTokens": 12601,
+      "inputTokens": 60149,
+      "outputTokens": 13873,
       "lastError": null,
       "updatedAt": "2026-12-11T22:18:07.551Z"
     },

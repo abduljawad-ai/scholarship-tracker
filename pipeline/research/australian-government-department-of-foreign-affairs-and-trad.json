@@ -1,8 +1,8 @@
 {
   "programId": "australian-government-department-of-foreign-affairs-and-trad",
   "seedId": "australia-awards-pakistan-intake",
-  "researchedAt": "2026-12-10T22:17:53.594Z",
-  "notes": "The official website for the Australia Awards Scholarships for Pakistan is currently inaccessible due to a verification challenge, preventing the extraction of specific program details, eligibility criteria, or application timelines.",
+  "researchedAt": "2026-12-11T22:18:07.551Z",
+  "notes": "The Australia Awards Scholarships for Pakistan are currently closed, with the next application cycle scheduled to reopen in early 2027. The program is managed by the Australian Government Department of Foreign Affairs and Trade (DFAT) and focuses on supporting scholars to contribute to development in Pakistan.",
   "sources": [
     {
       "url": "https://australiaawardspakistan.org/",
@@ -11,21 +11,37 @@
       "class": "official-provider"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "cycles[0].dates.opens",
+      "value": "2027-01-01",
+      "sourceUrl": "https://australiaawardspakistan.org/",
+      "quote": "Applications for Australia Awards Scholarships will reopen in early 2027"
+    },
+    {
+      "field": "cycles[0].dates.opens",
+      "value": "2027-01-01",
+      "sourceUrl": "https://australiaawardspakistan.org/",
+      "quote": "Applications for Australia Awards Scholarships will reopen in early 2027"
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "sources[0].lastVerified",
-        "problem": "The date 2026-12-11 is in the future and cannot be verified."
+        "field": "cycles[0].dates.opens",
+        "problem": "The draft lists the opening date as null, but the provided support fact indicates it should be 2027-01-01 based on the source."
       }
     ],
     "fixes": {},
     "passedFields": [
-      "eligibility.nationalities"
+      "eligibility.nationalities",
+      "details",
+      "cycles[0].label",
+      "cycles[0].dates.opens"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:1",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -33,7 +49,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 4752,
-    "outputTokens": 948
+    "inputTokens": 6029,
+    "outputTokens": 1272
   }
 }
