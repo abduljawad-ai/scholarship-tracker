@@ -130,7 +130,7 @@
         "2026-12-09": 25,
         "2026-12-10": 38,
         "2026-12-11": 34,
-        "2026-12-12": 23
+        "2026-12-12": 24
       },
       "tokensByDay": {
         "2026-12-01": 113911,
@@ -144,7 +144,7 @@
         "2026-12-09": 35098,
         "2026-12-10": 65360,
         "2026-12-11": 61086,
-        "2026-12-12": 20411
+        "2026-12-12": 24899
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -399,7 +399,7 @@
             "2026-12-09": 3,
             "2026-12-10": 4,
             "2026-12-11": 4,
-            "2026-12-12": 2
+            "2026-12-12": 3
           },
           "tokensByDay": {
             "2026-12-01": 8700,
@@ -413,7 +413,7 @@
             "2026-12-09": 4969,
             "2026-12-10": 5257,
             "2026-12-11": 8171,
-            "2026-12-12": 1100
+            "2026-12-12": 5588
           },
           "cooldownUntil": "2026-12-01T18:02:44.934Z",
           "lastError": "lease failed",
@@ -4871,7 +4871,7 @@
     "ministry-of-foreign-affairs-mae-romania": {
       "seedId": "romanian-government-scholarships",
       "programId": "ministry-of-foreign-affairs-mae-romania",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "eligibility.minMarks",
@@ -4879,27 +4879,29 @@
         "guide.steps",
         "details",
         "cycles[0].apply.url",
-        "cycles[0].label"
+        "cycles[0].label",
+        "funding.tuitionCovered",
+        "eligibility.nationalities"
       ],
       "attempts": 23,
-      "notes": "The Ministry of Foreign Affairs (MAE) Scholarships are provided by the Romanian government for non-EU citizens, requiring candidates to have good academic results with a minimum average of 7 or a 'Good' score.",
+      "notes": "The Ministry of Foreign Affairs (MAE) Scholarships are provided by the Romanian government for non-EU citizens, requiring a minimum academic performance of at least 7 or a 'Good' score in previous studies.",
       "sources": [
         "https://scholarships.studyinromania.gov.ro/"
       ],
       "sourceHashes": {
-        "https://scholarships.studyinromania.gov.ro/": "6f215baae708ac296a3aca41d2538198f44a362f075d1beb38ec6ac19e32a7f5",
+        "https://scholarships.studyinromania.gov.ro/": "fbfa5fda11a4b4b22c4f988ff597f6f41732ea5a1e82180881f2af9c4673b07a",
         "https://studyinromania.gov.ro/mfa_2026-2027": "6cffaa97678a7266ff7d3f9a000a71f0eb9bda3b3cada011beb73283477dc97d",
         "https://scholarships.studyinromania.gov.ro/?page=about-the-programme": "bc34cafd4f444dfa8724656af2e06786f35a2f19849a67425fb9ef9670115f89",
         "https://scholarships.studyinromania.gov.ro/scholarship-auth": "a7c66b913f2a868630c096ef737e8bfe82eb0f410aaf98929f9ca92f86b9563b",
         "https://scholarships.studyinromania.gov.ro/scholarship-faq": "94aebfde4d42be57f41644c2bd61cf69c134ed66c5662b90993efc87a3bb9145",
         "https://scholarships.studyinromania.gov.ro/scholarship-about": "32277fcc1798dac5fab08ffb26142eec0a4a283886253b9d58a8c43c2608f370"
       },
-      "lastResearchedAt": "2026-12-09T22:17:52.893Z",
-      "turns": 113,
-      "fetches": 37,
+      "lastResearchedAt": "2026-12-11T22:18:07.551Z",
+      "turns": 116,
+      "fetches": 38,
       "searches": 9,
-      "inputTokens": 235291,
-      "outputTokens": 62915,
+      "inputTokens": 241602,
+      "outputTokens": 66224,
       "lastError": null,
       "updatedAt": "2026-12-11T22:18:07.551Z"
     },
