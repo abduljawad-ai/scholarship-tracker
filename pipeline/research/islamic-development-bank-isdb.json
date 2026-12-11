@@ -1,8 +1,8 @@
 {
   "programId": "islamic-development-bank-isdb",
   "seedId": "isdb-scholarship-programmes",
-  "researchedAt": "2026-12-10T22:17:53.594Z",
-  "notes": "The Islamic Development Bank (IsDB) announced the opening of applications for its Scholarship Programs for the Academic Year 2027-2028, encouraging all eligible candidates to apply.",
+  "researchedAt": "2026-12-11T22:18:07.551Z",
+  "notes": "The Islamic Development Bank (IsDB) announced the opening of applications for its Scholarship Programs for the Academic Year 2027-2028, encouraging all eligible candidates to apply. The page provides historical context but no specific details on eligibility, funded levels, application dates, or funding amounts.",
   "sources": [
     {
       "url": "https://www.isdb.org/scholarships",
@@ -23,11 +23,16 @@
     "ok": false,
     "problems": [
       {
+        "field": "eligibility.nationalities",
+        "problem": "The page does not explicitly state that Pakistani students are eligible; it mentions Member Countries and non-Member Countries, but does not confirm Pakistan's specific eligibility status for this program."
+      },
+      {
         "field": "cycles[0].apply.url",
-        "problem": "The draft leaves the apply URL as null, but the page provides a link to apply."
+        "problem": "The draft leaves the apply URL as null, but the page contains a link to apply."
       }
     ],
     "fixes": {
+      "eligibility.nationalities": [],
       "cycles[0].apply.url": "https://www.isdb.org/scholarships"
     },
     "passedFields": [
@@ -44,7 +49,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6062,
-    "outputTokens": 2132
+    "inputTokens": 6118,
+    "outputTokens": 2467
   }
 }
