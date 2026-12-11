@@ -3,7 +3,7 @@
 // page-level source list, and a missing value stays missing.
 import { mkdirSync, renameSync, writeFileSync } from "node:fs"
 import path from "node:path"
-import { deriveCycleStatus } from "../../src/lib/cycle-status"
+import { statusForCycle } from "../../src/lib/cycle-status"
 import {
   MIDDLE_GRADES,
   PRIMARY_GRADES,
@@ -71,11 +71,7 @@ function statusFor(
   today: string,
   fallback: Cycle["status"],
 ): Cycle["status"] {
-  if (fallback === "archived") return "archived"
-  // An explicit closure is final until the page reopens it; dates alone must
-  // never reopen a cycle the provider has closed.
-  if (fallback === "closed") return "closed"
-  return deriveCycleStatus({ opens: dates.opens, deadline: dates.deadline }, today) ?? fallback
+  return statusForCycle({ dates, status: fallback }, today)
 }
 
 function mergeExistingCycle(
@@ -169,7 +165,12 @@ export function mergeExtraction(
         : program.guide,
     details: extraction.details ?? program.details,
     sources: refreshProgramSources(program.sources, source.pageUrls, options.today),
-    cycles,
+    // A refresh may not mention every stored cycle. Re-derive the statuses of
+    // the cycles it did not touch too, so a passed deadline closes them.
+    cycles: cycles.map((cycle) => ({
+      ...cycle,
+      status: statusForCycle(cycle, options.today),
+    })),
     lastUpdated: options.now.toISOString(),
   }
 }
@@ -815,7 +816,12 @@ function mergeCycles(
       cycles.push(cycle)
     }
   }
-  return cycles
+  // Re-derive every cycle, including the stored ones this draft never
+  // mentioned: a deadline that passed since the last run must close them.
+  return cycles.map((cycle) => ({
+    ...cycle,
+    status: statusForCycle(cycle, today),
+  }))
 }
 
 function dedupeCycles(cycles: Cycle[]): Cycle[] {

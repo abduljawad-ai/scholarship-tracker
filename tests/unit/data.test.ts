@@ -16,6 +16,9 @@ test('multi-cycle program is active and nextCycle picks the live cycle', () => {
 })
 
 test('every seed cycle status matches its dates when the dates decide', () => {
+  // loadPrograms re-derives each status against today in Pakistan, so a
+  // deadline that passed after the last robot run cannot leave a cycle open.
+  const today = todayInPakistan(new Date())
   for (const program of loadPrograms()) {
     for (const cycle of program.cycles) {
       if (cycle.status === 'archived') continue
@@ -23,12 +26,7 @@ test('every seed cycle status matches its dates when the dates decide', () => {
       // even when the stored dates look open, so a stale date can never
       // reopen a cycle the page has closed. Dates only decide the rest.
       if (cycle.status === 'closed') continue
-      // Check each program against the day it was last published; a fixed
-      // calendar date would go stale as soon as a deadline passes. The
-      // pipeline derives status in Pakistan time, so slicing the UTC
-      // timestamp would be a day behind for runs published after midnight.
-      const publishedOn = todayInPakistan(new Date(program.lastUpdated))
-      const derived = deriveCycleStatus(cycle.dates, publishedOn)
+      const derived = deriveCycleStatus(cycle.dates, today)
       if (derived === null) continue
       expect(derived, `${program.programId}/${cycle.cycleId}`).toBe(cycle.status)
     }

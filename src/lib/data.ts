@@ -3,6 +3,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
+import { reconcileCycleStatuses, todayInPakistan } from "./cycle-status"
 import { parseProgram, type Program } from "./schema"
 
 export { activePrograms, archivedPrograms, isActive, nextCycle } from "./selectors"
@@ -26,6 +27,10 @@ export function loadProgramsFrom(dir: string): Program[] {
 
   const programs: Program[] = []
   const seen = new Map<string, string>() // programId -> filename
+  // A published status is a snapshot from the last robot run. Re-derive it on
+  // read so a deadline that passed after that run can never keep an Apply
+  // button on an expired cycle, even if the publish cron is late or skipped.
+  const today = todayInPakistan(new Date())
 
   for (const filename of filenames) {
     const filePath = path.join(dir, filename)
@@ -53,7 +58,10 @@ export function loadProgramsFrom(dir: string): Program[] {
       )
     }
     seen.set(program.programId, filename)
-    programs.push(program)
+    programs.push({
+      ...program,
+      cycles: reconcileCycleStatuses(program.cycles, today),
+    })
   }
 
   return programs

@@ -292,6 +292,20 @@ test('an archived cycle stays archived', () => {
   expect(merged.cycles[0]!.status).toBe('archived')
 })
 
+test('a refresh that omits a stored cycle still closes it after its deadline', () => {
+  const program = baseProgram()
+  const extraction = baseExtraction({
+    label: 'General intake',
+    dates: { opens: null, deadline: null, resultsDate: null, studyStart: null },
+    apply: { url: null, portalName: null, fee: null },
+  })
+
+  const merged = mergeExtraction(program, extraction, SOURCE, options({ today: '2027-12-02' }))
+
+  const stored = merged.cycles.find((cycle) => cycle.cycleId === '2027')
+  expect(stored!.status).toBe('closed')
+})
+
 test('identity fields are unchanged', () => {
   const program = baseProgram()
   const merged = mergeExtraction(program, baseExtraction(), SOURCE, options())
