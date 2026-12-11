@@ -1,7 +1,7 @@
 {
   "programId": "aga-khan-university-aku-karachi",
   "seedId": "aku-financial-assistance-programme",
-  "researchedAt": "2026-12-09T22:17:52.893Z",
+  "researchedAt": "2026-12-11T22:18:07.551Z",
   "notes": "The Aga Khan University (AKU) in Pakistan provides financial assistance to selected students who are unable to afford the tuition fees for their programmes. The university offers specific application forms for both new and onboard students, with procedures for application and award of financial assistance.",
   "sources": [
     {
@@ -29,12 +29,12 @@
     "ok": false,
     "problems": [
       {
-        "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the source indicates financial assistance is for students who have already secured admission to University programmes, meaning they are already enrolled or accepted at those levels."
+        "field": "funding.type",
+        "problem": "The funding is described as a combination of grant-in-aid and student loan, which is not strictly 'partial' as it can cover the cost of education to the extent possible."
       },
       {
-        "field": "details",
-        "problem": "The details block includes 'Application form for new students' and 'Application form for onboard students' which are not supported by the provided text excerpts as general overview information."
+        "field": "applicantStages",
+        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the source indicates financial assistance is available for students who have already secured admission to University programmes, which includes both new and onboard students."
       }
     ],
     "fixes": {},
@@ -43,7 +43,7 @@
       "fields",
       "eligibility.nationalities",
       "eligibility.other",
-      "funding.type",
+      "details",
       "cycles[0].label"
     ],
     "provider": "gemini",
@@ -55,7 +55,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 8163,
-    "outputTokens": 2028
+    "inputTokens": 8167,
+    "outputTokens": 2073
   }
 }
