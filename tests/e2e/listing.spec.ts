@@ -170,7 +170,11 @@ test('a rich listing renders the permanent reading sections', async ({ page }) =
 })
 
 test('a sparse listing omits sections it has no data for', async ({ page }) => {
-  await page.goto('/listing/knight-hennessy-scholars-stanford/')
+  // The fixture must be a record with no documents, no apply link, and no
+  // extra official-page blocks. The robot can enrich a listing on any run, so
+  // if this one fills in, pick another from the sparse set rather than
+  // weakening the assertion.
+  await page.goto('/listing/sindh-girls-stipend/')
   await expect(page.getByRole('heading', { name: /key dates/i }).first()).toBeVisible()
   await expect(page.getByRole('heading', { name: /documents/i })).toHaveCount(0)
   await expect(page.getByRole('heading', { name: /how to apply/i })).toHaveCount(0)
