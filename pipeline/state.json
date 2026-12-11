@@ -130,7 +130,7 @@
         "2026-12-09": 25,
         "2026-12-10": 38,
         "2026-12-11": 34,
-        "2026-12-12": 24
+        "2026-12-12": 26
       },
       "tokensByDay": {
         "2026-12-01": 113911,
@@ -144,7 +144,7 @@
         "2026-12-09": 35098,
         "2026-12-10": 65360,
         "2026-12-11": 61086,
-        "2026-12-12": 24899
+        "2026-12-12": 31626
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -164,7 +164,7 @@
             "2026-12-09": 4,
             "2026-12-10": 5,
             "2026-12-11": 5,
-            "2026-12-12": 3
+            "2026-12-12": 4
           },
           "tokensByDay": {
             "2026-12-01": 8376,
@@ -178,7 +178,7 @@
             "2026-12-09": 4647,
             "2026-12-10": 5448,
             "2026-12-11": 8408,
-            "2026-12-12": 1560
+            "2026-12-12": 4922
           },
           "cooldownUntil": null,
           "lastError": null,
@@ -202,7 +202,7 @@
             "2026-12-09": 3,
             "2026-12-10": 5,
             "2026-12-11": 5,
-            "2026-12-12": 3
+            "2026-12-12": 4
           },
           "tokensByDay": {
             "2026-12-01": 10260,
@@ -216,7 +216,7 @@
             "2026-12-09": 1556,
             "2026-12-10": 5481,
             "2026-12-11": 8639,
-            "2026-12-12": 1564
+            "2026-12-12": 4929
           },
           "cooldownUntil": "2026-12-01T18:01:04.926Z",
           "lastError": "lease failed",
@@ -472,7 +472,7 @@
         "2026-12-09": 68,
         "2026-12-10": 117,
         "2026-12-11": 69,
-        "2026-12-12": 54
+        "2026-12-12": 56
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -486,7 +486,7 @@
         "2026-12-09": 203647,
         "2026-12-10": 340796,
         "2026-12-11": 195414,
-        "2026-12-12": 168097
+        "2026-12-12": 175837
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -579,7 +579,7 @@
             "2026-12-09": 23,
             "2026-12-10": 39,
             "2026-12-11": 23,
-            "2026-12-12": 16
+            "2026-12-12": 18
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -593,7 +593,7 @@
             "2026-12-09": 70398,
             "2026-12-10": 110631,
             "2026-12-11": 69077,
-            "2026-12-12": 51672
+            "2026-12-12": 59412
           },
           "cooldownUntil": "2026-12-10T22:36:41.257Z",
           "lastError": "lease failed",
@@ -4799,18 +4799,21 @@
     "tempus-public-foundation-ministry-of-foreign-affairs-and-tra": {
       "seedId": "stipendium-hungaricum-programme",
       "programId": "tempus-public-foundation-ministry-of-foreign-affairs-and-tra",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
-        "fields",
+        "eligibility.nationalities",
         "funding.type",
         "funding.otherBenefits",
-        "cycles[0].label",
-        "applicantStages"
+        "guide.steps",
+        "guide.documents",
+        "guide.tips",
+        "details",
+        "cycles[0].label"
       ],
       "attempts": 23,
-      "notes": "The Stipendium Hungaricum Scholarship Programme, administered by the Tempus Public Foundation and the Hungarian Ministry of Foreign Affairs and Trade, offers fully‑funded study opportunities for international students at Hungarian universities. It covers tuition and accommodation, includes a compulsory Hungarian language and culture course, and requires maintaining a minimum average of 18 credits. Applications for the 2027‑2028 cycle will open soon.",
+      "notes": "The Stipendium Hungaricum Scholarship Programme, run by the Tempus Public Foundation and the Hungarian Ministry of Foreign Affairs and Trade, offers fully funded tuition and accommodation for bachelor, master and PhD studies in Hungary. Applications are submitted via the foundation's online system, with required documents such as a checklist, medical certificate and application guide, and applicants must stay updated on rights, credit requirements and a compulsory Hungarian language course.",
       "sources": [
         "https://stipendiumhungaricum.hu/apply/",
         "https://stipendiumhungaricum.hu/"
@@ -4821,14 +4824,14 @@
         "https://apply.stipendiumhungaricum.hu": "0faa0dfaf5a9bd83dfa59de74ae97308334cee452ba5828d6770a8c8bc4ba557",
         "https://apply.stipendiumhungaricum.hu/": "d5b42bb43e2b00f04fd4882d3e3c16a243603f04d1c0d8464e5e9231016505fe",
         "https://stipendiumhungaricum.hu/wp-content/uploads/2025/10/BA_MA_OTM_Call_for_Applications_2026_27.pdf": "1642e705b8dea778ed224b85597bfdce93ea7263b60a65136ebee474cc264a89",
-        "https://stipendiumhungaricum.hu/": "eca80ded11248f99feaa3f4218bcc4968d266e4aee3b42e7fd20f2b4a0259158"
+        "https://stipendiumhungaricum.hu/": "937b653034a38ed216675de11feb554cf1bec88cc85dd5f0f857bb4df1d27d8c"
       },
-      "lastResearchedAt": "2026-12-10T22:17:53.594Z",
-      "turns": 82,
-      "fetches": 45,
+      "lastResearchedAt": "2026-12-11T22:18:07.551Z",
+      "turns": 86,
+      "fetches": 47,
       "searches": 5,
-      "inputTokens": 202717,
-      "outputTokens": 58620,
+      "inputTokens": 212191,
+      "outputTokens": 64029,
       "lastError": null,
       "updatedAt": "2026-12-11T22:18:07.551Z"
     },
@@ -5307,7 +5310,7 @@
     "schwarzman-college-tsinghua-university": {
       "seedId": "schwarzman-scholars-program",
       "programId": "schwarzman-college-tsinghua-university",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -5317,7 +5320,7 @@
         "details",
         "cycles[0].label"
       ],
-      "attempts": 22,
+      "attempts": 23,
       "notes": "The Schwarzman Scholars Program is a prestigious, fully funded one-year master's degree in global affairs at Tsinghua University in Beijing, China, designed to cultivate future global leaders through an immersive curriculum and leadership development.",
       "sources": [
         "https://www.schwarzmanscholars.org/"
@@ -5335,7 +5338,7 @@
       "inputTokens": 142516,
       "outputTokens": 37884,
       "lastError": null,
-      "updatedAt": "2026-12-10T22:17:53.594Z"
+      "updatedAt": "2026-12-11T22:18:07.551Z"
     },
     "international-cooperation-and-development-fund-taiwanicdf": {
       "seedId": "taiwan-icdf-higher-education-scholarship",
@@ -5409,14 +5412,14 @@
     "islamic-development-bank-isdb": {
       "seedId": "isdb-scholarship-programmes",
       "programId": "islamic-development-bank-isdb",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "details",
         "cycles[0].label",
         "cycles[0].apply.url"
       ],
-      "attempts": 22,
+      "attempts": 23,
       "notes": "The Islamic Development Bank (IsDB) announced the opening of applications for its Scholarship Programs for the Academic Year 2027-2028, encouraging all eligible candidates to apply.",
       "sources": [
         "https://www.isdb.org/scholarships"
@@ -5437,7 +5440,7 @@
       "inputTokens": 191298,
       "outputTokens": 47654,
       "lastError": null,
-      "updatedAt": "2026-12-10T22:17:53.594Z"
+      "updatedAt": "2026-12-11T22:18:07.551Z"
     },
     "ministry-of-higher-education-kuwait-hec-pakistan": {
       "seedId": "hec-kuwait-government-scholarship",
