@@ -1,8 +1,8 @@
 {
   "programId": "tempus-public-foundation-ministry-of-foreign-affairs-and-tra",
   "seedId": "stipendium-hungaricum-programme",
-  "researchedAt": "2026-12-06T02:54:53.077Z",
-  "notes": "The Stipendium Hungaricum Scholarship Programme, established by the Hungarian Government and managed by the Tempus Public Foundation, offers international students the opportunity to pursue higher education in Hungary. The programme covers tuition fees and provides support for accommodation, aiming to foster internationalization and professional links between Hungary and students worldwide.",
+  "researchedAt": "2026-12-10T22:17:53.594Z",
+  "notes": "The Stipendium Hungaricum Scholarship Programme, administered by the Tempus Public Foundation and the Hungarian Ministry of Foreign Affairs and Trade, offers fully‑funded study opportunities for international students at Hungarian universities. It covers tuition and accommodation, includes a compulsory Hungarian language and culture course, and requires maintaining a minimum average of 18 credits. Applications for the 2027‑2028 cycle will open soon.",
   "sources": [
     {
       "url": "https://stipendiumhungaricum.hu/apply/",
@@ -17,83 +17,44 @@
       "class": "official-provider"
     }
   ],
-  "support": [
-    {
-      "field": "funding.type",
-      "value": "fully-funded",
-      "sourceUrl": "https://stipendiumhungaricum.hu/",
-      "quote": "As a Stipendium Hungaricum scholarship holder you will be able to focus on your academic advancement, as all your tuition fees will be covered, and your accommodation costs will be supported as well."
-    },
-    {
-      "field": "guide.steps",
-      "value": "Register in the online application system",
-      "sourceUrl": "https://stipendiumhungaricum.hu/apply/",
-      "quote": "All applications shall be submitted through the online application system of Tempus Public Foundation. After registration, the applicants are able to access the application system and upload the required documents."
-    },
-    {
-      "field": "guide.documents",
-      "value": "Medical certificate",
-      "sourceUrl": "https://stipendiumhungaricum.hu/apply/",
-      "quote": "Medical certificate\nClick here to download the mandatory medical certificate form."
-    },
-    {
-      "field": "eligibility.other",
-      "value": "Compulsory Hungarian as a foreign language and culture course for students starting in or after fall 2020",
-      "sourceUrl": "https://stipendiumhungaricum.hu/apply/",
-      "quote": "Please also take into consideration that the Hungarian as a foreign language and culture course (offered free of charge by the Host Institution) is compulsory for all Stipendium Hungaricum scholarship holders who begin their studies in or after the fall semester of 2020."
-    },
-    {
-      "field": "eligibility.other",
-      "value": "The Hungarian as a foreign language and culture course is compulsory for all Stipendium Hungaricum scholarship holders who begin their studies in or after the fall semester of 2020.",
-      "sourceUrl": "https://stipendiumhungaricum.hu/apply/",
-      "quote": "Please also take into consideration that the Hungarian as a foreign language and culture course (offered free of charge by the Host Institution) is compulsory for all Stipendium Hungaricum scholarship holders who begin their studies in or after the fall semester of 2020."
-    }
-  ],
+  "support": [],
   "verifier": {
     "ok": false,
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists bachelor and master as applicant stages, but the scholarship is for pursuing these degrees, not for students already holding them. The correct applicant stages for these levels are intermediate and bachelor respectively."
+        "problem": "The draft lists bachelor, master, and phd as applicant stages, but the scholarship is for students to pursue these degrees, not for those who already hold them."
       },
       {
-        "field": "eligibility.other",
-        "problem": "The credit requirement is incorrectly stated as a general requirement; the source specifies it applies only to bachelor, master, and one-tier master students."
+        "field": "details",
+        "problem": "The key requirements block includes a statement about credit requirements that the source explicitly limits to 'bachelor, master and one-tier master students only', which contradicts the general application of the rule implied in the draft."
       }
     ],
     "fixes": {
       "applicantStages": [
         "intermediate",
-        "bachelor"
-      ],
-      "eligibility.other": [
-        "Compulsory Hungarian as a foreign language and culture course for students starting in or after fall 2020",
-        "Credit minimum requirement of 18 credits on average over the last two semesters for bachelor, master, and one-tier master students"
+        "bachelor",
+        "master"
       ]
     },
     "passedFields": [
       "fundedLevels",
       "fields",
-      "eligibility.nationalities",
       "funding.type",
       "funding.otherBenefits",
-      "guide.steps",
-      "guide.documents",
-      "details",
       "cycles[0].label",
-      "applicantStages",
-      "eligibility.other"
+      "applicantStages"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
-    "warning": "same-provider-key",
-    "independent": false
+    "keyLabel": "gemini:2",
+    "warning": null,
+    "independent": true
   },
   "usage": {
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 8633,
-    "outputTokens": 2572
+    "inputTokens": 8439,
+    "outputTokens": 3383
   }
 }

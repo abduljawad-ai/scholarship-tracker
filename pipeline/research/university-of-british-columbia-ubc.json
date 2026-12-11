@@ -1,8 +1,8 @@
 {
   "programId": "university-of-british-columbia-ubc",
   "seedId": "ubc-international-scholars-program",
-  "researchedAt": "2026-12-06T02:54:53.077Z",
-  "notes": "The provided page excerpt only contains navigation links for UBC’s website and does not include specific information about the International Scholars Program such as eligibility, funding amount, application dates, or required documents.",
+  "researchedAt": "2026-12-10T22:17:53.594Z",
+  "notes": "The International Scholars Program is listed on UBC's website under the scholarships for international students. The page excerpt only provides navigation items, showing the program name but no specific details about eligibility, funding, dates, or application process.",
   "sources": [
     {
       "url": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/",
@@ -13,46 +13,32 @@
   ],
   "support": [
     {
-      "field": "fundedLevels",
+      "field": "eligibility.nationalities",
       "value": [
-        "bachelor"
+        "PK"
       ],
       "sourceUrl": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/",
-      "quote": "Undergraduate Programs and Admissions"
-    },
-    {
-      "field": "applicantStages",
-      "value": [
-        "intermediate"
-      ],
-      "sourceUrl": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/",
-      "quote": "International high schools"
+      "quote": "Scholarships and awards for international students"
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "fundedLevels",
-        "problem": "The funded level is missing; the source indicates this is an undergraduate program."
-      },
-      {
-        "field": "applicantStages",
-        "problem": "The applicant stage is missing; the source indicates this is for students applying to UBC."
+        "field": "eligibility.nationalities",
+        "problem": "The provided text does not explicitly state that Pakistani students are eligible, only that it is for international students."
       }
     ],
     "fixes": {
-      "fundedLevels": [
-        "bachelor"
-      ]
+      "eligibility.nationalities": []
     },
     "passedFields": [
+      "details",
       "cycles[0].label",
-      "fundedLevels",
-      "applicantStages"
+      "eligibility.nationalities"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:2",
     "warning": null,
     "independent": true
   },
@@ -60,7 +46,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6329,
-    "outputTokens": 1931
+    "inputTokens": 6371,
+    "outputTokens": 2010
   }
 }

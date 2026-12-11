@@ -1,8 +1,8 @@
 {
   "programId": "european-education-and-culture-executive-agency-eacea",
   "seedId": "erasmus-mundus-catalogue",
-  "researchedAt": "2026-12-06T02:54:53.077Z",
-  "notes": "The Erasmus Mundus Joint Masters (EMJM) is a prestigious scholarship program managed by the European Education and Culture Executive Agency (EACEA) under the European Union, offering master's level opportunities for international students.",
+  "researchedAt": "2026-12-10T22:17:53.594Z",
+  "notes": "The Erasmus Mundus Joint Masters (EMJM) scholarship is listed on the European Education and Culture Executive Agency catalogue page, which provides a generic overview without specific eligibility, funding, or application deadline details.",
   "sources": [
     {
       "url": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
@@ -11,44 +11,31 @@
       "class": "official-provider"
     }
   ],
-  "support": [
-    {
-      "field": "cycles[0].apply.url",
-      "value": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
-      "sourceUrl": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
-      "quote": "Erasmus Mundus Catalogue"
-    }
-  ],
+  "support": [],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "details",
-        "problem": "The text 'Master’s opportunities for all' is not supported by the provided page excerpt."
-      },
-      {
-        "field": "sources[0].lastVerified",
-        "problem": "The date 2026-12-06 is in the future and cannot be verified."
+        "field": "cycles",
+        "problem": "The draft includes a specific cycle '2027-2028' which is not supported by the provided text; the text mentions a programming period 2021-2027 but does not define specific scholarship cycles."
       }
     ],
     "fixes": {},
     "passedFields": [
       "fundedLevels",
-      "applicantStages",
-      "eligibility.nationalities",
-      "cycles[0].apply.url",
+      "details",
       "cycles[0].label"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:1",
-    "warning": "same-provider-key",
-    "independent": false
+    "warning": null,
+    "independent": true
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6275,
-    "outputTokens": 1391
+    "inputTokens": 6641,
+    "outputTokens": 2155
   }
 }

@@ -1,19 +1,13 @@
 {
   "programId": "university-of-sydney",
   "seedId": "usyd-international-scholarships",
-  "researchedAt": "2026-12-02T21:13:36.405Z",
-  "notes": "I have successfully fetched the official page for the Vice-Chancellor's International Scholarships Scheme at the University of Sydney. The scholarship is for international students (including Pakistanis) applying for undergraduate or postgraduate coursework degrees. It is merit-based, automatic (no application required), and offers various amounts up to $60,000. I have all the necessary information to finish.",
+  "researchedAt": "2026-12-09T22:17:52.893Z",
+  "notes": "The official University of Sydney scholarships page provides only generic information about the availability of many scholarships each year, without specific details on the Vice-Chancellor's International Scholarships Scheme such as eligibility, funding amount, or application dates.",
   "sources": [
     {
       "url": "https://www.sydney.edu.au/scholarships/",
       "title": null,
       "parentUrl": null,
-      "class": "edu"
-    },
-    {
-      "url": "https://www.sydney.edu.au/scholarships/e/vice-chancellor-international-scholarships-scheme.html",
-      "title": null,
-      "parentUrl": "https://www.sydney.edu.au/scholarships/",
       "class": "edu"
     }
   ],
@@ -22,45 +16,31 @@
     "ok": false,
     "problems": [
       {
-        "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' as an applicant stage, but the scholarship is for students applying to a bachelor's degree, meaning they are at the 'intermediate' stage."
+        "field": "title",
+        "problem": "The title 'Vice-Chancellor's International Scholarships Scheme' is not mentioned in the provided source."
       },
       {
-        "field": "cycles[0].dates.deadline",
-        "problem": "The draft lists null for the deadline, but the source provides specific dates for Semester 1, 2027."
-      },
-      {
-        "field": "details",
-        "problem": "The details block contains a claim about a 'minimum semester average mark (SAM) of 65' which is not present in the provided source text."
+        "field": "cycles",
+        "problem": "The cycle '2024-2025' is not mentioned in the provided source."
       }
     ],
     "fixes": {
-      "applicantStages": [
-        "intermediate"
-      ],
-      "cycles[0].dates.deadline": "2026-11-16"
+      "title": null
     },
     "passedFields": [
-      "fundedLevels",
-      "fields",
-      "eligibility.nationalities",
-      "eligibility.other",
-      "funding.type",
-      "funding.currency",
-      "funding.otherBenefits",
-      "cycles[0].label",
-      "applicantStages",
-      "cycles[0].dates.deadline"
+      "details",
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
-    "warning": "same-provider-key"
+    "keyLabel": "gemini:2",
+    "warning": null,
+    "independent": true
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
-    "searches": 1,
-    "inputTokens": 8309,
-    "outputTokens": 1236
+    "searches": 0,
+    "inputTokens": 6246,
+    "outputTokens": 2240
   }
 }

@@ -1,19 +1,13 @@
 {
   "programId": "oead-austrian-agency-for-education-and-internationalisation",
   "seedId": "austrian-development-cooperation-scholarships",
-  "researchedAt": "2026-12-02T21:13:36.405Z",
-  "notes": "The OeAD (Austrian Agency for Education and Internationalisation) manages the grants.at database, which serves as the central repository for scholarships and research grants in Austria. While the database is accessible, specific program details for the 'Ernst Mach Grant - worldwide' were not extractable from the provided landing page excerpt, which focuses on the general organizational structure and navigation of the OeAD portal.",
+  "researchedAt": "2026-12-10T22:17:53.594Z",
+  "notes": "The Ernst Mach Grant is listed on the OeAD grants portal, but the provided excerpt contains only navigation items and no specific details about eligibility, funding, deadlines, or application procedures.",
   "sources": [
     {
       "url": "https://grants.at/en",
       "title": null,
       "parentUrl": null,
-      "class": "official-provider"
-    },
-    {
-      "url": "https://grants.at/en/?m=1&s=1&q=Ernst%20Mach%20Grant%20worldwide",
-      "title": null,
-      "parentUrl": "https://grants.at/en",
       "class": "official-provider"
     }
   ],
@@ -22,25 +16,30 @@
     "ok": false,
     "problems": [
       {
-        "field": "details",
-        "problem": "The provided excerpts do not contain information about the Ernst Mach Grant specifically, only general information about the OeAD."
+        "field": "title",
+        "problem": "The provided source does not contain information about an 'Ernst Mach Grant'."
+      },
+      {
+        "field": "sources[0].lastVerified",
+        "problem": "The date 2026-12-11 is in the future."
       }
     ],
     "fixes": {
-      "details": null
+      "title": null
     },
     "passedFields": [
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
-    "warning": "same-provider-key"
+    "keyLabel": "gemini:2",
+    "warning": null,
+    "independent": true
   },
   "usage": {
-    "turns": 14,
+    "turns": 3,
     "fetches": 1,
-    "searches": 3,
-    "inputTokens": 35339,
-    "outputTokens": 10198
+    "searches": 0,
+    "inputTokens": 6399,
+    "outputTokens": 1698
   }
 }

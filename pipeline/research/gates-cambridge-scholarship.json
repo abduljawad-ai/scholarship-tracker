@@ -1,8 +1,8 @@
 {
   "programId": "gates-cambridge-scholarship",
   "seedId": "program:gates-cambridge-scholarship",
-  "researchedAt": "2026-12-06T02:54:53.077Z",
-  "notes": "The Gates Cambridge Scholarship, offered by the Gates Cambridge Trust in the UK, provides around 70 fully funded postgraduate scholarships each year to international applicants for any subject at Cambridge, with selection based on intellectual ability, course choice, commitment to improving lives, and leadership potential.",
+  "researchedAt": "2026-12-10T22:17:53.594Z",
+  "notes": "The Gates Cambridge Scholarship, offered by the Gates Cambridge Trust in the United Kingdom, provides around 70 fully funded postgraduate scholarships each year to international applicants for any subject at Cambridge. Approximately two‑thirds are for PhD study and the selection is based on intellectual ability, course choice, commitment to improving lives and leadership potential.",
   "sources": [
     {
       "url": "https://www.gatescambridge.org/programme/the-scholarship/",
@@ -11,41 +11,29 @@
       "class": "official-provider"
     }
   ],
-  "support": [
-    {
-      "field": "details[0].text",
-      "value": "Each year Gates Cambridge offers around 70 full-cost scholarships to outstanding applicants from countries outside the UK to pursue a postgraduate degree in any subject available at the University of Cambridge.",
-      "sourceUrl": "https://www.gatescambridge.org/programme/the-scholarship/",
-      "quote": "Each year Gates Cambridge offers around 70 full-cost scholarships to outstanding applicants from countries outside the UK to pursue a postgraduate degree in any subject available at the University of Cambridge."
-    },
-    {
-      "field": "details[1].items",
-      "value": "outstanding intellectual ability; reasons for choice of course; a commitment to improving the lives of others; leadership potential",
-      "sourceUrl": "https://www.gatescambridge.org/programme/the-scholarship/",
-      "quote": "The selection criteria are:\noutstanding intellectual ability\nreasons for choice of course\na commitment to improving the lives of others\nleadership potential"
-    }
-  ],
+  "support": [],
   "verifier": {
     "ok": false,
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicantStages field incorrectly lists 'master' as an applicant stage for a scholarship that funds master's degrees; applicants for a master's degree must hold a bachelor's degree."
+        "problem": "The applicant must hold a bachelor's degree to apply for a PhD, and a bachelor's degree to apply for a master's. The current draft lists 'bachelor' and 'master' as applicant stages, which is inconsistent with the requirement to hold a degree to pursue a postgraduate degree."
       },
       {
-        "field": "sources[0].lastVerified",
-        "problem": "The lastVerified date is in the future (2026-12-06)."
+        "field": "cycles[0].status",
+        "problem": "The status 'upcoming' is an assumption not supported by the provided text."
       }
     ],
     "fixes": {},
     "passedFields": [
       "fundedLevels",
+      "eligibility.nationalities",
       "funding.type",
       "details",
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:2",
     "warning": null,
     "independent": true
   },
@@ -53,7 +41,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6053,
-    "outputTokens": 3228
+    "inputTokens": 5830,
+    "outputTokens": 2762
   }
 }

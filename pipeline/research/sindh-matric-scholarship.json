@@ -1,8 +1,8 @@
 {
   "programId": "sindh-matric-scholarship",
   "seedId": "sindh-matric",
-  "researchedAt": "2026-12-04T02:29:41.080Z",
-  "notes": "The Sindh School Education Scholarship Program (SSESP) is a government-led initiative by the Sindh Education Foundation, Government of Sindh, providing scholarships for students currently in Class VIII.",
+  "researchedAt": "2026-12-09T22:17:52.893Z",
+  "notes": "The Sindh School Education Scholarship Program (SSESP) is a government-funded initiative by the Sindh Education Foundation, Government of Sindh, specifically targeting students in Class VIII. The program provides educational support, with recent results for the 2026-27 academic year already announced.",
   "sources": [
     {
       "url": "https://www.sef.org.pk/scholarship",
@@ -39,6 +39,14 @@
       ],
       "sourceUrl": "https://www.sef.org.pk/scholarship",
       "quote": "Candidates may check Result by logging on SSESP Portal"
+    },
+    {
+      "field": "guide.steps",
+      "value": [
+        "Log on to the SSESP Portal to check results"
+      ],
+      "sourceUrl": "https://www.sef.org.pk/scholarship",
+      "quote": "Scholarship Application AY 2026-27 Result Announced - Candidates may check Result by logging on SSESP Portal"
     }
   ],
   "verifier": {
@@ -46,28 +54,28 @@
     "problems": [
       {
         "field": "cycles[0].status",
-        "problem": "The status is marked as closed, but the page indicates the application cycle for 2026-27 is active or has results announced, and the deadline provided in the draft is in the past relative to the current context."
+        "problem": "The status is marked as closed, but the page indicates the result for the 2026-27 cycle has been announced, implying the cycle is complete, but the deadline provided in the draft is in the past relative to the current date."
       },
       {
         "field": "guide.steps",
-        "problem": "The step 'Log on to the SSESP Portal to apply' is based on a quote about checking results, not applying."
+        "problem": "The guide step 'Log on to the SSESP Portal to apply' is inaccurate as the page states candidates log on to the portal to check results, not to apply."
       }
     ],
     "fixes": {
       "guide.steps": []
     },
     "passedFields": [
-      "fundedLevels",
       "applicantStages",
       "fields",
       "eligibility.nationalities",
       "eligibility.other",
       "details",
       "cycles[0].dates.deadline",
-      "cycles[0].label"
+      "cycles[0].label",
+      "guide.steps"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:1",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -75,7 +83,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 7173,
-    "outputTokens": 1941
+    "inputTokens": 7191,
+    "outputTokens": 2095
   }
 }

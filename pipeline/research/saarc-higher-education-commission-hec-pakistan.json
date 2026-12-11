@@ -1,8 +1,8 @@
 {
   "programId": "saarc-higher-education-commission-hec-pakistan",
   "seedId": "hec-saarc-chair-fellowship-scholarship",
-  "researchedAt": "2026-12-06T02:54:53.077Z",
-  "notes": "The Bangladesh University of Professionals (BUP) offers scholarships for students from SAARC countries, including Pakistan, for the 2026-27 academic session. The program provides an 80% tuition fee waiver for selected students, with specific eligibility and admission requirements determined by the university.",
+  "researchedAt": "2026-12-10T22:17:53.594Z",
+  "notes": "The Bangladesh University of Professionals (BUP) offers a scholarship program for students from SAARC countries, including Pakistan, for the 2026-27 academic session. The scholarship provides an 80% tuition fee waiver, reducing the cost to US$180 per semester, and is available for a limited number of seats per country. Applicants are required to apply directly to the university and must meet the institution's specific admission and eligibility criteria.",
   "sources": [
     {
       "url": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/SAARC-Scholarship.aspx",
@@ -19,34 +19,20 @@
   ],
   "support": [
     {
-      "field": "eligibility.nationalities",
-      "value": [
-        "PK"
-      ],
+      "field": "eligibility.other",
+      "value": "Must be a student from a SAARC country",
       "sourceUrl": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/SAARC-Scholarship.aspx",
-      "quote": "For Pakistan, BUP has announced four (04) seats with an 80% tuition fee waiver."
-    },
-    {
-      "field": "funding.otherBenefits",
-      "value": [
-        "80% tuition fee waiver"
-      ],
-      "sourceUrl": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/SAARC-Scholarship.aspx",
-      "quote": "Under the special scholarship arrangement, an 80% tuition fee waiver is available"
+      "quote": "The Office of International Affairs (OIA), Bangladesh University of Professionals (BUP), Bangladesh, has announced scholarships for students from SAARC countries for admission to the 2026–27 academic session."
     },
     {
       "field": "guide.steps",
-      "value": [
-        "Interested Pakistani students may apply directly to BUP subject to the University's eligibility and admission requirements."
-      ],
+      "value": "Apply directly to BUP",
       "sourceUrl": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/SAARC-Scholarship.aspx",
       "quote": "Interested Pakistani students may apply directly to BUP subject to the University's eligibility and admission requirements."
     },
     {
       "field": "guide.tips",
-      "value": [
-        "APPLICANTS ARE STRONGLY ADVISED TO REVIEW THE COMPLETE SCHOLARSHIP GUIDELINES, PARTICULARLY THE EXPENSES TO BE BORNE BY THE STUDENTS AND THOSE COVERED BY THE DONOR INSTITUTION, BEFORE APPLYING."
-      ],
+      "value": "Review the complete scholarship guidelines, particularly the expenses to be borne by the students and those covered by the donor institution, before applying.",
       "sourceUrl": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/SAARC-Scholarship.aspx",
       "quote": "NOTE: APPLICANTS ARE STRONGLY ADVISED TO REVIEW THE COMPLETE SCHOLARSHIP GUIDELINES, PARTICULARLY THE EXPENSES TO BE BORNE BY THE STUDENTS AND THOSE COVERED BY THE DONOR INSTITUTION, BEFORE APPLYING."
     }
@@ -56,16 +42,18 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicantStages field incorrectly includes bachelor and master, which are the levels being funded, rather than the prerequisite levels for applicants."
+        "problem": "The draft lists 'bachelor' as an applicant stage for a scholarship that funds bachelor degrees, which is incorrect unless the student is already enrolled. The excerpt does not specify the applicant's current stage, so it should be null or restricted to the appropriate entry level."
       },
       {
-        "field": "details",
-        "problem": "The details block contains a contradiction regarding the number of seats: it states 'four (04) seats' initially, then mentions 'applicable to a maximum of two students' later in the same paragraph."
+        "field": "fundedLevels",
+        "problem": "The excerpt only mentions admission to the 2026-27 academic session without explicitly stating the degree levels (bachelor/master). The draft assumes these levels without source support."
       }
     ],
-    "fixes": {},
+    "fixes": {
+      "applicantStages": null,
+      "fundedLevels": null
+    },
     "passedFields": [
-      "fundedLevels",
       "fields",
       "eligibility.nationalities",
       "eligibility.other",
@@ -74,10 +62,11 @@
       "funding.otherBenefits",
       "guide.steps",
       "guide.tips",
+      "details",
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -85,7 +74,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 8798,
-    "outputTokens": 3014
+    "inputTokens": 8588,
+    "outputTokens": 2739
   }
 }

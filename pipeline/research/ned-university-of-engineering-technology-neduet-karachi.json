@@ -1,62 +1,108 @@
 {
   "programId": "ned-university-of-engineering-technology-neduet-karachi",
   "seedId": "neduet-scholarships",
-  "researchedAt": "2026-12-02T21:13:36.405Z",
-  "notes": "The NED University scholarship page acts as a directory for various external and internal financial aid programs. It does not list a single, unified scholarship with a specific deadline, but rather provides links to multiple programs. Since there is no single 'NED University Scholarship' program, I am finishing with the information available.",
+  "researchedAt": "2026-12-07T22:17:52.350Z",
+  "notes": "The NED University of Engineering & Technology provides a centralized directory for various scholarship opportunities, including those offered by the Higher Education Commission (HEC) of Pakistan. The university maintains a dedicated portal for students to access information regarding financial aid and external scholarship programs.",
   "sources": [
     {
       "url": "https://www.neduet.edu.pk/scholarships-NED",
       "title": null,
       "parentUrl": null,
       "class": "edu"
+    },
+    {
+      "url": "https://www.neduet.edu.pk/HEC-opportunities",
+      "title": null,
+      "parentUrl": "https://www.neduet.edu.pk/scholarships-NED",
+      "class": "edu"
     }
   ],
   "support": [
     {
+      "field": "guide.steps",
+      "value": "To See the Scholarship List, Click Here.",
+      "sourceUrl": "https://www.neduet.edu.pk/scholarships-NED",
+      "quote": "To See the Scholarship List, Click Here."
+    },
+    {
       "field": "cycles[0].apply.url",
       "value": "https://www.neduet.edu.pk/scholarships-NED",
       "sourceUrl": "https://www.neduet.edu.pk/scholarships-NED",
-      "quote": "To See the Scholarship List, Click Here."
+      "quote": "Scholarships NED"
+    },
+    {
+      "field": "fundedLevels",
+      "value": "bachelor",
+      "sourceUrl": "https://www.neduet.edu.pk/scholarships-NED",
+      "quote": "Semester Registration (Undergraduate)"
+    },
+    {
+      "field": "fundedLevels",
+      "value": "master",
+      "sourceUrl": "https://www.neduet.edu.pk/scholarships-NED",
+      "quote": "Semester Registration (Postgraduate)"
+    },
+    {
+      "field": "fundedLevels",
+      "value": "phd",
+      "sourceUrl": "https://www.neduet.edu.pk/scholarships-NED",
+      "quote": "Ph.D. Student Portal"
+    },
+    {
+      "field": "applicantStages",
+      "value": "bachelor",
+      "sourceUrl": "https://www.neduet.edu.pk/scholarships-NED",
+      "quote": "Semester Registration (Undergraduate)"
+    },
+    {
+      "field": "applicantStages",
+      "value": "master",
+      "sourceUrl": "https://www.neduet.edu.pk/scholarships-NED",
+      "quote": "Semester Registration (Postgraduate)"
+    },
+    {
+      "field": "applicantStages",
+      "value": "phd",
+      "sourceUrl": "https://www.neduet.edu.pk/scholarships-NED",
+      "quote": "Ph.D. Student Portal"
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "applicantStages",
-        "problem": "The draft lists bachelor, master, and phd as applicant stages, but the page only indicates the university provides a directory for enrolled students, not that it is a scholarship for prospective students at those levels."
+        "field": "fundedLevels",
+        "problem": "The draft does not specify any funded levels, but the university offers scholarships for various academic programs."
       },
       {
-        "field": "details",
-        "problem": "The text mentions 'HEC-funded scholarships' and 'Ma'Jee Scholarship Endowment Fund' which are not explicitly described in the provided page excerpt as being part of a 'centralized directory' managed by the university."
+        "field": "applicantStages",
+        "problem": "The draft does not specify any applicant stages."
       }
     ],
     "fixes": {
-      "applicantStages": [
-        "bachelor",
-        "master",
-        "phd"
-      ],
-      "details": null
+      "fundedLevels": null,
+      "applicantStages": null
     },
     "passedFields": [
-      "fundedLevels",
       "fields",
       "eligibility.nationalities",
-      "eligibility.other",
+      "guide.steps",
+      "details",
       "cycles[0].apply.url",
       "cycles[0].label",
+      "fundedLevels",
       "applicantStages"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:2",
-    "warning": "same-provider-key"
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
-    "turns": 2,
-    "fetches": 1,
+    "turns": 3,
+    "fetches": 2,
     "searches": 0,
-    "inputTokens": 4815,
-    "outputTokens": 1479
+    "inputTokens": 8131,
+    "outputTokens": 1886
   }
 }

@@ -1,8 +1,8 @@
 {
   "programId": "world-bank-government-of-japan",
   "seedId": "world-bank-jjwbgsp-scholarship",
-  "researchedAt": "2026-12-02T21:13:36.405Z",
-  "notes": "The JJ/WBGSP is a master's level scholarship for mid-career professionals from developing countries, including Pakistan. The official page confirms the program is active and provides links to application guidelines for two windows, though specific dates for the current cycle are not explicitly listed on the landing page beyond the mention that they have been announced.",
+  "researchedAt": "2026-12-09T22:17:52.893Z",
+  "notes": "The Joint Japan/World Bank Graduate Scholarship Program (JJ/WBGSP) provides funding for graduate-level studies, with specific application windows for developing country nationals and Japanese nationals. The program is currently active, though specific application windows for certain cohorts have closed.",
   "sources": [
     {
       "url": "https://www.worldbank.org/en/programs/scholarships",
@@ -13,10 +13,10 @@
   ],
   "support": [
     {
-      "field": "eligibility.nationalities",
-      "value": "PK",
+      "field": "guide.tips",
+      "value": "I strongly encourage women to apply for this scholarship to create a lasting impact on future generations.",
       "sourceUrl": "https://www.worldbank.org/en/programs/scholarships",
-      "quote": "JJ/WBGSP has enabled more than 7,000 mid-career professionals from 160 developing countries and Japan to complete graduate degrees in development-related fields."
+      "quote": "\"I strongly encourage women to apply for this scholarship to create a lasting impact on future generations.\""
     }
   ],
   "verifier": {
@@ -24,32 +24,41 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' as the applicant stage, but the program requires applicants to be mid-career professionals who already hold a bachelor's degree, making 'bachelor' an incorrect stage for a graduate scholarship."
+        "problem": "The scholarship is for mid-career professionals, not bachelor students."
+      },
+      {
+        "field": "funding.type",
+        "problem": "The source states the Government of Japan solely funds the JJ/WBGSP, implying full funding."
+      },
+      {
+        "field": "funding.tuitionCovered",
+        "problem": "The source indicates the program covers graduate degrees, which typically includes tuition."
       }
     ],
     "fixes": {
-      "applicantStages": []
+      "applicantStages": [],
+      "funding.tuitionCovered": true
     },
     "passedFields": [
       "fundedLevels",
       "fields",
-      "eligibility.minDegree",
       "eligibility.nationalities",
       "eligibility.other",
-      "funding.type",
-      "funding.otherBenefits",
+      "guide.tips",
       "details",
-      "cycles[0].label"
+      "cycles[0].label",
+      "funding.tuitionCovered"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:8",
-    "warning": "same-provider-key"
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
-    "turns": 2,
+    "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 4920,
-    "outputTokens": 1637
+    "inputTokens": 6437,
+    "outputTokens": 1594
   }
 }

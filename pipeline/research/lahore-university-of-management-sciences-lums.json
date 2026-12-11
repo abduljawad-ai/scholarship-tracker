@@ -1,13 +1,19 @@
 {
   "programId": "lahore-university-of-management-sciences-lums",
   "seedId": "lums-financial-aid-program",
-  "researchedAt": "2026-12-02T21:13:36.405Z",
-  "notes": "I have reviewed the LUMS Financial Aid page. It provides a high-level overview of the National Outreach Programme (NOP), Merit Scholarships, and Need-based Financial Aid, but does not provide specific application deadlines, portals, or detailed eligibility criteria on the landing page itself. I have sufficient information to conclude that the page is a directory for various programs rather than a single application page.",
+  "researchedAt": "2026-12-10T22:17:53.594Z",
+  "notes": "The Lahore University of Management Sciences (LUMS) provides financial aid and scholarship opportunities for students, including the National Outreach Programme, as detailed on their official financial aid portal.",
   "sources": [
     {
       "url": "https://lums.edu.pk/financial-aid",
       "title": null,
       "parentUrl": null,
+      "class": "edu"
+    },
+    {
+      "url": "https://lums.edu.pk/",
+      "title": null,
+      "parentUrl": "https://lums.edu.pk/financial-aid",
       "class": "edu"
     }
   ],
@@ -24,11 +30,11 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the provided page excerpt does not contain information confirming these specific applicant stages for financial aid eligibility."
+        "problem": "The applicantStages field incorrectly lists bachelor and master as stages, which implies the scholarship is for students already enrolled in those levels, but the draft does not clarify if this is for current students or prospective applicants. Furthermore, the provided excerpts do not confirm the eligibility stages for these specific programs."
       },
       {
         "field": "details",
-        "problem": "The details block mentions 'National Outreach Programme (NOP)', 'Merit Scholarships', and 'Need-based Financial Aid', but the provided page excerpt only lists these as navigation links/headings and does not provide descriptive text confirming these programs are available to support students across undergraduate and graduate levels."
+        "problem": "The details section mentions the 'National Outreach Programme' as a specific scholarship, but the provided excerpts do not contain sufficient information to verify the details of this program or its eligibility criteria."
       }
     ],
     "fixes": {
@@ -36,21 +42,22 @@
     },
     "passedFields": [
       "fundedLevels",
+      "fields",
       "eligibility.nationalities",
       "eligibility.other",
-      "funding.type",
       "cycles[0].apply.url",
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
-    "warning": "same-provider-key"
+    "keyLabel": "gemini:1",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
-    "turns": 2,
-    "fetches": 1,
+    "turns": 4,
+    "fetches": 2,
     "searches": 0,
-    "inputTokens": 4519,
-    "outputTokens": 1510
+    "inputTokens": 8498,
+    "outputTokens": 1685
   }
 }

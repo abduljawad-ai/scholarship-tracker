@@ -1,22 +1,40 @@
 {
   "programId": "national-university-of-sciences-and-technology-nust-islamaba",
   "seedId": "nust-need-based-financial-aid",
-  "researchedAt": "2026-12-02T21:13:36.405Z",
-  "notes": "I have accessed the NUST scholarships page. It confirms the existence of a 'Need Based Financial Aid' program for undergraduate students. The page provides links to documentation requirements and application guidelines but does not list specific deadlines or application portals directly on the main landing page. I have sufficient information to draft the entry based on the available details.",
+  "researchedAt": "2026-12-09T22:17:52.893Z",
+  "notes": "The NUST Need-Based Scholarship is a financial aid program provided by the National University of Sciences and Technology (NUST) in Pakistan, designed to support students from underprivileged backgrounds to ensure they are not turned away due to a lack of financial resources.",
   "sources": [
     {
       "url": "https://nust.edu.pk/admissions/scholarships/",
       "title": null,
       "parentUrl": null,
       "class": "edu"
+    },
+    {
+      "url": "https://nust.edu.pk/",
+      "title": null,
+      "parentUrl": "https://nust.edu.pk/admissions/scholarships/",
+      "class": "edu"
     }
   ],
   "support": [
     {
-      "field": "cycles[0].apply.url",
-      "value": "https://nust.edu.pk/admissions/scholarships/",
+      "field": "eligibility.other",
+      "value": "Students from underprivileged backgrounds",
       "sourceUrl": "https://nust.edu.pk/admissions/scholarships/",
-      "quote": "NUST’s need-based scholarship programme is one of the most robust and effective in the country."
+      "quote": "NUST not only attracts students from across all strata of society, but also ensures that qualifying students from underprivileged backgrounds are not turned away due to lack of financial resources."
+    },
+    {
+      "field": "guide.steps",
+      "value": "Review Need Based Financial Aid guidelines",
+      "sourceUrl": "https://nust.edu.pk/admissions/scholarships/",
+      "quote": "GUIDELINES TO SUBMIT NEED BASED FINANCIAL AID APPLICATION FORM (NFAAF)"
+    },
+    {
+      "field": "guide.documents",
+      "value": "Need Based Financial Aid Application Form (NFAAF)",
+      "sourceUrl": "https://nust.edu.pk/admissions/scholarships/",
+      "quote": "GUIDELINES TO SUBMIT NEED BASED FINANCIAL AID APPLICATION FORM (NFAAF)"
     }
   ],
   "verifier": {
@@ -24,40 +42,30 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' as the applicant stage for a need-based scholarship, but the page indicates this is financial aid for students already enrolled in undergraduate programs, which is correct; however, the draft lacks evidence for the specific eligibility criteria or the 'unknown' funding type."
-      },
-      {
-        "field": "funding.type",
-        "problem": "The page explicitly mentions 'Need Based Financial Aid' and 'Deferment of Tuition Fee', so 'unknown' is inaccurate."
-      },
-      {
-        "field": "funding.tuitionCovered",
-        "problem": "The page mentions 'Deferment of Tuition Fee', which implies tuition-related support, contradicting the 'false' value."
+        "problem": "The draft lists 'bachelor' as the applicant stage for a need-based scholarship, which implies the student is already enrolled. However, the scholarship is for undergraduate students, and the applicant stage should reflect the entry level (intermediate) for new students, or be corrected if it only applies to existing students."
       }
     ],
-    "fixes": {
-      "funding.type": "need-based",
-      "funding.tuitionCovered": true
-    },
+    "fixes": {},
     "passedFields": [
       "fundedLevels",
+      "fields",
       "eligibility.nationalities",
       "eligibility.other",
+      "guide.steps",
+      "guide.documents",
       "details",
-      "cycles[0].apply.url",
-      "cycles[0].label",
-      "funding.type",
-      "funding.tuitionCovered"
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
-    "warning": "same-provider-key"
+    "keyLabel": "gemini:1",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
-    "turns": 2,
-    "fetches": 1,
+    "turns": 4,
+    "fetches": 2,
     "searches": 0,
-    "inputTokens": 5213,
-    "outputTokens": 1338
+    "inputTokens": 8189,
+    "outputTokens": 2156
   }
 }

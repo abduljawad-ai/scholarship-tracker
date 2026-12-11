@@ -1,7 +1,7 @@
 {
   "programId": "lums-national-outreach-programme",
   "seedId": "lums-national-outreach-programme",
-  "researchedAt": "2026-12-06T02:54:53.077Z",
+  "researchedAt": "2026-12-10T22:17:53.594Z",
   "notes": "The LUMS National Outreach Programme (NOP) is a scholarship initiative established in 2001 by the Lahore University of Management Sciences (LUMS) to provide financial assistance for undergraduate studies to academically exceptional students across Pakistan who have completed their Matriculation and FA/FSc.",
   "sources": [
     {
@@ -29,34 +29,15 @@
       "value": "Fill out the NOP Online Application before the deadline!",
       "sourceUrl": "https://nop.lums.edu.pk/",
       "quote": "Fill out the NOP Online Application before the deadline!"
-    },
-    {
-      "field": "cycles[0].apply.url",
-      "value": "https://nop.lums.edu.pk/",
-      "sourceUrl": "https://nop.lums.edu.pk/",
-      "quote": "Apply Now"
     }
   ],
   "verifier": {
-    "ok": false,
-    "problems": [
-      {
-        "field": "applicantStages",
-        "problem": "The draft lists 'matric' and 'intermediate' as applicant stages, but the source indicates the programme identifies students with these results to pursue undergraduate studies, implying they are applicants at the end of these stages or graduates, not necessarily currently enrolled in both."
-      },
-      {
-        "field": "cycles[0].apply.url",
-        "problem": "The draft has a null value for the apply URL, but the source page contains an 'Apply Now' button/link."
-      }
-    ],
-    "fixes": {
-      "applicantStages": [
-        "intermediate"
-      ],
-      "cycles[0].apply.url": "https://nop.lums.edu.pk/"
-    },
+    "ok": true,
+    "problems": [],
+    "fixes": {},
     "passedFields": [
       "fundedLevels",
+      "applicantStages",
       "fields",
       "eligibility.nationalities",
       "eligibility.other",
@@ -65,20 +46,18 @@
       "guide.steps",
       "details",
       "cycles[0].dates.deadline",
-      "cycles[0].label",
-      "applicantStages",
-      "cycles[0].apply.url"
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key",
     "independent": false
   },
   "usage": {
-    "turns": 4,
+    "turns": 3,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 8260,
-    "outputTokens": 1968
+    "inputTokens": 5401,
+    "outputTokens": 1022
   }
 }

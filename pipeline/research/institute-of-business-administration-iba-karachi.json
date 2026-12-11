@@ -1,22 +1,48 @@
 {
   "programId": "institute-of-business-administration-iba-karachi",
   "seedId": "iba-karachi-financial-assistance",
-  "researchedAt": "2026-12-02T21:13:36.405Z",
-  "notes": "I have reviewed the official IBA Karachi Financial Assistance page. The program covers need-based scholarships, Qarz-e-Hasna, and fee installments for students. Applications are submitted online via their portal. The page does not provide specific deadlines or eligibility criteria details, directing users to individual program pages instead.",
+  "researchedAt": "2026-12-10T22:17:53.594Z",
+  "notes": "The IBA Karachi Financial Assistance Program provides need-based support to eligible students through four primary mechanisms: the Fee Installment Plan, Qarz-e-Hasna, need-based scholarships, and the National Talent Hunt Program (NTHP) Orientation. The program is administered by the Financial Assistance department, which supports students across various academic levels at the Institute of Business Administration, Karachi.",
   "sources": [
     {
       "url": "https://www.iba.edu.pk/financialassistance/",
       "title": null,
       "parentUrl": null,
       "class": "edu"
+    },
+    {
+      "url": "https://www.iba.edu.pk/",
+      "title": null,
+      "parentUrl": "https://www.iba.edu.pk/financialassistance/",
+      "class": "edu"
     }
   ],
   "support": [
     {
-      "field": "cycles[0].apply.url",
-      "value": "https://www.iba.edu.pk/financialassistance/",
+      "field": "eligibility.nationalities",
+      "value": [
+        "PK"
+      ],
+      "sourceUrl": "https://www.iba.edu.pk/",
+      "quote": "70 Years of Shaping Pakistan’s Leaders and Redefining Excellence in Education"
+    },
+    {
+      "field": "guide.steps",
+      "value": [
+        "Review the relevant program guidelines and published application timelines",
+        "Check eligibility criteria for the specific program",
+        "Submit your application"
+      ],
       "sourceUrl": "https://www.iba.edu.pk/financialassistance/",
-      "quote": "Need-based scholarship applications are submitted online through the official Financial Assistance application portal."
+      "quote": "Students are encouraged to review the relevant program guidelines and published application timelines before submitting their applications."
+    },
+    {
+      "field": "guide.tips",
+      "value": [
+        "Students are encouraged to review the relevant program guidelines and published application timelines before submitting their applications."
+      ],
+      "sourceUrl": "https://www.iba.edu.pk/financialassistance/",
+      "quote": "Students are encouraged to review the relevant program guidelines and published application timelines before submitting their applications."
     }
   ],
   "verifier": {
@@ -24,15 +50,15 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the page indicates financial assistance is for enrolled students at IBA, which includes both levels. However, the draft implies these are the stages of the applicant, which is correct for enrolled students, but the list should be verified against the specific programs. The current list is acceptable, but the draft lacks specific eligibility criteria for these stages."
+        "problem": "The draft lists bachelor, master, and phd as applicant stages, but the source indicates these are students already enrolled at IBA Karachi, not applicants for a degree program."
       },
       {
-        "field": "details",
-        "problem": "The details block mentions the National Talent Hunt Program (NTHP) as a principal program, but the FAQ section clarifies that NTHP operates as a separate admissions and scholarship pathway, contradicting the grouping in the paragraph."
+        "field": "fields",
+        "problem": "The source does not list specific fields of study for the financial assistance program; it is a general institutional aid program."
       }
     ],
     "fixes": {
-      "details": null
+      "fields": []
     },
     "passedFields": [
       "fundedLevels",
@@ -40,18 +66,21 @@
       "eligibility.other",
       "funding.type",
       "funding.otherBenefits",
-      "cycles[0].apply.url",
+      "guide.steps",
+      "guide.tips",
+      "details",
       "cycles[0].label"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:2",
-    "warning": "same-provider-key"
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
-    "turns": 2,
-    "fetches": 1,
+    "turns": 4,
+    "fetches": 2,
     "searches": 0,
-    "inputTokens": 5181,
-    "outputTokens": 1636
+    "inputTokens": 8201,
+    "outputTokens": 2553
   }
 }

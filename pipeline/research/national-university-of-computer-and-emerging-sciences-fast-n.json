@@ -1,53 +1,66 @@
 {
   "programId": "national-university-of-computer-and-emerging-sciences-fast-n",
   "seedId": "fast-nuces-financial-aid-study-loans",
-  "researchedAt": "2026-12-02T21:13:36.405Z",
-  "notes": "FAST-NUCES offers various internal and external financial assistance programs. Internal options include merit-based scholarships for top position holders and interest-free study loans for indigent students. External options include government-funded programs (Sindh, Balochistan, Punjab, HEC) and alumni/community-based funds. No specific application deadlines are listed on the official page as these are managed internally.",
+  "researchedAt": "2026-12-10T22:17:53.594Z",
+  "notes": "The National University of Computer and Emerging Sciences (FAST-NUCES) provides information regarding financial assistance and scholarships on its official admissions portal, alongside specific academic requirements for its PhD programs.",
   "sources": [
     {
       "url": "https://nu.edu.pk/Admissions/Scholarship",
       "title": null,
       "parentUrl": null,
       "class": "edu"
+    },
+    {
+      "url": "https://nu.edu.pk/",
+      "title": null,
+      "parentUrl": "https://nu.edu.pk/Admissions/Scholarship",
+      "class": "edu"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "cycles[0].apply.url",
+      "value": "https://nu.edu.pk/Admissions/Scholarship",
+      "sourceUrl": "https://nu.edu.pk/Admissions/Scholarship",
+      "quote": "Financial Assistance/Scholarships"
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists bachelor, master, and phd as applicant stages, but the source only explicitly mentions merit scholarships for bachelor students and does not confirm eligibility for master or PhD applicants."
+        "problem": "The applicant stage for a PhD scholarship is typically a Master's degree holder, not a PhD student, unless the scholarship is for currently enrolled students. The draft incorrectly lists phd as the applicant stage."
       },
       {
-        "field": "details",
-        "problem": "The details block regarding 'Study Loan' mentions repayment terms (three months after graduation, four years completion) which are not present in the provided source excerpt."
+        "field": "fields",
+        "problem": "The provided fields (Computer Science, Civil Engineering, Electrical Engineering) are not explicitly listed as the only fields covered by the scholarship in the provided excerpts."
       }
     ],
     "fixes": {
       "applicantStages": [
-        "intermediate"
-      ]
+        "master"
+      ],
+      "fields": []
     },
     "passedFields": [
       "fundedLevels",
-      "fields",
       "eligibility.nationalities",
-      "eligibility.other",
-      "funding.type",
-      "funding.otherBenefits",
+      "details",
+      "cycles[0].apply.url",
       "cycles[0].label",
       "applicantStages"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
-    "warning": "same-provider-key"
+    "keyLabel": "gemini:8",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
-    "turns": 2,
-    "fetches": 1,
+    "turns": 3,
+    "fetches": 2,
     "searches": 0,
-    "inputTokens": 5747,
-    "outputTokens": 1727
+    "inputTokens": 5162,
+    "outputTokens": 997
   }
 }

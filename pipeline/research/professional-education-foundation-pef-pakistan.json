@@ -1,8 +1,8 @@
 {
   "programId": "professional-education-foundation-pef-pakistan",
   "seedId": "pef-financial-assistance",
-  "researchedAt": "2026-12-02T21:13:36.405Z",
-  "notes": "The Professional Education Foundation (PEF) provides interest-free loans for professional education in Pakistan. The website outlines a clear selection process involving institutional admission, financial verification, and committee review. It does not list specific application deadlines or a direct online application portal URL, as funding is coordinated through partner universities.",
+  "researchedAt": "2026-12-09T22:17:52.893Z",
+  "notes": "The Professional Education Foundation (PEF) provides scholarships for students in Pakistan based on financial need and academic performance. Eligibility is restricted to those with a monthly family income of PKR 75,000 or less, with selection determined by a scoring system that balances HSc marks and financial need, while providing an additional point for orphan applicants.",
   "sources": [
     {
       "url": "https://thepef.com/",
@@ -11,39 +11,50 @@
       "class": "official-provider"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "eligibility.other",
+      "value": "Total monthly family income must be PKR 75,000 or less.",
+      "sourceUrl": "https://thepef.com/",
+      "quote": "Your total monthly family income must be PKR 75,000 or less."
+    },
+    {
+      "field": "guide.tips",
+      "value": "Orphan applicants receive one additional point.",
+      "sourceUrl": "https://thepef.com/",
+      "quote": "Orphan applicants receive one additional point."
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' as the applicant stage, but the source does not specify the entry level (e.g., intermediate) required to apply for the scholarship."
+        "field": "eligibility.minMarks",
+        "problem": "The draft is missing the minimum academic requirement of 65% in HSc (Intermediate) mentioned in the source."
       },
       {
-        "field": "details",
-        "problem": "The 'Selection & Disbursement Process' section contains specific procedural steps (e.g., 'independent selection committee', 'direct allocation') that are not mentioned in the provided source text."
+        "field": "fundedLevels",
+        "problem": "The draft is missing the funded levels, which are implied to be professional tracks (medicine, law, engineering, or business) at the university level."
       }
     ],
-    "fixes": {
-      "applicantStages": null
-    },
+    "fixes": {},
     "passedFields": [
-      "fundedLevels",
-      "fields",
       "eligibility.nationalities",
       "eligibility.other",
-      "funding.type",
+      "guide.tips",
+      "details",
       "cycles[0].label"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:8",
-    "warning": "same-provider-key"
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
-    "turns": 2,
+    "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 5881,
-    "outputTokens": 854
+    "inputTokens": 5772,
+    "outputTokens": 1804
   }
 }

@@ -1,51 +1,61 @@
 {
   "programId": "aga-khan-university-aku-karachi",
   "seedId": "aku-financial-assistance-programme",
-  "researchedAt": "2026-12-02T21:13:36.405Z",
-  "notes": "The Aga Khan University (AKU) offers need-based financial assistance for admitted students. The assistance is determined after admission and consists of a combination of grants and interest-free loans. The application procedure is linked from the official page.",
+  "researchedAt": "2026-12-09T22:17:52.893Z",
+  "notes": "The Aga Khan University (AKU) in Pakistan provides financial assistance to selected students who are unable to afford the tuition fees for their programmes. The university offers specific application forms for both new and onboard students, with procedures for application and award of financial assistance.",
   "sources": [
     {
       "url": "https://www.aku.edu/admissions/fees-and-funding/Pages/financial-assistance-pk.aspx",
       "title": null,
       "parentUrl": null,
       "class": "edu"
+    },
+    {
+      "url": "https://www.aku.edu/admissions/fees-and-funding/Pages/home.aspx",
+      "title": null,
+      "parentUrl": "https://www.aku.edu/admissions/fees-and-funding/Pages/financial-assistance-pk.aspx",
+      "class": "edu"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "eligibility.other",
+      "value": "Selected students who are unable to afford fees",
+      "sourceUrl": "https://www.aku.edu/admissions/fees-and-funding/Pages/financial-assistance-pk.aspx",
+      "quote": "However, for students who are selected and are unable t"
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists bachelor, master, and phd as applicant stages, but these are the levels being funded for students already admitted to the university. The applicant stages should reflect that the student must be admitted to the program, not necessarily hold the degree they are applying for."
+        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the source indicates financial assistance is for students who have already secured admission to University programmes, meaning they are already enrolled or accepted at those levels."
+      },
+      {
+        "field": "details",
+        "problem": "The details block includes 'Application form for new students' and 'Application form for onboard students' which are not supported by the provided text excerpts as general overview information."
       }
     ],
-    "fixes": {
-      "applicantStages": [
-        "bachelor",
-        "master",
-        "phd"
-      ]
-    },
+    "fixes": {},
     "passedFields": [
       "fundedLevels",
+      "fields",
       "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
-      "funding.otherBenefits",
-      "details",
-      "cycles[0].label",
-      "applicantStages"
+      "cycles[0].label"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:2",
-    "warning": "same-provider-key"
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
-    "turns": 3,
-    "fetches": 1,
+    "turns": 4,
+    "fetches": 2,
     "searches": 0,
-    "inputTokens": 7640,
-    "outputTokens": 1735
+    "inputTokens": 8163,
+    "outputTokens": 2028
   }
 }
