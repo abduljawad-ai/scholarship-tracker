@@ -471,7 +471,7 @@
         "2026-12-09": 68,
         "2026-12-10": 117,
         "2026-12-11": 69,
-        "2026-12-12": 21
+        "2026-12-12": 24
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -485,7 +485,7 @@
         "2026-12-09": 203647,
         "2026-12-10": 340796,
         "2026-12-11": 195414,
-        "2026-12-12": 69803
+        "2026-12-12": 76539
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -544,7 +544,7 @@
             "2026-12-09": 23,
             "2026-12-10": 37,
             "2026-12-11": 35,
-            "2026-12-12": 7
+            "2026-12-12": 8
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -558,7 +558,7 @@
             "2026-12-09": 64723,
             "2026-12-10": 112317,
             "2026-12-11": 93742,
-            "2026-12-12": 21241
+            "2026-12-12": 23083
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -578,7 +578,7 @@
             "2026-12-09": 23,
             "2026-12-10": 39,
             "2026-12-11": 23,
-            "2026-12-12": 7
+            "2026-12-12": 9
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -592,7 +592,7 @@
             "2026-12-09": 70398,
             "2026-12-10": 110631,
             "2026-12-11": 69077,
-            "2026-12-12": 24489
+            "2026-12-12": 29383
           },
           "cooldownUntil": "2026-12-10T22:36:41.257Z",
           "lastError": "lease failed",
@@ -3582,7 +3582,7 @@
     "daad-epos": {
       "seedId": "daad",
       "programId": "daad-epos",
-      "status": "researching",
+      "status": "blocked",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -3610,12 +3610,12 @@
         "https://www.daad.de/en/studying-in-germany/scholarships/": "3f7b65cc29150da2829f2b46946ea8205c29f075fc01e2763d6e901d99b10bbb"
       },
       "lastResearchedAt": "2026-12-04T02:19:05.746Z",
-      "turns": 74,
+      "turns": 75,
       "fetches": 13,
       "searches": 1,
-      "inputTokens": 123162,
-      "outputTokens": 40066,
-      "lastError": null,
+      "inputTokens": 123515,
+      "outputTokens": 40300,
+      "lastError": "no page read",
       "updatedAt": "2026-12-11T22:18:07.551Z"
     },
     "erasmus-mundus-joint-masters": {
@@ -4093,7 +4093,7 @@
     "professional-education-foundation-pef-pakistan": {
       "seedId": "pef-financial-assistance",
       "programId": "professional-education-foundation-pef-pakistan",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "eligibility.nationalities",
@@ -4102,7 +4102,7 @@
         "details",
         "cycles[0].label"
       ],
-      "attempts": 8,
+      "attempts": 9,
       "notes": "The Professional Education Foundation (PEF) provides scholarships for students in Pakistan based on financial need and academic performance. Eligibility is restricted to those with a monthly family income of PKR 75,000 or less, with selection determined by a scoring system that balances HSc marks and financial need, while providing an additional point for orphan applicants.",
       "sources": [
         "https://thepef.com/"
@@ -4118,7 +4118,7 @@
       "inputTokens": 70876,
       "outputTokens": 10213,
       "lastError": null,
-      "updatedAt": "2026-12-09T22:17:52.893Z"
+      "updatedAt": "2026-12-11T22:18:07.551Z"
     },
     "peef-master-level-scholarships": {
       "seedId": "peef-master-level-scholarships",
@@ -5471,28 +5471,28 @@
     "dalda-foundation-trust": {
       "seedId": "dalda-foundation-scholarships",
       "programId": "dalda-foundation-trust",
-      "status": "failed",
-      "verification": "failed",
+      "status": "published",
+      "verification": "partial",
       "passedFields": [
         "eligibility.nationalities"
       ],
-      "attempts": 21,
+      "attempts": 22,
       "notes": "The provided official page for the Dalda Foundation Trust contains information regarding HR professional development and educational institutions, but it does not contain specific details regarding the Dalda Foundation Trust Scholarship program, its eligibility, funding, or application cycles.",
       "sources": [
         "https://daldafoundation.pk/"
       ],
       "sourceHashes": {
         "https://daldafoundation.pk/process-to-apply": "4431927f1c6ac44eb4b3c9a219a367039efe8ae2875abfee2e5b42f062daaa92",
-        "https://daldafoundation.pk/": "544ec300a7d3a23e9d03a3f646c2e344f95c09870063af86c312acc0aeec5626"
+        "https://daldafoundation.pk/": "f88d06a1a185e026a179045892afa800ae21063bfe43aa75d05a18f53fb0f52c"
       },
-      "lastResearchedAt": "2026-12-09T22:17:52.893Z",
-      "turns": 102,
-      "fetches": 22,
+      "lastResearchedAt": "2026-12-11T22:18:07.551Z",
+      "turns": 105,
+      "fetches": 23,
       "searches": 2,
-      "inputTokens": 256428,
-      "outputTokens": 55815,
-      "lastError": "no passed fields",
-      "updatedAt": "2026-12-10T22:17:53.594Z"
+      "inputTokens": 262201,
+      "outputTokens": 56778,
+      "lastError": null,
+      "updatedAt": "2026-12-11T22:18:07.551Z"
     },
     "ministry-for-europe-and-foreign-affairs-campus-france": {
       "seedId": "france-excellence-eiffel-scholarship",
