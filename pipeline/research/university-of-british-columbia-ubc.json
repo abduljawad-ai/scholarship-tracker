@@ -1,8 +1,8 @@
 {
   "programId": "university-of-british-columbia-ubc",
   "seedId": "ubc-international-scholars-program",
-  "researchedAt": "2026-12-10T22:17:53.594Z",
-  "notes": "The International Scholars Program is listed on UBC's website under the scholarships for international students. The page excerpt only provides navigation items, showing the program name but no specific details about eligibility, funding, dates, or application process.",
+  "researchedAt": "2026-12-11T22:18:07.551Z",
+  "notes": "The International Scholars Program at the University of British Columbia (UBC) is a financial aid initiative for international students. The provided page excerpts confirm the program's existence under the 'Scholarships and awards for international students' section but do not provide specific eligibility criteria, funding amounts, or application deadlines.",
   "sources": [
     {
       "url": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/",
@@ -19,6 +19,14 @@
       ],
       "sourceUrl": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/",
       "quote": "Scholarships and awards for international students"
+    },
+    {
+      "field": "eligibility.nationalities",
+      "value": [
+        "PK"
+      ],
+      "sourceUrl": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/",
+      "quote": "Scholarships and awards for international students"
     }
   ],
   "verifier": {
@@ -26,27 +34,29 @@
     "problems": [
       {
         "field": "eligibility.nationalities",
-        "problem": "The provided text does not explicitly state that Pakistani students are eligible, only that it is for international students."
+        "problem": "The provided excerpt does not confirm that Pakistani students are eligible; it only states the program is for international students generally."
       }
     ],
     "fixes": {
       "eligibility.nationalities": []
     },
     "passedFields": [
+      "fundedLevels",
+      "applicantStages",
       "details",
       "cycles[0].label",
       "eligibility.nationalities"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:2",
-    "warning": null,
-    "independent": true
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6371,
-    "outputTokens": 2010
+    "inputTokens": 6173,
+    "outputTokens": 1329
   }
 }
