@@ -1,8 +1,8 @@
 {
   "programId": "ghulam-ishaq-khan-institute-of-engineering-sciences-and-tech",
   "seedId": "giki-undergraduate-scholarships",
-  "researchedAt": "2026-12-10T22:17:53.594Z",
-  "notes": "The GIKI Undergraduate Scholarships and Financial Assistance page lists a variety of fully or partially funded scholarships for the 2025-26 academic year, targeting students domiciled in KP, Punjab, or rural areas, as well as merit‑based and need‑based awards for engineering and management programs.",
+  "researchedAt": "2026-12-11T22:18:07.551Z",
+  "notes": "The GIKI Undergraduate Scholarships and Financial Assistance program provides various merit and need-based funding opportunities for students admitted to the Ghulam Ishaq Khan Institute of Engineering Sciences and Technology. The scholarships range from fully funded to partial tuition support, with specific eligibility criteria based on domicile, family income, gender, and academic performance in the admission test.",
   "sources": [
     {
       "url": "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/",
@@ -17,43 +17,53 @@
       "class": "edu"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "eligibility.other",
+      "value": "KP domiciled with annual family income less than Rs. 1,200,000",
+      "sourceUrl": "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/",
+      "quote": "KP domiciled with annual family income less than Rs. 1,200,000"
+    },
+    {
+      "field": "funding.type",
+      "value": "fully-funded",
+      "sourceUrl": "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/",
+      "quote": "Following full or partial Scholarships and Financial Assistance are likely to be available for those to be admitted in the academic year 2025-26."
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'intermediate' as the applicant stage, but the scholarship is for students already admitted to or studying at the university level."
+        "problem": "The applicant stage for undergraduate scholarships is typically 'intermediate' (high school graduate), but the draft lists it correctly. However, the draft does not specify if this is for prospective or current students. The source indicates these are for those to be admitted or already admitted."
       },
       {
         "field": "details",
-        "problem": "The details table includes a column 'How to Apply' which was omitted from the draft's table structure, and the draft includes rows that are not fully supported by the provided text (e.g., the specific number of seats for some items)."
+        "problem": "The details block is empty/generic and does not provide the specific scholarship information found in the source."
       }
     ],
-    "fixes": {
-      "applicantStages": [
-        "bachelor"
-      ]
-    },
+    "fixes": {},
     "passedFields": [
       "fundedLevels",
       "fields",
       "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
-      "cycles[0].label",
-      "applicantStages"
+      "funding.currency",
+      "funding.otherBenefits",
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
-    "warning": null,
-    "independent": true
+    "keyLabel": "gemini:8",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 9436,
-    "outputTokens": 3389
+    "inputTokens": 9238,
+    "outputTokens": 2434
   }
 }
