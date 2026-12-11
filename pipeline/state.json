@@ -464,7 +464,7 @@
         "2026-12-09": 68,
         "2026-12-10": 117,
         "2026-12-11": 69,
-        "2026-12-12": 3
+        "2026-12-12": 6
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -478,7 +478,7 @@
         "2026-12-09": 203647,
         "2026-12-10": 340796,
         "2026-12-11": 195414,
-        "2026-12-12": 8970
+        "2026-12-12": 18354
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -537,7 +537,7 @@
             "2026-12-09": 23,
             "2026-12-10": 37,
             "2026-12-11": 35,
-            "2026-12-12": 1
+            "2026-12-12": 2
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -551,7 +551,7 @@
             "2026-12-09": 64723,
             "2026-12-10": 112317,
             "2026-12-11": 93742,
-            "2026-12-12": 2747
+            "2026-12-12": 5124
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -605,7 +605,8 @@
             "2026-12-08": 24,
             "2026-12-09": 22,
             "2026-12-10": 41,
-            "2026-12-11": 11
+            "2026-12-11": 11,
+            "2026-12-12": 2
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -618,7 +619,8 @@
             "2026-12-08": 66572,
             "2026-12-09": 68526,
             "2026-12-10": 117848,
-            "2026-12-11": 32595
+            "2026-12-11": 32595,
+            "2026-12-12": 7007
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -5827,21 +5829,24 @@
     "iba-karachi-nthp": {
       "seedId": "iba-karachi-nthp",
       "programId": "iba-karachi-nthp",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
+        "fundedLevels",
+        "applicantStages",
         "fields",
         "eligibility.minDegree",
         "eligibility.minMarks",
         "eligibility.nationalities",
         "eligibility.other",
-        "funding.type",
         "funding.otherBenefits",
         "details",
         "cycles[0].dates.opens",
         "cycles[0].dates.deadline",
         "cycles[0].apply.url",
-        "cycles[0].label"
+        "cycles[0].label",
+        "funding.type",
+        "funding.tuitionCovered"
       ],
       "attempts": 6,
       "notes": "The National Talent Hunt Program (NTHP) is a funded orientation and aptitude test preparation program offered by the Institute of Business Administration (IBA) Karachi, designed to assist financially deserving students from across Pakistan in preparing for undergraduate admission.",
@@ -5851,12 +5856,12 @@
       "sourceHashes": {
         "https://nthp.iba.edu.pk/": "7a4e2a22fef3f2ba029c78acfb459acd114ded71d56ed736815eb2081e995aa1"
       },
-      "lastResearchedAt": "2026-12-10T22:17:53.594Z",
-      "turns": 15,
-      "fetches": 5,
+      "lastResearchedAt": "2026-12-11T22:18:07.551Z",
+      "turns": 18,
+      "fetches": 6,
       "searches": 0,
-      "inputTokens": 38137,
-      "outputTokens": 13779,
+      "inputTokens": 45026,
+      "outputTokens": 16274,
       "lastError": null,
       "updatedAt": "2026-12-11T22:18:07.551Z"
     },

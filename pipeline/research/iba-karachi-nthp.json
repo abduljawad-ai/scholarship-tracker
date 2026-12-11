@@ -1,7 +1,7 @@
 {
   "programId": "iba-karachi-nthp",
   "seedId": "iba-karachi-nthp",
-  "researchedAt": "2026-12-10T22:17:53.594Z",
+  "researchedAt": "2026-12-11T22:18:07.551Z",
   "notes": "The National Talent Hunt Program (NTHP) is a funded orientation and aptitude test preparation program offered by the Institute of Business Administration (IBA) Karachi, designed to assist financially deserving students from across Pakistan in preparing for undergraduate admission.",
   "sources": [
     {
@@ -41,31 +41,34 @@
     "ok": false,
     "problems": [
       {
-        "field": "fundedLevels",
-        "problem": "The program is an orientation and training program, not a degree program, so it does not fund a bachelor level."
+        "field": "funding.type",
+        "problem": "The program is an orientation and training program, not a degree scholarship; therefore, it is not 'fully-funded' in the context of tuition or degree support."
       },
       {
-        "field": "applicantStages",
-        "problem": "The program is an orientation and training program, not a degree program, so it does not fund a bachelor level."
+        "field": "funding.tuitionCovered",
+        "problem": "The program is not a degree program and does not cover tuition."
       }
     ],
     "fixes": {
-      "fundedLevels": [],
-      "applicantStages": []
+      "funding.type": "other",
+      "funding.tuitionCovered": false
     },
     "passedFields": [
+      "fundedLevels",
+      "applicantStages",
       "fields",
       "eligibility.minDegree",
       "eligibility.minMarks",
       "eligibility.nationalities",
       "eligibility.other",
-      "funding.type",
       "funding.otherBenefits",
       "details",
       "cycles[0].dates.opens",
       "cycles[0].dates.deadline",
       "cycles[0].apply.url",
-      "cycles[0].label"
+      "cycles[0].label",
+      "funding.type",
+      "funding.tuitionCovered"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:2",
@@ -76,7 +79,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6884,
-    "outputTokens": 2531
+    "inputTokens": 6889,
+    "outputTokens": 2495
   }
 }
