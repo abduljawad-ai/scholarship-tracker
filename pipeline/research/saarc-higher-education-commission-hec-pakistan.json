@@ -1,7 +1,7 @@
 {
   "programId": "saarc-higher-education-commission-hec-pakistan",
   "seedId": "hec-saarc-chair-fellowship-scholarship",
-  "researchedAt": "2026-12-10T22:17:53.594Z",
+  "researchedAt": "2026-12-11T22:18:07.551Z",
   "notes": "The Bangladesh University of Professionals (BUP) offers a scholarship program for students from SAARC countries, including Pakistan, for the 2026-27 academic session. The scholarship provides an 80% tuition fee waiver, reducing the cost to US$180 per semester, and is available for a limited number of seats per country. Applicants are required to apply directly to the university and must meet the institution's specific admission and eligibility criteria.",
   "sources": [
     {
@@ -42,18 +42,19 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' as an applicant stage for a scholarship that funds bachelor degrees, which is incorrect unless the student is already enrolled. The excerpt does not specify the applicant's current stage, so it should be null or restricted to the appropriate entry level."
+        "problem": "The draft lists 'bachelor' as an applicant stage for a scholarship that funds bachelor degrees, which is incorrect unless the student is already enrolled. The excerpt does not specify the applicant's current stage, so it should be null or restricted to the entry-level requirement."
       },
       {
-        "field": "fundedLevels",
-        "problem": "The excerpt only mentions admission to the 2026-27 academic session without explicitly stating the degree levels (bachelor/master). The draft assumes these levels without source support."
+        "field": "funding.tuitionCovered",
+        "problem": "The draft states tuitionCovered is false, but the excerpt confirms an 80% tuition fee waiver, which implies partial coverage."
       }
     ],
     "fixes": {
       "applicantStages": null,
-      "fundedLevels": null
+      "funding.tuitionCovered": true
     },
     "passedFields": [
+      "fundedLevels",
       "fields",
       "eligibility.nationalities",
       "eligibility.other",
@@ -63,7 +64,8 @@
       "guide.steps",
       "guide.tips",
       "details",
-      "cycles[0].label"
+      "cycles[0].label",
+      "funding.tuitionCovered"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:2",
@@ -74,7 +76,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 8588,
-    "outputTokens": 2739
+    "inputTokens": 8582,
+    "outputTokens": 2772
   }
 }

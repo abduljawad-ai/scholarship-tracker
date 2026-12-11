@@ -130,7 +130,7 @@
         "2026-12-09": 25,
         "2026-12-10": 38,
         "2026-12-11": 34,
-        "2026-12-12": 9
+        "2026-12-12": 11
       },
       "tokensByDay": {
         "2026-12-01": 113911,
@@ -144,7 +144,7 @@
         "2026-12-09": 35098,
         "2026-12-10": 65360,
         "2026-12-11": 61086,
-        "2026-12-12": 4304
+        "2026-12-12": 5290
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -202,7 +202,7 @@
             "2026-12-09": 3,
             "2026-12-10": 5,
             "2026-12-11": 5,
-            "2026-12-12": 1
+            "2026-12-12": 2
           },
           "tokensByDay": {
             "2026-12-01": 10260,
@@ -216,7 +216,7 @@
             "2026-12-09": 1556,
             "2026-12-10": 5481,
             "2026-12-11": 8639,
-            "2026-12-12": 555
+            "2026-12-12": 1072
           },
           "cooldownUntil": "2026-12-01T18:01:04.926Z",
           "lastError": "lease failed",
@@ -253,7 +253,7 @@
             "2026-12-09": 3,
             "2026-12-10": 5,
             "2026-12-11": 4,
-            "2026-12-12": 1
+            "2026-12-12": 2
           },
           "tokensByDay": {
             "2026-12-01": 6720,
@@ -267,7 +267,7 @@
             "2026-12-09": 4838,
             "2026-12-10": 9240,
             "2026-12-11": 5788,
-            "2026-12-12": 548
+            "2026-12-12": 1017
           },
           "cooldownUntil": "2026-12-01T18:09:19.759Z",
           "lastError": "lease failed",
@@ -471,7 +471,7 @@
         "2026-12-09": 68,
         "2026-12-10": 117,
         "2026-12-11": 69,
-        "2026-12-12": 19
+        "2026-12-12": 21
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -485,7 +485,7 @@
         "2026-12-09": 203647,
         "2026-12-10": 340796,
         "2026-12-11": 195414,
-        "2026-12-12": 62845
+        "2026-12-12": 69803
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -544,7 +544,7 @@
             "2026-12-09": 23,
             "2026-12-10": 37,
             "2026-12-11": 35,
-            "2026-12-12": 6
+            "2026-12-12": 7
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -558,7 +558,7 @@
             "2026-12-09": 64723,
             "2026-12-10": 112317,
             "2026-12-11": 93742,
-            "2026-12-12": 18366
+            "2026-12-12": 21241
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -613,7 +613,7 @@
             "2026-12-09": 22,
             "2026-12-10": 41,
             "2026-12-11": 11,
-            "2026-12-12": 6
+            "2026-12-12": 7
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -627,7 +627,7 @@
             "2026-12-09": 68526,
             "2026-12-10": 117848,
             "2026-12-11": 32595,
-            "2026-12-12": 19990
+            "2026-12-12": 24073
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -3966,9 +3966,10 @@
     "saarc-higher-education-commission-hec-pakistan": {
       "seedId": "hec-saarc-chair-fellowship-scholarship",
       "programId": "saarc-higher-education-commission-hec-pakistan",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
+        "fundedLevels",
         "fields",
         "eligibility.nationalities",
         "eligibility.other",
@@ -3978,7 +3979,8 @@
         "guide.steps",
         "guide.tips",
         "details",
-        "cycles[0].label"
+        "cycles[0].label",
+        "funding.tuitionCovered"
       ],
       "attempts": 23,
       "notes": "The Bangladesh University of Professionals (BUP) offers a scholarship program for students from SAARC countries, including Pakistan, for the 2026-27 academic session. The scholarship provides an 80% tuition fee waiver, reducing the cost to US$180 per semester, and is available for a limited number of seats per country. Applicants are required to apply directly to the university and must meet the institution's specific admission and eligibility criteria.",
@@ -3990,12 +3992,12 @@
         "https://www.hec.gov.pk/english/HECAnnouncements/Pages/SAARC-Scholarship.aspx": "0ca6f529b9a9b76912d53b83987de310c2d71b33cbd7c706d5c8dbe23fc81780",
         "https://www.hec.gov.pk/english/HECAnnouncements/Pages/Announcements.aspx": "bfbadd4e38ac6e097569686469d41d3e0794aaa36009d06b419ecc3900781522"
       },
-      "lastResearchedAt": "2026-12-10T22:17:53.594Z",
-      "turns": 67,
-      "fetches": 34,
+      "lastResearchedAt": "2026-12-11T22:18:07.551Z",
+      "turns": 71,
+      "fetches": 36,
       "searches": 0,
-      "inputTokens": 140022,
-      "outputTokens": 48564,
+      "inputTokens": 148604,
+      "outputTokens": 51336,
       "lastError": null,
       "updatedAt": "2026-12-11T22:18:07.551Z"
     },
@@ -4071,7 +4073,7 @@
         "details",
         "cycles[0].label"
       ],
-      "attempts": 18,
+      "attempts": 19,
       "notes": "The Individual Financial Assistance (Education) program by Pakistan Bait-ul-Mal is a continuous welfare initiative for needy students in public-sector institutions. It is not a traditional scholarship with a fixed deadline or online portal; applications are processed on a case-by-case basis through PBM offices. I have sufficient information to conclude the draft.",
       "sources": [
         "https://pbm.gov.pk/projects.html"
@@ -4080,13 +4082,13 @@
         "https://pbm.gov.pk/projects.html": "6f5b31f8e776d100be735d02a8dd50a2f30a58dbda2434afdd5ff027f1fc736e"
       },
       "lastResearchedAt": "2026-12-02T21:13:36.405Z",
-      "turns": 64,
+      "turns": 65,
       "fetches": 3,
       "searches": 3,
-      "inputTokens": 94855,
-      "outputTokens": 19070,
+      "inputTokens": 95158,
+      "outputTokens": 19284,
       "lastError": "no page read",
-      "updatedAt": "2026-12-10T22:17:53.594Z"
+      "updatedAt": "2026-12-11T22:18:07.551Z"
     },
     "professional-education-foundation-pef-pakistan": {
       "seedId": "pef-financial-assistance",
@@ -4537,7 +4539,7 @@
     "fauji-foundation-pakistan": {
       "seedId": "fauji-foundation-educational-stipends",
       "programId": "fauji-foundation-pakistan",
-      "status": "blocked",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -4551,7 +4553,7 @@
         "cycles[0].apply.url",
         "cycles[0].dates.deadline"
       ],
-      "attempts": 22,
+      "attempts": 23,
       "notes": "The Fauji Foundation Educational Stipend Scheme is for children of ex-servicemen. It covers education from school to PhD. Applications are now exclusively online via the official portal. The scheme is open for the 2026-27 session with specific application windows for different groups.",
       "sources": [
         "https://www.fauji.org.pk/stipend.php"
@@ -4565,8 +4567,8 @@
       "searches": 0,
       "inputTokens": 108975,
       "outputTokens": 38123,
-      "lastError": "no page read",
-      "updatedAt": "2026-12-10T22:17:53.594Z"
+      "lastError": null,
+      "updatedAt": "2026-12-11T22:18:07.551Z"
     },
     "aga-khan-university-aku-karachi": {
       "seedId": "aku-financial-assistance-programme",
