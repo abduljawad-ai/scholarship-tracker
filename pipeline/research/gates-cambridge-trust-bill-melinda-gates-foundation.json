@@ -1,8 +1,8 @@
 {
   "programId": "gates-cambridge-trust-bill-melinda-gates-foundation",
   "seedId": "gates-cambridge-scholarship",
-  "researchedAt": "2026-12-10T22:17:53.594Z",
-  "notes": "The Gates Cambridge Scholarship is an international programme at the University of Cambridge supporting outstanding postgraduate students with a focus on social leadership and improving lives, founded in 2000 with a Gates Foundation gift and guided by values of Community, Learning, Internationality, Compassion and Change.",
+  "researchedAt": "2026-12-11T22:18:07.551Z",
+  "notes": "The Gates Cambridge Scholarship is an international postgraduate scholarship at the University of Cambridge, established in 2000 with a gift from the Gates Foundation, open to outstanding students worldwide who demonstrate social leadership and a desire to improve lives.",
   "sources": [
     {
       "url": "https://www.gatescambridge.org/",
@@ -19,6 +19,14 @@
       ],
       "sourceUrl": "https://www.gatescambridge.org/",
       "quote": "Gates Cambridge is an international scholarship programme"
+    },
+    {
+      "field": "applicantStages",
+      "value": [
+        "bachelor"
+      ],
+      "sourceUrl": "https://www.gatescambridge.org/",
+      "quote": "Gates Cambridge is an international scholarship programme at the University of Cambridge for outstanding postgraduate students"
     }
   ],
   "verifier": {
@@ -26,11 +34,11 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The scholarship is for postgraduate study; therefore, the applicant stage should be bachelor, not repeating the funded level. However, the draft lists bachelor, which is correct for a master's applicant, but the field is empty of other necessary stages for PhD applicants (master's degree holders)."
+        "problem": "The scholarship is for postgraduate study, so the applicant stage should be bachelor, not the funded level itself."
       },
       {
         "field": "eligibility.nationalities",
-        "problem": "The provided text does not state that the scholarship is restricted to Pakistani students; it is an international scholarship."
+        "problem": "The provided text does not confirm that the scholarship is specifically for Pakistani students."
       },
       {
         "field": "funding.tuitionCovered",
@@ -46,10 +54,11 @@
       "details",
       "cycles[0].label",
       "funding.tuitionCovered",
-      "eligibility.nationalities"
+      "eligibility.nationalities",
+      "applicantStages"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:8",
     "warning": null,
     "independent": true
   },
@@ -57,7 +66,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6222,
-    "outputTokens": 2518
+    "inputTokens": 6074,
+    "outputTokens": 2265
   }
 }
