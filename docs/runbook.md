@@ -5,7 +5,9 @@ app: Cloudflare Workers serves the files produced by `npm run build` from `dist/
 
 - **Hosting:** Cloudflare Workers static assets (free plan)
 - **Canonical URL:** `https://scholarships-pk.jawadabdul786110.workers.dev`
-- **Front door:** `https://scholarships-pk.pages.dev` (301 to the canonical host)
+- **Main front door:** `https://scholarships.jawadabdul786110.workers.dev` (301)
+- **Secondary aliases:** `https://scholarships-pk.pages.dev` and
+  `https://scholarship-tracker-6wv.pages.dev` (301)
 - **Deploy workflow:** `.github/workflows/pages.yml`
 - **Source:** GitHub repository, production branch `main`
 - **Build:** `npm run build`
@@ -15,30 +17,31 @@ app: Cloudflare Workers serves the files produced by `npm run build` from `dist/
 - **Data status:** `src/data/run-status.json` (`sample` or `live` + last successful run)
 
 is-a.dev rejected the registration because the site is not software-development
-related, so `scholarships.is-a.dev` cannot be claimed. `scholarships.workers.dev`
-cannot exist either: Cloudflare owns that zone, and every worker URL is
-`<worker-name>.<account-subdomain>.workers.dev`.
+related. `scholarships.workers.dev` cannot exist either: Cloudflare owns that
+zone, and every Worker URL is
+`<worker-name>.<account-subdomain>.workers.dev`. `worker.dev` is Cloudflare's own
+domain and also hands out no subdomains.
 
-`workers.dev` is the canonical host because it serves root-relative paths.
-`*.pages.dev` is kept only as the readable front door: some Pakistani networks
-blackhole the Pages edge ranges, so the front door must never be the only copy.
-If the canonical host is ever blocked, repoint the front door at the new host;
+The closest address that can exist is a Worker named `scholarships`:
+`https://scholarships.jawadabdul786110.workers.dev`. It is the main front door
+and 301s to the host that currently serves the site. When that host is blocked
+or moved, edit the `CANONICAL` value in `front-door/src/index.ts` and deploy;
 every shared link keeps working.
 
 ## One-time setup (owner)
 
 1. Add the repository secret `CLOUDFLARE_API_TOKEN` with **Workers Scripts:
-   Edit**. `.github/workflows/pages.yml` uses it to upload `dist/` on every
-   publish. Without it the publish step fails loudly; the site is never left
-   silently stale.
+   Edit**. `.github/workflows/pages.yml` uses it to upload `dist/` and the front
+   door on every publish. Without it the publish step fails loudly; the site is
+   never left silently stale.
 2. `.github/workflows/pages.yml` builds and publishes on every non-data push to
    `main`. Data commits carry `[CF-Pages-Skip]` and publish through the 07:00
    cron Worker instead, so a day of data commits becomes one publish.
-3. Keep the `scholarships-pk` Pages project as the front door. Its Git builds
-   stay paused; upload its `_redirects` by hand when the canonical host changes.
+3. Keep the two Pages projects as secondary aliases. Their Git builds stay
+   paused; upload their `_redirects` by hand when the running host changes.
 4. **Expected:** `/`, a listing page, `/about/`, `/my-applications/`,
    `/sitemap-index.xml`, and `/robots.txt` return 200 on the canonical origin,
-   an unknown path returns 404, and the front door returns a single 301.
+   an unknown path returns 404, and every front door returns a single 301.
 
 To publish by hand:
 
@@ -47,6 +50,7 @@ npm ci
 npm run check
 npm run build
 npx wrangler deploy --config wrangler.site.toml
+npx wrangler deploy --config front-door/wrangler.toml
 ```
 
 ### Production origin
@@ -61,8 +65,17 @@ All three must share this origin. Never use a per-deployment URL.
 
 ### Front door
 
-`https://scholarships-pk.pages.dev` is a Cloudflare Pages project with Git builds
-paused. It holds one file, `_redirects`:
+The main front door is the Worker in `front-door/`:
+
+```text
+scholarships.jawadabdul786110.workers.dev  ->  301  ->  scholarships-pk.jawadabdul786110.workers.dev
+```
+
+It keeps the path and query string. Deploy it with
+`npx wrangler deploy --config front-door/wrangler.toml`, or let `pages.yml` do it.
+
+The two Pages projects are extra aliases with the same behaviour. Each holds one
+file, `_redirects`:
 
 ```text
 /* https://scholarships-pk.jawadabdul786110.workers.dev/:splat 301
@@ -74,15 +87,15 @@ Upload it with:
 mkdir -p /tmp/front-door
 printf '/* https://scholarships-pk.jawadabdul786110.workers.dev/:splat 301\n' > /tmp/front-door/_redirects
 npx wrangler pages deploy /tmp/front-door --project-name scholarships-pk --commit-dirty=true
+npx wrangler pages deploy /tmp/front-door --project-name scholarship-tracker --commit-dirty=true
 ```
 
-Never delete the project: the name is globally unique, and releasing it would let
-someone publish a fake scholarship page on a link that was shared. Never
-re-enable its Git builds. `scholarship-tracker-6wv.pages.dev` is a second legacy
-project and should point at the same canonical host.
+Never delete the `scholarships-pk` project: the name is globally unique, and
+releasing it would let someone publish a fake scholarship page on a link that
+was shared. Never re-enable its Git builds.
 
-`public/_headers` is applied by the Workers host; the front door needs no headers
-of its own.
+`public/_headers` is applied by the Workers host; the front doors need no
+headers of their own.
 
 ## Daily timeline (Asia/Karachi)
 
@@ -140,7 +153,8 @@ Every publish is a new Workers version, so rollback needs no rebuild.
 1. **Site:** Cloudflare dashboard → **Workers & Pages** → `scholarships-pk` →
    **Deployments**, or
    `npx wrangler deployments list --config wrangler.site.toml`, then **Rollback**.
-2. **Front door:** it only holds a 301, so edit `_redirects` and upload it again.
+2. **Front door:** edit `CANONICAL` in `front-door/src/index.ts` and deploy it;
+   for the Pages aliases, re-upload their `_redirects` file.
 3. **Expected:** the canonical origin serves the older build immediately.
 4. Verify `/`, one listing page, `/archive/`, and `/sitemap-index.xml`.
 5. Fix forward on `main`; do not delete versions, because they are the rollback
@@ -612,7 +626,7 @@ demo banner stays. Never set `mode: "live"` by hand.
 | Build fails with “Invalid program file” | The message names the JSON file; fix it against `src/lib/schema.ts`. |
 | Sitemap or canonical URLs use the wrong domain | Update `site` in `astro.config.mjs` and the `Sitemap:` line in `public/robots.txt`. Use `https://scholarships-pk.jawadabdul786110.workers.dev`, never a version or hash URL. |
 | A push did not reach the site | Open the **Publish site** workflow run. A `[CF-Pages-Skip]` data commit is expected to skip. |
-| The front door serves an old page instead of redirecting | Re-upload its `_redirects` file (see “Front door”). The Pages project must keep Git builds paused. |
+| The front door points at the wrong host | Edit `CANONICAL` in `front-door/src/index.ts` and redeploy; for the Pages aliases, re-upload their `_redirects` file. |
 | “This project is disconnected from your Git account” | Only affects the legacy Cloudflare Pages projects; the site publishes from GitHub Actions to the Worker. |
 | “Report an issue” points at `OWNER/REPO` | Update `PUBLIC_REPO_URL` in `src/lib/constants.ts`. |
 | e2e fails because port 4322 is busy | Stop the stale preview; the Playwright config always builds fresh and refuses to reuse a server. |
