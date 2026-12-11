@@ -472,7 +472,7 @@
         "2026-12-09": 68,
         "2026-12-10": 117,
         "2026-12-11": 69,
-        "2026-12-12": 67
+        "2026-12-12": 71
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -486,7 +486,7 @@
         "2026-12-09": 203647,
         "2026-12-10": 340796,
         "2026-12-11": 195414,
-        "2026-12-12": 205863
+        "2026-12-12": 214261
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -579,7 +579,7 @@
             "2026-12-09": 23,
             "2026-12-10": 39,
             "2026-12-11": 23,
-            "2026-12-12": 23
+            "2026-12-12": 24
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -593,7 +593,7 @@
             "2026-12-09": 70398,
             "2026-12-10": 110631,
             "2026-12-11": 69077,
-            "2026-12-12": 73218
+            "2026-12-12": 75938
           },
           "cooldownUntil": "2026-12-10T22:36:41.257Z",
           "lastError": "lease failed",
@@ -614,7 +614,7 @@
             "2026-12-09": 22,
             "2026-12-10": 41,
             "2026-12-11": 11,
-            "2026-12-12": 23
+            "2026-12-12": 26
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -628,7 +628,7 @@
             "2026-12-09": 68526,
             "2026-12-10": 117848,
             "2026-12-11": 32595,
-            "2026-12-12": 73431
+            "2026-12-12": 79109
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -4446,13 +4446,13 @@
     "nus-singapore-scholarships": {
       "seedId": "nus-singapore-scholarships",
       "programId": "nus-singapore-scholarships",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
         "cycles[0].label"
       ],
-      "attempts": 22,
+      "attempts": 23,
       "notes": "The Science & Technology Undergraduate Scholarship is listed on NUS's scholarships page but no specific details about eligibility, funding, application dates, or process are provided in the excerpt.",
       "sources": [
         "https://nus.edu.sg/oam/scholarships"
@@ -4472,7 +4472,7 @@
       "inputTokens": 110427,
       "outputTokens": 29503,
       "lastError": null,
-      "updatedAt": "2026-12-10T22:17:53.594Z"
+      "updatedAt": "2026-12-11T22:18:07.551Z"
     },
     "unsw-international-scholarships": {
       "seedId": "unsw-international-scholarships",
@@ -5221,14 +5221,14 @@
     "university-of-british-columbia-ubc": {
       "seedId": "ubc-international-scholars-program",
       "programId": "university-of-british-columbia-ubc",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "details",
         "cycles[0].label",
         "eligibility.nationalities"
       ],
-      "attempts": 22,
+      "attempts": 23,
       "notes": "The International Scholars Program is listed on UBC's website under the scholarships for international students. The page excerpt only provides navigation items, showing the program name but no specific details about eligibility, funding, dates, or application process.",
       "sources": [
         "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/"
@@ -5244,7 +5244,7 @@
       "inputTokens": 124094,
       "outputTokens": 29585,
       "lastError": null,
-      "updatedAt": "2026-12-10T22:17:53.594Z"
+      "updatedAt": "2026-12-11T22:18:07.551Z"
     },
     "hec-law-graduates-scholarship-program": {
       "seedId": "hec-law-graduates-scholarship-program",
@@ -5721,13 +5721,13 @@
     "oead-austrian-agency-for-education-and-internationalisation": {
       "seedId": "austrian-development-cooperation-scholarships",
       "programId": "oead-austrian-agency-for-education-and-internationalisation",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "cycles[0].label"
       ],
       "attempts": 11,
-      "notes": "The Ernst Mach Grant is listed on the OeAD grants portal, but the provided excerpt contains only navigation items and no specific details about eligibility, funding, deadlines, or application procedures.",
+      "notes": "Only a generic navigation list from the OeAD grants website was available; no specific information about the Ernst Mach Grant (eligibility, dates, funding, application process) could be extracted.",
       "sources": [
         "https://grants.at/en"
       ],
@@ -5735,12 +5735,12 @@
         "https://grants.at/en": "d1c4ae201d3ec6e226920444c6cd34bbe97f85bb44baf8a9fe921a2ed0344078",
         "https://grants.at/en/?m=1&s=1&q=Ernst%20Mach%20Grant%20worldwide": "4e00c8ac3e7cb9cff8a9751f75d041b7a3dd99a83acfe13f7a24550500b01b68"
       },
-      "lastResearchedAt": "2026-12-10T22:17:53.594Z",
-      "turns": 45,
-      "fetches": 7,
+      "lastResearchedAt": "2026-12-11T22:18:07.551Z",
+      "turns": 48,
+      "fetches": 8,
       "searches": 13,
-      "inputTokens": 90344,
-      "outputTokens": 25342,
+      "inputTokens": 96761,
+      "outputTokens": 27116,
       "lastError": null,
       "updatedAt": "2026-12-11T22:18:07.551Z"
     },
