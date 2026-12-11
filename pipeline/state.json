@@ -130,7 +130,7 @@
         "2026-12-09": 25,
         "2026-12-10": 38,
         "2026-12-11": 34,
-        "2026-12-12": 22
+        "2026-12-12": 23
       },
       "tokensByDay": {
         "2026-12-01": 113911,
@@ -144,7 +144,7 @@
         "2026-12-09": 35098,
         "2026-12-10": 65360,
         "2026-12-11": 61086,
-        "2026-12-12": 16885
+        "2026-12-12": 20411
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -434,7 +434,7 @@
             "2026-12-09": 3,
             "2026-12-10": 4,
             "2026-12-11": 4,
-            "2026-12-12": 2
+            "2026-12-12": 3
           },
           "tokensByDay": {
             "2026-12-01": 52119,
@@ -448,7 +448,7 @@
             "2026-12-09": 4626,
             "2026-12-10": 9489,
             "2026-12-11": 7534,
-            "2026-12-12": 513
+            "2026-12-12": 4039
           },
           "cooldownUntil": "2026-12-01T18:02:37.848Z",
           "lastError": "lease failed",
@@ -472,7 +472,7 @@
         "2026-12-09": 68,
         "2026-12-10": 117,
         "2026-12-11": 69,
-        "2026-12-12": 51
+        "2026-12-12": 54
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -486,7 +486,7 @@
         "2026-12-09": 203647,
         "2026-12-10": 340796,
         "2026-12-11": 195414,
-        "2026-12-12": 161238
+        "2026-12-12": 168097
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -545,7 +545,7 @@
             "2026-12-09": 23,
             "2026-12-10": 37,
             "2026-12-11": 35,
-            "2026-12-12": 18
+            "2026-12-12": 19
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -559,7 +559,7 @@
             "2026-12-09": 64723,
             "2026-12-10": 112317,
             "2026-12-11": 93742,
-            "2026-12-12": 52524
+            "2026-12-12": 54251
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -614,7 +614,7 @@
             "2026-12-09": 22,
             "2026-12-10": 41,
             "2026-12-11": 11,
-            "2026-12-12": 17
+            "2026-12-12": 19
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -628,7 +628,7 @@
             "2026-12-09": 68526,
             "2026-12-10": 117848,
             "2026-12-11": 32595,
-            "2026-12-12": 57042
+            "2026-12-12": 62174
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -4735,15 +4735,17 @@
     "european-education-and-culture-executive-agency-eacea": {
       "seedId": "erasmus-mundus-catalogue",
       "programId": "european-education-and-culture-executive-agency-eacea",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
-        "details",
+        "applicantStages",
+        "eligibility.nationalities",
+        "cycles[0].apply.url",
         "cycles[0].label"
       ],
       "attempts": 23,
-      "notes": "The Erasmus Mundus Joint Masters (EMJM) scholarship is listed on the European Education and Culture Executive Agency catalogue page, which provides a generic overview without specific eligibility, funding, or application deadline details.",
+      "notes": "The Erasmus Mundus Joint Masters (EMJM) is a prestigious scholarship program managed by the European Education and Culture Executive Agency (EACEA) under the European Union, offering master's level opportunities for international students.",
       "sources": [
         "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en"
       ],
@@ -4752,12 +4754,12 @@
         "https://www.intermaths.eu/home/news/applications-open-erasmus-mundus-emjm-intermaths-2025": "4be4d0e208fc3765fbb5a1ec0748fcdef8e56dd07b172d74aab81379ae96a44f",
         "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters": "1cc7dbe4a59c751cbf0e8d11772e22329e5948940ad4275412bb56d74d1407c3"
       },
-      "lastResearchedAt": "2026-12-10T22:17:53.594Z",
-      "turns": 59,
-      "fetches": 21,
+      "lastResearchedAt": "2026-12-11T22:18:07.551Z",
+      "turns": 62,
+      "fetches": 22,
       "searches": 6,
-      "inputTokens": 146820,
-      "outputTokens": 34428,
+      "inputTokens": 153051,
+      "outputTokens": 36390,
       "lastError": null,
       "updatedAt": "2026-12-11T22:18:07.551Z"
     },
@@ -5572,7 +5574,7 @@
     "gates-cambridge-trust-bill-melinda-gates-foundation": {
       "seedId": "gates-cambridge-scholarship",
       "programId": "gates-cambridge-trust-bill-melinda-gates-foundation",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -5581,7 +5583,7 @@
         "funding.tuitionCovered",
         "eligibility.nationalities"
       ],
-      "attempts": 22,
+      "attempts": 23,
       "notes": "The Gates Cambridge Scholarship is an international programme at the University of Cambridge supporting outstanding postgraduate students with a focus on social leadership and improving lives, founded in 2000 with a Gates Foundation gift and guided by values of Community, Learning, Internationality, Compassion and Change.",
       "sources": [
         "https://www.gatescambridge.org/"
@@ -5601,7 +5603,7 @@
       "inputTokens": 196002,
       "outputTokens": 47036,
       "lastError": null,
-      "updatedAt": "2026-12-10T22:17:53.594Z"
+      "updatedAt": "2026-12-11T22:18:07.551Z"
     },
     "irish-research-council-research-ireland": {
       "seedId": "government-of-ireland-postgraduate-scholarship",
@@ -6447,35 +6449,6 @@
       "outputTokens": 2418,
       "lastError": null,
       "updatedAt": "2026-12-09T22:17:52.893Z"
-    },
-    "gates-cambridge-scholarship": {
-      "seedId": "program:gates-cambridge-scholarship",
-      "programId": "gates-cambridge-scholarship",
-      "status": "published",
-      "verification": "partial",
-      "passedFields": [
-        "fundedLevels",
-        "eligibility.nationalities",
-        "funding.type",
-        "details",
-        "cycles[0].label"
-      ],
-      "attempts": 1,
-      "notes": "The Gates Cambridge Scholarship, offered by the Gates Cambridge Trust in the United Kingdom, provides around 70 fully funded postgraduate scholarships each year to international applicants for any subject at Cambridge. Approximately two‑thirds are for PhD study and the selection is based on intellectual ability, course choice, commitment to improving lives and leadership potential.",
-      "sources": [
-        "https://www.gatescambridge.org/programme/the-scholarship/"
-      ],
-      "sourceHashes": {
-        "https://www.gatescambridge.org/programme/the-scholarship/": "17743eb57c2db4f27d7d59f633aec92986ea30b217fc7a9b5b9d4073878357f8"
-      },
-      "lastResearchedAt": "2026-12-10T22:17:53.594Z",
-      "turns": 3,
-      "fetches": 1,
-      "searches": 0,
-      "inputTokens": 5830,
-      "outputTokens": 2762,
-      "lastError": null,
-      "updatedAt": "2026-12-10T22:17:53.594Z"
     }
   },
   "lastSuccessfulRun": "2026-11-29T15:19:40.113Z"
