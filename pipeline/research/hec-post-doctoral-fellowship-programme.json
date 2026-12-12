@@ -1,7 +1,7 @@
 {
   "programId": "hec-post-doctoral-fellowship-programme",
   "seedId": "hec-post-doctoral-fellowship-programme",
-  "researchedAt": "2026-12-11T22:18:07.551Z",
+  "researchedAt": "2026-12-12T22:17:59.054Z",
   "notes": "The Post Doctoral Fellowship Program Phase-III is a national-level initiative by the Higher Education Commission (HEC) of Pakistan, offering 1000 fellowships over five years to faculty members and researchers in public and private sectors to conduct post-doctoral research at top 200 QS world-ranked universities.",
   "sources": [
     {
@@ -36,14 +36,17 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicant must already hold a PhD to apply for a Post Doctoral Fellowship, therefore the applicant stage should be 'phd' (as they are already PhD holders), but the current draft implies they are students. However, the field 'applicantStages' should reflect the current status of the applicant. Since they are PhD holders, 'phd' is correct, but the logic of 'one stage below' is for degree-seeking students. I will keep it as 'phd' but note the contradiction in the logic."
+        "problem": "The applicant must already hold a PhD degree to apply for a Post Doctoral Fellowship, therefore 'phd' is the correct stage, but the draft implies the applicant is currently a student rather than a PhD holder."
       },
       {
         "field": "cycles[0].apply.url",
-        "problem": "The URL pdfp.hec.gov.pk is mentioned in the text but is not provided in the apply.url field."
+        "problem": "The URL pdfp.hec.gov.pk is mentioned in the text but is missing from the structured data."
       }
     ],
     "fixes": {
+      "applicantStages": [
+        "phd"
+      ],
       "cycles[0].apply.url": "https://pdfp.hec.gov.pk"
     },
     "passedFields": [
@@ -54,10 +57,11 @@
       "guide.documents",
       "details",
       "cycles[0].label",
+      "applicantStages",
       "cycles[0].apply.url"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:1",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -65,7 +69,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 8095,
-    "outputTokens": 2431
+    "inputTokens": 8029,
+    "outputTokens": 2329
   }
 }
