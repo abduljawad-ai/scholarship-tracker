@@ -131,7 +131,7 @@
         "2026-12-10": 38,
         "2026-12-11": 34,
         "2026-12-12": 29,
-        "2026-12-13": 19
+        "2026-12-13": 20
       },
       "tokensByDay": {
         "2026-12-01": 113911,
@@ -146,7 +146,7 @@
         "2026-12-10": 65360,
         "2026-12-11": 61086,
         "2026-12-12": 42048,
-        "2026-12-13": 13036
+        "2026-12-13": 13534
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -299,7 +299,7 @@
             "2026-12-10": 5,
             "2026-12-11": 4,
             "2026-12-12": 4,
-            "2026-12-13": 2
+            "2026-12-13": 3
           },
           "tokensByDay": {
             "2026-12-01": 9462,
@@ -314,7 +314,7 @@
             "2026-12-10": 11600,
             "2026-12-11": 4563,
             "2026-12-12": 4865,
-            "2026-12-13": 1079
+            "2026-12-13": 1577
           },
           "cooldownUntil": "2026-12-01T18:11:25.768Z",
           "lastError": "lease failed",
@@ -491,7 +491,7 @@
         "2026-12-10": 117,
         "2026-12-11": 69,
         "2026-12-12": 82,
-        "2026-12-13": 37
+        "2026-12-13": 40
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -506,7 +506,7 @@
         "2026-12-10": 340796,
         "2026-12-11": 195414,
         "2026-12-12": 239754,
-        "2026-12-13": 116861
+        "2026-12-13": 126515
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -602,7 +602,7 @@
             "2026-12-10": 39,
             "2026-12-11": 23,
             "2026-12-12": 27,
-            "2026-12-13": 12
+            "2026-12-13": 14
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -617,7 +617,7 @@
             "2026-12-10": 110631,
             "2026-12-11": 69077,
             "2026-12-12": 83976,
-            "2026-12-13": 36558
+            "2026-12-13": 43480
           },
           "cooldownUntil": "2026-12-10T22:36:41.257Z",
           "lastError": "lease failed",
@@ -639,7 +639,7 @@
             "2026-12-10": 41,
             "2026-12-11": 11,
             "2026-12-12": 29,
-            "2026-12-13": 12
+            "2026-12-13": 13
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -654,7 +654,7 @@
             "2026-12-10": 117848,
             "2026-12-11": 32595,
             "2026-12-12": 86433,
-            "2026-12-13": 39516
+            "2026-12-13": 42248
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -4174,7 +4174,7 @@
     "peef-chief-minister-merit-scholarship": {
       "seedId": "peef-chief-minister-merit-scholarship",
       "programId": "peef-chief-minister-merit-scholarship",
-      "status": "researching",
+      "status": "blocked",
       "verification": null,
       "passedFields": [],
       "attempts": 24,
@@ -4184,18 +4184,18 @@
       ],
       "sourceHashes": {},
       "lastResearchedAt": null,
-      "turns": 151,
+      "turns": 152,
       "fetches": 0,
       "searches": 1,
-      "inputTokens": 206192,
-      "outputTokens": 58175,
-      "lastError": null,
+      "inputTokens": 206494,
+      "outputTokens": 58346,
+      "lastError": "no page read",
       "updatedAt": "2026-12-12T22:17:59.054Z"
     },
     "lahore-university-of-management-sciences-lums": {
       "seedId": "lums-financial-aid-program",
       "programId": "lahore-university-of-management-sciences-lums",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -4213,14 +4213,14 @@
       ],
       "sourceHashes": {
         "https://lums.edu.pk/financial-aid": "ca4c835cf95504624981400796dc1ba2018e255bd35789b5447ae166e0db0734",
-        "https://lums.edu.pk/": "f92ddf4eb3c527e10071a476d834f6947b70254fbd835486ad846101133f2db6"
+        "https://lums.edu.pk/": "9aab42b22318d3182bef64413494d7ddceac6fc3e50531c4ec7ee7560b2bc92c"
       },
-      "lastResearchedAt": "2026-12-11T22:18:07.551Z",
-      "turns": 16,
-      "fetches": 8,
+      "lastResearchedAt": "2026-12-12T22:17:59.054Z",
+      "turns": 20,
+      "fetches": 10,
       "searches": 0,
-      "inputTokens": 33347,
-      "outputTokens": 7725,
+      "inputTokens": 41817,
+      "outputTokens": 9393,
       "lastError": null,
       "updatedAt": "2026-12-12T22:17:59.054Z"
     },
@@ -5013,7 +5013,7 @@
     "national-university-of-sciences-and-technology-nust-islamaba": {
       "seedId": "nust-need-based-financial-aid",
       "programId": "national-university-of-sciences-and-technology-nust-islamaba",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -5025,7 +5025,7 @@
         "details",
         "cycles[0].label"
       ],
-      "attempts": 6,
+      "attempts": 7,
       "notes": "The NUST Need-Based Scholarship is a financial aid program provided by the National University of Sciences and Technology (NUST) in Pakistan, designed to support students from underprivileged backgrounds to ensure they are not turned away due to a lack of financial resources.",
       "sources": [
         "https://nust.edu.pk/admissions/scholarships/",
@@ -5043,7 +5043,7 @@
       "inputTokens": 68368,
       "outputTokens": 12445,
       "lastError": null,
-      "updatedAt": "2026-12-11T22:18:07.551Z"
+      "updatedAt": "2026-12-12T22:17:59.054Z"
     },
     "ministry-of-foreign-affairs-brunei-darussalam": {
       "seedId": "brunei-darussalam-government-scholarship",
