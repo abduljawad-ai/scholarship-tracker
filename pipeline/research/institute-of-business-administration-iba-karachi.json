@@ -1,7 +1,7 @@
 {
   "programId": "institute-of-business-administration-iba-karachi",
   "seedId": "iba-karachi-financial-assistance",
-  "researchedAt": "2026-12-10T22:17:53.594Z",
+  "researchedAt": "2026-12-12T22:17:59.054Z",
   "notes": "The IBA Karachi Financial Assistance Program provides need-based support to eligible students through four primary mechanisms: the Fee Installment Plan, Qarz-e-Hasna, need-based scholarships, and the National Talent Hunt Program (NTHP) Orientation. The program is administered by the Financial Assistance department, which supports students across various academic levels at the Institute of Business Administration, Karachi.",
   "sources": [
     {
@@ -50,29 +50,27 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists bachelor, master, and phd as applicant stages, but the source indicates these are students already enrolled at IBA Karachi, not applicants for a degree program."
+        "problem": "The draft lists bachelor, master, and phd as applicant stages, but the source indicates financial aid is for students already enrolled at IBA Karachi, which implies the applicant must be a current student, not necessarily a prospective student at those levels."
       },
       {
-        "field": "fields",
-        "problem": "The source does not list specific fields of study for the financial assistance program; it is a general institutional aid program."
+        "field": "details",
+        "problem": "The details section includes 'National Talent Hunt Program (NTHP) Orientation' as a principal program, but the source lists 'National Talent Hunt Program' as a principal program, not specifically an orientation."
       }
     ],
-    "fixes": {
-      "fields": []
-    },
+    "fixes": {},
     "passedFields": [
       "fundedLevels",
+      "fields",
       "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
       "funding.otherBenefits",
       "guide.steps",
       "guide.tips",
-      "details",
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:1",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -80,7 +78,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 8201,
-    "outputTokens": 2553
+    "inputTokens": 8233,
+    "outputTokens": 2804
   }
 }
