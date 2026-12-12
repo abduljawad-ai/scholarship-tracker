@@ -12,6 +12,7 @@ import { packPages } from "./pack"
 import { fetchCandidates, officialCandidates, type FetchPage } from "./prefetch"
 import { loadPrompt, renderPrompt } from "./prompts"
 import { ProvidersExhaustedError } from "./router"
+import { buildDateShortlist } from "./scan"
 import { normalizeUrl } from "./text"
 import { applyVerifierFixes, verifyProgram, type VerifyResult } from "./verifier"
 import type { RateLimitScheduler } from "./scheduler"
@@ -241,6 +242,11 @@ export async function runSinglePass(deps: SinglePassDeps): Promise<SinglePassOut
     { totalChars: config.singlePass.packChars, pageChars: config.singlePass.pageChars },
   )
   result.pack = { chars: pack.text.length, pages: pack.pages.length, deadlineFirst: pack.deadlineFirst }
+  // The pack keeps windows around keywords. The shortlist reads the whole page
+  // so a date the windows miss still reaches the model, verbatim.
+  const shortlist = buildDateShortlist(
+    pages.map((page) => ({ url: page.finalUrl, text: page.text })),
+  )
 
   // 5. Extract. One call, one schema, and at most one retry while leaving a
   //    call for verification.
@@ -255,6 +261,7 @@ export async function runSinglePass(deps: SinglePassDeps): Promise<SinglePassOut
         existingTitle: deps.existing?.title ?? null,
         notes: result.notes || "Single pass: read the official pages below.",
         evidence: pack.text,
+        shortlist,
         budget: { turns: 3, fetches: maxFetches, searches: 0 },
         spent: { turns: 0, fetches: result.fetches, searches: 0 },
         budgetNote: "single pass — no more pages will be read",
@@ -362,6 +369,7 @@ export async function runSinglePass(deps: SinglePassDeps): Promise<SinglePassOut
         existingTitle: deps.existing?.title ?? null,
         notes: result.notes,
         evidence: pack.text,
+        shortlist,
         budget: { turns: 3, fetches: maxFetches, searches: 0 },
         spent: { turns: result.turns, fetches: result.fetches, searches: 0 },
         lastError: `The verifier rejected these fields:\n${problems}`,

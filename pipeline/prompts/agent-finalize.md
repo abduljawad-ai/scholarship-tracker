@@ -23,6 +23,26 @@ Previous reply rejected:
 Page excerpts (quote only from these):
 {{evidence}}
 
+Candidate date sentences (the shortlist). Every line below is copied verbatim
+from the page named above its group. Each line starts with a number in square
+brackets; the sentence after the number is the text to quote.
+{{shortlist}}
+
+Rules for a date:
+- A structured date (`opens`, `deadline`, `resultsDate`, `studyStart`) must come
+  from one of these lines. Prose in details and guides may quote any excerpt.
+- Before using a date, answer: who is this date for? If the sentence names
+  another nationality, campus, programme, or intake, it is not this
+  programme's deadline.
+- Then ask: does it close the application? A sentence that only announces an
+  opening ("applications open on ...", "the form opens ...") supplies `opens`,
+  never `deadline`. A range ("from 7 October to 15 December") may supply both:
+  the first date opens and the last date closes.
+- If no candidate sentence closes this programme's applications, return null
+  for `deadline`. "Not listed" is the correct answer; a plausible date is not.
+- The quote for a date must be the candidate sentence itself, copied exactly
+  as it appears after the number. Keep the URL of its group as `sourceUrl`.
+
 Reply with JSON only, in exactly this shape:
 
 {

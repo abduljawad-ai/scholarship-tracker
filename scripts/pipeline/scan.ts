@@ -128,3 +128,53 @@ export function shortlistDates(text: string, limit = 30): ShortlistUnit[] {
 export function renderShortlist(units: ShortlistUnit[]): string {
   return units.map((unit) => `[${unit.index}] ${unit.text}`).join("\n")
 }
+
+export interface ShortlistPage {
+  url: string
+  text: string
+}
+
+function unitRank(unit: ShortlistUnit): number {
+  if (unit.hasClosing && unit.hasDate) return 0
+  return unit.hasDate ? 1 : 2
+}
+
+/**
+ * One shortlist across every page a session read, capped at `limit` units.
+ * Units that close a dated statement win the cap; a page that only has a
+ * closing word ("closing date: 10 December" without a year) still appears.
+ * Grouped by page and numbered so the model can name the line it used.
+ */
+export function buildDateShortlist(pages: ShortlistPage[], limit = 30): string {
+  const candidates = pages.flatMap((page, pageIndex) =>
+    shortlistDates(page.text, Number.MAX_SAFE_INTEGER).map((unit, unitIndex) => ({
+      url: page.url,
+      text: unit.text,
+      rank: unitRank(unit),
+      pageIndex,
+      unitIndex,
+    })),
+  )
+  candidates.sort(
+    (a, b) => a.rank - b.rank || a.pageIndex - b.pageIndex || a.unitIndex - b.unitIndex,
+  )
+
+  const kept = candidates.slice(0, Math.max(0, limit))
+  // Read order inside the shortlist: page by page, as the excerpts are listed.
+  kept.sort((a, b) => a.pageIndex - b.pageIndex || a.unitIndex - b.unitIndex)
+
+  const groups = new Map<string, string[]>()
+  for (const unit of kept) {
+    const texts = groups.get(unit.url) ?? []
+    texts.push(unit.text)
+    groups.set(unit.url, texts)
+  }
+
+  let index = 0
+  return [...groups]
+    .map(
+      ([url, texts]) =>
+        `--- ${url} ---\n${texts.map((text) => `[${(index += 1)}] ${text}`).join("\n")}`,
+    )
+    .join("\n\n")
+}

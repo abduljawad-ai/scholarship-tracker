@@ -1,5 +1,5 @@
-import { expect, test } from 'vitest'
-import { hasRange, renderShortlist, shortlistDates } from '../../scripts/pipeline/scan'
+import { describe, expect, test } from 'vitest'
+import { buildDateShortlist, hasRange, renderShortlist, shortlistDates } from '../../scripts/pipeline/scan'
 
 const LUMS = [
   'NOP Summer Coaching Session',
@@ -64,4 +64,50 @@ test('a page with no date and no closing word yields nothing', () => {
 test('renders numbered lines for a prompt', () => {
   const rendered = renderShortlist(shortlistDates('Applications close on 3 November 2027.'))
   expect(rendered.startsWith('[1] ')).toBe(true)
+})
+
+describe('buildDateShortlist', () => {
+  test('caps the whole session at 30 units across pages', () => {
+    const pages = [
+      { url: 'https://a.example/page', text: Array.from({ length: 20 }, (_, i) => `Deadline ${i}: 1 January 2027`).join('\n') },
+      { url: 'https://b.example/page', text: Array.from({ length: 20 }, (_, i) => `Deadline ${i}: 2 February 2027`).join('\n') },
+    ]
+    const rendered = buildDateShortlist(pages, 30)
+    expect(rendered.match(/^\[\d+\]/gm)).toHaveLength(30)
+  })
+
+  test('a closing sentence wins a place over a dated non-closing one', () => {
+    const pages = [
+      { url: 'https://a.example/page', text: Array.from({ length: 30 }, (_, i) => `Open day ${i} on 5 March 2027`).join('\n') },
+      { url: 'https://b.example/page', text: 'Applications close on 3 November 2027.' },
+    ]
+    const rendered = buildDateShortlist(pages, 30)
+    expect(rendered).toContain('Applications close on 3 November 2027.')
+  })
+
+  test('groups by page and numbers every line once', () => {
+    const pages = [
+      { url: 'https://a.example/page', text: 'Deadline: 1 February 2027' },
+      { url: 'https://b.example/page', text: 'Applications close on 3 November 2027.' },
+    ]
+    const rendered = buildDateShortlist(pages)
+    expect(rendered).toContain('--- https://a.example/page ---')
+    expect(rendered).toContain('--- https://b.example/page ---')
+    expect(rendered).toContain('[1] Deadline: 1 February 2027')
+    expect(rendered).toContain('[2] Applications close on 3 November 2027.')
+  })
+
+  test('every line is a verbatim slice of its page', () => {
+    const pages = [
+      { url: 'https://a.example/page', text: 'NOP opens Nov. 15th, 2026\nDeadline to Submit Feb. 23rd, 2027' },
+    ]
+    for (const line of buildDateShortlist(pages).split('\n')) {
+      const match = /^\[\d+\] (.*)$/.exec(line)
+      if (match) expect(pages[0]!.text.includes(match[1]!)).toBe(true)
+    }
+  })
+
+  test('a page with no date sentence contributes nothing', () => {
+    expect(buildDateShortlist([{ url: 'https://a.example/page', text: 'Welcome.' }])).toBe('')
+  })
 })

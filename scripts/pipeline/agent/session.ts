@@ -7,6 +7,7 @@ import { classifyFailure } from "../failure"
 import { packPages, type PackResult } from "../pack"
 import { NoCapacityError } from "../scheduler"
 import { gateDraft } from "../gate"
+import { buildDateShortlist } from "../scan"
 import type { KeyLease } from "../types"
 import { buildFinalizeRequest, buildResearchRequest, parseAgentTurn, TURN_RESPONSE_SCHEMA } from "./prompt"
 import { createAgentTools } from "./tools"
@@ -118,6 +119,9 @@ export async function runResearchSession(deps: ResearchSessionDeps): Promise<Res
             existingTitle: deps.existing?.title ?? null,
             notes: result.notes,
             evidence: pack.text,
+            shortlist: buildDateShortlist(
+              [...pages.values()].map((page) => ({ url: page.finalUrl, text: page.text })),
+            ),
             budget: deps.budget,
             spent: { turns: result.turns, fetches: result.fetches, searches: result.searches },
             lastError,

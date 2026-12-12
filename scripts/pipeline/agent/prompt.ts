@@ -251,6 +251,8 @@ export interface FinalizeRequestInput {
   notes: string
   /** Compact excerpts from the pages this session read. */
   evidence: string
+  /** Numbered candidate date sentences, verbatim, one group per page. */
+  shortlist?: string
   budget: { turns: number; fetches: number; searches: number }
   spent: { turns: number; fetches: number; searches: number }
   /** Why the previous reply was rejected, so the model can correct it. */
@@ -280,6 +282,7 @@ export function buildFinalizeRequest(input: FinalizeRequestInput): {
       existingTitle: input.existingTitle ?? "none",
       notes: input.notes || "(none yet)",
       evidence: input.evidence || "(no page was read; return an empty draft with one upcoming cycle)",
+      shortlist: input.shortlist || "(no candidate date sentence on the pages read)",
       lastError: input.lastError ?? "(none)",
       budget:
         input.budgetNote ??
