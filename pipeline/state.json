@@ -491,7 +491,7 @@
         "2026-12-10": 117,
         "2026-12-11": 69,
         "2026-12-12": 82,
-        "2026-12-13": 71
+        "2026-12-13": 76
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -506,7 +506,7 @@
         "2026-12-10": 340796,
         "2026-12-11": 195414,
         "2026-12-12": 239754,
-        "2026-12-13": 218461
+        "2026-12-13": 230801
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -566,7 +566,7 @@
             "2026-12-10": 37,
             "2026-12-11": 35,
             "2026-12-12": 26,
-            "2026-12-13": 24
+            "2026-12-13": 26
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -581,7 +581,7 @@
             "2026-12-10": 112317,
             "2026-12-11": 93742,
             "2026-12-12": 69345,
-            "2026-12-13": 74782
+            "2026-12-13": 79579
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -602,7 +602,7 @@
             "2026-12-10": 39,
             "2026-12-11": 23,
             "2026-12-12": 27,
-            "2026-12-13": 24
+            "2026-12-13": 25
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -617,7 +617,7 @@
             "2026-12-10": 110631,
             "2026-12-11": 69077,
             "2026-12-12": 83976,
-            "2026-12-13": 73511
+            "2026-12-13": 76478
           },
           "cooldownUntil": "2026-12-10T22:36:41.257Z",
           "lastError": "lease failed",
@@ -639,7 +639,7 @@
             "2026-12-10": 41,
             "2026-12-11": 11,
             "2026-12-12": 29,
-            "2026-12-13": 23
+            "2026-12-13": 25
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -654,7 +654,7 @@
             "2026-12-10": 117848,
             "2026-12-11": 32595,
             "2026-12-12": 86433,
-            "2026-12-13": 70168
+            "2026-12-13": 74744
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -5750,13 +5750,13 @@
     "oead-austrian-agency-for-education-and-internationalisation": {
       "seedId": "austrian-development-cooperation-scholarships",
       "programId": "oead-austrian-agency-for-education-and-internationalisation",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "cycles[0].label"
       ],
       "attempts": 12,
-      "notes": "Only a generic navigation list from the OeAD grants website was available; no specific information about the Ernst Mach Grant (eligibility, dates, funding, application process) could be extracted.",
+      "notes": "The page https://grants.at/en only lists navigation items for OeAD services and does not provide specific information about the Ernst Mach Grant such as eligibility, funding details, deadlines, or application process.",
       "sources": [
         "https://grants.at/en"
       ],
@@ -5764,19 +5764,19 @@
         "https://grants.at/en": "d1c4ae201d3ec6e226920444c6cd34bbe97f85bb44baf8a9fe921a2ed0344078",
         "https://grants.at/en/?m=1&s=1&q=Ernst%20Mach%20Grant%20worldwide": "4e00c8ac3e7cb9cff8a9751f75d041b7a3dd99a83acfe13f7a24550500b01b68"
       },
-      "lastResearchedAt": "2026-12-11T22:18:07.551Z",
-      "turns": 48,
-      "fetches": 8,
+      "lastResearchedAt": "2026-12-12T22:17:59.054Z",
+      "turns": 51,
+      "fetches": 9,
       "searches": 13,
-      "inputTokens": 96761,
-      "outputTokens": 27116,
+      "inputTokens": 103184,
+      "outputTokens": 28596,
       "lastError": null,
       "updatedAt": "2026-12-12T22:17:59.054Z"
     },
     "university-of-melbourne": {
       "seedId": "unimelb-graduate-research-scholarships",
       "programId": "university-of-melbourne",
-      "status": "researching",
+      "status": "blocked",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -5806,7 +5806,7 @@
       "searches": 0,
       "inputTokens": 23421,
       "outputTokens": 10885,
-      "lastError": null,
+      "lastError": "no page read",
       "updatedAt": "2026-12-12T22:17:59.054Z"
     },
     "university-of-toronto": {
@@ -6493,6 +6493,25 @@
       "outputTokens": 2418,
       "lastError": null,
       "updatedAt": "2026-12-09T22:17:52.893Z"
+    },
+    "gates-cambridge-scholarship": {
+      "seedId": "program:gates-cambridge-scholarship",
+      "programId": "gates-cambridge-scholarship",
+      "status": "researching",
+      "verification": null,
+      "passedFields": [],
+      "attempts": 1,
+      "notes": null,
+      "sources": [],
+      "sourceHashes": {},
+      "lastResearchedAt": null,
+      "turns": 0,
+      "fetches": 0,
+      "searches": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "lastError": null,
+      "updatedAt": "2026-12-12T22:17:59.054Z"
     }
   },
   "lastSuccessfulRun": "2026-11-29T15:19:40.113Z"
