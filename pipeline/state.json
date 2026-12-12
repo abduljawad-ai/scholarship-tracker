@@ -491,7 +491,7 @@
         "2026-12-10": 117,
         "2026-12-11": 69,
         "2026-12-12": 82,
-        "2026-12-13": 57
+        "2026-12-13": 63
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -506,7 +506,7 @@
         "2026-12-10": 340796,
         "2026-12-11": 195414,
         "2026-12-12": 239754,
-        "2026-12-13": 183490
+        "2026-12-13": 199298
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -566,7 +566,7 @@
             "2026-12-10": 37,
             "2026-12-11": 35,
             "2026-12-12": 26,
-            "2026-12-13": 19
+            "2026-12-13": 21
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -581,7 +581,7 @@
             "2026-12-10": 112317,
             "2026-12-11": 93742,
             "2026-12-12": 69345,
-            "2026-12-13": 62120
+            "2026-12-13": 67281
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -602,7 +602,7 @@
             "2026-12-10": 39,
             "2026-12-11": 23,
             "2026-12-12": 27,
-            "2026-12-13": 20
+            "2026-12-13": 22
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -617,7 +617,7 @@
             "2026-12-10": 110631,
             "2026-12-11": 69077,
             "2026-12-12": 83976,
-            "2026-12-13": 63989
+            "2026-12-13": 69019
           },
           "cooldownUntil": "2026-12-10T22:36:41.257Z",
           "lastError": "lease failed",
@@ -639,7 +639,7 @@
             "2026-12-10": 41,
             "2026-12-11": 11,
             "2026-12-12": 29,
-            "2026-12-13": 18
+            "2026-12-13": 20
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -654,7 +654,7 @@
             "2026-12-10": 117848,
             "2026-12-11": 32595,
             "2026-12-12": 86433,
-            "2026-12-13": 57381
+            "2026-12-13": 62998
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -5348,7 +5348,7 @@
     "schwarzman-college-tsinghua-university": {
       "seedId": "schwarzman-scholars-program",
       "programId": "schwarzman-college-tsinghua-university",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -5357,7 +5357,7 @@
         "details",
         "cycles[0].label"
       ],
-      "attempts": 23,
+      "attempts": 24,
       "notes": "Schwarzman Scholars is a one‑year, fully funded master’s program in global affairs at Tsinghua University in China, aimed at building a global community of future leaders and emphasizing understanding of China’s role in global trends.",
       "sources": [
         "https://www.schwarzmanscholars.org/"
@@ -5375,7 +5375,7 @@
       "inputTokens": 148617,
       "outputTokens": 40533,
       "lastError": null,
-      "updatedAt": "2026-12-11T22:18:07.551Z"
+      "updatedAt": "2026-12-12T22:17:59.054Z"
     },
     "international-cooperation-and-development-fund-taiwanicdf": {
       "seedId": "taiwan-icdf-higher-education-scholarship",
@@ -5452,14 +5452,14 @@
     "islamic-development-bank-isdb": {
       "seedId": "isdb-scholarship-programmes",
       "programId": "islamic-development-bank-isdb",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "details",
         "cycles[0].label",
         "cycles[0].apply.url"
       ],
-      "attempts": 23,
+      "attempts": 24,
       "notes": "The Islamic Development Bank (IsDB) announced the opening of applications for its Scholarship Programs for the Academic Year 2027-2028, encouraging all eligible candidates to apply. The page provides historical context but no specific details on eligibility, funded levels, application dates, or funding amounts.",
       "sources": [
         "https://www.isdb.org/scholarships"
@@ -5480,7 +5480,7 @@
       "inputTokens": 197416,
       "outputTokens": 50121,
       "lastError": null,
-      "updatedAt": "2026-12-11T22:18:07.551Z"
+      "updatedAt": "2026-12-12T22:17:59.054Z"
     },
     "ministry-of-higher-education-kuwait-hec-pakistan": {
       "seedId": "hec-kuwait-government-scholarship",
@@ -5620,18 +5620,18 @@
     "gates-cambridge-trust-bill-melinda-gates-foundation": {
       "seedId": "gates-cambridge-scholarship",
       "programId": "gates-cambridge-trust-bill-melinda-gates-foundation",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
+        "fields",
+        "eligibility.other",
+        "funding.type",
         "details",
-        "cycles[0].label",
-        "funding.tuitionCovered",
-        "eligibility.nationalities",
-        "applicantStages"
+        "cycles[0].label"
       ],
       "attempts": 24,
-      "notes": "The Gates Cambridge Scholarship is an international postgraduate scholarship at the University of Cambridge, established in 2000 with a gift from the Gates Foundation, open to outstanding students worldwide who demonstrate social leadership and a desire to improve lives.",
+      "notes": "The Gates Cambridge Scholarship is an international program at the University of Cambridge for outstanding postgraduate students who demonstrate social leadership and a commitment to improving the lives of others, established in 2000 with a gift from the Gates Foundation.",
       "sources": [
         "https://www.gatescambridge.org/"
       ],
@@ -5643,12 +5643,12 @@
         "https://www.gatescambridge.org/apply/eligibility/": "8386ceb0c064e9a03c0bc3009c7bea0197965736e4defd5946db04e173122396",
         "https://www.gatescambridge.org/apply/eligibility": "8386ceb0c064e9a03c0bc3009c7bea0197965736e4defd5946db04e173122396"
       },
-      "lastResearchedAt": "2026-12-11T22:18:07.551Z",
-      "turns": 97,
-      "fetches": 50,
+      "lastResearchedAt": "2026-12-12T22:17:59.054Z",
+      "turns": 100,
+      "fetches": 51,
       "searches": 4,
-      "inputTokens": 202076,
-      "outputTokens": 49301,
+      "inputTokens": 208291,
+      "outputTokens": 50974,
       "lastError": null,
       "updatedAt": "2026-12-12T22:17:59.054Z"
     },

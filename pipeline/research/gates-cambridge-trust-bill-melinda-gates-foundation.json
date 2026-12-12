@@ -1,8 +1,8 @@
 {
   "programId": "gates-cambridge-trust-bill-melinda-gates-foundation",
   "seedId": "gates-cambridge-scholarship",
-  "researchedAt": "2026-12-11T22:18:07.551Z",
-  "notes": "The Gates Cambridge Scholarship is an international postgraduate scholarship at the University of Cambridge, established in 2000 with a gift from the Gates Foundation, open to outstanding students worldwide who demonstrate social leadership and a desire to improve lives.",
+  "researchedAt": "2026-12-12T22:17:59.054Z",
+  "notes": "The Gates Cambridge Scholarship is an international program at the University of Cambridge for outstanding postgraduate students who demonstrate social leadership and a commitment to improving the lives of others, established in 2000 with a gift from the Gates Foundation.",
   "sources": [
     {
       "url": "https://www.gatescambridge.org/",
@@ -13,20 +13,10 @@
   ],
   "support": [
     {
-      "field": "eligibility.nationalities",
-      "value": [
-        "PK"
-      ],
+      "field": "eligibility.other",
+      "value": "outstanding postgraduate students",
       "sourceUrl": "https://www.gatescambridge.org/",
-      "quote": "Gates Cambridge is an international scholarship programme"
-    },
-    {
-      "field": "applicantStages",
-      "value": [
-        "bachelor"
-      ],
-      "sourceUrl": "https://www.gatescambridge.org/",
-      "quote": "Gates Cambridge is an international scholarship programme at the University of Cambridge for outstanding postgraduate students"
+      "quote": "Gates Cambridge is an international scholarship programme at the University of Cambridge for outstanding postgraduate students who share a potential for social leadership and a desire to improve the lives of others."
     }
   ],
   "verifier": {
@@ -34,39 +24,34 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The scholarship is for postgraduate study, so the applicant stage should be bachelor, not the funded level itself."
+        "problem": "The applicantStages field incorrectly lists 'bachelor' and 'master' as the current stage for applicants. Gates Cambridge is for postgraduate study, meaning applicants must hold a bachelor's degree to apply for a master's or PhD, or be currently completing one. The current stage should reflect the prerequisite degree."
       },
       {
         "field": "eligibility.nationalities",
-        "problem": "The provided text does not confirm that the scholarship is specifically for Pakistani students."
-      },
-      {
-        "field": "funding.tuitionCovered",
-        "problem": "The provided text does not confirm that tuition is covered."
+        "problem": "The page does not explicitly state that Pakistani students are eligible. While it is an international scholarship, the draft must not invent specific nationality eligibility unless supported by the text."
       }
     ],
     "fixes": {
-      "eligibility.nationalities": [],
-      "funding.tuitionCovered": null
+      "eligibility.nationalities": []
     },
     "passedFields": [
       "fundedLevels",
+      "fields",
+      "eligibility.other",
+      "funding.type",
       "details",
-      "cycles[0].label",
-      "funding.tuitionCovered",
-      "eligibility.nationalities",
-      "applicantStages"
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
-    "warning": null,
-    "independent": true
+    "keyLabel": "gemini:2",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6074,
-    "outputTokens": 2265
+    "inputTokens": 6215,
+    "outputTokens": 1673
   }
 }
