@@ -1,8 +1,8 @@
 {
   "programId": "hec-us-pakistan-knowledge-corridor",
   "seedId": "hec-us-pakistan-knowledge-corridor",
-  "researchedAt": "2026-12-05T03:15:07.854Z",
-  "notes": "The US-Pakistan Knowledge Corridor PhD Scholarship Program is a collaborative initiative between the United States and Pakistan, established under the Bilateral Strategic Dialogue to support the development of high-level human capital in Pakistan by funding PhD studies for Pakistani scholars at US universities.",
+  "researchedAt": "2026-12-12T22:17:59.054Z",
+  "notes": "The US-Pakistan Knowledge Corridor PhD Scholarship Program is a collaborative initiative between the United States and Pakistan, established under the Bilateral Strategic Dialogue to support the development of high-level human capital in Pakistan by enabling 10,000 scholars to pursue PhD studies in US universities over ten years.",
   "sources": [
     {
       "url": "https://www.hec.gov.pk/english/scholarshipsgrants/US-Pakcorridor/Pages/default.aspx",
@@ -19,16 +19,38 @@
   ],
   "support": [
     {
-      "field": "guide.steps",
-      "value": "Sign In",
+      "field": "eligibility.nationalities",
+      "value": [
+        "PK"
+      ],
       "sourceUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/US-Pakcorridor/Pages/default.aspx",
-      "quote": "Sign In"
+      "quote": "According to the Plan, ten thousand (10,000) Pakistani scholars will join US universities in the next ten years as an effort of the Governmen"
     },
     {
       "field": "guide.steps",
-      "value": "How to Apply",
+      "value": [
+        "Visit the official website for details",
+        "Review eligibility criteria",
+        "Review priority subject areas",
+        "Review list of QS ranked universities",
+        "Follow general and specific instructions"
+      ],
       "sourceUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/US-Pakcorridor/Pages/default.aspx",
-      "quote": "How to Apply"
+      "quote": "Scholarships are Open Click here for details"
+    },
+    {
+      "field": "guide.documents",
+      "value": [
+        "Agreement Documents for Selected Students"
+      ],
+      "sourceUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/US-Pakcorridor/Pages/default.aspx",
+      "quote": "Agreement Documents for Selected Students"
+    },
+    {
+      "field": "eligibility.englishTest",
+      "value": "Higher Education Aptitude Test (HAT)",
+      "sourceUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/US-Pakcorridor/Pages/default.aspx",
+      "quote": "Higher Education Aptitude Test (HAT)"
     }
   ],
   "verifier": {
@@ -36,11 +58,11 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'master' as the applicant stage, but the program is for PhD scholarships. Applicants for PhD programs typically hold a master's or equivalent degree, but the draft should reflect the entry requirement correctly."
+        "problem": "The draft lists 'master' as the applicant stage for a PhD scholarship, but the page indicates applicants must have secured admission to a PhD program, implying they are typically at the master's level or equivalent, but the draft should reflect the requirement for admission to a PhD program."
       },
       {
-        "field": "details[1].items[1]",
-        "problem": "The text is truncated and ends with 'Governmen', which is incomplete and not supported by the full context of the source."
+        "field": "eligibility.englishTest",
+        "problem": "The page mentions requirements for GRE or HAT scores, which should be reflected in the eligibility section."
       }
     ],
     "fixes": {
@@ -50,14 +72,18 @@
     },
     "passedFields": [
       "fundedLevels",
+      "fields",
       "eligibility.nationalities",
+      "eligibility.other",
       "guide.steps",
+      "guide.documents",
       "details",
       "cycles[0].label",
-      "applicantStages"
+      "applicantStages",
+      "eligibility.englishTest"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:1",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -65,7 +91,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 7945,
-    "outputTokens": 1887
+    "inputTokens": 8167,
+    "outputTokens": 2366
   }
 }
