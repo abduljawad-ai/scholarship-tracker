@@ -1,7 +1,7 @@
 {
   "programId": "national-university-of-sciences-and-technology-nust-islamaba",
   "seedId": "nust-need-based-financial-aid",
-  "researchedAt": "2026-12-11T22:18:07.551Z",
+  "researchedAt": "2026-12-12T22:17:59.054Z",
   "notes": "The NUST Need-Based Scholarship is a financial aid program provided by the National University of Sciences and Technology (NUST) in Pakistan, designed to support students from underprivileged backgrounds to ensure they are not turned away due to a lack of financial resources.",
   "sources": [
     {
@@ -42,18 +42,14 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' as the applicant stage, but the scholarship is for students already enrolled in undergraduate programs at NUST, which is consistent with financial aid, but the draft should clarify if it is for current students only."
-      },
-      {
-        "field": "sources[0].lastVerified",
-        "problem": "The date 2026-12-12 is in the future and cannot be a valid verification date."
-      },
-      {
-        "field": "sources[1].lastVerified",
-        "problem": "The date 2026-12-12 is in the future and cannot be a valid verification date."
+        "problem": "The draft lists 'bachelor' as the applicant stage, but the scholarship is for students already enrolled in undergraduate programs at NUST, which is not explicitly stated as the applicant's current stage in the context of a 'need-based' aid for existing students."
       }
     ],
-    "fixes": {},
+    "fixes": {
+      "applicantStages": [
+        "bachelor"
+      ]
+    },
     "passedFields": [
       "fundedLevels",
       "fields",
@@ -62,10 +58,11 @@
       "guide.steps",
       "guide.documents",
       "details",
-      "cycles[0].label"
+      "cycles[0].label",
+      "applicantStages"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -73,7 +70,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 8242,
-    "outputTokens": 2357
+    "inputTokens": 8181,
+    "outputTokens": 2114
   }
 }
