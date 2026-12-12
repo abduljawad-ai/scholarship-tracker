@@ -3,6 +3,7 @@ import {
   keyPages,
   nearestDeadlineDays,
   recheckProgram,
+  retryHoldDays,
   shouldResearch,
 } from '../../scripts/pipeline/recheck'
 import type { SessionCheckpoint } from '../../scripts/pipeline/types'
@@ -283,5 +284,24 @@ describe('recheckProgram', () => {
     expect(result.reason).toBe('recheck-failed')
     expect(result.checked).toEqual([])
     expect(result.warnings.some((warning) => warning.includes('Re-check fetch failed'))).toBe(true)
+  })
+})
+
+describe('retryHoldDays', () => {
+  test('the first two failed attempts may retry on the next run', () => {
+    expect(retryHoldDays('failed', 1)).toBe(0)
+    expect(retryHoldDays('blocked', 2)).toBe(0)
+  })
+
+  test('the wait doubles after that and caps at a month', () => {
+    expect(retryHoldDays('blocked', 3)).toBe(1)
+    expect(retryHoldDays('blocked', 4)).toBe(2)
+    expect(retryHoldDays('blocked', 5)).toBe(4)
+    expect(retryHoldDays('blocked', 25)).toBe(30)
+  })
+
+  test('a published session and a budget pause are never held', () => {
+    expect(retryHoldDays('published', 20)).toBe(0)
+    expect(retryHoldDays('paused', 20)).toBe(0)
   })
 })

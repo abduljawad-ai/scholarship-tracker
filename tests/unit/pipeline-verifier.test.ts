@@ -320,10 +320,13 @@ describe('buildVerifyRequest', () => {
       sources: SOURCES,
       excerpts: EXCERPTS,
       promptsDir: new URL('../../pipeline/prompts', import.meta.url).pathname,
+      today: '2026-12-12',
     })
     expect(request.task).toBe('verify')
     expect(request.user).toContain('2027-01-15')
     expect(request.user).toContain('chevening.org')
+    expect(request.user).toContain('2026-12-12')
+    expect(request.user).not.toContain('lastVerified')
     expect(request.responseSchema).toBeDefined()
     expect(JSON.stringify(request.responseSchema)).toContain('"ok"')
   })

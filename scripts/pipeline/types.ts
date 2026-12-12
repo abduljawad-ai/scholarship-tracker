@@ -84,6 +84,8 @@ export interface PageSnapshot {
   contentType: string
   hash: string
   text: string
+  /** `<title>`, then `<h1>`. Metadata for the source list, never a fact. */
+  title?: string | null
   /** Raw HTML for discovery link extraction; absent for PDFs and plain text. */
   html?: string
   /**

@@ -352,6 +352,24 @@ test('refreshProgramSources adds new pages, keeps titles, and bumps lastVerified
   expect(next.some((entry) => entry.url.startsWith('http://'))).toBe(false)
 })
 
+test('refreshProgramSources stores a title read from the page', () => {
+  const next = refreshProgramSources(
+    [{ url: PAGE_URL, title: null, lastVerified: '2026-11-20' }],
+    [
+      { url: PAGE_URL, title: 'NOP Summer Coaching Session | LUMS' },
+      { url: 'https://example.org/new/', title: 'FAQ' },
+    ],
+    '2026-11-27',
+  )
+
+  expect(next[0]).toEqual({
+    url: PAGE_URL,
+    title: 'NOP Summer Coaching Session | LUMS',
+    lastVerified: '2026-11-27',
+  })
+  expect(next[1]).toEqual({ url: 'https://example.org/new/', title: 'FAQ', lastVerified: '2026-11-27' })
+})
+
 test('writeProgramFile writes valid JSON atomically and leaves no temp file', () => {
   const dir = mkdtempSync(path.join(tmpdir(), 'programs-'))
 

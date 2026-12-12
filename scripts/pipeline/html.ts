@@ -80,6 +80,20 @@ export function htmlToText(html: string): string {
 
 const NON_WEB_PROTOCOLS = /^(mailto:|tel:|javascript:|data:)/i
 
+const MAX_TITLE = 200
+
+/**
+ * The page's own name, for the source list. Uses `<title>`, then `<h1>`.
+ * Collapsed and capped: this is metadata, never a published fact.
+ */
+export function extractTitle(html: string): string | null {
+  const root = parse(html, { comment: false })
+  const raw = root.querySelector("title")?.text ?? root.querySelector("h1")?.text ?? ""
+  const title = raw.replace(/\s+/g, " ").trim()
+  if (!title) return null
+  return title.length > MAX_TITLE ? title.slice(0, MAX_TITLE) : title
+}
+
 /**
  * Absolute, unique links from one HTML page. Fragments are dropped and only
  * http(s) URLs survive; callers decide which hosts and paths are allowed.

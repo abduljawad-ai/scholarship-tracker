@@ -3,7 +3,7 @@
 import { createHash } from "node:crypto"
 import { USER_AGENT } from "./config"
 import { parseRetryAfter, type FetchLike } from "./http"
-import { htmlToText } from "./html"
+import { extractTitle, htmlToText } from "./html"
 import { pdfToText } from "./pdf"
 import type { PageSnapshot } from "./types"
 
@@ -179,6 +179,7 @@ export async function fetchText(
     contentType,
     hash: hashText(text),
     text,
+    title: isHtml ? extractTitle(raw) : null,
   }
   // Discovery needs the links, not just the words. Kept off PDFs and plain text.
   if (isHtml) snapshot.html = raw

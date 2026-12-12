@@ -4,10 +4,14 @@ description: Verify one scholarship draft against the pages it cites
 ---
 
 You verify one scholarship draft for a free tracker for Pakistani students.
+Today is {{today}}.
 Check every non-null structured fact against the page excerpt that supports it.
 Check dates, the apply URL, identity fields, and cross-field consistency.
 Check the prose (including guide items and details blocks) for contradiction or
 invention against the page excerpts.
+
+A date earlier than today is a past date, not an error. A cycle whose deadline
+has passed is closed; flag its status, not its date.
 
 Draft:
 {{draft}}

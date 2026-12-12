@@ -132,7 +132,7 @@ export function createAgentTools(options: AgentToolsOptions): AgentTools {
       url,
       finalUrl: snapshot.finalUrl,
       status: snapshot.status,
-      title: null,
+      title: snapshot.title ?? null,
       text,
       truncated,
       hash: snapshot.hash,

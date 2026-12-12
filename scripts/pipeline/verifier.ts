@@ -102,15 +102,22 @@ export interface VerifyRequestInput {
   sources: SourceNote[]
   excerpts: Observation[]
   promptsDir: string
+  /** ISO date. The verifier cannot judge "in the future" without it. */
+  today: string
 }
 
 export function buildVerifyRequest(input: VerifyRequestInput): AiRequest {
   const template = loadPrompt("verify-program", input.promptsDir)
+  // The sources are rendered separately as URLs. Repeating them inside the
+  // draft gives the verifier a `lastVerified` date it reads as a claim and
+  // flags as "in the future", so the draft body is sent without them.
+  const { sources: _sources, ...draftBody } = input.draft
   return {
     task: "verify",
     system: VERIFY_SYSTEM,
     user: renderPrompt(template, {
-      draft: JSON.stringify(input.draft, null, 2),
+      today: input.today,
+      draft: JSON.stringify(draftBody, null, 2),
       support: JSON.stringify(input.support, null, 2),
       sources: input.sources.map((note) => `- ${note.url} (${note.class})`).join("\n"),
       excerpts: input.excerpts
@@ -610,6 +617,7 @@ export async function verifyProgram(deps: VerifyDeps): Promise<VerifyResult> {
     sources: deps.sources,
     excerpts: deps.excerpts,
     promptsDir: deps.promptsDir,
+    today: deps.today,
   })
 
   // Verification is a check against page text. With no page read there is

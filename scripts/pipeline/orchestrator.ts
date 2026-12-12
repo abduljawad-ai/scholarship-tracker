@@ -22,7 +22,7 @@ import { loadCandidates } from "./discover"
 import type { FetchLike } from "./http"
 import { publishDraft, writeProgramFile } from "./publish"
 import { classifyHost, normalizeUrlKey } from "./provenance"
-import { recheckProgram } from "./recheck"
+import { recheckProgram, retryHoldDays } from "./recheck"
 import { RateLimitScheduler } from "./scheduler"
 import { loadSourcesWithDiscovered } from "./sources"
 import {
@@ -389,6 +389,25 @@ export async function runPipeline(options: OrchestratorOptions): Promise<Orchest
           status: "skipped",
           result: null,
           error: "fresh",
+          verification: stored.verification,
+          verifier: null,
+          commit: null,
+        }
+      }
+    }
+
+    // A publish-clean session that keeps failing at the source costs one
+    // attempt a run forever. Hold it for a growing window instead.
+    const holdDays = stored === null ? 0 : retryHoldDays(stored.status, stored.attempts)
+    if (stored !== null && holdDays > 0) {
+      const heldMs = now.getTime() - Date.parse(stored.updatedAt)
+      if (!Number.isNaN(heldMs) && heldMs < holdDays * 24 * 60 * 60_000) {
+        return {
+          seed,
+          programId,
+          status: "skipped",
+          result: null,
+          error: `held ${holdDays}d after ${stored.attempts} attempts`,
           verification: stored.verification,
           verifier: null,
           commit: null,

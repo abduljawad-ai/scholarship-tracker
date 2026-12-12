@@ -38,6 +38,31 @@ test('a 200 response returns text, final URL, content type, and a SHA-256 hash',
   expect(snapshot.hash).toMatch(/^[a-f0-9]{64}$/)
 })
 
+test('captures the page title for the source list', async () => {
+  const fetchImpl = vi.fn<FetchLike>(async () =>
+    response(
+      '<html><head><title>  NOP Summer Coaching Session | LUMS </title></head><body><h1>Fallback</h1></body></html>',
+      { status: 200, headers: HTML_HEADERS },
+    ),
+  )
+
+  const snapshot = await fetchText('https://example.com/page', { fetchImpl })
+
+  expect(snapshot.title).toBe('NOP Summer Coaching Session | LUMS')
+})
+
+test('falls back to the h1 when the page has no title, and null for plain text', async () => {
+  const html = vi.fn<FetchLike>(async () =>
+    response('<html><body><h1>Admissions</h1></body></html>', { status: 200, headers: HTML_HEADERS }),
+  )
+  const plain = vi.fn<FetchLike>(async () =>
+    response('Just text.', { status: 200, headers: { 'content-type': 'text/plain' } }),
+  )
+
+  expect((await fetchText('https://example.com/a', { fetchImpl: html })).title).toBe('Admissions')
+  expect((await fetchText('https://example.com/b', { fetchImpl: plain })).title).toBeNull()
+})
+
 test('identical bodies hash the same; one changed character changes the hash', async () => {
   const body = 'A stable plain text body.'
   const fetchImpl = vi.fn<FetchLike>(async () =>

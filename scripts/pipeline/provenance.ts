@@ -134,6 +134,9 @@ export class ProvenanceTracker {
     const key = normalizeUrlKey(url)
     const existing = this.byKey.get(key)
     if (existing) {
+      // The seed is recorded before its page is read. Fill the title in when
+      // the page finally arrives, without disturbing first-read order.
+      if (existing.title === null && page.title) existing.title = page.title
       return { allowed: existing.allowed, reason: "already recorded" }
     }
 
@@ -158,7 +161,7 @@ export class ProvenanceTracker {
       parentUrl: parent?.url ?? null,
       class: classifyHost(url, this.officialHosts),
       allowed,
-      title: null,
+      title: page.title ?? null,
     }
     this.entries.push(entry)
     this.byKey.set(key, entry)

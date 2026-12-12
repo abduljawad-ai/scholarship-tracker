@@ -50,17 +50,22 @@ export function cycleIdFromLabel(label: string | null, fallbackDate: string | nu
  */
 export function refreshProgramSources(
   existing: ProgramSource[],
-  urls: string[],
+  sources: Array<string | { url: string; title?: string | null }>,
   today: string,
 ): ProgramSource[] {
   const next = existing.map((entry) => ({ ...entry }))
-  for (const url of urls) {
+  for (const source of sources) {
+    const url = typeof source === "string" ? source : source.url
     if (!url.startsWith("https://")) continue
+    const title = typeof source === "string" ? null : (source.title ?? null)
     const match = next.find((entry) => entry.url === url)
     if (match) {
       if (today > match.lastVerified) match.lastVerified = today
+      // A stored page that was recorded before titles were captured gains one
+      // on the next verified read.
+      if (match.title === null && title !== null) match.title = title
     } else {
-      next.push({ url, title: null, lastVerified: today })
+      next.push({ url, title, lastVerified: today })
     }
   }
   return next
@@ -573,7 +578,7 @@ export interface PublishDraftInput {
  */
 export function publishDraft(input: PublishDraftInput): Program {
   const { draft, existing, today, now } = input
-  const sourceUrls = draft.sources.map((source) => source.url)
+  const draftSources = draft.sources
   const passed = new Set(input.passedFields)
 
   // Only the fields the verifier passed may replace published values. A
@@ -744,7 +749,7 @@ export function publishDraft(input: PublishDraftInput): Program {
     // verified run; only real blocks replace the stored list.
     details: (keep("details") ? normalizeDetails(draft.details) : undefined) ?? base.details,
     cycles: mergedCycles,
-    sources: refreshProgramSources(base.sources, sourceUrls, today),
+    sources: refreshProgramSources(base.sources, draftSources, today),
     verification: input.verification ?? base.verification,
     lastUpdated: now.toISOString(),
   }

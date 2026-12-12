@@ -129,6 +129,20 @@ export function shouldResearch(input: RecheckInput): RecheckDecision {
   return { research: false, reason: "fresh" }
 }
 
+const RETRY_MAX_DAYS = 30
+
+/**
+ * Days to wait before retrying a session that ended `blocked` or `failed`.
+ * The first two attempts may repeat daily; after that the wait doubles up to a
+ * month, so a host that refuses every read costs one attempt a month instead of
+ * one a run. `paused` is a budget stop, not a failure, and is not held.
+ */
+export function retryHoldDays(status: SessionCheckpoint["status"], attempts: number): number {
+  if (status !== "blocked" && status !== "failed") return 0
+  if (attempts <= 2) return 0
+  return Math.min(RETRY_MAX_DAYS, 2 ** Math.min(attempts - 3, 8))
+}
+
 export interface RecheckOptions extends Omit<RecheckInput, "currentHashes" | "checkedUrls"> {
   fetchImpl: FetchLike
   userAgent?: string
