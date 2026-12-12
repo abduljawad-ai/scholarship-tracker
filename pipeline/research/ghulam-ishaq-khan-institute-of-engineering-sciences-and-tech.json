@@ -1,8 +1,8 @@
 {
   "programId": "ghulam-ishaq-khan-institute-of-engineering-sciences-and-tech",
   "seedId": "giki-undergraduate-scholarships",
-  "researchedAt": "2026-12-11T22:18:07.551Z",
-  "notes": "The GIKI Undergraduate Scholarships and Financial Assistance program provides various merit and need-based funding opportunities for students admitted to the Ghulam Ishaq Khan Institute of Engineering Sciences and Technology. The scholarships range from fully funded to partial tuition support, with specific eligibility criteria based on domicile, family income, gender, and academic performance in the admission test.",
+  "researchedAt": "2026-12-12T22:17:59.054Z",
+  "notes": "The GIKI Undergraduate Scholarships and Financial Assistance program offers a range of fully funded and partially funded awards for students admitted in the 2025-26 academic year, targeting KP and Punjab domiciled candidates with income limits, merit-based top performers, female students, and those in need, across engineering and management sciences disciplines.",
   "sources": [
     {
       "url": "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/",
@@ -19,51 +19,40 @@
   ],
   "support": [
     {
-      "field": "eligibility.other",
-      "value": "KP domiciled with annual family income less than Rs. 1,200,000",
+      "field": "details",
+      "value": "Ihsan Trust Scholarship",
       "sourceUrl": "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/",
-      "quote": "KP domiciled with annual family income less than Rs. 1,200,000"
-    },
-    {
-      "field": "funding.type",
-      "value": "fully-funded",
-      "sourceUrl": "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/",
-      "quote": "Following full or partial Scholarships and Financial Assistance are likely to be available for those to be admitted in the academic year 2025-26."
+      "quote": "11\tIhsan Trust Scholarship\tNeed basis\t40\tPartial — Tuition Fee\tAt"
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "applicantStages",
-        "problem": "The applicant stage for undergraduate scholarships is typically 'intermediate' (high school graduate), but the draft lists it correctly. However, the draft does not specify if this is for prospective or current students. The source indicates these are for those to be admitted or already admitted."
-      },
-      {
         "field": "details",
-        "problem": "The details block is empty/generic and does not provide the specific scholarship information found in the source."
+        "problem": "The table in the details section is missing the 'Ihsan Trust Scholarship' entry which is present in the source page."
       }
     ],
     "fixes": {},
     "passedFields": [
       "fundedLevels",
+      "applicantStages",
       "fields",
       "eligibility.nationalities",
       "eligibility.other",
-      "funding.type",
-      "funding.currency",
-      "funding.otherBenefits",
-      "cycles[0].label"
+      "cycles[0].label",
+      "details"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
-    "warning": "same-provider-key",
-    "independent": false
+    "keyLabel": "gemini:1",
+    "warning": null,
+    "independent": true
   },
   "usage": {
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 9238,
-    "outputTokens": 2434
+    "inputTokens": 9565,
+    "outputTokens": 4342
   }
 }
