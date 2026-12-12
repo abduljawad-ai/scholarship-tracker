@@ -131,7 +131,7 @@
         "2026-12-10": 38,
         "2026-12-11": 34,
         "2026-12-12": 29,
-        "2026-12-13": 4
+        "2026-12-13": 5
       },
       "tokensByDay": {
         "2026-12-01": 113911,
@@ -146,7 +146,7 @@
         "2026-12-10": 65360,
         "2026-12-11": 61086,
         "2026-12-12": 42048,
-        "2026-12-13": 2224
+        "2026-12-13": 2738
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -337,7 +337,8 @@
             "2026-12-09": 3,
             "2026-12-10": 5,
             "2026-12-11": 4,
-            "2026-12-12": 4
+            "2026-12-12": 4,
+            "2026-12-13": 1
           },
           "tokensByDay": {
             "2026-12-01": 9120,
@@ -351,7 +352,8 @@
             "2026-12-09": 4582,
             "2026-12-10": 9165,
             "2026-12-11": 8824,
-            "2026-12-12": 11003
+            "2026-12-12": 11003,
+            "2026-12-13": 514
           },
           "cooldownUntil": "2026-12-01T18:03:08.814Z",
           "lastError": "lease failed",
@@ -483,7 +485,7 @@
         "2026-12-10": 117,
         "2026-12-11": 69,
         "2026-12-12": 82,
-        "2026-12-13": 3
+        "2026-12-13": 8
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -498,7 +500,7 @@
         "2026-12-10": 340796,
         "2026-12-11": 195414,
         "2026-12-12": 239754,
-        "2026-12-13": 10606
+        "2026-12-13": 24800
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -558,7 +560,7 @@
             "2026-12-10": 37,
             "2026-12-11": 35,
             "2026-12-12": 26,
-            "2026-12-13": 1
+            "2026-12-13": 3
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -573,7 +575,7 @@
             "2026-12-10": 112317,
             "2026-12-11": 93742,
             "2026-12-12": 69345,
-            "2026-12-13": 2736
+            "2026-12-13": 8401
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -594,7 +596,7 @@
             "2026-12-10": 39,
             "2026-12-11": 23,
             "2026-12-12": 27,
-            "2026-12-13": 1
+            "2026-12-13": 3
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -609,7 +611,7 @@
             "2026-12-10": 110631,
             "2026-12-11": 69077,
             "2026-12-12": 83976,
-            "2026-12-13": 3726
+            "2026-12-13": 9699
           },
           "cooldownUntil": "2026-12-10T22:36:41.257Z",
           "lastError": "lease failed",
@@ -631,7 +633,7 @@
             "2026-12-10": 41,
             "2026-12-11": 11,
             "2026-12-12": 29,
-            "2026-12-13": 1
+            "2026-12-13": 2
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -646,7 +648,7 @@
             "2026-12-10": 117848,
             "2026-12-11": 32595,
             "2026-12-12": 86433,
-            "2026-12-13": 4144
+            "2026-12-13": 6700
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -3709,7 +3711,7 @@
     "sindh-endowment-fund": {
       "seedId": "sindh-endowment",
       "programId": "sindh-endowment-fund",
-      "status": "researching",
+      "status": "blocked",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -3728,47 +3730,48 @@
         "https://seef.sindh.gov.pk/apply-online-seef-scholarship-program-2026": "1bb45f57f5b650c72ee2275d8ef89900300d82c7f898aa3d0a2c294bc0aea31d"
       },
       "lastResearchedAt": "2026-12-02T21:13:36.405Z",
-      "turns": 31,
+      "turns": 32,
       "fetches": 10,
       "searches": 3,
-      "inputTokens": 49347,
-      "outputTokens": 13517,
-      "lastError": null,
+      "inputTokens": 49676,
+      "outputTokens": 13691,
+      "lastError": "no page read",
       "updatedAt": "2026-12-12T22:17:59.054Z"
     },
     "sindh-matric-scholarship": {
       "seedId": "sindh-matric",
       "programId": "sindh-matric-scholarship",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
+        "fundedLevels",
+        "applicantStages",
         "fields",
         "eligibility.nationalities",
-        "guide.steps",
+        "eligibility.other",
         "details",
         "cycles[0].dates.deadline",
         "cycles[0].label",
         "funding.tuitionCovered",
-        "applicantStages",
         "funding.type"
       ],
       "attempts": 27,
-      "notes": "The Sindh School Education Scholarship Program (SSESP) is a government-led initiative by the Sindh Education Foundation, Government of Sindh, providing scholarships for students at the Class VIII level. The program maintains an online portal for application and result announcements.",
+      "notes": "The Sindh School Education Scholarship Program (SSESP) is a government-led initiative by the Sindh Education Foundation, Government of Sindh, providing scholarships for students in Class VIII. The program maintains an online portal for application and result management.",
       "sources": [
         "https://www.sef.org.pk/scholarship",
         "https://sef.org.pk/ssesp/apply"
       ],
       "sourceHashes": {
-        "https://www.sef.org.pk/scholarship": "53dabdd9d4c505899d9373b0c836daf1bbec7b00565967619c1f2d4b43c34f80",
+        "https://www.sef.org.pk/scholarship": "123931274ec9c2bb839a93a2aa986da4fda3ed1d89ac92cb91fd095e6610c5b6",
         "https://sef.org.pk/ssesp/apply": "16be4378975976dbeb73edb018940d71694f203d5bf36b8f1efed3703c7a3c0b",
         "https://sef.org.pk/public/files/1726474878.pdf": "613bf2f763baff50c27316c716af3c7f50822f50862729b849b7792d6045a78d"
       },
-      "lastResearchedAt": "2026-12-11T22:18:07.551Z",
-      "turns": 83,
-      "fetches": 33,
+      "lastResearchedAt": "2026-12-12T22:17:59.054Z",
+      "turns": 87,
+      "fetches": 35,
       "searches": 15,
-      "inputTokens": 149010,
-      "outputTokens": 38846,
+      "inputTokens": 156097,
+      "outputTokens": 40836,
       "lastError": null,
       "updatedAt": "2026-12-12T22:17:59.054Z"
     },
@@ -4525,7 +4528,7 @@
     "sukkur-iba-university": {
       "seedId": "sukkur-iba-nthp",
       "programId": "sukkur-iba-university",
-      "status": "blocked",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -4538,7 +4541,7 @@
         "cycles[0].apply.url",
         "cycles[0].label"
       ],
-      "attempts": 22,
+      "attempts": 23,
       "notes": "The OGDC National Talent Hunt Program (NTHP) at Sukkur IBA University is a fully funded scholarship for Pakistani students from selected districts. It involves a six-month foundation semester followed by a regular undergraduate degree for the top 200 performers. The program is currently open for 2027.",
       "sources": [
         "https://nthp.iba-suk.edu.pk/"
@@ -4554,8 +4557,8 @@
       "searches": 4,
       "inputTokens": 125281,
       "outputTokens": 28280,
-      "lastError": "no page read",
-      "updatedAt": "2026-12-11T22:18:07.551Z"
+      "lastError": null,
+      "updatedAt": "2026-12-12T22:17:59.054Z"
     },
     "fauji-foundation-pakistan": {
       "seedId": "fauji-foundation-educational-stipends",
@@ -5879,7 +5882,7 @@
     "iba-karachi-nthp": {
       "seedId": "iba-karachi-nthp",
       "programId": "iba-karachi-nthp",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -5898,7 +5901,7 @@
         "funding.type",
         "funding.tuitionCovered"
       ],
-      "attempts": 6,
+      "attempts": 7,
       "notes": "The National Talent Hunt Program (NTHP) is a funded orientation and aptitude test preparation program offered by the Institute of Business Administration (IBA) Karachi, designed to assist financially deserving students from across Pakistan in preparing for undergraduate admission.",
       "sources": [
         "https://nthp.iba.edu.pk/"
@@ -5913,7 +5916,7 @@
       "inputTokens": 45026,
       "outputTokens": 16274,
       "lastError": null,
-      "updatedAt": "2026-12-11T22:18:07.551Z"
+      "updatedAt": "2026-12-12T22:17:59.054Z"
     },
     "hec-indigenous-phd-5000-fellowships": {
       "seedId": "hec-indigenous-phd-5000-fellowships",
@@ -6412,7 +6415,7 @@
         "fundedLevels",
         "applicantStages"
       ],
-      "attempts": 15,
+      "attempts": 16,
       "notes": "The Girls Stipend Program is an ongoing government initiative by the School Education and Literacy Department, Government of Sindh, providing financial assistance to girls in grades VI-X in public schools. It is not a competitive scholarship with a deadline but an entitlement program for eligible students. Data is collected via schools and district teams.",
       "sources": [
         "https://sindheducation.gov.pk/pages.jsp?page=GirlsStipendProgram-Overcomingabarriertofemaleeducation"
@@ -6427,7 +6430,7 @@
       "inputTokens": 6010,
       "outputTokens": 1565,
       "lastError": "no page read",
-      "updatedAt": "2026-12-11T22:18:07.551Z"
+      "updatedAt": "2026-12-12T22:17:59.054Z"
     },
     "chevening": {
       "seedId": "program:chevening",
