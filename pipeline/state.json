@@ -491,7 +491,7 @@
         "2026-12-10": 117,
         "2026-12-11": 69,
         "2026-12-12": 82,
-        "2026-12-13": 49
+        "2026-12-13": 51
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -506,7 +506,7 @@
         "2026-12-10": 340796,
         "2026-12-11": 195414,
         "2026-12-12": 239754,
-        "2026-12-13": 156905
+        "2026-12-13": 164251
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -566,7 +566,7 @@
             "2026-12-10": 37,
             "2026-12-11": 35,
             "2026-12-12": 26,
-            "2026-12-13": 16
+            "2026-12-13": 17
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -581,7 +581,7 @@
             "2026-12-10": 112317,
             "2026-12-11": 93742,
             "2026-12-12": 69345,
-            "2026-12-13": 51639
+            "2026-12-13": 55091
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -602,7 +602,7 @@
             "2026-12-10": 39,
             "2026-12-11": 23,
             "2026-12-12": 27,
-            "2026-12-13": 17
+            "2026-12-13": 18
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -617,7 +617,7 @@
             "2026-12-10": 110631,
             "2026-12-11": 69077,
             "2026-12-12": 83976,
-            "2026-12-13": 53409
+            "2026-12-13": 57303
           },
           "cooldownUntil": "2026-12-10T22:36:41.257Z",
           "lastError": "lease failed",
@@ -4765,7 +4765,7 @@
     "european-education-and-culture-executive-agency-eacea": {
       "seedId": "erasmus-mundus-catalogue",
       "programId": "european-education-and-culture-executive-agency-eacea",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -4774,7 +4774,7 @@
         "cycles[0].apply.url",
         "cycles[0].label"
       ],
-      "attempts": 23,
+      "attempts": 24,
       "notes": "The Erasmus Mundus Joint Masters (EMJM) is a prestigious scholarship program managed by the European Education and Culture Executive Agency (EACEA) under the European Union, offering master's level opportunities for international students.",
       "sources": [
         "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en"
@@ -4791,7 +4791,7 @@
       "inputTokens": 153051,
       "outputTokens": 36390,
       "lastError": null,
-      "updatedAt": "2026-12-11T22:18:07.551Z"
+      "updatedAt": "2026-12-12T22:17:59.054Z"
     },
     "swedish-institute-si-government-of-sweden": {
       "seedId": "swedish-institute-scholarships-global-professionals",
@@ -4829,21 +4829,23 @@
     "tempus-public-foundation-ministry-of-foreign-affairs-and-tra": {
       "seedId": "stipendium-hungaricum-programme",
       "programId": "tempus-public-foundation-ministry-of-foreign-affairs-and-tra",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
+        "fields",
         "eligibility.nationalities",
+        "eligibility.other",
         "funding.type",
         "funding.otherBenefits",
-        "guide.steps",
         "guide.documents",
-        "guide.tips",
         "details",
-        "cycles[0].label"
+        "cycles[0].apply.url",
+        "cycles[0].label",
+        "applicantStages"
       ],
       "attempts": 24,
-      "notes": "The Stipendium Hungaricum Scholarship Programme, run by the Tempus Public Foundation and the Hungarian Ministry of Foreign Affairs and Trade, offers fully funded tuition and accommodation for bachelor, master and PhD studies in Hungary. Applications are submitted via the foundation's online system, with required documents such as a checklist, medical certificate and application guide, and applicants must stay updated on rights, credit requirements and a compulsory Hungarian language course.",
+      "notes": "The Stipendium Hungaricum Scholarship Programme, established by the Hungarian Government and managed by the Tempus Public Foundation, provides international students with full tuition coverage and accommodation support to pursue higher education degrees in Hungary. The program requires applicants to submit materials through an online portal and mandates a Hungarian language and culture course for all scholarship holders starting from the 2020 fall semester.",
       "sources": [
         "https://stipendiumhungaricum.hu/apply/",
         "https://stipendiumhungaricum.hu/"
@@ -4856,12 +4858,12 @@
         "https://stipendiumhungaricum.hu/wp-content/uploads/2025/10/BA_MA_OTM_Call_for_Applications_2026_27.pdf": "1642e705b8dea778ed224b85597bfdce93ea7263b60a65136ebee474cc264a89",
         "https://stipendiumhungaricum.hu/": "937b653034a38ed216675de11feb554cf1bec88cc85dd5f0f857bb4df1d27d8c"
       },
-      "lastResearchedAt": "2026-12-11T22:18:07.551Z",
-      "turns": 86,
-      "fetches": 47,
+      "lastResearchedAt": "2026-12-12T22:17:59.054Z",
+      "turns": 90,
+      "fetches": 49,
       "searches": 5,
-      "inputTokens": 212191,
-      "outputTokens": 64029,
+      "inputTokens": 220446,
+      "outputTokens": 66567,
       "lastError": null,
       "updatedAt": "2026-12-12T22:17:59.054Z"
     },

@@ -1,8 +1,8 @@
 {
   "programId": "tempus-public-foundation-ministry-of-foreign-affairs-and-tra",
   "seedId": "stipendium-hungaricum-programme",
-  "researchedAt": "2026-12-11T22:18:07.551Z",
-  "notes": "The Stipendium Hungaricum Scholarship Programme, run by the Tempus Public Foundation and the Hungarian Ministry of Foreign Affairs and Trade, offers fully funded tuition and accommodation for bachelor, master and PhD studies in Hungary. Applications are submitted via the foundation's online system, with required documents such as a checklist, medical certificate and application guide, and applicants must stay updated on rights, credit requirements and a compulsory Hungarian language course.",
+  "researchedAt": "2026-12-12T22:17:59.054Z",
+  "notes": "The Stipendium Hungaricum Scholarship Programme, established by the Hungarian Government and managed by the Tempus Public Foundation, provides international students with full tuition coverage and accommodation support to pursue higher education degrees in Hungary. The program requires applicants to submit materials through an online portal and mandates a Hungarian language and culture course for all scholarship holders starting from the 2020 fall semester.",
   "sources": [
     {
       "url": "https://stipendiumhungaricum.hu/apply/",
@@ -19,102 +19,66 @@
   ],
   "support": [
     {
-      "field": "guide.steps",
-      "value": "All applications shall be submitted through the online application system of Tempus Public Foundation.",
-      "sourceUrl": "https://stipendiumhungaricum.hu/apply/",
-      "quote": "All applications shall be submitted through the online application system of Tempus Public Foundation."
-    },
-    {
-      "field": "guide.steps",
-      "value": "Click here to find out how to prepare your application and the supporting documents for submission so they meet all the requirements.",
-      "sourceUrl": "https://stipendiumhungaricum.hu/apply/",
-      "quote": "Click here to find out how to prepare your application and the supporting documents for submission so they meet all the requirements."
-    },
-    {
-      "field": "guide.steps",
-      "value": "Click here to see the application guide, documents required for application and the submission deadline to each type of scholarship.",
-      "sourceUrl": "https://stipendiumhungaricum.hu/apply/",
-      "quote": "Click here to see the application guide, documents required for application and the submission deadline to each type of scholarship."
-    },
-    {
-      "field": "guide.steps",
-      "value": "Click here to download the mandatory medical certificate form.",
-      "sourceUrl": "https://stipendiumhungaricum.hu/apply/",
-      "quote": "Click here to download the mandatory medical certificate form."
-    },
-    {
-      "field": "guide.steps",
-      "value": "Click here to find out about the technical aspects of the online application system such as fields, sections and tabs…",
-      "sourceUrl": "https://stipendiumhungaricum.hu/apply/",
-      "quote": "Click here to find out about the technical aspects of the online application system such as fields, sections and tabs…"
-    },
-    {
-      "field": "guide.documents",
-      "value": "Checklist of the application documents",
-      "sourceUrl": "https://stipendiumhungaricum.hu/apply/",
-      "quote": "Checklist of the application documents"
+      "field": "funding.type",
+      "value": "fully-funded",
+      "sourceUrl": "https://stipendiumhungaricum.hu/",
+      "quote": "As a Stipendium Hungaricum scholarship holder you will be able to focus on your academic advancement, as all your tuition fees will be covered, and your accommodation costs will be supported as well."
     },
     {
       "field": "guide.documents",
       "value": "Medical certificate",
       "sourceUrl": "https://stipendiumhungaricum.hu/apply/",
-      "quote": "Medical certificate"
+      "quote": "Click here to download the mandatory medical certificate form."
     },
     {
-      "field": "guide.documents",
-      "value": "Application guide",
+      "field": "cycles[0].apply.url",
+      "value": "https://stipendiumhungaricum.hu/apply/",
       "sourceUrl": "https://stipendiumhungaricum.hu/apply/",
-      "quote": "Application guide"
-    },
-    {
-      "field": "guide.tips",
-      "value": "We advise that you check back regularly for any updates in the Rights and Obligations document, as the changes might affect your scholarship holder status.",
-      "sourceUrl": "https://stipendiumhungaricum.hu/apply/",
-      "quote": "We advise that you check back regularly for any updates in the Rights and Obligations document, as the changes might affect your scholarship holder status."
-    },
-    {
-      "field": "cycles[0].label",
-      "value": "2027/28",
-      "sourceUrl": "https://stipendiumhungaricum.hu/",
-      "quote": "Call for Applications for the 2027/28 academic year"
+      "quote": "All applications shall be submitted through the online application system of Tempus Public Foundation."
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].status",
-        "problem": "The status is marked as open, but the page states 'Call for Applications for the 2027/28 academic year is now available' without confirming the application portal is currently open for submissions."
+        "field": "applicantStages",
+        "problem": "The applicantStages field incorrectly includes bachelor and master, which are the levels being funded, rather than the prerequisite levels."
       },
       {
-        "field": "cycles[0].label",
-        "problem": "The label 2027-2028 is inconsistent with the standard format used in the source (2027/28)."
+        "field": "cycles[0].dates.deadline",
+        "problem": "The deadline is missing despite the page mentioning a call for applications for the 2027/28 academic year."
       }
     ],
     "fixes": {
-      "cycles[0].label": "2027/28"
+      "applicantStages": [
+        "intermediate",
+        "bachelor"
+      ],
+      "cycles[0].dates.deadline": null
     },
     "passedFields": [
       "fundedLevels",
+      "fields",
       "eligibility.nationalities",
+      "eligibility.other",
       "funding.type",
       "funding.otherBenefits",
-      "guide.steps",
       "guide.documents",
-      "guide.tips",
       "details",
-      "cycles[0].label"
+      "cycles[0].apply.url",
+      "cycles[0].label",
+      "applicantStages"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:1",
-    "warning": null,
-    "independent": true
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 9474,
-    "outputTokens": 5409
+    "inputTokens": 8255,
+    "outputTokens": 2538
   }
 }
