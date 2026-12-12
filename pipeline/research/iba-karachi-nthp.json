@@ -1,7 +1,7 @@
 {
   "programId": "iba-karachi-nthp",
   "seedId": "iba-karachi-nthp",
-  "researchedAt": "2026-12-11T22:18:07.551Z",
+  "researchedAt": "2026-12-12T22:17:59.054Z",
   "notes": "The National Talent Hunt Program (NTHP) is a funded orientation and aptitude test preparation program offered by the Institute of Business Administration (IBA) Karachi, designed to assist financially deserving students from across Pakistan in preparing for undergraduate admission.",
   "sources": [
     {
@@ -41,37 +41,30 @@
     "ok": false,
     "problems": [
       {
-        "field": "funding.type",
-        "problem": "The program is an orientation and training program, not a degree scholarship; therefore, it is not 'fully-funded' in the context of tuition or degree support."
-      },
-      {
-        "field": "funding.tuitionCovered",
-        "problem": "The program is not a degree program and does not cover tuition."
+        "field": "fundedLevels",
+        "problem": "The program is an orientation and training program, not a degree program, so it should not be listed as funding a bachelor level."
       }
     ],
     "fixes": {
-      "funding.type": "other",
-      "funding.tuitionCovered": false
+      "fundedLevels": []
     },
     "passedFields": [
-      "fundedLevels",
       "applicantStages",
       "fields",
       "eligibility.minDegree",
       "eligibility.minMarks",
       "eligibility.nationalities",
       "eligibility.other",
+      "funding.type",
       "funding.otherBenefits",
       "details",
       "cycles[0].dates.opens",
       "cycles[0].dates.deadline",
       "cycles[0].apply.url",
-      "cycles[0].label",
-      "funding.type",
-      "funding.tuitionCovered"
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:1",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -79,7 +72,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6889,
-    "outputTokens": 2495
+    "inputTokens": 6859,
+    "outputTokens": 2432
   }
 }
