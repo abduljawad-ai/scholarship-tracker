@@ -4,10 +4,14 @@ import '@fontsource/lato/400.css'
 import '@fontsource/lato/700.css'
 import '@fontsource/newsreader/600.css'
 import '@fontsource/red-hat-mono/500.css'
-import Footer from '../components/v2/Footer.astro'
-import FreshnessBanner from '../components/v2/FreshnessBanner.astro'
-import Header from '../components/v2/Header.astro'
-import IconSprite from '../components/v2/IconSprite.astro'
+import Footer from '../components/Footer.astro'
+import FreshnessBanner from '../components/FreshnessBanner.astro'
+import Header from '../components/Header.astro'
+import IconSprite from '../components/IconSprite.astro'
+import V2Footer from '../components/v2/Footer.astro'
+import V2FreshnessBanner from '../components/v2/FreshnessBanner.astro'
+import V2Header from '../components/v2/Header.astro'
+import V2IconSprite from '../components/v2/IconSprite.astro'
 import { APP_NAME } from '../lib/constants'
 
 interface Props {
@@ -21,7 +25,17 @@ interface Props {
   headerVariant?: 'default' | 'landing'
 }
 
-const { title, description, canonicalPath, noindex = false, bodyClass } = Astro.props
+const {
+  title,
+  description,
+  canonicalPath,
+  noindex = false,
+  bodyClass,
+  headerVariant = 'default',
+} = Astro.props
+// The landing page keeps the green hero shell from v1. Every other page keeps
+// the v2 ledger shell, so the two designs share one document head and router.
+const isLanding = headerVariant === 'landing'
 
 // Never publish a canonical URL for a local preview or an unconfigured site.
 // A noindex page (the 404) is not a canonical destination either.
@@ -96,16 +110,31 @@ const canonicalURL =
       })()
     </script>
   </head>
-  <body class:list={['page-shell text-[color:var(--ink)] font-body antialiased', bodyClass]}>
-    <IconSprite />
+  <body
+    class:list={[
+      bodyClass,
+      !isLanding && 'page-shell text-[color:var(--ink)] font-body antialiased',
+    ]}
+  >
+    {isLanding ? <IconSprite /> : <V2IconSprite />}
+    <slot name="backdrop" />
     <a class="skip-link" href="#main">Skip to main content</a>
-    <Header />
-    <main id="main" tabindex="-1" class="flex-1 flex flex-col">
-      <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-4">
-        <FreshnessBanner />
-      </div>
-      <slot />
-    </main>
-    <Footer />
+    {isLanding ? <Header variant="landing" /> : <V2Header />}
+    {isLanding ? (
+      <main id="main" tabindex="-1" class="site-main">
+        <div class="container">
+          <FreshnessBanner />
+          <slot />
+        </div>
+      </main>
+    ) : (
+      <main id="main" tabindex="-1" class="flex-1 flex flex-col">
+        <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+          <V2FreshnessBanner />
+        </div>
+        <slot />
+      </main>
+    )}
+    {isLanding ? <Footer /> : <V2Footer />}
   </body>
 </html>
