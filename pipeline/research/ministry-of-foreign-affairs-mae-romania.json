@@ -1,8 +1,8 @@
 {
   "programId": "ministry-of-foreign-affairs-mae-romania",
   "seedId": "romanian-government-scholarships",
-  "researchedAt": "2026-12-11T22:18:07.551Z",
-  "notes": "The Ministry of Foreign Affairs (MAE) Scholarships are provided by the Romanian government for non-EU citizens, requiring a minimum academic performance of at least 7 or a 'Good' score in previous studies.",
+  "researchedAt": "2026-12-12T22:17:59.054Z",
+  "notes": "The Ministry of Foreign Affairs (MAE) Scholarships are provided by the Romanian government for non-EU citizens. The program requires candidates to have good academic results, specifically an average of at least 7 or a 'Good' score in their previous studies. The application process involves creating an account on the official portal, submitting the application, and awaiting results.",
   "sources": [
     {
       "url": "https://scholarships.studyinromania.gov.ro/",
@@ -12,6 +12,12 @@
     }
   ],
   "support": [
+    {
+      "field": "eligibility.other",
+      "value": "Non-EU citizens",
+      "sourceUrl": "https://scholarships.studyinromania.gov.ro/",
+      "quote": "Each year, the Romanian Government, through the Ministry of Foreign Affairs, provides a number of scholarships to citizens from non-EU countries."
+    },
     {
       "field": "eligibility.minMarks",
       "value": "7",
@@ -23,44 +29,26 @@
       "value": "Create an account",
       "sourceUrl": "https://scholarships.studyinromania.gov.ro/",
       "quote": "1\nCreate an account"
-    },
-    {
-      "field": "cycles[0].apply.url",
-      "value": "https://scholarships.studyinromania.gov.ro/",
-      "sourceUrl": "https://scholarships.studyinromania.gov.ro/",
-      "quote": "Apply for Romania Government Scholarships | Study in Romania"
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "funding.tuitionCovered",
-        "problem": "The page does not explicitly state that tuition is not covered; it is a scholarship program, which typically covers tuition."
-      },
-      {
-        "field": "eligibility.nationalities",
-        "problem": "The page specifies non-EU citizens, which should be reflected in the nationalities field."
+        "field": "sources[0].lastVerified",
+        "problem": "The date 2026-12-13 is in the future and cannot be a verification date."
       }
     ],
-    "fixes": {
-      "funding.tuitionCovered": null,
-      "eligibility.nationalities": [
-        "Non-EU"
-      ]
-    },
+    "fixes": {},
     "passedFields": [
       "eligibility.minMarks",
       "eligibility.other",
       "guide.steps",
       "details",
-      "cycles[0].apply.url",
-      "cycles[0].label",
-      "funding.tuitionCovered",
-      "eligibility.nationalities"
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:1",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -68,7 +56,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6311,
-    "outputTokens": 3309
+    "inputTokens": 6316,
+    "outputTokens": 3225
   }
 }

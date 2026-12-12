@@ -131,7 +131,7 @@
         "2026-12-10": 38,
         "2026-12-11": 34,
         "2026-12-12": 29,
-        "2026-12-13": 25
+        "2026-12-13": 27
       },
       "tokensByDay": {
         "2026-12-01": 113911,
@@ -146,7 +146,7 @@
         "2026-12-10": 65360,
         "2026-12-11": 61086,
         "2026-12-12": 42048,
-        "2026-12-13": 21221
+        "2026-12-13": 29835
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -207,7 +207,7 @@
             "2026-12-10": 5,
             "2026-12-11": 5,
             "2026-12-12": 4,
-            "2026-12-13": 3
+            "2026-12-13": 4
           },
           "tokensByDay": {
             "2026-12-01": 10260,
@@ -222,7 +222,7 @@
             "2026-12-10": 5481,
             "2026-12-11": 8639,
             "2026-12-12": 4929,
-            "2026-12-13": 1512
+            "2026-12-13": 5615
           },
           "cooldownUntil": "2026-12-01T18:01:04.926Z",
           "lastError": "lease failed",
@@ -260,7 +260,7 @@
             "2026-12-10": 5,
             "2026-12-11": 4,
             "2026-12-12": 4,
-            "2026-12-13": 3
+            "2026-12-13": 4
           },
           "tokensByDay": {
             "2026-12-01": 6720,
@@ -275,7 +275,7 @@
             "2026-12-10": 9240,
             "2026-12-11": 5788,
             "2026-12-12": 5200,
-            "2026-12-13": 1065
+            "2026-12-13": 5576
           },
           "cooldownUntil": "2026-12-01T18:09:19.759Z",
           "lastError": "lease failed",
@@ -4905,37 +4905,34 @@
     "ministry-of-foreign-affairs-mae-romania": {
       "seedId": "romanian-government-scholarships",
       "programId": "ministry-of-foreign-affairs-mae-romania",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "eligibility.minMarks",
         "eligibility.other",
         "guide.steps",
         "details",
-        "cycles[0].apply.url",
-        "cycles[0].label",
-        "funding.tuitionCovered",
-        "eligibility.nationalities"
+        "cycles[0].label"
       ],
       "attempts": 24,
-      "notes": "The Ministry of Foreign Affairs (MAE) Scholarships are provided by the Romanian government for non-EU citizens, requiring a minimum academic performance of at least 7 or a 'Good' score in previous studies.",
+      "notes": "The Ministry of Foreign Affairs (MAE) Scholarships are provided by the Romanian government for non-EU citizens. The program requires candidates to have good academic results, specifically an average of at least 7 or a 'Good' score in their previous studies. The application process involves creating an account on the official portal, submitting the application, and awaiting results.",
       "sources": [
         "https://scholarships.studyinromania.gov.ro/"
       ],
       "sourceHashes": {
-        "https://scholarships.studyinromania.gov.ro/": "fbfa5fda11a4b4b22c4f988ff597f6f41732ea5a1e82180881f2af9c4673b07a",
+        "https://scholarships.studyinromania.gov.ro/": "f8fd0a9fd6269f5fecfeef4d88750098785ebe559f00bb23d7f2f2bbfe3c36aa",
         "https://studyinromania.gov.ro/mfa_2026-2027": "6cffaa97678a7266ff7d3f9a000a71f0eb9bda3b3cada011beb73283477dc97d",
         "https://scholarships.studyinromania.gov.ro/?page=about-the-programme": "bc34cafd4f444dfa8724656af2e06786f35a2f19849a67425fb9ef9670115f89",
         "https://scholarships.studyinromania.gov.ro/scholarship-auth": "a7c66b913f2a868630c096ef737e8bfe82eb0f410aaf98929f9ca92f86b9563b",
         "https://scholarships.studyinromania.gov.ro/scholarship-faq": "94aebfde4d42be57f41644c2bd61cf69c134ed66c5662b90993efc87a3bb9145",
         "https://scholarships.studyinromania.gov.ro/scholarship-about": "32277fcc1798dac5fab08ffb26142eec0a4a283886253b9d58a8c43c2608f370"
       },
-      "lastResearchedAt": "2026-12-11T22:18:07.551Z",
-      "turns": 116,
-      "fetches": 38,
+      "lastResearchedAt": "2026-12-12T22:17:59.054Z",
+      "turns": 119,
+      "fetches": 39,
       "searches": 9,
-      "inputTokens": 241602,
-      "outputTokens": 66224,
+      "inputTokens": 247918,
+      "outputTokens": 69449,
       "lastError": null,
       "updatedAt": "2026-12-12T22:17:59.054Z"
     },
