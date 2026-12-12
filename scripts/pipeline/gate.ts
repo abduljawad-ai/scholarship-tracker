@@ -2,22 +2,31 @@
 // quote must appear on the page the fact cites (normalized for typography), and
 // a structured value with no surviving fact is cleared. The loop, the verifier
 // and the single-pass engine all call this module.
-import { hasClosing, hasOpening, hasRange } from "./scan"
+import { hasClosing, hasOpening, hasRange, hasResult, hasStart } from "./scan"
 import { quoteAppearsIn } from "./text"
 import type { Observation, ProgramDraft, SupportFact } from "./agent/types"
 
+export type DateField = "opens" | "deadline" | "resultsDate" | "studyStart"
+
 /**
- * A deadline quote must describe a closing, not an opening. A date range names
- * the deadline as its end, so "from 7 October to 15 December" passes without
- * ever saying "deadline". Measured against the 18 published deadlines that
- * carry a support fact: this rejects none of them, and it rejects an
- * "applications are open starting ..." sentence that would otherwise be
- * published as a deadline.
+ * A date quote must describe the event the field names. A deadline is the
+ * close of the application window, never its opening; an opening date is not a
+ * deadline. Results and study start are neither, unless the sentence names
+ * them too, so a combined sentence survives.
+ *
+ * Measured against all 33 recorded date support facts: 0 rejected, including
+ * "Commencement of studies: 13 September 2026" and "hear the outcome ... by
+ * July 2027". It does reject an "applications are open starting ..." sentence
+ * offered as a deadline.
  */
-export function deadlineQuoteIsPlausible(quote: string): boolean {
-  if (hasClosing(quote)) return true
-  if (hasRange(quote)) return true
-  return !hasOpening(quote)
+export function dateQuoteFitsField(field: DateField, quote: string): boolean {
+  const closing = hasClosing(quote)
+  const opening = hasOpening(quote)
+  const range = hasRange(quote)
+  if (field === "deadline") return closing || range || !opening
+  if (field === "opens") return opening || range || !closing
+  if (!closing && !opening) return true
+  return field === "resultsDate" ? hasResult(quote) : hasStart(quote)
 }
 
 /** Keep only facts whose quote appears on the cited page. */
@@ -50,13 +59,11 @@ export function stripUnsupported(draft: ProgramDraft, support: SupportFact[]): P
         dates[field] = null
         continue
       }
-      // A supported deadline can still be the wrong kind of date. An opening
-      // sentence is the failure the quote gate cannot see: the words are on the
-      // page, they simply do not close anything.
-      if (field === "deadline") {
-        const quotes = quotesByField.get(path) ?? []
-        if (!quotes.some(deadlineQuoteIsPlausible)) dates[field] = null
-      }
+      // A supported date can still be the wrong kind of date. An opening
+      // sentence offered as a deadline is the failure the quote gate cannot
+      // see: the words are on the page, they simply do not close anything.
+      const quotes = quotesByField.get(path) ?? []
+      if (!quotes.some((quote) => dateQuoteFitsField(field, quote))) dates[field] = null
     }
     const apply = { ...cycle.apply }
     if (apply.url !== null && !supported.has(`cycles[${index}].apply.url`)) {

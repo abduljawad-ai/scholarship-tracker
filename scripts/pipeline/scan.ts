@@ -25,6 +25,14 @@ export const CLOSING_PATTERN =
 export const OPENING_PATTERN =
   "\\b(?:opens?|opening|application period (?:opens|begins)|applications? (?:are |will )?(?:now )?open)\\b"
 
+/** Words that mark a result or selection announcement. */
+export const RESULT_PATTERN =
+  "\\b(?:result|outcome|merit|announce|select|shortlist|admit|offer)s?\\b"
+
+/** Word stems that mark the start of study. */
+export const START_PATTERN =
+  "\\b(?:start|commenc|begin|class|session|semester|term|orientation|arriv|enrol)"
+
 /**
  * Two dates joined by a range word. "From 7 October to 15 December" makes the
  * second date a deadline without ever saying "deadline", which is why the gate
@@ -63,6 +71,14 @@ export function hasClosing(value: string): boolean {
 
 export function hasOpening(value: string): boolean {
   return matches(OPENING_PATTERN, value)
+}
+
+export function hasResult(value: string): boolean {
+  return matches(RESULT_PATTERN, value)
+}
+
+export function hasStart(value: string): boolean {
+  return matches(START_PATTERN, value)
 }
 
 export function hasRange(value: string): boolean {
