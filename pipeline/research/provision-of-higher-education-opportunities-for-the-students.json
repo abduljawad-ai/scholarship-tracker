@@ -1,7 +1,7 @@
 {
   "programId": "provision-of-higher-education-opportunities-for-the-students",
   "seedId": "hec-balochistan-fata-opportunities",
-  "researchedAt": "2026-12-11T22:18:07.551Z",
+  "researchedAt": "2026-12-12T22:17:59.054Z",
   "notes": "The Provision of Higher Education Opportunities for the Students of Balochistan & Erstwhile FATA (Phase-III) is a government-funded scholarship program managed by the Higher Education Commission (HEC) of Pakistan. It provides financial support for students from these specific regions to pursue higher education, though applicants must independently secure admission to their chosen institutions.",
   "sources": [
     {
@@ -41,23 +41,23 @@
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].apply.url",
-        "problem": "The apply URL is missing, but the page provides a link to apply."
-      },
-      {
         "field": "fundedLevels",
-        "problem": "The funded levels are missing, but the page specifies undergraduate studies."
+        "problem": "The field is empty but the page specifies the scholarship is for undergraduate studies."
       },
       {
         "field": "applicantStages",
-        "problem": "The applicant stages are missing, but the page implies students who have completed intermediate/high school."
+        "problem": "The field is empty but the page specifies the scholarship is for students holding a valid Domicile/Local Certificate of Balochistan or Erstwhile FATA."
+      },
+      {
+        "field": "cycles[0].apply.url",
+        "problem": "The field is null but the page provides a link to apply."
       }
     ],
     "fixes": {
-      "cycles[0].apply.url": "https://scholarships.hec.gov.pk/",
       "fundedLevels": [
         "bachelor"
-      ]
+      ],
+      "cycles[0].apply.url": "https://scholarships.hec.gov.pk/"
     },
     "passedFields": [
       "eligibility.nationalities",
@@ -66,11 +66,11 @@
       "details",
       "cycles[0].dates.deadline",
       "cycles[0].label",
-      "cycles[0].apply.url",
-      "fundedLevels"
+      "fundedLevels",
+      "cycles[0].apply.url"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -78,7 +78,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 7969,
-    "outputTokens": 2445
+    "inputTokens": 7981,
+    "outputTokens": 2442
   }
 }
