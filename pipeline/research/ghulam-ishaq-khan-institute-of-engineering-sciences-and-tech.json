@@ -1,47 +1,42 @@
 {
   "programId": "ghulam-ishaq-khan-institute-of-engineering-sciences-and-tech",
   "seedId": "giki-undergraduate-scholarships",
-  "researchedAt": "2026-12-12T22:17:59.054Z",
-  "notes": "The GIKI Undergraduate Scholarships and Financial Assistance program offers a range of fully funded and partially funded awards for students admitted in the 2025-26 academic year, targeting KP and Punjab domiciled candidates with income limits, merit-based top performers, female students, and those in need, across engineering and management sciences disciplines.",
+  "researchedAt": "2026-12-13T22:17:58.125Z",
+  "notes": "The GIKI Undergraduate Scholarships and Financial Assistance program offers a range of fully‑funded and partially‑funded scholarships for undergraduate students in engineering and management sciences, with eligibility based on domicile, family income, merit, and need.",
   "sources": [
     {
       "url": "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/",
-      "title": null,
+      "title": "Aid & Scholarships - Ghulam Ishaq Khan Institute of Engineering Sciences and Technology",
       "parentUrl": null,
       "class": "edu"
     },
     {
       "url": "https://giki.edu.pk/",
-      "title": null,
+      "title": "GIKI - Ghulam Ishaq Khan Institute of Engineering Sciences and Technology",
       "parentUrl": "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/",
       "class": "edu"
     }
   ],
-  "support": [
-    {
-      "field": "details",
-      "value": "Ihsan Trust Scholarship",
-      "sourceUrl": "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/",
-      "quote": "11\tIhsan Trust Scholarship\tNeed basis\t40\tPartial — Tuition Fee\tAt"
-    }
-  ],
+  "support": [],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "details",
-        "problem": "The table in the details section is missing the 'Ihsan Trust Scholarship' entry which is present in the source page."
+        "field": "applicantStages",
+        "problem": "The applicant stage for undergraduate scholarships is typically intermediate (students who have completed 12 years of education), but the draft lists 'intermediate' as the stage. If the scholarship is for students already enrolled, it should be 'bachelor'. Given the context of 'admitted in the academic year', the applicant stage is 'intermediate'."
+      },
+      {
+        "field": "cycles[0].status",
+        "problem": "The cycle 2025-2026 is for an academic year that has already passed or is currently ongoing as of 2026-12-14, making 'upcoming' incorrect."
       }
     ],
     "fixes": {},
     "passedFields": [
       "fundedLevels",
-      "applicantStages",
       "fields",
       "eligibility.nationalities",
-      "eligibility.other",
-      "cycles[0].label",
-      "details"
+      "details",
+      "cycles[0].label"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:1",
@@ -52,7 +47,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 9565,
-    "outputTokens": 4342
+    "inputTokens": 10323,
+    "outputTokens": 3792
   }
 }
