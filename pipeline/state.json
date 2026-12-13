@@ -510,7 +510,7 @@
         "2026-12-11": 69,
         "2026-12-12": 82,
         "2026-12-13": 79,
-        "2026-12-14": 52
+        "2026-12-14": 54
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -526,7 +526,7 @@
         "2026-12-11": 195414,
         "2026-12-12": 239754,
         "2026-12-13": 238832,
-        "2026-12-14": 169320
+        "2026-12-14": 174698
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -587,7 +587,7 @@
             "2026-12-11": 35,
             "2026-12-12": 26,
             "2026-12-13": 26,
-            "2026-12-14": 14
+            "2026-12-14": 15
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -603,7 +603,7 @@
             "2026-12-11": 93742,
             "2026-12-12": 69345,
             "2026-12-13": 79579,
-            "2026-12-14": 47311
+            "2026-12-14": 49470
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -625,7 +625,7 @@
             "2026-12-11": 23,
             "2026-12-12": 27,
             "2026-12-13": 26,
-            "2026-12-14": 19
+            "2026-12-14": 20
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -641,7 +641,7 @@
             "2026-12-11": 69077,
             "2026-12-12": 83976,
             "2026-12-13": 78581,
-            "2026-12-14": 62801
+            "2026-12-14": 66020
           },
           "cooldownUntil": "2026-12-10T22:36:41.257Z",
           "lastError": "lease failed",
@@ -4496,13 +4496,13 @@
     "nus-singapore-scholarships": {
       "seedId": "nus-singapore-scholarships",
       "programId": "nus-singapore-scholarships",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
         "cycles[0].label"
       ],
-      "attempts": 24,
+      "attempts": 25,
       "notes": "The Science & Technology Undergraduate Scholarship is offered by the National University of Singapore in Singapore. The page excerpt only lists the scholarship name without details on eligibility, funding, application steps, or dates, so all specific fields are left empty or set to unknown.",
       "sources": [
         "https://nus.edu.sg/oam/scholarships"
@@ -4522,7 +4522,7 @@
       "inputTokens": 121061,
       "outputTokens": 32413,
       "lastError": null,
-      "updatedAt": "2026-12-12T22:17:59.054Z"
+      "updatedAt": "2026-12-13T22:17:58.125Z"
     },
     "unsw-international-scholarships": {
       "seedId": "unsw-international-scholarships",
@@ -5265,7 +5265,7 @@
     "university-of-british-columbia-ubc": {
       "seedId": "ubc-international-scholars-program",
       "programId": "university-of-british-columbia-ubc",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -5274,7 +5274,7 @@
         "cycles[0].label",
         "eligibility.nationalities"
       ],
-      "attempts": 24,
+      "attempts": 25,
       "notes": "The International Scholars Program at the University of British Columbia (UBC) is a financial aid initiative for international students. The provided page excerpts confirm the program's existence under the 'Scholarships and awards for international students' section but do not provide specific eligibility criteria, funding amounts, or application deadlines.",
       "sources": [
         "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/"
@@ -5290,7 +5290,7 @@
       "inputTokens": 136440,
       "outputTokens": 32221,
       "lastError": null,
-      "updatedAt": "2026-12-12T22:17:59.054Z"
+      "updatedAt": "2026-12-13T22:17:58.125Z"
     },
     "hec-law-graduates-scholarship-program": {
       "seedId": "hec-law-graduates-scholarship-program",
@@ -5767,13 +5767,15 @@
     "oead-austrian-agency-for-education-and-internationalisation": {
       "seedId": "austrian-development-cooperation-scholarships",
       "programId": "oead-austrian-agency-for-education-and-internationalisation",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
+        "details",
+        "cycles[0].apply.url",
         "cycles[0].label"
       ],
       "attempts": 13,
-      "notes": "The page https://grants.at/en only lists navigation items for OeAD services and does not provide specific information about the Ernst Mach Grant such as eligibility, funding details, deadlines, or application process.",
+      "notes": "The Ernst Mach Grant is a scholarship program managed by the OeAD (Austrian Agency for Education and Internationalisation). The official portal, grants.at, provides a centralized database for various scholarships and funding opportunities for students and researchers coming to or going from Austria. Specific eligibility, funding details, and deadlines for the Ernst Mach Grant are not explicitly detailed in the provided excerpts, which serve as a general directory for OeAD services.",
       "sources": [
         "https://grants.at/en"
       ],
@@ -5781,12 +5783,12 @@
         "https://grants.at/en": "d1c4ae201d3ec6e226920444c6cd34bbe97f85bb44baf8a9fe921a2ed0344078",
         "https://grants.at/en/?m=1&s=1&q=Ernst%20Mach%20Grant%20worldwide": "4e00c8ac3e7cb9cff8a9751f75d041b7a3dd99a83acfe13f7a24550500b01b68"
       },
-      "lastResearchedAt": "2026-12-12T22:17:59.054Z",
-      "turns": 51,
-      "fetches": 9,
+      "lastResearchedAt": "2026-12-13T22:17:58.125Z",
+      "turns": 54,
+      "fetches": 10,
       "searches": 13,
-      "inputTokens": 103184,
-      "outputTokens": 28596,
+      "inputTokens": 110360,
+      "outputTokens": 29890,
       "lastError": null,
       "updatedAt": "2026-12-13T22:17:58.125Z"
     },

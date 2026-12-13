@@ -1,45 +1,50 @@
 {
   "programId": "oead-austrian-agency-for-education-and-internationalisation",
   "seedId": "austrian-development-cooperation-scholarships",
-  "researchedAt": "2026-12-12T22:17:59.054Z",
-  "notes": "The page https://grants.at/en only lists navigation items for OeAD services and does not provide specific information about the Ernst Mach Grant such as eligibility, funding details, deadlines, or application process.",
+  "researchedAt": "2026-12-13T22:17:58.125Z",
+  "notes": "The Ernst Mach Grant is a scholarship program managed by the OeAD (Austrian Agency for Education and Internationalisation). The official portal, grants.at, provides a centralized database for various scholarships and funding opportunities for students and researchers coming to or going from Austria. Specific eligibility, funding details, and deadlines for the Ernst Mach Grant are not explicitly detailed in the provided excerpts, which serve as a general directory for OeAD services.",
   "sources": [
     {
       "url": "https://grants.at/en",
-      "title": null,
+      "title": "Austrian Database for Scholarships and Research Grants",
       "parentUrl": null,
       "class": "official-provider"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "cycles[0].apply.url",
+      "value": "https://grants.at/en",
+      "sourceUrl": "https://grants.at/en",
+      "quote": "Overview: grants and scholarships"
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
         "field": "title",
-        "problem": "The title 'Ernst Mach Grant' is not supported by the provided source, which is a general database landing page."
-      },
-      {
-        "field": "sources[0].lastVerified",
-        "problem": "The date 2026-12-13 is in the future."
+        "problem": "The draft is titled 'Ernst Mach Grant', but the provided source (grants.at) is a general database for scholarships, not a specific grant program page. The content does not support the existence of a specific 'Ernst Mach Grant' program."
       }
     ],
     "fixes": {
       "title": null
     },
     "passedFields": [
+      "details",
+      "cycles[0].apply.url",
       "cycles[0].label"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:2",
-    "warning": null,
-    "independent": true
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6423,
-    "outputTokens": 1480
+    "inputTokens": 7176,
+    "outputTokens": 1294
   }
 }
