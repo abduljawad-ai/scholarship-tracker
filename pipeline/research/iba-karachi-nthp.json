@@ -1,34 +1,34 @@
 {
   "programId": "iba-karachi-nthp",
   "seedId": "iba-karachi-nthp",
-  "researchedAt": "2026-12-12T22:17:59.054Z",
-  "notes": "The National Talent Hunt Program (NTHP) is a funded orientation and aptitude test preparation program offered by the Institute of Business Administration (IBA) Karachi, designed to assist financially deserving students from across Pakistan in preparing for undergraduate admission.",
+  "researchedAt": "2026-12-13T22:17:58.125Z",
+  "notes": "The National Talent Hunt Program (NTHP) at IBA Karachi is a funded orientation and aptitude test preparation program designed to assist academically capable and financially deserving students from Pakistan in preparing for the IBA undergraduate admission process.",
   "sources": [
     {
       "url": "https://nthp.iba.edu.pk/",
-      "title": null,
+      "title": "National Talent Hunt Orientation Program - IBA Karachi",
       "parentUrl": null,
       "class": "edu"
     }
   ],
   "support": [
     {
-      "field": "eligibility.minMarks",
-      "value": "80%",
-      "sourceUrl": "https://nthp.iba.edu.pk/",
-      "quote": "Have obtained 80% or above marks in the HSSC-I examination from any Board of Secondary Education in Pakistan in the year 2026."
-    },
-    {
       "field": "cycles[0].dates.opens",
       "value": "2026-10-07",
       "sourceUrl": "https://nthp.iba.edu.pk/",
-      "quote": "The Stage 1 One-page Pre-Application Form will be open from 7 October 2026 to 15 December 2027."
+      "quote": "The Stage 1 One-page Pre-Application Form will be open from 7 October 2026 to 1 February 2027."
     },
     {
       "field": "cycles[0].dates.deadline",
-      "value": "2027-12-15",
+      "value": "2027-02-01",
       "sourceUrl": "https://nthp.iba.edu.pk/",
-      "quote": "The Stage 1 One-page Pre-Application Form will be open from 7 October 2026 to 15 December 2027."
+      "quote": "The Stage 1 One-page Pre-Application Form will be open from 7 October 2026 to 1 February 2027."
+    },
+    {
+      "field": "cycles[0].dates.resultsDate",
+      "value": "2027-02-01",
+      "sourceUrl": "https://nthp.iba.edu.pk/",
+      "quote": "Only selected students will be notified via email by 1 February 2027."
     },
     {
       "field": "cycles[0].apply.url",
@@ -41,14 +41,15 @@
     "ok": false,
     "problems": [
       {
-        "field": "fundedLevels",
-        "problem": "The program is an orientation and training program, not a degree program, so it should not be listed as funding a bachelor level."
+        "field": "cycles[0].label",
+        "problem": "The cycle label refers to Admission Cycle 2028, but the excerpt for the dates provided (7 October 2026 to 1 February 2027) explicitly identifies this as Admission Cycle 2027."
       }
     ],
     "fixes": {
-      "fundedLevels": []
+      "cycles[0].label": "Admission Cycle 2027"
     },
     "passedFields": [
+      "fundedLevels",
       "applicantStages",
       "fields",
       "eligibility.minDegree",
@@ -60,11 +61,12 @@
       "details",
       "cycles[0].dates.opens",
       "cycles[0].dates.deadline",
+      "cycles[0].dates.resultsDate",
       "cycles[0].apply.url",
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -72,7 +74,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6859,
-    "outputTokens": 2432
+    "inputTokens": 7877,
+    "outputTokens": 2402
   }
 }
