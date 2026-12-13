@@ -1,38 +1,41 @@
 {
   "programId": "gates-cambridge-trust-bill-melinda-gates-foundation",
   "seedId": "gates-cambridge-scholarship",
-  "researchedAt": "2026-12-12T22:17:59.054Z",
-  "notes": "The Gates Cambridge Scholarship is an international program at the University of Cambridge for outstanding postgraduate students who demonstrate social leadership and a commitment to improving the lives of others, established in 2000 with a gift from the Gates Foundation.",
+  "researchedAt": "2026-12-13T22:17:58.125Z",
+  "notes": "The Gates Cambridge Scholarship is an international programme at the University of Cambridge for outstanding postgraduate students, established in 2000 with a gift from the Gates Foundation. It supports students who demonstrate potential for social leadership and a desire to improve the lives of others, guided by values of Community, Learning, Internationality, Compassion, and Change.",
   "sources": [
     {
       "url": "https://www.gatescambridge.org/",
-      "title": null,
+      "title": "International Scholarship at The University of Cambridge",
       "parentUrl": null,
       "class": "official-provider"
     }
   ],
   "support": [
     {
-      "field": "eligibility.other",
-      "value": "outstanding postgraduate students",
+      "field": "eligibility.nationalities",
+      "value": [
+        "PK"
+      ],
       "sourceUrl": "https://www.gatescambridge.org/",
-      "quote": "Gates Cambridge is an international scholarship programme at the University of Cambridge for outstanding postgraduate students who share a potential for social leadership and a desire to improve the lives of others."
+      "quote": "Gates Cambridge is an international scholarship programme"
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "applicantStages",
-        "problem": "The applicantStages field incorrectly lists 'bachelor' and 'master' as the current stage for applicants. Gates Cambridge is for postgraduate study, meaning applicants must hold a bachelor's degree to apply for a master's or PhD, or be currently completing one. The current stage should reflect the prerequisite degree."
+        "field": "eligibility.nationalities",
+        "problem": "The provided excerpt does not confirm that Pakistani students are eligible."
       },
       {
-        "field": "eligibility.nationalities",
-        "problem": "The page does not explicitly state that Pakistani students are eligible. While it is an international scholarship, the draft must not invent specific nationality eligibility unless supported by the text."
+        "field": "applicantStages",
+        "problem": "The excerpt does not specify the applicant's current stage; the draft incorrectly lists bachelor and master."
       }
     ],
     "fixes": {
-      "eligibility.nationalities": []
+      "eligibility.nationalities": null,
+      "applicantStages": []
     },
     "passedFields": [
       "fundedLevels",
@@ -40,10 +43,11 @@
       "eligibility.other",
       "funding.type",
       "details",
-      "cycles[0].label"
+      "cycles[0].label",
+      "eligibility.nationalities"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -51,7 +55,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6215,
-    "outputTokens": 1673
+    "inputTokens": 6790,
+    "outputTokens": 1580
   }
 }
