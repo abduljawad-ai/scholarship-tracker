@@ -1,34 +1,28 @@
 {
   "programId": "commonwealth-shared-scholarships",
   "seedId": "commonwealth-shared-scholarships-uk",
-  "researchedAt": "2026-12-12T22:17:59.054Z",
-  "notes": "The Commonwealth Shared Scholarships are managed by the Commonwealth Scholarship Commission in the UK (CSC UK) and are intended for international students from eligible Commonwealth countries to pursue Master's level studies in the UK. Applicants must use the official CSC website for all applications and are advised to prepare their materials in advance due to high system traffic near deadlines.",
+  "researchedAt": "2026-12-13T22:17:58.125Z",
+  "notes": "The Commonwealth Shared Scholarships are managed by the Commonwealth Scholarship Commission in the UK (CSC UK) to support students from Commonwealth countries. The program requires applicants to use the official CSC website for all applications and documentation, warning against third-party sites. The application process involves a two-factor authentication system and requires specific reference numbers provided during registration.",
   "sources": [
     {
       "url": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/",
-      "title": null,
+      "title": "Commonwealth Shared Scholarships - Commonwealth Scholarship Commission in the UK",
       "parentUrl": null,
       "class": "gov"
     },
     {
       "url": "https://cscuk.fcdo.gov.uk/scholarships-filter-search/",
-      "title": null,
+      "title": "Scholarships Filter Search - Commonwealth Scholarship Commission in the UK",
       "parentUrl": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/",
       "class": "gov"
     }
   ],
   "support": [
     {
-      "field": "guide.steps",
-      "value": "Prepare answers outside of the system and then add them to the form once they have been finalised.",
+      "field": "cycles[0].dates.deadline",
+      "value": "2026-12-10",
       "sourceUrl": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/",
-      "quote": "Please prepare answers outside of the system and then add them to the form once they have been finalised."
-    },
-    {
-      "field": "guide.tips",
-      "value": "Candidates are advised to complete and submit applications as early as possible because the online application system will be very busy in the days leading up to the application deadline.",
-      "sourceUrl": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/",
-      "quote": "Candidates are advised to complete and submit applications as early as possible because the online application system will be very busy in the days leading up to the application deadline."
+      "quote": "The closing date for applications was 16:00 GMT on Thursday 10 December 2026."
     },
     {
       "field": "cycles[0].apply.url",
@@ -37,46 +31,37 @@
       "quote": "Applications for Commonwealth Scholarships are only managed directly by the CSC which can be accessed via the application pages on the CSC website: https://cscuk.fcdo.gov.uk/"
     },
     {
-      "field": "guide.tips",
-      "value": "Complete and submit applications as early as possible because the online application system will be very busy in the days leading up to the application deadline.",
+      "field": "guide.steps",
+      "value": "The 2FA system must be passed each time a user logs into the form.",
       "sourceUrl": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/",
-      "quote": "Candidates are advised to complete and submit applications as early as possible because the online application system will be very busy in the days leading up to the application deadline."
+      "quote": "The 2FA system must be passed each time a user logs into the form."
     },
     {
-      "field": "guide.tips",
-      "value": "Please remember to keep this email with your reference and passcode safe.",
+      "field": "guide.documents",
+      "value": "There is a template application form and guidance document available for candidates when applying.",
       "sourceUrl": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/",
-      "quote": "Please remember to keep this email with your reference and passcode safe and be aware that"
+      "quote": "There is a template application form and guidance document available for candidates when applying."
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' as the applicant stage for a Master's scholarship, but the source states candidates must apply to study a Master's course, implying they are currently completing or hold a bachelor's degree. However, the field is correctly identified as the stage *before* the funded level. The issue is that the draft does not explicitly state the requirement for a bachelor's degree as a prerequisite, and the current structure is acceptable."
-      },
-      {
-        "field": "guide.tips",
-        "problem": "The second tip 'Please remember to keep this email with your reference and passcode safe and be aware that' is incomplete and cuts off mid-sentence."
+        "field": "cycles[0].label",
+        "problem": "The draft labels the cycle as 2026-2027, but the excerpt states the applications were for the 2027/28 academic year."
       }
     ],
-    "fixes": {
-      "guide.tips": [
-        "Candidates are advised to complete and submit applications as early as possible because the online application system will be very busy in the days leading up to the application deadline.",
-        "Please remember to keep this email with your reference and passcode safe and be aware that the details are case sensitive.",
-        "The CSC will never ask applicants to attend in-person screening events as part of its scholarship selection process, and supporting documentation should only be submitted through the official application system."
-      ]
-    },
+    "fixes": {},
     "passedFields": [
       "fundedLevels",
+      "applicantStages",
       "eligibility.nationalities",
       "eligibility.other",
       "guide.steps",
+      "guide.documents",
       "details",
-      "cycles[0].apply.url",
-      "cycles[0].label",
-      "guide.tips"
+      "cycles[0].dates.deadline",
+      "cycles[0].apply.url"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:8",
@@ -87,7 +72,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 8234,
-    "outputTokens": 2764
+    "inputTokens": 9153,
+    "outputTokens": 4239
   }
 }

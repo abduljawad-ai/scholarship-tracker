@@ -132,7 +132,7 @@
         "2026-12-11": 34,
         "2026-12-12": 29,
         "2026-12-13": 32,
-        "2026-12-14": 12
+        "2026-12-14": 15
       },
       "tokensByDay": {
         "2026-12-01": 113911,
@@ -148,7 +148,7 @@
         "2026-12-11": 61086,
         "2026-12-12": 42048,
         "2026-12-13": 46575,
-        "2026-12-14": 11275
+        "2026-12-14": 17926
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -349,7 +349,7 @@
             "2026-12-11": 4,
             "2026-12-12": 4,
             "2026-12-13": 4,
-            "2026-12-14": 1
+            "2026-12-14": 2
           },
           "tokensByDay": {
             "2026-12-01": 9120,
@@ -365,7 +365,7 @@
             "2026-12-11": 8824,
             "2026-12-12": 11003,
             "2026-12-13": 8711,
-            "2026-12-14": 551
+            "2026-12-14": 6214
           },
           "cooldownUntil": "2026-12-01T18:03:08.814Z",
           "lastError": "lease failed",
@@ -389,7 +389,7 @@
             "2026-12-11": 4,
             "2026-12-12": 3,
             "2026-12-13": 4,
-            "2026-12-14": 1
+            "2026-12-14": 2
           },
           "tokensByDay": {
             "2026-12-01": 9154,
@@ -405,7 +405,7 @@
             "2026-12-11": 9159,
             "2026-12-12": 1502,
             "2026-12-13": 4495,
-            "2026-12-14": 490
+            "2026-12-14": 977
           },
           "cooldownUntil": "2026-12-01T18:02:01.890Z",
           "lastError": "lease failed",
@@ -429,7 +429,7 @@
             "2026-12-11": 4,
             "2026-12-12": 3,
             "2026-12-13": 4,
-            "2026-12-14": 1
+            "2026-12-14": 2
           },
           "tokensByDay": {
             "2026-12-01": 8700,
@@ -445,7 +445,7 @@
             "2026-12-11": 8171,
             "2026-12-12": 5588,
             "2026-12-13": 4679,
-            "2026-12-14": 6100
+            "2026-12-14": 6601
           },
           "cooldownUntil": "2026-12-01T18:02:44.934Z",
           "lastError": "lease failed",
@@ -510,7 +510,7 @@
         "2026-12-11": 69,
         "2026-12-12": 82,
         "2026-12-13": 79,
-        "2026-12-14": 28
+        "2026-12-14": 30
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -526,7 +526,7 @@
         "2026-12-11": 195414,
         "2026-12-12": 239754,
         "2026-12-13": 238832,
-        "2026-12-14": 93573
+        "2026-12-14": 100741
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -587,7 +587,7 @@
             "2026-12-11": 35,
             "2026-12-12": 26,
             "2026-12-13": 26,
-            "2026-12-14": 9
+            "2026-12-14": 10
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -603,7 +603,7 @@
             "2026-12-11": 93742,
             "2026-12-12": 69345,
             "2026-12-13": 79579,
-            "2026-12-14": 29867
+            "2026-12-14": 33979
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -664,7 +664,7 @@
             "2026-12-11": 11,
             "2026-12-12": 29,
             "2026-12-13": 27,
-            "2026-12-14": 9
+            "2026-12-14": 10
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -680,7 +680,7 @@
             "2026-12-11": 32595,
             "2026-12-12": 86433,
             "2026-12-13": 80672,
-            "2026-12-14": 30763
+            "2026-12-14": 33819
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -4344,20 +4344,21 @@
     "commonwealth-shared-scholarships": {
       "seedId": "commonwealth-shared-scholarships-uk",
       "programId": "commonwealth-shared-scholarships",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
+        "applicantStages",
         "eligibility.nationalities",
         "eligibility.other",
         "guide.steps",
+        "guide.documents",
         "details",
-        "cycles[0].apply.url",
-        "cycles[0].label",
-        "guide.tips"
+        "cycles[0].dates.deadline",
+        "cycles[0].apply.url"
       ],
       "attempts": 25,
-      "notes": "The Commonwealth Shared Scholarships are managed by the Commonwealth Scholarship Commission in the UK (CSC UK) and are intended for international students from eligible Commonwealth countries to pursue Master's level studies in the UK. Applicants must use the official CSC website for all applications and are advised to prepare their materials in advance due to high system traffic near deadlines.",
+      "notes": "The Commonwealth Shared Scholarships are managed by the Commonwealth Scholarship Commission in the UK (CSC UK) to support students from Commonwealth countries. The program requires applicants to use the official CSC website for all applications and documentation, warning against third-party sites. The application process involves a two-factor authentication system and requires specific reference numbers provided during registration.",
       "sources": [
         "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/",
         "https://cscuk.fcdo.gov.uk/scholarships-filter-search/"
@@ -4367,12 +4368,12 @@
         "https://cscuk.fcdo.gov.uk/apply/": "f4e25790ee3db4ddacd10fa18d99e4fe7c6e7b621de819ab33a8682e0e27a547",
         "https://cscuk.fcdo.gov.uk/scholarships-filter-search/": "ab45d0f9e27ddcd5e2f5a7702d60f7f64cc364605b72fd286cfdf1b8fa8b3d40"
       },
-      "lastResearchedAt": "2026-12-12T22:17:59.054Z",
-      "turns": 87,
-      "fetches": 41,
+      "lastResearchedAt": "2026-12-13T22:17:58.125Z",
+      "turns": 91,
+      "fetches": 43,
       "searches": 9,
-      "inputTokens": 194113,
-      "outputTokens": 52766,
+      "inputTokens": 203266,
+      "outputTokens": 57005,
       "lastError": null,
       "updatedAt": "2026-12-13T22:17:58.125Z"
     },
@@ -4847,7 +4848,7 @@
     "tempus-public-foundation-ministry-of-foreign-affairs-and-tra": {
       "seedId": "stipendium-hungaricum-programme",
       "programId": "tempus-public-foundation-ministry-of-foreign-affairs-and-tra",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -4862,7 +4863,7 @@
         "cycles[0].label",
         "applicantStages"
       ],
-      "attempts": 24,
+      "attempts": 25,
       "notes": "The Stipendium Hungaricum Scholarship Programme, established by the Hungarian Government and managed by the Tempus Public Foundation, provides international students with full tuition coverage and accommodation support to pursue higher education degrees in Hungary. The program requires applicants to submit materials through an online portal and mandates a Hungarian language and culture course for all scholarship holders starting from the 2020 fall semester.",
       "sources": [
         "https://stipendiumhungaricum.hu/apply/",
@@ -4883,7 +4884,7 @@
       "inputTokens": 220446,
       "outputTokens": 66567,
       "lastError": null,
-      "updatedAt": "2026-12-12T22:17:59.054Z"
+      "updatedAt": "2026-12-13T22:17:58.125Z"
     },
     "the-rhodes-trust-university-of-oxford": {
       "seedId": "rhodes-scholarship-for-pakistan",
@@ -5565,7 +5566,7 @@
     "ministry-for-europe-and-foreign-affairs-campus-france": {
       "seedId": "france-excellence-eiffel-scholarship",
       "programId": "ministry-for-europe-and-foreign-affairs-campus-france",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -5579,7 +5580,7 @@
         "applicantStages",
         "eligibility.nationalities"
       ],
-      "attempts": 22,
+      "attempts": 23,
       "notes": "The France Excellence Eiffel Scholarship Program is a prestigious initiative managed by Campus France on behalf of the French Ministry for Europe and Foreign Affairs, targeting international students at the master's and PhD levels. The program requires applications to be submitted exclusively through French higher education institutions, with specific age limits and a structured annual campaign timeline.",
       "sources": [
         "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
@@ -5596,7 +5597,7 @@
       "inputTokens": 196494,
       "outputTokens": 54522,
       "lastError": null,
-      "updatedAt": "2026-12-12T22:17:59.054Z"
+      "updatedAt": "2026-12-13T22:17:58.125Z"
     },
     "ned-university-of-engineering-technology-neduet-karachi": {
       "seedId": "neduet-scholarships",
