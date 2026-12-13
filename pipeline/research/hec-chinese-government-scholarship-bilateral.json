@@ -1,18 +1,18 @@
 {
   "programId": "hec-chinese-government-scholarship-bilateral",
   "seedId": "hec-chinese-government-scholarship-bilateral",
-  "researchedAt": "2026-12-12T22:17:59.054Z",
-  "notes": "The Chinese Government Scholarship Program 2027-28, facilitated by the Higher Education Commission (HEC) of Pakistan and the China Scholarship Council, offers 61 total seats for Pakistani students to pursue Bachelor's, Master's, and PhD degrees in China. Applicants must submit their applications through the HEC scholarship portal by January 5, 2027, and are responsible for following the specific requirements for Type-A nominations.",
+  "researchedAt": "2026-12-13T22:17:58.125Z",
+  "notes": "The Chinese Government Scholarship Program 2027-28, facilitated by the Higher Education Commission (HEC) of Pakistan and the China Scholarship Council, offers 61 total seats for Pakistani students to pursue Bachelor's, Master's, and PhD degrees in China. Applicants must submit their applications through the HEC scholarship portal by January 5, 2027, to be considered for nomination.",
   "sources": [
     {
       "url": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/CGS.aspx",
-      "title": null,
+      "title": "HEC Announcements Chinese Government Scholarship Program 2027-28",
       "parentUrl": null,
       "class": "gov"
     },
     {
       "url": "https://www.hec.gov.pk/english/scholarshipsgrants/lao/CGSP/Pages/default.aspx",
-      "title": null,
+      "title": "Chinese Government Scholarship Program Chinese Government Scholarship Program 2027-28",
       "parentUrl": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/CGS.aspx",
       "class": "gov"
     }
@@ -25,16 +25,16 @@
       "quote": "HEC SCHOLARSHIP PORTAL DEADLINE: TUESDAY, 05 JANUARY 2027 (04:00 PM PAKISTAN STANDARD TIME)"
     },
     {
-      "field": "guide.steps",
-      "value": "Submit application on HEC scholarship portal",
+      "field": "eligibility.other",
+      "value": "Only applications marked as submitted on HEC scholarship portal will be considered for nominations process",
       "sourceUrl": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/CGS.aspx",
       "quote": "Note that only applications marked as submitted on HEC scholarship portal will be considered for nominations process, applications status marked as saved will not be considered."
     },
     {
-      "field": "guide.timeline",
-      "value": "HEC scholarship portal deadline: Tuesday, 05 January 2027 (04:00 PM Pakistan Standard Time)",
-      "sourceUrl": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/CGS.aspx",
-      "quote": "HEC SCHOLARSHIP PORTAL DEADLINE: TUESDAY, 05 JANUARY 2027 (04:00 PM PAKISTAN STANDARD TIME)"
+      "field": "eligibility.other",
+      "value": "China Scholastic Competency Assessment (CSCA) is mandatory for all applicants seeking admission in undergraduate programs",
+      "sourceUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/lao/CGSP/Pages/default.aspx",
+      "quote": "Please note that the China Scholastic Competency Assessment (CSCA) (www.csca.cn) is mandatory for all applicants seeking admission in undergraduate programs in China."
     }
   ],
   "verifier": {
@@ -42,7 +42,7 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicantStages field incorrectly lists bachelor and master as current stages for applicants seeking those same levels; for a scholarship to pursue a higher degree, the applicant must hold the previous degree (e.g., intermediate for bachelor, bachelor for master)."
+        "problem": "The applicantStages field incorrectly lists the levels being funded (bachelor, master) instead of the required prior academic stages (intermediate, bachelor, master). The draft currently lists 'bachelor' and 'master' as applicant stages, which implies they are already at that level, but the scholarship is for pursuing those degrees."
       }
     ],
     "fixes": {},
@@ -51,14 +51,12 @@
       "fields",
       "eligibility.nationalities",
       "eligibility.other",
-      "guide.steps",
-      "guide.timeline",
       "details",
       "cycles[0].dates.deadline",
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:1",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -66,7 +64,7 @@
     "turns": 3,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 8111,
-    "outputTokens": 3017
+    "inputTokens": 8872,
+    "outputTokens": 2520
   }
 }
