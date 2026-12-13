@@ -1,12 +1,12 @@
 {
   "programId": "dalda-foundation-trust",
   "seedId": "dalda-foundation-scholarships",
-  "researchedAt": "2026-12-12T22:17:59.054Z",
-  "notes": "The provided official page for the Dalda Foundation Trust contains information regarding HR professional development and educational institutions, but it does not contain specific details regarding the Dalda Foundation Trust Scholarship program, its eligibility, funding, or application cycles.",
+  "researchedAt": "2026-12-13T22:17:58.125Z",
+  "notes": "The Dalda Foundation Trust provides educational support, though the provided official page content focuses on HR professional development and industry trends rather than specific scholarship application details or eligibility criteria for students.",
   "sources": [
     {
       "url": "https://daldafoundation.pk/",
-      "title": null,
+      "title": "Dalda Foundation",
       "parentUrl": null,
       "class": "official-provider"
     }
@@ -16,20 +16,24 @@
     "ok": false,
     "problems": [
       {
-        "field": "sources[0].lastVerified",
-        "problem": "The date 2026-12-13 is in the future and cannot be verified."
+        "field": "title",
+        "problem": "The provided source does not mention a Dalda Foundation Trust Scholarship."
       },
       {
-        "field": "title",
-        "problem": "The provided source content does not mention the Dalda Foundation Trust or any scholarship program."
+        "field": "provider",
+        "problem": "The provided source does not mention Dalda Foundation Trust."
       }
     ],
-    "fixes": {},
+    "fixes": {
+      "title": null,
+      "provider": null
+    },
     "passedFields": [
-      "eligibility.nationalities"
+      "eligibility.nationalities",
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -37,7 +41,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 5772,
-    "outputTokens": 973
+    "inputTokens": 6309,
+    "outputTokens": 1090
   }
 }
