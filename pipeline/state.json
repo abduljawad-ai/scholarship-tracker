@@ -132,7 +132,7 @@
         "2026-12-11": 34,
         "2026-12-12": 29,
         "2026-12-13": 32,
-        "2026-12-14": 20
+        "2026-12-14": 22
       },
       "tokensByDay": {
         "2026-12-01": 113911,
@@ -148,7 +148,7 @@
         "2026-12-11": 61086,
         "2026-12-12": 42048,
         "2026-12-13": 46575,
-        "2026-12-14": 41312
+        "2026-12-14": 51147
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -349,7 +349,7 @@
             "2026-12-11": 4,
             "2026-12-12": 4,
             "2026-12-13": 4,
-            "2026-12-14": 2
+            "2026-12-14": 3
           },
           "tokensByDay": {
             "2026-12-01": 9120,
@@ -365,7 +365,7 @@
             "2026-12-11": 8824,
             "2026-12-12": 11003,
             "2026-12-13": 8711,
-            "2026-12-14": 6214
+            "2026-12-14": 12081
           },
           "cooldownUntil": "2026-12-01T18:03:08.814Z",
           "lastError": "lease failed",
@@ -389,7 +389,7 @@
             "2026-12-11": 4,
             "2026-12-12": 3,
             "2026-12-13": 4,
-            "2026-12-14": 2
+            "2026-12-14": 3
           },
           "tokensByDay": {
             "2026-12-01": 9154,
@@ -405,7 +405,7 @@
             "2026-12-11": 9159,
             "2026-12-12": 1502,
             "2026-12-13": 4495,
-            "2026-12-14": 977
+            "2026-12-14": 4945
           },
           "cooldownUntil": "2026-12-01T18:02:01.890Z",
           "lastError": "lease failed",
@@ -510,7 +510,7 @@
         "2026-12-11": 69,
         "2026-12-12": 82,
         "2026-12-13": 79,
-        "2026-12-14": 55
+        "2026-12-14": 58
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -526,7 +526,7 @@
         "2026-12-11": 195414,
         "2026-12-12": 239754,
         "2026-12-13": 238832,
-        "2026-12-14": 177778
+        "2026-12-14": 185809
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -587,7 +587,7 @@
             "2026-12-11": 35,
             "2026-12-12": 26,
             "2026-12-13": 26,
-            "2026-12-14": 15
+            "2026-12-14": 18
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -603,7 +603,7 @@
             "2026-12-11": 93742,
             "2026-12-12": 69345,
             "2026-12-13": 79579,
-            "2026-12-14": 49470
+            "2026-12-14": 57501
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -4496,14 +4496,18 @@
     "nus-singapore-scholarships": {
       "seedId": "nus-singapore-scholarships",
       "programId": "nus-singapore-scholarships",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
-        "cycles[0].label"
+        "fields",
+        "eligibility.other",
+        "details",
+        "cycles[0].label",
+        "eligibility.nationalities"
       ],
       "attempts": 25,
-      "notes": "The Science & Technology Undergraduate Scholarship is offered by the National University of Singapore in Singapore. The page excerpt only lists the scholarship name without details on eligibility, funding, application steps, or dates, so all specific fields are left empty or set to unknown.",
+      "notes": "The Science & Technology Undergraduate Scholarship is offered by the National University of Singapore (NUS) to international students, including Singapore Permanent Residents, for undergraduate studies. The scholarship is part of the university's broader financial aid and scholarship offerings for freshmen.",
       "sources": [
         "https://nus.edu.sg/oam/scholarships"
       ],
@@ -4515,12 +4519,12 @@
         "https://nus.edu.sg/oam/scholarships/scholarships-for-freshmen-international-students": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "https://nus.edu.sg/oam/scholarships/scholarships-for-freshmen-singapore-permanent-residents/science-technology-undergraduate-scholarship": "1636db5575b3c7cf4ebb4509bba169dc78e120c5ff2c084a2cc68b6f592f9f71"
       },
-      "lastResearchedAt": "2026-12-12T22:17:59.054Z",
-      "turns": 64,
-      "fetches": 29,
+      "lastResearchedAt": "2026-12-13T22:17:58.125Z",
+      "turns": 67,
+      "fetches": 30,
       "searches": 4,
-      "inputTokens": 121061,
-      "outputTokens": 32413,
+      "inputTokens": 127626,
+      "outputTokens": 33879,
       "lastError": null,
       "updatedAt": "2026-12-13T22:17:58.125Z"
     },
@@ -6516,6 +6520,25 @@
       "outputTokens": 2418,
       "lastError": null,
       "updatedAt": "2026-12-09T22:17:52.893Z"
+    },
+    "gates-cambridge-scholarship": {
+      "seedId": "program:gates-cambridge-scholarship",
+      "programId": "gates-cambridge-scholarship",
+      "status": "researching",
+      "verification": null,
+      "passedFields": [],
+      "attempts": 1,
+      "notes": null,
+      "sources": [],
+      "sourceHashes": {},
+      "lastResearchedAt": null,
+      "turns": 0,
+      "fetches": 0,
+      "searches": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "lastError": null,
+      "updatedAt": "2026-12-13T22:17:58.125Z"
     }
   },
   "lastSuccessfulRun": "2026-11-29T15:19:40.113Z"

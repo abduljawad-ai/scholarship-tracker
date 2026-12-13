@@ -1,40 +1,60 @@
 {
   "programId": "nus-singapore-scholarships",
   "seedId": "nus-singapore-scholarships",
-  "researchedAt": "2026-12-12T22:17:59.054Z",
-  "notes": "The Science & Technology Undergraduate Scholarship is offered by the National University of Singapore in Singapore. The page excerpt only lists the scholarship name without details on eligibility, funding, application steps, or dates, so all specific fields are left empty or set to unknown.",
+  "researchedAt": "2026-12-13T22:17:58.125Z",
+  "notes": "The Science & Technology Undergraduate Scholarship is offered by the National University of Singapore (NUS) to international students, including Singapore Permanent Residents, for undergraduate studies. The scholarship is part of the university's broader financial aid and scholarship offerings for freshmen.",
   "sources": [
     {
       "url": "https://nus.edu.sg/oam/scholarships",
-      "title": null,
+      "title": "Scholarships",
       "parentUrl": null,
       "class": "edu"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "eligibility.nationalities",
+      "value": [
+        "international"
+      ],
+      "sourceUrl": "https://nus.edu.sg/oam/scholarships",
+      "quote": "Scholarships for Freshmen (International Students)\nASEAN Undergraduate Scholarship\nScience & Technology Undergraduate Scholarship"
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "sources[0].lastVerified",
-        "problem": "The date 2026-12-13 is in the future and cannot be a valid verification date."
+        "field": "eligibility.nationalities",
+        "problem": "The excerpt does not confirm that Pakistani students are eligible for this scholarship."
+      },
+      {
+        "field": "applicantStages",
+        "problem": "The applicant stage is not defined as intermediate in the excerpt."
       }
     ],
-    "fixes": {},
+    "fixes": {
+      "eligibility.nationalities": null,
+      "applicantStages": []
+    },
     "passedFields": [
       "fundedLevels",
-      "cycles[0].label"
+      "fields",
+      "eligibility.other",
+      "details",
+      "cycles[0].label",
+      "eligibility.nationalities"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
-    "warning": null,
-    "independent": true
+    "keyLabel": "gemini:2",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 5879,
-    "outputTokens": 1719
+    "inputTokens": 6565,
+    "outputTokens": 1466
   }
 }
