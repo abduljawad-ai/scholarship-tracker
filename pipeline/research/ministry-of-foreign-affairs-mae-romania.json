@@ -1,12 +1,12 @@
 {
   "programId": "ministry-of-foreign-affairs-mae-romania",
   "seedId": "romanian-government-scholarships",
-  "researchedAt": "2026-12-12T22:17:59.054Z",
-  "notes": "The Ministry of Foreign Affairs (MAE) Scholarships are provided by the Romanian government for non-EU citizens. The program requires candidates to have good academic results, specifically an average of at least 7 or a 'Good' score in their previous studies. The application process involves creating an account on the official portal, submitting the application, and awaiting results.",
+  "researchedAt": "2026-12-13T22:17:58.125Z",
+  "notes": "The Ministry of Foreign Affairs (MAE) Scholarships are provided by the Romanian government for non-EU citizens. The program requires candidates to have good academic results, specifically a minimum average of 7 or a 'Good' score in their previous studies. The application process involves creating an account on the official portal, submitting the application, and awaiting results.",
   "sources": [
     {
       "url": "https://scholarships.studyinromania.gov.ro/",
-      "title": null,
+      "title": "Apply for Romania Government Scholarships | Study in Romania",
       "parentUrl": null,
       "class": "gov"
     }
@@ -16,7 +16,7 @@
       "field": "eligibility.other",
       "value": "Non-EU citizens",
       "sourceUrl": "https://scholarships.studyinromania.gov.ro/",
-      "quote": "Each year, the Romanian Government, through the Ministry of Foreign Affairs, provides a number of scholarships to citizens from non-EU countries."
+      "quote": "The annual scholarship programme for foreign citizens offered by the Romanian state, through the Ministry of Foreign Affairs, based on Government Decision no. 288/1993"
     },
     {
       "field": "eligibility.minMarks",
@@ -29,23 +29,42 @@
       "value": "Create an account",
       "sourceUrl": "https://scholarships.studyinromania.gov.ro/",
       "quote": "1\nCreate an account"
+    },
+    {
+      "field": "cycles[0].apply.url",
+      "value": "https://scholarships.studyinromania.gov.ro/",
+      "sourceUrl": "https://scholarships.studyinromania.gov.ro/",
+      "quote": "Apply for Romania Government Scholarships | Study in Romania"
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "sources[0].lastVerified",
-        "problem": "The date 2026-12-13 is in the future and cannot be a verification date."
+        "field": "eligibility.nationalities",
+        "problem": "The field is empty but the page specifies the scholarship is for non-EU citizens."
+      },
+      {
+        "field": "eligibility.other",
+        "problem": "The field contains redundant information already covered by the nationality requirement and the specific grade requirement."
       }
     ],
-    "fixes": {},
+    "fixes": {
+      "eligibility.nationalities": [
+        "non-EU"
+      ],
+      "eligibility.other": [
+        "Average of the study years, for the last graduated school, of at least 7 (seven) corresponding to the scoring system in Romania or the 'Good' score"
+      ]
+    },
     "passedFields": [
       "eligibility.minMarks",
-      "eligibility.other",
       "guide.steps",
       "details",
-      "cycles[0].label"
+      "cycles[0].apply.url",
+      "cycles[0].label",
+      "eligibility.nationalities",
+      "eligibility.other"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:1",
@@ -56,7 +75,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6316,
-    "outputTokens": 3225
+    "inputTokens": 7048,
+    "outputTokens": 2207
   }
 }
