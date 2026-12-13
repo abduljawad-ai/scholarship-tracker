@@ -1,35 +1,23 @@
 {
   "programId": "tempus-public-foundation-ministry-of-foreign-affairs-and-tra",
   "seedId": "stipendium-hungaricum-programme",
-  "researchedAt": "2026-12-12T22:17:59.054Z",
-  "notes": "The Stipendium Hungaricum Scholarship Programme, established by the Hungarian Government and managed by the Tempus Public Foundation, provides international students with full tuition coverage and accommodation support to pursue higher education degrees in Hungary. The program requires applicants to submit materials through an online portal and mandates a Hungarian language and culture course for all scholarship holders starting from the 2020 fall semester.",
+  "researchedAt": "2026-12-13T22:17:58.125Z",
+  "notes": "The Stipendium Hungaricum Scholarship Programme, administered by the Tempus Public Foundation in Hungary, offers fully‑funded study opportunities for international students at bachelor, master and PhD levels. Tuition and accommodation are covered, and scholars must attend a compulsory Hungarian language and culture course. Applications are submitted online via the programme’s application portal.",
   "sources": [
     {
       "url": "https://stipendiumhungaricum.hu/apply/",
-      "title": null,
+      "title": "Apply – Stipendium Hungaricum Scholarship",
       "parentUrl": null,
       "class": "official-provider"
     },
     {
       "url": "https://stipendiumhungaricum.hu/",
-      "title": null,
+      "title": "Stipendium Hungaricum Scholarship",
       "parentUrl": "https://stipendiumhungaricum.hu/apply/",
       "class": "official-provider"
     }
   ],
   "support": [
-    {
-      "field": "funding.type",
-      "value": "fully-funded",
-      "sourceUrl": "https://stipendiumhungaricum.hu/",
-      "quote": "As a Stipendium Hungaricum scholarship holder you will be able to focus on your academic advancement, as all your tuition fees will be covered, and your accommodation costs will be supported as well."
-    },
-    {
-      "field": "guide.documents",
-      "value": "Medical certificate",
-      "sourceUrl": "https://stipendiumhungaricum.hu/apply/",
-      "quote": "Click here to download the mandatory medical certificate form."
-    },
     {
       "field": "cycles[0].apply.url",
       "value": "https://stipendiumhungaricum.hu/apply/",
@@ -42,43 +30,36 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicantStages field incorrectly includes bachelor and master, which are the levels being funded, rather than the prerequisite levels."
-      },
-      {
-        "field": "cycles[0].dates.deadline",
-        "problem": "The deadline is missing despite the page mentioning a call for applications for the 2027/28 academic year."
+        "problem": "The applicantStages field incorrectly lists the funded levels (bachelor, master, phd) instead of the prerequisite levels (e.g., intermediate for bachelor, bachelor for master, master for phd)."
       }
     ],
     "fixes": {
       "applicantStages": [
         "intermediate",
-        "bachelor"
-      ],
-      "cycles[0].dates.deadline": null
+        "bachelor",
+        "master"
+      ]
     },
     "passedFields": [
       "fundedLevels",
-      "fields",
       "eligibility.nationalities",
-      "eligibility.other",
       "funding.type",
       "funding.otherBenefits",
-      "guide.documents",
       "details",
       "cycles[0].apply.url",
       "cycles[0].label",
       "applicantStages"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
-    "warning": "same-provider-key",
-    "independent": false
+    "keyLabel": "gemini:8",
+    "warning": null,
+    "independent": true
   },
   "usage": {
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 8255,
-    "outputTokens": 2538
+    "inputTokens": 10175,
+    "outputTokens": 3400
   }
 }
