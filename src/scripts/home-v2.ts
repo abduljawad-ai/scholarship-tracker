@@ -69,7 +69,6 @@ function init(): void {
     if (navCount) {
       const unique = new Set(tracker.entries.map((entry) => entry.programId))
       navCount.textContent = String(unique.size)
-      navCount.hidden = unique.size === 0
     }
   }
 

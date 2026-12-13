@@ -1,6 +1,7 @@
 ---
 import runStatus from '../../data/run-status.json'
 import { freshnessMessage, freshnessState, type RunStatus } from '../../lib/freshness'
+import Icon from './Icon.astro'
 
 const status = runStatus as RunStatus
 const now = new Date()
@@ -10,7 +11,7 @@ const fingerprint = `${status.mode}:${status.lastSuccessfulRun ?? 'none'}`
 ---
 
 <aside
-  class="freshness-banner flex flex-wrap items-center gap-3 px-4 py-3 bg-[color:var(--card)] border border-[color:var(--ink-18)] font-body text-body-sm text-[color:var(--ink)]"
+  class="freshness-banner"
   data-freshness-banner
   data-mode={status.mode}
   data-last-successful-run={status.lastSuccessfulRun ?? ''}
@@ -20,19 +21,22 @@ const fingerprint = `${status.mode}:${status.lastSuccessfulRun ?? 'none'}`
   aria-label="Data status"
   hidden={state === 'fresh'}
 >
-  <span class="inline-flex items-center gap-2 font-mono text-[10px] text-[color:var(--ink-60)] uppercase tracking-[0.14em]">
-    <span class="w-2 h-2 bg-[color:var(--stamp)] inline-block" aria-hidden="true"></span>
+  <span class="freshness-banner__label">
+    <span class="freshness-banner__dot" aria-hidden="true"></span>
     Data status
   </span>
-  <p class="freshness-banner__message flex-1 min-w-[12rem]" data-freshness-message>{message}</p>
-  <a class="min-h-[44px] inline-flex items-center font-mono text-[12px] text-[color:var(--ink)] underline underline-offset-4 decoration-[color:var(--ink-18)]" href="/about/">How we verify</a>
+  <p class="freshness-banner__message">
+    <span data-freshness-message>{message}</span>{' '}
+    <a class="freshness-banner__verify" href="/about/">How we verify</a>
+  </p>
   <button
     type="button"
-    class="freshness-banner__dismiss min-h-[44px] px-3 inline-flex items-center border border-[color:var(--ink-60)] font-mono text-[12px] text-[color:var(--ink)] hover:bg-[color:var(--paper)]"
+    class="freshness-banner__dismiss"
     data-freshness-dismiss
     aria-label="Dismiss data status notice"
   >
-    Dismiss
+    <Icon name="close" size={16} />
+    <span class="freshness-banner__dismiss-label">Dismiss</span>
   </button>
 </aside>
 

@@ -2,6 +2,26 @@
 import BaseLayout from '../layouts/BaseLayout.astro'
 import Icon from '../components/v2/Icon.astro'
 import { APP_NAME } from '../lib/constants'
+import { loadPrograms } from '../lib/data'
+import { daysUntil } from '../lib/format'
+import { nextCycle } from '../lib/selectors'
+
+// Two verified destinations with a real, open deadline. A missing date is
+// never turned into a countdown, so an entry without one is skipped.
+const now = new Date()
+const popular = loadPrograms()
+  .filter((program) => program.verification === 'verified')
+  .map((program) => {
+    const cycle = nextCycle(program)
+    const deadline = cycle?.status === 'open' ? cycle.dates.deadline : null
+    const days = deadline === null ? null : daysUntil(deadline, now)
+    return { program, days }
+  })
+  .filter((entry): entry is { program: (typeof entry)['program']; days: number } => {
+    return entry.days !== null && entry.days >= 0
+  })
+  .sort((a, b) => a.days - b.days)
+  .slice(0, 2)
 ---
 
 <BaseLayout
@@ -10,37 +30,79 @@ import { APP_NAME } from '../lib/constants'
   noindex
   bodyClass="not-found-page"
 >
-  <div class="max-w-3xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col gap-6">
-    <section aria-labelledby="not-found-title" class="bg-[color:var(--card)] border border-[color:var(--ink-18)] p-6 sm:p-8 flex flex-col gap-4">
-      <p aria-hidden="true" class="font-mono text-display-lg text-[color:var(--ink-18)] tabular-nums leading-none">404</p>
-      <div class="flex flex-col gap-2">
-        <p class="inline-flex items-center gap-1.5 self-start px-3 py-1 bg-[color:var(--paper)] border border-[color:var(--ink-18)] text-[color:var(--ink)] font-mono text-[11px] uppercase tracking-wider">
-          <Icon name="alert" size={14} />
-          Missing notice
-        </p>
-        <h1 id="not-found-title" class="font-headline text-display-lg-mobile sm:text-display-lg text-[color:var(--ink)]">
-          Page not found
-        </h1>
-        <p class="font-body text-body-md text-[color:var(--ink-60)] max-w-[58ch]">
-          That page does not exist. It may have moved, or the scholarship may have closed and is
-          now listed under Closed on the home feed.
-        </p>
+  <div class="hy-shell notfound-shell">
+    <section aria-labelledby="not-found-title" class="notfound-card">
+      <div class="notfound-head">
+        <div class="notfound-copy">
+          <p class="notfound-tag">Error 404 · Not found</p>
+          <h1 id="not-found-title" class="hy-h1">Scholarship or page not found</h1>
+          <p class="hy-prose">
+            This link may be outdated, the URL mistyped, or the scholarship listing may have been
+            archived or removed after its cycle closed.
+          </p>
+        </div>
+        <span class="notfound-icon" aria-hidden="true">
+          <Icon name="search-x" size={22} />
+        </span>
       </div>
 
-      <div class="flex flex-wrap items-center gap-3 pt-2">
-        <a href="/" data-primary-action class="cut-btn min-h-[44px] px-6 inline-flex items-center gap-2 bg-[color:var(--ink)] text-[color:var(--paper)] font-mono text-[12px] uppercase tracking-wider hover:bg-[color:var(--c-open)]">
+      <div class="notfound-actions">
+        <form role="search" action="/" method="get" class="notfound-search">
+          <Icon name="search" size={18} />
+          <input
+            type="search"
+            name="q"
+            placeholder="Search active scholarships or providers…"
+            aria-label="Search active scholarships or providers"
+          />
+        </form>
+        <a href="/" data-primary-action class="hy-btn hy-btn--primary notfound-explore">
           Browse scholarships
           <Icon name="arrow-right" size={18} />
         </a>
-        <a href="/?cycle=closed" class="min-h-[44px] px-5 inline-flex items-center border border-[color:var(--ink-60)] font-mono text-[11px] text-[color:var(--ink)] hover:bg-[color:var(--paper)]">
-          Browse closed cycles
-        </a>
+        <a href="/providers/" class="notfound-secondary">Browse providers</a>
       </div>
 
-      <p class="font-body text-body-sm text-[color:var(--ink-60)] pt-2 border-t border-[color:var(--ink-18)]">
-        Looking for something you saved? Open <a href="/my-applications/" class="text-[color:var(--c-open)] underline underline-offset-2">My Applications</a> —
-        the list stays on this device.
-      </p>
+      <div class="notfound-popular">
+        <p class="hy-label">Popular verified destinations</p>
+        <div class="notfound-tiles">
+          {popular.map((entry) => (
+            <a class="notfound-tile" href={`/listing/${entry.program.programId}/`}>
+              <span
+                class:list={[
+                  'notfound-tile__kicker',
+                  entry.days <= 30 ? 'notfound-tile__kicker--soon' : 'notfound-tile__kicker--open',
+                ]}
+              >
+                {entry.days <= 30 ? 'Closing soon' : 'Open'} · {entry.days}d left
+              </span>
+              <span class="notfound-tile__title">{entry.program.title}</span>
+            </a>
+          ))}
+          <a class="notfound-tile" href="/my-applications/">
+            <span class="notfound-tile__kicker notfound-tile__kicker--local">Saved locally</span>
+            <span class="notfound-tile__title">
+              My Applications (<span data-saved-count-label>0</span>)
+            </span>
+          </a>
+        </div>
+      </div>
     </section>
   </div>
+
+  <script>
+    const label = document.querySelector('[data-saved-count-label]')
+    if (label) {
+      try {
+        const raw = localStorage.getItem('scholarship-tracker:v1')
+        const data = raw === null ? null : JSON.parse(raw)
+        if (data && Array.isArray(data.entries)) {
+          const unique = new Set(data.entries.map((entry: { programId?: string }) => entry.programId))
+          label.textContent = String(unique.size)
+        }
+      } catch {
+        // A blocked or corrupt store only leaves the count at zero.
+      }
+    }
+  </script>
 </BaseLayout>

@@ -66,6 +66,7 @@ interface Elements {
   chips: HTMLElement | null
   pagination: HTMLElement | null
   stats: HTMLElement | null
+  resultsSummary: HTMLElement | null
 }
 
 function required<T extends Element>(root: ParentNode, selector: string): T {
@@ -91,6 +92,7 @@ export function initHome(): void {
     chips: document.querySelector<HTMLElement>('[data-active-filters]'),
     pagination: document.querySelector<HTMLElement>('[data-testid="pagination"]'),
     stats: document.querySelector<HTMLElement>('[data-results-stats]'),
+    resultsSummary: document.querySelector<HTMLElement>('[data-results-summary]'),
   }
 
   const cards = new Map<string, HTMLElement>()
@@ -478,6 +480,12 @@ export function initHome(): void {
       if (next) next.disabled = page >= totalPages
     }
     paintStats(filtered)
+    if (elements.resultsSummary) {
+      const openCount = filtered.filter((e) => feedGroup(e) === 'open').length
+      const noun =
+        filtered.length > 0 && openCount === filtered.length ? 'open scholarships' : 'scholarships'
+      elements.resultsSummary.textContent = `Showing ${visible.length} of ${filtered.length} ${noun}`
+    }
     renderChips()
     syncUrl()
   }

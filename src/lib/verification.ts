@@ -8,7 +8,7 @@ export type BadgeTone = "verified" | "provisional" | "closed" | "unverified"
 export interface Badge {
   label: string
   tone: BadgeTone
-  icon: "check-circle" | "clock" | "info"
+  icon: "verified-seal" | "clock" | "unverified-seal"
   unverified: boolean
 }
 
@@ -20,10 +20,12 @@ export interface Badge {
 export function cardBadge(entry: ProgramIndexEntry): Badge {
   const isLead = entry.kind === "lead"
   const isUnverified = !isLead && entry.verification === "unverified"
-  if (isLead) return { label: "Unverified", tone: "unverified", icon: "info", unverified: false }
-  if (isUnverified) return { label: "Unverified", tone: "unverified", icon: "info", unverified: true }
+  if (isLead)
+    return { label: "Unverified", tone: "unverified", icon: "unverified-seal", unverified: false }
+  if (isUnverified)
+    return { label: "Unverified", tone: "unverified", icon: "unverified-seal", unverified: true }
   if (entry.cycleStatus === "open") {
-    return { label: "Open", tone: "verified", icon: "check-circle", unverified: false }
+    return { label: "Open", tone: "verified", icon: "verified-seal", unverified: false }
   }
   if (entry.cycleStatus === "upcoming") {
     return { label: "Upcoming", tone: "provisional", icon: "clock", unverified: false }

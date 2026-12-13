@@ -1,18 +1,22 @@
 ---
-import { Picture } from 'astro:assets'
+import { getImage, Picture } from 'astro:assets'
 import BaseLayout from '../layouts/BaseLayout.astro'
 import EmptyState from '../components/EmptyState.astro'
 import FilterPanel from '../components/FilterPanel.astro'
 import Icon from '../components/Icon.astro'
 import ListingCard from '../components/ListingCard.astro'
 import Pagination from '../components/Pagination.astro'
+import V2FreshnessBanner from '../components/v2/FreshnessBanner.astro'
+import V2Header from '../components/v2/Header.astro'
 import { APP_NAME } from '../lib/constants'
 import { loadPrograms } from '../lib/data'
 import { feedGroup, sortIndex, toClientIndexEntry, toIndexEntry } from '../lib/filters'
 import { formatDate } from '../lib/format'
-import heroDesktop from '../assets/hero-desktop.jpg'
-import '../styles/global.css'
-import '../styles/landing.css'
+import heroLight from '../assets/hero-light.jpg'
+import heroDark from '../assets/hero-dark.jpg'
+
+// The dark photograph is painted by CSS so the page keeps one LCP <img>.
+const darkHero = await getImage({ src: heroDark, width: 1935, format: 'avif' })
 
 // Build-time only: the client reads the embedded index below, never data.ts.
 // The home lists everything in four honest groups: open, upcoming, unverified
@@ -53,7 +57,7 @@ const updatedLabel = latestChecked ? formatDate(latestChecked) : null
 
 // Open first (soonest deadline), then upcoming (soonest opening date), then
 // unverified pointers, then closed (newest first). The open group needs no
-// heading: the hero and stats line carry its count, so the cards start
+// heading: the hero and the stats line carry its count, so the cards start
 // immediately. Later groups keep a visible heading.
 const groups = [
   {
@@ -101,11 +105,14 @@ const json = JSON.stringify(entries.map(toClientIndexEntry)).replace(/</g, '\\u0
   bodyClass="landing-page"
   headerVariant="landing"
 >
+  <V2Header slot="header" variant="hero" />
+  <Fragment slot="banner" />
+
   <div slot="backdrop" class="lp-hero-wash" aria-hidden="true">
     <Picture
-      src={heroDesktop}
+      src={heroLight}
       formats={['avif', 'webp']}
-      widths={[640, 1280, 2064]}
+      widths={[640, 1280, 1935]}
       sizes="100vw"
       alt=""
       loading="eager"
@@ -113,79 +120,100 @@ const json = JSON.stringify(entries.map(toClientIndexEntry)).replace(/</g, '\\u0
       decoding="async"
       class="lp-hero-wash__art"
     />
+    <div
+      class="lp-hero-wash__dark"
+      style={`background-image:url('${darkHero.src}')`}
+    >
+    </div>
+    <div class="hero-left-blur"></div>
+    <div class="hero-scrim"></div>
+    <svg class="hero-wave" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
+      <path class="hero-wave__veil" d="M0,76 C220,38 460,44 740,86 C1010,126 1240,94 1440,8 L1440,160 L0,160 Z" />
+      <path class="hero-wave__mint" d="M0,104 C210,62 450,64 730,106 C990,144 1230,114 1440,36 L1440,160 L0,160 Z" />
+      <path class="hero-wave__cream" d="M0,128 C250,82 500,86 780,126 C1040,158 1250,128 1440,46 L1440,160 L0,160 Z" />
+      <path class="hero-wave__page" d="M0,128 C250,80 490,82 770,126 C1035,164 1250,142 1440,74 L1440,160 L0,160 Z" />
+    </svg>
   </div>
 
-  <section class="lp-hero" aria-labelledby="hero-title">
-    <div class="lp-hero__copy">
-      <h1 id="hero-title" class="lp-hero__title">
-        Find a scholarship<br />you can <span class="lp-accent">actually<svg
-            class="lp-swoosh"
-            viewBox="0 0 171 24"
-            fill="none"
-            aria-hidden="true"
-          >
-            <path
-              d="M3 17.5C40 8.5 98 2.2 166.5 9.2"
-              stroke="currentColor"
-              stroke-width="7"
-              stroke-linecap="round"
-            ></path>
-            <path
-              d="M9 20.6C48 12 101 6.8 161 12.1"
-              stroke="currentColor"
-              stroke-width="2.4"
-              stroke-linecap="round"
-              opacity=".55"
-            ></path>
-          </svg></span><br />apply for.
-      </h1>
-      <p class="lp-tagline">Simple search. Real opportunities.</p>
-      <p class="lp-hero__sub">A short, checked list for Pakistani students.</p>
-      <p class="lp-hero__note">
-        <span><b>{checkedCount}</b> checked scholarships</span>
-        <span class="lp-hero__sep" aria-hidden="true"></span>
-        <span><b>{openCount}</b> open now</span>
-        <span class="lp-hero__sep" aria-hidden="true"></span>
-        <span><b>{upcomingCount}</b> opening soon</span>
-        {updatedLabel && (
-          <>
-            <span class="lp-hero__sep" aria-hidden="true"></span>
-            <span>Updated <time datetime={latestChecked ?? undefined}>{updatedLabel}</time></span>
-          </>
-        )}
-      </p>
+  <section class="hy-hero" aria-labelledby="hero-title">
+    <div class="hy-shell">
+      <div class="hy-hero__copy">
+        <h1 id="hero-title" class="hy-hero__title">
+          Find a scholarship you can{' '}
+          <span class="hy-hero__accent"
+            >actually<svg
+              class="hy-hero__squiggle"
+              viewBox="0 0 140 10"
+              preserveAspectRatio="none"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M2 7 Q 70 1, 138 6"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"></path>
+            </svg></span
+          > apply for.
+        </h1>
+        <p class="hy-hero__sub">
+          Simple search. Real opportunities. A short, checked list for Pakistani students.
+        </p>
+        <p class="hy-hero__stats">
+          <span><strong>{checkedCount}</strong> checked scholarships</span>
+          <span class="hy-hero__sep" aria-hidden="true">·</span>
+          <span class="is-open"><strong>{openCount}</strong> open now</span>
+          <span class="hy-hero__sep" aria-hidden="true">·</span>
+          <span><strong>{upcomingCount}</strong> opening soon</span>
+          {updatedLabel && (
+            <>
+              <span class="hy-hero__sep" aria-hidden="true">·</span>
+              <span>Updated <time datetime={latestChecked ?? undefined}>{updatedLabel}</time></span>
+            </>
+          )}
+        </p>
+      </div>
     </div>
   </section>
 
-  <section class="lp-search" aria-label="Find a scholarship">
-    <div class="lp-searchbar" role="search" data-search-form>
-      <span class="lp-searchbar__icon"><Icon name="search" size={21} /></span>
-      <label class="sr-only" for="search">Search</label>
-      <input
-        id="search"
-        type="search"
-        name="q"
-        data-filter="q"
-        data-home-search
-        data-wide-placeholder="Search by scholarship, provider or country..."
-        placeholder="Search scholarships..."
-        autocomplete="off"
-      />
-      <button type="submit" class="lp-searchbar__button" data-find-submit>
-        <span>Search</span>
-        <Icon name="arrow-right" size={19} />
-      </button>
-    </div>
+  <div class="hy-shell pt-4">
+    <V2FreshnessBanner />
+  </div>
 
-    <FilterPanel countries={countries} />
-  </section>
+  <div class="hy-shell">
+    <section class="lp-search" aria-label="Find a scholarship">
+      <form class="lp-searchbar" role="search" data-search-form>
+        <span class="lp-searchbar__icon"><Icon name="search" size={20} /></span>
+        <label class="sr-only" for="search">Search</label>
+        <input
+          id="search"
+          type="search"
+          name="q"
+          data-filter="q"
+          data-home-search
+          data-wide-placeholder="Search by scholarship, provider or country..."
+          placeholder="Search scholarships..."
+          autocomplete="off"
+        />
+        <button type="submit" class="lp-searchbar__button" data-find-submit>
+          <span>Search</span>
+          <Icon name="arrow-right" size={18} />
+        </button>
+      </form>
 
-  <section class="lp-results" id="scholarships" aria-labelledby="results-title">
+      <FilterPanel countries={countries} />
+    </section>
+  </div>
+
+  <section class="hy-shell lp-results" id="scholarships" aria-labelledby="results-title">
     <h2 id="results-title" class="sr-only">Scholarships</h2>
 
     <div class="lp-results__bar">
+      <p class="lp-results__summary" data-results-summary aria-live="polite" aria-atomic="true">
+        Showing {entries.length} of {entries.length} scholarships
+      </p>
       <a class="lp-view-all" href="/?cycle=closed">
-        Browse closed cycles
+        <span>Browse closed cycles</span>
         <Icon name="arrow-right" size={15} />
       </a>
     </div>
@@ -217,18 +245,23 @@ const json = JSON.stringify(entries.map(toClientIndexEntry)).replace(/</g, '\\u0
       ))}
     </div>
 
-    <Pagination />
+    <div class="lp-pager">
+      <Pagination />
+      <p class="lp-totals" data-results-stats aria-live="polite" aria-atomic="true">
+        <span><strong data-stat="total">{entries.length}</strong> total</span>
+        <span aria-hidden="true">·</span>
+        <span><strong class="lp-totals__open" data-stat="open">{openEntries.length}</strong> open</span>
+        <span aria-hidden="true">·</span>
+        <span><strong data-stat="upcoming">{upcomingEntries.length}</strong> upcoming</span>
+        <span aria-hidden="true">·</span>
+        <span><strong data-stat="verified">{verifiedCount}</strong> verified</span>
+        <span aria-hidden="true">·</span>
+        <span><strong data-stat="unverified">{unverifiedCount}</strong> unverified</span>
+      </p>
+    </div>
 
     <EmptyState />
   </section>
-
-  <div class="lp-footer-stats" data-results-stats aria-live="polite" aria-atomic="true">
-    <span class="lp-footer-stat"><span data-stat="total">{entries.length}</span> total</span>
-    <span class="lp-footer-stat"><span data-stat="open">{openEntries.length}</span> open</span>
-    <span class="lp-footer-stat"><span data-stat="upcoming">{upcomingEntries.length}</span> upcoming</span>
-    <span class="lp-footer-stat"><span data-stat="verified">{verifiedCount}</span> verified</span>
-    <span class="lp-footer-stat"><span data-stat="unverified">{unverifiedCount}</span> unverified</span>
-  </div>
 
   <script type="application/json" id="program-index" is:inline set:html={json}></script>
 

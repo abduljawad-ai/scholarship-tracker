@@ -3,6 +3,9 @@ import BaseLayout from '../layouts/BaseLayout.astro'
 import Icon from '../components/v2/Icon.astro'
 import { APP_NAME } from '../lib/constants'
 import { loadPrograms } from '../lib/data'
+import { fundingLabel, studyLevelLabel } from '../lib/format'
+import { getProviderLogo } from '../lib/provider-logos'
+import { flagCode } from '../lib/v2'
 import type { TrackerData } from '../scripts/tracker-page'
 
 // Build-time only. The page embeds just what the tracker needs: program names
@@ -14,6 +17,11 @@ const data: TrackerData = {
     programId: program.programId,
     title: program.title,
     provider: program.provider,
+    country: program.country,
+    flag: flagCode(program.country),
+    logo: getProviderLogo(program.provider),
+    levels: program.fundedLevels.map((level) => studyLevelLabel(level)).join(' · '),
+    funding: fundingLabel(program.funding.type),
   })),
   cycles: programs.flatMap((program) =>
     program.cycles.map((cycle) => ({
@@ -24,6 +32,7 @@ const data: TrackerData = {
       // A reported listing's dates are not facts, so the tracker shows none.
       opens: program.verification === 'verified' ? cycle.dates.opens : null,
       deadline: program.verification === 'verified' ? cycle.dates.deadline : null,
+      docCount: program.guide.documents.length,
     })),
   ),
 }
@@ -37,123 +46,169 @@ const json = JSON.stringify(data).replace(/</g, '\\u003c')
   canonicalPath="/my-applications/"
   bodyClass="tracker-page"
 >
-  <div class="max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col gap-8">
-    <section aria-labelledby="tracker-title" class="grid grid-cols-1 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] gap-6 items-start">
-      <div class="flex flex-col gap-3">
-        <p class="inline-flex items-center gap-1.5 self-start px-3 py-1 bg-[color:var(--paper)] border border-[color:var(--ink-18)] text-[color:var(--ink)] font-mono text-[11px] uppercase tracking-wider">
-          <Icon name="bookmark" size={14} />
-          On this device only
+  <div class="hy-shell py-7 flex flex-col gap-6">
+    <section aria-labelledby="tracker-title" class="tracker-head">
+      <div class="tracker-head__intro">
+        <a href="/" class="tracker-back">
+          <Icon name="arrow-left" size={16} />
+          <span>Back to all scholarships</span>
+        </a>
+        <h1 id="tracker-title" class="hy-h1">My saved applications</h1>
+        <p class="hy-prose">
+          Track deadlines, document readiness and application progress across your shortlisted
+          scholarships.
         </p>
-        <h1 id="tracker-title" class="font-headline text-display-lg-mobile sm:text-display-lg text-[color:var(--ink)] text-balance">
-          My applications
-        </h1>
-        <p class="font-body text-body-md text-[color:var(--ink-60)] max-w-[62ch] text-pretty">
-          Keep track of saved scholarships, application statuses, notes and deadlines. There is no
-          account and nothing leaves this browser.
+        <p class="tracker-privacy">
+          <Icon name="shield-check" size={14} />
+          <span>
+            Saved in this browser only — no account, no server copy and no tracking.{' '}
+            <a href="/about/#privacy">How your data stays private</a>
+          </span>
         </p>
       </div>
 
-      <aside aria-labelledby="tracker-slip-title" class="bg-[color:var(--paper)] border border-[color:var(--ink-18)] p-5 flex flex-col gap-3">
-        <div class="flex items-center justify-between gap-3">
-          <p class="font-mono text-[11px] text-[color:var(--ink-60)] uppercase tracking-wider">Your file</p>
-          <span class="inline-flex items-center gap-1 px-2.5 py-0.5 bg-[color:var(--paper)] text-[color:var(--c-open)] font-mono text-[11px]">
-            <Icon name="shield-check" size={13} />
-            On this device
-          </span>
+      <div class="tracker-stats" data-tracker-stats>
+        <div class="tracker-stat">
+          <span class="hy-label">Saved</span>
+          <span class="tracker-stat__value" data-stat="saved">0</span>
         </div>
-        <h2 id="tracker-slip-title" class="font-headline text-headline-md text-[color:var(--ink)]">No login. No server copy.</h2>
-        <ul class="flex flex-col gap-2 font-body text-body-sm text-[color:var(--ink)]">
-          <li class="flex items-start gap-2">
-            <Icon name="check" class="text-[color:var(--c-open)] shrink-0 mt-1" size={14} />
-            <span>Saved in this browser's local storage.</span>
-          </li>
-          <li class="flex items-start gap-2">
-            <Icon name="check" class="text-[color:var(--c-open)] shrink-0 mt-1" size={14} />
-            <span>No account, email address or tracking.</span>
-          </li>
-          <li class="flex items-start gap-2">
-            <Icon name="check" class="text-[color:var(--c-open)] shrink-0 mt-1" size={14} />
-            <span>Export a backup before clearing site data.</span>
-          </li>
-        </ul>
-        <a href="/about/#privacy" class="min-h-[44px] inline-flex items-center font-mono text-[11px] text-[color:var(--c-open)] underline underline-offset-2">How your data stays private</a>
-      </aside>
+        <div class="tracker-stat">
+          <span class="hy-label">Closing soon</span>
+          <span class="tracker-stat__value tracker-stat__value--soon" data-stat="soon">0</span>
+        </div>
+        <div class="tracker-stat">
+          <span class="hy-label">Docs ready</span>
+          <span class="tracker-stat__value tracker-stat__value--docs" data-stat="docs">0/0</span>
+        </div>
+      </div>
     </section>
 
     <noscript>
-      <p class="freshness-banner flex flex-wrap items-center gap-3 px-4 py-3 bg-[color:var(--paper)] border border-[color:var(--ink-18)] font-body text-body-sm text-[color:var(--ink)]">
+      <p class="freshness-banner">
         My Applications needs JavaScript because your saved applications live in this browser. The
         rest of the site still works without it.
       </p>
     </noscript>
 
     <section aria-labelledby="saved-title" class="flex flex-col gap-4">
-      <div class="flex flex-wrap items-baseline justify-between gap-3 pb-3 border-b border-[color:var(--ink-18)]">
-        <h2 id="saved-title" class="font-headline text-headline-lg text-[color:var(--ink)]">Saved applications</h2>
-        <p class="font-body text-body-sm text-[color:var(--ink-60)]">Only you can see this list — it is stored on this device.</p>
+      <h2 id="saved-title" class="sr-only">Saved applications</h2>
+
+      <div class="tracker-bar" data-tracker-bar hidden>
+        <div class="tracker-tabs" role="tablist" aria-label="Filter saved scholarships">
+          <button
+            type="button"
+            role="tab"
+            class="tracker-tab is-active"
+            data-saved-filter="all"
+            aria-selected="true"
+          >
+            All (<span data-tab-count="all">0</span>)
+          </button>
+          <button
+            type="button"
+            role="tab"
+            class="tracker-tab"
+            data-saved-filter="open"
+            aria-selected="false"
+          >
+            Open (<span data-tab-count="open">0</span>)
+          </button>
+          <button
+            type="button"
+            role="tab"
+            class="tracker-tab"
+            data-saved-filter="upcoming"
+            aria-selected="false"
+          >
+            Upcoming (<span data-tab-count="upcoming">0</span>)
+          </button>
+        </div>
+        <span class="hy-mono">Sorted by nearest deadline</span>
       </div>
 
-      <div id="tracker-list" class="grid grid-cols-1 md:grid-cols-2 gap-4" hidden></div>
+      <div id="tracker-list" class="tracker-grid" hidden></div>
 
-      <div data-testid="tracker-empty" tabindex="-1" hidden class="bg-[color:var(--paper)] border border-[color:var(--ink-18)] p-8 text-center flex flex-col items-center gap-3">
+      <div
+        data-testid="tracker-empty"
+        tabindex="-1"
+        hidden
+        class="hy-card p-8 text-center flex flex-col items-center gap-3"
+      >
         <Icon name="bookmark" class="text-[color:var(--ink-60)]" size={28} />
-        <p class="font-mono text-[11px] text-[color:var(--ink-60)] uppercase tracking-wider">Empty file</p>
-        <h3 class="font-headline text-headline-md text-[color:var(--ink)]">No saved applications yet</h3>
-        <p class="font-body text-body-sm text-[color:var(--ink-60)] max-w-[52ch]">
+        <p class="hy-label">Empty file</p>
+        <h3 class="hy-h3">No saved applications yet</h3>
+        <p class="hy-prose">
           Open any scholarship and choose <strong class="text-[color:var(--ink)]">Save to My Applications</strong> to
           track it here. Everything stays on this device.
         </p>
-        <a href="/" data-primary-action class="cut-btn min-h-[44px] px-6 inline-flex items-center gap-2 bg-[color:var(--ink)] text-[color:var(--paper)] font-mono text-[12px] uppercase tracking-wider hover:bg-[color:var(--c-open)]">
+        <a href="/" data-primary-action class="hy-btn hy-btn--primary">
           Browse scholarships
           <Icon name="arrow-right" size={18} />
         </a>
       </div>
     </section>
 
-    <section aria-labelledby="backup-title" class="bg-[color:var(--paper)] border border-[color:var(--ink-18)] p-6 flex flex-col gap-4">
+    <section aria-labelledby="backup-title" class="hy-card hy-card--pad flex flex-col gap-4">
       <div class="flex flex-col gap-1">
-        <h2 id="backup-title" class="font-headline text-headline-lg text-[color:var(--ink)]">Backup and restore</h2>
-        <p class="font-body text-body-sm text-[color:var(--ink-60)]">A private code, not a cloud account.</p>
+        <h2 id="backup-title" class="hy-h2">Backup and restore</h2>
+        <p class="hy-mono">A private code, not a cloud account.</p>
       </div>
-      <p class="font-body text-body-md text-[color:var(--ink-60)] max-w-[68ch]">
+      <p class="hy-prose">
         Export a backup code before clearing site data or moving to another device. The code
         contains your notes, so keep it private. Importing replaces the applications saved in this
         browser.
       </p>
 
       <div class="flex flex-wrap items-center gap-3">
-        <button
-          type="button"
-          data-testid="export-tracker"
-          data-export-button
-          disabled
-          class="min-h-[44px] px-5 inline-flex items-center gap-2 font-mono text-[12px] border border-[color:var(--ink-18)] text-[color:var(--ink)] disabled:opacity-50 disabled:cursor-not-allowed"
-        >
+        <button type="button" data-testid="export-tracker" data-export-button disabled class="hy-btn hy-btn--quiet">
           <Icon name="download" size={18} />
           Export backup
         </button>
       </div>
 
       <div data-testid="export-output" hidden class="flex flex-col gap-1.5">
-        <label class="font-mono text-[11px] text-[color:var(--ink-60)]" for="export-code">Backup code</label>
-        <textarea id="export-code" data-testid="export-code" readonly rows="4" class="w-full border-[color:var(--ink-60)] bg-[color:var(--card)] font-mono text-mono-sm text-[color:var(--ink)]"></textarea>
-        <p class="font-body text-body-sm text-[color:var(--ink-60)]">Copy this code and keep it private.</p>
+        <label class="hy-label" for="export-code">Backup code</label>
+        <textarea
+          id="export-code"
+          data-testid="export-code"
+          readonly
+          rows="4"
+          class="w-full rounded-md border border-[color:var(--ink-18)] bg-[color:var(--card)] p-3 font-mono text-[12px] text-[color:var(--ink)]"
+        ></textarea>
+        <p class="hy-mono">Copy this code and keep it private.</p>
       </div>
 
       <div class="flex flex-col gap-1.5">
-        <label class="font-mono text-[11px] text-[color:var(--ink-60)]" for="import-code">Paste a backup code</label>
-        <textarea id="import-code" data-testid="import-code" rows="4" class="w-full border-[color:var(--ink-60)] bg-[color:var(--card)] font-mono text-mono-sm text-[color:var(--ink)]"></textarea>
+        <label class="hy-label" for="import-code">Paste a backup code</label>
+        <textarea
+          id="import-code"
+          data-testid="import-code"
+          rows="4"
+          class="w-full rounded-md border border-[color:var(--ink-18)] bg-[color:var(--card)] p-3 font-mono text-[12px] text-[color:var(--ink)]"
+        ></textarea>
       </div>
 
       <div class="flex flex-wrap items-center gap-3">
-        <button type="button" data-testid="import-tracker" class="min-h-[44px] px-5 inline-flex items-center gap-2 border border-[color:var(--ink-60)] font-mono text-[12px] text-[color:var(--ink)] hover:bg-[color:var(--paper)]">
+        <button type="button" data-testid="import-tracker" class="hy-btn hy-btn--quiet">
           <Icon name="upload" size={18} />
           Import backup
         </button>
       </div>
 
-      <p role="alert" data-testid="import-error" hidden class="px-3 py-2 bg-[color:var(--card)] border border-[color:var(--c-shut)] text-[color:var(--c-shut)] font-body text-body-sm"></p>
-      <p role="status" data-testid="import-success" hidden class="px-3 py-2 bg-[color:var(--paper)] text-[color:var(--c-open)] font-body text-body-sm">Backup imported.</p>
+      <p
+        role="alert"
+        data-testid="import-error"
+        hidden
+        class="rounded-md px-3 py-2 bg-[color:var(--card)] border border-[color:var(--c-shut)] text-[color:var(--c-shut)] font-body text-body-sm"
+      ></p>
+      <p
+        role="status"
+        data-testid="import-success"
+        hidden
+        class="rounded-md px-3 py-2 bg-[color:var(--card)] text-[color:var(--c-open)] font-body text-body-sm"
+      >
+        Backup imported.
+      </p>
     </section>
   </div>
 

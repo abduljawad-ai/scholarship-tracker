@@ -24,31 +24,29 @@ const foundViaLabel: Record<string, string> = {
   noindex
   bodyClass="leads-page"
 >
-  <div class="max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col gap-8">
-    <section aria-labelledby="leads-title" class="grid grid-cols-1 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] gap-6 items-start">
+  <div class="hy-shell py-8 flex flex-col gap-8">
+    <section aria-labelledby="leads-title" class="hy-pagehead grid grid-cols-1 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] gap-6 items-start">
       <div class="flex flex-col gap-3">
-        <p class="inline-flex items-center gap-1.5 self-start px-3 py-1 bg-[color:var(--paper)] text-[color:var(--ink-60)] border border-[color:var(--ink-18)] font-mono text-[11px] uppercase tracking-wider">
-          <Icon name="alert" size={14} />
+        <p class="hy-pill hy-pill--unverified self-start">
+          <Icon name="unverified-seal" size={13} />
           Reported elsewhere
         </p>
-        <h1 id="leads-title" class="font-headline text-display-lg-mobile sm:text-display-lg text-[color:var(--ink)] text-balance">
-          Unconfirmed scholarships
-        </h1>
-        <p class="font-body text-body-md text-[color:var(--ink-60)] max-w-[62ch] text-pretty">
+        <h1 id="leads-title" class="hy-h1">Unconfirmed scholarships</h1>
+        <p class="hy-prose">
           These are pointers the robot found on other websites. They are not verified against an
           official page yet, so this page shows no deadline, no amount, and no Apply button.
         </p>
       </div>
 
-      <aside aria-labelledby="leads-slip-title" class="bg-[color:var(--paper)] border border-[color:var(--ink-18)] p-5 flex flex-col gap-3">
-        <p class="font-mono text-[11px] text-[color:var(--ink-60)] uppercase tracking-wider">How to read this page</p>
-        <h2 id="leads-slip-title" class="font-headline text-headline-md text-[color:var(--ink)]">A pointer, not a promise</h2>
-        <p class="font-body text-body-sm text-[color:var(--ink)]">
+      <aside aria-labelledby="leads-slip-title" class="hy-card hy-card--pad flex flex-col gap-3">
+        <p class="hy-label">How to read this page</p>
+        <h2 id="leads-slip-title" class="hy-h3">A pointer, not a promise</h2>
+        <p class="hy-prose">
           Open the page where the lead was found and check the provider's own website. If the lead
           is later confirmed on an official page, it moves to the main listing and disappears from
           here.
         </p>
-        <a href="/" data-primary-action class="cut-btn min-h-[44px] px-5 inline-flex items-center justify-center gap-2 bg-[color:var(--ink)] text-[color:var(--paper)] font-mono text-[12px] uppercase tracking-wider hover:bg-[color:var(--c-open)]">
+        <a href="/" data-primary-action class="hy-btn hy-btn--primary">
           Browse verified scholarships
           <Icon name="arrow-right" size={17} />
         </a>
@@ -56,10 +54,13 @@ const foundViaLabel: Record<string, string> = {
     </section>
 
     {leads.length === 0 ? (
-      <section aria-labelledby="leads-empty-title" class="bg-[color:var(--card)] border border-[color:var(--ink-18)] p-8 text-center flex flex-col items-center gap-3">
+      <section
+        aria-labelledby="leads-empty-title"
+        class="hy-card p-8 text-center flex flex-col items-center gap-3"
+      >
         <Icon name="search-x" class="text-[color:var(--ink-60)]" size={28} />
-        <h2 id="leads-empty-title" class="font-headline text-headline-md text-[color:var(--ink)]">No unconfirmed leads right now</h2>
-        <p class="font-body text-body-sm text-[color:var(--ink-60)] max-w-[52ch]">
+        <h2 id="leads-empty-title" class="hy-h3">No unconfirmed leads right now</h2>
+        <p class="hy-prose">
           The robot has not found a third-party report that is worth showing. The verified listing
           is the place to start.
         </p>
@@ -67,20 +68,22 @@ const foundViaLabel: Record<string, string> = {
     ) : (
       <section aria-labelledby="leads-heading" class="flex flex-col gap-4">
         <div class="flex flex-wrap items-baseline justify-between gap-3 pb-3 border-b border-[color:var(--ink-18)]">
-          <h2 id="leads-heading" class="font-mono text-[11px] text-[color:var(--ink-60)] uppercase tracking-wider">Unconfirmed leads</h2>
-          <p data-testid="leads-count" class="font-mono text-mono-sm text-[color:var(--ink-60)] tabular-nums">
+          <h2 id="leads-heading" class="hy-label">Unconfirmed leads</h2>
+          <p data-testid="leads-count" class="hy-mono">
             {leads.length} {leads.length === 1 ? 'lead' : 'leads'}
           </p>
         </div>
 
         <ul role="list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
           {leads.map((lead) => (
-            <li data-testid="lead-card" class="bg-[color:var(--card)] border border-[color:var(--ink-18)] p-5 flex flex-col gap-2.5">
-              <span class="inline-flex items-center gap-1 self-start px-2.5 py-0.5 bg-[color:var(--paper)] text-[color:var(--ink-60)] border border-[color:var(--ink-18)] font-mono text-[11px]">
-                <Icon name="alert" size={12} />
+            <li data-testid="lead-card" class="hy-card p-5 flex flex-col gap-2.5">
+              <span class="hy-pill hy-pill--unverified self-start">
+                <Icon name="unverified-seal" size={12} />
                 Unconfirmed pointer
               </span>
-              <h3 class="font-headline text-title-md text-[color:var(--ink)] text-pretty">{lead.title}</h3>
+              <h3 class="font-headline text-title-md text-[color:var(--ink)] text-pretty">
+                {lead.title}
+              </h3>
               <p class="font-body text-body-sm text-[color:var(--ink-60)]">
                 {lead.provider}
                 {lead.country && <> · {lead.country}</>}
@@ -89,7 +92,7 @@ const foundViaLabel: Record<string, string> = {
               <a
                 href={lead.sourceUrl}
                 rel="noopener noreferrer"
-                class="mt-auto pt-2 min-h-[44px] inline-flex items-center gap-1.5 font-mono text-[12px] text-[color:var(--c-open)] underline underline-offset-2 break-words"
+                class="mt-auto pt-2 min-h-[44px] inline-flex items-center gap-1.5 font-body text-[13px] font-bold text-[color:var(--c-open)] underline underline-offset-2 break-words"
               >
                 Open where this was found
                 <Icon name="external" size={16} />
@@ -100,12 +103,15 @@ const foundViaLabel: Record<string, string> = {
       </section>
     )}
 
-    <section aria-labelledby="leads-end-title" class="bg-[color:var(--paper)] border border-[color:var(--ink-18)] p-6 flex flex-wrap items-center justify-between gap-4">
+    <section
+      aria-labelledby="leads-end-title"
+      class="hy-card hy-card--pad flex flex-wrap items-center justify-between gap-4"
+    >
       <div class="flex flex-col gap-1">
-        <p class="font-mono text-[11px] text-[color:var(--ink-60)] uppercase tracking-wider">Start here</p>
-        <h2 id="leads-end-title" class="font-headline text-headline-md text-[color:var(--ink)]">Use the verified register</h2>
+        <p class="hy-label">Start here</p>
+        <h2 id="leads-end-title" class="hy-h3">Use the verified register</h2>
       </div>
-      <a href="/" class="min-h-[44px] px-6 inline-flex items-center gap-2 bg-[color:var(--card)] border border-[color:var(--ink-60)] font-mono text-[12px] text-[color:var(--ink)] hover:bg-[color:var(--paper)]">
+      <a href="/" class="hy-btn hy-btn--quiet">
         Browse scholarships
         <Icon name="arrow-right" size={18} />
       </a>

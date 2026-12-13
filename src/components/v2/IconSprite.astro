@@ -2,7 +2,17 @@
 // One hidden sprite per page. Every v2 icon is a <use> reference, so the path
 // data appears once instead of once per instance. The symbols are the exact
 // set the v2 design source ships.
+//
+// `class` lets the home page keep the legacy 27-icon sprite as `.icon-sprite`
+// (the design tests count that set) while the hybrid header still references
+// this one.
 import symbols from './sprite-symbols.html?raw'
+
+interface Props {
+  class?: string
+}
+
+const { class: className = 'icon-sprite' } = Astro.props
 ---
 
-<svg class="icon-sprite" aria-hidden="true" focusable="false" width="0" height="0" set:html={symbols} />
+<svg class={className} aria-hidden="true" focusable="false" width="0" height="0" set:html={symbols} />

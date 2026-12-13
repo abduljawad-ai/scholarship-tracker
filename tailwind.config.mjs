@@ -1,15 +1,18 @@
 import forms from '@tailwindcss/forms'
 
-/** @type {import('tailwindcss').Config} */
+/**
+ * Hybrid design system (new ui/stitch_hybrid_ui_v3).
+ *
+ * The `light-*` utility names resolve to CSS variables in src/styles/v2.css
+ * so one class follows the site theme. Dark *and* light values live there.
+ * @type {import('tailwindcss').Config}
+ */
 export default {
   content: ['./src/**/*.{astro,html,ts,tsx,js,jsx,md}'],
   darkMode: 'class',
   theme: {
     extend: {
       colors: {
-        // The v2 palette is exposed as CSS variables so one set of
-        // `light-*` utility names follows the site theme. The values live in
-        // src/styles/v2.css and switch on [data-theme="dark"].
         'light-primary': 'var(--v2-primary)',
         'light-on-primary': 'var(--v2-on-primary)',
         'light-primary-container': 'var(--v2-primary-container)',
@@ -44,26 +47,36 @@ export default {
         'light-inverse-surface': 'var(--v2-inverse-surface)',
         'light-inverse-on-surface': 'var(--v2-inverse-on-surface)',
         'light-inverse-primary': 'var(--v2-inverse-primary)',
+        'brand-forest': '#006E2D',
+        'brand-emerald': '#177245',
+        'brand-terracotta': '#A53C19',
+        'brand-coral': '#FB7B54',
+        'status-open': '#177245',
+        'status-open-bg': '#EBF3EC',
+        'status-soon': '#B84D08',
+        'status-soon-bg': '#FFEDE8',
+        'status-urgent': '#B91C1C',
+        'status-urgent-bg': '#FFDAD6',
       },
       borderRadius: {
-        sm: '0px',
-        DEFAULT: '2px',
-        md: '4px',
-        lg: '6px',
-        xl: '8px',
+        sm: '6px',
+        DEFAULT: '8px',
+        md: '12px',
+        lg: '16px',
+        xl: '24px',
         full: '9999px',
       },
       spacing: {
         'gutter-xs': '4px',
         'gutter-sm': '8px',
-        'gutter-md': '12px',
-        'gutter-lg': '16px',
-        'gutter-xl': '24px',
-        section: '32px',
-        'page-margin': '16px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        section: '48px',
+        'page-margin': '24px',
       },
       fontFamily: {
-        display: ['"Newsreader"', 'serif'],
+        display: ['"Lato"', 'sans-serif'],
         headline: ['"Lato"', 'sans-serif'],
         title: ['"Lato"', 'sans-serif'],
         body: ['"Lato"', 'sans-serif'],
@@ -71,29 +84,31 @@ export default {
         mono: ['"Red Hat Mono"', 'monospace'],
       },
       fontSize: {
-        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
         'display-lg-mobile': [
           '28px',
-          { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' },
+          { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' },
         ],
-        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
         'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
         'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
         'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
         'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0.1px', fontWeight: '400' }],
-        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
-        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
         'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
       },
       transitionDuration: {
-        'state-change': '100ms',
-        'surface-enter': '180ms',
-        'surface-exit': '120ms',
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
       },
       transitionTimingFunction: {
         'state-change': 'ease-out',
         'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
-        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
       },
     },
   },

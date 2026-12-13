@@ -117,7 +117,7 @@ export function evaluateEligibility(
 
   if (cycle.status !== "open" && cycle.status !== "upcoming") {
     eligible = false
-    reasons.push("Applications are closed for this cycle")
+    reasons.push("This cycle is closed")
   }
 
   return { likelyEligible: eligible, reasons }

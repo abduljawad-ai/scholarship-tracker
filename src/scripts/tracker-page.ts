@@ -20,6 +20,11 @@ export interface TrackerProgram {
   programId: string
   title: string
   provider: string
+  country: string
+  flag: string | null
+  logo: { file: string; tone?: string } | null
+  levels: string
+  funding: string
 }
 
 export interface TrackerCycle {
@@ -29,6 +34,8 @@ export interface TrackerCycle {
   status: CycleStatus
   opens: string | null
   deadline: string | null
+  /** How many documents the listing's checklist holds. */
+  docCount: number
 }
 
 export interface TrackerData {
@@ -52,6 +59,11 @@ const STATUS_LABELS: Record<TrackerStatus, string> = {
   rejected: 'Rejected',
 }
 
+const DOCS_STORAGE_KEY = 'scholarship-docs:v1'
+
+/** Deadline within this many days counts as closing soon. */
+const CLOSING_SOON_DAYS = 30
+
 function isStatus(value: string): value is TrackerStatus {
   return (STATUSES as readonly string[]).includes(value)
 }
@@ -73,6 +85,23 @@ function readData(): TrackerData {
     // A malformed embedded index must not break the page.
   }
   return { programs: [], cycles: [] }
+}
+
+/** Only the ticked documents matter, so drop everything else. */
+function readDocs(): Record<string, boolean> {
+  try {
+    const raw = localStorage.getItem(DOCS_STORAGE_KEY)
+    if (raw === null) return {}
+    const parsed: unknown = JSON.parse(raw)
+    if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) return {}
+    const result: Record<string, boolean> = {}
+    for (const [key, value] of Object.entries(parsed as Record<string, unknown>)) {
+      if (value === true) result[key] = true
+    }
+    return result
+  } catch {
+    return {}
+  }
 }
 
 function cycleKey(programId: string, cycleId: string): string {
@@ -120,10 +149,18 @@ function cycleStatusLabel(status: CycleStatus): string {
     case 'upcoming':
       return 'Upcoming'
     case 'closed':
-      return 'Closed — for reference'
+      return 'Closed'
     case 'archived':
-      return 'Archived — for reference'
+      return 'Archived'
   }
+}
+
+type FilterKey = 'all' | 'open' | 'upcoming'
+
+function filterBucket(cycle: TrackerCycle | undefined): FilterKey {
+  if (cycle?.status === 'open') return 'open'
+  if (cycle?.status === 'upcoming') return 'upcoming'
+  return 'all'
 }
 
 function element<K extends keyof HTMLElementTagNameMap>(
@@ -149,9 +186,19 @@ function icon(name: string, className = 'icon'): SVGSVGElement {
   return svg
 }
 
+function providerMark(provider: string): string {
+  return provider
+    .split(/\s+/)
+    .filter((word) => /[A-Za-z]/.test(word))
+    .slice(0, 2)
+    .map((word) => word[0]!.toUpperCase())
+    .join('')
+}
+
 function init(): void {
   const list = document.querySelector<HTMLElement>('#tracker-list')
   const empty = document.querySelector<HTMLElement>('[data-testid="tracker-empty"]')
+  const bar = document.querySelector<HTMLElement>('[data-tracker-bar]')
   const exportButton = document.querySelector<HTMLButtonElement>('[data-testid="export-tracker"]')
   const exportOutput = document.querySelector<HTMLElement>('[data-testid="export-output"]')
   const exportCode = document.querySelector<HTMLTextAreaElement>('[data-testid="export-code"]')
@@ -162,6 +209,7 @@ function init(): void {
   if (
     !list ||
     !empty ||
+    !bar ||
     !exportButton ||
     !exportOutput ||
     !exportCode ||
@@ -179,6 +227,7 @@ function init(): void {
     data.cycles.map((cycle) => [cycleKey(cycle.programId, cycle.cycleId), cycle]),
   )
   let state: TrackerState = loadTracker()
+  let filter: FilterKey = 'all'
 
   function persist(next: TrackerState): void {
     state = next
@@ -190,7 +239,6 @@ function init(): void {
     if (!navCount) return
     const unique = new Set(state.entries.map((entry) => entry.programId))
     navCount.textContent = String(unique.size)
-    navCount.hidden = unique.size === 0
   }
 
   function updateEntry(
@@ -205,7 +253,24 @@ function init(): void {
     persist(upsertEntry(state, change(existing)))
   }
 
-  function renderEntry(entry: TrackerEntry): HTMLElement {
+  function docsFor(
+    entry: TrackerEntry,
+    cycle: TrackerCycle | undefined,
+    docs: Record<string, boolean>,
+  ): { ready: number; total: number } {
+    const total = cycle?.docCount ?? 0
+    if (total === 0) return { ready: 0, total: 0 }
+    const prefix = `${entry.programId}:${entry.cycleId}:`
+    let ready = 0
+    for (const key of Object.keys(docs)) {
+      if (!key.startsWith(prefix)) continue
+      const index = Number(key.slice(prefix.length))
+      if (Number.isInteger(index) && index >= 0 && index < total) ready += 1
+    }
+    return { ready, total }
+  }
+
+  function renderEntry(entry: TrackerEntry, docs: Record<string, boolean>): HTMLElement {
     const program = programs.get(entry.programId)
     const cycle = cycles.get(cycleKey(entry.programId, entry.cycleId))
     const titleId = `tracker-title-${entry.programId}-${entry.cycleId}`
@@ -213,100 +278,122 @@ function init(): void {
     const noteId = `tracker-note-${entry.programId}-${entry.cycleId}`
     const title = program?.title ?? entry.programId
 
-    const article = element(
-      'article',
-      'bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 flex flex-col gap-3.5',
-    )
+    const article = element('article', 'saved-card')
     article.dataset.testid = 'tracker-entry'
+    article.dataset.status = filterBucket(cycle)
     article.setAttribute('aria-labelledby', titleId)
 
-    const head = element('div', 'flex items-start justify-between gap-2')
-    const headingWrap = element('div', 'min-w-0 flex flex-col gap-0.5')
-    const heading = element('h3', 'font-title text-title-md text-light-on-surface')
-    heading.id = titleId
-    const link = element('a', 'hover:text-light-primary', title)
-    link.href = `/listing/${entry.programId}/`
-    heading.append(link)
-    headingWrap.append(heading)
-    if (program) {
-      headingWrap.append(
-        element('p', 'font-body text-body-sm text-light-on-surface-variant', program.provider),
-      )
-    }
-    head.append(headingWrap)
+    const head = element('div', 'saved-card__head')
+    const identity = element('div', 'saved-card__identity')
 
-    const removeIcon = element(
-      'button',
-      'min-h-[44px] min-w-[44px] inline-flex items-center justify-center text-light-on-surface-variant hover:text-light-error rounded-md shrink-0',
+    const logoBox = element(
+      'span',
+      `saved-card__logo${program?.logo?.tone === 'dark' ? ' saved-card__logo--dark' : ''}`,
     )
-    removeIcon.type = 'button'
-    removeIcon.dataset.testid = 'tracker-remove'
-    removeIcon.setAttribute('aria-label', `Remove ${title} from My Applications`)
-    removeIcon.append(icon('trash', 'icon text-[18px]'))
-    removeIcon.addEventListener('click', () => {
+    logoBox.setAttribute('aria-hidden', 'true')
+    if (program?.logo) {
+      const image = element('img')
+      image.src = program.logo.file
+      image.alt = ''
+      image.width = 40
+      image.height = 40
+      image.loading = 'lazy'
+      image.decoding = 'async'
+      logoBox.append(image)
+    } else {
+      const mark = element('span', 'saved-card__initials', providerMark(program?.provider ?? ''))
+      logoBox.append(mark)
+    }
+    identity.append(logoBox)
+
+    const identityText = element('div', 'saved-card__identity-text')
+    const badges = element('div', 'saved-card__badges')
+    if (cycle) {
+      const statusTone = cycle.status === 'open' ? 'saved-pill--open' : 'saved-pill--muted'
+      const status = element('span', `saved-pill ${statusTone}`)
+      if (cycle.status === 'open') {
+        status.append(element('span', 'saved-pill__dot'))
+      }
+      status.append(element('span', undefined, cycleStatusLabel(cycle.status).toUpperCase()))
+      badges.append(status)
+    }
+    const countdown = countdownFor(cycle)
+    const countdownPill = element(
+      'span',
+      `saved-pill saved-pill--count${countdown.tone === 'urgent' ? ' is-urgent' : ''}`,
+    )
+    countdownPill.dataset.testid = 'tracker-countdown'
+    countdownPill.append(element('span', undefined, countdown.text))
+    badges.append(countdownPill)
+    identityText.append(badges)
+    const providerName = element(
+      'p',
+      'saved-card__provider',
+      program?.provider ?? 'Provider not listed',
+    )
+    providerName.title = program?.provider ?? 'Provider not listed'
+    identityText.append(providerName)
+    identity.append(identityText)
+    head.append(identity)
+
+    const remove = element('button', 'saved-remove')
+    remove.type = 'button'
+    remove.dataset.testid = 'tracker-remove'
+    remove.setAttribute('aria-label', `Remove ${title} from My Applications`)
+    const removeDisc = element('span', 'saved-remove__disc')
+    removeDisc.append(icon('bookmark-filled', 'icon'))
+    remove.append(removeDisc)
+    remove.addEventListener('click', () => {
       persist(removeEntry(state, entry.programId, entry.cycleId))
       render()
       if (state.entries.length === 0) empty!.focus()
       else list!.querySelector<HTMLElement>('a')?.focus()
     })
-    head.append(removeIcon)
+    head.append(remove)
     article.append(head)
 
-    const meta = element('div', 'flex flex-wrap items-center gap-1.5')
-    meta.append(
-      element(
-        'span',
-        'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface',
-        cycle?.label ?? 'Cycle details unavailable',
-      ),
-    )
-    if (cycle) {
-      const badge = element(
-        'span',
-        `inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-label text-label-sm ${
-          cycle.status === 'open'
-            ? 'bg-light-surface-variant text-light-primary'
-            : cycle.status === 'upcoming'
-              ? 'bg-light-surface-container-high text-light-on-surface'
-              : 'bg-light-surface-container text-light-on-surface-variant'
-        }`,
-      )
-      badge.dataset.status = cycle.status
-      badge.textContent = cycleStatusLabel(cycle.status)
-      meta.append(badge)
+    const body = element('div', 'saved-card__body')
+    const heading = element('h2', 'saved-card__title')
+    heading.id = titleId
+    const link = element('a', undefined, title)
+    link.href = `/listing/${entry.programId}/`
+    heading.append(link)
+    body.append(heading)
+
+    const meta = element('div', 'saved-card__meta')
+    if (program) {
+      if (program.flag) {
+        const country = element('span', 'saved-card__country')
+        const flag = element('img')
+        flag.src = `/flags/${program.flag}.svg`
+        flag.alt = ''
+        flag.width = 16
+        flag.height = 12
+        flag.loading = 'lazy'
+        flag.decoding = 'async'
+        country.append(flag, element('span', undefined, program.country))
+        meta.append(country)
+      } else {
+        meta.append(element('span', undefined, program.country))
+      }
+      if (program.levels) {
+        meta.append(element('span', 'saved-card__sep', '·'))
+        meta.append(element('span', undefined, program.levels))
+      }
+      if (program.funding) {
+        meta.append(element('span', 'saved-card__sep', '·'))
+        const known = program.funding !== 'Not confirmed'
+        meta.append(
+          element('span', known ? 'saved-card__funding' : undefined, program.funding),
+        )
+      }
     }
-    article.append(meta)
+    body.append(meta)
 
-    const countdown = countdownFor(cycle)
-    const countdownNode = element(
-      'p',
-      `font-mono text-mono-sm tabular-nums ${
-        countdown.tone === 'urgent'
-          ? 'text-light-error'
-          : countdown.tone === 'muted'
-            ? 'text-light-on-surface-variant'
-            : 'text-light-primary'
-      }`,
-    )
-    countdownNode.dataset.testid = 'tracker-countdown'
-    countdownNode.append(element('span', undefined, countdown.text))
-    if (countdown.date !== null) {
-      const time = element('time', undefined, formatDate(countdown.date))
-      time.dateTime = countdown.date
-      countdownNode.append(document.createTextNode(' · '), time)
-    }
-    article.append(countdownNode)
-
-    const fields = element('div', 'grid grid-cols-1 sm:grid-cols-2 gap-3')
-
-    const statusField = element('label', 'flex flex-col gap-1 min-w-0')
-    statusField.append(
-      element('span', 'font-label text-label-sm text-light-on-surface-variant', 'Application status'),
-    )
-    const select = element(
-      'select',
-      'min-h-[44px] w-full rounded-lg border-light-outline bg-light-surface-container-lowest font-body text-body-md text-light-on-surface',
-    )
+    const fields = element('div', 'saved-card__fields')
+    const statusField = element('label', 'saved-field')
+    statusField.append(element('span', 'hy-label', 'Application status'))
+    const select = element('select', 'saved-field__input')
     select.id = statusId
     select.dataset.testid = 'tracker-status'
     select.setAttribute('aria-label', `Application status for ${title}`)
@@ -327,12 +414,9 @@ function init(): void {
     })
     statusField.append(select)
 
-    const noteField = element('label', 'flex flex-col gap-1 min-w-0')
-    noteField.append(element('span', 'font-label text-label-sm text-light-on-surface-variant', 'Notes'))
-    const note = element(
-      'textarea',
-      'w-full rounded-lg border-light-outline bg-light-surface-container-lowest font-body text-body-sm text-light-on-surface',
-    )
+    const noteField = element('label', 'saved-field')
+    noteField.append(element('span', 'hy-label', 'Notes'))
+    const note = element('textarea', 'saved-field__input saved-field__textarea')
     note.id = noteId
     note.rows = 2
     note.dataset.testid = 'tracker-note'
@@ -346,23 +430,138 @@ function init(): void {
       }))
     })
     noteField.append(note)
-
     fields.append(statusField, noteField)
-    article.append(fields)
+    body.append(fields)
+
+    const docsCount = docsFor(entry, cycle, docs)
+    if (docsCount.total > 0) {
+      const docBlock = element('div', 'saved-docs')
+      const docHead = element('div', 'saved-docs__head')
+      docHead.append(element('span', 'hy-label', 'Document readiness'))
+      docHead.append(
+        element(
+          'span',
+          `saved-docs__count${docsCount.ready === docsCount.total ? ' is-complete' : ''}`,
+          `${docsCount.ready} of ${docsCount.total} ready`,
+        ),
+      )
+      docBlock.append(docHead)
+      const track = element('div', 'saved-docs__track')
+      const fill = element('span', 'saved-docs__fill')
+      fill.style.width = `${Math.round((docsCount.ready / docsCount.total) * 100)}%`
+      track.append(fill)
+      docBlock.append(track)
+      body.append(docBlock)
+    }
+    article.append(body)
+
+    const foot = element('div', 'saved-card__foot')
+    const deadline = element('div', 'saved-card__deadline')
+    deadline.append(element('span', 'hy-label', 'Deadline'))
+    const deadlineValue = element(
+      'span',
+      `saved-card__deadline-value${countdown.tone === 'urgent' ? ' is-urgent' : ''}`,
+    )
+    if (countdown.date !== null) {
+      const time = element('time', undefined, formatDate(countdown.date))
+      time.dateTime = countdown.date
+      deadlineValue.append(time)
+    } else {
+      deadlineValue.append(element('span', undefined, 'Not listed'))
+    }
+    deadline.append(deadlineValue)
+    foot.append(deadline)
+
+    const continueLink = element('a', 'saved-card__continue')
+    continueLink.href = `/listing/${entry.programId}/`
+    if (countdown.date === null) {
+      continueLink.classList.add('saved-card__continue--quiet')
+      continueLink.append(element('span', undefined, 'View details'), icon('arrow-right', 'icon'))
+    } else {
+      continueLink.append(element('span', undefined, 'Continue'), icon('arrow-right', 'icon'))
+    }
+    foot.append(continueLink)
+    article.append(foot)
 
     return article
   }
 
+  function paintStats(docs: Record<string, boolean>): void {
+    let soon = 0
+    let ready = 0
+    let total = 0
+    const tabs: Record<FilterKey, number> = { all: 0, open: 0, upcoming: 0 }
+    for (const entry of state.entries) {
+      const cycle = cycles.get(cycleKey(entry.programId, entry.cycleId))
+      tabs.all += 1
+      const bucket = filterBucket(cycle)
+      if (bucket !== 'all') tabs[bucket] += 1
+      if (cycle?.status === 'open' && cycle.deadline !== null) {
+        const days = daysUntil(cycle.deadline, new Date())
+        if (days >= 0 && days <= CLOSING_SOON_DAYS) soon += 1
+      }
+      const count = docsFor(entry, cycle, docs)
+      ready += count.ready
+      total += count.total
+    }
+
+    const setStat = (name: string, value: string): void => {
+      const node = document.querySelector<HTMLElement>(`[data-stat="${name}"]`)
+      if (node) node.textContent = value
+    }
+    setStat('saved', String(state.entries.length))
+    setStat('soon', String(soon))
+    setStat('docs', total > 0 ? `${ready}/${total}` : '0/0')
+
+    for (const key of ['all', 'open', 'upcoming'] as const) {
+      const node = document.querySelector<HTMLElement>(`[data-tab-count="${key}"]`)
+      if (node) node.textContent = String(tabs[key])
+    }
+  }
+
+  function paintFilter(): void {
+    for (const button of bar!.querySelectorAll<HTMLButtonElement>('[data-saved-filter]')) {
+      const key = button.dataset.savedFilter
+      const active = key === filter
+      button.classList.toggle('is-active', active)
+      button.setAttribute('aria-selected', String(active))
+    }
+    for (const card of list!.querySelectorAll<HTMLElement>('[data-testid="tracker-entry"]')) {
+      card.hidden = filter !== 'all' && card.dataset.status !== filter
+    }
+  }
+
   function render(): void {
+    const docs = readDocs()
     const sorted = state.entries.slice().sort((a, b) => {
+      const aCycle = cycles.get(cycleKey(a.programId, a.cycleId))
+      const bCycle = cycles.get(cycleKey(b.programId, b.cycleId))
+      const aDeadline =
+        aCycle?.status === 'open' && aCycle.deadline !== null ? aCycle.deadline : null
+      const bDeadline =
+        bCycle?.status === 'open' && bCycle.deadline !== null ? bCycle.deadline : null
+      if (aDeadline !== null && bDeadline !== null && aDeadline !== bDeadline) {
+        return aDeadline < bDeadline ? -1 : 1
+      }
+      if (aDeadline !== null && bDeadline === null) return -1
+      if (aDeadline === null && bDeadline !== null) return 1
       const aTitle = programs.get(a.programId)?.title ?? a.programId
       const bTitle = programs.get(b.programId)?.title ?? b.programId
       return aTitle.localeCompare(bTitle)
     })
-    list!.replaceChildren(...sorted.map(renderEntry))
+    list!.replaceChildren(...sorted.map((entry) => renderEntry(entry, docs)))
     const isEmpty = sorted.length === 0
     list!.hidden = isEmpty
     empty!.hidden = !isEmpty
+    bar!.hidden = isEmpty
+    if (
+      filter !== 'all' &&
+      !sorted.some((entry) => filterBucket(cycles.get(cycleKey(entry.programId, entry.cycleId))) === filter)
+    ) {
+      filter = 'all'
+    }
+    paintFilter()
+    paintStats(docs)
 
     // While the file is empty, export is a quiet, disabled secondary action.
     // Once an entry exists, it becomes the page's one primary action.
@@ -376,6 +575,15 @@ function init(): void {
     if (isEmpty) exportOutput!.hidden = true
 
     paintNavCount()
+  }
+
+  for (const button of bar.querySelectorAll<HTMLButtonElement>('[data-saved-filter]')) {
+    button.addEventListener('click', () => {
+      const key = button.dataset.savedFilter
+      if (key !== 'all' && key !== 'open' && key !== 'upcoming') return
+      filter = key
+      paintFilter()
+    })
   }
 
   exportButton.addEventListener('click', () => {

@@ -46,7 +46,16 @@ function initSave(): void {
       const saved = isSaved(id)
       button.setAttribute('aria-pressed', String(saved))
       const text = button.querySelector<HTMLElement>('[data-save-text]')
-      if (text) text.textContent = saved ? 'Saved to My Applications' : 'Save to My Applications'
+      if (text) {
+        const short = button.dataset.saveShort
+        text.textContent = short
+          ? saved
+            ? 'Saved'
+            : short
+          : saved
+            ? 'Saved to My Applications'
+            : 'Save to My Applications'
+      }
       const use = button.querySelector('use')
       if (use) use.setAttribute('href', saved ? '#i-bookmark-filled' : '#i-bookmark')
     }
@@ -54,7 +63,6 @@ function initSave(): void {
     if (navCount) {
       const unique = new Set(tracker.entries.map((entry) => entry.programId))
       navCount.textContent = String(unique.size)
-      navCount.hidden = unique.size === 0
     }
   }
 
