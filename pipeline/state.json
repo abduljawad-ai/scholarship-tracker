@@ -510,7 +510,7 @@
         "2026-12-11": 69,
         "2026-12-12": 82,
         "2026-12-13": 79,
-        "2026-12-14": 35
+        "2026-12-14": 37
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -526,7 +526,7 @@
         "2026-12-11": 195414,
         "2026-12-12": 239754,
         "2026-12-13": 238832,
-        "2026-12-14": 119342
+        "2026-12-14": 124926
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -625,7 +625,7 @@
             "2026-12-11": 23,
             "2026-12-12": 27,
             "2026-12-13": 26,
-            "2026-12-14": 12
+            "2026-12-14": 13
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -641,7 +641,7 @@
             "2026-12-11": 69077,
             "2026-12-12": 83976,
             "2026-12-13": 78581,
-            "2026-12-14": 40987
+            "2026-12-14": 44476
           },
           "cooldownUntil": "2026-12-10T22:36:41.257Z",
           "lastError": "lease failed",
@@ -664,7 +664,7 @@
             "2026-12-11": 11,
             "2026-12-12": 29,
             "2026-12-13": 27,
-            "2026-12-14": 12
+            "2026-12-14": 13
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -680,7 +680,7 @@
             "2026-12-11": 32595,
             "2026-12-12": 86433,
             "2026-12-13": 80672,
-            "2026-12-14": 41559
+            "2026-12-14": 43654
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -4782,17 +4782,15 @@
     "european-education-and-culture-executive-agency-eacea": {
       "seedId": "erasmus-mundus-catalogue",
       "programId": "european-education-and-culture-executive-agency-eacea",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
-        "applicantStages",
-        "eligibility.nationalities",
-        "cycles[0].apply.url",
-        "cycles[0].label"
+        "cycles[0].label",
+        "funding.type"
       ],
       "attempts": 25,
-      "notes": "The Erasmus Mundus Joint Masters (EMJM) is a prestigious scholarship program managed by the European Education and Culture Executive Agency (EACEA) under the European Union, offering master's level opportunities for international students.",
+      "notes": "The Erasmus Mundus Joint Masters (EMJM) scholarship is listed on the European Education and Culture Executive Agency (EACEA) catalogue page. No specific programme details, dates, eligibility criteria, or application links are provided in the excerpt, so fields are left empty or null where information is not available.",
       "sources": [
         "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en"
       ],
@@ -4801,12 +4799,12 @@
         "https://www.intermaths.eu/home/news/applications-open-erasmus-mundus-emjm-intermaths-2025": "4be4d0e208fc3765fbb5a1ec0748fcdef8e56dd07b172d74aab81379ae96a44f",
         "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters": "1cc7dbe4a59c751cbf0e8d11772e22329e5948940ad4275412bb56d74d1407c3"
       },
-      "lastResearchedAt": "2026-12-12T22:17:59.054Z",
-      "turns": 65,
-      "fetches": 23,
+      "lastResearchedAt": "2026-12-13T22:17:58.125Z",
+      "turns": 68,
+      "fetches": 24,
       "searches": 6,
-      "inputTokens": 159326,
-      "outputTokens": 37782,
+      "inputTokens": 166492,
+      "outputTokens": 40083,
       "lastError": null,
       "updatedAt": "2026-12-13T22:17:58.125Z"
     },
@@ -4920,7 +4918,7 @@
     "ministry-of-foreign-affairs-mae-romania": {
       "seedId": "romanian-government-scholarships",
       "programId": "ministry-of-foreign-affairs-mae-romania",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "eligibility.minMarks",
@@ -4929,7 +4927,7 @@
         "details",
         "cycles[0].label"
       ],
-      "attempts": 24,
+      "attempts": 25,
       "notes": "The Ministry of Foreign Affairs (MAE) Scholarships are provided by the Romanian government for non-EU citizens. The program requires candidates to have good academic results, specifically an average of at least 7 or a 'Good' score in their previous studies. The application process involves creating an account on the official portal, submitting the application, and awaiting results.",
       "sources": [
         "https://scholarships.studyinromania.gov.ro/"
@@ -4949,7 +4947,7 @@
       "inputTokens": 247918,
       "outputTokens": 69449,
       "lastError": null,
-      "updatedAt": "2026-12-12T22:17:59.054Z"
+      "updatedAt": "2026-12-13T22:17:58.125Z"
     },
     "aga-khan-development-network-akdn": {
       "seedId": "akf-international-scholarship-programme",
@@ -5632,7 +5630,7 @@
     "gates-cambridge-trust-bill-melinda-gates-foundation": {
       "seedId": "gates-cambridge-scholarship",
       "programId": "gates-cambridge-trust-bill-melinda-gates-foundation",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -5642,7 +5640,7 @@
         "details",
         "cycles[0].label"
       ],
-      "attempts": 24,
+      "attempts": 25,
       "notes": "The Gates Cambridge Scholarship is an international program at the University of Cambridge for outstanding postgraduate students who demonstrate social leadership and a commitment to improving the lives of others, established in 2000 with a gift from the Gates Foundation.",
       "sources": [
         "https://www.gatescambridge.org/"
@@ -5662,7 +5660,7 @@
       "inputTokens": 208291,
       "outputTokens": 50974,
       "lastError": null,
-      "updatedAt": "2026-12-12T22:17:59.054Z"
+      "updatedAt": "2026-12-13T22:17:58.125Z"
     },
     "irish-research-council-research-ireland": {
       "seedId": "government-of-ireland-postgraduate-scholarship",
@@ -6510,37 +6508,6 @@
       "outputTokens": 2418,
       "lastError": null,
       "updatedAt": "2026-12-09T22:17:52.893Z"
-    },
-    "gates-cambridge-scholarship": {
-      "seedId": "program:gates-cambridge-scholarship",
-      "programId": "gates-cambridge-scholarship",
-      "status": "published",
-      "verification": "partial",
-      "passedFields": [
-        "fundedLevels",
-        "fields",
-        "eligibility.nationalities",
-        "eligibility.other",
-        "funding.type",
-        "details",
-        "cycles[0].label"
-      ],
-      "attempts": 1,
-      "notes": "The Gates Cambridge Scholarship is a prestigious, fully-funded program for international students to pursue postgraduate degrees at the University of Cambridge, focusing on leadership and a commitment to improving the lives of others.",
-      "sources": [
-        "https://www.gatescambridge.org/programme/the-scholarship/"
-      ],
-      "sourceHashes": {
-        "https://www.gatescambridge.org/programme/the-scholarship/": "ceac254e16dcf2f854748c002fc28756a80291069365e38b83356968675ef9ec"
-      },
-      "lastResearchedAt": "2026-12-12T22:17:59.054Z",
-      "turns": 3,
-      "fetches": 1,
-      "searches": 0,
-      "inputTokens": 6087,
-      "outputTokens": 2007,
-      "lastError": null,
-      "updatedAt": "2026-12-12T22:17:59.054Z"
     }
   },
   "lastSuccessfulRun": "2026-11-29T15:19:40.113Z"

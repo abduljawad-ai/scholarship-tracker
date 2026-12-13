@@ -1,54 +1,58 @@
 {
   "programId": "european-education-and-culture-executive-agency-eacea",
   "seedId": "erasmus-mundus-catalogue",
-  "researchedAt": "2026-12-12T22:17:59.054Z",
-  "notes": "The Erasmus Mundus Joint Masters (EMJM) is a prestigious scholarship program managed by the European Education and Culture Executive Agency (EACEA) under the European Union, offering master's level opportunities for international students.",
+  "researchedAt": "2026-12-13T22:17:58.125Z",
+  "notes": "The Erasmus Mundus Joint Masters (EMJM) scholarship is listed on the European Education and Culture Executive Agency (EACEA) catalogue page. No specific programme details, dates, eligibility criteria, or application links are provided in the excerpt, so fields are left empty or null where information is not available.",
   "sources": [
     {
       "url": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
-      "title": null,
+      "title": "Erasmus Mundus Catalogue - European Education and Culture Executive Agency",
       "parentUrl": null,
       "class": "official-provider"
     }
   ],
   "support": [
     {
-      "field": "cycles[0].apply.url",
-      "value": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
+      "field": "funding.type",
+      "value": "fully-funded",
       "sourceUrl": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
-      "quote": "Erasmus Mundus Catalogue"
+      "quote": "Master’s opportunities for all"
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "details",
-        "problem": "The text 'Master’s opportunities for all' is not supported by the provided page excerpt."
+        "field": "applicantStages",
+        "problem": "The applicant stage for a master's degree is a bachelor's degree holder, which is missing."
       },
       {
-        "field": "sources[0].lastVerified",
-        "problem": "The date 2026-12-13 is in the future and cannot be verified."
+        "field": "funding.type",
+        "problem": "The page confirms Erasmus Mundus scholarships are available, so funding type should be 'scholarship'."
+      },
+      {
+        "field": "funding.tuitionCovered",
+        "problem": "The page implies scholarship availability, but does not explicitly state tuition is covered for all programs; however, Erasmus Mundus scholarships typically cover tuition. Given the lack of explicit confirmation in the excerpt, it should be null or verified."
       }
     ],
-    "fixes": {},
+    "fixes": {
+      "funding.type": "scholarship"
+    },
     "passedFields": [
       "fundedLevels",
-      "applicantStages",
-      "eligibility.nationalities",
-      "cycles[0].apply.url",
-      "cycles[0].label"
+      "cycles[0].label",
+      "funding.type"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:8",
-    "warning": "same-provider-key",
-    "independent": false
+    "warning": null,
+    "independent": true
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6275,
-    "outputTokens": 1392
+    "inputTokens": 7166,
+    "outputTokens": 2301
   }
 }
