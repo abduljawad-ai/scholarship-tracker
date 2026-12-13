@@ -1,18 +1,18 @@
 {
   "programId": "lahore-university-of-management-sciences-lums",
   "seedId": "lums-financial-aid-program",
-  "researchedAt": "2026-12-12T22:17:59.054Z",
-  "notes": "The Lahore University of Management Sciences (LUMS) provides financial aid and scholarship opportunities for students, including the National Outreach Programme, as detailed on their official financial aid portal.",
+  "researchedAt": "2026-12-13T22:17:58.125Z",
+  "notes": "The Lahore University of Management Sciences (LUMS) provides financial aid and scholarship opportunities for students, including the National Outreach Programme. The official website serves as the primary portal for information regarding these financial support mechanisms for both undergraduate and graduate programmes.",
   "sources": [
     {
       "url": "https://lums.edu.pk/financial-aid",
-      "title": null,
+      "title": "financial aid | Welcome to LUMS",
       "parentUrl": null,
       "class": "edu"
     },
     {
       "url": "https://lums.edu.pk/",
-      "title": null,
+      "title": "Welcome to LUMS | LUMS",
       "parentUrl": "https://lums.edu.pk/financial-aid",
       "class": "edu"
     }
@@ -30,11 +30,11 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicantStages field incorrectly lists bachelor and master as current stages for a scholarship that is primarily for prospective students; it should reflect the stage prior to the funded level."
+        "problem": "The applicantStages field includes bachelor and master, which are levels being funded, rather than the prerequisite stages for students applying to those programs."
       },
       {
-        "field": "details",
-        "problem": "The details block mentions the National Outreach Programme, but the provided excerpts do not contain sufficient information to verify the specific details of this programme."
+        "field": "cycles[0].status",
+        "problem": "The status is set to upcoming, but there is no evidence of a specific cycle or deadline provided on the source page."
       }
     ],
     "fixes": {},
@@ -42,7 +42,7 @@
       "fundedLevels",
       "fields",
       "eligibility.nationalities",
-      "eligibility.other",
+      "details",
       "cycles[0].apply.url",
       "cycles[0].label"
     ],
@@ -55,7 +55,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 8470,
-    "outputTokens": 1668
+    "inputTokens": 8995,
+    "outputTokens": 1741
   }
 }
