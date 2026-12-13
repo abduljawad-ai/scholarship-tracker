@@ -1,8 +1,8 @@
 {
   "programId": "sindh-matric-scholarship",
   "seedId": "sindh-matric",
-  "researchedAt": "2026-12-12T22:17:59.054Z",
-  "notes": "The Sindh School Education Scholarship Program (SSESP) is a government-led initiative by the Sindh Education Foundation, Government of Sindh, providing scholarships for students in Class VIII. The program maintains an online portal for application and result management.",
+  "researchedAt": "2026-12-13T22:17:58.125Z",
+  "notes": "The Sindh School Education Scholarship Program (SSESP) is a government-funded initiative by the Sindh Education Foundation, Government of Sindh, specifically targeting students in Class VIII. The program provides scholarship opportunities for eligible students, with application processes managed through the official SSESP portal.",
   "sources": [
     {
       "url": "https://www.sef.org.pk/scholarship",
@@ -12,7 +12,7 @@
     },
     {
       "url": "https://sef.org.pk/ssesp/apply",
-      "title": null,
+      "title": "Oops, something lost",
       "parentUrl": "https://www.sef.org.pk/scholarship",
       "class": "official-provider"
     }
@@ -28,33 +28,34 @@
       "field": "applicantStages",
       "value": "grade-8",
       "sourceUrl": "https://www.sef.org.pk/scholarship",
-      "quote": "SSESP Scholarships for Class VIII"
+      "quote": "SSESP Scholarships for Class VIII - Last Date to Apply: 25 February 2026"
     },
     {
-      "field": "funding.type",
-      "value": "fully-funded",
+      "field": "cycles[0].apply.url",
+      "value": "https://www.sef.org.pk/scholarship",
       "sourceUrl": "https://www.sef.org.pk/scholarship",
-      "quote": "Scholarship Application AY 2026-27 Result Announced - Candidates may check Result by logging on SSESP Portal"
+      "quote": "Apply SSESP"
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].status",
-        "problem": "The status is marked as closed, but the page indicates the program is active and results for 2026-27 have been announced, implying the cycle is complete rather than just closed."
-      },
-      {
         "field": "funding.type",
-        "problem": "The draft lists the funding type as unknown, but the text explicitly states it is a fully funded scholarship program."
+        "problem": "The draft lists funding type as unknown, but the page explicitly states it is a fully funded scholarship program."
       },
       {
         "field": "funding.tuitionCovered",
-        "problem": "The draft lists tuitionCovered as false, but the text describes it as a fully funded scholarship program."
+        "problem": "The draft lists tuitionCovered as false, but the page states it is a fully funded scholarship program."
+      },
+      {
+        "field": "cycles[0].apply.url",
+        "problem": "The draft lists the apply URL as null, but the page provides a link for 'Apply SSESP'."
       }
     ],
     "fixes": {
-      "funding.tuitionCovered": true
+      "funding.tuitionCovered": true,
+      "cycles[0].apply.url": "https://sef.org.pk/ssesp/apply"
     },
     "passedFields": [
       "fundedLevels",
@@ -66,10 +67,10 @@
       "cycles[0].dates.deadline",
       "cycles[0].label",
       "funding.tuitionCovered",
-      "funding.type"
+      "cycles[0].apply.url"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:1",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -77,7 +78,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 7087,
-    "outputTokens": 1990
+    "inputTokens": 7669,
+    "outputTokens": 1977
   }
 }
