@@ -1,12 +1,12 @@
 {
   "programId": "king-abdullah-university-of-science-and-technology-kaust",
   "seedId": "kaust-fellowship-saudi-arabia",
-  "researchedAt": "2026-12-12T22:17:59.054Z",
-  "notes": "The provided page excerpts contain only generic navigation and institutional text about KAUST and no specific information on the KAUST Fellowship eligibility, funding, application dates, or procedures.",
+  "researchedAt": "2026-12-13T22:17:58.125Z",
+  "notes": "The KAUST Fellowship is a graduate research program at King Abdullah University of Science and Technology in Saudi Arabia, covering various scientific and engineering disciplines. The provided official page excerpt was a 404 error page, resulting in no specific eligibility, funding, or cycle details being available.",
   "sources": [
     {
       "url": "https://www.kaust.edu.sa/en/study/fellowship",
-      "title": null,
+      "title": "404",
       "parentUrl": null,
       "class": "edu"
     }
@@ -16,24 +16,39 @@
     "ok": false,
     "problems": [
       {
-        "field": "sources[0].url",
-        "problem": "The provided URL returns a 404 error and does not contain information about a 'KAUST Fellowship'."
+        "field": "applicantStages",
+        "problem": "The draft lists 'master' as an applicant stage for a program that funds master's degrees, but the source does not specify eligibility for current master's students to apply for a master's degree."
+      },
+      {
+        "field": "eligibility.nationalities",
+        "problem": "The source does not mention that the fellowship is specifically for Pakistani students."
+      },
+      {
+        "field": "funding.tuitionCovered",
+        "problem": "The source does not confirm that tuition is covered."
       }
     ],
-    "fixes": {},
+    "fixes": {
+      "eligibility.nationalities": [],
+      "funding.tuitionCovered": null
+    },
     "passedFields": [
-      "cycles[0].label"
+      "fundedLevels",
+      "fields",
+      "details",
+      "cycles[0].label",
+      "funding.tuitionCovered"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
-    "warning": null,
-    "independent": true
+    "keyLabel": "gemini:8",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6159,
-    "outputTokens": 1406
+    "inputTokens": 6959,
+    "outputTokens": 1377
   }
 }
