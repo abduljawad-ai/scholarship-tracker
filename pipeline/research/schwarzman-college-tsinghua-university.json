@@ -1,63 +1,42 @@
 {
   "programId": "schwarzman-college-tsinghua-university",
   "seedId": "schwarzman-scholars-program",
-  "researchedAt": "2026-12-12T22:17:59.054Z",
-  "notes": "The Schwarzman Scholars Program is a prestigious, fully funded one-year master's degree in global affairs at Tsinghua University in Beijing, China, designed to cultivate future global leaders through an immersive curriculum and leadership development.",
+  "researchedAt": "2026-12-13T22:17:58.125Z",
+  "notes": "Schwarzman Scholars is a one‑year, fully funded master’s program in global affairs at Tsinghua University in China, aimed at building a global community of future leaders and offering an immersive leadership development experience.",
   "sources": [
     {
       "url": "https://www.schwarzmanscholars.org/",
-      "title": null,
+      "title": "Home - Schwarzman Scholars",
       "parentUrl": null,
       "class": "official-provider"
     }
   ],
-  "support": [
-    {
-      "field": "fundedLevels",
-      "value": "master",
-      "sourceUrl": "https://www.schwarzmanscholars.org/",
-      "quote": "Schwarzman Scholars is a prestigious one-year, fully funded master’s program in global affairs at Tsinghua University"
-    },
-    {
-      "field": "funding.type",
-      "value": "fully-funded",
-      "sourceUrl": "https://www.schwarzmanscholars.org/",
-      "quote": "Schwarzman Scholars is a prestigious one-year, fully funded master’s program in global affairs at Tsinghua University"
-    }
-  ],
+  "support": [],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "eligibility.nationalities",
-        "problem": "The provided page excerpt does not confirm that Pakistani students are eligible."
-      },
-      {
-        "field": "sources[0].lastVerified",
-        "problem": "The date 2026-12-13 is in the future and cannot be a valid verification date."
+        "field": "cycles[0].status",
+        "problem": "The cycle label 2024-2025 refers to a past period relative to today (2026-12-14), so it cannot be marked as upcoming."
       }
     ],
-    "fixes": {
-      "eligibility.nationalities": []
-    },
+    "fixes": {},
     "passedFields": [
       "fundedLevels",
-      "applicantStages",
-      "fields",
       "funding.type",
       "details",
       "cycles[0].label"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:8",
-    "warning": "same-provider-key",
-    "independent": false
+    "warning": null,
+    "independent": true
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6020,
-    "outputTokens": 1606
+    "inputTokens": 6658,
+    "outputTokens": 2317
   }
 }
