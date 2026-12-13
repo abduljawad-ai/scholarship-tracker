@@ -507,7 +507,7 @@
         "2026-12-11": 69,
         "2026-12-12": 82,
         "2026-12-13": 79,
-        "2026-12-14": 13
+        "2026-12-14": 16
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -523,7 +523,7 @@
         "2026-12-11": 195414,
         "2026-12-12": 239754,
         "2026-12-13": 238832,
-        "2026-12-14": 44861
+        "2026-12-14": 55360
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -584,7 +584,7 @@
             "2026-12-11": 35,
             "2026-12-12": 26,
             "2026-12-13": 26,
-            "2026-12-14": 5
+            "2026-12-14": 6
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -600,7 +600,7 @@
             "2026-12-11": 93742,
             "2026-12-12": 69345,
             "2026-12-13": 79579,
-            "2026-12-14": 17459
+            "2026-12-14": 21607
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -622,7 +622,7 @@
             "2026-12-11": 23,
             "2026-12-12": 27,
             "2026-12-13": 26,
-            "2026-12-14": 5
+            "2026-12-14": 6
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -638,7 +638,7 @@
             "2026-12-11": 69077,
             "2026-12-12": 83976,
             "2026-12-13": 78581,
-            "2026-12-14": 17854
+            "2026-12-14": 21201
           },
           "cooldownUntil": "2026-12-10T22:36:41.257Z",
           "lastError": "lease failed",
@@ -661,7 +661,7 @@
             "2026-12-11": 11,
             "2026-12-12": 29,
             "2026-12-13": 27,
-            "2026-12-14": 3
+            "2026-12-14": 4
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -677,7 +677,7 @@
             "2026-12-11": 32595,
             "2026-12-12": 86433,
             "2026-12-13": 80672,
-            "2026-12-14": 9548
+            "2026-12-14": 12552
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -4019,24 +4019,17 @@
     "saarc-higher-education-commission-hec-pakistan": {
       "seedId": "hec-saarc-chair-fellowship-scholarship",
       "programId": "saarc-higher-education-commission-hec-pakistan",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
-        "fundedLevels",
-        "fields",
         "eligibility.nationalities",
-        "eligibility.other",
         "funding.type",
-        "funding.currency",
         "funding.otherBenefits",
-        "guide.steps",
-        "guide.tips",
-        "details",
         "cycles[0].label",
-        "funding.tuitionCovered"
+        "details"
       ],
       "attempts": 25,
-      "notes": "The Bangladesh University of Professionals (BUP) offers a scholarship program for students from SAARC countries, including Pakistan, for the 2026-27 academic session. The scholarship provides an 80% tuition fee waiver, reducing the cost to US$180 per semester, and is available for a limited number of seats per country. Applicants are required to apply directly to the university and must meet the institution's specific admission and eligibility criteria.",
+      "notes": "The HEC announcement details a scholarship offered by Bangladesh University of Professionals (BUP) for SAARC students, specifically four seats for Pakistani applicants with an 80% tuition fee waiver for the 2026‑27 academic session, covering a range of faculties and departments.",
       "sources": [
         "https://www.hec.gov.pk/english/HECAnnouncements/Pages/SAARC-Scholarship.aspx",
         "https://www.hec.gov.pk/english/HECAnnouncements/Pages/Announcements.aspx"
@@ -4045,12 +4038,12 @@
         "https://www.hec.gov.pk/english/HECAnnouncements/Pages/SAARC-Scholarship.aspx": "0ca6f529b9a9b76912d53b83987de310c2d71b33cbd7c706d5c8dbe23fc81780",
         "https://www.hec.gov.pk/english/HECAnnouncements/Pages/Announcements.aspx": "bfbadd4e38ac6e097569686469d41d3e0794aaa36009d06b419ecc3900781522"
       },
-      "lastResearchedAt": "2026-12-12T22:17:59.054Z",
-      "turns": 75,
-      "fetches": 38,
+      "lastResearchedAt": "2026-12-13T22:17:58.125Z",
+      "turns": 79,
+      "fetches": 40,
       "searches": 0,
-      "inputTokens": 157185,
-      "outputTokens": 54127,
+      "inputTokens": 166955,
+      "outputTokens": 58442,
       "lastError": null,
       "updatedAt": "2026-12-13T22:17:58.125Z"
     },
@@ -5541,12 +5534,12 @@
     "dalda-foundation-trust": {
       "seedId": "dalda-foundation-scholarships",
       "programId": "dalda-foundation-trust",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "eligibility.nationalities"
       ],
-      "attempts": 23,
+      "attempts": 24,
       "notes": "The provided official page for the Dalda Foundation Trust contains information regarding HR professional development and educational institutions, but it does not contain specific details regarding the Dalda Foundation Trust Scholarship program, its eligibility, funding, or application cycles.",
       "sources": [
         "https://daldafoundation.pk/"
@@ -5562,7 +5555,7 @@
       "inputTokens": 267973,
       "outputTokens": 57751,
       "lastError": null,
-      "updatedAt": "2026-12-12T22:17:59.054Z"
+      "updatedAt": "2026-12-13T22:17:58.125Z"
     },
     "ministry-for-europe-and-foreign-affairs-campus-france": {
       "seedId": "france-excellence-eiffel-scholarship",
