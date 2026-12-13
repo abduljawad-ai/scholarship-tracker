@@ -1,18 +1,18 @@
 {
   "programId": "hec-post-doctoral-fellowship-programme",
   "seedId": "hec-post-doctoral-fellowship-programme",
-  "researchedAt": "2026-12-12T22:17:59.054Z",
-  "notes": "The Post Doctoral Fellowship Program Phase-III is a national-level initiative by the Higher Education Commission (HEC) of Pakistan, offering 1000 fellowships over five years to faculty members and researchers in public and private sectors to conduct post-doctoral research at top 200 QS world-ranked universities.",
+  "researchedAt": "2026-12-13T22:17:58.125Z",
+  "notes": "The Post Doctoral Fellowship Program Phase-III is a national initiative by the Higher Education Commission (HEC) of Pakistan, offering 1000 fellowships over five years to faculty members and researchers at public and private universities and R&D organizations.",
   "sources": [
     {
       "url": "https://www.hec.gov.pk/english/scholarshipsgrants/postdoc/Pages/default.aspx",
-      "title": null,
+      "title": "Post Doctoral Fellowship Program Phase-III Introduction",
       "parentUrl": null,
       "class": "gov"
     },
     {
       "url": "https://www.hec.gov.pk/english/scholarshipsgrants/Pages/default.aspx",
-      "title": null,
+      "title": "Scholarships Home",
       "parentUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/postdoc/Pages/default.aspx",
       "class": "gov"
     }
@@ -36,32 +36,29 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicant must already hold a PhD degree to apply for a Post Doctoral Fellowship, therefore 'phd' is the correct stage, but the draft implies the applicant is currently a student rather than a PhD holder."
+        "problem": "The applicant must already hold a PhD degree to apply for a Post Doctoral Fellowship, so the applicant stage should be 'phd' (as they are already PhD holders), but the draft lists 'phd' as the applicant stage while the funded level is also 'phd'. Since this is a fellowship for those who have already completed a PhD, the applicant stage is correct, but the field 'applicantStages' should reflect the current status of the applicant (PhD holder)."
       },
       {
         "field": "cycles[0].apply.url",
-        "problem": "The URL pdfp.hec.gov.pk is mentioned in the text but is missing from the structured data."
+        "problem": "The URL is missing from the draft, but the source provides the portal URL: pdfp.hec.gov.pk"
       }
     ],
     "fixes": {
-      "applicantStages": [
-        "phd"
-      ],
       "cycles[0].apply.url": "https://pdfp.hec.gov.pk"
     },
     "passedFields": [
       "fundedLevels",
       "fields",
+      "eligibility.minDegree",
       "eligibility.nationalities",
       "eligibility.other",
       "guide.documents",
       "details",
       "cycles[0].label",
-      "applicantStages",
       "cycles[0].apply.url"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -69,7 +66,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 8029,
-    "outputTokens": 2329
+    "inputTokens": 8642,
+    "outputTokens": 2241
   }
 }
