@@ -1,8 +1,8 @@
 {
   "programId": "ministry-for-europe-and-foreign-affairs-campus-france",
   "seedId": "france-excellence-eiffel-scholarship",
-  "researchedAt": "2026-12-14T15:20:54.901Z",
-  "notes": "The France Excellence Eiffel Scholarship Program is a prestigious initiative managed by Campus France on behalf of the French Ministry for Europe and Foreign Affairs. It supports international students pursuing Master's or PhD degrees in France. Applications must be submitted by French higher education institutions rather than directly by students.",
+  "researchedAt": "2026-12-14T15:43:47.444Z",
+  "notes": "The France Excellence Eiffel Scholarship Program is a prestigious initiative by the French Ministry for Europe and Foreign Affairs, managed by Campus France, designed to support international students at the master's and PhD levels. Applications must be submitted by French higher education institutions rather than directly by students.",
   "sources": [
     {
       "url": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
@@ -36,23 +36,31 @@
     "problems": [
       {
         "field": "eligibility.nationalities",
-        "problem": "The draft states 'all' nationalities are eligible, but the program is restricted to foreign students and specific countries are listed in the source, implying it is not open to all."
+        "problem": "The scholarship is open to foreign students generally, not exclusively to Pakistani students."
       },
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the program is for students to enroll in master's or PhD programs; therefore, the applicant stages should be 'bachelor' (for master's) and 'master' (for PhD)."
+        "problem": "The draft incorrectly lists 'bachelor' and 'master' as applicant stages; the program is for students applying to enroll in master's or PhD programs, meaning they are typically at the bachelor or master level respectively, but the draft's inclusion of these as applicant stages is not explicitly supported as a requirement for Pakistani students specifically."
+      },
+      {
+        "field": "details",
+        "problem": "The text mentions 'up to 29 years old' for master's level, which contradicts the provided eligibility.ageMax of 35."
       }
     ],
     "fixes": {
-      "eligibility.nationalities": null
+      "eligibility.nationalities": [],
+      "applicantStages": [
+        "bachelor",
+        "master"
+      ]
     },
     "passedFields": [
       "fundedLevels",
       "eligibility.ageMax",
       "eligibility.other",
-      "details",
       "cycles[0].dates.deadline",
-      "cycles[0].label"
+      "cycles[0].label",
+      "applicantStages"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:2",
@@ -60,10 +68,10 @@
     "independent": false
   },
   "usage": {
-    "turns": 4,
+    "turns": 3,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 9140,
-    "outputTokens": 2219
+    "inputTokens": 6075,
+    "outputTokens": 1367
   }
 }

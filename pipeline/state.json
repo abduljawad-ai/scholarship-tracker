@@ -510,7 +510,7 @@
         "2026-12-11": 69,
         "2026-12-12": 82,
         "2026-12-13": 79,
-        "2026-12-14": 196
+        "2026-12-14": 199
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -526,7 +526,7 @@
         "2026-12-11": 195414,
         "2026-12-12": 239754,
         "2026-12-13": 238832,
-        "2026-12-14": 597789
+        "2026-12-14": 604702
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -587,7 +587,7 @@
             "2026-12-11": 35,
             "2026-12-12": 26,
             "2026-12-13": 26,
-            "2026-12-14": 69
+            "2026-12-14": 70
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -603,7 +603,7 @@
             "2026-12-11": 93742,
             "2026-12-12": 69345,
             "2026-12-13": 79579,
-            "2026-12-14": 213604
+            "2026-12-14": 216679
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -625,7 +625,7 @@
             "2026-12-11": 23,
             "2026-12-12": 27,
             "2026-12-13": 26,
-            "2026-12-14": 62
+            "2026-12-14": 64
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -641,7 +641,7 @@
             "2026-12-11": 69077,
             "2026-12-12": 83976,
             "2026-12-13": 78581,
-            "2026-12-14": 191136
+            "2026-12-14": 194974
           },
           "cooldownUntil": "2026-12-10T22:36:41.257Z",
           "lastError": "lease failed",
@@ -6008,13 +6008,13 @@
     "ministry-of-foreign-affairs-mae-romania": {
       "seedId": "romanian-government-scholarships",
       "programId": "ministry-of-foreign-affairs-mae-romania",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "eligibility.nationalities",
         "details"
       ],
-      "attempts": 26,
+      "attempts": 27,
       "notes": "The Ministry of Foreign Affairs (MAE) of Romania offers annual scholarships for non‑EU citizens. Eligibility requires a minimum average grade of 7 (or \"Good\") in the last completed education. The programme’s application process is outlined in four steps, but specific dates, funded levels, and application URLs are not provided in the available excerpt.",
       "sources": [
         "https://scholarships.studyinromania.gov.ro/"
@@ -6034,7 +6034,7 @@
       "inputTokens": 261571,
       "outputTokens": 74131,
       "lastError": null,
-      "updatedAt": "2026-12-14T15:20:54.901Z"
+      "updatedAt": "2026-12-14T15:43:47.444Z"
     },
     "aga-khan-development-network-akdn": {
       "seedId": "akf-international-scholarship-programme",
@@ -6642,32 +6642,32 @@
     "ministry-for-europe-and-foreign-affairs-campus-france": {
       "seedId": "france-excellence-eiffel-scholarship",
       "programId": "ministry-for-europe-and-foreign-affairs-campus-france",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
         "eligibility.ageMax",
         "eligibility.other",
-        "details",
         "cycles[0].dates.deadline",
-        "cycles[0].label"
+        "cycles[0].label",
+        "applicantStages"
       ],
       "attempts": 25,
-      "notes": "The France Excellence Eiffel Scholarship Program is a prestigious initiative managed by Campus France on behalf of the French Ministry for Europe and Foreign Affairs. It supports international students pursuing Master's or PhD degrees in France. Applications must be submitted by French higher education institutions rather than directly by students.",
+      "notes": "The France Excellence Eiffel Scholarship Program is a prestigious initiative by the French Ministry for Europe and Foreign Affairs, managed by Campus France, designed to support international students at the master's and PhD levels. Applications must be submitted by French higher education institutions rather than directly by students.",
       "sources": [
         "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
         "https://www.campusfrance.org/en"
       ],
       "sourceHashes": {
         "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program": "cd3da267a0de6d9c56c065360a117d2b3b909fc6d33765433981183fc0bd2544",
-        "https://www.campusfrance.org/en": "5f2c455224142c0bb456334754b3e70a98571fcc2b39beb16e392f76b93f32de"
+        "https://www.campusfrance.org/en": "eaa2f6a4bc1567bf094756c6299d6eea715d8dddbe06c596fef160dd18ecb9c3"
       },
-      "lastResearchedAt": "2026-12-14T15:20:54.901Z",
-      "turns": 90,
-      "fetches": 41,
+      "lastResearchedAt": "2026-12-14T15:43:47.444Z",
+      "turns": 93,
+      "fetches": 43,
       "searches": 10,
-      "inputTokens": 214524,
-      "outputTokens": 60121,
+      "inputTokens": 220599,
+      "outputTokens": 61488,
       "lastError": null,
       "updatedAt": "2026-12-14T15:43:47.444Z"
     },
