@@ -1,8 +1,8 @@
 {
   "programId": "schwarzman-college-tsinghua-university",
   "seedId": "schwarzman-scholars-program",
-  "researchedAt": "2026-12-14T15:20:54.901Z",
-  "notes": "Schwarzman Scholars is a one‑year, fully funded master’s program in global affairs at Tsinghua University in China, aimed at building a global community of future leaders through immersive leadership development.",
+  "researchedAt": "2026-12-14T15:43:47.444Z",
+  "notes": "The Schwarzman Scholars Program is a prestigious, fully funded one-year master's degree in global affairs at Tsinghua University in Beijing, China. It is designed to foster leadership development and provide an understanding of China's role in the 21st-century geopolitical landscape.",
   "sources": [
     {
       "url": "https://www.schwarzmanscholars.org/",
@@ -16,31 +16,35 @@
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].label",
-        "problem": "The cycle label 2024-2025 is outdated and does not reflect the current date of 2026-12-14."
+        "field": "applicantStages",
+        "problem": "The provided excerpt does not confirm that the program is exclusively for bachelor's degree holders; it only states it is a master's program."
       },
       {
-        "field": "cycles[0].status",
-        "problem": "The status is set to upcoming, but the cycle label is for a past period."
+        "field": "eligibility.nationalities",
+        "problem": "The provided excerpt does not explicitly state that the program is open to all international students."
       }
     ],
-    "fixes": {},
+    "fixes": {
+      "applicantStages": null,
+      "eligibility.nationalities": null
+    },
     "passedFields": [
       "fundedLevels",
-      "applicantStages",
       "fields",
-      "funding.type"
+      "funding.type",
+      "details",
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
-    "warning": null,
-    "independent": true
+    "keyLabel": "gemini:2",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6515,
-    "outputTokens": 2324
+    "inputTokens": 6762,
+    "outputTokens": 1652
   }
 }
