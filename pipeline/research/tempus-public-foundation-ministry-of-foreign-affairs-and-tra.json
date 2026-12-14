@@ -1,8 +1,8 @@
 {
   "programId": "tempus-public-foundation-ministry-of-foreign-affairs-and-tra",
   "seedId": "stipendium-hungaricum-programme",
-  "researchedAt": "2026-12-13T22:17:58.125Z",
-  "notes": "The Stipendium Hungaricum Scholarship Programme, administered by the Tempus Public Foundation in Hungary, offers fully‑funded study opportunities for international students at bachelor, master and PhD levels. Tuition and accommodation are covered, and scholars must attend a compulsory Hungarian language and culture course. Applications are submitted online via the programme’s application portal.",
+  "researchedAt": "2026-12-14T15:20:54.901Z",
+  "notes": "The Stipendium Hungaricum Scholarship Programme, run by the Tempus Public Foundation and the Hungarian Ministry of Foreign Affairs and Trade, offers fully‑funded study opportunities for international students at bachelor, master and PhD levels, covering tuition and accommodation, with application through an online portal and required documents including a medical certificate.",
   "sources": [
     {
       "url": "https://stipendiumhungaricum.hu/apply/",
@@ -17,36 +17,30 @@
       "class": "official-provider"
     }
   ],
-  "support": [
-    {
-      "field": "cycles[0].apply.url",
-      "value": "https://stipendiumhungaricum.hu/apply/",
-      "sourceUrl": "https://stipendiumhungaricum.hu/apply/",
-      "quote": "All applications shall be submitted through the online application system of Tempus Public Foundation."
-    }
-  ],
+  "support": [],
   "verifier": {
     "ok": false,
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicantStages field incorrectly lists the funded levels (bachelor, master, phd) instead of the prerequisite levels (e.g., intermediate for bachelor, bachelor for master, master for phd)."
+        "problem": "The applicant stages are incorrectly listed as bachelor and master; the program is for students applying to these levels, not students currently at these levels."
+      },
+      {
+        "field": "cycles[0].status",
+        "problem": "The status is marked as upcoming, but the page indicates the call for applications is available, implying it is open."
       }
     ],
     "fixes": {
       "applicantStages": [
         "intermediate",
-        "bachelor",
-        "master"
+        "bachelor"
       ]
     },
     "passedFields": [
       "fundedLevels",
       "eligibility.nationalities",
       "funding.type",
-      "funding.otherBenefits",
       "details",
-      "cycles[0].apply.url",
       "cycles[0].label",
       "applicantStages"
     ],
@@ -56,10 +50,10 @@
     "independent": true
   },
   "usage": {
-    "turns": 4,
+    "turns": 3,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 10175,
-    "outputTokens": 3400
+    "inputTokens": 6318,
+    "outputTokens": 2255
   }
 }
