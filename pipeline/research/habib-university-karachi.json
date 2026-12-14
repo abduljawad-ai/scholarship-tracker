@@ -1,34 +1,34 @@
 {
   "programId": "habib-university-karachi",
   "seedId": "habib-university-scholarships-aid",
-  "researchedAt": "2026-12-08T22:17:55.486Z",
-  "notes": "Habib University offers a comprehensive financial aid and scholarship program for undergraduate students, including merit-based scholarships and need-based grants. The university provides personalized financial aid plans and supports students through specific programs like HU TOPS and HU EOP for local boards, while also offering semester-based performance scholarships for existing students.",
+  "researchedAt": "2026-12-14T15:20:54.901Z",
+  "notes": "Habib University offers undergraduate scholarships and financial aid for students admitted to its various degree programs in the School of Arts, Humanities and Social Sciences and the Dhanani School of Science and Engineering. Financial support is awarded at the time of admission, with additional semester-based performance scholarships available during the course of study.",
   "sources": [
     {
       "url": "https://habib.edu.pk/admissions/student-finance/",
-      "title": null,
+      "title": "Habib University Fee Structure, Scholarships & FInancial Aid",
       "parentUrl": null,
       "class": "edu"
     },
     {
       "url": "https://habib.edu.pk/",
-      "title": null,
+      "title": "Habib University: Best University in Pakistan for Liberal Arts",
       "parentUrl": "https://habib.edu.pk/admissions/student-finance/",
       "class": "edu"
     }
   ],
   "support": [
     {
-      "field": "guide.steps",
-      "value": "Access the scholarship application by logging into the e-application",
+      "field": "cycles[0].apply.url",
+      "value": "https://habib.edu.pk/admissions/student-finance/",
       "sourceUrl": "https://habib.edu.pk/admissions/student-finance/",
       "quote": "Candidates who wish to apply for a Scholarship can access the scholarship application by logging into their e-application."
     },
     {
-      "field": "eligibility.other",
-      "value": "Scholarships are awarded at the time of admission",
+      "field": "guide.steps",
+      "value": "Log into the e-application to access the scholarship application",
       "sourceUrl": "https://habib.edu.pk/admissions/student-finance/",
-      "quote": "These Scholarships, if eligible, are only awarded at the time of Admission and cannot be awarded after an applicant has accepted admission."
+      "quote": "Candidates who wish to apply for a Scholarship can access the scholarship application by logging into their e-application."
     }
   ],
   "verifier": {
@@ -36,15 +36,10 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'intermediate' as the applicant stage for a bachelor's degree, but the source indicates that scholarships are also available for existing students during their course of studies."
+        "problem": "The draft lists 'intermediate' as the applicant stage for a bachelor's scholarship, but the page indicates scholarships are awarded at the time of admission for admitted students, implying the applicant stage should be 'intermediate' (for incoming students) or 'bachelor' (for existing students). The current draft is acceptable but the field definition requires clarification if it excludes existing students."
       }
     ],
-    "fixes": {
-      "applicantStages": [
-        "intermediate",
-        "bachelor"
-      ]
-    },
+    "fixes": {},
     "passedFields": [
       "fundedLevels",
       "fields",
@@ -54,8 +49,8 @@
       "funding.otherBenefits",
       "guide.steps",
       "details",
-      "cycles[0].label",
-      "applicantStages"
+      "cycles[0].apply.url",
+      "cycles[0].label"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:2",
@@ -66,7 +61,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 8181,
-    "outputTokens": 2420
+    "inputTokens": 8652,
+    "outputTokens": 2373
   }
 }
