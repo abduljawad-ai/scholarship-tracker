@@ -1924,6 +1924,19 @@
     flex: 1;
   }
 
+  /* Phones: the card carries a lot of air around the corners for its width.
+     Tighten it a step so the deadline and the chips sit closer together. */
+  @media (max-width: 639px) {
+    .lp-card__head {
+      padding: 12px 12px 8px;
+    }
+
+    .lp-card__body {
+      padding: 0 12px 10px;
+      gap: 8px;
+    }
+  }
+
   .lp-card__top {
     display: flex;
     flex-wrap: wrap;
@@ -2108,6 +2121,71 @@
     margin: 0;
   }
 
+  /* The "+N" chip has to sit above the title link, whose ::after covers the
+     whole card, or pressing it would navigate instead of revealing chips. */
+  .lp-card__tags-more {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+  }
+
+  .lp-tag--more {
+    /* A 44x44 hit area whose visual pill is only 22px tall: the negative
+       margins keep the chip row as tight as the other chips. */
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin: -11px -7px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--v2-on-surface);
+    font-family: var(--font-body);
+    font-size: 11px;
+    line-height: 16px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+  }
+
+  .lp-tag--more::before {
+    content: '';
+    position: absolute;
+    inset: 11px 7px;
+    border-radius: 8px;
+    border: 1px dashed var(--v2-outline);
+    background: color-mix(in srgb, #fff 60%, transparent);
+    transition: border-color 150ms ease-out;
+  }
+
+  /* The pill is a positioned pseudo-element, so it would paint over the
+     numeral; lift the count above it. */
+  .lp-tag--more [data-tags-more-count] {
+    position: relative;
+    z-index: 1;
+  }
+
+  [data-theme='dark'] .lp-tag--more::before {
+    background: color-mix(in srgb, var(--v2-surface-container) 65%, transparent);
+  }
+
+  .lp-tag--more:hover,
+  .lp-tag--more:focus-visible,
+  .lp-tag--more[aria-expanded='true'] {
+    color: var(--v2-primary);
+  }
+
+  .lp-tag--more:hover::before,
+  .lp-tag--more:focus-visible::before,
+  .lp-tag--more[aria-expanded='true']::before {
+    border-color: var(--v2-primary);
+  }
+
   .lp-tag {
     display: inline-flex;
     align-items: center;
@@ -2154,11 +2232,16 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    min-height: 60px;
-    padding: 12px 16px;
+    padding: 6px 16px;
     border-top: 1px solid color-mix(in srgb, var(--v2-outline-variant) 60%, transparent);
     background: color-mix(in srgb, var(--v2-surface-container-low) 55%, transparent);
     backdrop-filter: blur(4px);
+  }
+
+  @media (max-width: 639px) {
+    .lp-card__foot {
+      padding-inline: 12px;
+    }
   }
 
   .lp-card__deadline {

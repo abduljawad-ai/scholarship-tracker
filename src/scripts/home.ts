@@ -4,6 +4,7 @@
 // a staged draft and an Apply button. This module only boots it and keeps the
 // phone search placeholder in step with the viewport.
 import { initHome } from './filter-panel'
+import { initCardTags } from './card-tags'
 
 function init(): void {
   const search = document.querySelector<HTMLInputElement>('[data-home-search]')
@@ -29,7 +30,7 @@ function init(): void {
   })
 
   initHome()
-
+  initCardTags()
 }
 
 init()

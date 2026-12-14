@@ -385,3 +385,32 @@ test('the hero is the only high-priority image and reserves its space', async ({
   await expect(page.locator('.lp-hero-wash source[type="image/avif"]')).toHaveCount(1)
   await expect(page.locator('img[fetchpriority="high"]')).toHaveCount(1)
 })
+
+test('card chips stay on one line and the rest open from the +N chip', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 })
+  await page.goto('/')
+
+  const card = page.locator('[data-program-id="sindh-girls-stipend"]')
+  const more = card.locator('.lp-tag--more')
+
+  // The chip row is clamped by script, so wait for it before measuring.
+  await expect(more).toBeVisible()
+  await expect(more).toHaveText(/\+\d+/)
+
+  const rows = await card.locator('.lp-card__tags').evaluate((list) => {
+    const visible = [...list.querySelectorAll('.lp-tag--level, .lp-tag--funding')].filter(
+      (el) => !el.hasAttribute('hidden'),
+    )
+    return new Set(visible.map((el) => Math.round(el.getBoundingClientRect().top))).size
+  })
+  expect(rows).toBe(1)
+
+  const hiddenChips = card.locator('.lp-tag--level[hidden], .lp-tag--funding[hidden]')
+  expect(await hiddenChips.count()).toBeGreaterThan(0)
+
+  await more.click()
+  expect(await hiddenChips.count()).toBe(0)
+  // The chip is above the title link that covers the card: pressing it reveals
+  // chips instead of navigating.
+  expect(page.url()).not.toContain('/listing/')
+})

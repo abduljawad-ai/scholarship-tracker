@@ -189,6 +189,11 @@ const proofLine = isLead
             {fundingLabel(entry.fundingType)}
           </li>
         )}
+        <li class="lp-card__tags-more" hidden>
+          <button type="button" class="lp-tag--more" aria-expanded="false">
+            <span data-tags-more-count>+1</span>
+          </button>
+        </li>
       </ul>
 
       {isUnverified && (
