@@ -1,8 +1,8 @@
 {
   "programId": "schwarzman-college-tsinghua-university",
   "seedId": "schwarzman-scholars-program",
-  "researchedAt": "2026-12-13T22:17:58.125Z",
-  "notes": "Schwarzman Scholars is a one‑year, fully funded master’s program in global affairs at Tsinghua University in China, aimed at building a global community of future leaders and offering an immersive leadership development experience.",
+  "researchedAt": "2026-12-14T15:20:54.901Z",
+  "notes": "Schwarzman Scholars is a one‑year, fully funded master’s program in global affairs at Tsinghua University in China, aimed at building a global community of future leaders through immersive leadership development.",
   "sources": [
     {
       "url": "https://www.schwarzmanscholars.org/",
@@ -16,16 +16,20 @@
     "ok": false,
     "problems": [
       {
+        "field": "cycles[0].label",
+        "problem": "The cycle label 2024-2025 is outdated and does not reflect the current date of 2026-12-14."
+      },
+      {
         "field": "cycles[0].status",
-        "problem": "The cycle label 2024-2025 refers to a past period relative to today (2026-12-14), so it cannot be marked as upcoming."
+        "problem": "The status is set to upcoming, but the cycle label is for a past period."
       }
     ],
     "fixes": {},
     "passedFields": [
       "fundedLevels",
-      "funding.type",
-      "details",
-      "cycles[0].label"
+      "applicantStages",
+      "fields",
+      "funding.type"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:8",
@@ -36,7 +40,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6658,
-    "outputTokens": 2317
+    "inputTokens": 6515,
+    "outputTokens": 2324
   }
 }
