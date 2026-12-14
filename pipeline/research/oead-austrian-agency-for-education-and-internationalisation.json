@@ -1,8 +1,8 @@
 {
   "programId": "oead-austrian-agency-for-education-and-internationalisation",
   "seedId": "austrian-development-cooperation-scholarships",
-  "researchedAt": "2026-12-14T16:16:08.549Z",
-  "notes": "The Ernst Mach Grant is a scholarship program managed by the OeAD (Austrian Agency for Education and Internationalisation). The official portal, grants.at, provides a centralized database for various scholarships and funding opportunities for students and researchers coming to or going from Austria. Specific eligibility, funding details, and deadlines for the Ernst Mach Grant are not explicitly detailed in the provided excerpts, which serve as a general directory for OeAD services.",
+  "researchedAt": "2026-12-14T22:18:03.313Z",
+  "notes": "The Ernst Mach Grant is offered by the Austrian Agency for Education and Internationalisation (OeAD) in Austria. No specific eligibility criteria, funding details, application dates, or procedural information were found in the provided page excerpts, so the draft contains only the confirmed basic identifiers and leaves other fields empty or null.",
   "sources": [
     {
       "url": "https://grants.at/en",
@@ -11,40 +11,35 @@
       "class": "official-provider"
     }
   ],
-  "support": [
-    {
-      "field": "cycles[0].apply.url",
-      "value": "https://grants.at/en",
-      "sourceUrl": "https://grants.at/en",
-      "quote": "Overview: grants and scholarships"
-    }
-  ],
+  "support": [],
   "verifier": {
     "ok": false,
     "problems": [
       {
         "field": "title",
-        "problem": "The draft is titled 'Ernst Mach Grant', but the provided source (grants.at) is a general database for scholarships, not a specific grant program page. The content does not support the existence of a specific 'Ernst Mach Grant' program."
+        "problem": "The provided page excerpt is a general database landing page and does not contain information about the 'Ernst Mach Grant'."
+      },
+      {
+        "field": "cycles",
+        "problem": "No information regarding specific cycles, deadlines, or application details for the Ernst Mach Grant is present in the provided source."
       }
     ],
     "fixes": {
       "title": null
     },
     "passedFields": [
-      "details",
-      "cycles[0].apply.url",
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
-    "warning": "same-provider-key",
-    "independent": false
+    "keyLabel": "gemini:1",
+    "warning": null,
+    "independent": true
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 7176,
-    "outputTokens": 1294
+    "inputTokens": 6986,
+    "outputTokens": 1571
   }
 }
