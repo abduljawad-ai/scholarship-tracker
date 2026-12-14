@@ -1,8 +1,8 @@
 {
   "programId": "international-cooperation-and-development-fund-taiwanicdf",
   "seedId": "taiwan-icdf-higher-education-scholarship",
-  "researchedAt": "2026-12-14T15:20:54.901Z",
-  "notes": "The page provides only generic navigation and branding for the TaiwanICDF International Higher Education Scholarship Program without specific eligibility, funding, or application details, so the draft contains only confirmed information and leaves most fields empty or unknown.",
+  "researchedAt": "2026-12-14T15:43:47.444Z",
+  "notes": "The TaiwanICDF International Higher Education Scholarship Program is an initiative by the International Cooperation and Development Fund (TaiwanICDF) that supports international students in various academic fields including Agriculture, Public Health and Medicine, Education, Information and Communications Technology, Environment, and Small and Medium Enterprises.",
   "sources": [
     {
       "url": "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2",
@@ -11,30 +11,78 @@
       "class": "official-provider"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "fields",
+      "value": [
+        "Agriculture",
+        "Public Health and Medicine",
+        "Education",
+        "Information and Communications Technology",
+        "Environment",
+        "Small and Medium Enterprises"
+      ],
+      "sourceUrl": "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2",
+      "quote": "Themes ---Select---AgriculturePublic Health and MedicineEducationInformation and Communications TechnologyEnvironmentSmall and Medium Enterprises"
+    },
+    {
+      "field": "guide.steps",
+      "value": [
+        "Eligibility",
+        "Application Procedure",
+        "Regulations",
+        "Apply Now"
+      ],
+      "sourceUrl": "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2",
+      "quote": "1. Eligibility 2. Application Procedure 3. Regulations 4. Apply Now"
+    },
+    {
+      "field": "guide.steps",
+      "value": "FAQ",
+      "sourceUrl": "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2",
+      "quote": "5. FAQ"
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "cycles",
-        "problem": "The draft contains an empty cycle object with no data, while the source page provides a clear 'Apply Now' section and program structure."
+        "field": "applicantStages",
+        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, which are the same as the funded levels. The page does not specify applicant stages, and these should be removed or corrected to reflect the prerequisite degree levels."
+      },
+      {
+        "field": "guide.steps",
+        "problem": "The guide steps are missing the 'FAQ' step mentioned in the source."
       }
     ],
-    "fixes": {},
+    "fixes": {
+      "applicantStages": [],
+      "guide.steps": [
+        "Eligibility",
+        "Application Procedure",
+        "Regulations",
+        "Apply Now",
+        "FAQ"
+      ]
+    },
     "passedFields": [
+      "fundedLevels",
+      "fields",
+      "eligibility.nationalities",
       "details",
-      "cycles[0].label"
+      "cycles[0].label",
+      "guide.steps"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
-    "warning": null,
-    "independent": true
+    "keyLabel": "gemini:8",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
-    "turns": 2,
+    "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 4388,
-    "outputTokens": 1779
+    "inputTokens": 7481,
+    "outputTokens": 1772
   }
 }

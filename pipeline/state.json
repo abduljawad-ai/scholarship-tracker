@@ -510,7 +510,7 @@
         "2026-12-11": 69,
         "2026-12-12": 82,
         "2026-12-13": 79,
-        "2026-12-14": 210
+        "2026-12-14": 212
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -526,7 +526,7 @@
         "2026-12-11": 195414,
         "2026-12-12": 239754,
         "2026-12-13": 238832,
-        "2026-12-14": 635747
+        "2026-12-14": 641220
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -587,7 +587,7 @@
             "2026-12-11": 35,
             "2026-12-12": 26,
             "2026-12-13": 26,
-            "2026-12-14": 75
+            "2026-12-14": 76
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -603,7 +603,7 @@
             "2026-12-11": 93742,
             "2026-12-12": 69345,
             "2026-12-13": 79579,
-            "2026-12-14": 231830
+            "2026-12-14": 233927
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -664,7 +664,7 @@
             "2026-12-11": 11,
             "2026-12-12": 29,
             "2026-12-13": 27,
-            "2026-12-14": 71
+            "2026-12-14": 72
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -680,7 +680,7 @@
             "2026-12-11": 32595,
             "2026-12-12": 86433,
             "2026-12-13": 80672,
-            "2026-12-14": 208943
+            "2026-12-14": 212319
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -6478,19 +6478,23 @@
     "international-cooperation-and-development-fund-taiwanicdf": {
       "seedId": "taiwan-icdf-higher-education-scholarship",
       "programId": "international-cooperation-and-development-fund-taiwanicdf",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
+        "fundedLevels",
+        "fields",
+        "eligibility.nationalities",
         "details",
-        "cycles[0].label"
+        "cycles[0].label",
+        "guide.steps"
       ],
       "attempts": 27,
-      "notes": "The page provides only generic navigation and branding for the TaiwanICDF International Higher Education Scholarship Program without specific eligibility, funding, or application details, so the draft contains only confirmed information and leaves most fields empty or unknown.",
+      "notes": "The TaiwanICDF International Higher Education Scholarship Program is an initiative by the International Cooperation and Development Fund (TaiwanICDF) that supports international students in various academic fields including Agriculture, Public Health and Medicine, Education, Information and Communications Technology, Environment, and Small and Medium Enterprises.",
       "sources": [
         "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2"
       ],
       "sourceHashes": {
-        "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2": "04c7db117e35c599fda06c5b3bb76ecdfde1fe2e924f63a861fcf98f9e6ca55a",
+        "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2": "cc5cd0e4888de6b853db43a0e3a4ad6c117b96d633c85e6316dcf845590a9ced",
         "https://www.icdf.org.tw/wSite/ct?xItem=12505&ctNode=31561&mp=2": "7cdcc7924a2b28239f21e2f80d691f06be9988cf41c567e0f41dd892f11a96c7",
         "https://www.icdf.org.tw/wSite/np?ctNode=31562&mp=2": "62166f68e8d209ea5b61bbfa0402841bca93ff8c5057ad8623b6df8996d133c8",
         "https://www.icdf.org.tw/wSite/DownloadFile?file=f1796030405941.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v1.pdf&type=attach": "907553a864151b55c01dddaa5317ef00a5f043fe87097ad3f427fc07f727ff84",
@@ -6501,12 +6505,12 @@
         "https://www.icdf.org.tw/wSite/np?ctNode=31566&mp=2": "ed24fbd6e5e8ff897495c5c48b5265d02d79c64daa9c0e81c39df7e9cd2dd534",
         "https://web.icdf.org.tw/ICDF%5FTSP/WelcomeStart.aspx": "5db1dbf7a458ef1cee35a56bb0ca70ec2ba3e9761d6d11d3cd34088bf3a63416"
       },
-      "lastResearchedAt": "2026-12-14T15:20:54.901Z",
-      "turns": 92,
-      "fetches": 39,
+      "lastResearchedAt": "2026-12-14T15:43:47.444Z",
+      "turns": 95,
+      "fetches": 40,
       "searches": 13,
-      "inputTokens": 204700,
-      "outputTokens": 48937,
+      "inputTokens": 212181,
+      "outputTokens": 50709,
       "lastError": null,
       "updatedAt": "2026-12-14T15:43:47.444Z"
     },
