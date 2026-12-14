@@ -1,0 +1,49 @@
+{
+  "programId": "commonwealth-distance-learning-scholarships-2026",
+  "seedId": "candidate:commonwealth-distance-learning-scholarships-2026",
+  "researchedAt": "2026-12-14T15:43:47.444Z",
+  "notes": "The Commonwealth Distance Learning Scholarships, funded by the UK Foreign, Commonwealth and Development Office, support part‑time Master's study by distance learning for candidates from low‑ and middle‑income Commonwealth countries, covering tuition and a study support grant for summer residences over two years.",
+  "sources": [
+    {
+      "url": "https://www.law.ox.ac.uk/commonwealth-distance-learning-scholarships",
+      "title": "Commonwealth Distance Learning Scholarships | Faculty of",
+      "parentUrl": null,
+      "class": "edu"
+    }
+  ],
+  "support": [],
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "cycles[0].status",
+        "problem": "The source explicitly states '2027/28 - no scholarships available'."
+      },
+      {
+        "field": "applicantStages",
+        "problem": "The draft lists 'bachelor' as the applicant stage, but the scholarship is for a Master's degree; the source does not specify the applicant's current degree level, so this should be null."
+      }
+    ],
+    "fixes": {
+      "applicantStages": []
+    },
+    "passedFields": [
+      "fundedLevels",
+      "funding.type",
+      "funding.otherBenefits",
+      "details",
+      "cycles[0].label"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:1",
+    "warning": null,
+    "independent": true
+  },
+  "usage": {
+    "turns": 3,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 6820,
+    "outputTokens": 2644
+  }
+}
