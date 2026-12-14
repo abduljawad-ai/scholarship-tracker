@@ -132,7 +132,7 @@
         "2026-12-11": 34,
         "2026-12-12": 29,
         "2026-12-13": 32,
-        "2026-12-14": 74
+        "2026-12-14": 76
       },
       "tokensByDay": {
         "2026-12-01": 113911,
@@ -148,7 +148,7 @@
         "2026-12-11": 61086,
         "2026-12-12": 42048,
         "2026-12-13": 46575,
-        "2026-12-14": 163022
+        "2026-12-14": 170309
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -170,7 +170,7 @@
             "2026-12-11": 5,
             "2026-12-12": 4,
             "2026-12-13": 4,
-            "2026-12-14": 9
+            "2026-12-14": 10
           },
           "tokensByDay": {
             "2026-12-01": 8376,
@@ -186,7 +186,7 @@
             "2026-12-11": 8408,
             "2026-12-12": 4922,
             "2026-12-13": 7167,
-            "2026-12-14": 20082
+            "2026-12-14": 23669
           },
           "cooldownUntil": null,
           "lastError": null,
@@ -212,7 +212,7 @@
             "2026-12-11": 5,
             "2026-12-12": 4,
             "2026-12-13": 4,
-            "2026-12-14": 9
+            "2026-12-14": 10
           },
           "tokensByDay": {
             "2026-12-01": 10260,
@@ -228,7 +228,7 @@
             "2026-12-11": 8639,
             "2026-12-12": 4929,
             "2026-12-13": 5615,
-            "2026-12-14": 20037
+            "2026-12-14": 23737
           },
           "cooldownUntil": "2026-12-01T18:01:04.926Z",
           "lastError": "lease failed",
@@ -510,7 +510,7 @@
         "2026-12-11": 69,
         "2026-12-12": 82,
         "2026-12-13": 79,
-        "2026-12-14": 218
+        "2026-12-14": 221
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -526,7 +526,7 @@
         "2026-12-11": 195414,
         "2026-12-12": 239754,
         "2026-12-13": 238832,
-        "2026-12-14": 658563
+        "2026-12-14": 663831
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -625,7 +625,7 @@
             "2026-12-11": 23,
             "2026-12-12": 27,
             "2026-12-13": 26,
-            "2026-12-14": 64
+            "2026-12-14": 65
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -647,7 +647,7 @@
           "lastError": "lease failed",
           "fingerprint": "63c436fd852eb9ba",
           "disabledAt": null,
-          "lastFailureKind": "request"
+          "lastFailureKind": "network"
         },
         "gemini:8": {
           "callsByDay": {
@@ -664,7 +664,7 @@
             "2026-12-11": 11,
             "2026-12-12": 29,
             "2026-12-13": 27,
-            "2026-12-14": 77
+            "2026-12-14": 79
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -680,7 +680,7 @@
             "2026-12-11": 32595,
             "2026-12-12": 86433,
             "2026-12-13": 80672,
-            "2026-12-14": 226710
+            "2026-12-14": 231978
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -7600,6 +7600,56 @@
       "outputTokens": 0,
       "lastError": "no page read",
       "updatedAt": "2026-12-14T15:20:54.901Z"
+    },
+    "gates-cambridge-scholarship": {
+      "seedId": "program:gates-cambridge-scholarship",
+      "programId": "gates-cambridge-scholarship",
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fundedLevels",
+        "fields",
+        "eligibility.nationalities",
+        "eligibility.other",
+        "funding.type",
+        "details",
+        "cycles[0].label"
+      ],
+      "attempts": 1,
+      "notes": "The Gates Cambridge Scholarship is a prestigious, fully-funded program for international students to pursue postgraduate degrees at the University of Cambridge. It focuses on academic excellence, leadership potential, and a commitment to improving the lives of others.",
+      "sources": [
+        "https://www.gatescambridge.org/programme/the-scholarship/"
+      ],
+      "sourceHashes": {
+        "https://www.gatescambridge.org/programme/the-scholarship/": "ceac254e16dcf2f854748c002fc28756a80291069365e38b83356968675ef9ec"
+      },
+      "lastResearchedAt": "2026-12-14T15:43:47.444Z",
+      "turns": 3,
+      "fetches": 1,
+      "searches": 0,
+      "inputTokens": 6627,
+      "outputTokens": 2341,
+      "lastError": null,
+      "updatedAt": "2026-12-14T15:43:47.444Z"
+    },
+    "giki-undergraduate-scholarships": {
+      "seedId": "program:giki-undergraduate-scholarships",
+      "programId": "giki-undergraduate-scholarships",
+      "status": "researching",
+      "verification": null,
+      "passedFields": [],
+      "attempts": 1,
+      "notes": null,
+      "sources": [],
+      "sourceHashes": {},
+      "lastResearchedAt": null,
+      "turns": 0,
+      "fetches": 0,
+      "searches": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "lastError": null,
+      "updatedAt": "2026-12-14T15:43:47.444Z"
     }
   },
   "lastSuccessfulRun": "2026-11-29T15:19:40.113Z"
