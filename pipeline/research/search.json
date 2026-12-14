@@ -1,55 +1,82 @@
 {
   "programId": "search",
-  "seedId": "candidate:doctoral-programmes-in-germany-2026",
+  "seedId": "candidate:study-scholarships-for-stem-disciplines-2026",
   "researchedAt": "2026-12-14T15:20:54.901Z",
-  "notes": "The DAAD Doctoral Programme in Germany provides a monthly stipend of 1,400 EUR plus health, accident and liability insurance, travel allowance, an annual research allowance of €460, and optional rent and family subsidies. Additional support is available for disabilities and language courses. Funding must start in 2027 and applications are accepted between 1 June and the stated deadline, with submission required via the DAAD portal.",
+  "notes": "The DAAD Study Scholarship for STEM disciplines in Germany provides funding for a full-time Master's degree at a state or state-recognised university. The program is specifically for students in mathematics, computer science, natural sciences, and engineering. Applicants must hold a first degree (e.g., Bachelor's) by the application deadline and cannot already possess a Master's degree. The scholarship covers programs starting in the winter term 2027/28, with funding durations ranging from 10 to 24 months depending on the study program's standard period.",
   "sources": [
     {
-      "url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=57135739",
-      "title": "Doctoral Programmes in Germany - DAAD - Deutscher Akademischer Austauschdienst",
+      "url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database?detail=57742130",
+      "title": "Study scholarships for STEM disciplines - DAAD - Deutscher Akademischer Austauschdienst",
       "parentUrl": null,
       "class": "official-provider"
     }
   ],
   "support": [
     {
-      "field": "cycles[0].apply.url",
-      "value": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=57135739",
-      "sourceUrl": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=57135739",
-      "quote": "Your application is only valid if you submit all the required documents to the DAAD portal by the application deadline."
+      "field": "cycles[0].dates.studyStart",
+      "value": "2027-10-01",
+      "sourceUrl": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database?detail=57742130",
+      "quote": "The scholarship usually begins on 1 October 2027, or earlier if you take a German language course prior to the study programme."
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].apply.url",
-        "problem": "The URL is missing, but the page indicates an application portal exists."
+        "field": "funding.type",
+        "problem": "The funding type is known (scholarship/stipend) and should not be unknown."
+      },
+      {
+        "field": "funding.monthlyStipend",
+        "problem": "The monthly stipend is provided in the text as 992 euros."
+      },
+      {
+        "field": "funding.currency",
+        "problem": "The currency is EUR."
+      },
+      {
+        "field": "funding.otherBenefits",
+        "problem": "The excerpt lists several other benefits (insurance, travel allowance, study allowance, rent subsidy, family allowance, disability support) which are missing."
       }
     ],
     "fixes": {
-      "cycles[0].apply.url": null
+      "funding.type": "scholarship",
+      "funding.monthlyStipend": 992,
+      "funding.currency": "EUR",
+      "funding.otherBenefits": [
+        "health, accident and personal liability insurance cover",
+        "travel allowance",
+        "annual study allowance",
+        "monthly rent subsidy",
+        "monthly allowance for accompanying members of family",
+        "subsidy for disability or chronic illness"
+      ]
     },
     "passedFields": [
       "fundedLevels",
+      "applicantStages",
+      "fields",
+      "eligibility.minDegree",
+      "eligibility.nationalities",
+      "eligibility.other",
+      "details",
+      "cycles[0].dates.studyStart",
+      "cycles[0].label",
       "funding.type",
       "funding.monthlyStipend",
       "funding.currency",
-      "funding.otherBenefits",
-      "details",
-      "cycles[0].label",
-      "cycles[0].apply.url"
+      "funding.otherBenefits"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
-    "warning": null,
-    "independent": true
+    "keyLabel": "gemini:1",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 7620,
-    "outputTokens": 3068
+    "inputTokens": 7686,
+    "outputTokens": 2660
   }
 }

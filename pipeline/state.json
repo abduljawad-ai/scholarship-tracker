@@ -510,7 +510,7 @@
         "2026-12-11": 69,
         "2026-12-12": 82,
         "2026-12-13": 79,
-        "2026-12-14": 161
+        "2026-12-14": 162
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -526,7 +526,7 @@
         "2026-12-11": 195414,
         "2026-12-12": 239754,
         "2026-12-13": 238832,
-        "2026-12-14": 486309
+        "2026-12-14": 490473
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -625,7 +625,7 @@
             "2026-12-11": 23,
             "2026-12-12": 27,
             "2026-12-13": 26,
-            "2026-12-14": 54
+            "2026-12-14": 55
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -641,7 +641,7 @@
             "2026-12-11": 69077,
             "2026-12-12": 83976,
             "2026-12-13": 78581,
-            "2026-12-14": 161372
+            "2026-12-14": 165536
           },
           "cooldownUntil": "2026-12-10T22:36:41.257Z",
           "lastError": "lease failed",
@@ -7429,25 +7429,6 @@
       "lastError": null,
       "updatedAt": "2026-12-14T15:20:54.901Z"
     },
-    "candidate:study-scholarships-for-stem-disciplines-2026": {
-      "seedId": "candidate:study-scholarships-for-stem-disciplines-2026",
-      "programId": null,
-      "status": "researching",
-      "verification": null,
-      "passedFields": [],
-      "attempts": 1,
-      "notes": null,
-      "sources": [],
-      "sourceHashes": {},
-      "lastResearchedAt": null,
-      "turns": 0,
-      "fetches": 0,
-      "searches": 0,
-      "inputTokens": 0,
-      "outputTokens": 0,
-      "lastError": null,
-      "updatedAt": "2026-12-14T15:20:54.901Z"
-    },
     "stipendium-hungaricum-programme": {
       "seedId": "candidate:scholarship-holders-stipendium-hungaricum-scholarship-2026",
       "programId": "stipendium-hungaricum-programme",
@@ -7476,34 +7457,39 @@
       "updatedAt": "2026-12-14T15:20:54.901Z"
     },
     "search": {
-      "seedId": "candidate:doctoral-programmes-in-germany-2026",
+      "seedId": "candidate:study-scholarships-for-stem-disciplines-2026",
       "programId": "search",
       "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
+        "applicantStages",
+        "fields",
+        "eligibility.minDegree",
+        "eligibility.nationalities",
+        "eligibility.other",
+        "details",
+        "cycles[0].dates.studyStart",
+        "cycles[0].label",
         "funding.type",
         "funding.monthlyStipend",
         "funding.currency",
-        "funding.otherBenefits",
-        "details",
-        "cycles[0].label",
-        "cycles[0].apply.url"
+        "funding.otherBenefits"
       ],
       "attempts": 1,
-      "notes": "The DAAD Doctoral Programme in Germany provides a monthly stipend of 1,400 EUR plus health, accident and liability insurance, travel allowance, an annual research allowance of €460, and optional rent and family subsidies. Additional support is available for disabilities and language courses. Funding must start in 2027 and applications are accepted between 1 June and the stated deadline, with submission required via the DAAD portal.",
+      "notes": "The DAAD Study Scholarship for STEM disciplines in Germany provides funding for a full-time Master's degree at a state or state-recognised university. The program is specifically for students in mathematics, computer science, natural sciences, and engineering. Applicants must hold a first degree (e.g., Bachelor's) by the application deadline and cannot already possess a Master's degree. The scholarship covers programs starting in the winter term 2027/28, with funding durations ranging from 10 to 24 months depending on the study program's standard period.",
       "sources": [
-        "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=57135739"
+        "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database?detail=57742130"
       ],
       "sourceHashes": {
-        "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=57135739": "0174c4b1deb3e77c7792dd7a20bb180b633aee554c72ac5f4412815345bbc433"
+        "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database?detail=57742130": "9b6f8911d658f4a51d43b8594c831a19a90eee078cb03b25232c84f9d22ad37a"
       },
       "lastResearchedAt": "2026-12-14T15:20:54.901Z",
       "turns": 3,
       "fetches": 1,
       "searches": 0,
-      "inputTokens": 7620,
-      "outputTokens": 3068,
+      "inputTokens": 7686,
+      "outputTokens": 2660,
       "lastError": null,
       "updatedAt": "2026-12-14T15:20:54.901Z"
     }
