@@ -132,7 +132,7 @@
         "2026-12-11": 34,
         "2026-12-12": 29,
         "2026-12-13": 32,
-        "2026-12-14": 101
+        "2026-12-14": 102
       },
       "tokensByDay": {
         "2026-12-01": 113911,
@@ -148,7 +148,7 @@
         "2026-12-11": 61086,
         "2026-12-12": 42048,
         "2026-12-13": 46575,
-        "2026-12-14": 242468
+        "2026-12-14": 248671
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -429,7 +429,7 @@
             "2026-12-11": 4,
             "2026-12-12": 3,
             "2026-12-13": 4,
-            "2026-12-14": 10
+            "2026-12-14": 11
           },
           "tokensByDay": {
             "2026-12-01": 8700,
@@ -445,7 +445,7 @@
             "2026-12-11": 8171,
             "2026-12-12": 5588,
             "2026-12-13": 4679,
-            "2026-12-14": 25097
+            "2026-12-14": 31300
           },
           "cooldownUntil": "2026-12-01T18:02:44.934Z",
           "lastError": "lease failed",
@@ -8095,19 +8095,33 @@
     "undergraduate-fellowship-programme-2026": {
       "seedId": "candidate:undergraduate-fellowship-programme-2026",
       "programId": "undergraduate-fellowship-programme-2026",
-      "status": "researching",
-      "verification": null,
-      "passedFields": [],
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fundedLevels",
+        "fields",
+        "eligibility.nationalities",
+        "eligibility.other",
+        "funding.type",
+        "funding.currency",
+        "funding.otherBenefits",
+        "details",
+        "cycles[0].label"
+      ],
       "attempts": 1,
-      "notes": null,
-      "sources": [],
-      "sourceHashes": {},
-      "lastResearchedAt": null,
-      "turns": 0,
-      "fetches": 0,
+      "notes": "The Undergraduate Fellowship Programme 2024-25 at NED University of Engineering and Technology provides partial tuition fee waivers for undergraduate students. The programme offers various fellowship categories, including Jinnah Merit, Iqbal Leadership, Sir Syed Visionary, Jauhar, Liaquat Ali Khan Excellence, and Fatima Jinnah Academic Fellowships, which cover specific portions of the semester tuition and examination fees.",
+      "sources": [
+        "https://www.neduet.edu.pk/sites/default/files/Admissions-2024/Undergraduate_Fellowship_Programme2024.pdf"
+      ],
+      "sourceHashes": {
+        "https://www.neduet.edu.pk/sites/default/files/Admissions-2024/Undergraduate_Fellowship_Programme2024.pdf": "e019c978c7c6adbc64f72ee37cbb8f8359752f777c569abe27313d8ccdd5f257"
+      },
+      "lastResearchedAt": "2026-12-14T16:16:08.549Z",
+      "turns": 3,
+      "fetches": 1,
       "searches": 0,
-      "inputTokens": 0,
-      "outputTokens": 0,
+      "inputTokens": 8713,
+      "outputTokens": 4709,
       "lastError": null,
       "updatedAt": "2026-12-14T16:16:08.549Z"
     },
