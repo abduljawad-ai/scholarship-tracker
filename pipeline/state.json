@@ -529,7 +529,7 @@
         "2026-12-12": 82,
         "2026-12-13": 79,
         "2026-12-14": 337,
-        "2026-12-15": 57
+        "2026-12-15": 59
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -546,7 +546,7 @@
         "2026-12-12": 239754,
         "2026-12-13": 238832,
         "2026-12-14": 1018048,
-        "2026-12-15": 181154
+        "2026-12-15": 185071
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -648,7 +648,7 @@
             "2026-12-12": 27,
             "2026-12-13": 26,
             "2026-12-14": 105,
-            "2026-12-15": 19
+            "2026-12-15": 20
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -665,7 +665,7 @@
             "2026-12-12": 83976,
             "2026-12-13": 78581,
             "2026-12-14": 313405,
-            "2026-12-15": 63556
+            "2026-12-15": 64754
           },
           "cooldownUntil": "2026-12-10T22:36:41.257Z",
           "lastError": "lease failed",
@@ -689,7 +689,7 @@
             "2026-12-12": 29,
             "2026-12-13": 27,
             "2026-12-14": 120,
-            "2026-12-15": 17
+            "2026-12-15": 18
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -706,7 +706,7 @@
             "2026-12-12": 86433,
             "2026-12-13": 80672,
             "2026-12-14": 362907,
-            "2026-12-15": 43903
+            "2026-12-15": 46622
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -5882,35 +5882,33 @@
     "nus-singapore-scholarships": {
       "seedId": "nus-singapore-scholarships",
       "programId": "nus-singapore-scholarships",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
+        "applicantStages",
         "fields",
-        "eligibility.other",
-        "details",
-        "cycles[0].label",
-        "eligibility.nationalities"
+        "cycles[0].label"
       ],
       "attempts": 29,
-      "notes": "The Science & Technology Undergraduate Scholarship is offered by the National University of Singapore (NUS) to international students, including Singapore Permanent Residents, for undergraduate studies. The scholarship is part of the university's broader financial aid and scholarship offerings for freshmen.",
+      "notes": "The Science & Technology Undergraduate Scholarship is offered by the National University of Singapore (NUS) for students pursuing undergraduate studies. As no specific page content was retrieved, all fields are set to null or empty, and the cycle is marked as upcoming.",
       "sources": [
         "https://nus.edu.sg/oam/scholarships"
       ],
       "sourceHashes": {
-        "https://nus.edu.sg/oam/scholarships": "bc41cb1075d237f74f6245bd41c633edd9f37e82dc643a1f5e651cf08ec2233e",
+        "https://nus.edu.sg/oam/scholarships": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "https://nus.edu.sg/oam/docs/default-source/nus-publications/scholarshipfinancialaid.pdf": "2df5968241d7425c24dc5659c5acba9fec401523eb082e2cfe3fbf3a17c55495",
         "https://nus.edu.sg/oam/scholarships/freshmen-international-qualifications": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "https://nus.edu.sg/oam/scholarships/scholarships-for-freshmen-singapore-permanent-residents/nus-international-undergraduate-scholarship": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "https://nus.edu.sg/oam/scholarships/scholarships-for-freshmen-international-students": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "https://nus.edu.sg/oam/scholarships/scholarships-for-freshmen-singapore-permanent-residents/science-technology-undergraduate-scholarship": "1636db5575b3c7cf4ebb4509bba169dc78e120c5ff2c084a2cc68b6f592f9f71"
       },
-      "lastResearchedAt": "2026-12-14T16:16:08.549Z",
-      "turns": 76,
-      "fetches": 33,
+      "lastResearchedAt": "2026-12-14T22:18:03.313Z",
+      "turns": 79,
+      "fetches": 34,
       "searches": 4,
-      "inputTokens": 145978,
-      "outputTokens": 38297,
+      "inputTokens": 151280,
+      "outputTokens": 39532,
       "lastError": null,
       "updatedAt": "2026-12-14T22:18:03.313Z"
     },
