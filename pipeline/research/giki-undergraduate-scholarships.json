@@ -1,8 +1,8 @@
 {
   "programId": "giki-undergraduate-scholarships",
-  "seedId": "candidate:giki-students-qimam-fellowship-pakistan-2026-2026",
-  "researchedAt": "2026-12-14T15:20:54.901Z",
-  "notes": "The official GIKI page lists the Qimam Fellowship for 2026 but provides only a date (October 1, 2026) and no details on eligibility, funding, or application process.",
+  "seedId": "program:giki-undergraduate-scholarships",
+  "researchedAt": "2026-12-14T15:43:47.444Z",
+  "notes": "The page provides only a date line \"October 1, 2026\" and navigation links, without details on eligibility, funding, application process, or scholarship specifics. Consequently, most fields are left empty or null, and the cycle is marked as upcoming with no dates.",
   "sources": [
     {
       "url": "https://giki.edu.pk/2026/10/01/giki-students-qimam-fellowship-award-2026/",
@@ -24,7 +24,7 @@
     "problems": [
       {
         "field": "cycles[0].status",
-        "problem": "The fellowship has already been completed by the students mentioned in the article dated October 1, 2026, so the status should be closed."
+        "problem": "The fellowship has already been completed by the students mentioned in the article, so it is not an upcoming cycle."
       }
     ],
     "fixes": {},
@@ -33,7 +33,7 @@
       "cycles[0].status"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:1",
     "warning": null,
     "independent": true
   },
@@ -41,7 +41,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6856,
-    "outputTokens": 1892
+    "inputTokens": 6885,
+    "outputTokens": 1824
   }
 }
