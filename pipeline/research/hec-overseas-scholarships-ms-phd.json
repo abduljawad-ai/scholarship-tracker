@@ -1,46 +1,22 @@
 {
   "programId": "hec-overseas-scholarships-ms-phd",
-  "seedId": "hec-overseas-scholarships-ms-phd",
-  "researchedAt": "2026-12-05T03:15:07.854Z",
-  "notes": "The Higher Education Commission (HEC) of Pakistan offers the Overseas Scholarship for MS/M.Phil Leading to PhD in Selected Fields (Phase-III) to support Pakistani and AJK nationals in pursuing advanced studies at top-ranked global universities. The program aims to develop highly qualified human resources in emerging technologies and priority disciplines to contribute to Pakistan's socio-economic development. While Phase-II is closed, Phase-III is currently active with specific application procedures and documentation requirements.",
+  "seedId": "candidate:overseas-scholarships-for-phd-in-selected-phase-iii-2026",
+  "researchedAt": "2026-12-14T15:20:54.901Z",
+  "notes": "The HEC Phase‑III overseas PhD scholarship provides up to USD 1,600 monthly maintenance allowance and up to USD 4,000 per year tuition support for a maximum of two years, with health‑insurance costs reimbursed on actual basis.",
   "sources": [
     {
-      "url": "https://www.hec.gov.pk/english/scholarshipsgrants/OSSP/Pages/default.aspx",
-      "title": null,
+      "url": "https://www.hec.gov.pk/english/scholarshipsgrants/OSSPhase-III/Pages/List-of-Foreign-Partner-Universities.aspx",
+      "title": "Overseas Scholarships for PhD in Selected Phase-III ​​​​​​​​Tuition Fee and Stipend Details",
       "parentUrl": null,
-      "class": "gov"
-    },
-    {
-      "url": "https://www.hec.gov.pk/english/scholarshipsgrants/OSSPhase-III/Pages/default.aspx",
-      "title": null,
-      "parentUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/OSSP/Pages/default.aspx",
       "class": "gov"
     }
   ],
   "support": [
     {
-      "field": "eligibility.nationalities",
-      "value": [
-        "PK"
-      ],
-      "sourceUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/OSSPhase-III/Pages/default.aspx",
-      "quote": "The Higher Educati​on Commission (HEC), Pakistan invites applications from outstanding Pakistani and AJK nationals for the award of MS/MPhil and PhD scholarships"
-    },
-    {
-      "field": "cycles[0].dates.deadline",
-      "value": "2026-08-28",
-      "sourceUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/OSSPhase-III/Pages/default.aspx",
-      "quote": "Last Date to apply 28-August-2026 1600 hrs"
-    },
-    {
-      "field": "guide.documents",
-      "value": [
-        "Template - Acceptance & declartion",
-        "Template - Deed of Agreement & Surety Bond",
-        "Template - Undertaking - Details of Service & Assets"
-      ],
-      "sourceUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/OSSPhase-III/Pages/default.aspx",
-      "quote": "2. Template - Acceptance & declartion\n3. Template - Deed of Agreement & Surety Bond\n4. Template - Undertaking - Details of Service & Assets"
+      "field": "funding.tuitionCovered",
+      "value": true,
+      "sourceUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/OSSPhase-III/Pages/List-of-Foreign-Partner-Universities.aspx",
+      "quote": "HEC will contribute up to a maximum of USD 4,000 per annum, or the equivalent amount in the applicable currency, towards tuition fees for a maximum period of two (02) years."
     }
   ],
   "verifier": {
@@ -48,38 +24,43 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicantStages field incorrectly lists 'bachelor' and 'master' as the current stage for a program that funds MS/M.Phil and PhD studies. Applicants for MS/M.Phil must hold a bachelor's degree, and applicants for PhD must hold an MS/M.Phil degree."
+        "problem": "The scholarship is for MS/M.Phil leading to PhD and PhD programs; applicantStages should reflect the entry requirements (e.g., bachelor for MS, master for PhD), not the funded level."
+      },
+      {
+        "field": "funding.tuitionCovered",
+        "problem": "The page states HEC contributes up to USD 4,000 per annum towards tuition fees, so tuitionCovered should be true."
+      },
+      {
+        "field": "cycles[0].status",
+        "problem": "The cycle 2024-2025 is in the past relative to today's date (2026-12-14), so it cannot be upcoming."
+      },
+      {
+        "field": "details",
+        "problem": "The details block for financial provisions incorrectly states the stipend is for 24 months and tuition for 2 years, which only applies to the MS program, while the scholarship also covers PhD programs (48 months/4 years)."
       }
     ],
     "fixes": {
-      "applicantStages": [
-        "bachelor",
-        "master"
-      ]
+      "funding.tuitionCovered": true
     },
     "passedFields": [
       "fundedLevels",
-      "fields",
-      "eligibility.nationalities",
-      "eligibility.other",
       "funding.type",
+      "funding.monthlyStipend",
+      "funding.currency",
       "funding.otherBenefits",
-      "guide.documents",
-      "details",
-      "cycles[0].dates.deadline",
       "cycles[0].label",
-      "applicantStages"
+      "funding.tuitionCovered"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:8",
-    "warning": "same-provider-key",
-    "independent": false
+    "warning": null,
+    "independent": true
   },
   "usage": {
     "turns": 3,
-    "fetches": 2,
+    "fetches": 1,
     "searches": 0,
-    "inputTokens": 8518,
-    "outputTokens": 2364
+    "inputTokens": 6957,
+    "outputTokens": 2680
   }
 }

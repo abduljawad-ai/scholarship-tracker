@@ -510,7 +510,7 @@
         "2026-12-11": 69,
         "2026-12-12": 82,
         "2026-12-13": 79,
-        "2026-12-14": 144
+        "2026-12-14": 146
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -526,7 +526,7 @@
         "2026-12-11": 195414,
         "2026-12-12": 239754,
         "2026-12-13": 238832,
-        "2026-12-14": 435381
+        "2026-12-14": 440873
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -587,7 +587,7 @@
             "2026-12-11": 35,
             "2026-12-12": 26,
             "2026-12-13": 26,
-            "2026-12-14": 50
+            "2026-12-14": 51
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -603,7 +603,7 @@
             "2026-12-11": 93742,
             "2026-12-12": 69345,
             "2026-12-13": 79579,
-            "2026-12-14": 156418
+            "2026-12-14": 158324
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -664,7 +664,7 @@
             "2026-12-11": 11,
             "2026-12-12": 29,
             "2026-12-13": 27,
-            "2026-12-14": 42
+            "2026-12-14": 43
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -680,7 +680,7 @@
             "2026-12-11": 32595,
             "2026-12-12": 86433,
             "2026-12-13": 80672,
-            "2026-12-14": 123773
+            "2026-12-14": 127359
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -6823,41 +6823,35 @@
       "updatedAt": "2026-12-12T22:17:59.054Z"
     },
     "hec-overseas-scholarships-ms-phd": {
-      "seedId": "hec-overseas-scholarships-ms-phd",
+      "seedId": "candidate:overseas-scholarships-for-phd-in-selected-phase-iii-2026",
       "programId": "hec-overseas-scholarships-ms-phd",
       "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
-        "fields",
-        "eligibility.nationalities",
-        "eligibility.other",
         "funding.type",
+        "funding.monthlyStipend",
+        "funding.currency",
         "funding.otherBenefits",
-        "guide.documents",
-        "details",
-        "cycles[0].dates.deadline",
         "cycles[0].label",
-        "applicantStages"
+        "funding.tuitionCovered"
       ],
-      "attempts": 3,
-      "notes": "The Higher Education Commission (HEC) of Pakistan offers the Overseas Scholarship for MS/M.Phil Leading to PhD in Selected Fields (Phase-III) to support Pakistani and AJK nationals in pursuing advanced studies at top-ranked global universities. The program aims to develop highly qualified human resources in emerging technologies and priority disciplines to contribute to Pakistan's socio-economic development. While Phase-II is closed, Phase-III is currently active with specific application procedures and documentation requirements.",
+      "attempts": 1,
+      "notes": "The HEC Phase‑III overseas PhD scholarship provides up to USD 1,600 monthly maintenance allowance and up to USD 4,000 per year tuition support for a maximum of two years, with health‑insurance costs reimbursed on actual basis.",
       "sources": [
-        "https://www.hec.gov.pk/english/scholarshipsgrants/OSSP/Pages/default.aspx",
-        "https://www.hec.gov.pk/english/scholarshipsgrants/OSSPhase-III/Pages/default.aspx"
+        "https://www.hec.gov.pk/english/scholarshipsgrants/OSSPhase-III/Pages/List-of-Foreign-Partner-Universities.aspx"
       ],
       "sourceHashes": {
-        "https://www.hec.gov.pk/english/scholarshipsgrants/OSSP/Pages/default.aspx": "2ac3399ddb4613cd80005ba895a89ddbe3243df430fc304cc0c4a45eadd1831f",
-        "https://www.hec.gov.pk/english/scholarshipsgrants/OSSPhase-III/Pages/default.aspx": "79dda5938ea99576ccf57ec9d17269d6819132b42d3ba73e963b5e264b667411"
+        "https://www.hec.gov.pk/english/scholarshipsgrants/OSSPhase-III/Pages/List-of-Foreign-Partner-Universities.aspx": "7d050c7d7916d2156053bcb3d4f7c08f99f04dff9d35c3e4501aa47b89766dc5"
       },
-      "lastResearchedAt": "2026-12-05T03:15:07.854Z",
-      "turns": 7,
-      "fetches": 4,
+      "lastResearchedAt": "2026-12-14T15:20:54.901Z",
+      "turns": 3,
+      "fetches": 1,
       "searches": 0,
-      "inputTokens": 16703,
-      "outputTokens": 5144,
+      "inputTokens": 6957,
+      "outputTokens": 2680,
       "lastError": null,
-      "updatedAt": "2026-12-05T03:15:07.854Z"
+      "updatedAt": "2026-12-14T15:20:54.901Z"
     },
     "hec-us-pakistan-knowledge-corridor": {
       "seedId": "hec-us-pakistan-knowledge-corridor",
@@ -7390,25 +7384,6 @@
       "lastError": null,
       "updatedAt": "2026-12-14T15:20:54.901Z"
     },
-    "candidate:overseas-scholarships-for-phd-in-selected-phase-iii-2026": {
-      "seedId": "candidate:overseas-scholarships-for-phd-in-selected-phase-iii-2026",
-      "programId": null,
-      "status": "researching",
-      "verification": null,
-      "passedFields": [],
-      "attempts": 1,
-      "notes": null,
-      "sources": [],
-      "sourceHashes": {},
-      "lastResearchedAt": null,
-      "turns": 0,
-      "fetches": 0,
-      "searches": 0,
-      "inputTokens": 0,
-      "outputTokens": 0,
-      "lastError": null,
-      "updatedAt": "2026-12-14T15:20:54.901Z"
-    },
     "candidate:giki-students-qimam-fellowship-pakistan-2026-2026": {
       "seedId": "candidate:giki-students-qimam-fellowship-pakistan-2026-2026",
       "programId": null,
@@ -7430,6 +7405,44 @@
     },
     "candidate:scholarship-holders-stipendium-hungaricum-scholarship-2026": {
       "seedId": "candidate:scholarship-holders-stipendium-hungaricum-scholarship-2026",
+      "programId": null,
+      "status": "researching",
+      "verification": null,
+      "passedFields": [],
+      "attempts": 1,
+      "notes": null,
+      "sources": [],
+      "sourceHashes": {},
+      "lastResearchedAt": null,
+      "turns": 0,
+      "fetches": 0,
+      "searches": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "lastError": null,
+      "updatedAt": "2026-12-14T15:20:54.901Z"
+    },
+    "candidate:australia-offers-fully-funded-master-s-scholarships-for-paki-2026": {
+      "seedId": "candidate:australia-offers-fully-funded-master-s-scholarships-for-paki-2026",
+      "programId": null,
+      "status": "blocked",
+      "verification": null,
+      "passedFields": [],
+      "attempts": 1,
+      "notes": null,
+      "sources": [],
+      "sourceHashes": {},
+      "lastResearchedAt": null,
+      "turns": 0,
+      "fetches": 0,
+      "searches": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "lastError": "no page read",
+      "updatedAt": "2026-12-14T15:20:54.901Z"
+    },
+    "candidate:commonwealth-shared-scholarships-scheme-september-2027-entry-2026": {
+      "seedId": "candidate:commonwealth-shared-scholarships-scheme-september-2027-entry-2026",
       "programId": null,
       "status": "researching",
       "verification": null,
