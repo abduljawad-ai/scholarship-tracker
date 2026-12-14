@@ -1,8 +1,8 @@
 {
   "programId": "international-cooperation-and-development-fund-taiwanicdf",
   "seedId": "taiwan-icdf-higher-education-scholarship",
-  "researchedAt": "2026-12-13T22:17:58.125Z",
-  "notes": "The TaiwanICDF International Higher Education Scholarship Program is a government-funded initiative providing support for international students to pursue higher education in Taiwan. The program covers various academic themes including Agriculture, Public Health and Medicine, Education, Information and Communications Technology, Environment, and Small and Medium Enterprises.",
+  "researchedAt": "2026-12-14T15:20:54.901Z",
+  "notes": "The page provides only generic navigation and branding for the TaiwanICDF International Higher Education Scholarship Program without specific eligibility, funding, or application details, so the draft contains only confirmed information and leaves most fields empty or unknown.",
   "sources": [
     {
       "url": "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2",
@@ -11,54 +11,30 @@
       "class": "official-provider"
     }
   ],
-  "support": [
-    {
-      "field": "fields",
-      "value": "Agriculture",
-      "sourceUrl": "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2",
-      "quote": "Agriculture"
-    },
-    {
-      "field": "guide.steps",
-      "value": "Eligibility",
-      "sourceUrl": "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2",
-      "quote": "1. Eligibility"
-    }
-  ],
+  "support": [],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "applicantStages",
-        "problem": "The applicantStages field is incorrectly set to bachelor and master, which matches the fundedLevels. The page does not specify applicant eligibility stages, and these should not be assumed to be the same as the funded levels."
-      },
-      {
-        "field": "funding.type",
-        "problem": "The funding type is set to unknown, but the page does not provide information to support this field."
+        "field": "cycles",
+        "problem": "The draft contains an empty cycle object with no data, while the source page provides a clear 'Apply Now' section and program structure."
       }
     ],
-    "fixes": {
-      "applicantStages": [],
-      "funding.type": null
-    },
+    "fixes": {},
     "passedFields": [
-      "fundedLevels",
-      "fields",
-      "guide.steps",
       "details",
-      "cycles[0].label",
-      "funding.type"
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
-    "warning": "same-provider-key",
-    "independent": false
+    "keyLabel": "gemini:2",
+    "warning": null,
+    "independent": true
   },
   "usage": {
-    "turns": 3,
+    "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 7375,
-    "outputTokens": 1695
+    "inputTokens": 4388,
+    "outputTokens": 1779
   }
 }
