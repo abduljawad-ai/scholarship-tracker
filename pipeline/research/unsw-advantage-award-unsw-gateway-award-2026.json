@@ -1,0 +1,53 @@
+{
+  "programId": "unsw-advantage-award-unsw-gateway-award-2026",
+  "seedId": "candidate:unsw-advantage-award-unsw-gateway-award-2026",
+  "researchedAt": "2026-12-14T16:16:08.549Z",
+  "notes": "The UNSW Advantage Award and UNSW Gateway Award are institutional scholarships offered by the University of New South Wales (UNSW) in Australia. The provided official page serves as a directory for various university services and scholarship information, though specific eligibility criteria and funding details for these awards are not explicitly detailed in the provided text.",
+  "sources": [
+    {
+      "url": "https://www.scholarships.unsw.edu.au/unsw-advantage-award-unsw-gateway-award",
+      "title": "UNSW Advantage Award & UNSW Gateway Award | Scholarships",
+      "parentUrl": null,
+      "class": "edu"
+    }
+  ],
+  "support": [
+    {
+      "field": "cycles[0].apply.url",
+      "value": "https://www.scholarships.unsw.edu.au/unsw-advantage-award-unsw-gateway-award",
+      "sourceUrl": "https://www.scholarships.unsw.edu.au/unsw-advantage-award-unsw-gateway-award",
+      "quote": "UNSW Advantage Award & UNSW Gateway Award | Scholarships"
+    }
+  ],
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "eligibility.nationalities",
+        "problem": "The provided source does not confirm that Pakistani students are eligible for this scholarship."
+      },
+      {
+        "field": "details",
+        "problem": "The provided source does not contain information confirming the existence or details of the UNSW Advantage Award and UNSW Gateway Award beyond the title."
+      }
+    ],
+    "fixes": {
+      "eligibility.nationalities": []
+    },
+    "passedFields": [
+      "cycles[0].apply.url",
+      "cycles[0].label"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:8",
+    "warning": "same-provider-key",
+    "independent": false
+  },
+  "usage": {
+    "turns": 3,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 6826,
+    "outputTokens": 1302
+  }
+}
