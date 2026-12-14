@@ -1,48 +1,52 @@
 {
   "programId": "institute-of-business-administration-iba-karachi",
   "seedId": "iba-karachi-financial-assistance",
-  "researchedAt": "2026-12-12T22:17:59.054Z",
-  "notes": "The IBA Karachi Financial Assistance Program provides need-based support to eligible students through four primary mechanisms: the Fee Installment Plan, Qarz-e-Hasna, need-based scholarships, and the National Talent Hunt Program (NTHP) Orientation. The program is administered by the Financial Assistance department, which supports students across various academic levels at the Institute of Business Administration, Karachi.",
+  "researchedAt": "2026-12-14T15:20:54.901Z",
+  "notes": "The IBA Karachi Financial Assistance Program provides need-based support to eligible students through four primary mechanisms: fee installment plans, Qarz-e-Hasna (interest-free loans), need-based scholarships, and the National Talent Hunt Program (NTHP). The program is administered by the Financial Assistance department, which offers guidance on application processes and eligibility criteria for each specific support type.",
   "sources": [
     {
       "url": "https://www.iba.edu.pk/financialassistance/",
-      "title": null,
+      "title": "Office of Financial Assistance - IBA Karachi",
       "parentUrl": null,
       "class": "edu"
     },
     {
       "url": "https://www.iba.edu.pk/",
-      "title": null,
+      "title": "Home - IBA Karachi",
       "parentUrl": "https://www.iba.edu.pk/financialassistance/",
       "class": "edu"
     }
   ],
   "support": [
     {
-      "field": "eligibility.nationalities",
-      "value": [
-        "PK"
-      ],
-      "sourceUrl": "https://www.iba.edu.pk/",
-      "quote": "70 Years of Shaping Pakistan’s Leaders and Redefining Excellence in Education"
-    },
-    {
       "field": "guide.steps",
-      "value": [
-        "Review the relevant program guidelines and published application timelines",
-        "Check eligibility criteria for the specific program",
-        "Submit your application"
-      ],
+      "value": "Students are encouraged to review the relevant program guidelines and published application timelines before submitting their applications.",
       "sourceUrl": "https://www.iba.edu.pk/financialassistance/",
       "quote": "Students are encouraged to review the relevant program guidelines and published application timelines before submitting their applications."
+    },
+    {
+      "field": "guide.documents",
+      "value": "Document Checklist",
+      "sourceUrl": "https://www.iba.edu.pk/financialassistance/",
+      "quote": "Document Checklist"
     },
     {
       "field": "guide.tips",
-      "value": [
-        "Students are encouraged to review the relevant program guidelines and published application timelines before submitting their applications."
-      ],
+      "value": "Tips for Completing Application Form",
       "sourceUrl": "https://www.iba.edu.pk/financialassistance/",
-      "quote": "Students are encouraged to review the relevant program guidelines and published application timelines before submitting their applications."
+      "quote": "Tips for Completing Application Form"
+    },
+    {
+      "field": "guide.timeline",
+      "value": "Check Important Dates",
+      "sourceUrl": "https://www.iba.edu.pk/financialassistance/",
+      "quote": "Check Important Dates"
+    },
+    {
+      "field": "cycles[0].apply.url",
+      "value": "https://www.iba.edu.pk/financialassistance/",
+      "sourceUrl": "https://www.iba.edu.pk/financialassistance/",
+      "quote": "Submit Your Application"
     }
   ],
   "verifier": {
@@ -50,11 +54,7 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists bachelor, master, and phd as applicant stages, but the source indicates financial aid is for students already enrolled at IBA Karachi, which implies the applicant must be a current student, not necessarily a prospective student at those levels."
-      },
-      {
-        "field": "details",
-        "problem": "The details section includes 'National Talent Hunt Program (NTHP) Orientation' as a principal program, but the source lists 'National Talent Hunt Program' as a principal program, not specifically an orientation."
+        "problem": "The draft lists bachelor, master, and phd as applicant stages, but financial aid is for students already enrolled at IBA Karachi, not for prospective applicants at those levels."
       }
     ],
     "fixes": {},
@@ -66,7 +66,11 @@
       "funding.type",
       "funding.otherBenefits",
       "guide.steps",
+      "guide.documents",
       "guide.tips",
+      "guide.timeline",
+      "details",
+      "cycles[0].apply.url",
       "cycles[0].label"
     ],
     "provider": "gemini",
@@ -75,10 +79,10 @@
     "independent": false
   },
   "usage": {
-    "turns": 4,
+    "turns": 3,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 8233,
-    "outputTokens": 2804
+    "inputTokens": 6168,
+    "outputTokens": 1407
   }
 }
