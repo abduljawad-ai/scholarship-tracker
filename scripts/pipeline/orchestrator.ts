@@ -192,7 +192,10 @@ export function buildSeeds(
       )
       push({
         seedId: `candidate:${candidate.candidateId}`,
-        programId: null,
+        // The candidate id is already a unique slug. Without it a new program
+        // fell back to the source id ("search") and every candidate published
+        // into the same file.
+        programId: candidate.candidateId,
         title: candidate.title,
         provider: candidate.provider,
         country: candidate.country,

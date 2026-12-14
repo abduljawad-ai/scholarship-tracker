@@ -201,6 +201,11 @@ describe('buildSeeds', () => {
     const withoutDiscovery = buildSeeds(config, { scope: 'all', max: 500 })
 
     expect(withDiscovery.some((entry) => entry.officialUrl === candidate.officialUrl)).toBe(true)
+    // Every candidate keeps its own identity. Falling back to the source id
+    // ("search") made five new programs overwrite one `search.json`.
+    expect(
+      withDiscovery.find((entry) => entry.officialUrl === candidate.officialUrl)?.programId,
+    ).toBe(candidate.candidateId)
     expect(withoutDiscovery.some((entry) => entry.officialUrl === candidate.officialUrl)).toBe(false)
   })
 
