@@ -5,6 +5,8 @@ Owner: design-lead
 Status: approved for the public site
 Design direction: Civic Scholar, ledger edition (the local design source in `new ui/v2.1` is not committed)
 
+Companion brief for the government-scheme catalogue: `docs/design-brief-schemes.md`.
+
 ## 1. Job
 
 A Pakistani student needs to find a scholarship they can actually apply for, understand the real requirements, and keep track of the deadline without an account.
