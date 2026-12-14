@@ -519,7 +519,7 @@
         "2026-12-12": 82,
         "2026-12-13": 79,
         "2026-12-14": 337,
-        "2026-12-15": 6
+        "2026-12-15": 9
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -536,7 +536,7 @@
         "2026-12-12": 239754,
         "2026-12-13": 238832,
         "2026-12-14": 1018048,
-        "2026-12-15": 24456
+        "2026-12-15": 34782
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -598,7 +598,7 @@
             "2026-12-12": 26,
             "2026-12-13": 26,
             "2026-12-14": 112,
-            "2026-12-15": 2
+            "2026-12-15": 3
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -615,7 +615,7 @@
             "2026-12-12": 69345,
             "2026-12-13": 79579,
             "2026-12-14": 341736,
-            "2026-12-15": 9336
+            "2026-12-15": 12950
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -638,7 +638,7 @@
             "2026-12-12": 27,
             "2026-12-13": 26,
             "2026-12-14": 105,
-            "2026-12-15": 2
+            "2026-12-15": 3
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -655,7 +655,7 @@
             "2026-12-12": 83976,
             "2026-12-13": 78581,
             "2026-12-14": 313405,
-            "2026-12-15": 8395
+            "2026-12-15": 12153
           },
           "cooldownUntil": "2026-12-10T22:36:41.257Z",
           "lastError": "lease failed",
@@ -679,7 +679,7 @@
             "2026-12-12": 29,
             "2026-12-13": 27,
             "2026-12-14": 120,
-            "2026-12-15": 2
+            "2026-12-15": 3
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -696,7 +696,7 @@
             "2026-12-12": 86433,
             "2026-12-13": 80672,
             "2026-12-14": 362907,
-            "2026-12-15": 6725
+            "2026-12-15": 9679
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -6985,20 +6985,20 @@
     "ned-university-of-engineering-technology-neduet-karachi": {
       "seedId": "neduet-scholarships",
       "programId": "ned-university-of-engineering-technology-neduet-karachi",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
+        "fundedLevels",
         "fields",
         "eligibility.nationalities",
-        "guide.steps",
+        "eligibility.other",
         "details",
         "cycles[0].apply.url",
         "cycles[0].label",
-        "fundedLevels",
         "applicantStages"
       ],
       "attempts": 9,
-      "notes": "The NED University of Engineering & Technology provides a centralized directory for various scholarship opportunities, including those offered by the Higher Education Commission (HEC) of Pakistan. The university maintains a dedicated portal for students to access information regarding financial aid and external scholarship programs.",
+      "notes": "The NED University of Engineering & Technology provides a centralized directory for various scholarship opportunities, including those offered by the Higher Education Commission (HEC) of Pakistan. The university serves as a hub for students to access information regarding financial aid, including the Ma'Jee Scholarship Endowment Fund, and external opportunities such as state-funded scholarships for international study.",
       "sources": [
         "https://www.neduet.edu.pk/scholarships-NED",
         "https://www.neduet.edu.pk/HEC-opportunities"
@@ -7008,12 +7008,12 @@
         "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/List%20of%20Scholarship.pdf": "1433feba604324c8649d1e6426400a74838cef2aad11ea41169760772be35c31",
         "https://www.neduet.edu.pk/HEC-opportunities": "1ba20cf4d0c3b0f92b1113dc4ae0e702c8aa48a846d04c8c0bb6d7d5e24f2b11"
       },
-      "lastResearchedAt": "2026-12-07T22:17:52.350Z",
-      "turns": 60,
-      "fetches": 12,
+      "lastResearchedAt": "2026-12-14T22:18:03.313Z",
+      "turns": 64,
+      "fetches": 14,
       "searches": 9,
-      "inputTokens": 136734,
-      "outputTokens": 20260,
+      "inputTokens": 145754,
+      "outputTokens": 22058,
       "lastError": null,
       "updatedAt": "2026-12-14T22:18:03.313Z"
     },
@@ -7260,7 +7260,7 @@
     "hec-chinese-government-scholarship-bilateral": {
       "seedId": "hec-chinese-government-scholarship-bilateral",
       "programId": "hec-chinese-government-scholarship-bilateral",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -7271,7 +7271,7 @@
         "cycles[0].dates.deadline",
         "cycles[0].label"
       ],
-      "attempts": 18,
+      "attempts": 19,
       "notes": "The Chinese Government Scholarship Program 2027-28, facilitated by the Higher Education Commission (HEC) of Pakistan and the China Scholarship Council, offers 61 total seats for Pakistani students to pursue Bachelor's, Master's, and PhD degrees in China. Applicants must submit their applications through the HEC scholarship portal by January 5, 2027, to be considered for nomination.",
       "sources": [
         "https://www.hec.gov.pk/english/HECAnnouncements/Pages/CGS.aspx",
@@ -7291,7 +7291,7 @@
       "inputTokens": 156066,
       "outputTokens": 47941,
       "lastError": null,
-      "updatedAt": "2026-12-14T16:16:08.549Z"
+      "updatedAt": "2026-12-14T22:18:03.313Z"
     },
     "iba-karachi-nthp": {
       "seedId": "iba-karachi-nthp",
