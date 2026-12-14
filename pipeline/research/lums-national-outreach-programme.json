@@ -1,8 +1,8 @@
 {
   "programId": "lums-national-outreach-programme",
   "seedId": "lums-national-outreach-programme",
-  "researchedAt": "2026-12-14T15:20:54.901Z",
-  "notes": "The LUMS National Outreach Programme (NOP) is a university‑run scholarship offering full financial assistance for undergraduate study to high‑achieving Pakistani students who have excelled in Matriculation and FA/FSc.",
+  "researchedAt": "2026-12-14T15:43:47.444Z",
+  "notes": "The LUMS National Outreach Programme (NOP) is a scholarship initiative established in 2001 to provide financial assistance for undergraduate studies at the Lahore University of Management Sciences. It targets academically exceptional students across Pakistan who have completed their Matriculation or FA/FSc, aiming to promote cultural diversity and inclusion by extending access to world-class education.",
   "sources": [
     {
       "url": "https://nop.lums.edu.pk/",
@@ -23,44 +23,41 @@
       "value": "2027-02-23",
       "sourceUrl": "https://nop.lums.edu.pk/",
       "quote": "Deadline: Feburary 23, 2027"
+    },
+    {
+      "field": "cycles[0].apply.url",
+      "value": "https://nop.lums.edu.pk/",
+      "sourceUrl": "https://nop.lums.edu.pk/",
+      "quote": "Fill out the NOP Online Application before the deadline!"
     }
   ],
   "verifier": {
-    "ok": false,
-    "problems": [
-      {
-        "field": "funding.type",
-        "problem": "The funding type is known as a scholarship/financial aid program, which should be categorized as 'scholarship' rather than 'unknown'."
-      },
-      {
-        "field": "funding.tuitionCovered",
-        "problem": "The excerpt states the program provides 'comprehensive financial assistance', which typically covers tuition; setting this to false without evidence is an assumption."
-      }
-    ],
-    "fixes": {
-      "funding.type": "scholarship",
-      "funding.tuitionCovered": true
-    },
+    "ok": true,
+    "problems": [],
+    "fixes": {},
     "passedFields": [
       "fundedLevels",
       "applicantStages",
+      "fields",
       "eligibility.nationalities",
+      "eligibility.other",
+      "funding.type",
+      "funding.otherBenefits",
       "details",
       "cycles[0].dates.deadline",
-      "cycles[0].label",
-      "funding.type",
-      "funding.tuitionCovered"
+      "cycles[0].apply.url",
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
-    "warning": null,
-    "independent": true
+    "keyLabel": "gemini:8",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
     "turns": 3,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 5587,
-    "outputTokens": 2011
+    "inputTokens": 5819,
+    "outputTokens": 1076
   }
 }
