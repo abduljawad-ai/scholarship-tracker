@@ -1,97 +1,70 @@
 {
   "programId": "search",
-  "seedId": "candidate:study-scholarships-master-studies-for-all-academic-disciplin-2026",
+  "seedId": "candidate:commonwealth-shared-scholarships-scheme-september-2027-entry-2026",
   "researchedAt": "2026-12-14T15:20:54.901Z",
-  "notes": "The DAAD Study Scholarships for Master Studies in Germany are open to international students across all academic disciplines. The program requires applicants to have completed their most recent university degree within the last 6 years and mandates that they have not resided in Germany for more than 15 months at the time of the application deadline. The scholarship covers master's level studies and requires applicants to secure their own admission to a German university.",
+  "notes": "The Commonwealth Shared Scholarships Scheme for September 2027, offered by the Commonwealth Scholarship Commission in partnership with UK universities, funds Master's study for high‑quality candidates from developing Commonwealth countries, aiming to build leadership capacity for their home nations. Applications opened 10 Nov 2026 and the deadline was extended to 10 Dec 2026; the scheme is now closed.",
   "sources": [
     {
-      "url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database?detail=50026200",
-      "title": "Study Scholarships - Master Studies for All Academic Disciplines - DAAD - Deutscher Akademischer Austauschdienst",
+      "url": "https://www.exeter.ac.uk/study/funding/award/?id=5909",
+      "title": "Commonwealth Shared Scholarships Scheme - September 2027 entry *Now Closed* | University of Exeter",
       "parentUrl": null,
-      "class": "official-provider"
+      "class": "edu"
     }
   ],
   "support": [
     {
       "field": "cycles[0].dates.opens",
-      "value": "2027-06-01",
-      "sourceUrl": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database?detail=50026200",
-      "quote": "Applications for this scholarship programme are possible between 1 June and the stated application deadline."
+      "value": "2026-11-10",
+      "sourceUrl": "https://www.exeter.ac.uk/study/funding/award/?id=5909",
+      "quote": "Applications for the 2027 Commonwealth Shared Scholarships open on Tuesday 10 November 2026 and close at 16:00 GMT on Tuesday 8 December 2026. The deadline has now been extended to 16:00 GMT on Thursday 10 December 2026. *Now Closed*."
     },
     {
-      "field": "cycles[0].dates.studyStart",
-      "value": "2027-10-01",
-      "sourceUrl": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database?detail=50026200",
-      "quote": "The scholarship usually begins on 1 October 2027, or earlier if you take a German language course prior to the study programme."
-    },
-    {
-      "field": "cycles[0].apply.url",
-      "value": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database?detail=50026200",
-      "sourceUrl": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database?detail=50026200",
-      "quote": "Your application is only valid if you submit all the required documents to the DAAD portal by the application deadline."
-    },
-    {
-      "field": "funding.monthlyStipend",
-      "value": 992,
-      "sourceUrl": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database?detail=50026200",
-      "quote": "992 euros a month"
-    },
-    {
-      "field": "funding.currency",
-      "value": "EUR",
-      "sourceUrl": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database?detail=50026200",
-      "quote": "992 euros a month"
+      "field": "cycles[0].dates.deadline",
+      "value": "2026-12-10",
+      "sourceUrl": "https://www.exeter.ac.uk/study/funding/award/?id=5909",
+      "quote": "Applications for the 2027 Commonwealth Shared Scholarships open on Tuesday 10 November 2026 and close at 16:00 GMT on Tuesday 8 December 2026. The deadline has now been extended to 16:00 GMT on Thursday 10 December 2026. *Now Closed*."
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].dates.opens",
-        "problem": "The field is null but the source provides a specific date."
+        "field": "applicantStages",
+        "problem": "The draft lists 'bachelor' as the applicant stage for a Master's scholarship, but the page does not explicitly state that applicants must currently be bachelor students; it only specifies they must be eligible for a Master's programme."
       },
       {
-        "field": "cycles[0].dates.deadline",
-        "problem": "The field is null but the source indicates there is a stated application deadline."
+        "field": "funding.type",
+        "problem": "The funding type is marked as 'unknown' but the page describes it as a scholarship scheme, which should be categorized as 'scholarship'."
       },
       {
-        "field": "funding.monthlyStipend",
-        "problem": "The draft lists this as null, but the source specifies 992 euros a month."
-      },
-      {
-        "field": "funding.currency",
-        "problem": "The draft lists this as null, but the source specifies EUR."
+        "field": "funding.tuitionCovered",
+        "problem": "The draft marks tuitionCovered as false, but the page implies it is a scholarship for study in the UK, which typically covers tuition."
       }
     ],
     "fixes": {
-      "cycles[0].dates.deadline": null,
-      "funding.monthlyStipend": 992,
-      "funding.currency": "EUR"
+      "applicantStages": [],
+      "funding.type": "scholarship",
+      "funding.tuitionCovered": true
     },
     "passedFields": [
       "fundedLevels",
-      "applicantStages",
-      "fields",
-      "eligibility.minDegree",
-      "eligibility.nationalities",
-      "eligibility.other",
       "details",
-      "cycles[0].dates.studyStart",
-      "cycles[0].apply.url",
+      "cycles[0].dates.opens",
+      "cycles[0].dates.deadline",
       "cycles[0].label",
-      "funding.monthlyStipend",
-      "funding.currency"
+      "funding.type",
+      "funding.tuitionCovered"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
-    "warning": "same-provider-key",
-    "independent": false
+    "keyLabel": "gemini:2",
+    "warning": null,
+    "independent": true
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 8302,
-    "outputTokens": 3001
+    "inputTokens": 7564,
+    "outputTokens": 3578
   }
 }
