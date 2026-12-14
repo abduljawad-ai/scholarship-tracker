@@ -1,0 +1,57 @@
+{
+  "programId": "postponing-the-scholarship-stipendium-hungaricum-scholarship-2026",
+  "seedId": "candidate:postponing-the-scholarship-stipendium-hungaricum-scholarship-2026",
+  "researchedAt": "2026-12-14T15:43:47.444Z",
+  "notes": "The Stipendium Hungaricum Scholarship allows current scholarship holders to request a postponement of their studies by one or two semesters due to health or other unexpected vis major reasons. The request must be submitted to the Tempus Public Foundation by September 30th, including a detailed explanation, medical or other supporting certificates, and declarations of approval from both the host institution and the sending partner.",
+  "sources": [
+    {
+      "url": "https://stipendiumhungaricum.hu/administrative-duties/postponing-the-scholarship/",
+      "title": "POSTPONING THE SCHOLARSHIP – Stipendium Hungaricum Scholarship",
+      "parentUrl": null,
+      "class": "official-provider"
+    }
+  ],
+  "support": [
+    {
+      "field": "guide.timeline",
+      "value": "30 September",
+      "sourceUrl": "https://stipendiumhungaricum.hu/administrative-duties/postponing-the-scholarship/",
+      "quote": "The deadline is 30 September."
+    },
+    {
+      "field": "guide.tips",
+      "value": "If you have not received a reply from the Tempus Public Foundation within one week of the deadline, please let us know.",
+      "sourceUrl": "https://stipendiumhungaricum.hu/administrative-duties/postponing-the-scholarship/",
+      "quote": "If you have not received a reply from the Tempus Public Foundation within one week of the deadline, please let us know."
+    }
+  ],
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "cycles[0].dates.deadline",
+        "problem": "The deadline is a specific date (30 September) but the field is null."
+      }
+    ],
+    "fixes": {},
+    "passedFields": [
+      "eligibility.other",
+      "funding.type",
+      "guide.tips",
+      "guide.timeline",
+      "details",
+      "cycles[0].label"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:1",
+    "warning": "same-provider-key",
+    "independent": false
+  },
+  "usage": {
+    "turns": 2,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 4515,
+    "outputTokens": 1123
+  }
+}
