@@ -4,8 +4,8 @@ This is a static site. There is no server, database, or runtime secret in the pu
 app: Cloudflare Pages serves the files produced by `npm run build` from `dist/`.
 
 - **Hosting:** Cloudflare Pages, project `scholarships-pk` (free plan)
-- **Canonical URL:** `https://scholarships-pk.pages.dev`
-- **Fallback host:** `https://scholarships-pk.jawadabdul786110.workers.dev` (`wrangler.site.toml`, deployed by hand)
+- **Canonical URL, permanent:** `https://scholarships-pk.pages.dev`
+- **Mirror host:** `https://scholarships-pk.jawadabdul786110.workers.dev` (`wrangler.site.toml`, deployed by hand)
 - **Publishing:** Cloudflare Pages Git integration — builds `main` on every push
 - **Deploy secret:** none. That is deliberate; see below.
 - **Health check:** `.github/workflows/pages.yml` (daily, dispatched by `worker/`)
@@ -21,12 +21,18 @@ the publishing path was rebuilt so that failure mode is gone. `.github/workflows
 still gates quality on the same push, and a build that fails schema validation
 stops the Pages deploy before anything goes live.
 
-`pages.dev` is a Cloudflare-owned subdomain, not a domain the project owns. If the
-project or account is ever blocked, move the site and repoint every link: use a
-custom domain, then `workers.dev`, as the next host. is-a.dev rejected the
-registration (the site is not software-development related), and
-`scholarships.workers.dev` cannot exist because Cloudflare owns that zone and a
-worker URL is `<worker-name>.<account-subdomain>.workers.dev`.
+**`https://scholarships-pk.pages.dev` is the permanent address.** It is set in
+`astro.config.mjs`, `public/robots.txt`, and `tests/unit/canonical.test.ts`, and a
+test fails if the three ever disagree. Nothing else needs to change when the host
+does: to move the site to a custom domain later, add it to the same Pages project
+and update those three files together. The Workers mirror serves a full copy with
+the same canonical tag, so both hosts point search engines at the one address.
+
+Two facts worth keeping: `pages.dev` is a Cloudflare subdomain, so the project and
+account must not be deleted; and is-a.dev rejected the registration (the site is
+not software-development related), while `scholarships.workers.dev` cannot exist
+because Cloudflare owns that zone and a worker URL is
+`<worker-name>.<account-subdomain>.workers.dev`.
 
 ## One-time setup (owner)
 

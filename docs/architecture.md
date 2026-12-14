@@ -12,16 +12,19 @@ is no server, database, or account system at runtime.
   malformed listing. A build that fails validation does not deploy.
 - **The tracker is local.** Saved applications and notes live in `localStorage`.
   Export/import is the only way data leaves the device, and the user starts it.
-- **Hosting is Cloudflare Pages** at `https://scholarships-pk.pages.dev`. The
-  `scholarships-pk` project is connected to this repository and builds `main` on
-  every push (`npm run build` → `dist`, Node 24). There is no deploy token, so a
-  missing credential cannot freeze the site — the failure that stale-dated the
-  site for six days in December 2026. `wrangler.site.toml` still deploys the same
-  `dist/` to `https://scholarships-pk.jawadabdul786110.workers.dev` by hand as a
-  fallback host. `pages.dev` is a Cloudflare subdomain, not a domain the project
-  owns; is-a.dev rejected the registration (the site is not software-development
-  related), and `scholarships.workers.dev` cannot exist because Cloudflare owns
-  that zone and a worker URL needs a worker name.
+- **Hosting is Cloudflare Pages**, permanently at
+  `https://scholarships-pk.pages.dev`. The `scholarships-pk` project is connected
+  to this repository and builds `main` on every push (`npm run build` → `dist`,
+  Node 24). There is no deploy token, so a missing credential cannot freeze the
+  site — the failure that stale-dated it for six days in December 2026.
+  `wrangler.site.toml` mirrors the same `dist/` to
+  `https://scholarships-pk.jawadabdul786110.workers.dev` by hand; both hosts carry
+  the same canonical tag, so search engines see one address. The origin is pinned
+  in `astro.config.mjs`, `public/robots.txt`, and `tests/unit/canonical.test.ts`,
+  and the test fails if they disagree. `pages.dev` is a Cloudflare subdomain, so
+  the project and account must be kept; is-a.dev rejected the registration (the
+  site is not software-development related), and `scholarships.workers.dev` cannot
+  exist because Cloudflare owns that zone and a worker URL needs a worker name.
 - **Freshness is visible.** `src/data/run-status.json` carries `mode` and
   `lastSuccessfulRun`. The banner is rendered at build time and re-evaluated in
   the browser, and it can be dismissed for the session.
