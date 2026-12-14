@@ -8,6 +8,7 @@ import {
   extractFeedLinks,
   extractSitemapLinks,
   isAdministrativePage,
+  isDiscoveryUrl,
   loadCandidates,
   mergeCandidates,
   parseCandidates,
@@ -336,6 +337,30 @@ test('scoreFrontier prefers an official scholarship path over news and media', (
   expect(news).toBeGreaterThan(media)
   expect(media).toBeLessThan(0)
   expect(offHost).toBeLessThan(0)
+})
+
+test('scoreFrontier rejects injected spam paths on an official host', () => {
+  const base = {
+    allowedHosts: ['navttc.gov.pk'],
+    discoveredVia: 'sitemap' as const,
+    lastmod: null,
+  }
+
+  const training = scoreFrontier({
+    ...base,
+    url: 'https://navttc.gov.pk/apply-for-trainings',
+    host: 'navttc.gov.pk',
+  })
+  const spam = scoreFrontier({
+    ...base,
+    url: 'https://navttc.gov.pk/betninja-customer-service-guide',
+    host: 'navttc.gov.pk',
+  })
+
+  expect(training).toBeGreaterThan(0)
+  expect(spam).toBe(-100)
+  expect(isDiscoveryUrl('https://navttc.gov.pk/casino-online', ['navttc.gov.pk'])).toBe(false)
+  expect(isDiscoveryUrl('https://navttc.gov.pk/apply-for-trainings', ['navttc.gov.pk'])).toBe(true)
 })
 
 test('parseCandidates validates a candidates file and rejects malformed data', () => {

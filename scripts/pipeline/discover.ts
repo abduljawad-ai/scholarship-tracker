@@ -202,6 +202,11 @@ const STRONG_PATH = /(scholarship|scholarships|bursary|bursaries|grant|grants|aw
 const SECONDARY_PATH =
   /(financial[- ]?aid|fees|admissions?|prospectus|apply|applications?|international|students?|eligibility|study)/
 const NEGATIVE_PATH = /(news|blog|press|event|events|alumni|donate|donation|login|account|privacy|terms|contact|about|careers?|staff)/
+// An official host can still serve injected spam. Reject these before a
+// request is made so neither the fetch budget nor a model call is spent on a
+// casino page that happens to sit on a .gov.pk domain.
+const SPAM_PATH =
+  /(casino|betting|gambling|gambl|1xbet|betninja|bankonbet|nitrobet|spinsy|hulusport|lucky31|poker|lottery|satta|rummy|aviator|slot-machine)/
 // A public notice/announcement page is where a gated portal usually publishes
 // the actual eligibility and deadline in the open. Prefer it over the portal root.
 const PUBLIC_NOTICE = /(notice|announcement|circular|notification|advertisement|press[- ]?release|bulletin)/
@@ -249,6 +254,7 @@ export function scoreFrontier(input: FrontierInput): number {
   let score = 0
 
   if (MEDIA_EXTENSION.test(pathname)) score -= 50
+  if (SPAM_PATH.test(haystack)) return -100
   if (STRONG_PATH.test(haystack)) score += 40
   else if (SECONDARY_PATH.test(haystack)) score += 15
   if (NEGATIVE_PATH.test(haystack)) score -= 25
@@ -280,6 +286,7 @@ export function isDiscoveryUrl(url: string, allowedHosts: string[]): boolean {
     if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return false
     if (!isAllowedHost(url, allowedHosts)) return false
     if (MEDIA_EXTENSION.test(parsed.pathname)) return false
+    if (SPAM_PATH.test(parsed.pathname.toLowerCase())) return false
     return true
   } catch {
     return false
