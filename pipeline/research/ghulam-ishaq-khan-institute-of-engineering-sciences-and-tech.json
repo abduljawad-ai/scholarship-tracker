@@ -1,8 +1,8 @@
 {
   "programId": "ghulam-ishaq-khan-institute-of-engineering-sciences-and-tech",
   "seedId": "giki-undergraduate-scholarships",
-  "researchedAt": "2026-12-14T15:20:54.901Z",
-  "notes": "The Ghulam Ishaq Khan Institute of Engineering Sciences and Technology (GIKI) offers various undergraduate scholarships and financial assistance programs for students admitted to the institute, including merit-based and need-based awards. These opportunities range from fully funded to partially funded, with specific eligibility criteria based on domicile, family income, and academic performance in the admission test.",
+  "researchedAt": "2026-12-14T15:43:47.444Z",
+  "notes": "The GIKI Undergraduate Scholarships and Financial Assistance program provides various fully and partially funded opportunities for students admitted to the Ghulam Ishaq Khan Institute of Engineering Sciences and Technology. Eligibility varies by scholarship, with specific criteria regarding domicile, family income, and academic merit in the admission test. Applications for most scholarships are processed after admission, though some merit-based awards are determined at the time of admission.",
   "sources": [
     {
       "url": "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/",
@@ -19,53 +19,31 @@
   ],
   "support": [
     {
-      "field": "eligibility.other",
-      "value": "KP domiciled with annual family income less than Rs. 1,200,000",
+      "field": "cycles[0].apply.url",
+      "value": "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/",
       "sourceUrl": "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/",
-      "quote": "KP domiciled with annual family income less than Rs. 1,200,000"
-    },
-    {
-      "field": "eligibility.other",
-      "value": "KP domiciled with annual family income less than Rs. 1,200,000 (CMEEF Scholarship)",
-      "sourceUrl": "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/",
-      "quote": "KP domiciled with annual family income less than Rs. 1,200,000"
-    },
-    {
-      "field": "eligibility.other",
-      "value": "KP domiciled with annual family income less than Rs. 840,000 (DWP + PSSF)",
-      "sourceUrl": "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/",
-      "quote": "KP domiciled with annual family income less than Rs. 840,000"
+      "quote": "Following full or partial Scholarships and Financial Assistance are likely to be available for those to be admitted in the academic year 2025-26."
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "applicantStages",
-        "problem": "The applicant stage for undergraduate scholarships is typically intermediate (students applying for bachelor's), but the draft lists it correctly. However, the eligibility list contains redundant entries for KP domiciled students."
-      },
-      {
-        "field": "eligibility.other",
-        "problem": "The list contains duplicate and overlapping criteria for KP domiciled students (Rs. 1,200,000 and Rs. 840,000) which are distinct scholarship programs, but the draft lacks clarity on the specific programs."
+        "field": "cycles[0].status",
+        "problem": "The academic year 2025-26 has passed as of today's date (2026-12-14), so the status should be closed."
       }
     ],
-    "fixes": {
-      "eligibility.other": [
-        "Chief Minister Educational Endowment Fund (CMEEF): KP domiciled with annual family income less than Rs. 1,200,000",
-        "CM-Honhaar Scholarship (Govt. of Punjab): Punjab domiciled with annual family income less than Rs. 500,000",
-        "DWP + PSSF: KP domiciled with annual family income less than Rs. 840,000",
-        "Need-cum-merit basis",
-        "Need basis"
-      ]
-    },
+    "fixes": {},
     "passedFields": [
       "fundedLevels",
+      "applicantStages",
       "fields",
       "eligibility.nationalities",
+      "eligibility.other",
       "funding.type",
       "funding.otherBenefits",
-      "cycles[0].label",
-      "eligibility.other"
+      "cycles[0].apply.url",
+      "cycles[0].label"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:2",
@@ -76,7 +54,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 10026,
-    "outputTokens": 2636
+    "inputTokens": 10018,
+    "outputTokens": 2479
   }
 }
