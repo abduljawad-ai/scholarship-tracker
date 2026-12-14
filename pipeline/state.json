@@ -510,7 +510,7 @@
         "2026-12-11": 69,
         "2026-12-12": 82,
         "2026-12-13": 79,
-        "2026-12-14": 140
+        "2026-12-14": 141
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -526,7 +526,7 @@
         "2026-12-11": 195414,
         "2026-12-12": 239754,
         "2026-12-13": 238832,
-        "2026-12-14": 424834
+        "2026-12-14": 427970
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -625,7 +625,7 @@
             "2026-12-11": 23,
             "2026-12-12": 27,
             "2026-12-13": 26,
-            "2026-12-14": 51
+            "2026-12-14": 52
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -641,7 +641,7 @@
             "2026-12-11": 69077,
             "2026-12-12": 83976,
             "2026-12-13": 78581,
-            "2026-12-14": 152054
+            "2026-12-14": 155190
           },
           "cooldownUntil": "2026-12-10T22:36:41.257Z",
           "lastError": "lease failed",
@@ -5355,18 +5355,15 @@
     "nus-singapore-scholarships": {
       "seedId": "nus-singapore-scholarships",
       "programId": "nus-singapore-scholarships",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
-        "fields",
-        "eligibility.other",
-        "details",
-        "cycles[0].label",
-        "eligibility.nationalities"
+        "applicantStages",
+        "details"
       ],
       "attempts": 26,
-      "notes": "The Science & Technology Undergraduate Scholarship is offered by the National University of Singapore (NUS) to international students, including Singapore Permanent Residents, for undergraduate studies. The scholarship is part of the university's broader financial aid and scholarship offerings for freshmen.",
+      "notes": "The official NUS scholarships page lists the Science & Technology Undergraduate Scholarship under both Singapore Citizens and International Students sections, but provides no further details on eligibility, funding, application dates, or process.",
       "sources": [
         "https://nus.edu.sg/oam/scholarships"
       ],
@@ -5378,12 +5375,12 @@
         "https://nus.edu.sg/oam/scholarships/scholarships-for-freshmen-international-students": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "https://nus.edu.sg/oam/scholarships/scholarships-for-freshmen-singapore-permanent-residents/science-technology-undergraduate-scholarship": "1636db5575b3c7cf4ebb4509bba169dc78e120c5ff2c084a2cc68b6f592f9f71"
       },
-      "lastResearchedAt": "2026-12-13T22:17:58.125Z",
-      "turns": 67,
-      "fetches": 30,
+      "lastResearchedAt": "2026-12-14T15:20:54.901Z",
+      "turns": 70,
+      "fetches": 31,
       "searches": 4,
-      "inputTokens": 127626,
-      "outputTokens": 33879,
+      "inputTokens": 134114,
+      "outputTokens": 35704,
       "lastError": null,
       "updatedAt": "2026-12-14T15:20:54.901Z"
     },
@@ -7386,6 +7383,25 @@
     },
     "candidate:overseas-scholarships-for-phd-in-selected-phase-iii-2026": {
       "seedId": "candidate:overseas-scholarships-for-phd-in-selected-phase-iii-2026",
+      "programId": null,
+      "status": "researching",
+      "verification": null,
+      "passedFields": [],
+      "attempts": 1,
+      "notes": null,
+      "sources": [],
+      "sourceHashes": {},
+      "lastResearchedAt": null,
+      "turns": 0,
+      "fetches": 0,
+      "searches": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "lastError": null,
+      "updatedAt": "2026-12-14T15:20:54.901Z"
+    },
+    "candidate:giki-students-qimam-fellowship-pakistan-2026-2026": {
+      "seedId": "candidate:giki-students-qimam-fellowship-pakistan-2026-2026",
       "programId": null,
       "status": "researching",
       "verification": null,
