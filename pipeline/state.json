@@ -132,7 +132,7 @@
         "2026-12-11": 34,
         "2026-12-12": 29,
         "2026-12-13": 32,
-        "2026-12-14": 89
+        "2026-12-14": 90
       },
       "tokensByDay": {
         "2026-12-01": 113911,
@@ -148,7 +148,7 @@
         "2026-12-11": 61086,
         "2026-12-12": 42048,
         "2026-12-13": 46575,
-        "2026-12-14": 196924
+        "2026-12-14": 197426
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -267,7 +267,7 @@
             "2026-12-11": 4,
             "2026-12-12": 4,
             "2026-12-13": 4,
-            "2026-12-14": 12
+            "2026-12-14": 13
           },
           "tokensByDay": {
             "2026-12-01": 6720,
@@ -283,7 +283,7 @@
             "2026-12-11": 5788,
             "2026-12-12": 5200,
             "2026-12-13": 5576,
-            "2026-12-14": 28945
+            "2026-12-14": 29447
           },
           "cooldownUntil": "2026-12-01T18:09:19.759Z",
           "lastError": "lease failed",
@@ -510,7 +510,7 @@
         "2026-12-11": 69,
         "2026-12-12": 82,
         "2026-12-13": 79,
-        "2026-12-14": 272
+        "2026-12-14": 275
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -526,7 +526,7 @@
         "2026-12-11": 195414,
         "2026-12-12": 239754,
         "2026-12-13": 238832,
-        "2026-12-14": 828145
+        "2026-12-14": 836341
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -587,7 +587,7 @@
             "2026-12-11": 35,
             "2026-12-12": 26,
             "2026-12-13": 26,
-            "2026-12-14": 89
+            "2026-12-14": 91
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -603,7 +603,7 @@
             "2026-12-11": 93742,
             "2026-12-12": 69345,
             "2026-12-13": 79579,
-            "2026-12-14": 273588
+            "2026-12-14": 278780
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -664,7 +664,7 @@
             "2026-12-11": 11,
             "2026-12-12": 29,
             "2026-12-13": 27,
-            "2026-12-14": 98
+            "2026-12-14": 99
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -680,7 +680,7 @@
             "2026-12-11": 32595,
             "2026-12-12": 86433,
             "2026-12-13": 80672,
-            "2026-12-14": 298985
+            "2026-12-14": 301989
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -6000,28 +6000,34 @@
     "australian-government-department-of-foreign-affairs-and-trad": {
       "seedId": "australia-awards-pakistan-intake",
       "programId": "australian-government-department-of-foreign-affairs-and-trad",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
+        "fundedLevels",
+        "fields",
         "eligibility.nationalities",
-        "cycles[0].label"
+        "eligibility.other",
+        "funding.type",
+        "details",
+        "cycles[0].label",
+        "cycles[0].dates.opens"
       ],
       "attempts": 12,
-      "notes": "The official website for the Australia Awards Scholarships in Pakistan is currently inaccessible due to a verification challenge, preventing the extraction of specific program details, eligibility criteria, or application deadlines.",
+      "notes": "The Australia Awards Scholarships for Pakistan are a government-funded program currently closed for applications, with the next cycle expected to reopen in early 2027. The program supports Pakistani students in pursuing higher education in Australia, focusing on development and inclusive leadership.",
       "sources": [
         "https://australiaawardspakistan.org/"
       ],
       "sourceHashes": {
-        "https://australiaawardspakistan.org/": "ec19877dc124a3f17a2543dbb11f50aba62ac4f60f356fcdb3700d387f2148e0",
+        "https://australiaawardspakistan.org/": "4cfbb66412cecb4d6e4ed377e7a0d495239ebb5fb85b984643050545f8415d7c",
         "https://australiaawardspakistan.org/application-documentation-for-intake-2027/": "1a1ca38f4685b76c60f108c36f2b6681736aae4b1d5fe108b4fa5dfb9ec5b1b0",
         "https://australiaawardspakistan.org/wp-content/uploads/sites/7/2026/01/Country-Profile-Intake-2027.pdf": "a9b2319d0a90a899f8cac78e15cd033df939a69c345cf0a16ee1e1ae733533de"
       },
-      "lastResearchedAt": "2026-12-14T15:43:47.444Z",
-      "turns": 38,
-      "fetches": 12,
+      "lastResearchedAt": "2026-12-14T16:16:08.549Z",
+      "turns": 41,
+      "fetches": 13,
       "searches": 6,
-      "inputTokens": 71996,
-      "outputTokens": 17055,
+      "inputTokens": 78712,
+      "outputTokens": 18545,
       "lastError": null,
       "updatedAt": "2026-12-14T16:16:08.549Z"
     },
@@ -6807,7 +6813,7 @@
     "ministry-for-europe-and-foreign-affairs-campus-france": {
       "seedId": "france-excellence-eiffel-scholarship",
       "programId": "ministry-for-europe-and-foreign-affairs-campus-france",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -6817,7 +6823,7 @@
         "cycles[0].label",
         "applicantStages"
       ],
-      "attempts": 25,
+      "attempts": 26,
       "notes": "The France Excellence Eiffel Scholarship Program is a prestigious initiative by the French Ministry for Europe and Foreign Affairs, managed by Campus France, designed to support international students at the master's and PhD levels. Applications must be submitted by French higher education institutions rather than directly by students.",
       "sources": [
         "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
@@ -6834,7 +6840,7 @@
       "inputTokens": 220599,
       "outputTokens": 61488,
       "lastError": null,
-      "updatedAt": "2026-12-14T15:43:47.444Z"
+      "updatedAt": "2026-12-14T16:16:08.549Z"
     },
     "ned-university-of-engineering-technology-neduet-karachi": {
       "seedId": "neduet-scholarships",

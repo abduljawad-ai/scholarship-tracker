@@ -1,29 +1,52 @@
 {
   "programId": "australian-government-department-of-foreign-affairs-and-trad",
   "seedId": "australia-awards-pakistan-intake",
-  "researchedAt": "2026-12-14T15:43:47.444Z",
-  "notes": "The official website for the Australia Awards Scholarships in Pakistan is currently inaccessible due to a verification challenge, preventing the extraction of specific program details, eligibility criteria, or application deadlines.",
+  "researchedAt": "2026-12-14T16:16:08.549Z",
+  "notes": "The Australia Awards Scholarships for Pakistan are a government-funded program currently closed for applications, with the next cycle expected to reopen in early 2027. The program supports Pakistani students in pursuing higher education in Australia, focusing on development and inclusive leadership.",
   "sources": [
     {
       "url": "https://australiaawardspakistan.org/",
-      "title": "One moment, please...",
+      "title": "Home - Pakistan - Australia Awards - South Asia & Mongolia",
       "parentUrl": null,
       "class": "official-provider"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "cycles[0].dates.opens",
+      "value": "2027-01-01",
+      "sourceUrl": "https://australiaawardspakistan.org/",
+      "quote": "Applications for Australia Awards Scholarships will reopen in early 2027"
+    },
+    {
+      "field": "cycles[0].dates.opens",
+      "value": null,
+      "sourceUrl": "https://australiaawardspakistan.org/",
+      "quote": "Applications for Australia Awards Scholarships will reopen in early 2027"
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].status",
-        "problem": "The provided source is a verification page and does not contain information to confirm the status as upcoming."
+        "field": "applicantStages",
+        "problem": "The applicantStages field lists 'bachelor' for a scholarship that funds master and phd degrees. Applicants for master degrees must hold a bachelor degree, and applicants for phd degrees must hold a master degree. The applicantStages should reflect the current status of the applicant, which is typically a bachelor or master degree holder, not the bachelor level itself."
+      },
+      {
+        "field": "cycles[0].dates.opens",
+        "problem": "The draft has null for the opening date, but the provided support fact indicates it is 2027-01-01."
       }
     ],
     "fixes": {},
     "passedFields": [
+      "fundedLevels",
+      "fields",
       "eligibility.nationalities",
-      "cycles[0].label"
+      "eligibility.other",
+      "funding.type",
+      "details",
+      "cycles[0].label",
+      "cycles[0].dates.opens"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:2",
@@ -34,7 +57,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 5312,
-    "outputTokens": 1072
+    "inputTokens": 6716,
+    "outputTokens": 1490
   }
 }
