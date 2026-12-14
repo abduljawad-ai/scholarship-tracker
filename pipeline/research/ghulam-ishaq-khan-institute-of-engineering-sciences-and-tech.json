@@ -1,7 +1,7 @@
 {
   "programId": "ghulam-ishaq-khan-institute-of-engineering-sciences-and-tech",
   "seedId": "giki-undergraduate-scholarships",
-  "researchedAt": "2026-12-14T16:16:08.549Z",
+  "researchedAt": "2026-12-14T22:18:03.313Z",
   "notes": "The GIKI Undergraduate Scholarships and Financial Assistance program provides various fully and partially funded opportunities for students admitted to the Ghulam Ishaq Khan Institute of Engineering Sciences and Technology. Eligibility varies by scholarship, with specific criteria regarding domicile, family income, and academic merit in the admission test. Applications for most scholarships are processed after admission, though some merit-based awards are determined at the time of admission.",
   "sources": [
     {
@@ -23,14 +23,24 @@
       "value": "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/",
       "sourceUrl": "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/",
       "quote": "Following full or partial Scholarships and Financial Assistance are likely to be available for those to be admitted in the academic year 2025-26."
+    },
+    {
+      "field": "cycles[0].label",
+      "value": "2025-2026",
+      "sourceUrl": "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/",
+      "quote": "Following full or partial Scholarships and Financial Assistance are likely to be available for those to be admitted in the academic year 2025-26."
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
+        "field": "cycles[0].label",
+        "problem": "The academic year 2025-26 has passed; the cycle status should be closed."
+      },
+      {
         "field": "cycles[0].status",
-        "problem": "The academic year 2025-26 has passed as of today's date (2026-12-14), so the status should be closed."
+        "problem": "The cycle status is marked as upcoming for a past academic year."
       }
     ],
     "fixes": {},
@@ -46,7 +56,7 @@
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:1",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -54,7 +64,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 10018,
-    "outputTokens": 2479
+    "inputTokens": 10022,
+    "outputTokens": 2348
   }
 }
