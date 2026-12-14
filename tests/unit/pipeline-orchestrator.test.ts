@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { describe, expect, test, vi } from 'vitest'
 import type { AgentTurnResponse, Observation, ResearchSeed } from '../../scripts/pipeline/agent/types'
-import { buildSeeds, matchProgram, runPipeline } from '../../scripts/pipeline/orchestrator'
+import { buildSeeds, discoveredProgramProblem, matchProgram, runPipeline } from '../../scripts/pipeline/orchestrator'
 import { loadConfig } from '../../scripts/pipeline/config'
 import { RateLimitScheduler } from '../../scripts/pipeline/scheduler'
 import { createMemoryStore, emptyState } from '../../scripts/pipeline/state'
@@ -614,5 +614,62 @@ describe('runPipeline', () => {
 
     expect(second.summary.published).toHaveLength(1)
     expect(firstPrompt).toContain('deadline is on the apply page')
+  })
+})
+describe('discoveredProgramProblem', () => {
+  const draft = (overrides: Record<string, unknown> = {}) =>
+    ({
+      fundedLevels: [],
+      applicantStages: [],
+      funding: { type: 'unknown' },
+      cycles: [
+        {
+          dates: { opens: null, deadline: null, resultsDate: null, studyStart: null },
+          apply: { url: null },
+        },
+      ],
+      eligibility: { nationalities: [] },
+      ...overrides,
+    }) as never
+
+  test('rejects an official page that carries no scholarship evidence', () => {
+    expect(discoveredProgramProblem(draft())).toBe('discovered page has no scholarship evidence')
+  })
+
+  test('accepts a level, funding type, date or apply link', () => {
+    expect(discoveredProgramProblem(draft({ fundedLevels: ['master'] }))).toBeNull()
+    expect(discoveredProgramProblem(draft({ funding: { type: 'fully-funded' } }))).toBeNull()
+    expect(
+      discoveredProgramProblem(
+        draft({
+          cycles: [
+            {
+              dates: { opens: null, deadline: '2027-01-15', resultsDate: null, studyStart: null },
+              apply: { url: null },
+            },
+          ],
+        }),
+      ),
+    ).toBeNull()
+  })
+
+  test('rejects a nationality list that cannot include a Pakistani student', () => {
+    const program = draft({
+      fundedLevels: ['master'],
+      eligibility: { nationalities: ['TN'] },
+    })
+    expect(discoveredProgramProblem(program)).toBe(
+      'discovered page is not open to Pakistani applicants',
+    )
+    expect(
+      discoveredProgramProblem(
+        draft({ fundedLevels: ['master'], eligibility: { nationalities: ['PK'] } }),
+      ),
+    ).toBeNull()
+    expect(
+      discoveredProgramProblem(
+        draft({ fundedLevels: ['master'], eligibility: { nationalities: ['Global'] } }),
+      ),
+    ).toBeNull()
   })
 })

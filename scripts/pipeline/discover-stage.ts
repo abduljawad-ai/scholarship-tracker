@@ -7,8 +7,11 @@
 //   - the search API surface (Brave/Exa/Tavily), filtered to official hosts.
 // Everything it finds is a candidate in `pipeline/candidates.json`. Research,
 // verification and the official-host gate still decide what publishes.
+import { existsSync } from "node:fs"
 import { loadProgramsFrom } from "../../src/lib/data"
+import type { Program } from "../../src/lib/schema"
 import {
+  isAdministrativePage,
   loadCandidates,
   mergeCandidates,
   pruneCandidates,
@@ -21,7 +24,7 @@ import { normalizeUrlKey } from "./provenance"
 import { runSearchDiscovery, type SearchDiscoveryResult } from "./search/discover"
 import { loadSourcesWithDiscovered } from "./sources"
 import type { StateStore } from "./state"
-import type { DiscoveryRunReport, PipelineConfig, Router } from "./types"
+import type { Candidate, DiscoveryRunReport, PipelineConfig, Router } from "./types"
 
 export interface DiscoverStageOptions {
   config: PipelineConfig
@@ -95,6 +98,11 @@ export async function discoverNewSources(
     saveCandidates(config.candidatesPath, pruneCandidates(merged, now))
   }
 
+  // A discovery run can queue a page the site already lists, or a provider
+  // notice rather than a scholarship. Settle those before the research queue
+  // spends a session on them.
+  rejectUnusableCandidates(config, now)
+
   return { surface, search, errors }
 }
 
@@ -145,6 +153,82 @@ export function markPublishedCandidates(config: PipelineConfig, now: Date): numb
     candidate.status = "published"
     candidate.programId = programId
     changed += 1
+  }
+
+  if (changed > 0) saveCandidates(config.candidatesPath, pruneCandidates(candidates, now))
+  return changed
+}
+
+// Words that carry no identity. "The Rhodes Scholarship" and "The Rhodes
+// Scholarship for Pakistan" describe one award, so only the words that differ
+// should decide whether a candidate is a second listing of a known program.
+const TITLE_STOPWORDS = new Set([
+  "the", "a", "an", "of", "for", "and", "in", "at", "to", "on", "by", "with",
+  "scholarship", "scholarships", "scheme", "programme", "program", "entry",
+  "now", "closed", "open", "application", "applications",
+])
+const PROVIDER_STOPWORDS = new Set([
+  "the", "of", "for", "and", "in", "at", "to", "on", "a", "an", "uk", "us", "usa", "inc", "ltd",
+])
+
+function tokensOf(text: string, stopwords: Set<string>): Set<string> {
+  const words = text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .split(" ")
+    .filter((word) => word.length > 1 && !stopwords.has(word) && !/^\d+$/.test(word))
+  return new Set(words)
+}
+
+function isSubset(part: Set<string>, whole: Set<string>): boolean {
+  return part.size > 0 && [...part].every((word) => whole.has(word))
+}
+
+/**
+ * Find an already-published program that describes the same award. Discovery
+ * can reach a second page for a scholarship the site lists (a provider's news
+ * post, a university's award page); such a candidate must never publish as a
+ * duplicate program.
+ */
+export function findPublishedDuplicate(
+  candidate: Pick<Candidate, "title" | "provider">,
+  programs: Program[],
+): Program | null {
+  const title = tokensOf(candidate.title, TITLE_STOPWORDS)
+  if (title.size === 0) return null
+  const provider = tokensOf(candidate.provider, PROVIDER_STOPWORDS)
+
+  for (const program of programs) {
+    const otherTitle = tokensOf(program.title, TITLE_STOPWORDS)
+    if (!isSubset(title, otherTitle) && !isSubset(otherTitle, title)) continue
+    const otherProvider = tokensOf(program.provider, PROVIDER_STOPWORDS)
+    if (![...provider].some((word) => otherProvider.has(word))) continue
+    return program
+  }
+  return null
+}
+
+/** Settle queued candidates that can never become a new program. */
+export function rejectUnusableCandidates(config: PipelineConfig, now: Date): number {
+  const candidates = loadCandidates(config.candidatesPath)
+  if (!candidates.some((item) => item.status === "pending-review")) return 0
+  const programs = existsSync(config.dataDir) ? loadProgramsFrom(config.dataDir) : []
+
+  let changed = 0
+  for (const candidate of candidates) {
+    if (candidate.status !== "pending-review") continue
+    if (isAdministrativePage(candidate.title, candidate.officialUrl)) {
+      candidate.status = "rejected"
+      candidate.routeReason = "administrative page"
+      changed += 1
+      continue
+    }
+    const duplicate = findPublishedDuplicate(candidate, programs)
+    if (duplicate !== null) {
+      candidate.status = "rejected"
+      candidate.routeReason = `already published as ${duplicate.programId}`
+      changed += 1
+    }
   }
 
   if (changed > 0) saveCandidates(config.candidatesPath, pruneCandidates(candidates, now))

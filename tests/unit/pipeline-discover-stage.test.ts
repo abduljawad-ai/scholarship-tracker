@@ -20,7 +20,7 @@ vi.mock('../../scripts/pipeline/sources', () => ({
   loadSourcesWithDiscovered: () => [],
 }))
 
-const { discoverNewSources, discoveryReportOf, markPublishedCandidates } = await import(
+const { discoverNewSources, discoveryReportOf, findPublishedDuplicate, markPublishedCandidates, rejectUnusableCandidates } = await import(
   '../../scripts/pipeline/discover-stage'
 )
 
@@ -171,5 +171,105 @@ describe('markPublishedCandidates', () => {
     expect(byId.get('matched')?.status).toBe('published')
     expect(byId.get('matched')?.programId).toBe('sindh-matric-scholarship')
     expect(byId.get('unmatched')?.status).toBe('pending-review')
+  })
+})
+
+function program(id: string, title: string, provider: string) {
+  return { programId: id, title, provider } as never
+}
+
+describe('findPublishedDuplicate', () => {
+  const programs = [
+    program('rhodes-pk', 'The Rhodes Scholarship for Pakistan', 'The Rhodes Trust'),
+    program('shared', 'Commonwealth Shared Scholarships', 'Commonwealth Scholarship Commission in the UK'),
+    program('masters', 'Commonwealth Master’s Scholarships', 'Commonwealth Scholarship Commission in the UK (CSC UK)'),
+    program('distance', 'Commonwealth Distance Learning Scholarships', 'UK Foreign, Commonwealth and Development Office'),
+  ]
+
+  test('a provider notice about a listed scholarship is a duplicate', () => {
+    expect(
+      findPublishedDuplicate(
+        { title: 'The Rhodes Scholarship', provider: 'Rhodes Trust' },
+        programs,
+      )?.programId,
+    ).toBe('rhodes-pk')
+  })
+
+  test('a university page for a listed scheme is a duplicate', () => {
+    expect(
+      findPublishedDuplicate(
+        {
+          title: 'Commonwealth Shared Scholarships Scheme - September 2027 entry *Now Closed*',
+          provider: 'Commonwealth Scholarship Commission (CSC)',
+        },
+        programs,
+      )?.programId,
+    ).toBe('shared')
+  })
+
+  test('a different award from the same provider is not a duplicate', () => {
+    expect(
+      findPublishedDuplicate(
+        { title: 'Commonwealth Distance Learning Scholarships', provider: 'Commonwealth Scholarship Commission' },
+        programs.filter((entry) => (entry as { programId: string }).programId !== 'distance'),
+      ),
+    ).toBeNull()
+  })
+
+  test('an unrelated provider with a similar word is not a duplicate', () => {
+    expect(
+      findPublishedDuplicate(
+        { title: 'Scholarships for SAARC Students at BUP', provider: 'Bangladesh University of Professionals' },
+        programs,
+      ),
+    ).toBeNull()
+  })
+})
+
+describe('rejectUnusableCandidates', () => {
+  test('rejects provider notices and duplicate pages, keeps the rest pending', () => {
+    const dir = tempDir()
+    const config = configFor(dir)
+    mkdirSync(config.dataDir, { recursive: true })
+    copyFileSync(
+      path.join(process.cwd(), 'src/data/programs/sindh-matric-scholarship.json'),
+      path.join(config.dataDir, 'sindh-matric-scholarship.json'),
+    )
+    writeFileSync(
+      config.candidatesPath,
+      JSON.stringify({
+        version: 1,
+        candidates: [
+          candidate({
+            candidateId: 'admin',
+            title: 'Guidance for Referees – Rhodes Scholarship',
+            officialUrl: 'https://www.rhodeshouse.ox.ac.uk/scholarships/guidance-for-referees/',
+          }),
+          candidate({
+            candidateId: 'duplicate',
+            title: 'Sindh School Education Scholarship Program (SSESP) 2027 entry',
+            provider: 'Sindh Education Foundation, Government of Sindh',
+            officialUrl: 'https://www.sef.org.pk/scholarship-program-2027',
+          }),
+          candidate({
+            candidateId: 'fresh',
+            title: 'Sindh IT Scholarship',
+            provider: 'Government of Sindh',
+            officialUrl: 'https://sindh.gov.pk/it-scholarship',
+          }),
+        ],
+      }),
+    )
+
+    expect(rejectUnusableCandidates(config, now)).toBe(2)
+
+    const saved = JSON.parse(readFileSync(config.candidatesPath, 'utf8')) as {
+      candidates: Candidate[]
+    }
+    const byId = new Map(saved.candidates.map((item) => [item.candidateId, item]))
+    expect(byId.get('admin')?.status).toBe('rejected')
+    expect(byId.get('duplicate')?.status).toBe('rejected')
+    expect(byId.get('duplicate')?.routeReason).toContain('sindh-matric-scholarship')
+    expect(byId.get('fresh')?.status).toBe('pending-review')
   })
 })

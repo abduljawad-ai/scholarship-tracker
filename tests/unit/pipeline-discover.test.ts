@@ -7,6 +7,7 @@ import {
   buildDiscoverRequest,
   extractFeedLinks,
   extractSitemapLinks,
+  isAdministrativePage,
   loadCandidates,
   mergeCandidates,
   parseCandidates,
@@ -590,4 +591,33 @@ test('scoreFrontier prefers a public notice over a bare portal root', () => {
   expect(notice).toBeGreaterThan(portalRoot)
   expect(portalRoot).toBeLessThan(0)
   expect(loginRoot).toBeLessThan(0)
+})
+
+test('administrative pages never become candidates', () => {
+  expect(
+    isAdministrativePage(
+      'Guidance for Referees – Rhodes Scholarship',
+      'https://www.rhodeshouse.ox.ac.uk/scholarships/guidance-for-referees/',
+    ),
+  ).toBe(true)
+  expect(
+    isAdministrativePage(
+      'Postponing the Stipendium Hungaricum Scholarship',
+      'https://stipendiumhungaricum.hu/administrative-duties/postponing-the-scholarship/',
+    ),
+  ).toBe(true)
+  expect(
+    isAdministrativePage(
+      'The Rhodes Scholarship',
+      'https://www.rhodeshouse.ox.ac.uk/scholarships/the-rhodes-scholarship/',
+    ),
+  ).toBe(false)
+  // HEC publishes real scholarship pages under HECAnnouncements; only the
+  // clear administrative paths are rejected.
+  expect(
+    isAdministrativePage(
+      'SAARC Scholarship',
+      'https://www.hec.gov.pk/english/HECAnnouncements/Pages/SAARC-Scholarship.aspx',
+    ),
+  ).toBe(false)
 })

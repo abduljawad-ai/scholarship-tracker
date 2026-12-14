@@ -31,6 +31,8 @@ export interface ResearchSeed {
   sourceId?: string
   /** "unverified" for a discovered source that is not an official host. */
   verification?: "verified" | "unverified"
+  /** True when discovery found the page rather than the curated registry. */
+  discovered?: boolean
 }
 
 export interface SourceNote {

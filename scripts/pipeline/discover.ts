@@ -981,6 +981,20 @@ export function candidateIdFor(
   return id
 }
 
+/**
+ * A page about an award is not the award. Official providers publish referee
+ * guidance, postponement notices and "how to accept" instructions on the same
+ * host as the scholarship; the classifier sometimes marks them as scholarships
+ * because the page names one. Reject the obvious administrative pages before
+ * they enter the queue.
+ */
+const ADMIN_PAGE =
+  /(?:^|[/\s_.-])(guidance|referees?|postpon\w*|administrative)(?:$|[/\s_.-])/i
+
+export function isAdministrativePage(title: string, url: string): boolean {
+  return ADMIN_PAGE.test(`${title} ${url}`)
+}
+
 export function candidateFromPage(
   draft: DiscoveredPage,
   page: PageSnapshot,
@@ -996,6 +1010,7 @@ export function candidateFromPage(
   if (!title || !provider) return null
 
   const officialUrl = page.finalUrl
+  if (isAdministrativePage(title, officialUrl)) return null
   if (!isAllowedHost(officialUrl, meta.source.officialHosts)) return null
 
   const ids = new Set(existing.map((item) => item.candidateId))

@@ -94,6 +94,32 @@ function programIdForSource(sourceId: string): string {
   return slug || "program"
 }
 
+/**
+ * A discovered page must look like a scholarship a Pakistani can use. The
+ * classifier can mistake an official notice (referee guidance, "how to
+ * postpone an award") for a scholarship; such a draft carries no funding,
+ * level, stage, date or apply link. A page that lists only other nationalities
+ * is not for this tracker either.
+ */
+export function discoveredProgramProblem(program: Program): string | null {
+  const substantive =
+    program.fundedLevels.length > 0 ||
+    program.applicantStages.length > 0 ||
+    program.funding.type !== "unknown" ||
+    program.cycles.some(
+      (cycle) =>
+        cycle.dates.deadline !== null || cycle.dates.opens !== null || cycle.apply.url !== null,
+    )
+  if (!substantive) return "discovered page has no scholarship evidence"
+
+  const open = program.eligibility.nationalities
+  const worldwide = /^(pk|pakistan|global|international|worldwide|all|any)$/i
+  if (open.length > 0 && !open.some((value) => worldwide.test(value.trim()))) {
+    return "discovered page is not open to Pakistani applicants"
+  }
+  return null
+}
+
 /** Build the research seed queue from the registry and published programs. */
 export function buildSeeds(
   config: PipelineConfig,
@@ -203,6 +229,7 @@ export function buildSeeds(
         officialHosts: [hostOf(candidate.officialUrl)],
         sourceId: candidate.sourceId,
         verification: isOfficial ? "verified" : "unverified",
+        discovered: true,
       })
     }
   }
@@ -744,6 +771,25 @@ export async function runPipeline(options: OrchestratorOptions): Promise<Orchest
         now,
         verification: unverified || seed.verification === "unverified" ? "unverified" : undefined,
       })
+      const discoveryProblem = seed.discovered ? discoveredProgramProblem(program) : null
+      if (discoveryProblem !== null) {
+        session.status = "failed"
+        session.verification = "failed"
+        session.lastError = discoveryProblem
+        session.updatedAt = now.toISOString()
+        persistSession(session)
+        outcome = {
+          seed,
+          programId: program.programId,
+          status: "failed",
+          result: withSpent,
+          error: discoveryProblem,
+          verification: "failed",
+          verifier,
+          commit: null,
+        }
+        break
+      }
       publishedIds.push(program.programId)
       let commit: { sha: string | null; error: string | null } | null = null
       if (!dryRun) {
