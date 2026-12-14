@@ -529,7 +529,7 @@
         "2026-12-12": 82,
         "2026-12-13": 79,
         "2026-12-14": 337,
-        "2026-12-15": 66
+        "2026-12-15": 69
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -546,7 +546,7 @@
         "2026-12-12": 239754,
         "2026-12-13": 238832,
         "2026-12-14": 1018048,
-        "2026-12-15": 204096
+        "2026-12-15": 212333
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -608,7 +608,7 @@
             "2026-12-12": 26,
             "2026-12-13": 26,
             "2026-12-14": 112,
-            "2026-12-15": 23
+            "2026-12-15": 24
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -625,7 +625,7 @@
             "2026-12-12": 69345,
             "2026-12-13": 79579,
             "2026-12-14": 341736,
-            "2026-12-15": 77178
+            "2026-12-15": 78869
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -648,7 +648,7 @@
             "2026-12-12": 27,
             "2026-12-13": 26,
             "2026-12-14": 105,
-            "2026-12-15": 22
+            "2026-12-15": 23
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -665,7 +665,7 @@
             "2026-12-12": 83976,
             "2026-12-13": 78581,
             "2026-12-14": 313405,
-            "2026-12-15": 71020
+            "2026-12-15": 74341
           },
           "cooldownUntil": "2026-12-10T22:36:41.257Z",
           "lastError": "lease failed",
@@ -689,7 +689,7 @@
             "2026-12-12": 29,
             "2026-12-13": 27,
             "2026-12-14": 120,
-            "2026-12-15": 21
+            "2026-12-15": 22
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -706,7 +706,7 @@
             "2026-12-12": 86433,
             "2026-12-13": 80672,
             "2026-12-14": 362907,
-            "2026-12-15": 55898
+            "2026-12-15": 59123
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -8065,25 +8065,28 @@
     "global-taste-of-research-india-summer-practicum-scholarship--2026": {
       "seedId": "candidate:global-taste-of-research-india-summer-practicum-scholarship--2026",
       "programId": "global-taste-of-research-india-summer-practicum-scholarship--2026",
-      "status": "failed",
-      "verification": "failed",
-      "passedFields": [],
-      "attempts": 1,
-      "notes": "The Global Taste of Research - India Summer Practicum Scholarship Program UGVC1062 Research Projects is offered by UNSW in Australia. The only specific information available is that applications close on Friday, 13 March. No details on eligibility, funding, or application process are provided in the excerpt.",
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "cycles[0].label",
+        "cycles[0].dates.deadline"
+      ],
+      "attempts": 2,
+      "notes": "The Global Taste of Research - India Summer Practicum Scholarship Program UGVC1062 is a research project opportunity hosted by the University of New South Wales (UNSW). The provided official page contains general university navigation and a specific deadline for applications, but lacks detailed eligibility criteria, funding specifics, or application instructions beyond the closing date.",
       "sources": [
         "https://www.scholarships.unsw.edu.au/global-taste-research-india-summer-practicum-scholarship-program-ugvc1062-research-projects"
       ],
       "sourceHashes": {
         "https://www.scholarships.unsw.edu.au/global-taste-research-india-summer-practicum-scholarship-program-ugvc1062-research-projects": "4b6a9d2809b639ea08b02eca3b173268d7518d3e6db171efede21fdaf8e213d0"
       },
-      "lastResearchedAt": null,
-      "turns": 3,
-      "fetches": 1,
+      "lastResearchedAt": "2026-12-14T22:18:03.313Z",
+      "turns": 6,
+      "fetches": 2,
       "searches": 0,
-      "inputTokens": 7202,
-      "outputTokens": 2057,
-      "lastError": "discovered page has no scholarship evidence",
-      "updatedAt": "2026-12-14T16:16:08.549Z"
+      "inputTokens": 14156,
+      "outputTokens": 3340,
+      "lastError": null,
+      "updatedAt": "2026-12-14T22:18:03.313Z"
     },
     "unsw-scholarships-for-international-students-commencing-term-2026": {
       "seedId": "candidate:unsw-scholarships-for-international-students-commencing-term-2026",
