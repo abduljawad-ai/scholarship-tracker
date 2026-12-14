@@ -1,8 +1,8 @@
 {
   "programId": "university-of-british-columbia-ubc",
   "seedId": "ubc-international-scholars-program",
-  "researchedAt": "2026-12-14T15:43:47.444Z",
-  "notes": "The International Scholars Program at the University of British Columbia (UBC) is an award for international undergraduate students. The page emphasizes early application and provides a deadline of December 2 for submitting the scholarship application, with a separate document deadline of January 31. No specific funding amount, eligibility restrictions, or study level details are provided in the excerpt.",
+  "researchedAt": "2026-12-14T16:16:08.549Z",
+  "notes": "The International Scholars Program at the University of British Columbia (UBC) provides financial support for international undergraduate students. The program requires a specific application process separate from the general university admission, with deadlines for both the application and supporting documents.",
   "sources": [
     {
       "url": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/",
@@ -11,36 +11,58 @@
       "class": "official-provider"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "guide.tips",
+      "value": "Applications started shortly before the deadline are less likely to be successful, so beginning early will help ensure you have enough time to complete each step carefully.",
+      "sourceUrl": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/",
+      "quote": "Applications started shortly before the deadline are less likely to be successful, so beginning early will help ensure you have enough time to complete each step carefully."
+    },
+    {
+      "field": "guide.documents",
+      "value": "The nominator and teacher recommendations need to be completed and submitted a few days before November 15 December 2 (deadline extended)",
+      "sourceUrl": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/",
+      "quote": "The nominator and teacher recommendations need to be completed and submitted a few days before November 15 December 2 (deadline extended)"
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
         "field": "cycles[0].status",
-        "problem": "The cycle label 2024-2025 is in the past relative to today (2026-12-14), so it cannot be upcoming."
+        "problem": "The page states that applications for September 2027 are now closed."
       },
       {
-        "field": "details",
-        "problem": "The details blocks contain specific deadlines (December 2, January 31) that are not supported by the provided page excerpt."
+        "field": "cycles[0].dates.deadline",
+        "problem": "The deadline for the current cycle is not provided; the page mentions a past deadline of December 2 for the 2027 intake."
       }
     ],
     "fixes": {
-      "cycles[0].status": "closed"
+      "cycles[0].status": "closed",
+      "cycles[0].dates.deadline": null
     },
     "passedFields": [
+      "fundedLevels",
+      "applicantStages",
+      "fields",
+      "eligibility.nationalities",
+      "eligibility.other",
+      "guide.documents",
+      "guide.tips",
+      "details",
       "cycles[0].label",
       "cycles[0].status"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
-    "warning": null,
-    "independent": true
+    "keyLabel": "gemini:2",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 7510,
-    "outputTokens": 2857
+    "inputTokens": 7733,
+    "outputTokens": 2374
   }
 }
