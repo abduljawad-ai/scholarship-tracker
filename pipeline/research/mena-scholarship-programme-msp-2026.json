@@ -1,0 +1,94 @@
+{
+  "programId": "mena-scholarship-programme-msp-2026",
+  "seedId": "candidate:mena-scholarship-programme-msp-2026",
+  "researchedAt": "2026-12-14T15:43:47.444Z",
+  "notes": "The MENA Scholarship Programme (MSP) is a Dutch government-funded initiative aimed at strengthening organizations by supporting professionals from specific countries, including Tunisia. The program requires applicants to demonstrate how their studies will benefit their home organization and requires specific employer and government documentation.",
+  "sources": [
+    {
+      "url": "https://www.studyinnl.org/finances/mena-scholarship-programme-msp/msp-tunisia",
+      "title": "MSP Tunisia | Study in NL",
+      "parentUrl": null,
+      "class": "official-provider"
+    }
+  ],
+  "support": [
+    {
+      "field": "eligibility.minDegree",
+      "value": "bachelor",
+      "sourceUrl": "https://www.studyinnl.org/finances/mena-scholarship-programme-msp/msp-tunisia",
+      "quote": "Most of the courses are designed for professionals with at least a BSC-level (or equivalent) and a minimum of relevant working experience."
+    },
+    {
+      "field": "guide.documents",
+      "value": "Employer statement signed by you and your employer",
+      "sourceUrl": "https://www.studyinnl.org/finances/mena-scholarship-programme-msp/msp-tunisia",
+      "quote": "You need an employer statement (58.9 kB) that is signed by you and your employer."
+    },
+    {
+      "field": "guide.documents",
+      "value": "Government statement (for civil servants)",
+      "sourceUrl": "https://www.studyinnl.org/finances/mena-scholarship-programme-msp/msp-tunisia",
+      "quote": "If you are a civil servant in Tunisia you need a signed government statement (16.2 kB)."
+    },
+    {
+      "field": "guide.tips",
+      "value": "We especially encourage women to apply for a scholarship. 50% of all scholarships per country are reserved for women.",
+      "sourceUrl": "https://www.studyinnl.org/finances/mena-scholarship-programme-msp/msp-tunisia",
+      "quote": "We especially encourage women to apply for a scholarship. 50% of all scholarships per country are reserved for women."
+    },
+    {
+      "field": "cycles[0].dates.deadline",
+      "value": "2025-05-20",
+      "sourceUrl": "https://www.studyinnl.org/finances/mena-scholarship-programme-msp/msp-tunisia",
+      "quote": "Application deadline: 20 May 2025, 4 pm CEST"
+    }
+  ],
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "applicantStages",
+        "problem": "The page states that applications from students will not be taken into consideration, as the program is for professionals. Therefore, 'bachelor' is an incorrect applicant stage."
+      },
+      {
+        "field": "cycles[0].status",
+        "problem": "The deadline of 20 May 2025 has passed, so the status should be 'closed' instead of 'upcoming'."
+      },
+      {
+        "field": "cycles[0].dates.deadline",
+        "problem": "The deadline is explicitly stated as 20 May 2025."
+      },
+      {
+        "field": "cycles[0].dates.opens",
+        "problem": "The opening date is stated as 1 April 2025."
+      }
+    ],
+    "fixes": {
+      "applicantStages": [],
+      "cycles[0].dates.deadline": "2025-05-20"
+    },
+    "passedFields": [
+      "fundedLevels",
+      "fields",
+      "eligibility.minDegree",
+      "eligibility.nationalities",
+      "eligibility.other",
+      "guide.documents",
+      "guide.tips",
+      "details",
+      "cycles[0].label",
+      "cycles[0].dates.deadline"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:1",
+    "warning": "same-provider-key",
+    "independent": false
+  },
+  "usage": {
+    "turns": 3,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 7704,
+    "outputTokens": 2314
+  }
+}

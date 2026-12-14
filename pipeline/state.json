@@ -510,7 +510,7 @@
         "2026-12-11": 69,
         "2026-12-12": 82,
         "2026-12-13": 79,
-        "2026-12-14": 248
+        "2026-12-14": 249
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -526,7 +526,7 @@
         "2026-12-11": 195414,
         "2026-12-12": 239754,
         "2026-12-13": 238832,
-        "2026-12-14": 736385
+        "2026-12-14": 740075
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -664,7 +664,7 @@
             "2026-12-11": 11,
             "2026-12-12": 29,
             "2026-12-13": 27,
-            "2026-12-14": 88
+            "2026-12-14": 89
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -680,7 +680,7 @@
             "2026-12-11": 32595,
             "2026-12-12": 86433,
             "2026-12-13": 80672,
-            "2026-12-14": 258213
+            "2026-12-14": 261903
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -7930,19 +7930,34 @@
     "mena-scholarship-programme-msp-2026": {
       "seedId": "candidate:mena-scholarship-programme-msp-2026",
       "programId": "mena-scholarship-programme-msp-2026",
-      "status": "researching",
-      "verification": null,
-      "passedFields": [],
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fundedLevels",
+        "fields",
+        "eligibility.minDegree",
+        "eligibility.nationalities",
+        "eligibility.other",
+        "guide.documents",
+        "guide.tips",
+        "details",
+        "cycles[0].label",
+        "cycles[0].dates.deadline"
+      ],
       "attempts": 1,
-      "notes": null,
-      "sources": [],
-      "sourceHashes": {},
-      "lastResearchedAt": null,
-      "turns": 0,
-      "fetches": 0,
+      "notes": "The MENA Scholarship Programme (MSP) is a Dutch government-funded initiative aimed at strengthening organizations by supporting professionals from specific countries, including Tunisia. The program requires applicants to demonstrate how their studies will benefit their home organization and requires specific employer and government documentation.",
+      "sources": [
+        "https://www.studyinnl.org/finances/mena-scholarship-programme-msp/msp-tunisia"
+      ],
+      "sourceHashes": {
+        "https://www.studyinnl.org/finances/mena-scholarship-programme-msp/msp-tunisia": "ccf78052d6f7a84b29a852ee1632d3a572f5fbd71a18df527845cb71f8dd8a5d"
+      },
+      "lastResearchedAt": "2026-12-14T15:43:47.444Z",
+      "turns": 3,
+      "fetches": 1,
       "searches": 0,
-      "inputTokens": 0,
-      "outputTokens": 0,
+      "inputTokens": 7704,
+      "outputTokens": 2314,
       "lastError": null,
       "updatedAt": "2026-12-14T15:43:47.444Z"
     }
