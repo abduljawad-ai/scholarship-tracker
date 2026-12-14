@@ -529,7 +529,7 @@
         "2026-12-12": 82,
         "2026-12-13": 79,
         "2026-12-14": 337,
-        "2026-12-15": 47
+        "2026-12-15": 50
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -546,7 +546,7 @@
         "2026-12-12": 239754,
         "2026-12-13": 238832,
         "2026-12-14": 1018048,
-        "2026-12-15": 152036
+        "2026-12-15": 160851
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -608,7 +608,7 @@
             "2026-12-12": 26,
             "2026-12-13": 26,
             "2026-12-14": 112,
-            "2026-12-15": 17
+            "2026-12-15": 19
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -625,7 +625,7 @@
             "2026-12-12": 69345,
             "2026-12-13": 79579,
             "2026-12-14": 341736,
-            "2026-12-15": 60704
+            "2026-12-15": 66409
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -689,7 +689,7 @@
             "2026-12-12": 29,
             "2026-12-13": 27,
             "2026-12-14": 120,
-            "2026-12-15": 14
+            "2026-12-15": 15
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -706,7 +706,7 @@
             "2026-12-12": 86433,
             "2026-12-13": 80672,
             "2026-12-14": 362907,
-            "2026-12-15": 35396
+            "2026-12-15": 38506
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -6756,31 +6756,33 @@
     "schwarzman-college-tsinghua-university": {
       "seedId": "schwarzman-scholars-program",
       "programId": "schwarzman-college-tsinghua-university",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
         "applicantStages",
         "fields",
-        "funding.type"
+        "funding.type",
+        "details",
+        "cycles[0].label"
       ],
       "attempts": 29,
-      "notes": "Schwarzman Scholars is a one‑year fully funded master’s program in global affairs at Tsinghua University, aimed at building a global community of future leaders and emphasizing China’s role in 21st‑century geopolitics.",
+      "notes": "The Schwarzman Scholars Program is a prestigious, fully funded one-year master's degree in global affairs at Tsinghua University in Beijing, China. It is designed to foster leadership development and provide an understanding of China's role in the 21st-century geopolitical landscape.",
       "sources": [
         "https://www.schwarzmanscholars.org/"
       ],
       "sourceHashes": {
-        "https://www.schwarzmanscholars.org/": "5519e09b5992e47ebbd2d804cb5c88b16d5c593adb0ac9c472d31fe874d0489b",
+        "https://www.schwarzmanscholars.org/": "0f1fd104ab346da4bc2abfc086e044dceafe19d265a8bd562c68d860a078d3e2",
         "https://www.schwarzmanscholars.org/admissions/application-instructions/": "77ec93ed5a10dd2843ad2ad8ff2f188fbb1b089394e191a88af8f2f6b211efd5",
         "https://www.schwarzmanscholars.org/admissions/": "29b73ea7e725de6eb50046a8e4db235ec587b3b996736965e8b884f39c06717d",
         "https://connect.schwarzmanscholars.org/apply/": "61a0a7a5dc1430b685a997efdc4ad34286e4e97c15f42e2a795efd65523c5d21"
       },
-      "lastResearchedAt": "2026-12-14T16:16:08.549Z",
-      "turns": 87,
-      "fetches": 30,
+      "lastResearchedAt": "2026-12-14T22:18:03.313Z",
+      "turns": 90,
+      "fetches": 31,
       "searches": 5,
-      "inputTokens": 181095,
-      "outputTokens": 51044,
+      "inputTokens": 187828,
+      "outputTokens": 52481,
       "lastError": null,
       "updatedAt": "2026-12-14T22:18:03.313Z"
     },
@@ -7157,14 +7159,14 @@
     "oead-austrian-agency-for-education-and-internationalisation": {
       "seedId": "austrian-development-cooperation-scholarships",
       "programId": "oead-austrian-agency-for-education-and-internationalisation",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "details",
         "cycles[0].apply.url",
         "cycles[0].label"
       ],
-      "attempts": 16,
+      "attempts": 17,
       "notes": "The Ernst Mach Grant is a scholarship program managed by the OeAD (Austrian Agency for Education and Internationalisation). The official portal, grants.at, provides a centralized database for various scholarships and funding opportunities for students and researchers coming to or going from Austria. Specific eligibility, funding details, and deadlines for the Ernst Mach Grant are not explicitly detailed in the provided excerpts, which serve as a general directory for OeAD services.",
       "sources": [
         "https://grants.at/en"
@@ -7180,7 +7182,7 @@
       "inputTokens": 131888,
       "outputTokens": 33772,
       "lastError": null,
-      "updatedAt": "2026-12-14T16:16:08.549Z"
+      "updatedAt": "2026-12-14T22:18:03.313Z"
     },
     "university-of-melbourne": {
       "seedId": "unimelb-graduate-research-scholarships",
