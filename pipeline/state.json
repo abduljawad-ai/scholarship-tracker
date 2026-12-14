@@ -510,7 +510,7 @@
         "2026-12-11": 69,
         "2026-12-12": 82,
         "2026-12-13": 79,
-        "2026-12-14": 314
+        "2026-12-14": 316
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -526,7 +526,7 @@
         "2026-12-11": 195414,
         "2026-12-12": 239754,
         "2026-12-13": 238832,
-        "2026-12-14": 954406
+        "2026-12-14": 960293
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -587,7 +587,7 @@
             "2026-12-11": 35,
             "2026-12-12": 26,
             "2026-12-13": 26,
-            "2026-12-14": 104
+            "2026-12-14": 105
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -603,7 +603,7 @@
             "2026-12-11": 93742,
             "2026-12-12": 69345,
             "2026-12-13": 79579,
-            "2026-12-14": 319247
+            "2026-12-14": 320845
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -664,7 +664,7 @@
             "2026-12-11": 11,
             "2026-12-12": 29,
             "2026-12-13": 27,
-            "2026-12-14": 113
+            "2026-12-14": 114
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -680,7 +680,7 @@
             "2026-12-11": 32595,
             "2026-12-12": 86433,
             "2026-12-13": 80672,
-            "2026-12-14": 342095
+            "2026-12-14": 346384
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -7870,19 +7870,33 @@
     "doctoral-programmes-in-germany-2026": {
       "seedId": "candidate:doctoral-programmes-in-germany-2026",
       "programId": "doctoral-programmes-in-germany-2026",
-      "status": "researching",
-      "verification": null,
-      "passedFields": [],
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fundedLevels",
+        "funding.type",
+        "funding.monthlyStipend",
+        "funding.currency",
+        "funding.otherBenefits",
+        "details",
+        "cycles[0].label",
+        "cycles[0].apply.portalName",
+        "cycles[0].apply.url"
+      ],
       "attempts": 2,
-      "notes": null,
-      "sources": [],
-      "sourceHashes": {},
-      "lastResearchedAt": null,
-      "turns": 0,
-      "fetches": 0,
+      "notes": "The DAAD Doctoral Programme in Germany provides a monthly stipend of 1,400 EUR plus health insurance payments, travel allowance, an annual research allowance of €460, and optional benefits such as rent subsidy, family allowance, disability subsidies, and language‑course support. Funding must start in 2027 and the scholarship can be extended for a fourth year. Applications are accepted between 1 June and the stated deadline, with all required documents to be submitted by that deadline.",
+      "sources": [
+        "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=57135739"
+      ],
+      "sourceHashes": {
+        "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=57135739": "0174c4b1deb3e77c7792dd7a20bb180b633aee554c72ac5f4412815345bbc433"
+      },
+      "lastResearchedAt": "2026-12-14T16:16:08.549Z",
+      "turns": 3,
+      "fetches": 1,
       "searches": 0,
-      "inputTokens": 0,
-      "outputTokens": 0,
+      "inputTokens": 7869,
+      "outputTokens": 3664,
       "lastError": null,
       "updatedAt": "2026-12-14T16:16:08.549Z"
     },
@@ -7945,6 +7959,25 @@
     "international-student-award-2026": {
       "seedId": "candidate:international-student-award-2026",
       "programId": "international-student-award-2026",
+      "status": "researching",
+      "verification": null,
+      "passedFields": [],
+      "attempts": 1,
+      "notes": null,
+      "sources": [],
+      "sourceHashes": {},
+      "lastResearchedAt": null,
+      "turns": 0,
+      "fetches": 0,
+      "searches": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "lastError": null,
+      "updatedAt": "2026-12-14T16:16:08.549Z"
+    },
+    "unsw-advantage-award-unsw-gateway-award-2026": {
+      "seedId": "candidate:unsw-advantage-award-unsw-gateway-award-2026",
+      "programId": "unsw-advantage-award-unsw-gateway-award-2026",
       "status": "researching",
       "verification": null,
       "passedFields": [],

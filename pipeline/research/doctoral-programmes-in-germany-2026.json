@@ -1,0 +1,54 @@
+{
+  "programId": "doctoral-programmes-in-germany-2026",
+  "seedId": "candidate:doctoral-programmes-in-germany-2026",
+  "researchedAt": "2026-12-14T16:16:08.549Z",
+  "notes": "The DAAD Doctoral Programme in Germany provides a monthly stipend of 1,400 EUR plus health insurance payments, travel allowance, an annual research allowance of €460, and optional benefits such as rent subsidy, family allowance, disability subsidies, and language‑course support. Funding must start in 2027 and the scholarship can be extended for a fourth year. Applications are accepted between 1 June and the stated deadline, with all required documents to be submitted by that deadline.",
+  "sources": [
+    {
+      "url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=57135739",
+      "title": "Doctoral Programmes in Germany - DAAD - Deutscher Akademischer Austauschdienst",
+      "parentUrl": null,
+      "class": "official-provider"
+    }
+  ],
+  "support": [],
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "cycles[0].apply.portalName",
+        "problem": "The portal name is missing."
+      },
+      {
+        "field": "cycles[0].apply.url",
+        "problem": "The application URL is missing."
+      }
+    ],
+    "fixes": {
+      "cycles[0].apply.portalName": "DAAD portal",
+      "cycles[0].apply.url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=57135739"
+    },
+    "passedFields": [
+      "fundedLevels",
+      "funding.type",
+      "funding.monthlyStipend",
+      "funding.currency",
+      "funding.otherBenefits",
+      "details",
+      "cycles[0].label",
+      "cycles[0].apply.portalName",
+      "cycles[0].apply.url"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:8",
+    "warning": null,
+    "independent": true
+  },
+  "usage": {
+    "turns": 3,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 7869,
+    "outputTokens": 3664
+  }
+}
