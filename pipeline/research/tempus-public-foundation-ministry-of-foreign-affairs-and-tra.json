@@ -1,8 +1,8 @@
 {
   "programId": "tempus-public-foundation-ministry-of-foreign-affairs-and-tra",
   "seedId": "stipendium-hungaricum-programme",
-  "researchedAt": "2026-12-14T15:20:54.901Z",
-  "notes": "The Stipendium Hungaricum Scholarship Programme, run by the Tempus Public Foundation and the Hungarian Ministry of Foreign Affairs and Trade, offers fully‑funded study opportunities for international students at bachelor, master and PhD levels, covering tuition and accommodation, with application through an online portal and required documents including a medical certificate.",
+  "researchedAt": "2026-12-14T15:43:47.444Z",
+  "notes": "The Stipendium Hungaricum Scholarship Programme, managed by the Tempus Public Foundation, offers international students the opportunity to pursue higher education in Hungary. The programme covers tuition fees and provides support for accommodation costs, aiming to foster international academic and professional links. Applicants must apply through the official online system, and successful candidates are required to complete a compulsory Hungarian language and culture course.",
   "sources": [
     {
       "url": "https://stipendiumhungaricum.hu/apply/",
@@ -17,43 +17,71 @@
       "class": "official-provider"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "eligibility.other",
+      "value": "Compulsory Hungarian as a foreign language and culture course for students starting in or after fall 2020",
+      "sourceUrl": "https://stipendiumhungaricum.hu/apply/",
+      "quote": "Please also take into consideration that the Hungarian as a foreign language and culture course (offered free of charge by the Host Institution) is compulsory for all Stipendium Hungaricum scholarship holders who begin their studies in or after the fall semester of 2020."
+    },
+    {
+      "field": "guide.steps",
+      "value": "Register in the online application system",
+      "sourceUrl": "https://stipendiumhungaricum.hu/apply/",
+      "quote": "After registration, the applicants are able to access the application system and upload the required documents."
+    },
+    {
+      "field": "guide.documents",
+      "value": "Medical certificate",
+      "sourceUrl": "https://stipendiumhungaricum.hu/apply/",
+      "quote": "Click here to download the mandatory medical certificate form."
+    },
+    {
+      "field": "funding.otherBenefits",
+      "value": "accommodation costs supported",
+      "sourceUrl": "https://stipendiumhungaricum.hu/",
+      "quote": "As a Stipendium Hungaricum scholarship holder you will be able to focus on your academic advancement, as all your tuition fees will be covered, and your accommodation costs will be supported as well."
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "applicantStages",
-        "problem": "The applicant stages are incorrectly listed as bachelor and master; the program is for students applying to these levels, not students currently at these levels."
+        "field": "cycles[0].dates.deadline",
+        "problem": "The deadline is missing but available in the source."
       },
       {
         "field": "cycles[0].status",
-        "problem": "The status is marked as upcoming, but the page indicates the call for applications is available, implying it is open."
+        "problem": "The status is upcoming, but the application cycle is currently open based on the provided timeline."
       }
     ],
     "fixes": {
-      "applicantStages": [
-        "intermediate",
-        "bachelor"
-      ]
+      "cycles[0].dates.deadline": "2027-01-15"
     },
     "passedFields": [
       "fundedLevels",
+      "applicantStages",
+      "fields",
       "eligibility.nationalities",
+      "eligibility.other",
       "funding.type",
+      "funding.otherBenefits",
+      "guide.steps",
+      "guide.documents",
       "details",
       "cycles[0].label",
-      "applicantStages"
+      "cycles[0].dates.deadline"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:8",
-    "warning": null,
-    "independent": true
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
     "turns": 3,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 6318,
-    "outputTokens": 2255
+    "inputTokens": 6783,
+    "outputTokens": 1447
   }
 }
