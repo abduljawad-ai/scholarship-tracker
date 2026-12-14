@@ -1,8 +1,8 @@
 {
   "programId": "provision-of-higher-education-opportunities-for-the-students",
   "seedId": "hec-balochistan-fata-opportunities",
-  "researchedAt": "2026-12-13T22:17:58.125Z",
-  "notes": "The Provision of Higher Education Opportunities for the Students of Balochistan & Erstwhile FATA (Phase-III) is a government-funded scholarship program managed by the Higher Education Commission (HEC) of Pakistan. It provides financial support for students from these specific regions to pursue higher education, though applicants must independently secure admission to their chosen institutions. The program requires applicants to monitor the HEC website and their email for updates, including the schedule for the HEC Aptitude Test (HAT).",
+  "researchedAt": "2026-12-14T15:20:54.901Z",
+  "notes": "The Provision of Higher Education Opportunities for the Students of Balochistan & Erstwhile FATA (Phase-III) scholarship is offered by HEC Pakistan, targeting Pakistani nationals from Balochistan and former FATA. It provides funding only, with admission responsibilities lying with universities. Applications must be submitted online before the deadline of 14 December 2026, and applicants should resolve any queries beforehand.",
   "sources": [
     {
       "url": "https://www.hec.gov.pk/english/scholarshipsgrants/BF-III/Pages/default.aspx",
@@ -25,12 +25,6 @@
       "quote": "The deadline for submission of online applications is Monday, December 14, 2026."
     },
     {
-      "field": "guide.tips",
-      "value": "Applicants should submit their applications well before the closing date to allow sufficient time to address any technical issues or seek assistance.",
-      "sourceUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/BF-III/Pages/default.aspx",
-      "quote": "Applicants should submit their applications well before the closing date to allow sufficient time to address any technical issues or seek assistance."
-    },
-    {
       "field": "cycles[0].apply.url",
       "value": "https://eportal.hec.gov.pk/",
       "sourceUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/BF-III/Pages/default.aspx",
@@ -41,45 +35,34 @@
     "ok": false,
     "problems": [
       {
+        "field": "cycles[0].status",
+        "problem": "The deadline is 2026-12-14 and today is 2026-12-14, so the cycle is open, but the draft status is correct. However, the apply URL is missing despite the page providing a link."
+      },
+      {
         "field": "cycles[0].apply.url",
-        "problem": "The apply URL is null, but the page provides a link to apply."
-      },
-      {
-        "field": "fundedLevels",
-        "problem": "The draft does not specify the funded level, which is undergraduate studies."
-      },
-      {
-        "field": "applicantStages",
-        "problem": "The draft does not specify the applicant stage, which is intermediate (for undergraduate studies)."
+        "problem": "The apply URL is null but the page provides a link to apply."
       }
     ],
     "fixes": {
-      "cycles[0].apply.url": "https://scholarships.hec.gov.pk/",
-      "fundedLevels": [
-        "bachelor"
-      ]
+      "cycles[0].apply.url": "https://scholarships.hec.gov.pk/"
     },
     "passedFields": [
       "eligibility.nationalities",
-      "eligibility.other",
-      "funding.otherBenefits",
-      "guide.tips",
       "details",
       "cycles[0].dates.deadline",
       "cycles[0].label",
-      "cycles[0].apply.url",
-      "fundedLevels"
+      "cycles[0].apply.url"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
-    "warning": "same-provider-key",
-    "independent": false
+    "keyLabel": "gemini:2",
+    "warning": null,
+    "independent": true
   },
   "usage": {
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 8695,
-    "outputTokens": 2427
+    "inputTokens": 8550,
+    "outputTokens": 3285
   }
 }
