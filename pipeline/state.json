@@ -510,7 +510,7 @@
         "2026-12-11": 69,
         "2026-12-12": 82,
         "2026-12-13": 79,
-        "2026-12-14": 297
+        "2026-12-14": 298
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -526,7 +526,7 @@
         "2026-12-11": 195414,
         "2026-12-12": 239754,
         "2026-12-13": 238832,
-        "2026-12-14": 905038
+        "2026-12-14": 908118
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -625,7 +625,7 @@
             "2026-12-11": 23,
             "2026-12-12": 27,
             "2026-12-13": 26,
-            "2026-12-14": 94
+            "2026-12-14": 95
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -641,7 +641,7 @@
             "2026-12-11": 69077,
             "2026-12-12": 83976,
             "2026-12-13": 78581,
-            "2026-12-14": 283899
+            "2026-12-14": 286979
           },
           "cooldownUntil": "2026-12-10T22:36:41.257Z",
           "lastError": "lease failed",
@@ -5738,7 +5738,7 @@
     "nus-singapore-scholarships": {
       "seedId": "nus-singapore-scholarships",
       "programId": "nus-singapore-scholarships",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -5746,7 +5746,7 @@
         "fields",
         "cycles[0].label"
       ],
-      "attempts": 27,
+      "attempts": 28,
       "notes": "The Science & Technology Undergraduate Scholarship is offered by the National University of Singapore (NUS) for students pursuing undergraduate studies. As no specific page content was retrieved, all fields are set to null or empty, and the cycle is marked as upcoming.",
       "sources": [
         "https://nus.edu.sg/oam/scholarships"
@@ -5766,7 +5766,7 @@
       "inputTokens": 139413,
       "outputTokens": 36831,
       "lastError": null,
-      "updatedAt": "2026-12-14T15:43:47.444Z"
+      "updatedAt": "2026-12-14T16:16:08.549Z"
     },
     "unsw-international-scholarships": {
       "seedId": "unsw-international-scholarships",
@@ -6983,11 +6983,17 @@
     "king-abdullah-university-of-science-and-technology-kaust": {
       "seedId": "kaust-fellowship-saudi-arabia",
       "programId": "king-abdullah-university-of-science-and-technology-kaust",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
-      "passedFields": [],
+      "passedFields": [
+        "fundedLevels",
+        "fields",
+        "details",
+        "cycles[0].label",
+        "funding.tuitionCovered"
+      ],
       "attempts": 23,
-      "notes": "The KAUST Fellowship page provided only generic navigation text and no specific details about eligibility, funding, application process, dates, or URLs. Consequently, the draft contains only the basic identified information about the scholarship and leaves most fields empty or null due to lack of source data.",
+      "notes": "The KAUST Fellowship is a graduate research program at King Abdullah University of Science and Technology in Saudi Arabia, covering various scientific and engineering disciplines. The provided official page excerpt was a 404 error page, resulting in no specific eligibility, funding, or cycle details being available.",
       "sources": [
         "https://www.kaust.edu.sa/en/study/fellowship"
       ],
@@ -6998,12 +7004,12 @@
         "https://admissions.kaust.edu.sa/fees-funding": "a5d63c906a47c2e98f5f25be951d6753442b28c81674f38861a1be8311abd573",
         "https://admissions.kaust.edu.sa/how-to-apply/admission-timelines": "657ff534c06e0ea90ea52b4cc3ef3bf35e6e1cb5ed0241919bd8886f314ebed3"
       },
-      "lastResearchedAt": "2026-12-14T15:43:47.444Z",
-      "turns": 63,
-      "fetches": 23,
+      "lastResearchedAt": "2026-12-14T16:16:08.549Z",
+      "turns": 66,
+      "fetches": 24,
       "searches": 6,
-      "inputTokens": 136379,
-      "outputTokens": 29897,
+      "inputTokens": 143338,
+      "outputTokens": 31274,
       "lastError": null,
       "updatedAt": "2026-12-14T16:16:08.549Z"
     },
