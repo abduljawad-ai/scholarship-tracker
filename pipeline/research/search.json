@@ -1,50 +1,97 @@
 {
   "programId": "search",
-  "seedId": "candidate:commonwealth-distance-learning-scholarships-2026",
+  "seedId": "candidate:study-scholarships-master-studies-for-all-academic-disciplin-2026",
   "researchedAt": "2026-12-14T15:20:54.901Z",
-  "notes": "The Commonwealth Distance Learning Scholarships, funded by the UK Foreign, Commonwealth and Development Office, support candidates from low‑ and middle‑income Commonwealth countries to study part‑time master’s programmes by distance learning, such as the MSc in International Human Rights Law at Oxford. The award covers tuition and provides a study support grant for summer residence costs, and is offered for the two‑year duration of the course. Funding is reviewed annually and the next cycle targets new students starting in 2027‑28, with the status for 2028‑29 pending confirmation.",
+  "notes": "The DAAD Study Scholarships for Master Studies in Germany are open to international students across all academic disciplines. The program requires applicants to have completed their most recent university degree within the last 6 years and mandates that they have not resided in Germany for more than 15 months at the time of the application deadline. The scholarship covers master's level studies and requires applicants to secure their own admission to a German university.",
   "sources": [
     {
-      "url": "https://www.law.ox.ac.uk/commonwealth-distance-learning-scholarships",
-      "title": "Commonwealth Distance Learning Scholarships | Faculty of",
+      "url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database?detail=50026200",
+      "title": "Study Scholarships - Master Studies for All Academic Disciplines - DAAD - Deutscher Akademischer Austauschdienst",
       "parentUrl": null,
-      "class": "edu"
+      "class": "official-provider"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "cycles[0].dates.opens",
+      "value": "2027-06-01",
+      "sourceUrl": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database?detail=50026200",
+      "quote": "Applications for this scholarship programme are possible between 1 June and the stated application deadline."
+    },
+    {
+      "field": "cycles[0].dates.studyStart",
+      "value": "2027-10-01",
+      "sourceUrl": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database?detail=50026200",
+      "quote": "The scholarship usually begins on 1 October 2027, or earlier if you take a German language course prior to the study programme."
+    },
+    {
+      "field": "cycles[0].apply.url",
+      "value": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database?detail=50026200",
+      "sourceUrl": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database?detail=50026200",
+      "quote": "Your application is only valid if you submit all the required documents to the DAAD portal by the application deadline."
+    },
+    {
+      "field": "funding.monthlyStipend",
+      "value": 992,
+      "sourceUrl": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database?detail=50026200",
+      "quote": "992 euros a month"
+    },
+    {
+      "field": "funding.currency",
+      "value": "EUR",
+      "sourceUrl": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database?detail=50026200",
+      "quote": "992 euros a month"
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].status",
-        "problem": "The source explicitly states '2027/28 - no scholarships available', so the status cannot be 'upcoming'."
+        "field": "cycles[0].dates.opens",
+        "problem": "The field is null but the source provides a specific date."
       },
       {
-        "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' as the applicant stage, but the source does not specify the applicant's current academic stage, only that they must be citizens/residents of eligible countries."
+        "field": "cycles[0].dates.deadline",
+        "problem": "The field is null but the source indicates there is a stated application deadline."
+      },
+      {
+        "field": "funding.monthlyStipend",
+        "problem": "The draft lists this as null, but the source specifies 992 euros a month."
+      },
+      {
+        "field": "funding.currency",
+        "problem": "The draft lists this as null, but the source specifies EUR."
       }
     ],
     "fixes": {
-      "applicantStages": []
+      "cycles[0].dates.deadline": null,
+      "funding.monthlyStipend": 992,
+      "funding.currency": "EUR"
     },
     "passedFields": [
       "fundedLevels",
+      "applicantStages",
       "fields",
-      "funding.type",
-      "funding.otherBenefits",
+      "eligibility.minDegree",
+      "eligibility.nationalities",
+      "eligibility.other",
       "details",
-      "cycles[0].label"
+      "cycles[0].dates.studyStart",
+      "cycles[0].apply.url",
+      "cycles[0].label",
+      "funding.monthlyStipend",
+      "funding.currency"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:8",
-    "warning": null,
-    "independent": true
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6930,
-    "outputTokens": 2641
+    "inputTokens": 8302,
+    "outputTokens": 3001
   }
 }
