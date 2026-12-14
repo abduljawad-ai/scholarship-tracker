@@ -1,0 +1,80 @@
+{
+  "programId": "study-scholarships-for-stem-disciplines-2026",
+  "seedId": "candidate:study-scholarships-for-stem-disciplines-2026",
+  "researchedAt": "2026-12-14T16:16:08.549Z",
+  "notes": "The DAAD offers a scholarship for a full‑time, tuition‑free Master's degree in STEM fields at a German university, requiring a recognised bachelor's degree and no prior Master's. Funding starts in October 2027 and can cover 10–24 months.",
+  "sources": [
+    {
+      "url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database?detail=57742130",
+      "title": "Study scholarships for STEM disciplines - DAAD - Deutscher Akademischer Austauschdienst",
+      "parentUrl": null,
+      "class": "official-provider"
+    }
+  ],
+  "support": [
+    {
+      "field": "cycles[0].dates.studyStart",
+      "value": "2027-10-01",
+      "sourceUrl": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database?detail=57742130",
+      "quote": "The scholarship usually begins on 1 October 2027, or earlier if you take a German language course prior to the study programme."
+    }
+  ],
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "funding.type",
+        "problem": "The funding type is known (stipend/scholarship) and includes specific benefits like monthly payments, insurance, and allowances."
+      },
+      {
+        "field": "funding.tuitionCovered",
+        "problem": "The excerpt states it must be a tuition-free programme, implying tuition is not covered by the scholarship itself."
+      },
+      {
+        "field": "funding.monthlyStipend",
+        "problem": "The excerpt specifies a monthly scholarship payment of 992 euros."
+      },
+      {
+        "field": "funding.currency",
+        "problem": "The currency is EUR."
+      },
+      {
+        "field": "cycles[0].dates.opens",
+        "problem": "The excerpt mentions applications are possible from 1 June, but the year is not explicitly confirmed as 2027 in the text provided."
+      },
+      {
+        "field": "cycles[0].dates.deadline",
+        "problem": "The deadline is not provided in the excerpt."
+      }
+    ],
+    "fixes": {
+      "funding.tuitionCovered": false,
+      "funding.monthlyStipend": 992,
+      "funding.currency": "EUR",
+      "cycles[0].dates.opens": null,
+      "cycles[0].dates.deadline": null
+    },
+    "passedFields": [
+      "fundedLevels",
+      "applicantStages",
+      "fields",
+      "details",
+      "cycles[0].dates.studyStart",
+      "cycles[0].label",
+      "funding.tuitionCovered",
+      "funding.monthlyStipend",
+      "funding.currency"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:1",
+    "warning": null,
+    "independent": true
+  },
+  "usage": {
+    "turns": 2,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 4733,
+    "outputTokens": 2474
+  }
+}

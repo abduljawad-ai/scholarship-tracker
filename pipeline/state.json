@@ -510,7 +510,7 @@
         "2026-12-11": 69,
         "2026-12-12": 82,
         "2026-12-13": 79,
-        "2026-12-14": 316
+        "2026-12-14": 317
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -625,7 +625,7 @@
             "2026-12-11": 23,
             "2026-12-12": 27,
             "2026-12-13": 26,
-            "2026-12-14": 97
+            "2026-12-14": 98
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -7817,19 +7817,33 @@
     "study-scholarships-for-stem-disciplines-2026": {
       "seedId": "candidate:study-scholarships-for-stem-disciplines-2026",
       "programId": "study-scholarships-for-stem-disciplines-2026",
-      "status": "researching",
-      "verification": null,
-      "passedFields": [],
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fundedLevels",
+        "applicantStages",
+        "fields",
+        "details",
+        "cycles[0].dates.studyStart",
+        "cycles[0].label",
+        "funding.tuitionCovered",
+        "funding.monthlyStipend",
+        "funding.currency"
+      ],
       "attempts": 2,
-      "notes": null,
-      "sources": [],
-      "sourceHashes": {},
-      "lastResearchedAt": null,
-      "turns": 0,
-      "fetches": 0,
+      "notes": "The DAAD offers a scholarship for a full‑time, tuition‑free Master's degree in STEM fields at a German university, requiring a recognised bachelor's degree and no prior Master's. Funding starts in October 2027 and can cover 10–24 months.",
+      "sources": [
+        "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database?detail=57742130"
+      ],
+      "sourceHashes": {
+        "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database?detail=57742130": "9b6f8911d658f4a51d43b8594c831a19a90eee078cb03b25232c84f9d22ad37a"
+      },
+      "lastResearchedAt": "2026-12-14T16:16:08.549Z",
+      "turns": 2,
+      "fetches": 1,
       "searches": 0,
-      "inputTokens": 0,
-      "outputTokens": 0,
+      "inputTokens": 4733,
+      "outputTokens": 2474,
       "lastError": null,
       "updatedAt": "2026-12-14T16:16:08.549Z"
     },
@@ -7978,6 +7992,25 @@
     "unsw-advantage-award-unsw-gateway-award-2026": {
       "seedId": "candidate:unsw-advantage-award-unsw-gateway-award-2026",
       "programId": "unsw-advantage-award-unsw-gateway-award-2026",
+      "status": "researching",
+      "verification": null,
+      "passedFields": [],
+      "attempts": 1,
+      "notes": null,
+      "sources": [],
+      "sourceHashes": {},
+      "lastResearchedAt": null,
+      "turns": 0,
+      "fetches": 0,
+      "searches": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "lastError": null,
+      "updatedAt": "2026-12-14T16:16:08.549Z"
+    },
+    "global-taste-of-research-india-summer-practicum-scholarship--2026": {
+      "seedId": "candidate:global-taste-of-research-india-summer-practicum-scholarship--2026",
+      "programId": "global-taste-of-research-india-summer-practicum-scholarship--2026",
       "status": "researching",
       "verification": null,
       "passedFields": [],
