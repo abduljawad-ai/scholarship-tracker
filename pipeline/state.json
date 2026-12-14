@@ -529,7 +529,7 @@
         "2026-12-12": 82,
         "2026-12-13": 79,
         "2026-12-14": 337,
-        "2026-12-15": 63
+        "2026-12-15": 66
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -546,7 +546,7 @@
         "2026-12-12": 239754,
         "2026-12-13": 238832,
         "2026-12-14": 1018048,
-        "2026-12-15": 196318
+        "2026-12-15": 204096
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -608,7 +608,7 @@
             "2026-12-12": 26,
             "2026-12-13": 26,
             "2026-12-14": 112,
-            "2026-12-15": 22
+            "2026-12-15": 23
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -625,7 +625,7 @@
             "2026-12-12": 69345,
             "2026-12-13": 79579,
             "2026-12-14": 341736,
-            "2026-12-15": 75603
+            "2026-12-15": 77178
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -648,7 +648,7 @@
             "2026-12-12": 27,
             "2026-12-13": 26,
             "2026-12-14": 105,
-            "2026-12-15": 21
+            "2026-12-15": 22
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -665,7 +665,7 @@
             "2026-12-12": 83976,
             "2026-12-13": 78581,
             "2026-12-14": 313405,
-            "2026-12-15": 67958
+            "2026-12-15": 71020
           },
           "cooldownUntil": "2026-12-10T22:36:41.257Z",
           "lastError": "lease failed",
@@ -689,7 +689,7 @@
             "2026-12-12": 29,
             "2026-12-13": 27,
             "2026-12-14": 120,
-            "2026-12-15": 20
+            "2026-12-15": 21
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -706,7 +706,7 @@
             "2026-12-12": 86433,
             "2026-12-13": 80672,
             "2026-12-14": 362907,
-            "2026-12-15": 52757
+            "2026-12-15": 55898
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -8038,25 +8038,29 @@
     "international-student-award-2026": {
       "seedId": "candidate:international-student-award-2026",
       "programId": "international-student-award-2026",
-      "status": "failed",
-      "verification": "failed",
-      "passedFields": [],
-      "attempts": 1,
-      "notes": "The International Student Award page provides no specific details on eligibility, funding, application dates or process, so the draft contains only the basic identified information.",
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "details",
+        "cycles[0].apply.url",
+        "cycles[0].label"
+      ],
+      "attempts": 2,
+      "notes": "The International Student Award is a scholarship program offered by the University of New South Wales (UNSW) in Australia for international students. The provided official page serves as a navigation hub for various university services, including scholarships, but does not contain specific eligibility criteria, funding amounts, or application deadlines for this specific award.",
       "sources": [
         "https://www.scholarships.unsw.edu.au/international-student-award"
       ],
       "sourceHashes": {
         "https://www.scholarships.unsw.edu.au/international-student-award": "666c4edcc198b67943b32bd21892a8d29d428de2a3349be1d0e5307e5f475322"
       },
-      "lastResearchedAt": null,
-      "turns": 3,
-      "fetches": 1,
+      "lastResearchedAt": "2026-12-14T22:18:03.313Z",
+      "turns": 6,
+      "fetches": 2,
       "searches": 0,
-      "inputTokens": 6584,
-      "outputTokens": 1414,
-      "lastError": "discovered page has no scholarship evidence",
-      "updatedAt": "2026-12-14T16:16:08.549Z"
+      "inputTokens": 13188,
+      "outputTokens": 2588,
+      "lastError": null,
+      "updatedAt": "2026-12-14T22:18:03.313Z"
     },
     "global-taste-of-research-india-summer-practicum-scholarship--2026": {
       "seedId": "candidate:global-taste-of-research-india-summer-practicum-scholarship--2026",
