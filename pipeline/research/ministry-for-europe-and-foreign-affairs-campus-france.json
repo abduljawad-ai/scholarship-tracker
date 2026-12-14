@@ -1,8 +1,8 @@
 {
   "programId": "ministry-for-europe-and-foreign-affairs-campus-france",
   "seedId": "france-excellence-eiffel-scholarship",
-  "researchedAt": "2026-12-13T22:17:58.125Z",
-  "notes": "The France Excellence Eiffel Scholarship, administered by Campus France, funds master’s and PhD studies for international students, with age limits of 29 for master’s and 35 for PhD, and follows a 2027 application cycle with a deadline of 6 January 2027 and results announced 12 April 2027.",
+  "researchedAt": "2026-12-14T15:20:54.901Z",
+  "notes": "The France Excellence Eiffel Scholarship Program is a prestigious initiative managed by Campus France on behalf of the French Ministry for Europe and Foreign Affairs. It supports international students pursuing Master's or PhD degrees in France. Applications must be submitted by French higher education institutions rather than directly by students.",
   "sources": [
     {
       "url": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
@@ -19,51 +19,51 @@
   ],
   "support": [
     {
+      "field": "eligibility.ageMax",
+      "value": 35,
+      "sourceUrl": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
+      "quote": "rages applicants from foreign countries up to 29 years old at master’s level, and applicants up to 35 years old at PhD level."
+    },
+    {
       "field": "cycles[0].dates.deadline",
       "value": "2027-01-06",
       "sourceUrl": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
       "quote": "Deadline for the reception of applications by Campus France: January 6, 2027 included."
-    },
-    {
-      "field": "cycles[0].dates.resultsDate",
-      "value": "2027-04-12",
-      "sourceUrl": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
-      "quote": "Publication of results: from the 12th of April, 2027"
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
+        "field": "eligibility.nationalities",
+        "problem": "The draft states 'all' nationalities are eligible, but the program is restricted to foreign students and specific countries are listed in the source, implying it is not open to all."
+      },
+      {
         "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the scholarship is for students to enroll in master and PhD programs. Applicants for a master's degree typically hold a bachelor's, and applicants for a PhD hold a master's. The draft incorrectly includes the target levels as applicant stages."
+        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the program is for students to enroll in master's or PhD programs; therefore, the applicant stages should be 'bachelor' (for master's) and 'master' (for PhD)."
       }
     ],
     "fixes": {
-      "applicantStages": [
-        "bachelor",
-        "master"
-      ]
+      "eligibility.nationalities": null
     },
     "passedFields": [
       "fundedLevels",
-      "eligibility.nationalities",
+      "eligibility.ageMax",
+      "eligibility.other",
       "details",
       "cycles[0].dates.deadline",
-      "cycles[0].dates.resultsDate",
-      "cycles[0].label",
-      "applicantStages"
+      "cycles[0].label"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:2",
-    "warning": null,
-    "independent": true
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 8890,
-    "outputTokens": 3380
+    "inputTokens": 9140,
+    "outputTokens": 2219
   }
 }
