@@ -1,7 +1,7 @@
 {
   "programId": "gates-cambridge-trust-bill-melinda-gates-foundation",
   "seedId": "gates-cambridge-scholarship",
-  "researchedAt": "2026-12-14T16:16:08.549Z",
+  "researchedAt": "2026-12-14T22:18:03.313Z",
   "notes": "The Gates Cambridge Scholarship is an international programme at the University of Cambridge for outstanding postgraduate students, established in 2000 with a gift from the Gates Foundation. It supports students who demonstrate potential for social leadership and a desire to improve the lives of others, guided by values of Community, Learning, Internationality, Compassion, and Change.",
   "sources": [
     {
@@ -11,40 +11,24 @@
       "class": "official-provider"
     }
   ],
-  "support": [
-    {
-      "field": "eligibility.nationalities",
-      "value": [
-        "PK"
-      ],
-      "sourceUrl": "https://www.gatescambridge.org/",
-      "quote": "Gates Cambridge is an international scholarship programme"
-    }
-  ],
+  "support": [],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "eligibility.nationalities",
-        "problem": "The provided excerpt does not confirm that Pakistani students are eligible."
-      },
-      {
         "field": "applicantStages",
-        "problem": "The excerpt does not specify the applicant's current stage; the draft incorrectly lists bachelor and master."
+        "problem": "The draft lists 'bachelor' and 'master' as applicant stages for a scholarship that funds master and phd degrees. Applicants for a master's degree must hold a bachelor's, and applicants for a PhD must hold a master's or equivalent. The draft incorrectly includes the funded levels as applicant stages."
       }
     ],
-    "fixes": {
-      "eligibility.nationalities": null,
-      "applicantStages": []
-    },
+    "fixes": {},
     "passedFields": [
       "fundedLevels",
       "fields",
+      "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
       "details",
-      "cycles[0].label",
-      "eligibility.nationalities"
+      "cycles[0].label"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:1",
@@ -55,7 +39,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6790,
-    "outputTokens": 1580
+    "inputTokens": 6814,
+    "outputTokens": 1534
   }
 }
