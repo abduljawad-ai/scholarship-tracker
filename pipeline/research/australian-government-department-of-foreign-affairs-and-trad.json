@@ -1,26 +1,20 @@
 {
   "programId": "australian-government-department-of-foreign-affairs-and-trad",
   "seedId": "australia-awards-pakistan-intake",
-  "researchedAt": "2026-12-11T22:18:07.551Z",
-  "notes": "The Australia Awards Scholarships for Pakistan are currently closed, with the next application cycle scheduled to reopen in early 2027. The program is managed by the Australian Government Department of Foreign Affairs and Trade (DFAT) and focuses on supporting scholars to contribute to development in Pakistan.",
+  "researchedAt": "2026-12-14T15:20:54.901Z",
+  "notes": "The Australia Awards Scholarships for Pakistan are administered by the Australian Government Department of Foreign Affairs and Trade. Applications are currently closed and will reopen in early 2027. No specific dates, eligibility details, or funding specifics are provided on the page.",
   "sources": [
     {
       "url": "https://australiaawardspakistan.org/",
-      "title": null,
+      "title": "Home - Pakistan - Australia Awards - South Asia & Mongolia",
       "parentUrl": null,
       "class": "official-provider"
     }
   ],
   "support": [
     {
-      "field": "cycles[0].dates.opens",
-      "value": "2027-01-01",
-      "sourceUrl": "https://australiaawardspakistan.org/",
-      "quote": "Applications for Australia Awards Scholarships will reopen in early 2027"
-    },
-    {
-      "field": "cycles[0].dates.opens",
-      "value": "2027-01-01",
+      "field": "cycles[0].status",
+      "value": "upcoming",
       "sourceUrl": "https://australiaawardspakistan.org/",
       "quote": "Applications for Australia Awards Scholarships will reopen in early 2027"
     }
@@ -29,27 +23,29 @@
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].dates.opens",
-        "problem": "The draft lists the opening date as null, but the provided support fact indicates it should be 2027-01-01 based on the source."
+        "field": "cycles[0].status",
+        "problem": "The cycle status is marked as upcoming, but the page states applications are closed and will reopen in early 2027, which is a future date relative to today (2026-12-14). However, the cycle label 2027-2028 is not explicitly confirmed as the next cycle name in the text."
       }
     ],
-    "fixes": {},
+    "fixes": {
+      "cycles[0].status": "closed"
+    },
     "passedFields": [
       "eligibility.nationalities",
       "details",
       "cycles[0].label",
-      "cycles[0].dates.opens"
+      "cycles[0].status"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:1",
-    "warning": "same-provider-key",
-    "independent": false
+    "warning": null,
+    "independent": true
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6029,
-    "outputTokens": 1272
+    "inputTokens": 6535,
+    "outputTokens": 2110
   }
 }
