@@ -133,7 +133,7 @@
         "2026-12-12": 29,
         "2026-12-13": 32,
         "2026-12-14": 102,
-        "2026-12-15": 14
+        "2026-12-15": 15
       },
       "tokensByDay": {
         "2026-12-01": 113911,
@@ -150,7 +150,7 @@
         "2026-12-12": 42048,
         "2026-12-13": 46575,
         "2026-12-14": 248671,
-        "2026-12-15": 21083
+        "2026-12-15": 26742
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -274,7 +274,7 @@
             "2026-12-12": 4,
             "2026-12-13": 4,
             "2026-12-14": 14,
-            "2026-12-15": 1
+            "2026-12-15": 2
           },
           "tokensByDay": {
             "2026-12-01": 6720,
@@ -291,7 +291,7 @@
             "2026-12-12": 5200,
             "2026-12-13": 5576,
             "2026-12-14": 32760,
-            "2026-12-15": 482
+            "2026-12-15": 6141
           },
           "cooldownUntil": "2026-12-01T18:09:19.759Z",
           "lastError": "lease failed",
@@ -6236,7 +6236,7 @@
     "tempus-public-foundation-ministry-of-foreign-affairs-and-tra": {
       "seedId": "stipendium-hungaricum-programme",
       "programId": "tempus-public-foundation-ministry-of-foreign-affairs-and-tra",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -6244,16 +6244,16 @@
         "fields",
         "eligibility.nationalities",
         "eligibility.other",
-        "funding.type",
-        "funding.otherBenefits",
-        "guide.steps",
         "guide.documents",
         "details",
+        "cycles[0].apply.url",
         "cycles[0].label",
-        "cycles[0].dates.deadline"
+        "funding.tuitionCovered",
+        "cycles[0].dates.deadline",
+        "cycles[0].dates.studyStart"
       ],
       "attempts": 29,
-      "notes": "The Stipendium Hungaricum Scholarship Programme, managed by the Tempus Public Foundation, offers international students the opportunity to pursue higher education in Hungary. The programme covers tuition fees and provides support for accommodation costs, aiming to foster international academic and professional links. Applicants must apply through the official online system, and successful candidates are required to complete a compulsory Hungarian language and culture course.",
+      "notes": "The Stipendium Hungaricum Scholarship Programme is managed by the Tempus Public Foundation and the Ministry of Foreign Affairs and Trade of Hungary. It provides opportunities for international students to pursue higher education in Hungary. The application process is conducted entirely through an online system, and applicants are required to submit various documents, including a medical certificate. Scholarship holders are subject to specific academic requirements, such as a credit minimum and a mandatory Hungarian language course.",
       "sources": [
         "https://stipendiumhungaricum.hu/apply/",
         "https://stipendiumhungaricum.hu/"
@@ -6264,14 +6264,14 @@
         "https://apply.stipendiumhungaricum.hu": "0faa0dfaf5a9bd83dfa59de74ae97308334cee452ba5828d6770a8c8bc4ba557",
         "https://apply.stipendiumhungaricum.hu/": "d5b42bb43e2b00f04fd4882d3e3c16a243603f04d1c0d8464e5e9231016505fe",
         "https://stipendiumhungaricum.hu/wp-content/uploads/2025/10/BA_MA_OTM_Call_for_Applications_2026_27.pdf": "1642e705b8dea778ed224b85597bfdce93ea7263b60a65136ebee474cc264a89",
-        "https://stipendiumhungaricum.hu/": "937b653034a38ed216675de11feb554cf1bec88cc85dd5f0f857bb4df1d27d8c"
+        "https://stipendiumhungaricum.hu/": "0d417d598637b1b516f11bf309f4a8f4efc13274cad0c4a0553b21b7bddeee03"
       },
-      "lastResearchedAt": "2026-12-14T16:16:08.549Z",
-      "turns": 104,
-      "fetches": 57,
+      "lastResearchedAt": "2026-12-14T22:18:03.313Z",
+      "turns": 108,
+      "fetches": 59,
       "searches": 5,
-      "inputTokens": 254215,
-      "outputTokens": 76174,
+      "inputTokens": 264393,
+      "outputTokens": 79833,
       "lastError": null,
       "updatedAt": "2026-12-14T22:18:03.313Z"
     },

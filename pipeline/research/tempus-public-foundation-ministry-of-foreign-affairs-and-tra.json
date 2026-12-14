@@ -1,8 +1,8 @@
 {
   "programId": "tempus-public-foundation-ministry-of-foreign-affairs-and-tra",
   "seedId": "stipendium-hungaricum-programme",
-  "researchedAt": "2026-12-14T16:16:08.549Z",
-  "notes": "The Stipendium Hungaricum Scholarship Programme, managed by the Tempus Public Foundation, offers international students the opportunity to pursue higher education in Hungary. The programme covers tuition fees and provides support for accommodation costs, aiming to foster international academic and professional links. Applicants must apply through the official online system, and successful candidates are required to complete a compulsory Hungarian language and culture course.",
+  "researchedAt": "2026-12-14T22:18:03.313Z",
+  "notes": "The Stipendium Hungaricum Scholarship Programme is managed by the Tempus Public Foundation and the Ministry of Foreign Affairs and Trade of Hungary. It provides opportunities for international students to pursue higher education in Hungary. The application process is conducted entirely through an online system, and applicants are required to submit various documents, including a medical certificate. Scholarship holders are subject to specific academic requirements, such as a credit minimum and a mandatory Hungarian language course.",
   "sources": [
     {
       "url": "https://stipendiumhungaricum.hu/apply/",
@@ -19,16 +19,16 @@
   ],
   "support": [
     {
-      "field": "eligibility.other",
-      "value": "Compulsory Hungarian as a foreign language and culture course for students starting in or after fall 2020",
+      "field": "cycles[0].apply.url",
+      "value": "https://stipendiumhungaricum.hu/apply/",
       "sourceUrl": "https://stipendiumhungaricum.hu/apply/",
-      "quote": "Please also take into consideration that the Hungarian as a foreign language and culture course (offered free of charge by the Host Institution) is compulsory for all Stipendium Hungaricum scholarship holders who begin their studies in or after the fall semester of 2020."
+      "quote": "All applications shall be submitted through the online application system of Tempus Public Foundation."
     },
     {
-      "field": "guide.steps",
-      "value": "Register in the online application system",
+      "field": "eligibility.other",
+      "value": "Must obtain at least 18 credits on the average of the last two semesters where the student status was not interrupted.",
       "sourceUrl": "https://stipendiumhungaricum.hu/apply/",
-      "quote": "After registration, the applicants are able to access the application system and upload the required documents."
+      "quote": "The institute may terminate the status of the scholarship holder by a unilateral declaration after consulting. Tempus Public Foundation […] if the student does not obtain at least 18 credits on the average of the last two semesters where the student status was not interrupted."
     },
     {
       "field": "guide.documents",
@@ -37,26 +37,32 @@
       "quote": "Click here to download the mandatory medical certificate form."
     },
     {
-      "field": "funding.otherBenefits",
-      "value": "accommodation costs supported",
-      "sourceUrl": "https://stipendiumhungaricum.hu/",
-      "quote": "As a Stipendium Hungaricum scholarship holder you will be able to focus on your academic advancement, as all your tuition fees will be covered, and your accommodation costs will be supported as well."
+      "field": "cycles[0].dates.deadline",
+      "value": "2027-09-30",
+      "sourceUrl": "https://stipendiumhungaricum.hu/apply/",
+      "quote": "2027-09-30"
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].dates.deadline",
-        "problem": "The deadline is missing but available in the source."
+        "field": "funding.tuitionCovered",
+        "problem": "The draft states tuition is not covered, but the source explicitly states all tuition fees will be covered."
       },
       {
-        "field": "cycles[0].status",
-        "problem": "The status is upcoming, but the application cycle is currently open based on the provided timeline."
+        "field": "cycles[0].dates.deadline",
+        "problem": "The deadline is missing from the cycle dates."
+      },
+      {
+        "field": "cycles[0].dates.studyStart",
+        "problem": "The study start date is missing from the cycle dates."
       }
     ],
     "fixes": {
-      "cycles[0].dates.deadline": "2027-01-15"
+      "funding.tuitionCovered": true,
+      "cycles[0].dates.deadline": "2027-01-15",
+      "cycles[0].dates.studyStart": "2027-09-30"
     },
     "passedFields": [
       "fundedLevels",
@@ -64,13 +70,13 @@
       "fields",
       "eligibility.nationalities",
       "eligibility.other",
-      "funding.type",
-      "funding.otherBenefits",
-      "guide.steps",
       "guide.documents",
       "details",
+      "cycles[0].apply.url",
       "cycles[0].label",
-      "cycles[0].dates.deadline"
+      "funding.tuitionCovered",
+      "cycles[0].dates.deadline",
+      "cycles[0].dates.studyStart"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:2",
@@ -81,7 +87,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 10493,
-    "outputTokens": 2505
+    "inputTokens": 10178,
+    "outputTokens": 3659
   }
 }
