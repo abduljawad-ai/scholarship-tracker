@@ -132,7 +132,7 @@
         "2026-12-11": 34,
         "2026-12-12": 29,
         "2026-12-13": 32,
-        "2026-12-14": 54
+        "2026-12-14": 57
       },
       "tokensByDay": {
         "2026-12-01": 113911,
@@ -148,7 +148,7 @@
         "2026-12-11": 61086,
         "2026-12-12": 42048,
         "2026-12-13": 46575,
-        "2026-12-14": 118914
+        "2026-12-14": 130750
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -170,7 +170,7 @@
             "2026-12-11": 5,
             "2026-12-12": 4,
             "2026-12-13": 4,
-            "2026-12-14": 7
+            "2026-12-14": 8
           },
           "tokensByDay": {
             "2026-12-01": 8376,
@@ -186,7 +186,7 @@
             "2026-12-11": 8408,
             "2026-12-12": 4922,
             "2026-12-13": 7167,
-            "2026-12-14": 15794
+            "2026-12-14": 19573
           },
           "cooldownUntil": null,
           "lastError": null,
@@ -212,7 +212,7 @@
             "2026-12-11": 5,
             "2026-12-12": 4,
             "2026-12-13": 4,
-            "2026-12-14": 7
+            "2026-12-14": 8
           },
           "tokensByDay": {
             "2026-12-01": 10260,
@@ -228,7 +228,7 @@
             "2026-12-11": 8639,
             "2026-12-12": 4929,
             "2026-12-13": 5615,
-            "2026-12-14": 15115
+            "2026-12-14": 19515
           },
           "cooldownUntil": "2026-12-01T18:01:04.926Z",
           "lastError": "lease failed",
@@ -267,7 +267,7 @@
             "2026-12-11": 4,
             "2026-12-12": 4,
             "2026-12-13": 4,
-            "2026-12-14": 7
+            "2026-12-14": 8
           },
           "tokensByDay": {
             "2026-12-01": 6720,
@@ -283,7 +283,7 @@
             "2026-12-11": 5788,
             "2026-12-12": 5200,
             "2026-12-13": 5576,
-            "2026-12-14": 15048
+            "2026-12-14": 18705
           },
           "cooldownUntil": "2026-12-01T18:09:19.759Z",
           "lastError": "lease failed",
@@ -510,7 +510,7 @@
         "2026-12-11": 69,
         "2026-12-12": 82,
         "2026-12-13": 79,
-        "2026-12-14": 141
+        "2026-12-14": 144
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -526,7 +526,7 @@
         "2026-12-11": 195414,
         "2026-12-12": 239754,
         "2026-12-13": 238832,
-        "2026-12-14": 427970
+        "2026-12-14": 435381
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -587,7 +587,7 @@
             "2026-12-11": 35,
             "2026-12-12": 26,
             "2026-12-13": 26,
-            "2026-12-14": 48
+            "2026-12-14": 50
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -603,7 +603,7 @@
             "2026-12-11": 93742,
             "2026-12-12": 69345,
             "2026-12-13": 79579,
-            "2026-12-14": 151279
+            "2026-12-14": 156418
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -664,7 +664,7 @@
             "2026-12-11": 11,
             "2026-12-12": 29,
             "2026-12-13": 27,
-            "2026-12-14": 41
+            "2026-12-14": 42
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -680,7 +680,7 @@
             "2026-12-11": 32595,
             "2026-12-12": 86433,
             "2026-12-13": 80672,
-            "2026-12-14": 121501
+            "2026-12-14": 123773
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -7365,19 +7365,28 @@
     "gates-cambridge-scholarship": {
       "seedId": "program:gates-cambridge-scholarship",
       "programId": "gates-cambridge-scholarship",
-      "status": "researching",
-      "verification": null,
-      "passedFields": [],
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fundedLevels",
+        "funding.type",
+        "details",
+        "cycles[0].label"
+      ],
       "attempts": 1,
-      "notes": null,
-      "sources": [],
-      "sourceHashes": {},
-      "lastResearchedAt": null,
-      "turns": 0,
-      "fetches": 0,
+      "notes": "The Gates Cambridge Scholarship, offered by the Gates Cambridge Trust in the UK, provides around 70 fully‑funded postgraduate scholarships each year to outstanding international applicants for any Cambridge postgraduate programme. Selection is based on intellectual ability, course choice, commitment to improving lives and leadership potential.",
+      "sources": [
+        "https://www.gatescambridge.org/programme/the-scholarship/"
+      ],
+      "sourceHashes": {
+        "https://www.gatescambridge.org/programme/the-scholarship/": "ceac254e16dcf2f854748c002fc28756a80291069365e38b83356968675ef9ec"
+      },
+      "lastResearchedAt": "2026-12-14T15:20:54.901Z",
+      "turns": 3,
+      "fetches": 1,
       "searches": 0,
-      "inputTokens": 0,
-      "outputTokens": 0,
+      "inputTokens": 6313,
+      "outputTokens": 2104,
       "lastError": null,
       "updatedAt": "2026-12-14T15:20:54.901Z"
     },
@@ -7402,6 +7411,25 @@
     },
     "candidate:giki-students-qimam-fellowship-pakistan-2026-2026": {
       "seedId": "candidate:giki-students-qimam-fellowship-pakistan-2026-2026",
+      "programId": null,
+      "status": "researching",
+      "verification": null,
+      "passedFields": [],
+      "attempts": 1,
+      "notes": null,
+      "sources": [],
+      "sourceHashes": {},
+      "lastResearchedAt": null,
+      "turns": 0,
+      "fetches": 0,
+      "searches": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "lastError": null,
+      "updatedAt": "2026-12-14T15:20:54.901Z"
+    },
+    "candidate:scholarship-holders-stipendium-hungaricum-scholarship-2026": {
+      "seedId": "candidate:scholarship-holders-stipendium-hungaricum-scholarship-2026",
       "programId": null,
       "status": "researching",
       "verification": null,
