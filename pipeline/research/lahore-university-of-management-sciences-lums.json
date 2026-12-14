@@ -1,7 +1,7 @@
 {
   "programId": "lahore-university-of-management-sciences-lums",
   "seedId": "lums-financial-aid-program",
-  "researchedAt": "2026-12-14T15:20:54.901Z",
+  "researchedAt": "2026-12-14T22:18:03.313Z",
   "notes": "The Lahore University of Management Sciences (LUMS) provides financial aid and scholarship opportunities for students, including the National Outreach Programme. The official website serves as the primary portal for information regarding these financial support mechanisms for both undergraduate and graduate programmes.",
   "sources": [
     {
@@ -23,12 +23,6 @@
       "value": "https://lums.edu.pk/financial-aid",
       "sourceUrl": "https://lums.edu.pk/financial-aid",
       "quote": "Financial Aid and Scholarships"
-    },
-    {
-      "field": "funding.type",
-      "value": "partial",
-      "sourceUrl": "https://lums.edu.pk/financial-aid",
-      "quote": "Financial Aid and Scholarships"
     }
   ],
   "verifier": {
@@ -36,15 +30,11 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicantStages field includes 'bachelor' and 'master' which are also listed in fundedLevels, implying the scholarship is for students already enrolled in those programs. However, the draft does not clarify if this is for current students or prospective applicants, and the provided excerpts do not confirm the eligibility criteria for applicant stages."
-      },
-      {
-        "field": "funding.type",
-        "problem": "The funding type is set to 'unknown' but the page title and content confirm it is 'financial aid' and 'scholarships'."
+        "problem": "The applicantStages field includes bachelor and master, which are levels being funded, rather than the current stage of the applicant. The provided excerpts do not specify the applicant's current stage requirements for financial aid."
       }
     ],
     "fixes": {
-      "funding.type": "scholarship"
+      "applicantStages": []
     },
     "passedFields": [
       "fundedLevels",
@@ -52,11 +42,10 @@
       "eligibility.nationalities",
       "details",
       "cycles[0].apply.url",
-      "cycles[0].label",
-      "funding.type"
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -64,7 +53,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 9031,
-    "outputTokens": 1773
+    "inputTokens": 8993,
+    "outputTokens": 1652
   }
 }
