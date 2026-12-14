@@ -1,8 +1,8 @@
 {
   "programId": "gates-cambridge-scholarship",
   "seedId": "program:gates-cambridge-scholarship",
-  "researchedAt": "2026-12-14T15:43:47.444Z",
-  "notes": "The Gates Cambridge Scholarship is a prestigious, fully-funded program for international students to pursue postgraduate degrees at the University of Cambridge. It focuses on academic excellence, leadership potential, and a commitment to improving the lives of others.",
+  "researchedAt": "2026-12-14T16:16:08.549Z",
+  "notes": "The Gates Cambridge Scholarship, offered by the Gates Cambridge Trust in the UK, provides around 70 fully funded postgraduate scholarships each year to outstanding international applicants for any Cambridge subject, with selection based on intellectual ability, course choice, commitment to improving lives, and leadership potential.",
   "sources": [
     {
       "url": "https://www.gatescambridge.org/programme/the-scholarship/",
@@ -11,44 +11,18 @@
       "class": "official-provider"
     }
   ],
-  "support": [
-    {
-      "field": "eligibility.nationalities",
-      "value": [
-        "PK"
-      ],
-      "sourceUrl": "https://www.gatescambridge.org/programme/the-scholarship/",
-      "quote": "Each year Gates Cambridge offers around 70 full-cost scholarships to outstanding applicants from countries outside the UK to pursue a postgraduate degree in any subject available at the University of Cambridge."
-    },
-    {
-      "field": "eligibility.other",
-      "value": [
-        "outstanding intellectual ability",
-        "reasons for choice of course",
-        "a commitment to improving the lives of others",
-        "leadership potential"
-      ],
-      "sourceUrl": "https://www.gatescambridge.org/programme/the-scholarship/",
-      "quote": "The selection criteria are:\noutstanding intellectual ability\nreasons for choice of course\na commitment to improving the lives of others\nleadership potential"
-    }
-  ],
+  "support": [],
   "verifier": {
     "ok": false,
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicant must hold a bachelor's degree to apply for a PhD, or be a bachelor's student/graduate for a master's. The current draft lists 'bachelor' and 'master' as applicant stages, which is inconsistent with the requirement to hold a degree to pursue postgraduate studies."
-      },
-      {
-        "field": "cycles[0].status",
-        "problem": "The status is set to upcoming, but no deadline or opening date is provided to verify this status."
+        "problem": "The applicantStages field is incorrectly populated with 'master' for a PhD scholarship; applicants for postgraduate degrees must hold a bachelor's degree."
       }
     ],
     "fixes": {},
     "passedFields": [
       "fundedLevels",
-      "fields",
-      "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
       "details",
@@ -56,14 +30,14 @@
     ],
     "provider": "gemini",
     "keyLabel": "gemini:8",
-    "warning": "same-provider-key",
-    "independent": false
+    "warning": null,
+    "independent": true
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6627,
-    "outputTokens": 2341
+    "inputTokens": 6322,
+    "outputTokens": 3131
   }
 }
