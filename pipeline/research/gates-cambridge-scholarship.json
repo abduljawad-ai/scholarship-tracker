@@ -1,8 +1,8 @@
 {
   "programId": "gates-cambridge-scholarship",
   "seedId": "program:gates-cambridge-scholarship",
-  "researchedAt": "2026-12-14T16:16:08.549Z",
-  "notes": "The Gates Cambridge Scholarship, offered by the Gates Cambridge Trust in the UK, provides around 70 fully funded postgraduate scholarships each year to outstanding international applicants for any Cambridge subject, with selection based on intellectual ability, course choice, commitment to improving lives, and leadership potential.",
+  "researchedAt": "2026-12-14T22:18:03.313Z",
+  "notes": "The Gates Cambridge Scholarship, offered by the Gates Cambridge Trust in the United Kingdom, provides around 70 fully funded postgraduate scholarships each year to international applicants for any subject at Cambridge, selecting candidates based on intellectual ability, course choice, commitment to improving lives, and leadership potential.",
   "sources": [
     {
       "url": "https://www.gatescambridge.org/programme/the-scholarship/",
@@ -11,25 +11,40 @@
       "class": "official-provider"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "eligibility.nationalities",
+      "value": [
+        "PK"
+      ],
+      "sourceUrl": "https://www.gatescambridge.org/programme/the-scholarship/",
+      "quote": "Each year Gates Cambridge offers around 70 full-cost scholarships to outstanding applicants from countries outside the UK to pursue a postgraduate degree in any subject available at the University of Cambridge."
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicantStages field is incorrectly populated with 'master' for a PhD scholarship; applicants for postgraduate degrees must hold a bachelor's degree."
+        "problem": "The draft lists 'master' as an applicant stage, but the scholarship is for postgraduate study (master/phd), meaning applicants should be at the bachelor or master level. The draft incorrectly includes 'bachelor' and 'master' as applicant stages without evidence that these are the only eligible stages or that they are correctly mapped."
+      },
+      {
+        "field": "eligibility.nationalities",
+        "problem": "The excerpt states applicants must be from 'countries outside the UK', but does not explicitly confirm Pakistan is eligible."
       }
     ],
-    "fixes": {},
+    "fixes": {
+      "eligibility.nationalities": null
+    },
     "passedFields": [
       "fundedLevels",
-      "eligibility.other",
       "funding.type",
       "details",
-      "cycles[0].label"
+      "cycles[0].label",
+      "eligibility.nationalities"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:2",
     "warning": null,
     "independent": true
   },
@@ -37,7 +52,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6322,
-    "outputTokens": 3131
+    "inputTokens": 6445,
+    "outputTokens": 2564
   }
 }
