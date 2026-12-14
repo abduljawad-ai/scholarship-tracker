@@ -1,7 +1,7 @@
 {
   "programId": "saarc-higher-education-commission-hec-pakistan",
   "seedId": "hec-saarc-chair-fellowship-scholarship",
-  "researchedAt": "2026-12-14T16:16:08.549Z",
+  "researchedAt": "2026-12-14T22:18:03.313Z",
   "notes": "The Bangladesh University of Professionals (BUP) offers scholarships for students from SAARC countries, including Pakistan, for the 2026–27 academic session. The scholarship provides an 80% tuition fee waiver, reducing the cost to US$180 per semester. Applicants must apply directly to BUP and are advised to review all scholarship guidelines regarding expenses.",
   "sources": [
     {
@@ -26,25 +26,21 @@
     },
     {
       "field": "cycles[0].apply.url",
-      "value": "https://internationalstudents.bup.edu.bd/",
+      "value": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/SAARC-Scholarship.aspx",
       "sourceUrl": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/SAARC-Scholarship.aspx",
-      "quote": "Interested Pakistani students may apply directly to BUP"
+      "quote": "Scholarships for SAARC Students at Bangladesh University Of Professionals (BUP), Bangladesh – 2026–27"
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "applicantStages",
-        "problem": "The applicant stages are incorrectly listed as intermediate, bachelor, and master. The scholarship is for admission to BUP, which implies the applicant must hold the degree one level below the funded level (e.g., intermediate for bachelor, bachelor for master, master for PhD)."
-      },
-      {
         "field": "cycles[0].dates.deadline",
-        "problem": "The deadline is missing but provided in the source as 31 December 2026."
+        "problem": "The deadline is explicitly stated as 31 December 2026 in the source."
       },
       {
         "field": "cycles[0].apply.url",
-        "problem": "The apply URL is missing but provided in the source as https://internationalstudents.bup.edu.bd/."
+        "problem": "The apply URL is missing from the draft but provided in the source."
       }
     ],
     "fixes": {
@@ -53,6 +49,7 @@
     },
     "passedFields": [
       "fundedLevels",
+      "applicantStages",
       "fields",
       "eligibility.nationalities",
       "eligibility.other",
@@ -73,7 +70,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 9371,
-    "outputTokens": 2416
+    "inputTokens": 9302,
+    "outputTokens": 2251
   }
 }
