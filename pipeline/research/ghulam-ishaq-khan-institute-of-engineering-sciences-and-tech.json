@@ -1,8 +1,8 @@
 {
   "programId": "ghulam-ishaq-khan-institute-of-engineering-sciences-and-tech",
   "seedId": "giki-undergraduate-scholarships",
-  "researchedAt": "2026-12-13T22:17:58.125Z",
-  "notes": "The GIKI Undergraduate Scholarships and Financial Assistance program offers a range of fully‑funded and partially‑funded scholarships for undergraduate students in engineering and management sciences, with eligibility based on domicile, family income, merit, and need.",
+  "researchedAt": "2026-12-14T15:20:54.901Z",
+  "notes": "The Ghulam Ishaq Khan Institute of Engineering Sciences and Technology (GIKI) offers various undergraduate scholarships and financial assistance programs for students admitted to the institute, including merit-based and need-based awards. These opportunities range from fully funded to partially funded, with specific eligibility criteria based on domicile, family income, and academic performance in the admission test.",
   "sources": [
     {
       "url": "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/",
@@ -17,37 +17,66 @@
       "class": "edu"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "eligibility.other",
+      "value": "KP domiciled with annual family income less than Rs. 1,200,000",
+      "sourceUrl": "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/",
+      "quote": "KP domiciled with annual family income less than Rs. 1,200,000"
+    },
+    {
+      "field": "eligibility.other",
+      "value": "KP domiciled with annual family income less than Rs. 1,200,000 (CMEEF Scholarship)",
+      "sourceUrl": "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/",
+      "quote": "KP domiciled with annual family income less than Rs. 1,200,000"
+    },
+    {
+      "field": "eligibility.other",
+      "value": "KP domiciled with annual family income less than Rs. 840,000 (DWP + PSSF)",
+      "sourceUrl": "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/",
+      "quote": "KP domiciled with annual family income less than Rs. 840,000"
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicant stage for undergraduate scholarships is typically intermediate (students who have completed 12 years of education), but the draft lists 'intermediate' as the stage. If the scholarship is for students already enrolled, it should be 'bachelor'. Given the context of 'admitted in the academic year', the applicant stage is 'intermediate'."
+        "problem": "The applicant stage for undergraduate scholarships is typically intermediate (students applying for bachelor's), but the draft lists it correctly. However, the eligibility list contains redundant entries for KP domiciled students."
       },
       {
-        "field": "cycles[0].status",
-        "problem": "The cycle 2025-2026 is for an academic year that has already passed or is currently ongoing as of 2026-12-14, making 'upcoming' incorrect."
+        "field": "eligibility.other",
+        "problem": "The list contains duplicate and overlapping criteria for KP domiciled students (Rs. 1,200,000 and Rs. 840,000) which are distinct scholarship programs, but the draft lacks clarity on the specific programs."
       }
     ],
-    "fixes": {},
+    "fixes": {
+      "eligibility.other": [
+        "Chief Minister Educational Endowment Fund (CMEEF): KP domiciled with annual family income less than Rs. 1,200,000",
+        "CM-Honhaar Scholarship (Govt. of Punjab): Punjab domiciled with annual family income less than Rs. 500,000",
+        "DWP + PSSF: KP domiciled with annual family income less than Rs. 840,000",
+        "Need-cum-merit basis",
+        "Need basis"
+      ]
+    },
     "passedFields": [
       "fundedLevels",
       "fields",
       "eligibility.nationalities",
-      "details",
-      "cycles[0].label"
+      "funding.type",
+      "funding.otherBenefits",
+      "cycles[0].label",
+      "eligibility.other"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
-    "warning": null,
-    "independent": true
+    "keyLabel": "gemini:2",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 10323,
-    "outputTokens": 3792
+    "inputTokens": 10026,
+    "outputTokens": 2636
   }
 }
