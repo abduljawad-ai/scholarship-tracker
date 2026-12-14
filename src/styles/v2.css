@@ -95,23 +95,23 @@
   --v2-on-error: #690005;
   --v2-error-container: #93000a;
   --v2-on-error-container: #ffdad6;
-  --v2-background: #121412;
-  --v2-on-background: #e2e3e0;
-  --v2-surface: #121412;
-  --v2-surface-dim: #121412;
-  --v2-surface-bright: #383a38;
-  --v2-surface-container-lowest: #0c0f0d;
-  --v2-surface-container-low: #1a1c1a;
-  --v2-surface-container: #1e201e;
-  --v2-surface-container-high: #282a29;
-  --v2-surface-container-highest: #333533;
-  --v2-on-surface: #e2e3e0;
-  --v2-surface-variant: #414844;
-  --v2-on-surface-variant: #c1c8c2;
-  --v2-outline: #8b938d;
-  --v2-outline-variant: #414844;
-  --v2-inverse-surface: #e2e3e0;
-  --v2-inverse-on-surface: #2f312f;
+  --v2-background: #131313;
+  --v2-on-background: #e3e3e3;
+  --v2-surface: #131313;
+  --v2-surface-dim: #131313;
+  --v2-surface-bright: #3a3a3a;
+  --v2-surface-container-lowest: #0d0d0d;
+  --v2-surface-container-low: #1b1b1b;
+  --v2-surface-container: #1f1f1f;
+  --v2-surface-container-high: #292929;
+  --v2-surface-container-highest: #353535;
+  --v2-on-surface: #e3e3e3;
+  --v2-surface-variant: #434343;
+  --v2-on-surface-variant: #c2c2c2;
+  --v2-outline: #8d8d8d;
+  --v2-outline-variant: #434343;
+  --v2-inverse-surface: #e3e3e3;
+  --v2-inverse-on-surface: #303030;
   --v2-inverse-primary: #3e6653;
 
   --h-open: #7fd88f;
@@ -255,11 +255,11 @@
     display: flex;
     flex-direction: column;
     min-height: 100vh;
+    /* One flat background for the whole page. The old pair of green radial
+       washes tinted the paper unevenly, so anything with its own fill — the
+       search strip, the search pill, the filter button — read as a separate
+       rectangle pasted on top. With a single colour nothing can look detached. */
     background-color: var(--v2-background);
-    background-image:
-      radial-gradient(circle at 12% 18%, color-mix(in srgb, var(--v2-primary) 5%, transparent) 0%, transparent 34%),
-      radial-gradient(circle at 88% 8%, color-mix(in srgb, var(--v2-secondary) 4%, transparent) 0%, transparent 30%);
-    background-attachment: fixed;
   }
 
   .hy-shell {
@@ -1040,12 +1040,12 @@
   }
 
   .hero-wave__mint {
-    fill: #dcebe1;
+    fill: #e6e3dc;
     fill-opacity: 0.76;
   }
 
   .hero-wave__cream {
-    fill: #f4efe6;
+    fill: #f4f1ea;
     fill-opacity: 0.92;
   }
 
@@ -1053,18 +1053,21 @@
     fill: var(--v2-surface);
   }
 
+  /* The wave is a neutral fade out of the photograph into the page. It used to
+     carry an emerald tint, which drew a coloured band across the top of the
+     listing and made the page look like two different surfaces. */
   [data-theme='dark'] .hero-wave__veil {
-    fill: #a5d0b8;
-    fill-opacity: 0.12;
+    fill: #ffffff;
+    fill-opacity: 0.05;
   }
 
   [data-theme='dark'] .hero-wave__mint {
-    fill: #1b4332;
-    fill-opacity: 0.52;
+    fill: #2b2b2b;
+    fill-opacity: 0.5;
   }
 
   [data-theme='dark'] .hero-wave__cream {
-    fill: #1e241f;
+    fill: #1a1a1a;
     fill-opacity: 0.82;
   }
 
@@ -1184,8 +1187,9 @@
     top: 0;
     z-index: 30;
     margin-inline: -16px;
-    padding: 10px 16px 0;
-    background: color-mix(in srgb, var(--v2-surface) 92%, transparent);
+    padding: 10px 16px 8px;
+    /* Same colour as the page, so the sticky strip has no visible edge. */
+    background: var(--v2-background);
     display: flex;
     flex-wrap: nowrap;
     align-items: center;
@@ -1215,27 +1219,18 @@
     min-height: 48px;
     padding: 1px 1px 1px 16px;
     border-radius: 999px;
-    background: color-mix(in srgb, #fff 75%, transparent);
-    border: 1px solid color-mix(in srgb, #fff 90%, transparent);
-    box-shadow:
-      0 0 0 1px color-mix(in srgb, var(--v2-outline-variant) 65%, transparent),
-      0 4px 20px color-mix(in srgb, var(--v2-primary) 5%, transparent);
+    /* No fill of its own: the search field is drawn on the page background.
+       A hairline is the only thing that separates it from the paper. */
+    background: transparent;
+    border: 1px solid var(--v2-outline);
     transition:
       border-color 150ms ease-out,
       box-shadow 150ms ease-out;
   }
 
-  [data-theme='dark'] .lp-searchbar {
-    background: color-mix(in srgb, var(--v2-surface-container-low) 75%, transparent);
-    border-color: color-mix(in srgb, #fff 10%, transparent);
-    box-shadow: 0 0 0 1px var(--v2-outline-variant);
-  }
-
   .lp-searchbar:focus-within {
     border-color: var(--v2-primary);
-    box-shadow:
-      0 0 0 1px var(--v2-primary),
-      0 4px 22px color-mix(in srgb, var(--v2-primary) 12%, transparent);
+    box-shadow: 0 0 0 1px var(--v2-primary);
   }
 
   .lp-searchbar__icon {
@@ -1321,25 +1316,17 @@
     min-height: 44px;
     padding: 0;
     border-radius: 999px;
-    border: 1px solid color-mix(in srgb, #fff 90%, transparent);
-    background: color-mix(in srgb, #fff 75%, transparent);
+    /* Same rule as the search field: hairline only, no fill. */
+    border: 1px solid var(--v2-outline);
+    background: transparent;
     color: var(--v2-on-surface);
     font-family: var(--font-body);
     font-size: 13px;
     line-height: 18px;
     font-weight: 700;
-    box-shadow:
-      0 0 0 1px color-mix(in srgb, var(--v2-outline-variant) 65%, transparent),
-      0 4px 20px color-mix(in srgb, var(--v2-primary) 5%, transparent);
     transition:
       border-color 150ms ease-out,
       color 150ms ease-out;
-  }
-
-  [data-theme='dark'] .lp-filterbar__trigger {
-    background: color-mix(in srgb, var(--v2-surface-container-low) 75%, transparent);
-    border-color: color-mix(in srgb, #fff 10%, transparent);
-    box-shadow: 0 0 0 1px var(--v2-outline-variant);
   }
 
   .lp-filterbar__trigger-label {
