@@ -37,9 +37,9 @@ on:
         type: boolean
         default: false
       discovery:
-        description: 'Add pending discovery candidates to the seed queue'
+        description: 'Search for new official scholarships (on by default; uncheck to skip)'
         type: boolean
-        default: false
+        default: true
       force:
         description: 'Run even if today already succeeded'
         type: boolean
@@ -118,6 +118,15 @@ jobs:
           GEMINI_MODEL: 'gemini-3.1-flash-lite'
           PIPELINE_RUN_BUDGET_MS: '2100000'
           PIPELINE_CONCURRENCY: '4'
+          # Discovery runs before the research queue on every run now. Keep it
+          # bounded so it cannot eat the 35-minute research budget: two rounds,
+          # at most 12 search queries, and 40 page fetches.
+          PIPELINE_DISCOVERY_ROUNDS: '2'
+          PIPELINE_DISCOVERY_QUERIES: '12'
+          PIPELINE_DISCOVERY_FETCHES: '40'
+          PIPELINE_DISCOVERY_CANDIDATES: '8'
+          PIPELINE_SEARCH_QUERIES: '12'
+          PIPELINE_SEARCH_FETCHES: '24'
           # A no-capacity session must pause in seconds, not block 30 min and blow
           # past the run budget. 5 min bounds the wait; leftover resumes next run.
           PIPELINE_LEASE_WAIT_MS: '300000'
@@ -190,8 +199,13 @@ jobs:
           set -uo pipefail
           FORCE_FLAG=""
           if [ "${{ inputs.force_search }}" = "true" ]; then FORCE_FLAG="--force-search"; fi
-          DISCOVERY_FLAG=""
-          if [ "${{ inputs.discovery }}" != "true" ]; then DISCOVERY_FLAG="--no-discovery"; fi
+          # Discovery searches for official pages the registry does not list.
+          # Scheduled runs always search; a manual dispatch follows its box.
+          # Without this the nightly run only refreshed programs it already knew.
+          DISCOVERY_FLAG="--no-discovery"
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.discovery }}" = "true" ]; then
+            DISCOVERY_FLAG=""
+          fi
 
           # Retry only when the run did NO work. Per-program failures such as
           # "no page read" are deterministic: re-running the whole pipeline

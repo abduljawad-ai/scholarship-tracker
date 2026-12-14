@@ -258,6 +258,11 @@ keeps its progress.
 - **Reports:** `pipeline/runs/<runId>.json`, uploaded as the `pipeline-reports` artifact
 - **Audit trail:** `pipeline/research/<programId>.json`, one file per scholarship
 - **Commits:** one per finished scholarship, pushed immediately (`PIPELINE_PUSH=1`)
+- **Discovery:** every run starts by searching for scholarships the registry does not
+  list — provider index pages, sitemaps and feeds, plus a web search API filtered to
+  official hosts. Findings are queued in `pipeline/candidates.json` and then researched,
+  verified and published under the same official-host rules as everything else. Bounded
+  to 2 rounds, 12 queries and 40 fetches per run so it cannot eat the research budget.
 
 A manual dispatch always checks out `main`, so a feature branch can never publish data.
 

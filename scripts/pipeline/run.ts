@@ -4,14 +4,44 @@
 import type { OrchestratorOptions, OrchestratorResult } from "./orchestrator"
 import { runPipeline as runOrchestrator } from "./orchestrator"
 import { createCommitQueue } from "./commit"
+import { discoverNewSources, discoveryReportOf, markPublishedCandidates } from "./discover-stage"
 import { setRunStatusLive } from "./publish"
 import { writeReport } from "./report"
+import { createFileStore } from "./state"
 
 export type RunOptions = OrchestratorOptions
 export type RunResult = OrchestratorResult
 
 export async function runPipeline(options: RunOptions): Promise<RunResult> {
-  const result = await runOrchestrator(options)
+  const store = options.store ?? createFileStore(options.config.statePath)
+  const runOptions: RunOptions = { ...options, store }
+
+  // Discovery only queues candidates, but it does spend provider calls. Dry
+  // runs and maintenance runs skip it; a live run with discovery enabled
+  // searches first so a page found tonight can be researched in the same run.
+  const discovery =
+    options.discovery && options.allowLive && !options.dryRun
+      ? await discoverNewSources({
+          config: options.config,
+          router: options.router,
+          store,
+          now: options.now,
+          fetchImpl: options.fetchImpl,
+          sleep: options.sleep,
+          forceSearch: options.forceSearch,
+        })
+      : null
+
+  const result = await runOrchestrator(runOptions)
+
+  if (discovery !== null) {
+    const promoted = markPublishedCandidates(options.config, options.now)
+    result.report.candidates =
+      (discovery.surface?.accepted.length ?? 0) + (discovery.search?.candidates.length ?? 0)
+    result.report.promoted = promoted
+    result.report.discovery = discoveryReportOf(discovery)
+    result.report.warnings.push(...discovery.errors)
+  }
 
   if (!options.dryRun) writeReport(options.config, result.report)
 
@@ -37,6 +67,7 @@ export async function runPipeline(options: RunOptions): Promise<RunResult> {
       runId: result.summary.runId,
       statePath: options.config.statePath,
       runStatusPath: live ? options.config.runStatusPath : undefined,
+      ...(discovery !== null ? { extraPaths: [options.config.candidatesPath] } : {}),
     })
     if (commit.error !== null) {
       result.report.warnings.push(`run status commit failed: ${commit.error}`)

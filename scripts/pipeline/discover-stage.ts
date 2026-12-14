@@ -1,0 +1,152 @@
+// Discovery stage: search for official scholarships the registry does not list.
+//
+// Nightly runs used to skip this surface entirely, so the site only ever
+// refreshed programs it already knew. This stage runs both discovery surfaces
+// before the research queue:
+//   - the registry surfaces (provider index pages, sitemaps, feeds), and
+//   - the search API surface (Brave/Exa/Tavily), filtered to official hosts.
+// Everything it finds is a candidate in `pipeline/candidates.json`. Research,
+// verification and the official-host gate still decide what publishes.
+import { loadProgramsFrom } from "../../src/lib/data"
+import {
+  loadCandidates,
+  mergeCandidates,
+  pruneCandidates,
+  runDiscovery,
+  saveCandidates,
+  type DiscoveryResult,
+} from "./discover"
+import type { FetchLike } from "./http"
+import { normalizeUrlKey } from "./provenance"
+import { runSearchDiscovery, type SearchDiscoveryResult } from "./search/discover"
+import { loadSourcesWithDiscovered } from "./sources"
+import type { StateStore } from "./state"
+import type { DiscoveryRunReport, PipelineConfig, Router } from "./types"
+
+export interface DiscoverStageOptions {
+  config: PipelineConfig
+  router: Router
+  store: StateStore
+  now: Date
+  fetchImpl?: FetchLike
+  sleep?: (ms: number) => Promise<void>
+  random?: () => number
+  /** Manual runs may bypass the 20-hour search guard. */
+  forceSearch?: boolean
+}
+
+export interface DiscoverStageResult {
+  surface: DiscoveryResult | null
+  search: SearchDiscoveryResult | null
+  /** Discovery failures are reported, never fatal. */
+  errors: string[]
+}
+
+function messageOf(err: unknown): string {
+  return err instanceof Error ? err.message : String(err)
+}
+
+export async function discoverNewSources(
+  options: DiscoverStageOptions,
+): Promise<DiscoverStageResult> {
+  const { config, router, store, now } = options
+  const sources = loadSourcesWithDiscovered(config.registryPath, config.discoveredSourcesPath)
+  const errors: string[] = []
+  let surface: DiscoveryResult | null = null
+  let search: SearchDiscoveryResult | null = null
+
+  try {
+    surface = await runDiscovery({
+      config,
+      router,
+      store,
+      sources,
+      now,
+      fetchImpl: options.fetchImpl,
+      budgets: config.discovery,
+      sleep: options.sleep,
+      random: options.random,
+    })
+    errors.push(...surface.errors)
+  } catch (err) {
+    errors.push(`discovery failed: ${messageOf(err)}`)
+  }
+
+  try {
+    search = await runSearchDiscovery({
+      config,
+      router,
+      store,
+      sources,
+      now,
+      fetchImpl: options.fetchImpl,
+      sleep: options.sleep,
+      random: options.random,
+      force: options.forceSearch,
+    })
+    errors.push(...search.errors)
+  } catch (err) {
+    errors.push(`search discovery failed: ${messageOf(err)}`)
+  }
+
+  if (search !== null && search.candidates.length > 0) {
+    const existing = loadCandidates(config.candidatesPath)
+    const merged = mergeCandidates(existing, search.candidates, 200)
+    saveCandidates(config.candidatesPath, pruneCandidates(merged, now))
+  }
+
+  return { surface, search, errors }
+}
+
+/** The discovery fields of the run report; null when discovery did not run. */
+export function discoveryReportOf(result: DiscoverStageResult): DiscoveryRunReport | null {
+  const { surface, search } = result
+  if (surface === null && search === null && result.errors.length === 0) return null
+
+  return {
+    rounds: surface?.rounds ?? [],
+    fetched: surface?.fetched ?? 0,
+    accepted: surface?.accepted.length ?? 0,
+    queries: surface?.queries ?? [],
+    stopReason: surface?.stopReason ?? "none",
+    errors: result.errors,
+    ...(search
+      ? {
+          search: {
+            queries: search.queries,
+            calls: search.calls,
+            fetched: search.fetched,
+            candidates: search.candidates.length,
+            stopReason: search.stopReason,
+            skipped: search.skipped,
+            errors: search.errors,
+          },
+        }
+      : {}),
+  }
+}
+
+/**
+ * A candidate that was published in this run stops being pending. The match is
+ * by official URL, which is the URL the research seed was built from.
+ */
+export function markPublishedCandidates(config: PipelineConfig, now: Date): number {
+  const candidates = loadCandidates(config.candidatesPath)
+  if (!candidates.some((item) => item.status === "pending-review")) return 0
+
+  const programs = loadProgramsFrom(config.dataDir)
+  const byUrl = new Map(programs.map((program) => [normalizeUrlKey(program.officialUrl), program.programId]))
+
+  let changed = 0
+  for (const candidate of candidates) {
+    if (candidate.status !== "pending-review") continue
+    const programId = byUrl.get(normalizeUrlKey(candidate.officialUrl))
+    if (programId === undefined) continue
+    candidate.status = "published"
+    candidate.programId = programId
+    changed += 1
+  }
+
+  if (changed > 0) saveCandidates(config.candidatesPath, pruneCandidates(candidates, now))
+  return changed
+}

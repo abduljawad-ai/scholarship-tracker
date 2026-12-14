@@ -27,6 +27,8 @@ export interface CommitQueue {
     runId: string
     statePath?: string
     runStatusPath?: string
+    /** Machine-owned queues that changed this run (e.g. discovery candidates). */
+    extraPaths?: string[]
   }): Promise<CommitResult>
   /** Force-push any commits not yet pushed (call at run end, on any outcome). */
   flush(): Promise<CommitResult>
@@ -143,7 +145,7 @@ export function createCommitQueue(options: CommitQueueOptions): CommitQueue {
     },
 
     commitRunStatus(input) {
-      const paths = [input.statePath, input.runStatusPath].filter(
+      const paths = [input.statePath, input.runStatusPath, ...(input.extraPaths ?? [])].filter(
         (entry): entry is string => typeof entry === "string" && entry.length > 0,
       )
       if (paths.length === 0) return Promise.resolve({ sha: null, error: null })
