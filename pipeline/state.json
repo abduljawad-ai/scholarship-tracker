@@ -510,7 +510,7 @@
         "2026-12-11": 69,
         "2026-12-12": 82,
         "2026-12-13": 79,
-        "2026-12-14": 243
+        "2026-12-14": 244
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -526,7 +526,7 @@
         "2026-12-11": 195414,
         "2026-12-12": 239754,
         "2026-12-13": 238832,
-        "2026-12-14": 720914
+        "2026-12-14": 724405
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -664,7 +664,7 @@
             "2026-12-11": 11,
             "2026-12-12": 29,
             "2026-12-13": 27,
-            "2026-12-14": 86
+            "2026-12-14": 87
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -680,7 +680,7 @@
             "2026-12-11": 32595,
             "2026-12-12": 86433,
             "2026-12-13": 80672,
-            "2026-12-14": 252498
+            "2026-12-14": 255989
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -7869,19 +7869,34 @@
     "the-rhodes-scholarship-2026": {
       "seedId": "candidate:the-rhodes-scholarship-2026",
       "programId": "the-rhodes-scholarship-2026",
-      "status": "researching",
-      "verification": null,
-      "passedFields": [],
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fundedLevels",
+        "fields",
+        "eligibility.minDegree",
+        "eligibility.nationalities",
+        "eligibility.other",
+        "funding.type",
+        "details",
+        "cycles[0].apply.url",
+        "cycles[0].label",
+        "funding.monthlyStipend"
+      ],
       "attempts": 1,
-      "notes": null,
-      "sources": [],
-      "sourceHashes": {},
-      "lastResearchedAt": null,
-      "turns": 0,
-      "fetches": 0,
+      "notes": "The Rhodes Scholarship is a prestigious, fully-funded postgraduate award for international students to study at the University of Oxford. It is merit-based and focuses on developing public-spirited leaders. Applications are currently closed, with the next cycle expected for entry in 2028.",
+      "sources": [
+        "https://www.rhodeshouse.ox.ac.uk/scholarships/the-rhodes-scholarship/"
+      ],
+      "sourceHashes": {
+        "https://www.rhodeshouse.ox.ac.uk/scholarships/the-rhodes-scholarship/": "a6cc05902aaecfc371685b345cdb93d8346d1879dbfd48b9980801e50783e64f"
+      },
+      "lastResearchedAt": "2026-12-14T15:43:47.444Z",
+      "turns": 3,
+      "fetches": 1,
       "searches": 0,
-      "inputTokens": 0,
-      "outputTokens": 0,
+      "inputTokens": 7508,
+      "outputTokens": 1984,
       "lastError": null,
       "updatedAt": "2026-12-14T15:43:47.444Z"
     },
