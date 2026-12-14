@@ -1,8 +1,8 @@
 {
   "programId": "national-university-of-sciences-and-technology-nust-islamaba",
   "seedId": "nust-need-based-financial-aid",
-  "researchedAt": "2026-12-13T22:17:58.125Z",
-  "notes": "The NUST Need-Based Scholarship is a financial aid program provided by the National University of Sciences and Technology (NUST) in Pakistan, designed to support students from underprivileged backgrounds to ensure they are not turned away due to a lack of financial resources. The program is specifically aimed at undergraduate students, and while the university provides information on application procedures and documentation requirements, specific deadlines and funding amounts are not publicly listed on the provided pages.",
+  "researchedAt": "2026-12-14T15:20:54.901Z",
+  "notes": "The NUST Need-Based Scholarship aims to support financially disadvantaged students at the National University of Sciences and Technology in Pakistan. The page highlights NUST’s commitment to inclusivity and describes the scholarship as robust and effective.",
   "sources": [
     {
       "url": "https://nust.edu.pk/admissions/scholarships/",
@@ -19,58 +19,46 @@
   ],
   "support": [
     {
-      "field": "eligibility.other",
-      "value": "Qualifying students from underprivileged backgrounds",
+      "field": "details[1].text",
+      "value": "NUST not only attracts students from across all strata of society, but also ensures that qualifying students from underprivileged backgrounds are not turned away due to lack of financial resources.",
       "sourceUrl": "https://nust.edu.pk/admissions/scholarships/",
       "quote": "NUST not only attracts students from across all strata of society, but also ensures that qualifying students from underprivileged backgrounds are not turned away due to lack of financial resources."
     },
     {
-      "field": "guide.steps",
-      "value": "Submit Need Based Financial Aid Application Form (NFAAF)",
+      "field": "details[1].text",
+      "value": "NUST’s need-based scholarship programme is one of the most robust and effective in the country.",
       "sourceUrl": "https://nust.edu.pk/admissions/scholarships/",
-      "quote": "GUIDELINES TO SUBMIT NEED BASED FINANCIAL AID APPLICATION FORM (NFAAF)"
+      "quote": "NUST’s need-based scholarship programme is one of the most robust and effective in the country."
     },
     {
-      "field": "guide.documents",
-      "value": "NFAAF- Documentation Requirements",
+      "field": "cycles[0].label",
+      "value": "2024-25",
       "sourceUrl": "https://nust.edu.pk/admissions/scholarships/",
-      "quote": "NFAAF- DOCUMENTATION REQUIREMENTS"
+      "quote": "PUNJAB EDUCATIONAL ENDOWMENT FUND (PEEF) SCHOLARSHIPS 2024-25"
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' as the applicant stage, but the scholarship is for students already enrolled in undergraduate programs at NUST, not prospective bachelor students."
+        "field": "cycles[0].label",
+        "problem": "The label 2024-25 refers to a specific external scholarship (PEEF) mentioned on the page, not the NUST Need-Based Scholarship program itself."
       }
     ],
-    "fixes": {
-      "applicantStages": [
-        "bachelor"
-      ]
-    },
+    "fixes": {},
     "passedFields": [
-      "fundedLevels",
-      "fields",
-      "eligibility.nationalities",
-      "eligibility.other",
-      "guide.steps",
-      "guide.documents",
-      "details",
-      "cycles[0].label",
-      "applicantStages"
+      "details"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:2",
-    "warning": "same-provider-key",
-    "independent": false
+    "warning": null,
+    "independent": true
   },
   "usage": {
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 8716,
-    "outputTokens": 2239
+    "inputTokens": 8603,
+    "outputTokens": 4139
   }
 }
