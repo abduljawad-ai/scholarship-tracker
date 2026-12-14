@@ -73,10 +73,11 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
       - name: Skip when today's run already succeeded
         id: guard
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.force != 'true')
+        # A boolean input is a boolean in the `inputs` context; comparing it to
+        # the string 'true' is never equal, so the guard ignored the box and
+        # skipped every manual dispatch. `!inputs.force` is the real test.
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.force)
         continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           set -uo pipefail
           # Several cron slots exist because GitHub drops some. The first one to
@@ -84,15 +85,13 @@ jobs:
           # "Today" means the Asia/Karachi day, which starts at 19:00 UTC.
           # Convert through the epoch: `date -u -d` would parse "today 00:00"
           # as UTC midnight and miss runs made between 19:00-00:00 UTC.
+          #
+          # Count the commit a real run leaves behind, not a green Actions run:
+          # a slot the guard skipped is green too, so counting those let one
+          # manual no-op (or an early skipped slot) block the night's work.
           start="$(date -u -d "@$(TZ=Asia/Karachi date -d 'today 00:00' +%s)" +%Y-%m-%dT%H:%M:%SZ)"
           echo "Asia/Karachi day started at ${start}."
-          done_today="$(gh run list \
-            --workflow=pipeline.yml \
-            --branch main \
-            --created ">=${start}" \
-            --limit 50 \
-            --json databaseId,status,conclusion \
-            --jq "[.[] | select(.databaseId != ${GITHUB_RUN_ID} and .status == \"completed\" and .conclusion == \"success\")] | length")"
+          done_today="$(git log --since="${start}" --format=%H --grep="data: record run" | wc -l | tr -d ' ')"
           if [ "${done_today:-0}" -gt 0 ]; then
             echo "::notice::A pipeline run already succeeded today. Skipping this slot."
             echo "skip=1" >> "$GITHUB_OUTPUT"
