@@ -101,7 +101,7 @@ function programIdForSource(sourceId: string): string {
  * level, stage, date or apply link. A page that lists only other nationalities
  * is not for this tracker either.
  */
-export function discoveredProgramProblem(program: Program): string | null {
+export function discoveredProgramProblem(program: Program, now: Date): string | null {
   const substantive =
     program.fundedLevels.length > 0 ||
     program.applicantStages.length > 0 ||
@@ -111,6 +111,12 @@ export function discoveredProgramProblem(program: Program): string | null {
         cycle.dates.deadline !== null || cycle.dates.opens !== null || cycle.apply.url !== null,
     )
   if (!substantive) return "discovered page has no scholarship evidence"
+
+  // A stale page ("2024-25") is not an opportunity for next year.
+  const years = [...program.title.matchAll(/\b(20\d{2})\b/g)].map((match) => Number(match[1]))
+  if (years.length > 0 && Math.max(...years) < now.getUTCFullYear() - 1) {
+    return "discovered page is out of date"
+  }
 
   const open = program.eligibility.nationalities
   const worldwide = /^(pk|pakistan|global|international|worldwide|all|any)$/i
@@ -771,7 +777,7 @@ export async function runPipeline(options: OrchestratorOptions): Promise<Orchest
         now,
         verification: unverified || seed.verification === "unverified" ? "unverified" : undefined,
       })
-      const discoveryProblem = seed.discovered ? discoveredProgramProblem(program) : null
+      const discoveryProblem = seed.discovered ? discoveredProgramProblem(program, now) : null
       if (discoveryProblem !== null) {
         session.status = "failed"
         session.verification = "failed"

@@ -617,8 +617,10 @@ describe('runPipeline', () => {
   })
 })
 describe('discoveredProgramProblem', () => {
+  const now = new Date('2026-12-14T00:00:00Z')
   const draft = (overrides: Record<string, unknown> = {}) =>
     ({
+      title: 'Example Scholarship 2027',
       fundedLevels: [],
       applicantStages: [],
       funding: { type: 'unknown' },
@@ -633,12 +635,16 @@ describe('discoveredProgramProblem', () => {
     }) as never
 
   test('rejects an official page that carries no scholarship evidence', () => {
-    expect(discoveredProgramProblem(draft())).toBe('discovered page has no scholarship evidence')
+    expect(discoveredProgramProblem(draft(), now)).toBe(
+      'discovered page has no scholarship evidence',
+    )
   })
 
   test('accepts a level, funding type, date or apply link', () => {
-    expect(discoveredProgramProblem(draft({ fundedLevels: ['master'] }))).toBeNull()
-    expect(discoveredProgramProblem(draft({ funding: { type: 'fully-funded' } }))).toBeNull()
+    expect(discoveredProgramProblem(draft({ fundedLevels: ['master'] }), now)).toBeNull()
+    expect(
+      discoveredProgramProblem(draft({ funding: { type: 'fully-funded' } }), now),
+    ).toBeNull()
     expect(
       discoveredProgramProblem(
         draft({
@@ -649,8 +655,22 @@ describe('discoveredProgramProblem', () => {
             },
           ],
         }),
+        now,
       ),
     ).toBeNull()
+  })
+
+  test('rejects a stale page from an earlier admission year', () => {
+    expect(
+      discoveredProgramProblem(
+        draft({
+          title: 'Undergraduate Fellowship Programme 2024-25',
+          fundedLevels: ['bachelor'],
+          eligibility: { nationalities: ['PK'] },
+        }),
+        now,
+      ),
+    ).toBe('discovered page is out of date')
   })
 
   test('rejects a nationality list that cannot include a Pakistani student', () => {
@@ -658,17 +678,19 @@ describe('discoveredProgramProblem', () => {
       fundedLevels: ['master'],
       eligibility: { nationalities: ['TN'] },
     })
-    expect(discoveredProgramProblem(program)).toBe(
+    expect(discoveredProgramProblem(program, now)).toBe(
       'discovered page is not open to Pakistani applicants',
     )
     expect(
       discoveredProgramProblem(
         draft({ fundedLevels: ['master'], eligibility: { nationalities: ['PK'] } }),
+        now,
       ),
     ).toBeNull()
     expect(
       discoveredProgramProblem(
         draft({ fundedLevels: ['master'], eligibility: { nationalities: ['Global'] } }),
+        now,
       ),
     ).toBeNull()
   })

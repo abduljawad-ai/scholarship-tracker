@@ -12,6 +12,9 @@ JSON only. Use only the page text below.
   paid through schools counts when the page states who receives it and how it
   is paid. An index, news item, policy, general admissions page, or a free
   school place with no cash award is false.
+- A page for the provider's own students or home-country citizens is false when
+  it reserves the award for them (for example "Australian citizens or permanent
+  residents", "current UNSW students"). A Pakistani applicant cannot use it.
 - Copy `url` exactly from the page heading. Return one object per page, in the
   same order, including pages that are not scholarships.
 - `title` is the scholarship name as the page writes it. `provider` is the
