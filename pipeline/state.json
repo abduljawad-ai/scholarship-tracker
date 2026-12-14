@@ -529,7 +529,7 @@
         "2026-12-12": 82,
         "2026-12-13": 79,
         "2026-12-14": 337,
-        "2026-12-15": 55
+        "2026-12-15": 57
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -546,7 +546,7 @@
         "2026-12-12": 239754,
         "2026-12-13": 238832,
         "2026-12-14": 1018048,
-        "2026-12-15": 175439
+        "2026-12-15": 181154
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -648,7 +648,7 @@
             "2026-12-12": 27,
             "2026-12-13": 26,
             "2026-12-14": 105,
-            "2026-12-15": 18
+            "2026-12-15": 19
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -665,7 +665,7 @@
             "2026-12-12": 83976,
             "2026-12-13": 78581,
             "2026-12-14": 313405,
-            "2026-12-15": 60936
+            "2026-12-15": 63556
           },
           "cooldownUntil": "2026-12-10T22:36:41.257Z",
           "lastError": "lease failed",
@@ -689,7 +689,7 @@
             "2026-12-12": 29,
             "2026-12-13": 27,
             "2026-12-14": 120,
-            "2026-12-15": 16
+            "2026-12-15": 17
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -706,7 +706,7 @@
             "2026-12-12": 86433,
             "2026-12-13": 80672,
             "2026-12-14": 362907,
-            "2026-12-15": 40808
+            "2026-12-15": 43903
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -6656,7 +6656,7 @@
     "university-of-british-columbia-ubc": {
       "seedId": "ubc-international-scholars-program",
       "programId": "university-of-british-columbia-ubc",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -6670,7 +6670,7 @@
         "cycles[0].label",
         "cycles[0].status"
       ],
-      "attempts": 28,
+      "attempts": 29,
       "notes": "The International Scholars Program at the University of British Columbia (UBC) provides financial support for international undergraduate students. The program requires a specific application process separate from the general university admission, with deadlines for both the application and supporting documents.",
       "sources": [
         "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/"
@@ -6686,7 +6686,7 @@
       "inputTokens": 167461,
       "outputTokens": 44213,
       "lastError": null,
-      "updatedAt": "2026-12-14T16:16:08.549Z"
+      "updatedAt": "2026-12-14T22:18:03.313Z"
     },
     "hec-law-graduates-scholarship-program": {
       "seedId": "hec-law-graduates-scholarship-program",
@@ -7126,14 +7126,14 @@
     "king-abdullah-university-of-science-and-technology-kaust": {
       "seedId": "kaust-fellowship-saudi-arabia",
       "programId": "king-abdullah-university-of-science-and-technology-kaust",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
         "fields",
+        "eligibility.nationalities",
         "details",
-        "cycles[0].label",
-        "funding.tuitionCovered"
+        "cycles[0].label"
       ],
       "attempts": 24,
       "notes": "The KAUST Fellowship is a graduate research program at King Abdullah University of Science and Technology in Saudi Arabia, covering various scientific and engineering disciplines. The provided official page excerpt was a 404 error page, resulting in no specific eligibility, funding, or cycle details being available.",
@@ -7147,12 +7147,12 @@
         "https://admissions.kaust.edu.sa/fees-funding": "a5d63c906a47c2e98f5f25be951d6753442b28c81674f38861a1be8311abd573",
         "https://admissions.kaust.edu.sa/how-to-apply/admission-timelines": "657ff534c06e0ea90ea52b4cc3ef3bf35e6e1cb5ed0241919bd8886f314ebed3"
       },
-      "lastResearchedAt": "2026-12-14T16:16:08.549Z",
-      "turns": 66,
-      "fetches": 24,
+      "lastResearchedAt": "2026-12-14T22:18:03.313Z",
+      "turns": 69,
+      "fetches": 25,
       "searches": 6,
-      "inputTokens": 143338,
-      "outputTokens": 31274,
+      "inputTokens": 150299,
+      "outputTokens": 32669,
       "lastError": null,
       "updatedAt": "2026-12-14T22:18:03.313Z"
     },
