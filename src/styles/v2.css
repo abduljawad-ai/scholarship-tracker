@@ -703,6 +703,18 @@
     position: relative;
   }
 
+  @media (min-width: 768px) {
+    /* The trigger sits in the viewport's top-right corner, off the content
+       column and clear of the subject in the hero photograph. */
+    .lp-menu {
+      position: absolute;
+      top: 50%;
+      right: 16px;
+      z-index: 1;
+      transform: translateY(-50%);
+    }
+  }
+
   .lp-menu__button {
     position: relative;
     isolation: isolate;
@@ -940,7 +952,18 @@
 
   @media (min-width: 640px) {
     .lp-hero-wash__art {
+      /* The frame is 1935x480, so at the 310px band it fits exactly at 1250px
+         wide. Capping the art there and pinning it right shows the whole frame
+         — statue, building, scroll — at its true ratio: at wider viewports the
+         left of the photograph is cut away, never the top. */
+      display: block;
+      width: min(100%, 1250px);
+      margin-inline-start: auto;
       object-position: right center;
+      /* The far left of the frame is the mosque and the empty field. Dissolve
+         it into the paper so the cut edge never reads as a crop. */
+      -webkit-mask-image: linear-gradient(90deg, transparent 0, transparent 22%, #000 48%);
+      mask-image: linear-gradient(90deg, transparent 0, transparent 22%, #000 48%);
     }
   }
 
@@ -957,7 +980,14 @@
 
   @media (min-width: 640px) {
     .lp-hero-wash__dark {
+      /* Same box as the light hero, so the same mask lines up: pinned right,
+         true ratio, mosque dissolved into the paper. */
+      left: auto;
+      width: min(100%, 1250px);
+      background-size: cover;
       background-position: right center;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0, transparent 22%, #000 48%);
+      mask-image: linear-gradient(90deg, transparent 0, transparent 22%, #000 48%);
     }
   }
 
