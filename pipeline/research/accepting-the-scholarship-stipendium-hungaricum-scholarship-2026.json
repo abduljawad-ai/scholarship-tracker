@@ -1,0 +1,71 @@
+{
+  "programId": "accepting-the-scholarship-stipendium-hungaricum-scholarship-2026",
+  "seedId": "candidate:accepting-the-scholarship-stipendium-hungaricum-scholarship-2026",
+  "researchedAt": "2026-12-14T15:43:47.444Z",
+  "notes": "The Stipendium Hungaricum Scholarship, managed by the Tempus Public Foundation, provides administrative guidance for successful applicants to accept their offers via the Dream Apply portal. The process requires timely action within one week of the offer, with specific consequences for failing to meet deadlines or failing to inform the foundation of withdrawal.",
+  "sources": [
+    {
+      "url": "https://stipendiumhungaricum.hu/administrative-duties/accepting-the-scholarship/",
+      "title": "ACCEPTING THE SCHOLARSHIP – Stipendium Hungaricum Scholarship",
+      "parentUrl": null,
+      "class": "official-provider"
+    }
+  ],
+  "support": [
+    {
+      "field": "guide.steps",
+      "value": "Step 5: When you see “Scholarship awarded” or “Conditionally awarded” you can accept or decline your scholarship offer before the given deadline by following the instructions below.",
+      "sourceUrl": "https://stipendiumhungaricum.hu/administrative-duties/accepting-the-scholarship/",
+      "quote": "Step 5: When you see “Scholarship awarded” or “Conditionally awarded” you can accept or decline your scholarship offer before the given deadline by following the instructions below."
+    },
+    {
+      "field": "eligibility.other",
+      "value": "Please note that if you do not make a final decision by the deadline, you will also be excluded from the scholarship.",
+      "sourceUrl": "https://stipendiumhungaricum.hu/administrative-duties/accepting-the-scholarship/",
+      "quote": "Please note that if you do not make a final decision by the deadline, you will also be excluded from the scholarship."
+    },
+    {
+      "field": "guide.tips",
+      "value": "If you receive a conditional offer, you still have the opportunity to accept or decline the conditional offer by the specified deadline.",
+      "sourceUrl": "https://stipendiumhungaricum.hu/administrative-duties/accepting-the-scholarship/",
+      "quote": "If you receive a conditional offer, you still have the opportunity to accept or decline the conditional offer by the specified deadline."
+    },
+    {
+      "field": "cycles[0].apply.url",
+      "value": "https://apply.stipendiumhungaricum.hu",
+      "sourceUrl": "https://stipendiumhungaricum.hu/administrative-duties/accepting-the-scholarship/",
+      "quote": "Step 1: Please log in to the Dream Apply application system at apply.stipendiumhungaricum.hu"
+    }
+  ],
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "cycles[0].apply.url",
+        "problem": "The apply URL is available in the text and should be populated."
+      }
+    ],
+    "fixes": {
+      "cycles[0].apply.url": "https://apply.stipendiumhungaricum.hu"
+    },
+    "passedFields": [
+      "eligibility.other",
+      "guide.steps",
+      "guide.tips",
+      "details",
+      "cycles[0].label",
+      "cycles[0].apply.url"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:2",
+    "warning": "same-provider-key",
+    "independent": false
+  },
+  "usage": {
+    "turns": 3,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 7874,
+    "outputTokens": 2113
+  }
+}
