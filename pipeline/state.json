@@ -132,7 +132,7 @@
         "2026-12-11": 34,
         "2026-12-12": 29,
         "2026-12-13": 32,
-        "2026-12-14": 35
+        "2026-12-14": 37
       },
       "tokensByDay": {
         "2026-12-01": 113911,
@@ -148,7 +148,7 @@
         "2026-12-11": 61086,
         "2026-12-12": 42048,
         "2026-12-13": 46575,
-        "2026-12-14": 65876
+        "2026-12-14": 66870
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -389,7 +389,7 @@
             "2026-12-11": 4,
             "2026-12-12": 3,
             "2026-12-13": 4,
-            "2026-12-14": 4
+            "2026-12-14": 5
           },
           "tokensByDay": {
             "2026-12-01": 9154,
@@ -405,7 +405,7 @@
             "2026-12-11": 9159,
             "2026-12-12": 1502,
             "2026-12-13": 4495,
-            "2026-12-14": 5492
+            "2026-12-14": 5962
           },
           "cooldownUntil": "2026-12-01T18:02:01.890Z",
           "lastError": "lease failed",
@@ -429,7 +429,7 @@
             "2026-12-11": 4,
             "2026-12-12": 3,
             "2026-12-13": 4,
-            "2026-12-14": 3
+            "2026-12-14": 4
           },
           "tokensByDay": {
             "2026-12-01": 8700,
@@ -445,7 +445,7 @@
             "2026-12-11": 8171,
             "2026-12-12": 5588,
             "2026-12-13": 4679,
-            "2026-12-14": 7067
+            "2026-12-14": 7591
           },
           "cooldownUntil": "2026-12-01T18:02:44.934Z",
           "lastError": "lease failed",
@@ -510,7 +510,7 @@
         "2026-12-11": 69,
         "2026-12-12": 82,
         "2026-12-13": 79,
-        "2026-12-14": 88
+        "2026-12-14": 91
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -526,7 +526,7 @@
         "2026-12-11": 195414,
         "2026-12-12": 239754,
         "2026-12-13": 238832,
-        "2026-12-14": 284209
+        "2026-12-14": 295510
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -587,7 +587,7 @@
             "2026-12-11": 35,
             "2026-12-12": 26,
             "2026-12-13": 26,
-            "2026-12-14": 29
+            "2026-12-14": 31
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -603,7 +603,7 @@
             "2026-12-11": 93742,
             "2026-12-12": 69345,
             "2026-12-13": 79579,
-            "2026-12-14": 95838
+            "2026-12-14": 102735
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -664,7 +664,7 @@
             "2026-12-11": 11,
             "2026-12-12": 29,
             "2026-12-13": 27,
-            "2026-12-14": 28
+            "2026-12-14": 29
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -680,7 +680,7 @@
             "2026-12-11": 32595,
             "2026-12-12": 86433,
             "2026-12-13": 80672,
-            "2026-12-14": 85271
+            "2026-12-14": 89675
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -4872,17 +4872,23 @@
     "saarc-higher-education-commission-hec-pakistan": {
       "seedId": "hec-saarc-chair-fellowship-scholarship",
       "programId": "saarc-higher-education-commission-hec-pakistan",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
+        "fundedLevels",
+        "fields",
         "eligibility.nationalities",
+        "eligibility.other",
         "funding.type",
+        "funding.currency",
         "funding.otherBenefits",
+        "details",
         "cycles[0].label",
-        "details"
+        "cycles[0].dates.deadline",
+        "cycles[0].apply.url"
       ],
       "attempts": 26,
-      "notes": "The HEC announcement details a scholarship offered by Bangladesh University of Professionals (BUP) for SAARC students, specifically four seats for Pakistani applicants with an 80% tuition fee waiver for the 2026‑27 academic session, covering a range of faculties and departments.",
+      "notes": "The Bangladesh University of Professionals (BUP) offers scholarships for students from SAARC countries, including Pakistan, for the 2026–27 academic session. The scholarship provides an 80% tuition fee waiver, reducing the cost to US$180 per semester. Applicants must apply directly to BUP and are advised to review all scholarship guidelines regarding expenses.",
       "sources": [
         "https://www.hec.gov.pk/english/HECAnnouncements/Pages/SAARC-Scholarship.aspx",
         "https://www.hec.gov.pk/english/HECAnnouncements/Pages/Announcements.aspx"
@@ -4891,12 +4897,12 @@
         "https://www.hec.gov.pk/english/HECAnnouncements/Pages/SAARC-Scholarship.aspx": "0ca6f529b9a9b76912d53b83987de310c2d71b33cbd7c706d5c8dbe23fc81780",
         "https://www.hec.gov.pk/english/HECAnnouncements/Pages/Announcements.aspx": "bfbadd4e38ac6e097569686469d41d3e0794aaa36009d06b419ecc3900781522"
       },
-      "lastResearchedAt": "2026-12-13T22:17:58.125Z",
-      "turns": 79,
-      "fetches": 40,
+      "lastResearchedAt": "2026-12-14T15:20:54.901Z",
+      "turns": 83,
+      "fetches": 42,
       "searches": 0,
-      "inputTokens": 166955,
-      "outputTokens": 58442,
+      "inputTokens": 176326,
+      "outputTokens": 60863,
       "lastError": null,
       "updatedAt": "2026-12-14T15:20:54.901Z"
     },
@@ -5064,7 +5070,7 @@
     "lahore-university-of-management-sciences-lums": {
       "seedId": "lums-financial-aid-program",
       "programId": "lahore-university-of-management-sciences-lums",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -5074,7 +5080,7 @@
         "cycles[0].apply.url",
         "cycles[0].label"
       ],
-      "attempts": 8,
+      "attempts": 9,
       "notes": "The Lahore University of Management Sciences (LUMS) provides financial aid and scholarship opportunities for students, including the National Outreach Programme. The official website serves as the primary portal for information regarding these financial support mechanisms for both undergraduate and graduate programmes.",
       "sources": [
         "https://lums.edu.pk/financial-aid",
@@ -5091,7 +5097,7 @@
       "inputTokens": 50812,
       "outputTokens": 11134,
       "lastError": null,
-      "updatedAt": "2026-12-13T22:17:58.125Z"
+      "updatedAt": "2026-12-14T15:20:54.901Z"
     },
     "united-states-educational-foundation-in-pakistan-usefp-us-de": {
       "seedId": "usefp-flta-program",
@@ -7045,7 +7051,7 @@
     "lums-national-outreach-programme": {
       "seedId": "lums-national-outreach-programme",
       "programId": "lums-national-outreach-programme",
-      "status": "published",
+      "status": "researching",
       "verification": "passed",
       "passedFields": [
         "fundedLevels",
@@ -7060,7 +7066,7 @@
         "cycles[0].apply.url",
         "cycles[0].label"
       ],
-      "attempts": 20,
+      "attempts": 21,
       "notes": "The LUMS National Outreach Programme (NOP) is a scholarship initiative established in 2001 by the Lahore University of Management Sciences (LUMS) in Pakistan. It aims to provide undergraduate educational opportunities to academically exceptional students from across the country by offering comprehensive financial assistance.",
       "sources": [
         "https://nop.lums.edu.pk/",
@@ -7080,7 +7086,7 @@
       "inputTokens": 163741,
       "outputTokens": 36399,
       "lastError": null,
-      "updatedAt": "2026-12-13T22:17:58.125Z"
+      "updatedAt": "2026-12-14T15:20:54.901Z"
     },
     "usefp-global-ugrad-pakistan": {
       "seedId": "usefp-global-ugrad-pakistan",

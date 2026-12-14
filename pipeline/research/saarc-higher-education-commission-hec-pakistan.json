@@ -1,8 +1,8 @@
 {
   "programId": "saarc-higher-education-commission-hec-pakistan",
   "seedId": "hec-saarc-chair-fellowship-scholarship",
-  "researchedAt": "2026-12-13T22:17:58.125Z",
-  "notes": "The HEC announcement details a scholarship offered by Bangladesh University of Professionals (BUP) for SAARC students, specifically four seats for Pakistani applicants with an 80% tuition fee waiver for the 2026‑27 academic session, covering a range of faculties and departments.",
+  "researchedAt": "2026-12-14T15:20:54.901Z",
+  "notes": "The Bangladesh University of Professionals (BUP) offers scholarships for students from SAARC countries, including Pakistan, for the 2026–27 academic session. The scholarship provides an 80% tuition fee waiver, reducing the cost to US$180 per semester. Applicants must apply directly to BUP and are advised to review all scholarship guidelines regarding expenses.",
   "sources": [
     {
       "url": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/SAARC-Scholarship.aspx",
@@ -19,92 +19,61 @@
   ],
   "support": [
     {
-      "field": "title",
-      "value": "Scholarships for SAARC Students at Bangladesh University Of Professionals (BUP), Bangladesh – 2026–27",
+      "field": "cycles[0].dates.deadline",
+      "value": "2027-01-31",
       "sourceUrl": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/SAARC-Scholarship.aspx",
-      "quote": "Scholarships for SAARC Students at Bangladesh University Of Professionals (BUP), Bangladesh – 2026–27"
+      "quote": "31 January 2027"
     },
     {
-      "field": "provider",
-      "value": "Bangladesh University of Professionals (BUP)",
+      "field": "cycles[0].apply.url",
+      "value": "https://internationalstudents.bup.edu.bd/",
       "sourceUrl": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/SAARC-Scholarship.aspx",
-      "quote": "The Office of International Affairs (OIA), Bangladesh University of Professionals (BUP), Bangladesh"
-    },
-    {
-      "field": "providerType",
-      "value": "university",
-      "sourceUrl": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/SAARC-Scholarship.aspx",
-      "quote": "The Office of International Affairs (OIA), Bangladesh University of Professionals (BUP), Bangladesh"
-    },
-    {
-      "field": "country",
-      "value": "Bangladesh",
-      "sourceUrl": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/SAARC-Scholarship.aspx",
-      "quote": "Scholarships for SAARC Students at Bangladesh University Of Professionals (BUP), Bangladesh – 2026–27"
-    },
-    {
-      "field": "eligibility.nationalities",
-      "value": "PK",
-      "sourceUrl": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/SAARC-Scholarship.aspx",
-      "quote": "For Pakistan, BUP has announced four (04) seats with an 80% tuition fee waiver."
-    },
-    {
-      "field": "funding.type",
-      "value": "partial",
-      "sourceUrl": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/SAARC-Scholarship.aspx",
-      "quote": "an 80% tuition fee waiver"
-    },
-    {
-      "field": "funding.tuitionCovered",
-      "value": false,
-      "sourceUrl": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/SAARC-Scholarship.aspx",
-      "quote": "reducing the tuition fee to US$180 per semester per student"
-    },
-    {
-      "field": "funding.otherBenefits",
-      "value": "80% tuition fee waiver",
-      "sourceUrl": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/SAARC-Scholarship.aspx",
-      "quote": "an 80% tuition fee waiver"
-    },
-    {
-      "field": "cycles[0].label",
-      "value": "2026-2027",
-      "sourceUrl": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/SAARC-Scholarship.aspx",
-      "quote": "Scholarships for SAARC Students at Bangladesh University Of Professionals (BUP), Bangladesh – 2026–27"
-    },
-    {
-      "field": "details",
-      "value": "Faculty of Science & Technology (FST)",
-      "sourceUrl": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/SAARC-Scholarship.aspx",
-      "quote": "Faculty of Science & Technology (FST)"
+      "quote": "Interested Pakistani students may apply directly to BUP"
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "details",
-        "problem": "The list of available faculties and departments is incomplete compared to the source excerpt, which includes 'Faculty of Science & Technology (FST)' and its specific departments."
+        "field": "applicantStages",
+        "problem": "The applicant stages are incorrectly listed as intermediate, bachelor, and master. The scholarship is for admission to BUP, which implies the applicant must hold the degree one level below the funded level (e.g., intermediate for bachelor, bachelor for master, master for PhD)."
+      },
+      {
+        "field": "cycles[0].dates.deadline",
+        "problem": "The deadline is missing but provided in the source as 31 December 2026."
+      },
+      {
+        "field": "cycles[0].apply.url",
+        "problem": "The apply URL is missing but provided in the source as https://internationalstudents.bup.edu.bd/."
       }
     ],
-    "fixes": {},
+    "fixes": {
+      "cycles[0].dates.deadline": "2026-12-31",
+      "cycles[0].apply.url": "https://internationalstudents.bup.edu.bd/"
+    },
     "passedFields": [
+      "fundedLevels",
+      "fields",
       "eligibility.nationalities",
+      "eligibility.other",
       "funding.type",
+      "funding.currency",
       "funding.otherBenefits",
+      "details",
       "cycles[0].label",
-      "details"
+      "cycles[0].dates.deadline",
+      "cycles[0].apply.url"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
-    "warning": null,
-    "independent": true
+    "keyLabel": "gemini:2",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 9770,
-    "outputTokens": 4315
+    "inputTokens": 9371,
+    "outputTokens": 2421
   }
 }
