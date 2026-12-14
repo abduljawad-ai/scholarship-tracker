@@ -1,73 +1,46 @@
 {
   "programId": "mastercard-foundation",
   "seedId": "mastercard-foundation-scholars-program",
-  "researchedAt": "2026-12-11T22:18:07.551Z",
-  "notes": "The Mastercard Foundation Scholars Program is a global initiative implemented through partner universities and NGOs to support students from underrepresented backgrounds. It provides comprehensive financial, academic, and psychosocial support, with application processes managed individually by each partner institution.",
+  "researchedAt": "2026-12-14T15:20:54.901Z",
+  "notes": "The Mastercard Foundation Scholars Program is a global initiative implemented through a network of partner universities and NGOs. It provides comprehensive financial, academic, and psychosocial support to students from underrepresented backgrounds. The program does not have a centralized application process; instead, each partner institution manages its own selection and deadlines.",
   "sources": [
     {
       "url": "https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/",
-      "title": null,
+      "title": "Mastercard Foundation Scholars Program",
       "parentUrl": null,
       "class": "official-provider"
     }
   ],
   "support": [
     {
-      "field": "eligibility.other",
-      "value": "Students from underrepresented backgrounds",
-      "sourceUrl": "https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/",
-      "quote": "The Mastercard Foundation Scholars Program is implemented through our partner universities and NGOs that serve young people from underrepresented backgrounds."
-    },
-    {
-      "field": "funding.otherBenefits",
-      "value": "tuition fees",
-      "sourceUrl": "https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/",
-      "quote": "Financial support includes, but is not limited to, tuition fees, accommodation, books and other academic materials, mentoring, counselling, leadership development, and a return air ticket to a Mastercard Foundation Scholar’s country of origin, if necessary."
-    },
-    {
       "field": "guide.steps",
-      "value": "Research the application guidelines or contact the institution of their choice directly for more information.",
-      "sourceUrl": "https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/",
-      "quote": "We recommend that applicants research the application guidelines or contact the institution of their choice directly for more information."
-    },
-    {
-      "field": "guide.tips",
-      "value": "Check the Program website of the partner institution(s) of your choice for the specific deadline.",
+      "value": "Please check the Program website of the partner institution(s) of your choice for the specific deadline.",
       "sourceUrl": "https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/",
       "quote": "Please check the Program website of the partner institution(s) of your choice for the specific deadline."
-    },
-    {
-      "field": "fundedLevels",
-      "value": "intermediate, bachelor, master",
-      "sourceUrl": "https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/",
-      "quote": "The Mastercard Foundation Scholars Program provides scholarships at the secondary, undergraduate, and master’s levels."
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "fundedLevels",
-        "problem": "The page states the program provides scholarships at the secondary, undergraduate, and master’s levels. These must be mapped to the required format: matric, intermediate, bachelor, master."
-      },
-      {
-        "field": "sources[0].lastVerified",
-        "problem": "The date 2026-12-12 is in the future and invalid for a verification date."
+        "field": "applicantStages",
+        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, which implies students already holding these degrees are applying for the same level. The program is for students pursuing degrees, so the applicant stages should reflect the level prior to the funded level (e.g., intermediate for bachelor, bachelor for master)."
       }
     ],
     "fixes": {},
     "passedFields": [
+      "fundedLevels",
+      "fields",
+      "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
       "funding.otherBenefits",
       "guide.steps",
-      "guide.tips",
       "details",
-      "cycles[0].label",
-      "fundedLevels"
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -75,7 +48,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6762,
-    "outputTokens": 2372
+    "inputTokens": 7608,
+    "outputTokens": 1954
   }
 }
