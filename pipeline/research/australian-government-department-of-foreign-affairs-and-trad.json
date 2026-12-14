@@ -1,51 +1,40 @@
 {
   "programId": "australian-government-department-of-foreign-affairs-and-trad",
   "seedId": "australia-awards-pakistan-intake",
-  "researchedAt": "2026-12-14T15:20:54.901Z",
-  "notes": "The Australia Awards Scholarships for Pakistan are administered by the Australian Government Department of Foreign Affairs and Trade. Applications are currently closed and will reopen in early 2027. No specific dates, eligibility details, or funding specifics are provided on the page.",
+  "researchedAt": "2026-12-14T15:43:47.444Z",
+  "notes": "The official website for the Australia Awards Scholarships in Pakistan is currently inaccessible due to a verification challenge, preventing the extraction of specific program details, eligibility criteria, or application deadlines.",
   "sources": [
     {
       "url": "https://australiaawardspakistan.org/",
-      "title": "Home - Pakistan - Australia Awards - South Asia & Mongolia",
+      "title": "One moment, please...",
       "parentUrl": null,
       "class": "official-provider"
     }
   ],
-  "support": [
-    {
-      "field": "cycles[0].status",
-      "value": "upcoming",
-      "sourceUrl": "https://australiaawardspakistan.org/",
-      "quote": "Applications for Australia Awards Scholarships will reopen in early 2027"
-    }
-  ],
+  "support": [],
   "verifier": {
     "ok": false,
     "problems": [
       {
         "field": "cycles[0].status",
-        "problem": "The cycle status is marked as upcoming, but the page states applications are closed and will reopen in early 2027, which is a future date relative to today (2026-12-14). However, the cycle label 2027-2028 is not explicitly confirmed as the next cycle name in the text."
+        "problem": "The provided source is a verification page and does not contain information to confirm the status as upcoming."
       }
     ],
-    "fixes": {
-      "cycles[0].status": "closed"
-    },
+    "fixes": {},
     "passedFields": [
       "eligibility.nationalities",
-      "details",
-      "cycles[0].label",
-      "cycles[0].status"
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
-    "warning": null,
-    "independent": true
+    "keyLabel": "gemini:2",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6535,
-    "outputTokens": 2110
+    "inputTokens": 5312,
+    "outputTokens": 1072
   }
 }
