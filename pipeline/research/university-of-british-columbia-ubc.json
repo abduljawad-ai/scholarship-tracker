@@ -1,8 +1,8 @@
 {
   "programId": "university-of-british-columbia-ubc",
   "seedId": "ubc-international-scholars-program",
-  "researchedAt": "2026-12-13T22:17:58.125Z",
-  "notes": "The International Scholars Program at the University of British Columbia is an award for international students. Applicants must submit their application by the deadline of December 2 and ensure all documents are submitted by January 31. Early submission is recommended to avoid technical issues.",
+  "researchedAt": "2026-12-14T15:20:54.901Z",
+  "notes": "The International Scholars Program at the University of British Columbia (UBC) provides financial support for international undergraduate students. The program requires a specific application process separate from the general university admission, with deadlines for both the application and supporting documents.",
   "sources": [
     {
       "url": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/",
@@ -13,84 +13,56 @@
   ],
   "support": [
     {
-      "field": "eligibility.nationalities",
-      "value": [
-        "PK"
-      ],
-      "sourceUrl": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/",
-      "quote": "Scholarships and awards for international students"
-    },
-    {
-      "field": "guide.steps",
-      "value": "Submit your International Scholars Program application by December 2 at 12:00PM PCT (deadline extended).",
-      "sourceUrl": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/",
-      "quote": "Submit your International Scholars Program application by December 2 at 12:00PM PCT (deadline extended)."
-    },
-    {
       "field": "guide.tips",
       "value": "Applications started shortly before the deadline are less likely to be successful, so beginning early will help ensure you have enough time to complete each step carefully.",
       "sourceUrl": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/",
       "quote": "Applications started shortly before the deadline are less likely to be successful, so beginning early will help ensure you have enough time to complete each step carefully."
     },
     {
-      "field": "guide.tips",
-      "value": "It’s recommended to submit well in advance of the deadline in case of technical difficulties.",
+      "field": "guide.documents",
+      "value": "The nominator and teacher recommendations need to be completed and submitted a few days before November 15 December 2 (deadline extended)",
       "sourceUrl": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/",
-      "quote": "It’s recommended to submit well in advance of the deadline in case of technical difficulties."
-    },
-    {
-      "field": "details[0].text",
-      "value": "As a UBC International Scholars Program applicant, your document deadline is January 31 and not the date listed in the “Your UBC Application – Next Steps” email.",
-      "sourceUrl": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/",
-      "quote": "As a UBC International Scholars Program applicant, your document deadline is January 31 and not the date listed in the “Your UBC Application – Next Steps” email."
-    },
-    {
-      "field": "eligibility.nationalities",
-      "value": [
-        "PK"
-      ],
-      "sourceUrl": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/",
-      "quote": "Scholarships and awards for international students"
+      "quote": "The nominator and teacher recommendations need to be completed and submitted a few days before November 15 December 2 (deadline extended)"
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "eligibility.nationalities",
-        "problem": "The provided excerpt does not confirm that the scholarship is open to Pakistani students specifically; it only mentions 'international students' generally."
-      },
-      {
-        "field": "guide.steps",
-        "problem": "The excerpt states 'Applications for September 2027 are now closed', contradicting the guide step suggesting a December 2 deadline."
-      },
-      {
         "field": "cycles[0].status",
-        "problem": "The excerpt states applications are closed, but the draft lists the status as upcoming."
+        "problem": "The page states that applications for September 2027 are now closed."
+      },
+      {
+        "field": "cycles[0].dates.deadline",
+        "problem": "The deadline for the current cycle is not provided; the page mentions a past deadline of December 2 for the 2027 intake."
       }
     ],
     "fixes": {
-      "eligibility.nationalities": null,
-      "guide.steps": [],
-      "cycles[0].status": "closed"
+      "cycles[0].status": "closed",
+      "cycles[0].dates.deadline": null
     },
     "passedFields": [
+      "fundedLevels",
+      "applicantStages",
+      "fields",
+      "eligibility.nationalities",
+      "eligibility.other",
+      "guide.documents",
       "guide.tips",
       "details",
       "cycles[0].label",
-      "cycles[0].status",
-      "eligibility.nationalities"
+      "cycles[0].status"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
-    "warning": null,
-    "independent": true
+    "keyLabel": "gemini:1",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 8045,
-    "outputTokens": 4387
+    "inputTokens": 7733,
+    "outputTokens": 2374
   }
 }

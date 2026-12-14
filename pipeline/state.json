@@ -132,7 +132,7 @@
         "2026-12-11": 34,
         "2026-12-12": 29,
         "2026-12-13": 32,
-        "2026-12-14": 52
+        "2026-12-14": 53
       },
       "tokensByDay": {
         "2026-12-01": 113911,
@@ -148,7 +148,7 @@
         "2026-12-11": 61086,
         "2026-12-12": 42048,
         "2026-12-13": 46575,
-        "2026-12-14": 112157
+        "2026-12-14": 115636
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -429,7 +429,7 @@
             "2026-12-11": 4,
             "2026-12-12": 3,
             "2026-12-13": 4,
-            "2026-12-14": 5
+            "2026-12-14": 6
           },
           "tokensByDay": {
             "2026-12-01": 8700,
@@ -445,7 +445,7 @@
             "2026-12-11": 8171,
             "2026-12-12": 5588,
             "2026-12-13": 4679,
-            "2026-12-14": 12910
+            "2026-12-14": 16389
           },
           "cooldownUntil": "2026-12-01T18:02:44.934Z",
           "lastError": "lease failed",
@@ -510,7 +510,7 @@
         "2026-12-11": 69,
         "2026-12-12": 82,
         "2026-12-13": 79,
-        "2026-12-14": 133
+        "2026-12-14": 138
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -526,7 +526,7 @@
         "2026-12-11": 195414,
         "2026-12-12": 239754,
         "2026-12-13": 238832,
-        "2026-12-14": 407822
+        "2026-12-14": 419925
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -587,7 +587,7 @@
             "2026-12-11": 35,
             "2026-12-12": 26,
             "2026-12-13": 26,
-            "2026-12-14": 45
+            "2026-12-14": 47
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -603,7 +603,7 @@
             "2026-12-11": 93742,
             "2026-12-12": 69345,
             "2026-12-13": 79579,
-            "2026-12-14": 146072
+            "2026-12-14": 148068
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -625,7 +625,7 @@
             "2026-12-11": 23,
             "2026-12-12": 27,
             "2026-12-13": 26,
-            "2026-12-14": 47
+            "2026-12-14": 50
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -641,7 +641,7 @@
             "2026-12-11": 69077,
             "2026-12-12": 83976,
             "2026-12-13": 78581,
-            "2026-12-14": 140249
+            "2026-12-14": 150356
           },
           "cooldownUntil": "2026-12-10T22:36:41.257Z",
           "lastError": "lease failed",
@@ -6117,17 +6117,22 @@
     "university-of-british-columbia-ubc": {
       "seedId": "ubc-international-scholars-program",
       "programId": "university-of-british-columbia-ubc",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
+        "fundedLevels",
+        "applicantStages",
+        "fields",
+        "eligibility.nationalities",
+        "eligibility.other",
+        "guide.documents",
         "guide.tips",
         "details",
         "cycles[0].label",
-        "cycles[0].status",
-        "eligibility.nationalities"
+        "cycles[0].status"
       ],
       "attempts": 26,
-      "notes": "The International Scholars Program at the University of British Columbia is an award for international students. Applicants must submit their application by the deadline of December 2 and ensure all documents are submitted by January 31. Early submission is recommended to avoid technical issues.",
+      "notes": "The International Scholars Program at the University of British Columbia (UBC) provides financial support for international undergraduate students. The program requires a specific application process separate from the general university admission, with deadlines for both the application and supporting documents.",
       "sources": [
         "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/"
       ],
@@ -6135,12 +6140,12 @@
         "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/": "b9d58dd7f0135807090d30725b793491a8b23595d6a0a73a00cf88e0f0a42b24",
         "https://undergraduatescholarships.ubc.ca/prog/2027_international_scholars_program_application/": "968f410b3e708c634d5dfdd18bd5ee2f52899abcee4a9b6aeabd3252f6a17b44"
       },
-      "lastResearchedAt": "2026-12-13T22:17:58.125Z",
-      "turns": 64,
-      "fetches": 26,
+      "lastResearchedAt": "2026-12-14T15:20:54.901Z",
+      "turns": 67,
+      "fetches": 27,
       "searches": 3,
-      "inputTokens": 144485,
-      "outputTokens": 36608,
+      "inputTokens": 152218,
+      "outputTokens": 38982,
       "lastError": null,
       "updatedAt": "2026-12-14T15:20:54.901Z"
     },
@@ -7360,6 +7365,25 @@
       "outputTokens": 2418,
       "lastError": null,
       "updatedAt": "2026-12-09T22:17:52.893Z"
+    },
+    "gates-cambridge-scholarship": {
+      "seedId": "program:gates-cambridge-scholarship",
+      "programId": "gates-cambridge-scholarship",
+      "status": "researching",
+      "verification": null,
+      "passedFields": [],
+      "attempts": 1,
+      "notes": null,
+      "sources": [],
+      "sourceHashes": {},
+      "lastResearchedAt": null,
+      "turns": 0,
+      "fetches": 0,
+      "searches": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "lastError": null,
+      "updatedAt": "2026-12-14T15:20:54.901Z"
     }
   },
   "lastSuccessfulRun": "2026-11-29T15:19:40.113Z"
