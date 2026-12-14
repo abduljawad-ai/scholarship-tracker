@@ -1,0 +1,82 @@
+{
+  "programId": "chinese-government-scholarship-programme-type-a-for-academic-2026",
+  "seedId": "candidate:chinese-government-scholarship-programme-type-a-for-academic-2026",
+  "researchedAt": "2026-12-14T16:16:08.549Z",
+  "notes": "The Chinese Government Scholarship Programme (Type-A) for the 2027–28 academic year is offered through the Higher Education Commission (HEC) of Pakistan for Pakistani/AJK nationals. Applicants are required to obtain valid HAT or USAT test scores before applying via the Learning Opportunities Abroad (LOA) portal.",
+  "sources": [
+    {
+      "url": "https://www.hec.gov.pk/english/scholarshipsgrants/lao/pages/default.aspx",
+      "title": "LEARNING OPPORTUNITIES ABROAD Learning Opportunities Abroad (Foreign Funded Scholarships offered by various Countries)",
+      "parentUrl": null,
+      "class": "gov"
+    }
+  ],
+  "support": [
+    {
+      "field": "eligibility.other",
+      "value": "Must obtain valid HAT and USAT test score before applying",
+      "sourceUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/lao/pages/default.aspx",
+      "quote": "Perspective applicants of foreign funded scholarship programs including Hungarian Scholarship Program, Commonwealth Scholarship Program and Chinese Government Scholarship Program etc are advised to obtain valid HAT and USAT test score before applying on Learning Opportunities Abroad (LOA)'s portal."
+    },
+    {
+      "field": "guide.tips",
+      "value": "Apply at the earliest without waiting for the deadline in order to ensure submission of online applications without facing any technical problems",
+      "sourceUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/lao/pages/default.aspx",
+      "quote": "All prospective applicants applying under Learning Opportunities Abroad (LOA) are advised in their own interest to apply at the earliest without waiting for the deadline in order to ensure submission of online applications without facing any technical problems"
+    },
+    {
+      "field": "funding.type",
+      "value": "fully-funded",
+      "sourceUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/lao/pages/default.aspx",
+      "quote": "Learning Opportunities Abroad (Foreign Funded Scholarships offered by various Countries)"
+    }
+  ],
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "applicantStages",
+        "problem": "The applicantStages field incorrectly lists 'master' as a stage for a scholarship that funds master and phd degrees. For a master's scholarship, the applicant stage should be 'bachelor'. For a phd scholarship, the applicant stage should be 'master'."
+      },
+      {
+        "field": "funding.type",
+        "problem": "The funding type is marked as unknown, but the page explicitly states these are 'foreign funded scholarships'."
+      },
+      {
+        "field": "funding.tuitionCovered",
+        "problem": "The tuitionCovered field is set to false, but the page does not provide information to confirm this; it should be null."
+      }
+    ],
+    "fixes": {
+      "applicantStages": [
+        "bachelor",
+        "master"
+      ],
+      "funding.type": null,
+      "funding.tuitionCovered": null
+    },
+    "passedFields": [
+      "fundedLevels",
+      "eligibility.englishTest",
+      "eligibility.nationalities",
+      "eligibility.other",
+      "guide.tips",
+      "details",
+      "cycles[0].label",
+      "applicantStages",
+      "funding.type",
+      "funding.tuitionCovered"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:2",
+    "warning": "same-provider-key",
+    "independent": false
+  },
+  "usage": {
+    "turns": 3,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 7126,
+    "outputTokens": 2080
+  }
+}
