@@ -133,7 +133,7 @@
         "2026-12-12": 29,
         "2026-12-13": 32,
         "2026-12-14": 102,
-        "2026-12-15": 17
+        "2026-12-15": 19
       },
       "tokensByDay": {
         "2026-12-01": 113911,
@@ -150,7 +150,7 @@
         "2026-12-12": 42048,
         "2026-12-13": 46575,
         "2026-12-14": 248671,
-        "2026-12-15": 33819
+        "2026-12-15": 42046
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -402,7 +402,7 @@
             "2026-12-12": 3,
             "2026-12-13": 4,
             "2026-12-14": 14,
-            "2026-12-15": 2
+            "2026-12-15": 3
           },
           "tokensByDay": {
             "2026-12-01": 9154,
@@ -419,7 +419,7 @@
             "2026-12-12": 1502,
             "2026-12-13": 4495,
             "2026-12-14": 31203,
-            "2026-12-15": 3095
+            "2026-12-15": 7425
           },
           "cooldownUntil": "2026-12-01T18:02:01.890Z",
           "lastError": "lease failed",
@@ -444,7 +444,7 @@
             "2026-12-12": 3,
             "2026-12-13": 4,
             "2026-12-14": 11,
-            "2026-12-15": 2
+            "2026-12-15": 3
           },
           "tokensByDay": {
             "2026-12-01": 8700,
@@ -461,7 +461,7 @@
             "2026-12-12": 5588,
             "2026-12-13": 4679,
             "2026-12-14": 31300,
-            "2026-12-15": 987
+            "2026-12-15": 4884
           },
           "cooldownUntil": "2026-12-01T18:02:44.934Z",
           "lastError": "lease failed",
@@ -529,7 +529,7 @@
         "2026-12-12": 82,
         "2026-12-13": 79,
         "2026-12-14": 337,
-        "2026-12-15": 59
+        "2026-12-15": 61
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -546,7 +546,7 @@
         "2026-12-12": 239754,
         "2026-12-13": 238832,
         "2026-12-14": 1018048,
-        "2026-12-15": 185071
+        "2026-12-15": 191206
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -689,7 +689,7 @@
             "2026-12-12": 29,
             "2026-12-13": 27,
             "2026-12-14": 120,
-            "2026-12-15": 18
+            "2026-12-15": 20
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -706,7 +706,7 @@
             "2026-12-12": 86433,
             "2026-12-13": 80672,
             "2026-12-14": 362907,
-            "2026-12-15": 46622
+            "2026-12-15": 52757
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -6654,22 +6654,14 @@
     "university-of-british-columbia-ubc": {
       "seedId": "ubc-international-scholars-program",
       "programId": "university-of-british-columbia-ubc",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
-        "fundedLevels",
-        "applicantStages",
-        "fields",
-        "eligibility.nationalities",
-        "eligibility.other",
-        "guide.documents",
-        "guide.tips",
-        "details",
-        "cycles[0].label",
-        "cycles[0].status"
+        "cycles[0].status",
+        "details"
       ],
       "attempts": 29,
-      "notes": "The International Scholars Program at the University of British Columbia (UBC) provides financial support for international undergraduate students. The program requires a specific application process separate from the general university admission, with deadlines for both the application and supporting documents.",
+      "notes": "The International Scholars Program at UBC is an award for international undergraduate applicants. The page provides application deadline information (December 2) and a separate document deadline (January 31) but no year, funding details, or eligibility specifics beyond being for international students.",
       "sources": [
         "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/"
       ],
@@ -6677,12 +6669,12 @@
         "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/": "b9d58dd7f0135807090d30725b793491a8b23595d6a0a73a00cf88e0f0a42b24",
         "https://undergraduatescholarships.ubc.ca/prog/2027_international_scholars_program_application/": "968f410b3e708c634d5dfdd18bd5ee2f52899abcee4a9b6aeabd3252f6a17b44"
       },
-      "lastResearchedAt": "2026-12-14T16:16:08.549Z",
-      "turns": 73,
-      "fetches": 29,
+      "lastResearchedAt": "2026-12-14T22:18:03.313Z",
+      "turns": 76,
+      "fetches": 30,
       "searches": 3,
-      "inputTokens": 167461,
-      "outputTokens": 44213,
+      "inputTokens": 174913,
+      "outputTokens": 47226,
       "lastError": null,
       "updatedAt": "2026-12-14T22:18:03.313Z"
     },
@@ -8202,6 +8194,25 @@
       "outputTokens": 2080,
       "lastError": null,
       "updatedAt": "2026-12-14T16:16:08.549Z"
+    },
+    "gates-cambridge-scholarship": {
+      "seedId": "program:gates-cambridge-scholarship",
+      "programId": "gates-cambridge-scholarship",
+      "status": "researching",
+      "verification": null,
+      "passedFields": [],
+      "attempts": 1,
+      "notes": null,
+      "sources": [],
+      "sourceHashes": {},
+      "lastResearchedAt": null,
+      "turns": 0,
+      "fetches": 0,
+      "searches": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "lastError": null,
+      "updatedAt": "2026-12-14T22:18:03.313Z"
     }
   },
   "lastSuccessfulRun": "2026-11-29T15:19:40.113Z"
