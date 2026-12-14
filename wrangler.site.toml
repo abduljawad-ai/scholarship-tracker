@@ -1,8 +1,13 @@
-# The site is published to Cloudflare Workers at
-# https://scholarships-pk.jawadabdul786110.workers.dev.
-# `npm run build` writes dist/, and pages.yml uploads it after the checks pass.
-# The readable front door at https://scholarships-pk.pages.dev 301s here; when
-# the running host changes, repoint that front door instead of every link.
+# Fallback host. The live site is published by Cloudflare Pages at
+# https://scholarships-pk.pages.dev, which builds `main` on every push with no
+# deploy secret. This file stays deployable by hand so the site has a second
+# home if the Pages project is ever blocked or removed:
+#
+#   npm run build && npx wrangler deploy --config wrangler.site.toml
+#
+# That publishes https://scholarships-pk.jawadabdul786110.workers.dev. If the
+# canonical host ever changes to this one, update `site` in astro.config.mjs,
+# `public/robots.txt`, and the canonical test together.
 name = "scholarships-pk"
 compatibility_date = "2026-12-01"
 

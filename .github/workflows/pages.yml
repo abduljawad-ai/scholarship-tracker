@@ -1,19 +1,20 @@
-name: Publish site
+name: Site health
 
-# Publish the static build to Cloudflare Workers at
-# https://scholarships-pk.jawadabdul786110.workers.dev.
-# The readable front door at https://scholarships-pk.pages.dev 301s here.
+# The site is published by Cloudflare Pages itself: the `scholarships-pk`
+# project is connected to this repository and builds `main` on every push
+# (`npm run build`, output `dist`, Node 24). There is no deploy step here and
+# no Cloudflare secret to rotate, so the site cannot go stale because a token
+# was missing.
 #
-# This is the site's only publisher. A data commit only becomes visible after
-# this workflow builds the new JSON and uploads it.
+# This workflow is the daily canary. The cron Worker in `worker/` dispatches it
+# at 07:00 PKT; the GitHub schedule is the fallback clock. It fails when the
+# canonical origin stops serving the published contract, which is how a broken
+# build or a dead host becomes visible instead of silent.
 
 on:
-  push:
-    branches: [main]
-  # Backup clock for the 07:00 PKT publish. The cron Worker dispatches this
+  # Backup clock for the 07:00 PKT check. The cron Worker dispatches this
   # workflow precisely; GitHub's schedule still fires if the Worker is absent
-  # or late. 02:00 UTC is inside GitHub's worst-delay band (00:00-06:59 UTC),
-  # but the Worker is the primary trigger and the schedule is only a fallback.
+  # or late.
   schedule:
     - cron: '0 2 * * *'
   workflow_dispatch:
@@ -21,65 +22,66 @@ on:
 permissions:
   contents: read
 
-# Never cancel a publish in flight. A newer pending run replaces an older
-# pending one, so the latest commit still wins.
-concurrency:
-  group: publish-site
-  cancel-in-progress: false
-
 jobs:
-  guard:
+  check:
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    outputs:
-      skip: ${{ steps.decide.outputs.skip }}
-    steps:
-      - id: decide
-        name: Decide whether this commit publishes now
-        env:
-          COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
-        run: |
-          set -uo pipefail
-          # Data commits publish once, at 07:00, through the cron Worker. The
-          # marker is a case-insensitive prefix on the subject line.
-          if [ "${GITHUB_EVENT_NAME}" = "push" ]; then
-            subject="$(printf '%s' "${COMMIT_MESSAGE:-}" | head -n1 | tr '[:upper:]' '[:lower:]')"
-            case "$subject" in
-              "[cf-pages-skip]"*)
-                echo "skip=1" >> "$GITHUB_OUTPUT"
-                echo "::notice::Data commit. The site publishes at 07:00 PKT."
-                exit 0
-                ;;
-            esac
-          fi
-          echo "skip=0" >> "$GITHUB_OUTPUT"
-
-  build:
-    needs: guard
-    if: needs.guard.outputs.skip != '1'
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
-        with:
-          node-version: 24
-          cache: npm
-      - run: npm ci
-      - run: npm run check
-      - run: npm run build
-      - name: Deploy to Cloudflare Workers
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+      - name: Verify the canonical origin
         run: |
           set -uo pipefail
-          # This is the only publisher, so a missing token must fail loudly:
-          # a green run that uploaded nothing is exactly how the site went
-          # stale for days. Add the secret with:
-          #   gh secret set CLOUDFLARE_API_TOKEN
-          if [ -z "${CLOUDFLARE_API_TOKEN:-}" ]; then
-            echo "::error::CLOUDFLARE_API_TOKEN is not set. The site was not published."
-            exit 1
-          fi
-          npx --yes wrangler@4.171.0 deploy --config wrangler.site.toml
+          ORIGIN='https://scholarships-pk.pages.dev'
+          fail=0
+          note() { printf '%s\n' "$*"; }
+          die() { printf '::error::%s\n' "$*"; fail=1; }
+
+          code() { curl -s -o /dev/null -w '%{http_code}' --retry 3 --retry-delay 2 --max-time 30 "$1"; }
+
+          [ "$(code "$ORIGIN/")" = "200" ] || die "$ORIGIN/ did not return 200"
+          [ "$(code "$ORIGIN/about/")" = "200" ] || die "$ORIGIN/about/ did not return 200"
+          [ "$(code "$ORIGIN/nope-not-a-page/")" = "404" ] || die "an unknown path did not return 404"
+
+          sitemap="$(curl -fsS --retry 3 --max-time 30 "$ORIGIN/sitemap-index.xml" || true)"
+          case "$sitemap" in
+            *"$ORIGIN"*) note "sitemap points at $ORIGIN" ;;
+            *) die "sitemap does not point at $ORIGIN" ;;
+          esac
+
+          robots="$(curl -fsS --retry 3 --max-time 30 "$ORIGIN/robots.txt" || true)"
+          case "$robots" in
+            *"Sitemap: $ORIGIN/sitemap-index.xml"*) note "robots.txt points at $ORIGIN" ;;
+            *) die "robots.txt does not advertise $ORIGIN/sitemap-index.xml" ;;
+          esac
+
+          # Every listing page must still carry the canonical origin and the
+          # page-level source list. Grep one real slug built from the seed data.
+          file="$(ls src/data/programs/*.json | head -1)"
+          slug="$(basename "$file" .json)"
+          page="$(curl -fsS --retry 3 --max-time 30 "$ORIGIN/listing/$slug/" || true)"
+          case "$page" in
+            *"rel=\"canonical\" href=\"$ORIGIN/listing/$slug/\""*) note "canonical link is correct on /listing/$slug/" ;;
+            *) die "canonical link is wrong or missing on /listing/$slug/" ;;
+          esac
+
+          # Staleness is a warning, not a failure: a run that publishes nothing
+          # leaves `lastSuccessfulRun` untouched, so an old date is not always a
+          # fault. The freshness banner on the site is the reader-facing signal.
+          node -e '
+            const fs = require("node:fs")
+            const s = JSON.parse(fs.readFileSync("src/data/run-status.json", "utf8"))
+            const age = (Date.now() - Date.parse(s.lastSuccessfulRun)) / 36e5
+            const line = `mode=${s.mode} lastSuccessfulRun=${s.lastSuccessfulRun} (${age.toFixed(0)}h ago)`
+            if (age > 72) console.log(`::warning::no published data run in ${age.toFixed(0)}h: ${line}`)
+            else console.log(line)
+          '
+
+          exit "$fail"
+
+      - name: Report the publishing model
+        if: always()
+        run: |
+          printf '%s\n' "Published by Cloudflare Pages on every push to main." \
+            "No deploy secret is used. To republish by hand, re-run this" \
+            "workflow after a push, or use the Pages dashboard." >> "$GITHUB_STEP_SUMMARY"

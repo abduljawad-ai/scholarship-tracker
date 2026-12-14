@@ -1,6 +1,5 @@
-# Security and cache headers for the Cloudflare Workers host. Workers static
-# assets apply this file as-is; the readable front door only redirects, so it
-# needs no headers of its own.
+# Security and cache headers for cloudflare Pages (and the Workers fallback
+# host). Pages applies this file as-is to the published output.
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin

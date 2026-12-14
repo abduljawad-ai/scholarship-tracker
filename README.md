@@ -19,7 +19,7 @@
   </a>
 </p>
 
-> **Canonical address:** `https://scholarships-pk.jawadabdul786110.workers.dev`. The short entry point, `https://scholarships-pk.pages.dev`, permanently redirects there; if the running host is ever blocked, repoint that one front door and every shared link keeps working.
+> **Canonical address:** `https://scholarships-pk.pages.dev`. Cloudflare Pages builds and serves it on every push to `main`, with no deploy secret. `https://scholarships-pk.jawadabdul786110.workers.dev` stays deployable as a fallback host (`wrangler.site.toml`); if the canonical host is ever blocked, repoint the links to that one and every shared link keeps working.
 
 ## What it does
 

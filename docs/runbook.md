@@ -1,46 +1,51 @@
 # Deployment and operations runbook
 
 This is a static site. There is no server, database, or runtime secret in the public
-app: Cloudflare Workers serves the files produced by `npm run build` from `dist/`.
+app: Cloudflare Pages serves the files produced by `npm run build` from `dist/`.
 
-- **Hosting:** Cloudflare Workers static assets (free plan)
-- **Canonical URL:** `https://scholarships-pk.jawadabdul786110.workers.dev`
-- **Front door:** `https://scholarships-pk.pages.dev` (301 to the canonical host)
-- **Deploy workflow:** `.github/workflows/pages.yml`
+- **Hosting:** Cloudflare Pages, project `scholarships-pk` (free plan)
+- **Canonical URL:** `https://scholarships-pk.pages.dev`
+- **Fallback host:** `https://scholarships-pk.jawadabdul786110.workers.dev` (`wrangler.site.toml`, deployed by hand)
+- **Publishing:** Cloudflare Pages Git integration — builds `main` on every push
+- **Deploy secret:** none. That is deliberate; see below.
+- **Health check:** `.github/workflows/pages.yml` (daily, dispatched by `worker/`)
 - **Source:** GitHub repository, production branch `main`
-- **Build:** `npm run build`
-- **Output:** `dist`
-- **Node:** 24 (the version pinned in CI)
+- **Build:** `npm run build`, output `dist`, Node 24 (`NODE_VERSION` on the Pages project)
 - **Data:** `src/data/programs/*.json`, validated by `src/lib/schema.ts` on every build
 - **Data status:** `src/data/run-status.json` (`sample` or `live` + last successful run)
 
-is-a.dev rejected the registration because the site is not software-development
-related, so `scholarships.is-a.dev` cannot be claimed. `scholarships.workers.dev`
-cannot exist either: Cloudflare owns that zone, and every worker URL is
-`<worker-name>.<account-subdomain>.workers.dev`.
+**No deploy token exists.** Pushes to `main` are built and published by Cloudflare
+Pages itself, so there is no `CLOUDFLARE_API_TOKEN` to expire, leak, or forget. A
+missing token is exactly how the site went stale for six days in December 2026;
+the publishing path was rebuilt so that failure mode is gone. `.github/workflows/ci.yml`
+still gates quality on the same push, and a build that fails schema validation
+stops the Pages deploy before anything goes live.
 
-`workers.dev` is the canonical host because it serves root-relative paths.
-`*.pages.dev` is kept only as the readable front door: some Pakistani networks
-blackhole the Pages edge ranges, so the front door must never be the only copy.
-If the canonical host is ever blocked, repoint the front door at the new host;
-every shared link keeps working.
+`pages.dev` is a Cloudflare-owned subdomain, not a domain the project owns. If the
+project or account is ever blocked, move the site and repoint every link: use a
+custom domain, then `workers.dev`, as the next host. is-a.dev rejected the
+registration (the site is not software-development related), and
+`scholarships.workers.dev` cannot exist because Cloudflare owns that zone and a
+worker URL is `<worker-name>.<account-subdomain>.workers.dev`.
 
 ## One-time setup (owner)
 
-1. Add the repository secret `CLOUDFLARE_API_TOKEN` with **Workers Scripts:
-   Edit**. `.github/workflows/pages.yml` uses it to upload `dist/` on every
-   publish. Without it the publish step fails loudly; the site is never left
-   silently stale.
-2. `.github/workflows/pages.yml` builds and publishes on every non-data push to
-   `main`. Data commits carry `[CF-Pages-Skip]` and publish through the 07:00
-   cron Worker instead, so a day of data commits becomes one publish.
-3. Keep the `scholarships-pk` Pages project as the front door. Its Git builds
-   stay paused; upload its `_redirects` by hand when the canonical host changes.
-4. **Expected:** `/`, a listing page, `/about/`, `/my-applications/`,
+1. Connect the repository to a Cloudflare Pages project named `scholarships-pk`
+   (already done). Settings: production branch `main`, build command
+   `npm run build`, output `dist`, `NODE_VERSION=24`. Git integration must stay
+   enabled for both production deployments.
+2. Nothing else. There is no Cloudflare secret. The deployment switches
+   (`deployments_enabled` and `production_deployments_enabled`) are the entire
+   publishing configuration; if both are off, pushes build nothing and the site
+   silently freezes — that is the setting to check first when the live site is
+   older than `main`.
+3. **Expected:** `/`, a listing page, `/about/`, `/my-applications/`,
    `/sitemap-index.xml`, and `/robots.txt` return 200 on the canonical origin,
-   an unknown path returns 404, and the front door returns a single 301.
+   and an unknown path returns 404. `.github/workflows/pages.yml` asserts exactly
+   this once a day.
 
-To publish by hand:
+To publish by hand, push a commit, or use **Retry deployment** on the latest
+build in the Pages dashboard. To republish the fallback Worker host:
 
 ```bash
 npm ci
@@ -53,36 +58,24 @@ npx wrangler deploy --config wrangler.site.toml
 
 | File | Value |
 | --- | --- |
-| `astro.config.mjs` | `const site = 'https://scholarships-pk.jawadabdul786110.workers.dev'` |
-| `public/robots.txt` | `Sitemap: https://scholarships-pk.jawadabdul786110.workers.dev/sitemap-index.xml` |
-| `wrangler.site.toml` | `[assets] directory = "./dist"` |
+| `astro.config.mjs` | `const site = 'https://scholarships-pk.pages.dev'` |
+| `public/robots.txt` | `Sitemap: https://scholarships-pk.pages.dev/sitemap-index.xml` |
+| `tests/unit/canonical.test.ts` | the same origin, guarded by a test |
 
-All three must share this origin. Never use a per-deployment URL.
+All must share one origin. Never use a per-deployment URL
+(`<hash>.scholarships-pk.pages.dev`).
 
-### Front door
+### Headers
 
-`https://scholarships-pk.pages.dev` is a Cloudflare Pages project with Git builds
-paused. It holds one file, `_redirects`:
+`public/_headers` is applied by Cloudflare Pages as-is: security headers on
+`/*` and immutable caching on `/_astro/*`. No dashboard configuration is needed.
 
-```text
-/* https://scholarships-pk.jawadabdul786110.workers.dev/:splat 301
-```
+### Legacy project
 
-Upload it with:
-
-```bash
-mkdir -p /tmp/front-door
-printf '/* https://scholarships-pk.jawadabdul786110.workers.dev/:splat 301\n' > /tmp/front-door/_redirects
-npx wrangler pages deploy /tmp/front-door --project-name scholarships-pk --commit-dirty=true
-```
-
-Never delete the project: the name is globally unique, and releasing it would let
-someone publish a fake scholarship page on a link that was shared. Never
-re-enable its Git builds. `scholarship-tracker-6wv.pages.dev` is a second legacy
-project and should point at the same canonical host.
-
-`public/_headers` is applied by the Workers host; the front door needs no headers
-of its own.
+`scholarship-tracker-6wv.pages.dev` is a second, unused Pages project from the
+first deployment. It is not a publisher and nothing links to it. Never delete
+`scholarships-pk`: the name is globally unique, and releasing it would let
+someone publish a fake scholarship page on a URL that has been shared.
 
 ## Daily timeline (Asia/Karachi)
 
@@ -93,54 +86,53 @@ backup, not as the primary clock.
 | --- | --- | --- | --- |
 | 03:17 | `17 22 * * *` | Worker | Dispatch `pipeline.yml` via the GitHub API |
 | 03:00–05:45 | GitHub schedule | Backup | Later slots exit in seconds once a run has succeeded that day |
-| all day | Pipeline | Commit | Data commits carry `[CF-Pages-Skip]`, so no site build runs |
-| 07:00 | `0 2 * * *` | Worker | Dispatch `pages.yml`; the site publishes once, after the data window |
+| as committed | Pipeline | Commit | Each data commit pushes to `main`, and Pages builds it |
+| 07:00 | `0 2 * * *` | Worker | Dispatch `pages.yml`, the daily health check |
 | 07:00 | `0 2 * * *` | GitHub schedule | Backup: `pages.yml` also runs on a GitHub schedule if the Worker is missing or late |
 
-The site is therefore fresh by 07:00 each morning without deploying on every
-data commit. Worker setup and deployment steps are in `worker/README.md`.
+The site is live as soon as the day's data commits land, usually around 03:20.
+The 07:00 slot no longer publishes; it verifies the canonical origin is serving
+the expected contract. Worker setup and deployment steps are in `worker/README.md`.
 
 ### Secrets and hooks
 
 - `GITHUB_TOKEN` (Worker secret): a fine-grained token with **Actions: write**
   on this repository only.
 - `GITHUB_REPO` (Worker secret): `owner/repo`.
-- `CLOUDFLARE_API_TOKEN` (GitHub repository secret): **Workers Scripts: Edit**.
-  The **Publish site** workflow uses it to upload `dist/`. Without it the deploy
-  step fails on purpose; a green run that published nothing is how the site went
-  stale before.
-- `[CF-Pages-Skip]` must be the **prefix** of the commit subject. It is
-  case-insensitive but not position-independent. It keeps data commits out of
-  the immediate publish; the 07:00 cron publishes them in one batch.
+- No GitHub repository secret is required. Publishing uses the Pages Git
+  integration, so `CLOUDFLARE_API_TOKEN` is gone from this repo by design. Do not
+  add it back; if a workflow starts requiring a deploy token, the Git integration
+  has been switched off instead.
+- `[CF-Pages-Skip]` is still written as the prefix of pipeline commit subjects.
+  It no longer suppresses a deploy (Pages cannot read commit messages) and is kept
+  only as a marker in the history.
 
 The old `DEPLOY_HOOK_URL` Worker secret is no longer used.
 
-### Pausing the duplicate projects
+### The second Pages project
 
-Both `scholarships-pk` and `scholarship-tracker` Pages projects still exist, but
-they are not publishers. Their Git builds are paused
-(`deployments_enabled: false`) so each push does not trigger a build. Keep the
-projects: never delete `scholarships-pk`, and use `wrangler pages deploy` only
-for the front-door `_redirects` upload.
+`scholarship-tracker-6wv.pages.dev` is a legacy project from the first
+deployment. It is not a publisher, nothing links to it, and it should stay paused
+(`deployments_enabled: false`).
 
 ## Preview and production behaviour
 
-- Every push to `main` that is not a `[CF-Pages-Skip]` data commit publishes
-  production through `.github/workflows/pages.yml`.
-- Data commits publish at 07:00 through the cron Worker, once per day.
-- Pull requests run the checks but do not create a deployable preview. To review
-  a branch, run `npm run dev` or `npm run preview` locally.
-- GitHub Actions runs typecheck, unit tests, production build, and Playwright
-  end-to-end tests on every push and PR.
+- Every push to `main` publishes production: Cloudflare Pages builds the branch
+  and swaps the live deployment.
+- Pull requests run CI but do not create a preview deployment
+  (`preview_deployment_setting` is irrelevant to production). To review a branch,
+  run `npm run dev` or `npm run preview` locally.
+- GitHub Actions runs typecheck, unit tests, the eval replay, the production
+  build, and Playwright end-to-end tests on every push and PR.
 
 ## Rollback
 
-Every publish is a new Workers version, so rollback needs no rebuild.
+Every publish is an immutable Pages deployment, so rollback needs no rebuild.
 
 1. **Site:** Cloudflare dashboard → **Workers & Pages** → `scholarships-pk` →
-   **Deployments**, or
-   `npx wrangler deployments list --config wrangler.site.toml`, then **Rollback**.
-2. **Front door:** it only holds a 301, so edit `_redirects` and upload it again.
+   **Deployments** → pick the last good build → **Rollback**.
+2. **Fallback host:** `npx wrangler deployments list --config wrangler.site.toml`,
+   then roll back to the previous version.
 3. **Expected:** the canonical origin serves the older build immediately.
 4. Verify `/`, one listing page, `/archive/`, and `/sitemap-index.xml`.
 5. Fix forward on `main`; do not delete versions, because they are the rollback
@@ -193,7 +185,7 @@ Expected results:
   dark mode, and a 44 px minimum on every standalone target
 - Local preview: home, listing, archive, about, My Applications, sitemap, and robots
   returned 200; an unknown path returned 404
-- Cloudflare deployment: **live** at `https://scholarships-pk.jawadabdul786110.workers.dev` on 2026-11-28. The readable front door `https://scholarships-pk.pages.dev` now 301s there.
+- Cloudflare deployment: **live** at `https://scholarships-pk.pages.dev` (Cloudflare Pages, Git builds). `https://scholarships-pk.jawadabdul786110.workers.dev` remains a hand-deployed fallback.
 
 ### First live run recorded on 2026-11-28 (pre-agentic pipeline)
 
@@ -610,10 +602,11 @@ demo banner stays. Never set `mode: "live"` by hand.
 | Symptom | Check |
 | --- | --- |
 | Build fails with “Invalid program file” | The message names the JSON file; fix it against `src/lib/schema.ts`. |
-| Sitemap or canonical URLs use the wrong domain | Update `site` in `astro.config.mjs` and the `Sitemap:` line in `public/robots.txt`. Use `https://scholarships-pk.jawadabdul786110.workers.dev`, never a version or hash URL. |
-| A push did not reach the site | Open the **Publish site** workflow run. A `[CF-Pages-Skip]` data commit is expected to skip. |
-| The front door serves an old page instead of redirecting | Re-upload its `_redirects` file (see “Front door”). The Pages project must keep Git builds paused. |
-| “This project is disconnected from your Git account” | Only affects the legacy Cloudflare Pages projects; the site publishes from GitHub Actions to the Worker. |
+| Sitemap or canonical URLs use the wrong domain | Update `site` in `astro.config.mjs`, the `Sitemap:` line in `public/robots.txt`, and `ORIGIN` in `tests/unit/canonical.test.ts`. Use `https://scholarships-pk.pages.dev`, never a version or hash URL. |
+| A push did not reach the site | Check the Pages project's deployment list. If nothing was built, `deployments_enabled` / `production_deployments_enabled` are off — that is the setting that silently freezes the site. |
+| The site is older than `main` | Same check: a Pages build that never ran, or the latest build failed. Read its log in the dashboard. |
+| “This project is disconnected from your Git account” | The Git integration for `scholarships-pk` is broken. Reconnect the repository in the Pages dashboard; until then the site does not publish. |
+| The site health check fails on the canonical link | The build published a different origin. Re-check the three files in **Production origin**. |
 | “Report an issue” points at `OWNER/REPO` | Update `PUBLIC_REPO_URL` in `src/lib/constants.ts`. |
 | e2e fails because port 4322 is busy | Stop the stale preview; the Playwright config always builds fresh and refuses to reuse a server. |
 | The site deploy fails at `wrangler deploy` | The token lacks **Workers Scripts: Edit**, or `CLOUDFLARE_ACCOUNT_ID` is missing. |

@@ -1,10 +1,10 @@
 import { defineConfig } from 'astro/config'
 import sitemap from '@astrojs/sitemap'
 
-// Stable production URL. The site is published to Cloudflare Workers at this
-// address: free, root-relative, and independent of GitHub Pages. Canonical
-// links, the sitemap and robots.txt must share this origin.
-const site = 'https://scholarships-pk.jawadabdul786110.workers.dev'
+// Stable production URL. Cloudflare Pages builds and serves the site at this
+// address on every push to `main`. Canonical links, the sitemap and robots.txt
+// must share this origin. `workers.dev` stays deployable as a fallback host.
+const site = 'https://scholarships-pk.pages.dev'
 
 export default defineConfig({
   site,

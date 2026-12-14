@@ -12,15 +12,16 @@ is no server, database, or account system at runtime.
   malformed listing. A build that fails validation does not deploy.
 - **The tracker is local.** Saved applications and notes live in `localStorage`.
   Export/import is the only way data leaves the device, and the user starts it.
-- **Hosting is Cloudflare Workers** at
-  `https://scholarships-pk.jawadabdul786110.workers.dev`. `.github/workflows/pages.yml`
-  builds `dist/` and uploads it as Workers static assets (`wrangler.site.toml`).
-  The readable front door, `https://scholarships-pk.pages.dev`, is a Pages project
-  that 301s to the canonical host; if the canonical host is ever blocked, only
-  that redirect changes. `pages.dev` is never the only copy because some Pakistani
-  networks blackhole its edge ranges. is-a.dev rejected the registration (the site
-  is not software-development related), and `scholarships.workers.dev` cannot
-  exist because Cloudflare owns that zone and worker URLs need a worker name.
+- **Hosting is Cloudflare Pages** at `https://scholarships-pk.pages.dev`. The
+  `scholarships-pk` project is connected to this repository and builds `main` on
+  every push (`npm run build` → `dist`, Node 24). There is no deploy token, so a
+  missing credential cannot freeze the site — the failure that stale-dated the
+  site for six days in December 2026. `wrangler.site.toml` still deploys the same
+  `dist/` to `https://scholarships-pk.jawadabdul786110.workers.dev` by hand as a
+  fallback host. `pages.dev` is a Cloudflare subdomain, not a domain the project
+  owns; is-a.dev rejected the registration (the site is not software-development
+  related), and `scholarships.workers.dev` cannot exist because Cloudflare owns
+  that zone and a worker URL needs a worker name.
 - **Freshness is visible.** `src/data/run-status.json` carries `mode` and
   `lastSuccessfulRun`. The banner is rendered at build time and re-evaluated in
   the browser, and it can be dismissed for the session.
@@ -53,22 +54,31 @@ URL.
 3. Extracts a structured draft from official pages.
 4. Verifies the draft with a second model.
 5. Writes the program JSON, the research record, and the resume state.
-6. Commits each finished scholarship with a `[CF-Pages-Skip]` prefix so data
-   commits do not trigger a deploy.
+6. Commits each finished scholarship with a `[CF-Pages-Skip]` prefix. Pages
+   cannot read commit messages, so the prefix no longer gates a deploy; it is
+   kept as a marker in the history. Each data commit is published by Pages when
+   it lands.
 
 A run that publishes at least one program writes `run-status.json` with a fresh
-timestamp and commits it, so the freshness banner moves forward. The site
-publishes the day's data once, at 07:00 PKT, through the cron Worker in
-`worker/`.
+timestamp and commits it, so the freshness banner moves forward. Every data
+commit is a push to `main`, so the site publishes as soon as the commit lands,
+usually around 03:20 PKT.
 
 ## Deploy
 
-- **Site:** `.github/workflows/pages.yml` builds and uploads to Cloudflare Workers
-  on pushes to `main` that are not data commits, and on the 07:00 schedule. It
-  needs the `CLOUDFLARE_API_TOKEN` repository secret and fails loudly without it.
-- **Front door:** the `scholarships-pk` Pages project holds one `_redirects` file
-  that 301s every path to the canonical Worker host. Its Git builds stay paused.
-- **Cron:** `worker/` dispatches the pipeline at 03:17 PKT and the site publish at
+- **Site:** Cloudflare Pages Git integration. A push to `main` builds and
+  publishes `dist/`. No GitHub secret is involved.
+- **Quality gate:** `.github/workflows/ci.yml` runs typecheck, unit tests, the
+  eval replay, the production build, and Playwright on the same push. The Pages
+  build itself validates every program against `src/lib/schema.ts`, so malformed
+  data fails the deploy instead of publishing.
+- **Health check:** `.github/workflows/pages.yml` runs daily (dispatched by
+  `worker/`) and fails if the canonical origin stops returning the published
+  contract — 200 on real pages, 404 on unknown paths, the right canonical origin
+  in `sitemap-index.xml`, `robots.txt`, and a listing page.
+- **Fallback host:** `wrangler.site.toml` deploys the same `dist/` to Workers by
+  hand if the Pages project is ever blocked or removed.
+- **Cron:** `worker/` dispatches the pipeline at 03:17 PKT and the health check at
   07:00 PKT.
 - **Runbook:** [docs/runbook.md](runbook.md) covers setup, rollback, and
   troubleshooting.
