@@ -1,7 +1,7 @@
 {
   "programId": "mastercard-foundation",
   "seedId": "mastercard-foundation-scholars-program",
-  "researchedAt": "2026-12-14T15:20:54.901Z",
+  "researchedAt": "2026-12-14T22:18:03.313Z",
   "notes": "The Mastercard Foundation Scholars Program is a global initiative implemented through a network of partner universities and NGOs. It provides comprehensive financial, academic, and psychosocial support to students from underrepresented backgrounds. The program does not have a centralized application process; instead, each partner institution manages its own selection and deadlines.",
   "sources": [
     {
@@ -24,7 +24,7 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, which implies students already holding these degrees are applying for the same level. The program is for students pursuing degrees, so the applicant stages should reflect the level prior to the funded level (e.g., intermediate for bachelor, bachelor for master)."
+        "problem": "The applicantStages field incorrectly includes bachelor and master, which are the same as the fundedLevels. Applicants for these programs must hold the degree below the level they are applying for."
       }
     ],
     "fixes": {},
@@ -48,7 +48,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 7608,
-    "outputTokens": 1954
+    "inputTokens": 7580,
+    "outputTokens": 2227
   }
 }
