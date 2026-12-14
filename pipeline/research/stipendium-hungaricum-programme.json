@@ -1,0 +1,58 @@
+{
+  "programId": "stipendium-hungaricum-programme",
+  "seedId": "candidate:scholarship-holders-stipendium-hungaricum-scholarship-2026",
+  "researchedAt": "2026-12-14T15:20:54.901Z",
+  "notes": "The page outlines the scholarship holder’s minimum credit requirement, how the monthly stipend and accommodation contribution are arranged, and the rules for changing the host institution, study programme or language, including the deadlines for submitting such change requests.",
+  "sources": [
+    {
+      "url": "https://stipendiumhungaricum.hu/scholarship-holders/",
+      "title": "Scholarship Holders – Stipendium Hungaricum Scholarship",
+      "parentUrl": null,
+      "class": "official-provider"
+    }
+  ],
+  "support": [],
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "fundedLevels",
+        "problem": "The funded levels are missing despite being a core scholarship detail."
+      },
+      {
+        "field": "applicantStages",
+        "problem": "The applicant stages are missing."
+      },
+      {
+        "field": "eligibility.nationalities",
+        "problem": "The list of eligible nationalities is missing."
+      },
+      {
+        "field": "funding.type",
+        "problem": "The funding type is unknown, but the excerpt mentions monthly stipend and accommodation contribution."
+      }
+    ],
+    "fixes": {
+      "fundedLevels": null,
+      "applicantStages": null,
+      "eligibility.nationalities": null,
+      "funding.type": null
+    },
+    "passedFields": [
+      "details",
+      "cycles[0].label",
+      "funding.type"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:8",
+    "warning": null,
+    "independent": true
+  },
+  "usage": {
+    "turns": 3,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 8017,
+    "outputTokens": 2731
+  }
+}
