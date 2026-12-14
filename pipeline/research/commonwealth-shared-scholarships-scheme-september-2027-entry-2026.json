@@ -1,0 +1,69 @@
+{
+  "programId": "commonwealth-shared-scholarships-scheme-september-2027-entry-2026",
+  "seedId": "candidate:commonwealth-shared-scholarships-scheme-september-2027-entry-2026",
+  "researchedAt": "2026-12-14T15:43:47.444Z",
+  "notes": "The Commonwealth Shared Scholarships Scheme for the September 2027 entry, now closed, is a UK government scholarship administered by the Commonwealth Scholarship Commission in partnership with UK universities. It supports high‑quality students from developing Commonwealth countries to pursue a Master's programme in the UK, aiming to build capacity for development in their home nations.",
+  "sources": [
+    {
+      "url": "https://www.exeter.ac.uk/study/funding/award/?id=5909",
+      "title": "Commonwealth Shared Scholarships Scheme - September 2027 entry *Now Closed* | University of Exeter",
+      "parentUrl": null,
+      "class": "edu"
+    }
+  ],
+  "support": [
+    {
+      "field": "cycles[0].dates.opens",
+      "value": "2026-11-10",
+      "sourceUrl": "https://www.exeter.ac.uk/study/funding/award/?id=5909",
+      "quote": "Applications for the 2027 Commonwealth Shared Scholarships open on Tuesday 10 November 2026 and close at 16:00 GMT on Tuesday 8 December 2026. The deadline has now been extended to 16:00 GMT on Thursday 10 December 2026. *Now Closed*."
+    },
+    {
+      "field": "cycles[0].dates.deadline",
+      "value": "2026-12-10",
+      "sourceUrl": "https://www.exeter.ac.uk/study/funding/award/?id=5909",
+      "quote": "The deadline has now been extended to 16:00 GMT on Thursday 10 December 2026."
+    }
+  ],
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "applicantStages",
+        "problem": "The applicant stage should be the level the student is currently in, not the level they are applying to. For a Master's scholarship, the applicant stage is typically bachelor."
+      },
+      {
+        "field": "funding.type",
+        "problem": "The funding type is not unknown; the excerpt describes a scholarship scheme, which is a form of financial aid."
+      },
+      {
+        "field": "funding.tuitionCovered",
+        "problem": "The draft sets tuitionCovered to false, but the excerpt implies a full scholarship scheme which typically covers tuition."
+      }
+    ],
+    "fixes": {
+      "funding.type": "scholarship",
+      "funding.tuitionCovered": true
+    },
+    "passedFields": [
+      "fundedLevels",
+      "details",
+      "cycles[0].dates.opens",
+      "cycles[0].dates.deadline",
+      "cycles[0].label",
+      "funding.type",
+      "funding.tuitionCovered"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:8",
+    "warning": null,
+    "independent": true
+  },
+  "usage": {
+    "turns": 3,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 7468,
+    "outputTokens": 3250
+  }
+}
