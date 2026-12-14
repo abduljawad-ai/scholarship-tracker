@@ -1,8 +1,8 @@
 {
   "programId": "ministry-for-europe-and-foreign-affairs-campus-france",
   "seedId": "france-excellence-eiffel-scholarship",
-  "researchedAt": "2026-12-14T15:43:47.444Z",
-  "notes": "The France Excellence Eiffel Scholarship Program is a prestigious initiative by the French Ministry for Europe and Foreign Affairs, managed by Campus France, designed to support international students at the master's and PhD levels. Applications must be submitted by French higher education institutions rather than directly by students.",
+  "researchedAt": "2026-12-14T16:16:08.549Z",
+  "notes": "The France Excellence Eiffel Scholarship Program, administered by Campus France, offers fully funded scholarships for master’s and PhD studies to international students, with age limits of 29 for master’s and 35 for PhD. Applications are submitted through French higher‑education institutions, with the 2027 cycle’s deadline on 6 January 2027.",
   "sources": [
     {
       "url": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
@@ -19,12 +19,6 @@
   ],
   "support": [
     {
-      "field": "eligibility.ageMax",
-      "value": 35,
-      "sourceUrl": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
-      "quote": "rages applicants from foreign countries up to 29 years old at master’s level, and applicants up to 35 years old at PhD level."
-    },
-    {
       "field": "cycles[0].dates.deadline",
       "value": "2027-01-06",
       "sourceUrl": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
@@ -35,20 +29,15 @@
     "ok": false,
     "problems": [
       {
-        "field": "eligibility.nationalities",
-        "problem": "The scholarship is open to foreign students generally, not exclusively to Pakistani students."
-      },
-      {
         "field": "applicantStages",
-        "problem": "The draft incorrectly lists 'bachelor' and 'master' as applicant stages; the program is for students applying to enroll in master's or PhD programs, meaning they are typically at the bachelor or master level respectively, but the draft's inclusion of these as applicant stages is not explicitly supported as a requirement for Pakistani students specifically."
+        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the scholarship is for students to enroll in master's and PhD programs. The applicant stages should reflect the level they are currently in or have completed to be eligible for the next level."
       },
       {
         "field": "details",
-        "problem": "The text mentions 'up to 29 years old' for master's level, which contradicts the provided eligibility.ageMax of 35."
+        "problem": "The first paragraph in details contains a typo 'rages' at the beginning of the sentence."
       }
     ],
     "fixes": {
-      "eligibility.nationalities": [],
       "applicantStages": [
         "bachelor",
         "master"
@@ -56,22 +45,20 @@
     },
     "passedFields": [
       "fundedLevels",
-      "eligibility.ageMax",
-      "eligibility.other",
       "cycles[0].dates.deadline",
       "cycles[0].label",
       "applicantStages"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
-    "warning": "same-provider-key",
-    "independent": false
+    "keyLabel": "gemini:1",
+    "warning": null,
+    "independent": true
   },
   "usage": {
-    "turns": 3,
+    "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 6075,
-    "outputTokens": 1367
+    "inputTokens": 8764,
+    "outputTokens": 2998
   }
 }
