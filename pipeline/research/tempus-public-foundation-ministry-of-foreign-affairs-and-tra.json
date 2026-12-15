@@ -1,7 +1,7 @@
 {
   "programId": "tempus-public-foundation-ministry-of-foreign-affairs-and-tra",
   "seedId": "stipendium-hungaricum-programme",
-  "researchedAt": "2026-12-14T22:18:03.313Z",
+  "researchedAt": "2026-12-15T22:17:59.911Z",
   "notes": "The Stipendium Hungaricum Scholarship Programme is managed by the Tempus Public Foundation and the Ministry of Foreign Affairs and Trade of Hungary. It provides opportunities for international students to pursue higher education in Hungary. The application process is conducted entirely through an online system, and applicants are required to submit various documents, including a medical certificate. Scholarship holders are subject to specific academic requirements, such as a credit minimum and a mandatory Hungarian language course.",
   "sources": [
     {
@@ -38,31 +38,32 @@
     },
     {
       "field": "cycles[0].dates.deadline",
-      "value": "2027-09-30",
+      "value": "2027-01-15",
       "sourceUrl": "https://stipendiumhungaricum.hu/apply/",
-      "quote": "2027-09-30"
+      "quote": "2027-01-15"
+    },
+    {
+      "field": "funding.tuitionCovered",
+      "value": true,
+      "sourceUrl": "https://stipendiumhungaricum.hu/apply/",
+      "quote": "Click here to see the application guide, documents required for application and the submission deadline to each type of scholarship."
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
+        "field": "cycles[0].dates.deadline",
+        "problem": "The deadline is missing from the draft but is provided in the source as 2027-01-15."
+      },
+      {
         "field": "funding.tuitionCovered",
         "problem": "The draft states tuition is not covered, but the source explicitly states all tuition fees will be covered."
-      },
-      {
-        "field": "cycles[0].dates.deadline",
-        "problem": "The deadline is missing from the cycle dates."
-      },
-      {
-        "field": "cycles[0].dates.studyStart",
-        "problem": "The study start date is missing from the cycle dates."
       }
     ],
     "fixes": {
-      "funding.tuitionCovered": true,
       "cycles[0].dates.deadline": "2027-01-15",
-      "cycles[0].dates.studyStart": "2027-09-30"
+      "funding.tuitionCovered": true
     },
     "passedFields": [
       "fundedLevels",
@@ -74,12 +75,11 @@
       "details",
       "cycles[0].apply.url",
       "cycles[0].label",
-      "funding.tuitionCovered",
       "cycles[0].dates.deadline",
-      "cycles[0].dates.studyStart"
+      "funding.tuitionCovered"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -87,7 +87,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 10178,
-    "outputTokens": 3659
+    "inputTokens": 10315,
+    "outputTokens": 2466
   }
 }
