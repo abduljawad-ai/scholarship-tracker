@@ -1,0 +1,66 @@
+{
+  "programId": "graduate-admission-schemes-ghulam-ishaq-khan-institute-of-en-2026",
+  "seedId": "candidate:graduate-admission-schemes-ghulam-ishaq-khan-institute-of-en-2026",
+  "researchedAt": "2026-12-15T22:17:59.911Z",
+  "notes": "The Ghulam Ishaq Khan Institute of Engineering Sciences and Technology provides information regarding graduate admissions and scholarship opportunities, though specific eligibility criteria, funding amounts, and application deadlines are not explicitly detailed on the provided page.",
+  "sources": [
+    {
+      "url": "https://giki.edu.pk/admissions/admissions-graduate/grad-aid-scholarships/",
+      "title": "Graduate Admission Schemes - Ghulam Ishaq Khan Institute of Engineering Sciences and Technology",
+      "parentUrl": null,
+      "class": "edu"
+    }
+  ],
+  "support": [
+    {
+      "field": "guide.steps",
+      "value": "Apply for Admission",
+      "sourceUrl": "https://giki.edu.pk/admissions/admissions-graduate/grad-aid-scholarships/",
+      "quote": "Apply for Admission"
+    },
+    {
+      "field": "cycles[0].apply.url",
+      "value": "https://giki.edu.pk/admissions/admissions-graduate/grad-aid-scholarships/",
+      "sourceUrl": "https://giki.edu.pk/admissions/admissions-graduate/grad-aid-scholarships/",
+      "quote": "Apply for Admission"
+    }
+  ],
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "applicantStages",
+        "problem": "The applicantStages field lists 'master' as a current stage for a scholarship that funds master degrees, which implies the applicant is already enrolled in the level being funded. However, there is no evidence in the provided source that this scholarship is for currently enrolled students rather than prospective ones."
+      },
+      {
+        "field": "details",
+        "problem": "The details block lists specific departments that are not supported by the provided source text."
+      }
+    ],
+    "fixes": {
+      "applicantStages": [
+        "bachelor"
+      ]
+    },
+    "passedFields": [
+      "fundedLevels",
+      "fields",
+      "eligibility.nationalities",
+      "guide.steps",
+      "cycles[0].apply.url",
+      "cycles[0].label",
+      "applicantStages"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:1",
+    "warning": "same-provider-key",
+    "independent": false
+  },
+  "usage": {
+    "turns": 3,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 6858,
+    "outputTokens": 1648
+  }
+}

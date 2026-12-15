@@ -548,7 +548,7 @@
         "2026-12-13": 79,
         "2026-12-14": 337,
         "2026-12-15": 75,
-        "2026-12-16": 85
+        "2026-12-16": 89
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -566,7 +566,7 @@
         "2026-12-13": 238832,
         "2026-12-14": 1018048,
         "2026-12-15": 232408,
-        "2026-12-16": 276400
+        "2026-12-16": 289049
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -629,7 +629,7 @@
             "2026-12-13": 26,
             "2026-12-14": 112,
             "2026-12-15": 26,
-            "2026-12-16": 29
+            "2026-12-16": 30
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -647,7 +647,7 @@
             "2026-12-13": 79579,
             "2026-12-14": 341736,
             "2026-12-15": 84687,
-            "2026-12-16": 92255
+            "2026-12-16": 96307
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -671,7 +671,7 @@
             "2026-12-13": 26,
             "2026-12-14": 105,
             "2026-12-15": 25,
-            "2026-12-16": 27
+            "2026-12-16": 29
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -689,7 +689,7 @@
             "2026-12-13": 78581,
             "2026-12-14": 313405,
             "2026-12-15": 80692,
-            "2026-12-16": 90195
+            "2026-12-16": 95442
           },
           "cooldownUntil": "2026-12-10T22:36:41.257Z",
           "lastError": "lease failed",
@@ -714,7 +714,7 @@
             "2026-12-13": 27,
             "2026-12-14": 120,
             "2026-12-15": 24,
-            "2026-12-16": 29
+            "2026-12-16": 30
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -732,7 +732,7 @@
             "2026-12-13": 80672,
             "2026-12-14": 362907,
             "2026-12-15": 67029,
-            "2026-12-16": 93950
+            "2026-12-16": 97300
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -8165,7 +8165,7 @@
     "britain-nigeria-education-trust-commonwealth-fellowship-for--2026": {
       "seedId": "candidate:britain-nigeria-education-trust-commonwealth-fellowship-for--2026",
       "programId": "britain-nigeria-education-trust-commonwealth-fellowship-for--2026",
-      "status": "researching",
+      "status": "failed",
       "verification": "failed",
       "passedFields": [],
       "attempts": 3,
@@ -8177,12 +8177,12 @@
         "https://cscuk.fcdo.gov.uk/britain-nigeria-education-trust-commonwealth-fellowship-for-2014-at-the-university-of-ibadan/": "df5259eca5506f479f2b40fe2a7ed979d097ac1cc5b817cd1f180ded84d7ce3e"
       },
       "lastResearchedAt": null,
-      "turns": 6,
-      "fetches": 2,
+      "turns": 9,
+      "fetches": 3,
       "searches": 0,
-      "inputTokens": 15898,
-      "outputTokens": 5005,
-      "lastError": null,
+      "inputTokens": 23846,
+      "outputTokens": 7677,
+      "lastError": "discovered page is out of date",
       "updatedAt": "2026-12-15T22:17:59.911Z"
     },
     "five-05-state-funded-scholarships-2026": {
@@ -8218,7 +8218,7 @@
     "chinese-government-scholarship-programme-type-a-for-academic-2026": {
       "seedId": "program:chinese-government-scholarship-programme-type-a-for-academic-2026",
       "programId": "chinese-government-scholarship-programme-type-a-for-academic-2026",
-      "status": "researching",
+      "status": "blocked",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -8246,7 +8246,7 @@
       "searches": 0,
       "inputTokens": 7126,
       "outputTokens": 2080,
-      "lastError": null,
+      "lastError": "no page read",
       "updatedAt": "2026-12-15T22:17:59.911Z"
     },
     "gates-cambridge-scholarship": {
@@ -8311,6 +8311,75 @@
     "graduate-admission-schemes-ghulam-ishaq-khan-institute-of-en-2026": {
       "seedId": "candidate:graduate-admission-schemes-ghulam-ishaq-khan-institute-of-en-2026",
       "programId": "graduate-admission-schemes-ghulam-ishaq-khan-institute-of-en-2026",
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fundedLevels",
+        "fields",
+        "eligibility.nationalities",
+        "guide.steps",
+        "cycles[0].apply.url",
+        "cycles[0].label",
+        "applicantStages"
+      ],
+      "attempts": 1,
+      "notes": "The Ghulam Ishaq Khan Institute of Engineering Sciences and Technology provides information regarding graduate admissions and scholarship opportunities, though specific eligibility criteria, funding amounts, and application deadlines are not explicitly detailed on the provided page.",
+      "sources": [
+        "https://giki.edu.pk/admissions/admissions-graduate/grad-aid-scholarships/"
+      ],
+      "sourceHashes": {
+        "https://giki.edu.pk/admissions/admissions-graduate/grad-aid-scholarships/": "95cfa422aeb8ab3573799704e874776c6b9422f0d553ebce43c9a49b28750902"
+      },
+      "lastResearchedAt": "2026-12-15T22:17:59.911Z",
+      "turns": 3,
+      "fetches": 1,
+      "searches": 0,
+      "inputTokens": 6858,
+      "outputTokens": 1648,
+      "lastError": null,
+      "updatedAt": "2026-12-15T22:17:59.911Z"
+    },
+    "phdfellowship-2026": {
+      "seedId": "candidate:phdfellowship-2026",
+      "programId": "phdfellowship-2026",
+      "status": "researching",
+      "verification": null,
+      "passedFields": [],
+      "attempts": 1,
+      "notes": null,
+      "sources": [],
+      "sourceHashes": {},
+      "lastResearchedAt": null,
+      "turns": 0,
+      "fetches": 0,
+      "searches": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "lastError": null,
+      "updatedAt": "2026-12-15T22:17:59.911Z"
+    },
+    "commonwealth-masters-scholarships-2026": {
+      "seedId": "candidate:commonwealth-masters-scholarships-2026",
+      "programId": "commonwealth-masters-scholarships-2026",
+      "status": "researching",
+      "verification": null,
+      "passedFields": [],
+      "attempts": 1,
+      "notes": null,
+      "sources": [],
+      "sourceHashes": {},
+      "lastResearchedAt": null,
+      "turns": 0,
+      "fetches": 0,
+      "searches": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "lastError": null,
+      "updatedAt": "2026-12-15T22:17:59.911Z"
+    },
+    "helmut-schmidt-programme-master-s-scholarships-for-public-po-2026": {
+      "seedId": "candidate:helmut-schmidt-programme-master-s-scholarships-for-public-po-2026",
+      "programId": "helmut-schmidt-programme-master-s-scholarships-for-public-po-2026",
       "status": "researching",
       "verification": null,
       "passedFields": [],
