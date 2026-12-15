@@ -207,6 +207,34 @@ describe('findPublishedDuplicate', () => {
     ).toBe('shared')
   })
 
+  test('an acronym provider still matches the full university name', () => {
+    const withUnsw = [
+      program('unsw-award', 'International Student Award', 'University of New South Wales'),
+    ]
+    expect(
+      findPublishedDuplicate(
+        { title: 'International Student Award', provider: 'UNSW' },
+        withUnsw,
+      )?.programId,
+    ).toBe('unsw-award')
+  })
+
+  test('a different provider name does not hide a duplicate award', () => {
+    const withChinese = [
+      program(
+        'cgs-bilateral',
+        'Chinese Government Scholarship Program 2027-28',
+        'Higher Education Commission (HEC) Pakistan / China Scholarship Council, China',
+      ),
+    ]
+    expect(
+      findPublishedDuplicate(
+        { title: 'Chinese Government Scholarship Program', provider: 'Chinese Government' },
+        withChinese,
+      )?.programId,
+    ).toBe('cgs-bilateral')
+  })
+
   test('a different award from the same provider is not a duplicate', () => {
     expect(
       findPublishedDuplicate(

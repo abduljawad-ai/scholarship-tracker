@@ -170,6 +170,29 @@ const TITLE_STOPWORDS = new Set([
 const PROVIDER_STOPWORDS = new Set([
   "the", "of", "for", "and", "in", "at", "to", "on", "a", "an", "uk", "us", "usa", "inc", "ltd",
 ])
+// Acronyms and renames that mean the same provider. Without these, "UNSW"
+// never matches "University of New South Wales" and a duplicate publishes.
+const TOKEN_ALIASES: Record<string, string[]> = {
+  unsw: ["university", "new", "south", "wales"],
+  hec: ["higher", "education", "commission"],
+  bisp: ["benazir", "income", "support"],
+  ubc: ["university", "british", "columbia"],
+  nus: ["national", "university", "singapore"],
+  kaust: ["king", "abdullah", "university", "science", "technology"],
+  daad: ["german", "academic", "exchange"],
+}
+// A tiny stemmer for the words that actually collide in this corpus.
+const TOKEN_STEMS: Record<string, string> = {
+  chinese: "china",
+  pakistani: "pakistan",
+  programme: "program",
+  programmes: "program",
+  scholarships: "scholarship",
+  students: "student",
+  universities: "university",
+  awards: "award",
+  institutes: "institute",
+}
 
 function tokensOf(text: string, stopwords: Set<string>): Set<string> {
   const words = text
@@ -177,7 +200,13 @@ function tokensOf(text: string, stopwords: Set<string>): Set<string> {
     .replace(/[^a-z0-9]+/g, " ")
     .split(" ")
     .filter((word) => word.length > 1 && !stopwords.has(word) && !/^\d+$/.test(word))
-  return new Set(words)
+  const out = new Set<string>()
+  for (const word of words) {
+    const stem = TOKEN_STEMS[word] ?? word
+    out.add(stem)
+    for (const alias of TOKEN_ALIASES[stem] ?? []) out.add(alias)
+  }
+  return out
 }
 
 function isSubset(part: Set<string>, whole: Set<string>): boolean {

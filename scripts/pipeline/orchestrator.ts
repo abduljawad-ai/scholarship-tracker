@@ -102,14 +102,29 @@ function programIdForSource(sourceId: string): string {
  * is not for this tracker either.
  */
 export function discoveredProgramProblem(program: Program, now: Date): string | null {
+  // A new discovery that has been closed for over a year is history, not an
+  // opportunity. This catches stale practicum and course pages whose title
+  // still names a recent year.
+  const oneYearAgo = new Date(now.getTime() - 365 * 86_400_000).toISOString().slice(0, 10)
+  const dates = program.cycles
+    .flatMap((cycle) => [cycle.dates.opens, cycle.dates.deadline])
+    .filter((value): value is string => value !== null)
+  const liveCycle = program.cycles.some(
+    (cycle) => cycle.status === "open" || cycle.status === "upcoming",
+  )
+  if (!liveCycle && dates.length > 0 && dates.every((date) => date < oneYearAgo)) {
+    return "discovered page is out of date"
+  }
+
+  // A date is not a scholarship. A page that only says "applications close"
+  // publishes as a shell, so require a level, a stage, a grade, a funding type
+  // or a named benefit.
   const substantive =
     program.fundedLevels.length > 0 ||
     program.applicantStages.length > 0 ||
+    (program.grades?.length ?? 0) > 0 ||
     program.funding.type !== "unknown" ||
-    program.cycles.some(
-      (cycle) =>
-        cycle.dates.deadline !== null || cycle.dates.opens !== null || cycle.apply.url !== null,
-    )
+    (program.funding.otherBenefits?.length ?? 0) > 0
   if (!substantive) return "discovered page has no scholarship evidence"
 
   // A stale page ("2024-25") is not an opportunity for next year.

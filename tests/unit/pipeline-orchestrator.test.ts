@@ -623,9 +623,11 @@ describe('discoveredProgramProblem', () => {
       title: 'Example Scholarship 2027',
       fundedLevels: [],
       applicantStages: [],
-      funding: { type: 'unknown' },
+      grades: [],
+      funding: { type: 'unknown', otherBenefits: [] },
       cycles: [
         {
+          status: 'closed',
           dates: { opens: null, deadline: null, resultsDate: null, studyStart: null },
           apply: { url: null },
         },
@@ -640,16 +642,24 @@ describe('discoveredProgramProblem', () => {
     )
   })
 
-  test('accepts a level, funding type, date or apply link', () => {
+  test('accepts a level, a grade, a funding type or a named benefit', () => {
     expect(discoveredProgramProblem(draft({ fundedLevels: ['master'] }), now)).toBeNull()
+    expect(discoveredProgramProblem(draft({ grades: ['grade-6'] }), now)).toBeNull()
     expect(
-      discoveredProgramProblem(draft({ funding: { type: 'fully-funded' } }), now),
+      discoveredProgramProblem(draft({ funding: { type: 'fully-funded', otherBenefits: [] } }), now),
     ).toBeNull()
+    expect(
+      discoveredProgramProblem(draft({ funding: { type: 'unknown', otherBenefits: ['Laptop'] } }), now),
+    ).toBeNull()
+  })
+
+  test('rejects a page that only names a deadline', () => {
     expect(
       discoveredProgramProblem(
         draft({
           cycles: [
             {
+              status: 'closed',
               dates: { opens: null, deadline: '2027-01-15', resultsDate: null, studyStart: null },
               apply: { url: null },
             },
@@ -657,7 +667,25 @@ describe('discoveredProgramProblem', () => {
         }),
         now,
       ),
-    ).toBeNull()
+    ).toBe('discovered page has no scholarship evidence')
+  })
+
+  test('rejects a closed page older than a year', () => {
+    expect(
+      discoveredProgramProblem(
+        draft({
+          fundedLevels: ['master'],
+          cycles: [
+            {
+              status: 'closed',
+              dates: { opens: null, deadline: '2025-03-13', resultsDate: null, studyStart: null },
+              apply: { url: 'https://example.org/apply' },
+            },
+          ],
+        }),
+        now,
+      ),
+    ).toBe('discovered page is out of date')
   })
 
   test('rejects a stale page from an earlier admission year', () => {
