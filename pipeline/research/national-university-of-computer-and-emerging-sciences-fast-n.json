@@ -1,18 +1,18 @@
 {
   "programId": "national-university-of-computer-and-emerging-sciences-fast-n",
   "seedId": "fast-nuces-financial-aid-study-loans",
-  "researchedAt": "2026-12-11T22:18:07.551Z",
-  "notes": "The National University of Computer and Emerging Sciences (FAST-NUCES) provides information regarding financial assistance and scholarships on its official admissions portal, alongside specific academic requirements for its PhD programs.",
+  "researchedAt": "2026-12-15T22:17:59.911Z",
+  "notes": "The FAST-NUCES Financial Assistance and Scholarships program provides support for students at the National University of Computer and Emerging Sciences in Pakistan. The university offers various scholarship and financial aid opportunities, though specific eligibility criteria and funding details are managed through their internal admissions and financial aid portals.",
   "sources": [
     {
       "url": "https://nu.edu.pk/Admissions/Scholarship",
-      "title": null,
+      "title": "Scholarship",
       "parentUrl": null,
       "class": "edu"
     },
     {
       "url": "https://nu.edu.pk/",
-      "title": null,
+      "title": "FAST NUCES",
       "parentUrl": "https://nu.edu.pk/Admissions/Scholarship",
       "class": "edu"
     }
@@ -30,22 +30,26 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicantStages field is set to 'phd', but for a scholarship to pursue a PhD, the applicant must hold a master's degree. The draft incorrectly repeats the funded level."
+        "problem": "The applicantStages field includes bachelor and master, which are levels being funded, rather than the prior academic stage of the applicant."
       },
       {
         "field": "fields",
-        "problem": "The fields 'Computer Science' and 'Civil Engineering' are not explicitly supported as being covered by the 'FAST PHD Fellowship' in the provided excerpts."
+        "problem": "The fields list includes specific departments (Civil Engineering, Electrical Engineering) not explicitly confirmed as the only fields for general financial assistance in the provided excerpts."
+      },
+      {
+        "field": "details",
+        "problem": "The details block mentions specific campuses and financial assistance availability which is not explicitly detailed in the provided text excerpts."
       }
     ],
     "fixes": {
       "applicantStages": [
-        "master"
-      ]
+        "intermediate"
+      ],
+      "fields": []
     },
     "passedFields": [
       "fundedLevels",
       "eligibility.nationalities",
-      "details",
       "cycles[0].apply.url",
       "cycles[0].label",
       "applicantStages"
@@ -59,7 +63,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 7742,
-    "outputTokens": 1711
+    "inputTokens": 8503,
+    "outputTokens": 1794
   }
 }
