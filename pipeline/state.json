@@ -548,7 +548,7 @@
         "2026-12-13": 79,
         "2026-12-14": 337,
         "2026-12-15": 75,
-        "2026-12-16": 93
+        "2026-12-16": 95
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -566,7 +566,7 @@
         "2026-12-13": 238832,
         "2026-12-14": 1018048,
         "2026-12-15": 232408,
-        "2026-12-16": 300853
+        "2026-12-16": 307056
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -629,7 +629,7 @@
             "2026-12-13": 26,
             "2026-12-14": 112,
             "2026-12-15": 26,
-            "2026-12-16": 31
+            "2026-12-16": 32
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -647,7 +647,7 @@
             "2026-12-13": 79579,
             "2026-12-14": 341736,
             "2026-12-15": 84687,
-            "2026-12-16": 100080
+            "2026-12-16": 102500
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -714,7 +714,7 @@
             "2026-12-13": 27,
             "2026-12-14": 120,
             "2026-12-15": 24,
-            "2026-12-16": 32
+            "2026-12-16": 33
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -732,7 +732,7 @@
             "2026-12-13": 80672,
             "2026-12-14": 362907,
             "2026-12-15": 67029,
-            "2026-12-16": 101826
+            "2026-12-16": 105609
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -8394,19 +8394,33 @@
     "helmut-schmidt-programme-master-s-scholarships-for-public-po-2026": {
       "seedId": "candidate:helmut-schmidt-programme-master-s-scholarships-for-public-po-2026",
       "programId": "helmut-schmidt-programme-master-s-scholarships-for-public-po-2026",
-      "status": "researching",
-      "verification": null,
-      "passedFields": [],
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fundedLevels",
+        "applicantStages",
+        "fields",
+        "eligibility.minDegree",
+        "funding.otherBenefits",
+        "details",
+        "cycles[0].dates.opens",
+        "cycles[0].dates.deadline",
+        "cycles[0].label"
+      ],
       "attempts": 1,
-      "notes": null,
-      "sources": [],
-      "sourceHashes": {},
-      "lastResearchedAt": null,
-      "turns": 0,
-      "fetches": 0,
+      "notes": "The Helmut‑Schmidt‑Programme offers fully‑supported master’s scholarships for public policy and good governance to graduates from developing and emerging countries, aiming to foster good governance and civil‑society structures. Applicants must hold a bachelor’s degree with above‑average grades and relevant practical experience. The programme runs from September/October 2027, with applications open 1 June 2026 until 31 July 2026.",
+      "sources": [
+        "https://static.daad.de/media/daad_de/pdfs_nicht_barrierefrei/in-deutschland-studieren-forschen-lehren/daad_helmut_schmidt_programme_current_announcement.pdf"
+      ],
+      "sourceHashes": {
+        "https://static.daad.de/media/daad_de/pdfs_nicht_barrierefrei/in-deutschland-studieren-forschen-lehren/daad_helmut_schmidt_programme_current_announcement.pdf": "394306cca8acc1c62e5d81cddb22d6dc892576ae4ecf1de47dda936a53088a52"
+      },
+      "lastResearchedAt": "2026-12-15T22:17:59.911Z",
+      "turns": 3,
+      "fetches": 1,
       "searches": 0,
-      "inputTokens": 0,
-      "outputTokens": 0,
+      "inputTokens": 7765,
+      "outputTokens": 3493,
       "lastError": null,
       "updatedAt": "2026-12-15T22:17:59.911Z"
     }
