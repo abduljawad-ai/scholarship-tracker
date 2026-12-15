@@ -1,8 +1,8 @@
 {
   "programId": "european-education-and-culture-executive-agency-eacea",
   "seedId": "erasmus-mundus-catalogue",
-  "researchedAt": "2026-12-14T22:18:03.313Z",
-  "notes": "The Erasmus Mundus Catalogue page provides only generic information such as \"Master’s opportunities for all\" and mentions the programming period 2021-2027, but no specific programme details, dates, eligibility criteria, or application links.",
+  "researchedAt": "2026-12-15T22:17:59.911Z",
+  "notes": "The Erasmus Mundus Joint Masters (EMJM) is a prestigious master's level scholarship program managed by the European Education and Culture Executive Agency (EACEA) under the European Union. It provides opportunities for students worldwide to pursue joint master's degrees across various European institutions.",
   "sources": [
     {
       "url": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
@@ -11,31 +11,41 @@
       "class": "official-provider"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "cycles[0].apply.url",
+      "value": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
+      "sourceUrl": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
+      "quote": "Erasmus Mundus Catalogue"
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].status",
-        "problem": "The cycle status is marked as upcoming, but the 2021-2027 period is currently active and ongoing."
+        "field": "details",
+        "problem": "The text 'Master’s opportunities for all' is not supported by the provided page excerpt."
       }
     ],
     "fixes": {},
     "passedFields": [
       "fundedLevels",
-      "details",
+      "applicantStages",
+      "eligibility.nationalities",
+      "funding.type",
+      "cycles[0].apply.url",
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
-    "warning": null,
-    "independent": true
+    "keyLabel": "gemini:2",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 7140,
-    "outputTokens": 2167
+    "inputTokens": 6808,
+    "outputTokens": 1359
   }
 }
