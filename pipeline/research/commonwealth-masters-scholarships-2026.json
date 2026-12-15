@@ -1,0 +1,63 @@
+{
+  "programId": "commonwealth-masters-scholarships-2026",
+  "seedId": "candidate:commonwealth-masters-scholarships-2026",
+  "researchedAt": "2026-12-15T22:17:59.911Z",
+  "notes": "The Commonwealth Masters Scholarships, funded by the UK Foreign, Commonwealth & Development Office (FCDO), provide full financial support for postgraduate taught study at the University of St Andrews for students from eligible Commonwealth countries. The program aims to support individuals who could not otherwise afford to study in the UK, covering tuition, travel, and living expenses. The application process requires submission through both the CSC's online portal and the university's own application system.",
+  "sources": [
+    {
+      "url": "https://www.st-andrews.ac.uk/study/scholarships/scholarships-catalogue/postgraduate-scholarships/commonwealth-masters-scholarships/",
+      "title": "Commonwealth Masters Scholarships - Study at St Andrews - University of St Andrews",
+      "parentUrl": null,
+      "class": "edu"
+    }
+  ],
+  "support": [
+    {
+      "field": "cycles[0].dates.deadline",
+      "value": null,
+      "sourceUrl": "https://www.st-andrews.ac.uk/study/scholarships/scholarships-catalogue/postgraduate-scholarships/commonwealth-masters-scholarships/",
+      "quote": "This scholarship deadline has now passed (Tuesday 20 October 2026)"
+    },
+    {
+      "field": "cycles[0].dates.deadline",
+      "value": "2026-10-20",
+      "sourceUrl": "https://www.st-andrews.ac.uk/study/scholarships/scholarships-catalogue/postgraduate-scholarships/commonwealth-masters-scholarships/",
+      "quote": "This scholarship deadline has now passed (Tuesday 20 October 2026)"
+    }
+  ],
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "cycles[0].dates.deadline",
+        "problem": "The deadline is explicitly stated as 20 October 2026 in the source, but the draft has it as null."
+      }
+    ],
+    "fixes": {
+      "cycles[0].dates.deadline": "2026-10-20"
+    },
+    "passedFields": [
+      "fundedLevels",
+      "applicantStages",
+      "fields",
+      "eligibility.nationalities",
+      "eligibility.other",
+      "funding.type",
+      "funding.otherBenefits",
+      "details",
+      "cycles[0].label",
+      "cycles[0].dates.deadline"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:2",
+    "warning": "same-provider-key",
+    "independent": false
+  },
+  "usage": {
+    "turns": 3,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 7628,
+    "outputTokens": 2375
+  }
+}

@@ -548,7 +548,7 @@
         "2026-12-13": 79,
         "2026-12-14": 337,
         "2026-12-15": 75,
-        "2026-12-16": 95
+        "2026-12-16": 96
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -566,7 +566,7 @@
         "2026-12-13": 238832,
         "2026-12-14": 1018048,
         "2026-12-15": 232408,
-        "2026-12-16": 307056
+        "2026-12-16": 310866
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -671,7 +671,7 @@
             "2026-12-13": 26,
             "2026-12-14": 105,
             "2026-12-15": 25,
-            "2026-12-16": 30
+            "2026-12-16": 31
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -689,7 +689,7 @@
             "2026-12-13": 78581,
             "2026-12-14": 313405,
             "2026-12-15": 80692,
-            "2026-12-16": 98947
+            "2026-12-16": 102757
           },
           "cooldownUntil": "2026-12-10T22:36:41.257Z",
           "lastError": "lease failed",
@@ -8375,19 +8375,34 @@
     "commonwealth-masters-scholarships-2026": {
       "seedId": "candidate:commonwealth-masters-scholarships-2026",
       "programId": "commonwealth-masters-scholarships-2026",
-      "status": "researching",
-      "verification": null,
-      "passedFields": [],
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fundedLevels",
+        "applicantStages",
+        "fields",
+        "eligibility.nationalities",
+        "eligibility.other",
+        "funding.type",
+        "funding.otherBenefits",
+        "details",
+        "cycles[0].label",
+        "cycles[0].dates.deadline"
+      ],
       "attempts": 1,
-      "notes": null,
-      "sources": [],
-      "sourceHashes": {},
-      "lastResearchedAt": null,
-      "turns": 0,
-      "fetches": 0,
+      "notes": "The Commonwealth Masters Scholarships, funded by the UK Foreign, Commonwealth & Development Office (FCDO), provide full financial support for postgraduate taught study at the University of St Andrews for students from eligible Commonwealth countries. The program aims to support individuals who could not otherwise afford to study in the UK, covering tuition, travel, and living expenses. The application process requires submission through both the CSC's online portal and the university's own application system.",
+      "sources": [
+        "https://www.st-andrews.ac.uk/study/scholarships/scholarships-catalogue/postgraduate-scholarships/commonwealth-masters-scholarships/"
+      ],
+      "sourceHashes": {
+        "https://www.st-andrews.ac.uk/study/scholarships/scholarships-catalogue/postgraduate-scholarships/commonwealth-masters-scholarships/": "6416c6c064062effdd7a0040ca2dcb124ffab147a41918ed6c16a4da5ad206b0"
+      },
+      "lastResearchedAt": "2026-12-15T22:17:59.911Z",
+      "turns": 3,
+      "fetches": 1,
       "searches": 0,
-      "inputTokens": 0,
-      "outputTokens": 0,
+      "inputTokens": 7628,
+      "outputTokens": 2375,
       "lastError": null,
       "updatedAt": "2026-12-15T22:17:59.911Z"
     },
