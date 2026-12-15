@@ -1,0 +1,13 @@
+# Signpost for the old workers.dev address. Deploy with:
+#
+#   npx wrangler deploy --config wrangler.signpost.toml
+#
+# It serves no site and reads no data: it answers every request with a redirect
+# to the front door. Keep this separate from `wrangler.site.toml`, which would
+# publish a full copy of the build and go stale the moment the site changes.
+name = "scholarships-pk"
+main = "worker/signpost.ts"
+compatibility_date = "2026-12-01"
+
+# The address in old bookmarks is the only reason this exists.
+workers_dev = true
