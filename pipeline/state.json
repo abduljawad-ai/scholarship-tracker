@@ -134,7 +134,7 @@
         "2026-12-13": 32,
         "2026-12-14": 102,
         "2026-12-15": 19,
-        "2026-12-16": 31
+        "2026-12-16": 32
       },
       "tokensByDay": {
         "2026-12-01": 113911,
@@ -152,7 +152,7 @@
         "2026-12-13": 46575,
         "2026-12-14": 248671,
         "2026-12-15": 42046,
-        "2026-12-16": 21805
+        "2026-12-16": 22306
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -502,7 +502,7 @@
             "2026-12-13": 4,
             "2026-12-14": 10,
             "2026-12-15": 2,
-            "2026-12-16": 3
+            "2026-12-16": 4
           },
           "tokensByDay": {
             "2026-12-01": 52119,
@@ -520,7 +520,7 @@
             "2026-12-13": 4652,
             "2026-12-14": 24756,
             "2026-12-15": 3231,
-            "2026-12-16": 1547
+            "2026-12-16": 2048
           },
           "cooldownUntil": "2026-12-01T18:02:37.848Z",
           "lastError": "lease failed",
@@ -548,7 +548,7 @@
         "2026-12-13": 79,
         "2026-12-14": 337,
         "2026-12-15": 75,
-        "2026-12-16": 40
+        "2026-12-16": 41
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -566,7 +566,7 @@
         "2026-12-13": 238832,
         "2026-12-14": 1018048,
         "2026-12-15": 232408,
-        "2026-12-16": 139520
+        "2026-12-16": 142558
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -714,7 +714,7 @@
             "2026-12-13": 27,
             "2026-12-14": 120,
             "2026-12-15": 24,
-            "2026-12-16": 13
+            "2026-12-16": 14
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -732,7 +732,7 @@
             "2026-12-13": 80672,
             "2026-12-14": 362907,
             "2026-12-15": 67029,
-            "2026-12-16": 43410
+            "2026-12-16": 46448
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -6236,28 +6236,29 @@
     "australian-government-department-of-foreign-affairs-and-trad": {
       "seedId": "australia-awards-pakistan-intake",
       "programId": "australian-government-department-of-foreign-affairs-and-trad",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "eligibility.nationalities",
+        "details",
         "cycles[0].label"
       ],
       "attempts": 14,
-      "notes": "The official website for the Australia Awards Scholarships in Pakistan is currently inaccessible due to a verification screen, preventing the extraction of specific program details, eligibility criteria, or application deadlines. Consequently, all fields are set to null or empty, and the cycle is marked as upcoming.",
+      "notes": "The Australia Awards Scholarships page for Pakistan announces that applications will reopen in early 2027 but provides no specific dates, eligibility details, funding specifics, or application steps.",
       "sources": [
         "https://australiaawardspakistan.org/"
       ],
       "sourceHashes": {
-        "https://australiaawardspakistan.org/": "ec19877dc124a3f17a2543dbb11f50aba62ac4f60f356fcdb3700d387f2148e0",
+        "https://australiaawardspakistan.org/": "810377c9f3d9897c563516d31e5f905b7fbc2dfd4d033a99d685b4af82d5a564",
         "https://australiaawardspakistan.org/application-documentation-for-intake-2027/": "1a1ca38f4685b76c60f108c36f2b6681736aae4b1d5fe108b4fa5dfb9ec5b1b0",
         "https://australiaawardspakistan.org/wp-content/uploads/sites/7/2026/01/Country-Profile-Intake-2027.pdf": "a9b2319d0a90a899f8cac78e15cd033df939a69c345cf0a16ee1e1ae733533de"
       },
-      "lastResearchedAt": "2026-12-14T22:18:03.313Z",
-      "turns": 44,
-      "fetches": 14,
+      "lastResearchedAt": "2026-12-15T22:17:59.911Z",
+      "turns": 47,
+      "fetches": 15,
       "searches": 6,
-      "inputTokens": 84003,
-      "outputTokens": 20168,
+      "inputTokens": 90456,
+      "outputTokens": 21896,
       "lastError": null,
       "updatedAt": "2026-12-15T22:17:59.911Z"
     },

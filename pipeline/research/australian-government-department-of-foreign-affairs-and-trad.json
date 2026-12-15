@@ -1,12 +1,12 @@
 {
   "programId": "australian-government-department-of-foreign-affairs-and-trad",
   "seedId": "australia-awards-pakistan-intake",
-  "researchedAt": "2026-12-14T22:18:03.313Z",
-  "notes": "The official website for the Australia Awards Scholarships in Pakistan is currently inaccessible due to a verification screen, preventing the extraction of specific program details, eligibility criteria, or application deadlines. Consequently, all fields are set to null or empty, and the cycle is marked as upcoming.",
+  "researchedAt": "2026-12-15T22:17:59.911Z",
+  "notes": "The Australia Awards Scholarships page for Pakistan announces that applications will reopen in early 2027 but provides no specific dates, eligibility details, funding specifics, or application steps.",
   "sources": [
     {
       "url": "https://australiaawardspakistan.org/",
-      "title": "One moment, please...",
+      "title": "Home - Pakistan - Australia Awards - South Asia & Mongolia",
       "parentUrl": null,
       "class": "official-provider"
     }
@@ -16,25 +16,26 @@
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].status",
-        "problem": "The provided source is a verification page and does not contain information to confirm the scholarship status or details."
+        "field": "funding.type",
+        "problem": "The funding type is not specified as unknown in the source; it is a government scholarship."
       }
     ],
     "fixes": {},
     "passedFields": [
       "eligibility.nationalities",
+      "details",
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
-    "warning": "same-provider-key",
-    "independent": false
+    "keyLabel": "gemini:2",
+    "warning": null,
+    "independent": true
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 5291,
-    "outputTokens": 1623
+    "inputTokens": 6453,
+    "outputTokens": 1728
   }
 }
