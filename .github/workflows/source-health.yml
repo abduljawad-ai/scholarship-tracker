@@ -1,0 +1,51 @@
+name: Scheme source health
+
+# Some government hosts cannot be opened from a developer machine: DNS fails,
+# TLS chains are incomplete, or the local network blocks them. The runner can
+# reach most of them, so this job answers the question the audit keeps asking:
+# is the page still there, and does it still state the benefit, who can apply
+# and how to apply?
+#
+# It writes a table to the job summary and uploads it. It changes no data and
+# publishes nothing: a human decides what enters docs/scheme-sources.md.
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Weekly, Monday 04:20 UTC (09:20 Asia/Karachi).
+    - cron: '20 4 * * 1'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scheme-source-health
+  cancel-in-progress: true
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Probe the sources
+        run: npx tsx scripts/source-health.ts
+
+      - name: Upload the report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: scheme-source-health
+          path: test-results/source-health.md
+          retention-days: 90
+          if-no-files-found: warn

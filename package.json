@@ -19,7 +19,8 @@
     "pipeline": "tsx scripts/pipeline/main.ts",
     "pipeline:full": "bash scripts/run-pipeline-full.sh",
     "keys": "tsx --env-file=.env scripts/pipeline/keys.ts",
-    "eval": "tsx scripts/pipeline/eval.ts"
+    "eval": "tsx scripts/pipeline/eval.ts",
+    "source:health": "tsx scripts/source-health.ts"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
