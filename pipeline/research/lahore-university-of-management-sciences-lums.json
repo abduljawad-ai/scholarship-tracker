@@ -1,7 +1,7 @@
 {
   "programId": "lahore-university-of-management-sciences-lums",
   "seedId": "lums-financial-aid-program",
-  "researchedAt": "2026-12-14T22:18:03.313Z",
+  "researchedAt": "2026-12-15T22:17:59.911Z",
   "notes": "The Lahore University of Management Sciences (LUMS) provides financial aid and scholarship opportunities for students, including the National Outreach Programme. The official website serves as the primary portal for information regarding these financial support mechanisms for both undergraduate and graduate programmes.",
   "sources": [
     {
@@ -30,12 +30,14 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicantStages field includes bachelor and master, which are levels being funded, rather than the current stage of the applicant. The provided excerpts do not specify the applicant's current stage requirements for financial aid."
+        "problem": "The applicantStages field incorrectly lists bachelor and master as applicant stages for a university financial aid program, which typically supports students already enrolled in those programs or incoming students, rather than acting as a prerequisite stage."
+      },
+      {
+        "field": "cycles[0].status",
+        "problem": "The status is set to upcoming, but the provided page excerpts do not contain information regarding specific application cycles, deadlines, or current status."
       }
     ],
-    "fixes": {
-      "applicantStages": []
-    },
+    "fixes": {},
     "passedFields": [
       "fundedLevels",
       "fields",
@@ -45,7 +47,7 @@
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:1",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -53,7 +55,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 8993,
-    "outputTokens": 1652
+    "inputTokens": 9008,
+    "outputTokens": 1765
   }
 }
