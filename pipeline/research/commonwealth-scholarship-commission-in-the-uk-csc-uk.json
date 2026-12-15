@@ -1,28 +1,40 @@
 {
   "programId": "commonwealth-scholarship-commission-in-the-uk-csc-uk",
   "seedId": "commonwealth-phd-scholarships-uk",
-  "researchedAt": "2026-12-02T21:13:36.405Z",
-  "notes": "The Commonwealth PhD Scholarships for Least Developed Countries and Vulnerable States are restricted to specific countries classified by the OECD DAC. Pakistan is not included in this list, making Pakistani students ineligible for this specific scholarship scheme.",
+  "researchedAt": "2026-12-15T22:17:59.911Z",
+  "notes": "The Commonwealth PhD Scholarships for Least Developed Countries and Vulnerable States are managed by the Commonwealth Scholarship Commission in the UK (CSC UK). Applicants must apply through a nominator, such as a national nominating agency or selected non-governmental organisations, as the CSC does not accept direct applications. The program is intended for PhD study, and candidates are advised to submit applications early due to high system traffic near the deadline.",
   "sources": [
     {
       "url": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-phd-scholarships-for-least-developed-countries-and-vulnerable-states/",
-      "title": null,
+      "title": "Commonwealth PhD Scholarships - Commonwealth Scholarship Commission in the UK",
       "parentUrl": null,
+      "class": "gov"
+    },
+    {
+      "url": "https://cscuk.fcdo.gov.uk/scholarships-filter-search/",
+      "title": "Scholarships Filter Search - Commonwealth Scholarship Commission in the UK",
+      "parentUrl": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-phd-scholarships-for-least-developed-countries-and-vulnerable-states/",
       "class": "gov"
     }
   ],
   "support": [
     {
-      "field": "cycles[0].dates.deadline",
-      "value": "2026-10-20",
+      "field": "guide.steps",
+      "value": "As well as applying to the CSC, applicants must apply to a nominator.",
       "sourceUrl": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-phd-scholarships-for-least-developed-countries-and-vulnerable-states/",
-      "quote": "The closing date for applications was 16:00 BST on Tuesday 20 October."
+      "quote": "As well as applying to the CSC, applicants must apply to a nominator."
     },
     {
-      "field": "cycles[0].dates.resultsDate",
-      "value": "2027-07-01",
+      "field": "guide.documents",
+      "value": "Applications must include supporting documentation to be eligible.",
       "sourceUrl": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-phd-scholarships-for-least-developed-countries-and-vulnerable-states/",
-      "quote": "Applicants can expect to hear the outcome of their applications by July 2027."
+      "quote": "Applications must include supporting documentation to be eligible."
+    },
+    {
+      "field": "cycles[0].apply.url",
+      "value": "https://cscuk.fcdo.gov.uk/",
+      "sourceUrl": "https://cscuk.fcdo.gov.uk/scholarships-filter-search/",
+      "quote": "Applications for Commonwealth Scholarships are only managed directly by the CSC which can be accessed via the application pages on the CSC website: https://cscuk.fcdo.gov.uk/"
     }
   ],
   "verifier": {
@@ -30,34 +42,40 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'master' as the applicant stage for a PhD scholarship, but the source states it is for 'high-quality graduates' (typically implying a bachelor's degree or equivalent) and does not specify that a master's degree is the required current stage."
+        "problem": "The scholarship is for PhD study, so the applicant stage should be master, but the draft lists master as the applicant stage while the scholarship is for PhD. This is correct, but the field is empty or potentially misaligned with the requirement to hold a master's degree."
       },
       {
-        "field": "cycles[0].dates.resultsDate",
-        "problem": "The source states applicants can expect to hear the outcome by 'July 2027', but does not specify a day. The draft invented '01'."
+        "field": "cycles[0].dates.deadline",
+        "problem": "The deadline is not specified in the draft, but the source mentions nominators nominate candidates in December 2026 and the CSC manages the process."
       }
     ],
     "fixes": {
-      "applicantStages": [],
-      "cycles[0].dates.resultsDate": null
+      "applicantStages": [
+        "master"
+      ],
+      "cycles[0].dates.deadline": null
     },
     "passedFields": [
       "fundedLevels",
+      "eligibility.nationalities",
       "eligibility.other",
-      "funding.type",
+      "guide.steps",
+      "guide.documents",
       "details",
-      "cycles[0].dates.deadline",
-      "cycles[0].label"
+      "cycles[0].apply.url",
+      "cycles[0].label",
+      "applicantStages"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:8",
-    "warning": "same-provider-key"
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
-    "turns": 2,
-    "fetches": 1,
+    "turns": 4,
+    "fetches": 2,
     "searches": 0,
-    "inputTokens": 5732,
-    "outputTokens": 1616
+    "inputTokens": 9597,
+    "outputTokens": 3074
   }
 }
