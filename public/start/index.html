@@ -293,8 +293,8 @@
         // page keeps working while a mirror is not deployed yet.
         // ------------------------------------------------------------------
         var MIRRORS = [
-          { label: 'Vercel', url: 'https://scholarships-pk-app.vercel.app' },
           { label: 'Cloudflare Pages', url: 'https://scholarships-pk.pages.dev' },
+          { label: 'Vercel', url: 'https://scholarships-pk.vercel.app' },
           { label: 'Netlify', url: 'https://scholarships-pk.netlify.app' },
         ]
 
@@ -410,6 +410,19 @@
 
           if (!mirrors.length) {
             status.textContent = 'No copies are configured yet.'
+            return
+          }
+
+          // If one of the copies is already serving this page, that copy works
+          // on this network by definition. Open it directly instead of probing
+          // and hopping to a different host.
+          var here = mirrors.filter(function (m) {
+            return m.url === location.origin
+          })[0]
+          if (here) {
+            setState(here, 'ok', 'opening')
+            status.textContent = 'This copy works on your network. Opening…'
+            window.location.replace(here.url + '/')
             return
           }
 
