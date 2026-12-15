@@ -1,8 +1,8 @@
 {
   "programId": "poland-nawa-banach-scholarship",
   "seedId": "poland-nawa-banach-scholarship",
-  "researchedAt": "2026-12-14T15:20:54.901Z",
-  "notes": "The Stefan Banach Scholarship Programme page provides navigation items but no specific details about eligibility, funding, dates, or application process in the excerpts.",
+  "researchedAt": "2026-12-15T22:17:59.911Z",
+  "notes": "The Stefan Banach Scholarship Programme is an initiative by the Polish National Agency for Academic Exchange (NAWA) and the Ministry of Foreign Affairs of Poland, designed to support foreign students in pursuing higher education in Poland. The programme offers various calls for applications, with specific information provided for different academic years, though current specific deadlines for the upcoming cycle are not explicitly detailed in the provided text.",
   "sources": [
     {
       "url": "https://nawa.gov.pl/en/students/foreign-students/the-banach-scholarship-programme",
@@ -16,24 +16,38 @@
     "ok": false,
     "problems": [
       {
+        "field": "eligibility.nationalities",
+        "problem": "The provided page excerpt does not list Pakistan (PK) as an eligible nationality for the Stefan Banach Scholarship Programme."
+      },
+      {
+        "field": "applicantStages",
+        "problem": "The applicant stages are not supported by the provided page excerpt."
+      },
+      {
         "field": "cycles[0].status",
-        "problem": "The status cannot be determined as upcoming or closed without specific deadline information from the source."
+        "problem": "The status cannot be determined as 'upcoming' without specific deadline information from the source."
       }
     ],
-    "fixes": {},
+    "fixes": {
+      "eligibility.nationalities": [],
+      "applicantStages": []
+    },
     "passedFields": [
+      "fundedLevels",
+      "fields",
+      "details",
       "cycles[0].label"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:2",
-    "warning": null,
-    "independent": true
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 7131,
-    "outputTokens": 1602
+    "inputTokens": 7448,
+    "outputTokens": 1484
   }
 }
