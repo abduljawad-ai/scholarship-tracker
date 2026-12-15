@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="https://scholarships-pk.pages.dev"><strong>scholarships-pk.pages.dev</strong></a>
+  <a href="https://scholarships-pk.github.io/"><strong>scholarships-pk.github.io/</strong></a>
 </p>
 
 <p align="center">
