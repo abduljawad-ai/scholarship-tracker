@@ -1,12 +1,12 @@
 {
   "programId": "nus-singapore-scholarships",
   "seedId": "nus-singapore-scholarships",
-  "researchedAt": "2026-12-14T22:18:03.313Z",
-  "notes": "The Science & Technology Undergraduate Scholarship is offered by the National University of Singapore (NUS) for students pursuing undergraduate studies. As no specific page content was retrieved, all fields are set to null or empty, and the cycle is marked as upcoming.",
+  "researchedAt": "2026-12-15T22:17:59.911Z",
+  "notes": "The official NUS scholarships page lists the Science & Technology Undergraduate Scholarship but provides no specific details about eligibility, funding, application dates, or process in the excerpted content.",
   "sources": [
     {
       "url": "https://nus.edu.sg/oam/scholarships",
-      "title": null,
+      "title": "Scholarships",
       "parentUrl": null,
       "class": "edu"
     }
@@ -16,33 +16,28 @@
     "ok": false,
     "problems": [
       {
-        "field": "eligibility.nationalities",
-        "problem": "The provided source does not confirm that Pakistani students are eligible for this scholarship."
+        "field": "cycles[0].label",
+        "problem": "The cycle label 2024-2025 is outdated and not supported by the current page."
       },
       {
         "field": "cycles[0].status",
-        "problem": "The status cannot be determined as upcoming without specific deadline information from the source."
+        "problem": "The status is set to upcoming for a past cycle."
       }
     ],
-    "fixes": {
-      "eligibility.nationalities": null
-    },
+    "fixes": {},
     "passedFields": [
-      "fundedLevels",
-      "applicantStages",
-      "fields",
-      "cycles[0].label"
+      "fundedLevels"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:1",
-    "warning": "same-provider-key",
-    "independent": false
+    "warning": null,
+    "independent": true
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 5302,
-    "outputTokens": 1235
+    "inputTokens": 6393,
+    "outputTokens": 1642
   }
 }

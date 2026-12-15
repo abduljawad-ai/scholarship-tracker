@@ -548,7 +548,7 @@
         "2026-12-13": 79,
         "2026-12-14": 337,
         "2026-12-15": 75,
-        "2026-12-16": 75
+        "2026-12-16": 76
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -566,7 +566,7 @@
         "2026-12-13": 238832,
         "2026-12-14": 1018048,
         "2026-12-15": 232408,
-        "2026-12-16": 246186
+        "2026-12-16": 249301
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -629,7 +629,7 @@
             "2026-12-13": 26,
             "2026-12-14": 112,
             "2026-12-15": 26,
-            "2026-12-16": 26
+            "2026-12-16": 27
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -647,7 +647,7 @@
             "2026-12-13": 79579,
             "2026-12-14": 341736,
             "2026-12-15": 84687,
-            "2026-12-16": 83259
+            "2026-12-16": 86374
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -5983,33 +5983,30 @@
     "nus-singapore-scholarships": {
       "seedId": "nus-singapore-scholarships",
       "programId": "nus-singapore-scholarships",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
-        "fundedLevels",
-        "applicantStages",
-        "fields",
-        "cycles[0].label"
+        "fundedLevels"
       ],
       "attempts": 30,
-      "notes": "The Science & Technology Undergraduate Scholarship is offered by the National University of Singapore (NUS) for students pursuing undergraduate studies. As no specific page content was retrieved, all fields are set to null or empty, and the cycle is marked as upcoming.",
+      "notes": "The official NUS scholarships page lists the Science & Technology Undergraduate Scholarship but provides no specific details about eligibility, funding, application dates, or process in the excerpted content.",
       "sources": [
         "https://nus.edu.sg/oam/scholarships"
       ],
       "sourceHashes": {
-        "https://nus.edu.sg/oam/scholarships": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "https://nus.edu.sg/oam/scholarships": "cf7c8fb79ab148eb83f87e0e53389474ddd4a360f378ff4d84dc69c2723edb6d",
         "https://nus.edu.sg/oam/docs/default-source/nus-publications/scholarshipfinancialaid.pdf": "2df5968241d7425c24dc5659c5acba9fec401523eb082e2cfe3fbf3a17c55495",
         "https://nus.edu.sg/oam/scholarships/freshmen-international-qualifications": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "https://nus.edu.sg/oam/scholarships/scholarships-for-freshmen-singapore-permanent-residents/nus-international-undergraduate-scholarship": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "https://nus.edu.sg/oam/scholarships/scholarships-for-freshmen-international-students": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "https://nus.edu.sg/oam/scholarships/scholarships-for-freshmen-singapore-permanent-residents/science-technology-undergraduate-scholarship": "1636db5575b3c7cf4ebb4509bba169dc78e120c5ff2c084a2cc68b6f592f9f71"
       },
-      "lastResearchedAt": "2026-12-14T22:18:03.313Z",
-      "turns": 79,
-      "fetches": 34,
+      "lastResearchedAt": "2026-12-15T22:17:59.911Z",
+      "turns": 82,
+      "fetches": 35,
       "searches": 4,
-      "inputTokens": 151280,
-      "outputTokens": 39532,
+      "inputTokens": 157673,
+      "outputTokens": 41174,
       "lastError": null,
       "updatedAt": "2026-12-15T22:17:59.911Z"
     },
@@ -8249,6 +8246,25 @@
       "searches": 0,
       "inputTokens": 7126,
       "outputTokens": 2080,
+      "lastError": null,
+      "updatedAt": "2026-12-15T22:17:59.911Z"
+    },
+    "gates-cambridge-scholarship": {
+      "seedId": "program:gates-cambridge-scholarship",
+      "programId": "gates-cambridge-scholarship",
+      "status": "researching",
+      "verification": null,
+      "passedFields": [],
+      "attempts": 1,
+      "notes": null,
+      "sources": [],
+      "sourceHashes": {},
+      "lastResearchedAt": null,
+      "turns": 0,
+      "fetches": 0,
+      "searches": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
       "lastError": null,
       "updatedAt": "2026-12-15T22:17:59.911Z"
     }
