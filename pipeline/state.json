@@ -134,7 +134,7 @@
         "2026-12-13": 32,
         "2026-12-14": 102,
         "2026-12-15": 19,
-        "2026-12-16": 37
+        "2026-12-16": 38
       },
       "tokensByDay": {
         "2026-12-01": 113911,
@@ -152,7 +152,7 @@
         "2026-12-13": 46575,
         "2026-12-14": 248671,
         "2026-12-15": 42046,
-        "2026-12-16": 37992
+        "2026-12-16": 42949
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -415,7 +415,7 @@
             "2026-12-13": 4,
             "2026-12-14": 14,
             "2026-12-15": 3,
-            "2026-12-16": 4
+            "2026-12-16": 5
           },
           "tokensByDay": {
             "2026-12-01": 9154,
@@ -433,7 +433,7 @@
             "2026-12-13": 4495,
             "2026-12-14": 31203,
             "2026-12-15": 7425,
-            "2026-12-16": 5866
+            "2026-12-16": 10823
           },
           "cooldownUntil": "2026-12-01T18:02:01.890Z",
           "lastError": "lease failed",
@@ -548,7 +548,7 @@
         "2026-12-13": 79,
         "2026-12-14": 337,
         "2026-12-15": 75,
-        "2026-12-16": 89
+        "2026-12-16": 93
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -566,7 +566,7 @@
         "2026-12-13": 238832,
         "2026-12-14": 1018048,
         "2026-12-15": 232408,
-        "2026-12-16": 289049
+        "2026-12-16": 300853
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -629,7 +629,7 @@
             "2026-12-13": 26,
             "2026-12-14": 112,
             "2026-12-15": 26,
-            "2026-12-16": 30
+            "2026-12-16": 31
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -647,7 +647,7 @@
             "2026-12-13": 79579,
             "2026-12-14": 341736,
             "2026-12-15": 84687,
-            "2026-12-16": 96307
+            "2026-12-16": 100080
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -671,7 +671,7 @@
             "2026-12-13": 26,
             "2026-12-14": 105,
             "2026-12-15": 25,
-            "2026-12-16": 29
+            "2026-12-16": 30
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -689,7 +689,7 @@
             "2026-12-13": 78581,
             "2026-12-14": 313405,
             "2026-12-15": 80692,
-            "2026-12-16": 95442
+            "2026-12-16": 98947
           },
           "cooldownUntil": "2026-12-10T22:36:41.257Z",
           "lastError": "lease failed",
@@ -714,7 +714,7 @@
             "2026-12-13": 27,
             "2026-12-14": 120,
             "2026-12-15": 24,
-            "2026-12-16": 30
+            "2026-12-16": 32
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -732,7 +732,7 @@
             "2026-12-13": 80672,
             "2026-12-14": 362907,
             "2026-12-15": 67029,
-            "2026-12-16": 97300
+            "2026-12-16": 101826
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -8342,19 +8342,33 @@
     "phdfellowship-2026": {
       "seedId": "candidate:phdfellowship-2026",
       "programId": "phdfellowship-2026",
-      "status": "researching",
-      "verification": null,
-      "passedFields": [],
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fundedLevels",
+        "fields",
+        "eligibility.nationalities",
+        "eligibility.other",
+        "funding.type",
+        "funding.otherBenefits",
+        "details",
+        "cycles[0].label",
+        "applicantStages"
+      ],
       "attempts": 1,
-      "notes": null,
-      "sources": [],
-      "sourceHashes": {},
-      "lastResearchedAt": null,
-      "turns": 0,
-      "fetches": 0,
+      "notes": "The FAST-NU PhD Fellowship is a three-year program for PhD students at the National University of Computer and Emerging Sciences (FAST-NU), Pakistan. It provides a tuition fee exemption and requires the awardee to teach one undergraduate course per semester after the first year. Applicants must not be employed elsewhere or must resign/take leave to commence the fellowship.",
+      "sources": [
+        "https://nu.edu.pk/Admissions/PhdFellowship"
+      ],
+      "sourceHashes": {
+        "https://nu.edu.pk/Admissions/PhdFellowship": "5db0da2a5bc74feccdf782b42c4f3205f732c440a549ccbf302c93f2cee44f05"
+      },
+      "lastResearchedAt": "2026-12-15T22:17:59.911Z",
+      "turns": 3,
+      "fetches": 1,
       "searches": 0,
-      "inputTokens": 0,
-      "outputTokens": 0,
+      "inputTokens": 6744,
+      "outputTokens": 2119,
       "lastError": null,
       "updatedAt": "2026-12-15T22:17:59.911Z"
     },

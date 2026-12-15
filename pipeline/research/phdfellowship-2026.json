@@ -1,0 +1,64 @@
+{
+  "programId": "phdfellowship-2026",
+  "seedId": "candidate:phdfellowship-2026",
+  "researchedAt": "2026-12-15T22:17:59.911Z",
+  "notes": "The FAST-NU PhD Fellowship is a three-year program for PhD students at the National University of Computer and Emerging Sciences (FAST-NU), Pakistan. It provides a tuition fee exemption and requires the awardee to teach one undergraduate course per semester after the first year. Applicants must not be employed elsewhere or must resign/take leave to commence the fellowship.",
+  "sources": [
+    {
+      "url": "https://nu.edu.pk/Admissions/PhdFellowship",
+      "title": "PhdFellowship",
+      "parentUrl": null,
+      "class": "edu"
+    }
+  ],
+  "support": [
+    {
+      "field": "eligibility.other",
+      "value": "Must not be a full/part-time employee of any organization",
+      "sourceUrl": "https://nu.edu.pk/Admissions/PhdFellowship",
+      "quote": "Start of the Fellowship will be subject to declaration by the student that he/she is not a full/part-time employee of any organization."
+    },
+    {
+      "field": "funding.otherBenefits",
+      "value": "Exemption of tuition fee",
+      "sourceUrl": "https://nu.edu.pk/Admissions/PhdFellowship",
+      "quote": "The Tuition Fee for the selected awardee shall be exempted."
+    }
+  ],
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "applicantStages",
+        "problem": "The applicant stage for a PhD fellowship should be 'master', not 'phd', as the applicant must already hold a master's degree to apply for a PhD program."
+      }
+    ],
+    "fixes": {
+      "applicantStages": [
+        "master"
+      ]
+    },
+    "passedFields": [
+      "fundedLevels",
+      "fields",
+      "eligibility.nationalities",
+      "eligibility.other",
+      "funding.type",
+      "funding.otherBenefits",
+      "details",
+      "cycles[0].label",
+      "applicantStages"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:8",
+    "warning": "same-provider-key",
+    "independent": false
+  },
+  "usage": {
+    "turns": 3,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 6744,
+    "outputTokens": 2119
+  }
+}
