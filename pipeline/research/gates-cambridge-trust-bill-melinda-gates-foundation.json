@@ -1,8 +1,8 @@
 {
   "programId": "gates-cambridge-trust-bill-melinda-gates-foundation",
   "seedId": "gates-cambridge-scholarship",
-  "researchedAt": "2026-12-14T22:18:03.313Z",
-  "notes": "The Gates Cambridge Scholarship is an international programme at the University of Cambridge for outstanding postgraduate students, established in 2000 with a gift from the Gates Foundation. It supports students who demonstrate potential for social leadership and a desire to improve the lives of others, guided by values of Community, Learning, Internationality, Compassion, and Change.",
+  "researchedAt": "2026-12-15T22:17:59.911Z",
+  "notes": "The Gates Cambridge Scholarship is an international postgraduate scholarship at the University of Cambridge, established in 2000 with a gift from the Gates Foundation. It targets outstanding postgraduate students with potential for social leadership and a desire to improve lives, guided by values of Community, Learning, Internationality, Compassion and Change.",
   "sources": [
     {
       "url": "https://www.gatescambridge.org/",
@@ -11,35 +11,64 @@
       "class": "official-provider"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "eligibility.nationalities",
+      "value": [
+        "PK"
+      ],
+      "sourceUrl": "https://www.gatescambridge.org/",
+      "quote": "Gates Cambridge is an international scholarship programme"
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' and 'master' as applicant stages for a scholarship that funds master and phd degrees. Applicants for a master's degree must hold a bachelor's, and applicants for a PhD must hold a master's or equivalent. The draft incorrectly includes the funded levels as applicant stages."
+        "problem": "The applicant stages are incorrectly listed as bachelor and master; the scholarship is for postgraduate study, meaning applicants must hold a bachelor's degree, but the field should reflect the eligibility criteria for the applicant's current status."
+      },
+      {
+        "field": "eligibility.nationalities",
+        "problem": "The excerpt does not confirm that Pakistani students are eligible."
+      },
+      {
+        "field": "funding.type",
+        "problem": "The funding type is unknown, but the excerpt implies it is a full scholarship."
+      },
+      {
+        "field": "funding.tuitionCovered",
+        "problem": "The tuition coverage status is not explicitly confirmed in the provided excerpt."
+      },
+      {
+        "field": "cycles",
+        "problem": "The cycle label 2024-2025 is outdated and the status is incorrect given the current date."
       }
     ],
-    "fixes": {},
+    "fixes": {
+      "applicantStages": [],
+      "eligibility.nationalities": [],
+      "funding.type": null,
+      "funding.tuitionCovered": null
+    },
     "passedFields": [
       "fundedLevels",
-      "fields",
-      "eligibility.nationalities",
-      "eligibility.other",
-      "funding.type",
       "details",
-      "cycles[0].label"
+      "cycles[0].label",
+      "funding.type",
+      "funding.tuitionCovered",
+      "eligibility.nationalities"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
-    "warning": "same-provider-key",
-    "independent": false
+    "keyLabel": "gemini:8",
+    "warning": null,
+    "independent": true
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6814,
-    "outputTokens": 1534
+    "inputTokens": 6853,
+    "outputTokens": 2643
   }
 }

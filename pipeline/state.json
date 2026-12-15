@@ -134,7 +134,7 @@
         "2026-12-13": 32,
         "2026-12-14": 102,
         "2026-12-15": 19,
-        "2026-12-16": 33
+        "2026-12-16": 34
       },
       "tokensByDay": {
         "2026-12-01": 113911,
@@ -152,7 +152,7 @@
         "2026-12-13": 46575,
         "2026-12-14": 248671,
         "2026-12-15": 42046,
-        "2026-12-16": 22832
+        "2026-12-16": 26763
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -222,7 +222,7 @@
             "2026-12-13": 4,
             "2026-12-14": 13,
             "2026-12-15": 2,
-            "2026-12-16": 4
+            "2026-12-16": 5
           },
           "tokensByDay": {
             "2026-12-01": 10260,
@@ -240,7 +240,7 @@
             "2026-12-13": 5615,
             "2026-12-14": 32160,
             "2026-12-15": 4365,
-            "2026-12-16": 1064
+            "2026-12-16": 4995
           },
           "cooldownUntil": "2026-12-01T18:01:04.926Z",
           "lastError": "lease failed",
@@ -548,7 +548,7 @@
         "2026-12-13": 79,
         "2026-12-14": 337,
         "2026-12-15": 75,
-        "2026-12-16": 50
+        "2026-12-16": 56
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -566,7 +566,7 @@
         "2026-12-13": 238832,
         "2026-12-14": 1018048,
         "2026-12-15": 232408,
-        "2026-12-16": 172042
+        "2026-12-16": 189604
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -629,7 +629,7 @@
             "2026-12-13": 26,
             "2026-12-14": 112,
             "2026-12-15": 26,
-            "2026-12-16": 16
+            "2026-12-16": 18
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -647,7 +647,7 @@
             "2026-12-13": 79579,
             "2026-12-14": 341736,
             "2026-12-15": 84687,
-            "2026-12-16": 52776
+            "2026-12-16": 59654
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -671,7 +671,7 @@
             "2026-12-13": 26,
             "2026-12-14": 105,
             "2026-12-15": 25,
-            "2026-12-16": 16
+            "2026-12-16": 18
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -689,7 +689,7 @@
             "2026-12-13": 78581,
             "2026-12-14": 313405,
             "2026-12-15": 80692,
-            "2026-12-16": 60735
+            "2026-12-16": 65854
           },
           "cooldownUntil": "2026-12-10T22:36:41.257Z",
           "lastError": "lease failed",
@@ -714,7 +714,7 @@
             "2026-12-13": 27,
             "2026-12-14": 120,
             "2026-12-15": 24,
-            "2026-12-16": 18
+            "2026-12-16": 20
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -732,7 +732,7 @@
             "2026-12-13": 80672,
             "2026-12-14": 362907,
             "2026-12-15": 67029,
-            "2026-12-16": 58531
+            "2026-12-16": 64096
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -6840,7 +6840,7 @@
     "schwarzman-college-tsinghua-university": {
       "seedId": "schwarzman-scholars-program",
       "programId": "schwarzman-college-tsinghua-university",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -6850,7 +6850,7 @@
         "details",
         "cycles[0].label"
       ],
-      "attempts": 29,
+      "attempts": 30,
       "notes": "The Schwarzman Scholars Program is a prestigious, fully funded one-year master's degree in global affairs at Tsinghua University in Beijing, China. It is designed to foster leadership development and provide an understanding of China's role in the 21st-century geopolitical landscape.",
       "sources": [
         "https://www.schwarzmanscholars.org/"
@@ -6868,7 +6868,7 @@
       "inputTokens": 187828,
       "outputTokens": 52481,
       "lastError": null,
-      "updatedAt": "2026-12-14T22:18:03.313Z"
+      "updatedAt": "2026-12-15T22:17:59.911Z"
     },
     "international-cooperation-and-development-fund-taiwanicdf": {
       "seedId": "taiwan-icdf-higher-education-scholarship",
@@ -7104,36 +7104,35 @@
     "gates-cambridge-trust-bill-melinda-gates-foundation": {
       "seedId": "gates-cambridge-scholarship",
       "programId": "gates-cambridge-trust-bill-melinda-gates-foundation",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
-        "fields",
-        "eligibility.nationalities",
-        "eligibility.other",
-        "funding.type",
         "details",
-        "cycles[0].label"
+        "cycles[0].label",
+        "funding.type",
+        "funding.tuitionCovered",
+        "eligibility.nationalities"
       ],
       "attempts": 30,
-      "notes": "The Gates Cambridge Scholarship is an international programme at the University of Cambridge for outstanding postgraduate students, established in 2000 with a gift from the Gates Foundation. It supports students who demonstrate potential for social leadership and a desire to improve the lives of others, guided by values of Community, Learning, Internationality, Compassion, and Change.",
+      "notes": "The Gates Cambridge Scholarship is an international postgraduate scholarship at the University of Cambridge, established in 2000 with a gift from the Gates Foundation. It targets outstanding postgraduate students with potential for social leadership and a desire to improve lives, guided by values of Community, Learning, Internationality, Compassion and Change.",
       "sources": [
         "https://www.gatescambridge.org/"
       ],
       "sourceHashes": {
         "https://www.gatescambridge.org/apply/timeline/": "1c3c27db28054783ef3ac64cbe5d80444546ef5a0278387608e50d0173e257ef",
         "https://www.gatescambridge.org/apply/": "2e577ef3f233892fd6a18bbfad3adfc1d4256e48b852e90074d8657fb579746b",
-        "https://www.gatescambridge.org/": "b56164bbd62925a92d882a98c6b69ebfdf2170a425e5287b850f106723b6b435",
+        "https://www.gatescambridge.org/": "8870f45c954b2554dd25e71296875a5a977e4b3263e5b997199fc85fe79c0aa2",
         "https://www.gatescambridge.org/apply/how-to-apply/": "2d3901c97b1c0b4315b7e2037abaec28d95e02f1ff6de51107e27853247e2128",
         "https://www.gatescambridge.org/apply/eligibility/": "8386ceb0c064e9a03c0bc3009c7bea0197965736e4defd5946db04e173122396",
         "https://www.gatescambridge.org/apply/eligibility": "8386ceb0c064e9a03c0bc3009c7bea0197965736e4defd5946db04e173122396"
       },
-      "lastResearchedAt": "2026-12-14T22:18:03.313Z",
-      "turns": 115,
-      "fetches": 56,
+      "lastResearchedAt": "2026-12-15T22:17:59.911Z",
+      "turns": 118,
+      "fetches": 57,
       "searches": 4,
-      "inputTokens": 242153,
-      "outputTokens": 60296,
+      "inputTokens": 249006,
+      "outputTokens": 62939,
       "lastError": null,
       "updatedAt": "2026-12-15T22:17:59.911Z"
     },
