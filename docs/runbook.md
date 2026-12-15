@@ -263,6 +263,12 @@ keeps its progress.
   official hosts. Findings are queued in `pipeline/candidates.json` and then researched,
   verified and published under the same official-host rules as everything else. Bounded
   to 2 rounds, 12 queries and 40 fetches per run so it cannot eat the research budget.
+  Before research, a candidate that repeats a published program is settled: provider
+  acronyms are expanded (UNSW, HEC, BISP, UBC, NUS, KAUST, DAAD) and common names are
+  stemmed (Chinese/China, Pakistani/Pakistan), so a second page for a listed award cannot
+  publish as a new program. A discovered draft is refused when it has no level, stage,
+  grade, funding type or named benefit, and when every dated cycle closed more than a
+  year ago. A date alone is not evidence of a scholarship.
 
 A manual dispatch always checks out `main`, so a feature branch can never publish data.
 
