@@ -1,8 +1,8 @@
 {
   "programId": "institute-of-business-administration-iba-karachi",
   "seedId": "iba-karachi-financial-assistance",
-  "researchedAt": "2026-12-14T15:20:54.901Z",
-  "notes": "The IBA Karachi Financial Assistance Program provides need-based support to eligible students through four primary mechanisms: fee installment plans, Qarz-e-Hasna (interest-free loans), need-based scholarships, and the National Talent Hunt Program (NTHP). The program is administered by the Financial Assistance department, which offers guidance on application processes and eligibility criteria for each specific support type.",
+  "researchedAt": "2026-12-15T22:17:59.911Z",
+  "notes": "The IBA Karachi Financial Assistance Program provides need-based support to eligible students through four primary mechanisms: fee installment plans, Qarz-e-Hasna (interest-free loans), need-based scholarships, and the National Talent Hunt Program. The program is administered by the Financial Assistance department, which supports students based on specific eligibility criteria for each financial aid type.",
   "sources": [
     {
       "url": "https://www.iba.edu.pk/financialassistance/",
@@ -19,34 +19,10 @@
   ],
   "support": [
     {
-      "field": "guide.steps",
-      "value": "Students are encouraged to review the relevant program guidelines and published application timelines before submitting their applications.",
-      "sourceUrl": "https://www.iba.edu.pk/financialassistance/",
-      "quote": "Students are encouraged to review the relevant program guidelines and published application timelines before submitting their applications."
-    },
-    {
-      "field": "guide.documents",
-      "value": "Document Checklist",
-      "sourceUrl": "https://www.iba.edu.pk/financialassistance/",
-      "quote": "Document Checklist"
-    },
-    {
-      "field": "guide.tips",
-      "value": "Tips for Completing Application Form",
-      "sourceUrl": "https://www.iba.edu.pk/financialassistance/",
-      "quote": "Tips for Completing Application Form"
-    },
-    {
-      "field": "guide.timeline",
-      "value": "Check Important Dates",
-      "sourceUrl": "https://www.iba.edu.pk/financialassistance/",
-      "quote": "Check Important Dates"
-    },
-    {
       "field": "cycles[0].apply.url",
       "value": "https://www.iba.edu.pk/financialassistance/",
       "sourceUrl": "https://www.iba.edu.pk/financialassistance/",
-      "quote": "Submit Your Application"
+      "quote": "The Financial Assistance department at IBA Karachi administers these programs and provides guidance to students regarding available financial support and the associated application processes."
     }
   ],
   "verifier": {
@@ -54,7 +30,7 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists bachelor, master, and phd as applicant stages, but financial aid is for students already enrolled at IBA Karachi, not for prospective applicants at those levels."
+        "problem": "The draft lists bachelor, master, and phd as applicant stages, but the page indicates financial assistance is for students already enrolled at IBA, meaning the applicant is currently at the level they are seeking aid for. The draft should reflect the current enrollment status rather than just the degree levels."
       }
     ],
     "fixes": {},
@@ -65,24 +41,20 @@
       "eligibility.other",
       "funding.type",
       "funding.otherBenefits",
-      "guide.steps",
-      "guide.documents",
-      "guide.tips",
-      "guide.timeline",
       "details",
       "cycles[0].apply.url",
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key",
     "independent": false
   },
   "usage": {
-    "turns": 3,
+    "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 6168,
-    "outputTokens": 1407
+    "inputTokens": 8642,
+    "outputTokens": 2083
   }
 }
