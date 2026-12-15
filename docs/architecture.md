@@ -17,8 +17,9 @@ is no server, database, or account system at runtime.
   to this repository and builds `main` on every push (`npm run build` → `dist`,
   Node 24). There is no deploy token, so a missing credential cannot freeze the
   site — the failure that stale-dated it for six days in December 2026.
-  `wrangler.site.toml` mirrors the same `dist/` to
-  `https://scholarships-pk.jawadabdul786110.workers.dev` by hand; both hosts carry
+  `wrangler.site.toml` can still mirror the same `dist/` to a Worker by hand, but no
+  mirror is deployed: the old `workers.dev` copy and the second Pages project were
+  deleted on 2026-12-15 because both served stale builds. Any copy that exists carries
   the same canonical tag, so search engines see one address. The origin is pinned
   in `astro.config.mjs`, `public/robots.txt`, and `tests/unit/canonical.test.ts`,
   and the test fails if they disagree. `pages.dev` is a Cloudflare subdomain, so
@@ -34,6 +35,7 @@ is no server, database, or account system at runtime.
 | Path | Purpose |
 | --- | --- |
 | `src/data/programs/*.json` | Published scholarships. One file per program, one or more cycles. |
+| `src/data/schemes/*.json` | Published government schemes. One file per scheme, no cycles. Written by `npm run scheme:seed` today; the Phase 2 pipeline reuses the same writer. |
 | `src/data/leads/*.json` | Unverified pointers. `noindex`, not in search, archive, or the sitemap. |
 | `src/data/run-status.json` | Last successful pipeline run, used by the freshness banner. |
 | `pipeline/research/*.json` | What each research session read and concluded. Committed as provenance. |
@@ -89,10 +91,10 @@ usually around 03:20 PKT.
 ## Tests
 
 - **Unit (Vitest):** schema validation, selectors, eligibility, filters,
-  formatting, tracker, freshness, pipeline modules, and the 2,000-listing index
-  budget.
+  formatting, tracker, freshness, pipeline modules, government-scheme schema,
+  status, apply rules, and the 2,000-listing index budget.
 - **E2E (Playwright + axe):** home filters, listing rules, source disclosure,
-  archive, tracker persistence, metadata, the freshness banner, accessibility,
-  and 375 px overflow.
+  archive, tracker persistence, metadata, the freshness banner, the scheme
+  register and record sheet, accessibility, and 375 px overflow.
 - **CI:** `npm run check` (typecheck + unit + eval), `npm run build`, and
   `npm run test:e2e`.

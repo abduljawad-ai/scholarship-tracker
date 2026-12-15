@@ -5,8 +5,10 @@
 #
 #   npm run build && npx wrangler deploy --config wrangler.site.toml
 #
-# That publishes https://scholarships-pk.jawadabdul786110.workers.dev. If the
-# canonical host ever changes to this one, update `site` in astro.config.mjs,
+# That publishes a Worker copy at
+# https://scholarships-pk.<account-subdomain>.workers.dev. It is not deployed today:
+# the hand-deployed copy was deleted on 2026-12-15 after serving a stale build. If the
+# canonical host ever changes to a Worker, update `site` in astro.config.mjs,
 # `public/robots.txt`, and the canonical test together.
 name = "scholarships-pk"
 compatibility_date = "2026-12-01"

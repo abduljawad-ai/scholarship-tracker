@@ -1,9 +1,16 @@
 # Design brief — Scholarship Tracker
 
-Last updated: 2026-12-07
+Last updated: 2026-12-15
 Owner: design-lead
 Status: approved for the public site
-Design direction: Civic Scholar, ledger edition (the local design source in `new ui/v2.1` is not committed)
+Design direction: the published hybrid UI (warm off-white canvas, white cards with
+rounded corners, emerald action) is the only UI. It is what every live page renders and
+what `src/styles/v2.css` implements.
+
+> **The ledger edition is retired (2026-12-15).** Sections 6 to 11 below describe a
+> square, crop-marked, paper-record design that was never published. The owner rejected
+> it. Do not build it, do not add its classes back to `v2.css`, and do not style a new
+> screen with it. When this brief and the live site disagree, the live site wins.
 
 Companion brief for the government-scheme catalogue: `docs/design-brief-schemes.md`.
 

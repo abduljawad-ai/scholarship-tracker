@@ -74,6 +74,9 @@
   /* Coloured provider marks keep a paper plate in both themes; only
      white-on-transparent marks use --logo-plate. */
   --logo-paper: #f8f5ee;
+  /* Initials sit on that same paper plate in both themes, so they need one
+     fixed ink. --v2-on-surface would turn light in dark mode and vanish. */
+  --logo-ink: #12211c;
 
   color-scheme: light;
 }
@@ -129,6 +132,7 @@
   --c-soon-text: var(--h-soon);
   --c-shut: var(--h-urgent);
   --logo-plate: #0f0f0f;
+  --logo-ink: #12211c;
 
   color-scheme: dark;
 }
@@ -2003,7 +2007,7 @@
     font-family: var(--font-headline);
     font-size: 20px;
     font-weight: 700;
-    color: var(--v2-on-surface);
+    color: var(--logo-ink);
   }
 
   .lp-card__identity {
@@ -3088,7 +3092,7 @@
     font-size: 24px;
     line-height: 30px;
     font-weight: 700;
-    color: var(--v2-on-surface);
+    color: var(--logo-ink);
   }
 
   .detail-badges {
@@ -5277,102 +5281,6 @@
     color: var(--v2-on-surface);
   }
 
-  /* Kept for legacy detail blocks that still reference the ledger classes. */
-  .ledger-card {
-    position: relative;
-    background: var(--card);
-    border: 1px solid var(--ink-18);
-    border-radius: 12px;
-  }
-
-  .ledger-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    border: 1px solid var(--ink-18);
-    border-radius: 6px;
-    padding: 4px 8px;
-    font-family: var(--font-body);
-    font-size: 11px;
-    font-weight: 700;
-    color: var(--ink);
-  }
-
-  .sec {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .sec .num {
-    display: none;
-  }
-
-  .sec h2,
-  .sec h3 {
-    margin: 0;
-    font-family: var(--font-headline);
-    font-size: 18px;
-    font-weight: 700;
-    color: var(--v2-on-surface);
-  }
-
-  .rule {
-    flex: 1;
-    height: 1px;
-    background: var(--v2-outline-variant);
-  }
-
-  .rule::after {
-    display: none;
-  }
-
-  .stamp {
-    display: inline-block;
-    border: 1px solid var(--stamp);
-    color: var(--stamp);
-    border-radius: 999px;
-    padding: 5px 10px;
-    font: 700 11px/1 var(--font-mono);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    white-space: nowrap;
-  }
-
-  .u {
-    background: linear-gradient(100deg, transparent 1%, var(--stamp) 1% 99%, transparent 99%) 0 94% /
-      100% 0.14em no-repeat;
-    padding-bottom: 0.08em;
-  }
-
-  .meter {
-    display: flex;
-    gap: 2px;
-    height: 6px;
-    width: 100%;
-  }
-
-  .meter i {
-    display: block;
-    height: 100%;
-  }
-
-  .crop,
-  .lattice {
-    position: relative;
-  }
-
-  .nav-link {
-    min-height: 44px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .nav-link[aria-current='page'] {
-    color: var(--v2-primary);
-    font-weight: 700;
-  }
 }
 
 @media (prefers-reduced-motion: no-preference) {

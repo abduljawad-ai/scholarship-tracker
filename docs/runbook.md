@@ -5,7 +5,7 @@ app: Cloudflare Pages serves the files produced by `npm run build` from `dist/`.
 
 - **Hosting:** Cloudflare Pages, project `scholarships-pk` (free plan)
 - **Canonical URL, permanent:** `https://scholarships-pk.pages.dev`
-- **Mirror host:** `https://scholarships-pk.jawadabdul786110.workers.dev` (`wrangler.site.toml`, deployed by hand)
+- **Mirror host:** none right now. The stale `workers.dev` copy and the second Pages project were deleted on 2026-12-15. `wrangler.site.toml` still recreates a Worker copy by hand if a second self-hosted address is ever needed.
 - **Publishing:** Cloudflare Pages Git integration — builds `main` on every push
 - **Deploy secret:** none. That is deliberate; see below.
 - **Health check:** `.github/workflows/pages.yml` (daily, dispatched by `worker/`)
@@ -25,8 +25,8 @@ stops the Pages deploy before anything goes live.
 `astro.config.mjs`, `public/robots.txt`, and `tests/unit/canonical.test.ts`, and a
 test fails if the three ever disagree. Nothing else needs to change when the host
 does: to move the site to a custom domain later, add it to the same Pages project
-and update those three files together. The Workers mirror serves a full copy with
-the same canonical tag, so both hosts point search engines at the one address.
+and update those three files together. Any mirror host serves a full copy with the
+same canonical tag, so every copy points search engines at the one address.
 
 Two facts worth keeping: `pages.dev` is a Cloudflare subdomain, so the project and
 account must not be deleted; and is-a.dev rejected the registration (the site is
@@ -76,12 +76,13 @@ All must share one origin. Never use a per-deployment URL
 `public/_headers` is applied by Cloudflare Pages as-is: security headers on
 `/*` and immutable caching on `/_astro/*`. No dashboard configuration is needed.
 
-### Legacy project
+### Never delete the live Pages project
 
-`scholarship-tracker-6wv.pages.dev` is a second, unused Pages project from the
-first deployment. It is not a publisher and nothing links to it. Never delete
-`scholarships-pk`: the name is globally unique, and releasing it would let
-someone publish a fake scholarship page on a URL that has been shared.
+Never delete `scholarships-pk`: the name is globally unique, and releasing it would
+let someone publish a fake scholarship page on a URL that has been shared. The old
+`scholarship-tracker-6wv.pages.dev` project was deleted on 2026-12-15 for exactly
+the opposite reason: it served a stale copy of the site that readers could still
+reach.
 
 ## Daily timeline (Asia/Karachi)
 
@@ -115,11 +116,14 @@ the expected contract. Worker setup and deployment steps are in `worker/README.m
 
 The old `DEPLOY_HOOK_URL` Worker secret is no longer used.
 
-### The second Pages project
+### Stale copies are deleted, not paused
 
-`scholarship-tracker-6wv.pages.dev` is a legacy project from the first
-deployment. It is not a publisher, nothing links to it, and it should stay paused
-(`deployments_enabled: false`).
+`scholarship-tracker-6wv.pages.dev` and `scholarships-pk.jawadabdul786110.workers.dev`
+were removed on 2026-12-15. Both served a build from before the brand change, and
+readers reached them because the addresses had been shared. A paused copy is still a
+reachable copy: delete it instead. To remove a Pages project, delete its deployments
+first (`wrangler pages deployment delete`, or the dashboard); Cloudflare refuses to
+delete a project that still has them.
 
 ## Preview and production behaviour
 
@@ -191,7 +195,7 @@ Expected results:
   dark mode, and a 44 px minimum on every standalone target
 - Local preview: home, listing, archive, about, My Applications, sitemap, and robots
   returned 200; an unknown path returned 404
-- Cloudflare deployment: **live** at `https://scholarships-pk.pages.dev` (Cloudflare Pages, Git builds). `https://scholarships-pk.jawadabdul786110.workers.dev` remains a hand-deployed fallback.
+- Cloudflare deployment: **live** at `https://scholarships-pk.pages.dev` (Cloudflare Pages, Git builds). The hand-deployed `workers.dev` fallback was deleted on 2026-12-15 because it served a stale build.
 
 ### First live run recorded on 2026-11-28 (pre-agentic pipeline)
 
