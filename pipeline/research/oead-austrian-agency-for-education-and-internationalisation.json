@@ -1,8 +1,8 @@
 {
   "programId": "oead-austrian-agency-for-education-and-internationalisation",
   "seedId": "austrian-development-cooperation-scholarships",
-  "researchedAt": "2026-12-14T22:18:03.313Z",
-  "notes": "The Ernst Mach Grant is offered by the Austrian Agency for Education and Internationalisation (OeAD) in Austria. No specific eligibility criteria, funding details, application dates, or procedural information were found in the provided page excerpts, so the draft contains only the confirmed basic identifiers and leaves other fields empty or null.",
+  "researchedAt": "2026-12-15T22:17:59.911Z",
+  "notes": "The official grants.at page lists many programme categories but contains no specific information about the Ernst Mach Grant, such as eligibility, funding details, application dates, or application portal.",
   "sources": [
     {
       "url": "https://grants.at/en",
@@ -16,22 +16,18 @@
     "ok": false,
     "problems": [
       {
-        "field": "title",
-        "problem": "The provided page excerpt is a general database landing page and does not contain information about the 'Ernst Mach Grant'."
+        "field": "cycles[0].label",
+        "problem": "The cycle 2024-2025 is in the past and the provided source does not contain information about this specific scholarship or its cycles."
       },
       {
-        "field": "cycles",
-        "problem": "No information regarding specific cycles, deadlines, or application details for the Ernst Mach Grant is present in the provided source."
+        "field": "cycles[0].status",
+        "problem": "The status 'upcoming' is incorrect for a 2024-2025 cycle as the date is in the past."
       }
     ],
-    "fixes": {
-      "title": null
-    },
-    "passedFields": [
-      "cycles[0].label"
-    ],
+    "fixes": {},
+    "passedFields": [],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:2",
     "warning": null,
     "independent": true
   },
@@ -39,7 +35,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6986,
-    "outputTokens": 1571
+    "inputTokens": 6991,
+    "outputTokens": 1478
   }
 }

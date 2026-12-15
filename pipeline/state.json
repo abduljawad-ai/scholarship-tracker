@@ -134,7 +134,7 @@
         "2026-12-13": 32,
         "2026-12-14": 102,
         "2026-12-15": 19,
-        "2026-12-16": 34
+        "2026-12-16": 35
       },
       "tokensByDay": {
         "2026-12-01": 113911,
@@ -152,7 +152,7 @@
         "2026-12-13": 46575,
         "2026-12-14": 248671,
         "2026-12-15": 42046,
-        "2026-12-16": 26763
+        "2026-12-16": 30075
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -281,7 +281,7 @@
             "2026-12-13": 4,
             "2026-12-14": 14,
             "2026-12-15": 2,
-            "2026-12-16": 4
+            "2026-12-16": 5
           },
           "tokensByDay": {
             "2026-12-01": 6720,
@@ -299,7 +299,7 @@
             "2026-12-13": 5576,
             "2026-12-14": 32760,
             "2026-12-15": 6141,
-            "2026-12-16": 1102
+            "2026-12-16": 4414
           },
           "cooldownUntil": "2026-12-01T18:09:19.759Z",
           "lastError": "lease failed",
@@ -548,7 +548,7 @@
         "2026-12-13": 79,
         "2026-12-14": 337,
         "2026-12-15": 75,
-        "2026-12-16": 62
+        "2026-12-16": 66
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -566,7 +566,7 @@
         "2026-12-13": 238832,
         "2026-12-14": 1018048,
         "2026-12-15": 232408,
-        "2026-12-16": 210035
+        "2026-12-16": 220119
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -629,7 +629,7 @@
             "2026-12-13": 26,
             "2026-12-14": 112,
             "2026-12-15": 26,
-            "2026-12-16": 20
+            "2026-12-16": 23
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -647,7 +647,7 @@
             "2026-12-13": 79579,
             "2026-12-14": 341736,
             "2026-12-15": 84687,
-            "2026-12-16": 67407
+            "2026-12-16": 74532
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -671,7 +671,7 @@
             "2026-12-13": 26,
             "2026-12-14": 105,
             "2026-12-15": 25,
-            "2026-12-16": 20
+            "2026-12-16": 21
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -689,7 +689,7 @@
             "2026-12-13": 78581,
             "2026-12-14": 313405,
             "2026-12-15": 80692,
-            "2026-12-16": 71647
+            "2026-12-16": 74606
           },
           "cooldownUntil": "2026-12-10T22:36:41.257Z",
           "lastError": "lease failed",
@@ -5952,12 +5952,12 @@
     "poland-nawa-banach-scholarship": {
       "seedId": "poland-nawa-banach-scholarship",
       "programId": "poland-nawa-banach-scholarship",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "cycles[0].label"
       ],
-      "attempts": 15,
+      "attempts": 16,
       "notes": "The Stefan Banach Scholarship Programme page provides navigation items but no specific details about eligibility, funding, dates, or application process in the excerpts.",
       "sources": [
         "https://nawa.gov.pl/en/students/foreign-students/the-banach-scholarship-programme"
@@ -5975,7 +5975,7 @@
       "inputTokens": 89510,
       "outputTokens": 17314,
       "lastError": null,
-      "updatedAt": "2026-12-14T15:20:54.901Z"
+      "updatedAt": "2026-12-15T22:17:59.911Z"
     },
     "nus-singapore-scholarships": {
       "seedId": "nus-singapore-scholarships",
@@ -7249,13 +7249,11 @@
     "oead-austrian-agency-for-education-and-internationalisation": {
       "seedId": "austrian-development-cooperation-scholarships",
       "programId": "oead-austrian-agency-for-education-and-internationalisation",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
-      "passedFields": [
-        "cycles[0].label"
-      ],
+      "passedFields": [],
       "attempts": 18,
-      "notes": "The Ernst Mach Grant is offered by the Austrian Agency for Education and Internationalisation (OeAD) in Austria. No specific eligibility criteria, funding details, application dates, or procedural information were found in the provided page excerpts, so the draft contains only the confirmed basic identifiers and leaves other fields empty or null.",
+      "notes": "The official grants.at page lists many programme categories but contains no specific information about the Ernst Mach Grant, such as eligibility, funding details, application dates, or application portal.",
       "sources": [
         "https://grants.at/en"
       ],
@@ -7263,12 +7261,12 @@
         "https://grants.at/en": "d1c4ae201d3ec6e226920444c6cd34bbe97f85bb44baf8a9fe921a2ed0344078",
         "https://grants.at/en/?m=1&s=1&q=Ernst%20Mach%20Grant%20worldwide": "4e00c8ac3e7cb9cff8a9751f75d041b7a3dd99a83acfe13f7a24550500b01b68"
       },
-      "lastResearchedAt": "2026-12-14T22:18:03.313Z",
-      "turns": 66,
-      "fetches": 14,
+      "lastResearchedAt": "2026-12-15T22:17:59.911Z",
+      "turns": 69,
+      "fetches": 15,
       "searches": 13,
-      "inputTokens": 138874,
-      "outputTokens": 35343,
+      "inputTokens": 145865,
+      "outputTokens": 36821,
       "lastError": null,
       "updatedAt": "2026-12-15T22:17:59.911Z"
     },
