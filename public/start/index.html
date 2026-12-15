@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- This page is a doorway, not a destination: keep it out of search. -->
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#f4f1ea" />
+    <title>Opening Scholarship Tracker…</title>
+    <meta
+      name="description"
+      content="Opening the Scholarship Tracker register. If one address is blocked on your network, this page finds a working copy."
+    />
+
+    <!-- The preview crawler runs outside Pakistan, so it can fetch the main
+         site's share card even when a local network blocks that host. -->
+    <meta property="og:title" content="Scholarship Tracker — verified scholarships for Pakistani students" />
+    <meta property="og:description" content="A short, checked list of scholarships for Pakistani students." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://scholarships-pk.pages.dev/brand/og-default.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://scholarships-pk.pages.dev/brand/og-default.png" />
+
+    <style>
+      :root {
+        --paper: #f4f1ea;
+        --card: #fbfaf7;
+        --ink: #0e2a22;
+        --ink-60: rgba(14, 42, 34, 0.72);
+        --ink-18: rgba(14, 42, 34, 0.18);
+        --dot: rgba(14, 42, 34, 0.1);
+        --stamp: #b53d17;
+        --open: #177245;
+        --shut: #b91c1c;
+        --cut: 14px;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      /* Author display rules below would otherwise beat the hidden attribute. */
+      [hidden] {
+        display: none !important;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px 16px;
+        background:
+          radial-gradient(circle at 1px 1px, var(--dot) 1px, transparent 0) 0 0 / 20px 20px,
+          var(--paper);
+        color: var(--ink);
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .door {
+        position: relative;
+        width: 100%;
+        max-width: 520px;
+        padding: 32px 28px 28px;
+        border: 1px solid var(--ink-18);
+        background: var(--card);
+      }
+
+      /* Registration marks, the same two corners the site uses. */
+      .door::before,
+      .door::after {
+        content: '';
+        position: absolute;
+        width: 16px;
+        height: 16px;
+        pointer-events: none;
+      }
+
+      .door::before {
+        top: -5px;
+        left: -5px;
+        border-top: 1px solid var(--stamp);
+        border-left: 1px solid var(--stamp);
+      }
+
+      .door::after {
+        right: -5px;
+        bottom: -5px;
+        border-right: 1px solid var(--stamp);
+        border-bottom: 1px solid var(--stamp);
+      }
+
+      .mark {
+        display: block;
+        width: 56px;
+        height: auto;
+        margin-bottom: 18px;
+      }
+
+      .eyebrow {
+        margin: 0 0 8px;
+        font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+        font-size: 10px;
+        line-height: 16px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--ink-60);
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 28px;
+        line-height: 34px;
+        letter-spacing: -0.02em;
+      }
+
+      .lede {
+        margin: 12px 0 0;
+        font-size: 15px;
+        line-height: 1.6;
+        color: var(--ink-60);
+      }
+
+      .list {
+        margin: 20px 0 0;
+        padding: 0;
+        list-style: none;
+        border-top: 1px solid var(--ink-18);
+      }
+
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 48px;
+        border-bottom: 1px solid var(--ink-18);
+      }
+
+      .row__dot {
+        width: 7px;
+        height: 7px;
+        flex: 0 0 auto;
+        border-radius: 50%;
+        background: var(--ink-18);
+      }
+
+      .row__label {
+        flex: 1 1 auto;
+        min-width: 0;
+        font-size: 14px;
+        color: var(--ink);
+        text-decoration: none;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      a.row__label {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+      }
+
+      .row__state {
+        flex: 0 0 auto;
+        font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+        font-size: 10px;
+        line-height: 16px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--ink-60);
+      }
+
+      .row[data-state='ok'] .row__dot {
+        background: var(--open);
+      }
+
+      .row[data-state='ok'] .row__state {
+        color: var(--open);
+      }
+
+      .row[data-state='fail'] .row__dot {
+        background: var(--shut);
+      }
+
+      .row[data-state='fail'] .row__state {
+        color: var(--shut);
+      }
+
+      .hint {
+        margin: 18px 0 0;
+        padding: 10px 0 10px 12px;
+        border-left: 2px solid var(--stamp);
+        font-size: 14px;
+        line-height: 1.55;
+        color: var(--ink-60);
+      }
+
+      .retry {
+        margin-top: 16px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 0 18px;
+        border: 1px solid var(--ink);
+        background: var(--ink);
+        color: var(--card);
+        font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+        font-size: 11px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        cursor: pointer;
+        clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
+      }
+
+      .retry:hover {
+        background: var(--open);
+        border-color: var(--open);
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--stamp);
+        outline-offset: 2px;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="door">
+      <svg class="mark" viewBox="63 100 386 312" aria-hidden="true" focusable="false">
+        <g transform="translate(256 256) scale(1) translate(-256 -256)">
+          <path
+            d="M446.00 268.10L446.00 196.70L256.00 101.70L66.00 196.70L256.00 291.70L303.20 315.30L256.00 338.90L66.00 243.90L66.00 315.30L256.00 410.30L446.00 315.30L256.00 220.30L208.80 196.70L256.00 173.10Z"
+            fill="#1B4332"></path>
+          <path
+            d="M63.03 196.00L255.69 292.33L303.04 316.00L448.97 316.00L256.31 219.67L208.96 196.00Z"
+            fill="#4C7A62"></path>
+          <path d="M303.04 314.60L255.30 338.47L255.30 411.43L448.97 314.60Z" fill="#1B4332"></path>
+          <path d="M256.70 338.47L65.30 242.77L65.30 315.73L256.70 411.43Z" fill="#FB7B54"></path>
+          <path d="M208.96 197.40L256.70 173.53L256.70 100.57L63.03 197.40Z" fill="#012D1D"></path>
+          <path d="M255.30 173.53L446.70 269.23L446.70 196.27L255.30 100.57Z" fill="#1B4332"></path>
+        </g>
+      </svg>
+
+      <p class="eyebrow">Scholarship Tracker</p>
+      <h1>Opening the register…</h1>
+      <p class="lede" id="status" role="status" aria-live="polite">
+        Checking which copy of the site answers on your network.
+      </p>
+
+      <ul class="list" id="list"></ul>
+
+      <p class="hint" id="hint" hidden>
+        No copy answered. If you are on Wi-Fi, switch to mobile data and press Try again. Some
+        networks block free hosting domains.
+      </p>
+
+      <button class="retry" id="retry" type="button" hidden>Try again</button>
+
+      <noscript>
+        <p class="hint">
+          This page needs JavaScript to test the copies. Open
+          <a href="https://scholarships-pk.pages.dev">scholarships-pk.pages.dev</a> directly.
+        </p>
+      </noscript>
+    </main>
+
+    <script>
+      ;(function () {
+        // ------------------------------------------------------------------
+        // The mirror list. Add or remove an entry here only.
+        // Any entry whose URL still contains REPLACE-ME is skipped, so this
+        // page keeps working while a mirror is not deployed yet.
+        // ------------------------------------------------------------------
+        var MIRRORS = [
+          { label: 'Vercel', url: 'https://scholarships-pk-app.vercel.app' },
+          { label: 'Cloudflare Pages', url: 'https://scholarships-pk.pages.dev' },
+          { label: 'Netlify', url: 'https://scholarships-pk.netlify.app' },
+        ]
+
+        var PROBE_PATH = '/brand/icon-192.png?probe='
+        var TIMEOUT = 2000
+        var GIVE_UP = TIMEOUT + 400
+        var STORE_KEY = 'scholarship-tracker-mirror'
+
+        var mirrors = MIRRORS.filter(function (m) {
+          return m.url && m.url.indexOf('REPLACE-ME') === -1
+        })
+
+        var list = document.getElementById('list')
+        var status = document.getElementById('status')
+        var hint = document.getElementById('hint')
+        var retry = document.getElementById('retry')
+
+        var done = false
+        var timer = null
+
+        function buildRows() {
+          list.textContent = ''
+          mirrors.forEach(function (mirror) {
+            var li = document.createElement('li')
+            li.className = 'row'
+            li.dataset.state = 'waiting'
+            li.dataset.url = mirror.url
+
+            var dot = document.createElement('span')
+            dot.className = 'row__dot'
+
+            var link = document.createElement('a')
+            link.className = 'row__label'
+            link.href = mirror.url
+            link.textContent = mirror.label
+            link.rel = 'noopener'
+
+            var state = document.createElement('span')
+            state.className = 'row__state'
+            state.textContent = 'checking'
+
+            li.append(dot, link, state)
+            list.append(li)
+            mirror.el = li
+          })
+        }
+
+        function setState(mirror, state, text) {
+          if (!mirror.el) return
+          mirror.el.dataset.state = state
+          mirror.el.querySelector('.row__state').textContent = text
+        }
+
+        /**
+         * The check has to prove the host serves OUR file, not merely that it
+         * answered. A DNS block, a firewall page and a login wall all still
+         * answer: Netlify's access gate returns a 401 HTML page, which a plain
+         * request would count as "open" and forward the reader into a login
+         * form. So probe with an image. Only the real copy returns bytes that
+         * decode; an error page, an access gate or a block page cannot.
+         */
+        function probe(mirror) {
+          return new Promise(function (resolve, reject) {
+            var started = Date.now()
+            var img = new Image()
+            var settled = false
+            var timer = setTimeout(function () {
+              settle(reject, new Error('timeout'))
+            }, TIMEOUT)
+
+            function settle(fn, value) {
+              if (settled) return
+              settled = true
+              clearTimeout(timer)
+              img.onload = null
+              img.onerror = null
+              if (fn === reject) img.src = ''
+              fn(value)
+            }
+
+            img.onload = function () {
+              settle(resolve, { mirror: mirror, ms: Date.now() - started })
+            }
+            img.onerror = function () {
+              settle(reject, new Error('not our file'))
+            }
+            img.src = mirror.url + PROBE_PATH + started
+          })
+        }
+
+        function remember(url) {
+          try {
+            localStorage.setItem(STORE_KEY, url)
+          } catch (error) {
+            /* Storage can be blocked; the redirect still works. */
+          }
+        }
+
+        function giveUp() {
+          if (done) return
+          hint.hidden = false
+          retry.hidden = false
+          status.textContent = 'No copy answered yet. Open one of the copies below.'
+        }
+
+        function start() {
+          done = false
+          clearTimeout(timer)
+          hint.hidden = true
+          retry.hidden = true
+          status.textContent = 'Checking which copy of the site answers on your network.'
+          buildRows()
+
+          if (!mirrors.length) {
+            status.textContent = 'No copies are configured yet.'
+            return
+          }
+
+          if (navigator.onLine === false) {
+            mirrors.forEach(function (m) {
+              setState(m, 'fail', 'offline')
+            })
+            status.textContent = 'This device reports that it is offline.'
+            hint.hidden = false
+            retry.hidden = false
+            return
+          }
+
+          timer = setTimeout(giveUp, GIVE_UP)
+
+          mirrors.forEach(function (mirror) {
+            probe(mirror).then(
+              function (result) {
+                if (done) return
+                done = true
+                clearTimeout(timer)
+                setState(mirror, 'ok', 'opening')
+                status.textContent = 'Copy found. Opening ' + mirror.label + '…'
+                remember(mirror.url)
+                // A short beat so the reader sees which copy opened.
+                setTimeout(function () {
+                  window.location.replace(mirror.url)
+                }, 120)
+              },
+              function () {
+                if (done) return
+                setState(mirror, 'fail', 'no reply')
+              },
+            )
+          })
+        }
+
+        retry.addEventListener('click', start)
+        start()
+      })()
+    </script>
+  </body>
+</html>
