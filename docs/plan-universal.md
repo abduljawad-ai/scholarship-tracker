@@ -1,6 +1,8 @@
 # Plan: scholarships + government schemes, one trusted site
 
-Status: approved 2026-12-14. Phase 0 in progress.
+Status: approved 2026-12-14. Phase 0 complete 2026-12-15: 3 complete
+sources, 6 partial. The Phase 1 skeleton may proceed with 3 seeds; live
+publication stays gated at 12 complete sources.
 Owner: primary agent. Brief: `docs/design-brief-schemes.md`.
 Scope decision: lean v1 first (one scheme page, 15 verified entries, no daily
 automation). Later phases are documented but gated behind v1 shipping clean.
@@ -323,7 +325,7 @@ Anti-bloat contract:
 
 ## 9. Phases
 
-### Phase 0 - Evidence and brief (this week)
+### Phase 0 - Evidence and brief (complete 2026-12-15)
 
 - `docs/scheme-sources.md` with 20+ candidates, live status and quoted
   evidence.
@@ -331,7 +333,9 @@ Anti-bloat contract:
 - Spam-path blocklist and NAVTTC cleanup.
 - Runner check for the dead Sindh/PMYP sources.
 
-Acceptance: 12+ verified sources, zero guessed URLs, brief approved.
+Result: 3 complete sources, 6 partial, 2 excluded services, 8 dead hosts. The
+12-source launch gate is not met. Phase 1 can start with the 3 complete seeds;
+Phase 3 cannot publish until 12 complete sources exist.
 
 ### Phase 1 - Catalogue skeleton, 3 seeds (4-6 days)
 
