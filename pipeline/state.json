@@ -548,7 +548,7 @@
         "2026-12-13": 79,
         "2026-12-14": 337,
         "2026-12-15": 75,
-        "2026-12-16": 56
+        "2026-12-16": 57
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -566,7 +566,7 @@
         "2026-12-13": 238832,
         "2026-12-14": 1018048,
         "2026-12-15": 232408,
-        "2026-12-16": 189604
+        "2026-12-16": 193622
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -629,7 +629,7 @@
             "2026-12-13": 26,
             "2026-12-14": 112,
             "2026-12-15": 26,
-            "2026-12-16": 18
+            "2026-12-16": 19
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -647,7 +647,7 @@
             "2026-12-13": 79579,
             "2026-12-14": 341736,
             "2026-12-15": 84687,
-            "2026-12-16": 59654
+            "2026-12-16": 63672
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -6873,10 +6873,10 @@
     "international-cooperation-and-development-fund-taiwanicdf": {
       "seedId": "taiwan-icdf-higher-education-scholarship",
       "programId": "international-cooperation-and-development-fund-taiwanicdf",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [],
-      "attempts": 29,
+      "attempts": 30,
       "notes": "The page excerpt provides only navigation and contact information for the TaiwanICDF International Higher Education Scholarship Program, without specific details on eligibility, funding, dates, or application procedures.",
       "sources": [
         "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2"
@@ -6900,7 +6900,7 @@
       "inputTokens": 226331,
       "outputTokens": 54262,
       "lastError": null,
-      "updatedAt": "2026-12-14T22:18:03.313Z"
+      "updatedAt": "2026-12-15T22:17:59.911Z"
     },
     "ytb-islamic-development-bank-isdb-joint-scholarship-program-": {
       "seedId": "program:ytb-islamic-development-bank-isdb-joint-scholarship-program-",
@@ -7038,31 +7038,32 @@
     "ministry-for-europe-and-foreign-affairs-campus-france": {
       "seedId": "france-excellence-eiffel-scholarship",
       "programId": "ministry-for-europe-and-foreign-affairs-campus-france",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
+        "eligibility.ageMax",
+        "eligibility.other",
+        "details",
         "cycles[0].dates.deadline",
-        "cycles[0].dates.resultsDate",
-        "cycles[0].label",
-        "applicantStages"
+        "cycles[0].label"
       ],
       "attempts": 28,
-      "notes": "The France Excellence Eiffel Scholarship, administered by Campus France, funds master’s and PhD studies for international students, with age limits of 29 for master’s applicants and 35 for PhD applicants. The 2027 call opens in October 2026, deadline is 6 January 2027, and results are announced from 12 April 2027.",
+      "notes": "The France Excellence Eiffel Scholarship Program is a prestigious initiative managed by Campus France on behalf of the French Ministry for Europe and Foreign Affairs. It supports international students pursuing Master's or PhD degrees in France. Applications must be submitted by French higher education institutions rather than directly by students.",
       "sources": [
         "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
         "https://www.campusfrance.org/en"
       ],
       "sourceHashes": {
-        "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program": "ecb9bdde3c9a248c584b3bd7c38b21a4c82dd52b67e971c1f8a4d220cceacc5e",
-        "https://www.campusfrance.org/en": "eaa2f6a4bc1567bf094756c6299d6eea715d8dddbe06c596fef160dd18ecb9c3"
+        "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program": "11d1838035d134c9eee4ab554156740e67692063dcfd8d614b8f014bf445c48e",
+        "https://www.campusfrance.org/en": "37d913e402e9936df4b968079412611a46aebe4b1e73cd7404964322f5d2d4c6"
       },
-      "lastResearchedAt": "2026-12-14T22:18:03.313Z",
-      "turns": 101,
-      "fetches": 47,
+      "lastResearchedAt": "2026-12-15T22:17:59.911Z",
+      "turns": 105,
+      "fetches": 49,
       "searches": 10,
-      "inputTokens": 238370,
-      "outputTokens": 67324,
+      "inputTokens": 247497,
+      "outputTokens": 69619,
       "lastError": null,
       "updatedAt": "2026-12-15T22:17:59.911Z"
     },
