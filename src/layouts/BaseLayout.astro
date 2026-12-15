@@ -45,6 +45,12 @@ const canonicalURL =
   site && !isLocalhost && !noindex
     ? new URL(canonicalPath ?? Astro.url.pathname, site).href
     : undefined
+
+// The share card is one image for the whole site: the brand record. It always
+// resolves absolutely so WhatsApp, X and Facebook can fetch it.
+const shareImageURL = site
+  ? new URL('/brand/og-default.png', site).href
+  : '/brand/og-default.png'
 ---
 
 <!doctype html>
@@ -60,13 +66,24 @@ const canonicalURL =
     <meta property="og:site_name" content={APP_NAME} />
     <meta property="og:locale" content="en_PK" />
     {canonicalURL && <meta property="og:url" content={canonicalURL} />}
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={shareImageURL} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Scholarship Tracker: a short, checked list of scholarships for Pakistani students."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="theme-color" content="#f9faf6" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#121412" media="(prefers-color-scheme: dark)" />
+    <meta name="twitter:image" content={shareImageURL} />
+    <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <link rel="apple-touch-icon" href="/brand/icon-192.png" />
+    <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/brand/favicon-64.png" sizes="64x64" type="image/png" />
+    <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
     {noindex && <meta name="robots" content="noindex" />}
     {canonicalURL && <link rel="canonical" href={canonicalURL} />}
 

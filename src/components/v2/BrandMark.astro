@@ -1,0 +1,34 @@
+---
+// The one brand mark. The paths are copied from `public/brand/mark.svg`, which
+// is the master used to render the favicons and the share image. If the mark
+// changes, change both files: this component and that SVG.
+//
+// The colours are the mark's own, not theme tokens, so the logo reads the same
+// on parchment, on dark paper, and on a provider plate.
+interface Props {
+  class?: string
+}
+
+const { class: className = '' } = Astro.props
+---
+
+<svg
+  viewBox="63 100 386 312"
+  class={className}
+  aria-hidden="true"
+  focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <g transform="translate(256 256) scale(1) translate(-256 -256)">
+    <path
+      d="M446.00 268.10L446.00 196.70L256.00 101.70L66.00 196.70L256.00 291.70L303.20 315.30L256.00 338.90L66.00 243.90L66.00 315.30L256.00 410.30L446.00 315.30L256.00 220.30L208.80 196.70L256.00 173.10Z"
+      fill="#1B4332"></path>
+    <path
+      d="M63.03 196.00L255.69 292.33L303.04 316.00L448.97 316.00L256.31 219.67L208.96 196.00Z"
+      fill="#4C7A62"></path>
+    <path d="M303.04 314.60L255.30 338.47L255.30 411.43L448.97 314.60Z" fill="#1B4332"></path>
+    <path d="M256.70 338.47L65.30 242.77L65.30 315.73L256.70 411.43Z" fill="#FB7B54"></path>
+    <path d="M208.96 197.40L256.70 173.53L256.70 100.57L63.03 197.40Z" fill="#012D1D"></path>
+    <path d="M255.30 173.53L446.70 269.23L446.70 196.27L255.30 100.57Z" fill="#1B4332"></path>
+  </g>
+</svg>
