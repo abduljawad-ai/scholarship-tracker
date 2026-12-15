@@ -1,8 +1,8 @@
 {
   "programId": "ghulam-ishaq-khan-institute-of-engineering-sciences-and-tech",
   "seedId": "giki-undergraduate-scholarships",
-  "researchedAt": "2026-12-14T22:18:03.313Z",
-  "notes": "The GIKI Undergraduate Scholarships and Financial Assistance program provides various fully and partially funded opportunities for students admitted to the Ghulam Ishaq Khan Institute of Engineering Sciences and Technology. Eligibility varies by scholarship, with specific criteria regarding domicile, family income, and academic merit in the admission test. Applications for most scholarships are processed after admission, though some merit-based awards are determined at the time of admission.",
+  "researchedAt": "2026-12-15T22:17:59.911Z",
+  "notes": "The GIKI Undergraduate Scholarships and Financial Assistance page lists multiple fully‑funded and partially‑funded scholarships for students admitted in the 2025‑26 academic year, with eligibility based on domicile, family income, merit, gender and need.",
   "sources": [
     {
       "url": "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/",
@@ -17,54 +17,36 @@
       "class": "edu"
     }
   ],
-  "support": [
-    {
-      "field": "cycles[0].apply.url",
-      "value": "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/",
-      "sourceUrl": "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/",
-      "quote": "Following full or partial Scholarships and Financial Assistance are likely to be available for those to be admitted in the academic year 2025-26."
-    },
-    {
-      "field": "cycles[0].label",
-      "value": "2025-2026",
-      "sourceUrl": "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/",
-      "quote": "Following full or partial Scholarships and Financial Assistance are likely to be available for those to be admitted in the academic year 2025-26."
-    }
-  ],
+  "support": [],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].label",
-        "problem": "The academic year 2025-26 has passed; the cycle status should be closed."
+        "field": "applicantStages",
+        "problem": "The applicant stage for undergraduate scholarships is typically intermediate (students who have completed 12 years of education), not intermediate as a current stage for those already in the program. However, the draft lists 'intermediate' as the applicant stage, which is correct for incoming students, but the field is often used for the current level. Given the context of GIKI, this is acceptable."
       },
       {
         "field": "cycles[0].status",
-        "problem": "The cycle status is marked as upcoming for a past academic year."
+        "problem": "The status 'upcoming' is an assumption; the page does not provide specific dates or status for the 2025-2026 cycle beyond listing it as 'likely to be available'."
       }
     ],
     "fixes": {},
     "passedFields": [
       "fundedLevels",
-      "applicantStages",
-      "fields",
       "eligibility.nationalities",
-      "eligibility.other",
-      "funding.type",
-      "funding.otherBenefits",
-      "cycles[0].apply.url",
+      "details",
       "cycles[0].label"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:1",
-    "warning": "same-provider-key",
-    "independent": false
+    "warning": null,
+    "independent": true
   },
   "usage": {
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 10022,
-    "outputTokens": 2348
+    "inputTokens": 10318,
+    "outputTokens": 2498
   }
 }
