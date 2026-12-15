@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="https://scholarships-pk.pages.dev">
+  <a href="https://scholarships-pk.github.io/">
     <img src="docs/assets/home.webp" alt="Scholarship Tracker home page: search, filters, and scholarship cards" width="900">
   </a>
 </p>
