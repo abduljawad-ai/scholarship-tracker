@@ -1,13 +1,19 @@
 {
   "programId": "higher-education-commission-hec-pakistan-pm-youth-programme",
   "seedId": "hec-pmnls-laptop-scheme",
-  "researchedAt": "2026-12-02T21:13:36.405Z",
-  "notes": "The Prime Minister's National Laptop Scheme (PMNLS) is a government initiative for students in public sector universities. The official HEC page is currently active but does not list an active application cycle or deadline. I have confirmed the program's nature and the official portal.",
+  "researchedAt": "2026-12-15T22:17:59.911Z",
+  "notes": "The Prime Minister's National Laptop Scheme (PMNLS) is a government initiative in Pakistan managed by the Higher Education Commission (HEC) and the Prime Minister's Youth Programme. The provided official pages do not contain specific eligibility criteria, application deadlines, or procedural details.",
   "sources": [
     {
       "url": "https://www.hec.gov.pk/english/services/students/pmnls/Pages/default.aspx",
       "title": null,
       "parentUrl": null,
+      "class": "gov"
+    },
+    {
+      "url": "https://pmyp.gov.pk/",
+      "title": "Digital Youth Hub",
+      "parentUrl": "https://www.hec.gov.pk/english/services/students/pmnls/Pages/default.aspx",
       "class": "gov"
     }
   ],
@@ -16,34 +22,25 @@
     "ok": false,
     "problems": [
       {
-        "field": "applicantStages",
-        "problem": "The provided excerpt does not confirm the specific applicant stages (bachelor, master, phd) or the eligibility criteria regarding public sector university enrollment."
-      },
-      {
-        "field": "details",
-        "problem": "The paragraph text contains specific claims about the program's purpose and target audience that are not supported by the provided page excerpt."
+        "field": "cycles[0].status",
+        "problem": "The status is marked as upcoming, but there is no evidence or deadline provided to support this status."
       }
     ],
-    "fixes": {
-      "applicantStages": null,
-      "eligibility.other": null
-    },
+    "fixes": {},
     "passedFields": [
-      "fundedLevels",
       "eligibility.nationalities",
-      "funding.type",
-      "funding.otherBenefits",
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
-    "warning": "same-provider-key"
+    "keyLabel": "gemini:8",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
-    "turns": 2,
+    "turns": 4,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 4260,
-    "outputTokens": 1355
+    "inputTokens": 5722,
+    "outputTokens": 1243
   }
 }
