@@ -1,8 +1,8 @@
 {
   "programId": "gates-cambridge-scholarship",
   "seedId": "program:gates-cambridge-scholarship",
-  "researchedAt": "2026-12-14T22:18:03.313Z",
-  "notes": "The Gates Cambridge Scholarship, offered by the Gates Cambridge Trust in the United Kingdom, provides around 70 fully funded postgraduate scholarships each year to international applicants for any subject at Cambridge, selecting candidates based on intellectual ability, course choice, commitment to improving lives, and leadership potential.",
+  "researchedAt": "2026-12-15T22:17:59.911Z",
+  "notes": "The Gates Cambridge Scholarship is a prestigious, fully-funded program for international students to pursue postgraduate degrees at the University of Cambridge. It focuses on academic excellence, leadership potential, and a commitment to improving the lives of others.",
   "sources": [
     {
       "url": "https://www.gatescambridge.org/programme/the-scholarship/",
@@ -19,6 +19,17 @@
       ],
       "sourceUrl": "https://www.gatescambridge.org/programme/the-scholarship/",
       "quote": "Each year Gates Cambridge offers around 70 full-cost scholarships to outstanding applicants from countries outside the UK to pursue a postgraduate degree in any subject available at the University of Cambridge."
+    },
+    {
+      "field": "eligibility.other",
+      "value": [
+        "outstanding intellectual ability",
+        "reasons for choice of course",
+        "a commitment to improving the lives of others",
+        "leadership potential"
+      ],
+      "sourceUrl": "https://www.gatescambridge.org/programme/the-scholarship/",
+      "quote": "The selection criteria are:\noutstanding intellectual ability\nreasons for choice of course\na commitment to improving the lives of others\nleadership potential"
     }
   ],
   "verifier": {
@@ -26,33 +37,29 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'master' as an applicant stage, but the scholarship is for postgraduate study (master/phd), meaning applicants should be at the bachelor or master level. The draft incorrectly includes 'bachelor' and 'master' as applicant stages without evidence that these are the only eligible stages or that they are correctly mapped."
-      },
-      {
-        "field": "eligibility.nationalities",
-        "problem": "The excerpt states applicants must be from 'countries outside the UK', but does not explicitly confirm Pakistan is eligible."
+        "problem": "The applicant must hold a bachelor's degree to apply for a postgraduate degree; the current draft lists 'bachelor' as an applicant stage, which is correct, but it also lists 'master' as an applicant stage, which is incorrect for PhD applicants who must already hold a master's degree or equivalent."
       }
     ],
-    "fixes": {
-      "eligibility.nationalities": null
-    },
+    "fixes": {},
     "passedFields": [
       "fundedLevels",
+      "fields",
+      "eligibility.nationalities",
+      "eligibility.other",
       "funding.type",
       "details",
-      "cycles[0].label",
-      "eligibility.nationalities"
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
-    "warning": null,
-    "independent": true
+    "keyLabel": "gemini:1",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6445,
-    "outputTokens": 2564
+    "inputTokens": 6652,
+    "outputTokens": 1931
   }
 }
