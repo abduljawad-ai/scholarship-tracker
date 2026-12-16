@@ -1,8 +1,8 @@
 {
   "programId": "study-scholarships-master-studies-for-all-academic-disciplin-2026",
-  "seedId": "candidate:study-scholarships-master-studies-for-all-academic-disciplin-2026",
-  "researchedAt": "2026-12-14T16:16:08.549Z",
-  "notes": "The DAAD Master Studies for All Academic Disciplines scholarship targets students who have completed a recent university degree (max 6 years old) and are applying for a master's programme in Germany. Applicants must secure admission to the host university before the funding period starts, cannot have lived in Germany >15 months by the deadline, and must submit all documents via the DAAD portal by the application deadline. Funding starts in October 2027. No specific application deadline is listed.",
+  "seedId": "program:study-scholarships-master-studies-for-all-academic-disciplin-2026",
+  "researchedAt": "2026-12-16T22:18:00.691Z",
+  "notes": "The DAAD master‑studies scholarship is a government‑funded award for international students to pursue a master's degree in any discipline in Germany. Applicants must hold a recent university degree (max 6 years old), be responsible for securing university admission, and must not have lived in Germany >15 months at the deadline. The scholarship typically starts on 1 October 2027 and includes considerations of extracurricular skills, social commitment and equal‑opportunity information.",
   "sources": [
     {
       "url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database?detail=50026200",
@@ -16,43 +16,7 @@
       "field": "cycles[0].dates.studyStart",
       "value": "2027-10-01",
       "sourceUrl": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database?detail=50026200",
-      "quote": "The scholarship usually begins on 1 October 2027, or earlier if you take a German language course prior to the study programme."
-    },
-    {
-      "field": "details[0].items[0]",
-      "value": "As a rule, your most recent university degree should not date back more than 6 years at the time of the application deadline.",
-      "sourceUrl": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database?detail=50026200",
-      "quote": "As a rule, your most recent university degree should not date back more than 6 years at the time of the application deadline."
-    },
-    {
-      "field": "details[0].items[1]",
-      "value": "Your application cannot be considered, if you have been resident in Germany for longer than 15 months at the application deadline.",
-      "sourceUrl": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database?detail=50026200",
-      "quote": "Your application cannot be considered, if you have been resident in Germany for longer than 15 months at the application deadline."
-    },
-    {
-      "field": "guide.steps[0]",
-      "value": "You yourself are responsible for ensuring your application for admission to the German university for your chosen study programme is submitted by the due date.",
-      "sourceUrl": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database?detail=50026200",
-      "quote": "You yourself are responsible for ensuring your application for admission to the German university for your chosen study programme is submitted by the due date."
-    },
-    {
-      "field": "guide.steps[1]",
-      "value": "Your application is only valid if you submit all the required documents to the DAAD portal by the application deadline.",
-      "sourceUrl": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database?detail=50026200",
-      "quote": "Your application is only valid if you submit all the required documents to the DAAD portal by the application deadline."
-    },
-    {
-      "field": "guide.steps[2]",
-      "value": "If you have not yet received notification of admission at the time of application, you must submit this before the funding period begins.",
-      "sourceUrl": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database?detail=50026200",
-      "quote": "If you have not yet received notification of admission at the time of application, you must submit this before the funding period begins."
-    },
-    {
-      "field": "guide.steps",
-      "value": "Submit all the required documents to the DAAD portal by the application deadline.",
-      "sourceUrl": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database?detail=50026200",
-      "quote": "Your application is only valid if you submit all the required documents to the DAAD portal by the application deadline."
+      "quote": "Funding must begin in 2027. The scholarship usually begins on 1 October 2027, or earlier if you take a German language course prior to the study programme."
     }
   ],
   "verifier": {
@@ -60,45 +24,44 @@
     "problems": [
       {
         "field": "funding.type",
-        "problem": "The funding type is known; the excerpt lists a monthly stipend, travel allowance, and study allowance."
+        "problem": "The funding type is known (scholarship/stipend) based on the provided text."
+      },
+      {
+        "field": "funding.tuitionCovered",
+        "problem": "The text mentions a monthly stipend and study allowance, but does not explicitly state tuition is covered; however, it is a DAAD scholarship which typically covers tuition, but the draft lacks evidence."
       },
       {
         "field": "funding.monthlyStipend",
-        "problem": "The monthly stipend is specified as 992 euros in the excerpt."
+        "problem": "The monthly stipend amount is explicitly stated as 992 euros."
       },
       {
         "field": "funding.currency",
-        "problem": "The currency is specified as EUR in the excerpt."
+        "problem": "The currency is EUR."
       },
       {
-        "field": "guide.steps",
-        "problem": "The guide steps are missing from the draft despite being provided in the support facts."
+        "field": "cycles[0].dates.deadline",
+        "problem": "The deadline is missing."
       }
     ],
     "fixes": {
       "funding.type": "scholarship",
       "funding.monthlyStipend": 992,
       "funding.currency": "EUR",
-      "guide.steps": [
-        "You yourself are responsible for ensuring your application for admission to the German university for your chosen study programme is submitted by the due date.",
-        "Your application is only valid if you submit all the required documents to the DAAD portal by the application deadline.",
-        "If you have not yet received notification of admission at the time of application, you must submit this before the funding period begins."
-      ]
+      "cycles[0].dates.deadline": null
     },
     "passedFields": [
       "fundedLevels",
       "applicantStages",
-      "fields",
+      "eligibility.nationalities",
       "details",
       "cycles[0].dates.studyStart",
       "cycles[0].label",
       "funding.type",
       "funding.monthlyStipend",
-      "funding.currency",
-      "guide.steps"
+      "funding.currency"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:8",
     "warning": null,
     "independent": true
   },
@@ -106,7 +69,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 8532,
-    "outputTokens": 4029
+    "inputTokens": 7704,
+    "outputTokens": 3975
   }
 }

@@ -567,7 +567,7 @@
         "2026-12-14": 337,
         "2026-12-15": 75,
         "2026-12-16": 96,
-        "2026-12-17": 108
+        "2026-12-17": 110
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -586,7 +586,7 @@
         "2026-12-14": 1018048,
         "2026-12-15": 232408,
         "2026-12-16": 310866,
-        "2026-12-17": 347572
+        "2026-12-17": 355750
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -650,7 +650,7 @@
             "2026-12-14": 112,
             "2026-12-15": 26,
             "2026-12-16": 32,
-            "2026-12-17": 38
+            "2026-12-17": 39
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -669,7 +669,7 @@
             "2026-12-14": 341736,
             "2026-12-15": 84687,
             "2026-12-16": 102500,
-            "2026-12-17": 118721
+            "2026-12-17": 122611
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -739,7 +739,7 @@
             "2026-12-14": 120,
             "2026-12-15": 24,
             "2026-12-16": 33,
-            "2026-12-17": 36
+            "2026-12-17": 37
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -758,7 +758,7 @@
             "2026-12-14": 362907,
             "2026-12-15": 67029,
             "2026-12-16": 105609,
-            "2026-12-17": 113520
+            "2026-12-17": 117808
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -8186,34 +8186,33 @@
     "study-scholarships-master-studies-for-all-academic-disciplin-2026": {
       "seedId": "program:study-scholarships-master-studies-for-all-academic-disciplin-2026",
       "programId": "study-scholarships-master-studies-for-all-academic-disciplin-2026",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
         "applicantStages",
-        "fields",
+        "eligibility.nationalities",
         "details",
         "cycles[0].dates.studyStart",
         "cycles[0].label",
         "funding.type",
         "funding.monthlyStipend",
-        "funding.currency",
-        "guide.steps"
+        "funding.currency"
       ],
       "attempts": 4,
-      "notes": "The DAAD Master Studies for All Academic Disciplines scholarship targets students who have completed a recent university degree (max 6 years old) and are applying for a master's programme in Germany. Applicants must secure admission to the host university before the funding period starts, cannot have lived in Germany >15 months by the deadline, and must submit all documents via the DAAD portal by the application deadline. Funding starts in October 2027. No specific application deadline is listed.",
+      "notes": "The DAAD master‑studies scholarship is a government‑funded award for international students to pursue a master's degree in any discipline in Germany. Applicants must hold a recent university degree (max 6 years old), be responsible for securing university admission, and must not have lived in Germany >15 months at the deadline. The scholarship typically starts on 1 October 2027 and includes considerations of extracurricular skills, social commitment and equal‑opportunity information.",
       "sources": [
         "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database?detail=50026200"
       ],
       "sourceHashes": {
         "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database?detail=50026200": "9cf66896cd2800cdd1171305cd1695604346890892acf8db573177cbb6fd82cb"
       },
-      "lastResearchedAt": "2026-12-14T16:16:08.549Z",
-      "turns": 3,
-      "fetches": 1,
+      "lastResearchedAt": "2026-12-16T22:18:00.691Z",
+      "turns": 6,
+      "fetches": 2,
       "searches": 0,
-      "inputTokens": 8532,
-      "outputTokens": 4029,
+      "inputTokens": 16236,
+      "outputTokens": 8004,
       "lastError": null,
       "updatedAt": "2026-12-16T22:18:00.691Z"
     },
@@ -8280,7 +8279,7 @@
     "britain-nigeria-education-trust-commonwealth-fellowship-for--2026": {
       "seedId": "candidate:britain-nigeria-education-trust-commonwealth-fellowship-for--2026",
       "programId": "britain-nigeria-education-trust-commonwealth-fellowship-for--2026",
-      "status": "researching",
+      "status": "failed",
       "verification": "failed",
       "passedFields": [],
       "attempts": 4,
@@ -8292,12 +8291,12 @@
         "https://cscuk.fcdo.gov.uk/britain-nigeria-education-trust-commonwealth-fellowship-for-2014-at-the-university-of-ibadan/": "df5259eca5506f479f2b40fe2a7ed979d097ac1cc5b817cd1f180ded84d7ce3e"
       },
       "lastResearchedAt": null,
-      "turns": 9,
-      "fetches": 3,
+      "turns": 12,
+      "fetches": 4,
       "searches": 0,
-      "inputTokens": 23846,
-      "outputTokens": 7677,
-      "lastError": null,
+      "inputTokens": 31835,
+      "outputTokens": 10214,
+      "lastError": "discovered page is out of date",
       "updatedAt": "2026-12-16T22:18:00.691Z"
     },
     "five-05-state-funded-scholarships-2026": {
@@ -8570,6 +8569,44 @@
       "searches": 0,
       "inputTokens": 6627,
       "outputTokens": 1910,
+      "lastError": null,
+      "updatedAt": "2026-12-16T22:18:00.691Z"
+    },
+    "apply-for-romania-government-scholarships-study-in-romania-2026": {
+      "seedId": "candidate:apply-for-romania-government-scholarships-study-in-romania-2026",
+      "programId": "apply-for-romania-government-scholarships-study-in-romania-2026",
+      "status": "researching",
+      "verification": null,
+      "passedFields": [],
+      "attempts": 1,
+      "notes": null,
+      "sources": [],
+      "sourceHashes": {},
+      "lastResearchedAt": null,
+      "turns": 0,
+      "fetches": 0,
+      "searches": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "lastError": null,
+      "updatedAt": "2026-12-16T22:18:00.691Z"
+    },
+    "scholarship-faq-study-in-romania-ndash-mae-scholarships-info-2026": {
+      "seedId": "candidate:scholarship-faq-study-in-romania-ndash-mae-scholarships-info-2026",
+      "programId": "scholarship-faq-study-in-romania-ndash-mae-scholarships-info-2026",
+      "status": "researching",
+      "verification": null,
+      "passedFields": [],
+      "attempts": 1,
+      "notes": null,
+      "sources": [],
+      "sourceHashes": {},
+      "lastResearchedAt": null,
+      "turns": 0,
+      "fetches": 0,
+      "searches": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
       "lastError": null,
       "updatedAt": "2026-12-16T22:18:00.691Z"
     }
