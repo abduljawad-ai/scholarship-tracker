@@ -135,7 +135,7 @@
         "2026-12-14": 102,
         "2026-12-15": 19,
         "2026-12-16": 38,
-        "2026-12-17": 6
+        "2026-12-17": 7
       },
       "tokensByDay": {
         "2026-12-01": 113911,
@@ -154,7 +154,7 @@
         "2026-12-14": 248671,
         "2026-12-15": 42046,
         "2026-12-16": 42949,
-        "2026-12-17": 2556
+        "2026-12-17": 3050
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -515,7 +515,8 @@
             "2026-12-13": 4,
             "2026-12-14": 10,
             "2026-12-15": 2,
-            "2026-12-16": 4
+            "2026-12-16": 4,
+            "2026-12-17": 1
           },
           "tokensByDay": {
             "2026-12-01": 52119,
@@ -533,7 +534,8 @@
             "2026-12-13": 4652,
             "2026-12-14": 24756,
             "2026-12-15": 3231,
-            "2026-12-16": 2048
+            "2026-12-16": 2048,
+            "2026-12-17": 494
           },
           "cooldownUntil": "2026-12-01T18:02:37.848Z",
           "lastError": "lease failed",
@@ -562,7 +564,7 @@
         "2026-12-14": 337,
         "2026-12-15": 75,
         "2026-12-16": 96,
-        "2026-12-17": 16
+        "2026-12-17": 21
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -581,7 +583,7 @@
         "2026-12-14": 1018048,
         "2026-12-15": 232408,
         "2026-12-16": 310866,
-        "2026-12-17": 60151
+        "2026-12-17": 72852
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -645,7 +647,7 @@
             "2026-12-14": 112,
             "2026-12-15": 26,
             "2026-12-16": 32,
-            "2026-12-17": 6
+            "2026-12-17": 7
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -664,7 +666,7 @@
             "2026-12-14": 341736,
             "2026-12-15": 84687,
             "2026-12-16": 102500,
-            "2026-12-17": 23474
+            "2026-12-17": 26606
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -689,7 +691,7 @@
             "2026-12-14": 105,
             "2026-12-15": 25,
             "2026-12-16": 31,
-            "2026-12-17": 5
+            "2026-12-17": 6
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -708,7 +710,7 @@
             "2026-12-14": 313405,
             "2026-12-15": 80692,
             "2026-12-16": 102757,
-            "2026-12-17": 16808
+            "2026-12-17": 19573
           },
           "cooldownUntil": "2026-12-10T22:36:41.257Z",
           "lastError": "lease failed",
@@ -734,7 +736,7 @@
             "2026-12-14": 120,
             "2026-12-15": 24,
             "2026-12-16": 33,
-            "2026-12-17": 5
+            "2026-12-17": 8
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -753,7 +755,7 @@
             "2026-12-14": 362907,
             "2026-12-15": 67029,
             "2026-12-16": 105609,
-            "2026-12-17": 19869
+            "2026-12-17": 26673
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -5687,11 +5689,17 @@
       "status": "published",
       "verification": "partial",
       "passedFields": [
+        "fundedLevels",
+        "applicantStages",
+        "fields",
         "eligibility.nationalities",
+        "eligibility.other",
+        "funding.type",
+        "funding.otherBenefits",
         "cycles[0].label"
       ],
-      "attempts": 4,
-      "notes": "The Prime Minister's National Laptop Scheme (PMNLS) is a government initiative in Pakistan managed by the Higher Education Commission (HEC) and the Prime Minister's Youth Programme. The provided official pages do not contain specific eligibility criteria, application deadlines, or procedural details.",
+      "attempts": 5,
+      "notes": "The Prime Minister's National Laptop Scheme (PMNLS) is a government initiative in Pakistan managed by the Higher Education Commission (HEC) and the Prime Minister's Youth Programme, aimed at providing laptops to students in higher education institutions.",
       "sources": [
         "https://www.hec.gov.pk/english/services/students/pmnls/Pages/default.aspx",
         "https://pmyp.gov.pk/"
@@ -5700,14 +5708,14 @@
         "https://www.hec.gov.pk/english/services/students/pmnls/Pages/default.aspx": "a0a34c3d0539aaecc3a78563a8f749061c02e35b331a69f89a92527c323c2876",
         "https://pmyp.gov.pk/": "cae58c5b7c2ee807a181c0ff591f60d72b6977e62c1686429d986e112278b1ac"
       },
-      "lastResearchedAt": "2026-12-15T22:17:59.911Z",
-      "turns": 11,
-      "fetches": 4,
+      "lastResearchedAt": "2026-12-16T22:18:00.691Z",
+      "turns": 15,
+      "fetches": 5,
       "searches": 1,
-      "inputTokens": 17621,
-      "outputTokens": 5534,
+      "inputTokens": 23480,
+      "outputTokens": 6973,
       "lastError": null,
-      "updatedAt": "2026-12-15T22:17:59.911Z"
+      "updatedAt": "2026-12-16T22:18:00.691Z"
     },
     "pakistan-bait-ul-mal-pbm-government-of-pakistan": {
       "seedId": "pbm-individual-financial-assistance-education",
@@ -6932,7 +6940,7 @@
     "ihsan-trust-pakistan": {
       "seedId": "ihsan-trust-student-financial-assistance",
       "programId": "ihsan-trust-pakistan",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -6943,7 +6951,7 @@
         "details",
         "cycles[0].label"
       ],
-      "attempts": 5,
+      "attempts": 6,
       "notes": "The Ihsan Trust Qarz-e-Hasna is an interest-free educational loan program designed to assist needy and deserving students enrolled in universities and professional bodies across Pakistan. The program aims to increase financial inclusion and support students in completing their education through a revolving loan model with a high repayment rate.",
       "sources": [
         "https://ihsantrust.org/"
@@ -6959,7 +6967,7 @@
       "inputTokens": 50805,
       "outputTokens": 7743,
       "lastError": null,
-      "updatedAt": "2026-12-09T22:17:52.893Z"
+      "updatedAt": "2026-12-16T22:18:00.691Z"
     },
     "schwarzman-college-tsinghua-university": {
       "seedId": "schwarzman-scholars-program",
@@ -7140,13 +7148,13 @@
     "dalda-foundation-trust": {
       "seedId": "dalda-foundation-scholarships",
       "programId": "dalda-foundation-trust",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "eligibility.nationalities",
         "cycles[0].label"
       ],
-      "attempts": 27,
+      "attempts": 28,
       "notes": "The Dalda Foundation Trust provides educational support, though the provided official page content focuses on HR professional development and industry trends rather than specific scholarship application details or eligibility criteria for students.",
       "sources": [
         "https://daldafoundation.pk/"
@@ -7162,7 +7170,7 @@
       "inputTokens": 290902,
       "outputTokens": 61761,
       "lastError": null,
-      "updatedAt": "2026-12-15T22:17:59.911Z"
+      "updatedAt": "2026-12-16T22:18:00.691Z"
     },
     "ministry-for-europe-and-foreign-affairs-campus-france": {
       "seedId": "france-excellence-eiffel-scholarship",
@@ -7575,7 +7583,7 @@
     "hec-overseas-scholarships-ms-phd": {
       "seedId": "hec-overseas-scholarships-ms-phd",
       "programId": "hec-overseas-scholarships-ms-phd",
-      "status": "researching",
+      "status": "blocked",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -7595,12 +7603,12 @@
         "https://www.hec.gov.pk/english/scholarshipsgrants/OSSPhase-III/Pages/List-of-Foreign-Partner-Universities.aspx": "7d050c7d7916d2156053bcb3d4f7c08f99f04dff9d35c3e4501aa47b89766dc5"
       },
       "lastResearchedAt": "2026-12-14T15:20:54.901Z",
-      "turns": 4,
+      "turns": 5,
       "fetches": 1,
       "searches": 0,
-      "inputTokens": 7301,
-      "outputTokens": 2844,
-      "lastError": null,
+      "inputTokens": 7645,
+      "outputTokens": 3100,
+      "lastError": "no page read",
       "updatedAt": "2026-12-16T22:18:00.691Z"
     },
     "hec-us-pakistan-knowledge-corridor": {
@@ -7677,7 +7685,7 @@
     "hec-interim-placement-fresh-phds": {
       "seedId": "hec-interim-placement-fresh-phds",
       "programId": "hec-interim-placement-fresh-phds",
-      "status": "researching",
+      "status": "blocked",
       "verification": "partial",
       "passedFields": [
         "fields",
@@ -7702,12 +7710,12 @@
         "https://www.hec.gov.pk/english/scholarshipsgrants/IPFP/Pages/default.aspx": "3c5440544c865828a640a5d510ae046af190cfce9d4b6d0bd1ea173b65a31322"
       },
       "lastResearchedAt": "2026-12-02T21:13:36.405Z",
-      "turns": 5,
+      "turns": 6,
       "fetches": 2,
       "searches": 0,
-      "inputTokens": 9119,
-      "outputTokens": 3433,
-      "lastError": null,
+      "inputTokens": 9457,
+      "outputTokens": 3593,
+      "lastError": "no page read",
       "updatedAt": "2026-12-16T22:18:00.691Z"
     },
     "hec-gwadar-undergraduate-scholarships": {

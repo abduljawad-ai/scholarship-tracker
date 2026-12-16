@@ -1,8 +1,8 @@
 {
   "programId": "higher-education-commission-hec-pakistan-pm-youth-programme",
   "seedId": "hec-pmnls-laptop-scheme",
-  "researchedAt": "2026-12-15T22:17:59.911Z",
-  "notes": "The Prime Minister's National Laptop Scheme (PMNLS) is a government initiative in Pakistan managed by the Higher Education Commission (HEC) and the Prime Minister's Youth Programme. The provided official pages do not contain specific eligibility criteria, application deadlines, or procedural details.",
+  "researchedAt": "2026-12-16T22:18:00.691Z",
+  "notes": "The Prime Minister's National Laptop Scheme (PMNLS) is a government initiative in Pakistan managed by the Higher Education Commission (HEC) and the Prime Minister's Youth Programme, aimed at providing laptops to students in higher education institutions.",
   "sources": [
     {
       "url": "https://www.hec.gov.pk/english/services/students/pmnls/Pages/default.aspx",
@@ -22,13 +22,19 @@
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].status",
-        "problem": "The status is marked as upcoming, but there is no evidence or deadline provided to support this status."
+        "field": "details",
+        "problem": "The provided excerpts do not contain information about the Prime Minister's National Laptop Scheme, making the details section unsupported."
       }
     ],
     "fixes": {},
     "passedFields": [
+      "fundedLevels",
+      "applicantStages",
+      "fields",
       "eligibility.nationalities",
+      "eligibility.other",
+      "funding.type",
+      "funding.otherBenefits",
       "cycles[0].label"
     ],
     "provider": "gemini",
@@ -40,7 +46,7 @@
     "turns": 4,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 5722,
-    "outputTokens": 1243
+    "inputTokens": 5859,
+    "outputTokens": 1439
   }
 }
