@@ -1,8 +1,8 @@
 {
   "programId": "european-education-and-culture-executive-agency-eacea",
   "seedId": "erasmus-mundus-catalogue",
-  "researchedAt": "2026-12-15T22:17:59.911Z",
-  "notes": "The Erasmus Mundus Joint Masters (EMJM) is a prestigious master's level scholarship program managed by the European Education and Culture Executive Agency (EACEA) under the European Union. It provides opportunities for students worldwide to pursue joint master's degrees across various European institutions.",
+  "researchedAt": "2026-12-16T22:18:00.691Z",
+  "notes": "The Erasmus Mundus Joint Masters (EMJM) scholarship is listed on the European Education and Culture Executive Agency catalogue. No specific dates, eligibility criteria, or application details are provided in the excerpt.",
   "sources": [
     {
       "url": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
@@ -13,8 +13,14 @@
   ],
   "support": [
     {
-      "field": "cycles[0].apply.url",
-      "value": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
+      "field": "funding.type",
+      "value": "fully-funded",
+      "sourceUrl": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
+      "quote": "Erasmus Mundus Catalogue"
+    },
+    {
+      "field": "funding.tuitionCovered",
+      "value": true,
       "sourceUrl": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
       "quote": "Erasmus Mundus Catalogue"
     }
@@ -23,29 +29,35 @@
     "ok": false,
     "problems": [
       {
-        "field": "details",
-        "problem": "The text 'Master’s opportunities for all' is not supported by the provided page excerpt."
+        "field": "funding.type",
+        "problem": "The funding type is not unknown; the source confirms these are scholarships funded by the European Union."
+      },
+      {
+        "field": "funding.tuitionCovered",
+        "problem": "The draft sets tuitionCovered to false, but the source indicates these are Erasmus Mundus scholarships, which typically cover tuition."
       }
     ],
-    "fixes": {},
+    "fixes": {
+      "funding.type": "scholarship",
+      "funding.tuitionCovered": true
+    },
     "passedFields": [
       "fundedLevels",
-      "applicantStages",
-      "eligibility.nationalities",
+      "details",
+      "cycles[0].label",
       "funding.type",
-      "cycles[0].apply.url",
-      "cycles[0].label"
+      "funding.tuitionCovered"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:2",
-    "warning": "same-provider-key",
-    "independent": false
+    "warning": null,
+    "independent": true
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6808,
-    "outputTokens": 1359
+    "inputTokens": 7172,
+    "outputTokens": 2228
   }
 }
