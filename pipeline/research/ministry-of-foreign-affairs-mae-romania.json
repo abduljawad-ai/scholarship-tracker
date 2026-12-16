@@ -1,8 +1,8 @@
 {
   "programId": "ministry-of-foreign-affairs-mae-romania",
   "seedId": "romanian-government-scholarships",
-  "researchedAt": "2026-12-15T22:17:59.911Z",
-  "notes": "The Ministry of Foreign Affairs (MAE) Scholarships are provided by the Romanian government to citizens from non-EU countries. The program requires candidates to have achieved good academic results, specifically a minimum average of 7 or a 'Good' score in their previous studies. The application process involves creating an account on the official portal, submitting the application, and awaiting a decision.",
+  "researchedAt": "2026-12-16T22:18:00.691Z",
+  "notes": "The Ministry of Foreign Affairs (MAE) Scholarships are provided by the Romanian state to non-EU citizens. The program requires candidates to have achieved good academic results, specifically a minimum average of 7 or a 'Good' score in their previous studies. The application process involves creating an account on the official portal, submitting the application, and awaiting the results.",
   "sources": [
     {
       "url": "https://scholarships.studyinromania.gov.ro/",
@@ -13,16 +13,22 @@
   ],
   "support": [
     {
-      "field": "eligibility.minMarks",
-      "value": "average of the study years, for the last graduated school, of at least 7 (seven) corresponding to the scoring system in Romania or the \"Good\" score",
+      "field": "eligibility.other",
+      "value": "Only candidates having good results in education, respectively an average of the study years, for the last graduated school, of at least 7 (seven) corresponding to the scoring system in Romania or the 'Good' score, as the case, are eligible.",
       "sourceUrl": "https://scholarships.studyinromania.gov.ro/",
       "quote": "Only candidates having good results in education, respectively an average of the study years, for the last graduated school, of at least 7 (seven) corresponding to the scoring system in Romania or the \"Good\" score, as the case, are eligible."
     },
     {
       "field": "guide.steps",
-      "value": "Create an account, Apply for a scholarship, Get an answer, Study in Romania",
+      "value": "Create an account",
       "sourceUrl": "https://scholarships.studyinromania.gov.ro/",
-      "quote": "1 Create an account 2 Apply for a scholarship 3 Get an answer 4 Study in Romania"
+      "quote": "1\nCreate an account"
+    },
+    {
+      "field": "cycles[0].apply.url",
+      "value": "https://scholarships.studyinromania.gov.ro/",
+      "sourceUrl": "https://scholarships.studyinromania.gov.ro/",
+      "quote": "Apply for Romania Government Scholarships | Study in Romania"
     }
   ],
   "verifier": {
@@ -30,7 +36,7 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicantStages field incorrectly lists bachelor and master as current stages for a scholarship that funds those same levels; it should reflect the prerequisite levels (e.g., intermediate for bachelor, bachelor for master)."
+        "problem": "The applicantStages field incorrectly lists bachelor and master as current stages for applicants seeking those same degrees; for a scholarship to pursue a higher degree, the applicant must hold the degree below it (e.g., intermediate for bachelor, bachelor for master)."
       }
     ],
     "fixes": {},
@@ -42,6 +48,7 @@
       "eligibility.other",
       "guide.steps",
       "details",
+      "cycles[0].apply.url",
       "cycles[0].label"
     ],
     "provider": "gemini",
@@ -53,7 +60,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6994,
-    "outputTokens": 2043
+    "inputTokens": 7092,
+    "outputTokens": 2116
   }
 }

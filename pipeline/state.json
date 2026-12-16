@@ -135,7 +135,7 @@
         "2026-12-14": 102,
         "2026-12-15": 19,
         "2026-12-16": 38,
-        "2026-12-17": 21
+        "2026-12-17": 22
       },
       "tokensByDay": {
         "2026-12-01": 113911,
@@ -154,7 +154,7 @@
         "2026-12-14": 248671,
         "2026-12-15": 42046,
         "2026-12-16": 42949,
-        "2026-12-17": 27348
+        "2026-12-17": 30920
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -428,7 +428,7 @@
             "2026-12-14": 14,
             "2026-12-15": 3,
             "2026-12-16": 5,
-            "2026-12-17": 2
+            "2026-12-17": 3
           },
           "tokensByDay": {
             "2026-12-01": 9154,
@@ -447,7 +447,7 @@
             "2026-12-14": 31203,
             "2026-12-15": 7425,
             "2026-12-16": 10823,
-            "2026-12-17": 1016
+            "2026-12-17": 4588
           },
           "cooldownUntil": "2026-12-01T18:02:01.890Z",
           "lastError": "lease failed",
@@ -567,7 +567,7 @@
         "2026-12-14": 337,
         "2026-12-15": 75,
         "2026-12-16": 96,
-        "2026-12-17": 52
+        "2026-12-17": 57
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -586,7 +586,7 @@
         "2026-12-14": 1018048,
         "2026-12-15": 232408,
         "2026-12-16": 310866,
-        "2026-12-17": 181797
+        "2026-12-17": 196397
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -650,7 +650,7 @@
             "2026-12-14": 112,
             "2026-12-15": 26,
             "2026-12-16": 32,
-            "2026-12-17": 16
+            "2026-12-17": 17
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -669,7 +669,7 @@
             "2026-12-14": 341736,
             "2026-12-15": 84687,
             "2026-12-16": 102500,
-            "2026-12-17": 55108
+            "2026-12-17": 57210
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -694,7 +694,7 @@
             "2026-12-14": 105,
             "2026-12-15": 25,
             "2026-12-16": 31,
-            "2026-12-17": 18
+            "2026-12-17": 19
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -713,7 +713,7 @@
             "2026-12-14": 313405,
             "2026-12-15": 80692,
             "2026-12-16": 102757,
-            "2026-12-17": 63574
+            "2026-12-17": 66864
           },
           "cooldownUntil": "2026-12-10T22:36:41.257Z",
           "lastError": "lease failed",
@@ -739,7 +739,7 @@
             "2026-12-14": 120,
             "2026-12-15": 24,
             "2026-12-16": 33,
-            "2026-12-17": 18
+            "2026-12-17": 21
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -758,7 +758,7 @@
             "2026-12-14": 362907,
             "2026-12-15": 67029,
             "2026-12-16": 105609,
-            "2026-12-17": 63115
+            "2026-12-17": 72323
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -5996,7 +5996,7 @@
     "knight-hennessy-scholars-stanford": {
       "seedId": "knight-hennessy-scholars-stanford",
       "programId": "knight-hennessy-scholars-stanford",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -6007,7 +6007,7 @@
         "details",
         "cycles[0].label"
       ],
-      "attempts": 8,
+      "attempts": 9,
       "notes": "Knight-Hennessy Scholars is a fully-endowed, multidisciplinary leadership development program at Stanford University that supports graduate students across all seven schools.",
       "sources": [
         "https://knight-hennessy.stanford.edu/"
@@ -6023,7 +6023,7 @@
       "inputTokens": 92782,
       "outputTokens": 17400,
       "lastError": null,
-      "updatedAt": "2026-12-09T22:17:52.893Z"
+      "updatedAt": "2026-12-16T22:18:00.691Z"
     },
     "banting-postdoctoral-fellowships-canada": {
       "seedId": "banting-postdoctoral-fellowships-canada",
@@ -6537,7 +6537,7 @@
     "ministry-of-foreign-affairs-mae-romania": {
       "seedId": "romanian-government-scholarships",
       "programId": "ministry-of-foreign-affairs-mae-romania",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -6547,27 +6547,28 @@
         "eligibility.other",
         "guide.steps",
         "details",
+        "cycles[0].apply.url",
         "cycles[0].label"
       ],
       "attempts": 31,
-      "notes": "The Ministry of Foreign Affairs (MAE) Scholarships are provided by the Romanian government to citizens from non-EU countries. The program requires candidates to have achieved good academic results, specifically a minimum average of 7 or a 'Good' score in their previous studies. The application process involves creating an account on the official portal, submitting the application, and awaiting a decision.",
+      "notes": "The Ministry of Foreign Affairs (MAE) Scholarships are provided by the Romanian state to non-EU citizens. The program requires candidates to have achieved good academic results, specifically a minimum average of 7 or a 'Good' score in their previous studies. The application process involves creating an account on the official portal, submitting the application, and awaiting the results.",
       "sources": [
         "https://scholarships.studyinromania.gov.ro/"
       ],
       "sourceHashes": {
-        "https://scholarships.studyinromania.gov.ro/": "b793085eeed9284b8198be15390bd3e0f1f85a566cf2a0a39d9bd528379f28a4",
+        "https://scholarships.studyinromania.gov.ro/": "02eccec57e0fe3efea1b720ebe5fa4633fc11896304b9866dfe9755768d38ca6",
         "https://studyinromania.gov.ro/mfa_2026-2027": "6cffaa97678a7266ff7d3f9a000a71f0eb9bda3b3cada011beb73283477dc97d",
         "https://scholarships.studyinromania.gov.ro/?page=about-the-programme": "bc34cafd4f444dfa8724656af2e06786f35a2f19849a67425fb9ef9670115f89",
         "https://scholarships.studyinromania.gov.ro/scholarship-auth": "a7c66b913f2a868630c096ef737e8bfe82eb0f410aaf98929f9ca92f86b9563b",
         "https://scholarships.studyinromania.gov.ro/scholarship-faq": "94aebfde4d42be57f41644c2bd61cf69c134ed66c5662b90993efc87a3bb9145",
         "https://scholarships.studyinromania.gov.ro/scholarship-about": "32277fcc1798dac5fab08ffb26142eec0a4a283886253b9d58a8c43c2608f370"
       },
-      "lastResearchedAt": "2026-12-15T22:17:59.911Z",
-      "turns": 137,
-      "fetches": 45,
+      "lastResearchedAt": "2026-12-16T22:18:00.691Z",
+      "turns": 140,
+      "fetches": 46,
       "searches": 9,
-      "inputTokens": 289749,
-      "outputTokens": 82761,
+      "inputTokens": 296841,
+      "outputTokens": 84877,
       "lastError": null,
       "updatedAt": "2026-12-16T22:18:00.691Z"
     },
