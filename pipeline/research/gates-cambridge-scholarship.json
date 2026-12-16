@@ -1,7 +1,7 @@
 {
   "programId": "gates-cambridge-scholarship",
   "seedId": "program:gates-cambridge-scholarship",
-  "researchedAt": "2026-12-15T22:17:59.911Z",
+  "researchedAt": "2026-12-16T22:18:00.691Z",
   "notes": "The Gates Cambridge Scholarship is a prestigious, fully-funded program for international students to pursue postgraduate degrees at the University of Cambridge. It focuses on academic excellence, leadership potential, and a commitment to improving the lives of others.",
   "sources": [
     {
@@ -37,7 +37,7 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicant must hold a bachelor's degree to apply for a postgraduate degree; the current draft lists 'bachelor' as an applicant stage, which is correct, but it also lists 'master' as an applicant stage, which is incorrect for PhD applicants who must already hold a master's degree or equivalent."
+        "problem": "The applicantStages field incorrectly lists 'master' as a current stage for a scholarship that funds master's degrees; applicants for a master's degree must hold a bachelor's degree."
       }
     ],
     "fixes": {},
@@ -51,7 +51,7 @@
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -59,7 +59,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6652,
-    "outputTokens": 1931
+    "inputTokens": 6627,
+    "outputTokens": 1910
   }
 }
