@@ -567,7 +567,7 @@
         "2026-12-14": 337,
         "2026-12-15": 75,
         "2026-12-16": 96,
-        "2026-12-17": 79
+        "2026-12-17": 83
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -586,7 +586,7 @@
         "2026-12-14": 1018048,
         "2026-12-15": 232408,
         "2026-12-16": 310866,
-        "2026-12-17": 257860
+        "2026-12-17": 270730
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -650,7 +650,7 @@
             "2026-12-14": 112,
             "2026-12-15": 26,
             "2026-12-16": 32,
-            "2026-12-17": 27
+            "2026-12-17": 28
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -669,7 +669,7 @@
             "2026-12-14": 341736,
             "2026-12-15": 84687,
             "2026-12-16": 102500,
-            "2026-12-17": 85205
+            "2026-12-17": 88242
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -739,7 +739,7 @@
             "2026-12-14": 120,
             "2026-12-15": 24,
             "2026-12-16": 33,
-            "2026-12-17": 27
+            "2026-12-17": 30
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -758,7 +758,7 @@
             "2026-12-14": 362907,
             "2026-12-15": 67029,
             "2026-12-16": 105609,
-            "2026-12-17": 88196
+            "2026-12-17": 98029
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -6142,12 +6142,12 @@
     "unsw-international-scholarships": {
       "seedId": "unsw-international-scholarships",
       "programId": "unsw-international-scholarships",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "cycles[0].label"
       ],
-      "attempts": 9,
+      "attempts": 10,
       "notes": "The UNSW Scholarships homepage provides navigation but contains no specific details about the International Student Award, such as eligibility, funding, application dates, or process. Consequently, all fields that require factual information are left empty or set to null, and no support citations are needed.",
       "sources": [
         "https://www.scholarships.unsw.edu.au/"
@@ -6165,7 +6165,7 @@
       "inputTokens": 67625,
       "outputTokens": 10798,
       "lastError": null,
-      "updatedAt": "2026-12-09T22:17:52.893Z"
+      "updatedAt": "2026-12-16T22:18:00.691Z"
     },
     "sukkur-iba-university": {
       "seedId": "sukkur-iba-nthp",
@@ -6852,13 +6852,13 @@
     "university-of-sydney": {
       "seedId": "usyd-international-scholarships",
       "programId": "university-of-sydney",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "details",
         "cycles[0].label"
       ],
-      "attempts": 7,
+      "attempts": 8,
       "notes": "The official University of Sydney scholarships page provides only generic information about the availability of many scholarships each year, without specific details on the Vice-Chancellor's International Scholarships Scheme such as eligibility, funding amount, or application dates.",
       "sources": [
         "https://www.sydney.edu.au/scholarships/"
@@ -6874,23 +6874,27 @@
       "inputTokens": 23870,
       "outputTokens": 6524,
       "lastError": null,
-      "updatedAt": "2026-12-09T22:17:52.893Z"
+      "updatedAt": "2026-12-16T22:18:00.691Z"
     },
     "university-of-british-columbia-ubc": {
       "seedId": "ubc-international-scholars-program",
       "programId": "university-of-british-columbia-ubc",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
         "applicantStages",
+        "fields",
+        "eligibility.nationalities",
+        "eligibility.other",
+        "guide.documents",
         "guide.tips",
+        "details",
         "cycles[0].label",
-        "cycles[0].status",
-        "cycles[0].dates.deadline"
+        "cycles[0].status"
       ],
       "attempts": 31,
-      "notes": "The International Scholars Program at the University of British Columbia provides entrance scholarships for international undergraduate applicants. The page emphasizes early submission and notes a deadline of December 2 for the application, with a document deadline of January 31 for applicants. No specific funding amount or eligibility restrictions beyond being an international student are listed.",
+      "notes": "The International Scholars Program at the University of British Columbia (UBC) provides financial support for international undergraduate students. The program requires a specific application process separate from the general university admission, with deadlines for both the application and supporting documents.",
       "sources": [
         "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/"
       ],
@@ -6898,12 +6902,12 @@
         "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/": "b9d58dd7f0135807090d30725b793491a8b23595d6a0a73a00cf88e0f0a42b24",
         "https://undergraduatescholarships.ubc.ca/prog/2027_international_scholars_program_application/": "968f410b3e708c634d5dfdd18bd5ee2f52899abcee4a9b6aeabd3252f6a17b44"
       },
-      "lastResearchedAt": "2026-12-15T22:17:59.911Z",
-      "turns": 79,
-      "fetches": 31,
+      "lastResearchedAt": "2026-12-16T22:18:00.691Z",
+      "turns": 82,
+      "fetches": 32,
       "searches": 3,
-      "inputTokens": 182535,
-      "outputTokens": 50448,
+      "inputTokens": 190260,
+      "outputTokens": 52556,
       "lastError": null,
       "updatedAt": "2026-12-16T22:18:00.691Z"
     },
@@ -7383,11 +7387,11 @@
     "oead-austrian-agency-for-education-and-internationalisation": {
       "seedId": "austrian-development-cooperation-scholarships",
       "programId": "oead-austrian-agency-for-education-and-internationalisation",
-      "status": "researching",
-      "verification": "partial",
+      "status": "failed",
+      "verification": "failed",
       "passedFields": [],
       "attempts": 19,
-      "notes": "The official grants.at page lists many programme categories but contains no specific information about the Ernst Mach Grant, such as eligibility, funding details, application dates, or application portal.",
+      "notes": "The Ernst Mach Grant is listed on the OeAD website (grants.at) but the provided page excerpts contain no specific information about eligibility, funding amount, study levels, application dates, or required documents. Consequently, the draft contains only the basic identifiable details and leaves most fields empty or null.",
       "sources": [
         "https://grants.at/en"
       ],
@@ -7396,12 +7400,12 @@
         "https://grants.at/en/?m=1&s=1&q=Ernst%20Mach%20Grant%20worldwide": "4e00c8ac3e7cb9cff8a9751f75d041b7a3dd99a83acfe13f7a24550500b01b68"
       },
       "lastResearchedAt": "2026-12-15T22:17:59.911Z",
-      "turns": 69,
-      "fetches": 15,
+      "turns": 72,
+      "fetches": 16,
       "searches": 13,
-      "inputTokens": 145865,
-      "outputTokens": 36821,
-      "lastError": null,
+      "inputTokens": 152842,
+      "outputTokens": 38170,
+      "lastError": "no passed fields",
       "updatedAt": "2026-12-16T22:18:00.691Z"
     },
     "university-of-melbourne": {
