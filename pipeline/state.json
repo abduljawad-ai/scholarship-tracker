@@ -567,7 +567,7 @@
         "2026-12-14": 337,
         "2026-12-15": 75,
         "2026-12-16": 96,
-        "2026-12-17": 97
+        "2026-12-17": 102
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -586,7 +586,7 @@
         "2026-12-14": 1018048,
         "2026-12-15": 232408,
         "2026-12-16": 310866,
-        "2026-12-17": 312879
+        "2026-12-17": 327513
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -650,7 +650,7 @@
             "2026-12-14": 112,
             "2026-12-15": 26,
             "2026-12-16": 32,
-            "2026-12-17": 33
+            "2026-12-17": 36
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -669,7 +669,7 @@
             "2026-12-14": 341736,
             "2026-12-15": 84687,
             "2026-12-16": 102500,
-            "2026-12-17": 103868
+            "2026-12-17": 112085
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -694,7 +694,7 @@
             "2026-12-14": 105,
             "2026-12-15": 25,
             "2026-12-16": 31,
-            "2026-12-17": 29
+            "2026-12-17": 31
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -713,7 +713,7 @@
             "2026-12-14": 313405,
             "2026-12-15": 80692,
             "2026-12-16": 102757,
-            "2026-12-17": 97739
+            "2026-12-17": 104156
           },
           "cooldownUntil": "2026-12-10T22:36:41.257Z",
           "lastError": "lease failed",
@@ -8075,7 +8075,7 @@
     "sindh-hec-grants": {
       "seedId": "program:sindh-hec-grants",
       "programId": "sindh-hec-grants",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "eligibility.nationalities",
@@ -8083,7 +8083,7 @@
         "fundedLevels",
         "applicantStages"
       ],
-      "attempts": 2,
+      "attempts": 3,
       "notes": "The Sindh Higher Education Commission provides a Post-Doctoral Fellowship Programme, though the provided official page currently lacks specific eligibility, funding, or application details beyond the program title.",
       "sources": [
         "https://sindhhec.gov.pk/post-doctoral-fellowship/"
@@ -8098,7 +8098,7 @@
       "inputTokens": 10648,
       "outputTokens": 2418,
       "lastError": null,
-      "updatedAt": "2026-12-09T22:17:52.893Z"
+      "updatedAt": "2026-12-16T22:18:00.691Z"
     },
     "australia-offers-fully-funded-master-s-scholarships-for-paki-2026": {
       "seedId": "candidate:australia-offers-fully-funded-master-s-scholarships-for-paki-2026",
@@ -8151,40 +8151,43 @@
     "study-scholarships-for-stem-disciplines-2026": {
       "seedId": "program:study-scholarships-for-stem-disciplines-2026",
       "programId": "study-scholarships-for-stem-disciplines-2026",
-      "status": "blocked",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
         "applicantStages",
         "fields",
+        "eligibility.minDegree",
+        "eligibility.nationalities",
+        "eligibility.other",
+        "funding.type",
         "details",
         "cycles[0].dates.studyStart",
         "cycles[0].label",
-        "funding.tuitionCovered",
         "funding.monthlyStipend",
-        "funding.currency"
+        "funding.otherBenefits"
       ],
-      "attempts": 3,
-      "notes": "The DAAD offers a scholarship for a full‑time, tuition‑free Master's degree in STEM fields at a German university, requiring a recognised bachelor's degree and no prior Master's. Funding starts in October 2027 and can cover 10–24 months.",
+      "attempts": 4,
+      "notes": "The DAAD STEM Master's Scholarship provides funding for international students to pursue a full-time, on-campus Master's degree in STEM subjects at a state or state-recognised university in Germany. The program is intended for students who have completed a first degree (e.g., Bachelor's) and are not already in possession of a Master's degree. Funding is available for 10 to 24 months, depending on the standard period of study, for programs starting in the winter term 2027/2028.",
       "sources": [
         "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database?detail=57742130"
       ],
       "sourceHashes": {
         "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database?detail=57742130": "9b6f8911d658f4a51d43b8594c831a19a90eee078cb03b25232c84f9d22ad37a"
       },
-      "lastResearchedAt": "2026-12-14T16:16:08.549Z",
-      "turns": 2,
-      "fetches": 1,
+      "lastResearchedAt": "2026-12-16T22:18:00.691Z",
+      "turns": 5,
+      "fetches": 2,
       "searches": 0,
-      "inputTokens": 4733,
-      "outputTokens": 2474,
-      "lastError": "no page read",
-      "updatedAt": "2026-12-14T22:18:03.313Z"
+      "inputTokens": 12328,
+      "outputTokens": 5118,
+      "lastError": null,
+      "updatedAt": "2026-12-16T22:18:00.691Z"
     },
     "study-scholarships-master-studies-for-all-academic-disciplin-2026": {
       "seedId": "program:study-scholarships-master-studies-for-all-academic-disciplin-2026",
       "programId": "study-scholarships-master-studies-for-all-academic-disciplin-2026",
-      "status": "blocked",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -8198,7 +8201,7 @@
         "funding.currency",
         "guide.steps"
       ],
-      "attempts": 3,
+      "attempts": 4,
       "notes": "The DAAD Master Studies for All Academic Disciplines scholarship targets students who have completed a recent university degree (max 6 years old) and are applying for a master's programme in Germany. Applicants must secure admission to the host university before the funding period starts, cannot have lived in Germany >15 months by the deadline, and must submit all documents via the DAAD portal by the application deadline. Funding starts in October 2027. No specific application deadline is listed.",
       "sources": [
         "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database?detail=50026200"
@@ -8212,8 +8215,8 @@
       "searches": 0,
       "inputTokens": 8532,
       "outputTokens": 4029,
-      "lastError": "no page read",
-      "updatedAt": "2026-12-14T22:18:03.313Z"
+      "lastError": null,
+      "updatedAt": "2026-12-16T22:18:00.691Z"
     },
     "doctoral-programmes-in-germany-2026": {
       "seedId": "program:doctoral-programmes-in-germany-2026",
@@ -8331,7 +8334,7 @@
     "chinese-government-scholarship-programme-type-a-for-academic-2026": {
       "seedId": "program:chinese-government-scholarship-programme-type-a-for-academic-2026",
       "programId": "chinese-government-scholarship-programme-type-a-for-academic-2026",
-      "status": "researching",
+      "status": "blocked",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -8359,7 +8362,7 @@
       "searches": 0,
       "inputTokens": 7126,
       "outputTokens": 2080,
-      "lastError": null,
+      "lastError": "no page read",
       "updatedAt": "2026-12-16T22:18:00.691Z"
     },
     "federal-commission-for-scholarships-for-foreign-students-fcs-2026": {
