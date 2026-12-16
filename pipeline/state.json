@@ -135,7 +135,7 @@
         "2026-12-14": 102,
         "2026-12-15": 19,
         "2026-12-16": 38,
-        "2026-12-17": 31
+        "2026-12-17": 32
       },
       "tokensByDay": {
         "2026-12-01": 113911,
@@ -154,7 +154,7 @@
         "2026-12-14": 248671,
         "2026-12-15": 42046,
         "2026-12-16": 42949,
-        "2026-12-17": 68107
+        "2026-12-17": 72053
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -179,7 +179,7 @@
             "2026-12-14": 12,
             "2026-12-15": 2,
             "2026-12-16": 5,
-            "2026-12-17": 3
+            "2026-12-17": 4
           },
           "tokensByDay": {
             "2026-12-01": 8376,
@@ -198,7 +198,7 @@
             "2026-12-14": 28779,
             "2026-12-15": 4838,
             "2026-12-16": 2155,
-            "2026-12-17": 9885
+            "2026-12-17": 13831
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -567,7 +567,7 @@
         "2026-12-14": 337,
         "2026-12-15": 75,
         "2026-12-16": 96,
-        "2026-12-17": 110
+        "2026-12-17": 115
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -586,7 +586,7 @@
         "2026-12-14": 1018048,
         "2026-12-15": 232408,
         "2026-12-16": 310866,
-        "2026-12-17": 355750
+        "2026-12-17": 369219
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -694,7 +694,7 @@
             "2026-12-14": 105,
             "2026-12-15": 25,
             "2026-12-16": 31,
-            "2026-12-17": 34
+            "2026-12-17": 37
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -713,7 +713,7 @@
             "2026-12-14": 313405,
             "2026-12-15": 80692,
             "2026-12-16": 102757,
-            "2026-12-17": 115331
+            "2026-12-17": 123370
           },
           "cooldownUntil": "2026-12-10T22:36:41.257Z",
           "lastError": "lease failed",
@@ -739,7 +739,7 @@
             "2026-12-14": 120,
             "2026-12-15": 24,
             "2026-12-16": 33,
-            "2026-12-17": 37
+            "2026-12-17": 39
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -758,7 +758,7 @@
             "2026-12-14": 362907,
             "2026-12-15": 67029,
             "2026-12-16": 105609,
-            "2026-12-17": 117808
+            "2026-12-17": 123238
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -8525,7 +8525,7 @@
     "chevening": {
       "seedId": "program:chevening",
       "programId": "chevening",
-      "status": "researching",
+      "status": "blocked",
       "verification": null,
       "passedFields": [],
       "attempts": 1,
@@ -8538,7 +8538,7 @@
       "searches": 0,
       "inputTokens": 0,
       "outputTokens": 0,
-      "lastError": null,
+      "lastError": "no page read",
       "updatedAt": "2026-12-16T22:18:00.691Z"
     },
     "gates-cambridge-scholarship": {
@@ -8594,6 +8594,57 @@
     "scholarship-faq-study-in-romania-ndash-mae-scholarships-info-2026": {
       "seedId": "candidate:scholarship-faq-study-in-romania-ndash-mae-scholarships-info-2026",
       "programId": "scholarship-faq-study-in-romania-ndash-mae-scholarships-info-2026",
+      "status": "researching",
+      "verification": null,
+      "passedFields": [],
+      "attempts": 1,
+      "notes": null,
+      "sources": [],
+      "sourceHashes": {},
+      "lastResearchedAt": null,
+      "turns": 0,
+      "fetches": 0,
+      "searches": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "lastError": null,
+      "updatedAt": "2026-12-16T22:18:00.691Z"
+    },
+    "funding-knight-hennessy-scholars-at-stanford-university-2026": {
+      "seedId": "candidate:funding-knight-hennessy-scholars-at-stanford-university-2026",
+      "programId": "funding-knight-hennessy-scholars-at-stanford-university-2026",
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fundedLevels",
+        "fields",
+        "eligibility.nationalities",
+        "funding.type",
+        "funding.otherBenefits",
+        "details",
+        "cycles[0].label",
+        "applicantStages"
+      ],
+      "attempts": 1,
+      "notes": "The Knight-Hennessy Scholars program at Stanford University provides financial support for graduate students across various disciplines. The program is open to international applicants and covers the cost of attendance for scholars.",
+      "sources": [
+        "https://knight-hennessy.stanford.edu/program-overview/funding"
+      ],
+      "sourceHashes": {
+        "https://knight-hennessy.stanford.edu/program-overview/funding": "01c32fb4918a1c393906aedeb0ee73329d46b84835a449ada3143913aedf31f8"
+      },
+      "lastResearchedAt": "2026-12-16T22:18:00.691Z",
+      "turns": 3,
+      "fetches": 1,
+      "searches": 0,
+      "inputTokens": 6628,
+      "outputTokens": 1411,
+      "lastError": null,
+      "updatedAt": "2026-12-16T22:18:00.691Z"
+    },
+    "dean-s-fellowship-program-habib-university-2026": {
+      "seedId": "candidate:dean-s-fellowship-program-habib-university-2026",
+      "programId": "dean-s-fellowship-program-habib-university-2026",
       "status": "researching",
       "verification": null,
       "passedFields": [],

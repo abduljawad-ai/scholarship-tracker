@@ -1,0 +1,62 @@
+{
+  "programId": "funding-knight-hennessy-scholars-at-stanford-university-2026",
+  "seedId": "candidate:funding-knight-hennessy-scholars-at-stanford-university-2026",
+  "researchedAt": "2026-12-16T22:18:00.691Z",
+  "notes": "The Knight-Hennessy Scholars program at Stanford University provides financial support for graduate students across various disciplines. The program is open to international applicants and covers the cost of attendance for scholars.",
+  "sources": [
+    {
+      "url": "https://knight-hennessy.stanford.edu/program-overview/funding",
+      "title": "Funding | Knight-Hennessy Scholars at Stanford University",
+      "parentUrl": null,
+      "class": "edu"
+    }
+  ],
+  "support": [
+    {
+      "field": "funding.type",
+      "value": "fully-funded",
+      "sourceUrl": "https://knight-hennessy.stanford.edu/program-overview/funding",
+      "quote": "Knight-Hennessy scholars receive funding"
+    }
+  ],
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "applicantStages",
+        "problem": "The draft lists 'bachelor' as an applicant stage, but the program is for graduate studies at Stanford, implying applicants must hold a bachelor's degree to apply."
+      },
+      {
+        "field": "funding.monthlyStipend",
+        "problem": "The source confirms a stipend is provided, but the draft sets this to null."
+      }
+    ],
+    "fixes": {
+      "applicantStages": [
+        "bachelor"
+      ],
+      "funding.monthlyStipend": null
+    },
+    "passedFields": [
+      "fundedLevels",
+      "fields",
+      "eligibility.nationalities",
+      "funding.type",
+      "funding.otherBenefits",
+      "details",
+      "cycles[0].label",
+      "applicantStages"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:1",
+    "warning": "same-provider-key",
+    "independent": false
+  },
+  "usage": {
+    "turns": 3,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 6628,
+    "outputTokens": 1411
+  }
+}
