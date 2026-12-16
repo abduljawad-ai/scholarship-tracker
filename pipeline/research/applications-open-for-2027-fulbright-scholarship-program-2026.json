@@ -1,0 +1,60 @@
+{
+  "programId": "applications-open-for-2027-fulbright-scholarship-program-2026",
+  "seedId": "candidate:applications-open-for-2027-fulbright-scholarship-program-2026",
+  "researchedAt": "2026-12-16T22:18:00.691Z",
+  "notes": "The 2027 Fulbright Student Program, administered by the United States Educational Foundation in Pakistan (USEFP), offers fully‑funded graduate study scholarships to Pakistani applicants across all fields, with a deadline of 1 April 2026.",
+  "sources": [
+    {
+      "url": "https://tribune.com.pk/story/2593609/applications-open-for-2027-fulbright-scholarship-program",
+      "title": "Applications open for 2027 Fulbright scholarship program",
+      "parentUrl": null,
+      "class": "official-provider"
+    }
+  ],
+  "support": [
+    {
+      "field": "cycles[0].dates.deadline",
+      "value": "2026-04-01",
+      "sourceUrl": "https://tribune.com.pk/story/2593609/applications-open-for-2027-fulbright-scholarship-program",
+      "quote": "The application portal is open at www.usefp.org. The deadline for submissions is April 1, 2026."
+    },
+    {
+      "field": "cycles[0].apply.url",
+      "value": "https://www.usefp.org",
+      "sourceUrl": "https://tribune.com.pk/story/2593609/applications-open-for-2027-fulbright-scholarship-program",
+      "quote": "The application portal is open at www.usefp.org. The deadline for submissions is April 1, 2026."
+    }
+  ],
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "cycles[0].status",
+        "problem": "The deadline of 2026-04-01 has passed as of today (2026-12-17), so the status must be closed."
+      }
+    ],
+    "fixes": {},
+    "passedFields": [
+      "fundedLevels",
+      "applicantStages",
+      "fields",
+      "eligibility.nationalities",
+      "funding.type",
+      "funding.otherBenefits",
+      "cycles[0].dates.deadline",
+      "cycles[0].apply.url",
+      "cycles[0].label"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:2",
+    "warning": null,
+    "independent": true
+  },
+  "usage": {
+    "turns": 3,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 7207,
+    "outputTokens": 3498
+  }
+}
