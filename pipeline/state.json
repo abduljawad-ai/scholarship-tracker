@@ -135,7 +135,7 @@
         "2026-12-14": 102,
         "2026-12-15": 19,
         "2026-12-16": 38,
-        "2026-12-17": 27
+        "2026-12-17": 28
       },
       "tokensByDay": {
         "2026-12-01": 113911,
@@ -154,7 +154,7 @@
         "2026-12-14": 248671,
         "2026-12-15": 42046,
         "2026-12-16": 42949,
-        "2026-12-17": 50655
+        "2026-12-17": 55850
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -288,7 +288,7 @@
             "2026-12-14": 14,
             "2026-12-15": 2,
             "2026-12-16": 5,
-            "2026-12-17": 3
+            "2026-12-17": 4
           },
           "tokensByDay": {
             "2026-12-01": 6720,
@@ -307,7 +307,7 @@
             "2026-12-14": 32760,
             "2026-12-15": 6141,
             "2026-12-16": 4414,
-            "2026-12-17": 5345
+            "2026-12-17": 10540
           },
           "cooldownUntil": "2026-12-01T18:09:19.759Z",
           "lastError": "lease failed",
@@ -567,7 +567,7 @@
         "2026-12-14": 337,
         "2026-12-15": 75,
         "2026-12-16": 96,
-        "2026-12-17": 74
+        "2026-12-17": 76
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -586,7 +586,7 @@
         "2026-12-14": 1018048,
         "2026-12-15": 232408,
         "2026-12-16": 310866,
-        "2026-12-17": 245907
+        "2026-12-17": 251016
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -650,7 +650,7 @@
             "2026-12-14": 112,
             "2026-12-15": 26,
             "2026-12-16": 32,
-            "2026-12-17": 24
+            "2026-12-17": 26
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -669,7 +669,7 @@
             "2026-12-14": 341736,
             "2026-12-15": 84687,
             "2026-12-16": 102500,
-            "2026-12-17": 78063
+            "2026-12-17": 83172
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -7353,33 +7353,30 @@
     "king-abdullah-university-of-science-and-technology-kaust": {
       "seedId": "kaust-fellowship-saudi-arabia",
       "programId": "king-abdullah-university-of-science-and-technology-kaust",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
-        "fundedLevels",
-        "fields",
         "details",
-        "cycles[0].label",
-        "funding.type"
+        "cycles[0].label"
       ],
       "attempts": 26,
-      "notes": "The KAUST Fellowship is a graduate research program at King Abdullah University of Science and Technology in Saudi Arabia, covering various scientific and engineering disciplines. The provided official page excerpt was a 404 error page, resulting in no specific eligibility, funding, or cycle details being available.",
+      "notes": "The KAUST Fellowship page returned a 404 error, providing only generic navigation text about KAUST as a graduate research university. No specific information on eligibility, funding, application dates, or process was available, so the draft contains only confirmed facts and leaves most fields empty or null.",
       "sources": [
         "https://www.kaust.edu.sa/en/study/fellowship"
       ],
       "sourceHashes": {
-        "https://www.kaust.edu.sa/en/study/fellowship": "88a41cb09524f82ac194589118a07226518b99ac128bb2c4d70064b4534a2d2b",
+        "https://www.kaust.edu.sa/en/study/fellowship": "ae8caa64848b26ff077cb87b99dac4586e833bce7af2d10e70dd1a7491d4f813",
         "https://kgfp.kaust.edu.sa/fellowship": "9cf04c765e0250c653356c8fb134be83bfde3aad79f3b5d26791bb3bd0aa4ce7",
         "https://kgfp.kaust.edu.sa/docs/default-source/application-kit/kgfp_call2027_application_guidelines563cc08db8ea456393e1db9a0982b5e5.pdf?sfvrsn=35d6850b_0": "9d66cf7a379f5c20f1ac86d1cbbe60f1ad0c2f622721a406b8fe6c6d1b0911b4",
         "https://admissions.kaust.edu.sa/fees-funding": "a5d63c906a47c2e98f5f25be951d6753442b28c81674f38861a1be8311abd573",
         "https://admissions.kaust.edu.sa/how-to-apply/admission-timelines": "657ff534c06e0ea90ea52b4cc3ef3bf35e6e1cb5ed0241919bd8886f314ebed3"
       },
-      "lastResearchedAt": "2026-12-15T22:17:59.911Z",
-      "turns": 72,
-      "fetches": 26,
+      "lastResearchedAt": "2026-12-16T22:18:00.691Z",
+      "turns": 75,
+      "fetches": 27,
       "searches": 6,
-      "inputTokens": 157246,
-      "outputTokens": 34020,
+      "inputTokens": 164029,
+      "outputTokens": 36124,
       "lastError": null,
       "updatedAt": "2026-12-16T22:18:00.691Z"
     },
