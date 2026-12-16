@@ -1,12 +1,12 @@
 {
   "programId": "aga-khan-development-network-akdn",
   "seedId": "akf-international-scholarship-programme",
-  "researchedAt": "2026-12-09T22:17:52.893Z",
-  "notes": "The Aga Khan Foundation International Scholarship Programme (AKF ISP), established in 1969, supports postgraduate study for Pakistani and other eligible nationals, offering limited awards each cycle with a focus on merit, financial need, and leadership potential. Applicants must hold a bachelor’s degree, be admitted to a reputable postgraduate institution, and demonstrate a multi‑source funding plan. The 2026‑2027 cycle is closed and the next cycle opens early 2027.",
+  "researchedAt": "2026-12-16T22:18:00.691Z",
+  "notes": "The Aga Khan Foundation International Scholarship Programme (AKF ISP) supports postgraduate study for Pakistani students, offering awards for master’s and PhD programmes. Applicants must hold a bachelor’s degree, demonstrate academic excellence, financial need and leadership potential. The 2026‑2027 cycle is closed and the next cycle will open in early 2027.",
   "sources": [
     {
       "url": "https://the.akdn/en/what-we-do/developing-human-capacity/education/international-scholarships",
-      "title": null,
+      "title": "International Scholarships - AKDN",
       "parentUrl": null,
       "class": "official-provider"
     }
@@ -30,22 +30,18 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicantStages field is incorrectly set to 'bachelor'. The page states applicants must hold a Bachelor's degree to apply for Master's or PhD programs, meaning the applicant stage should be 'master' (for PhD) or 'bachelor' (for Master's, but they must already hold it, so the stage is the level they have completed)."
+        "problem": "The applicant must hold a Bachelor's degree to apply for a Master's or PhD, so the applicant stage should be 'bachelor' for Master's and 'master' for PhD, or simply reflect the requirement to hold a degree."
       },
       {
         "field": "funding.type",
-        "problem": "The funding type is 'unknown' but the page explicitly states it is 'half grant and half loan'."
+        "problem": "The page states the award is structured as half grant and half loan, not unknown."
       },
       {
         "field": "funding.tuitionCovered",
-        "problem": "The field is set to false, but the page states the award covers tuition expenses."
+        "problem": "The page states the award covers tuition expenses."
       }
     ],
     "fixes": {
-      "applicantStages": [
-        "bachelor",
-        "master"
-      ],
       "funding.type": "loan-grant",
       "funding.tuitionCovered": true
     },
@@ -56,12 +52,11 @@
       "eligibility.other",
       "details",
       "cycles[0].label",
-      "applicantStages",
       "funding.type",
       "funding.tuitionCovered"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:1",
     "warning": null,
     "independent": true
   },
@@ -69,7 +64,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6678,
-    "outputTokens": 3429
+    "inputTokens": 7331,
+    "outputTokens": 3371
   }
 }
