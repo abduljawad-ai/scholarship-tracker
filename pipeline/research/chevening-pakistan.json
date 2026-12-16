@@ -1,13 +1,19 @@
 {
   "programId": "chevening-pakistan",
   "seedId": "chevening",
-  "researchedAt": "2026-12-02T21:13:36.405Z",
-  "notes": "Chevening Scholarships for Pakistan are fully-funded master's scholarships for Pakistani citizens. Applicants must have an undergraduate degree and at least two years of work experience. The program is currently closed for the 2027-2028 cycle.",
+  "researchedAt": "2026-12-16T22:18:00.691Z",
+  "notes": "The Chevening Scholarship is a prestigious, fully-funded UK government program for international students, including those from Pakistan, to pursue a one-year master's degree. The program is currently closed for the 2027-2028 cycle, and applicants are encouraged to monitor official channels for future updates.",
   "sources": [
     {
       "url": "https://www.chevening.org/scholarship/pakistan/",
-      "title": null,
+      "title": "Pakistan (Chevening Scholarship) | Chevening",
       "parentUrl": null,
+      "class": "official-provider"
+    },
+    {
+      "url": "https://www.chevening.org/scholarships/",
+      "title": "Scholarships | Chevening",
+      "parentUrl": "https://www.chevening.org/scholarship/pakistan/",
       "class": "official-provider"
     }
   ],
@@ -25,24 +31,12 @@
       {
         "field": "applicantStages",
         "problem": "The draft lists 'bachelor' as the applicant stage, but Chevening requires applicants to already hold an undergraduate degree to be eligible for a master's program."
-      },
-      {
-        "field": "eligibility.experienceYears",
-        "problem": "The draft lists 2 years of experience, but the provided excerpt does not confirm this requirement."
-      },
-      {
-        "field": "funding.otherBenefits",
-        "problem": "The provided excerpt does not list specific benefits like 'Travel costs', 'Arrival allowance', etc."
       }
     ],
-    "fixes": {
-      "applicantStages": [],
-      "eligibility.experienceYears": null,
-      "funding.otherBenefits": []
-    },
+    "fixes": {},
     "passedFields": [
       "fundedLevels",
-      "eligibility.minDegree",
+      "fields",
       "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
@@ -50,14 +44,15 @@
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
-    "warning": "same-provider-key"
+    "keyLabel": "gemini:1",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
-    "turns": 2,
-    "fetches": 1,
+    "turns": 4,
+    "fetches": 2,
     "searches": 0,
-    "inputTokens": 5247,
-    "outputTokens": 1593
+    "inputTokens": 8723,
+    "outputTokens": 1971
   }
 }
