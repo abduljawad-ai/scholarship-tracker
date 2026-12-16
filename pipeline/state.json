@@ -135,7 +135,7 @@
         "2026-12-14": 102,
         "2026-12-15": 19,
         "2026-12-16": 38,
-        "2026-12-17": 29
+        "2026-12-17": 30
       },
       "tokensByDay": {
         "2026-12-01": 113911,
@@ -154,7 +154,7 @@
         "2026-12-14": 248671,
         "2026-12-15": 42046,
         "2026-12-16": 42949,
-        "2026-12-17": 59323
+        "2026-12-17": 62964
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -474,7 +474,7 @@
             "2026-12-14": 11,
             "2026-12-15": 3,
             "2026-12-16": 4,
-            "2026-12-17": 3
+            "2026-12-17": 4
           },
           "tokensByDay": {
             "2026-12-01": 8700,
@@ -493,7 +493,7 @@
             "2026-12-14": 31300,
             "2026-12-15": 4884,
             "2026-12-16": 4948,
-            "2026-12-17": 5089
+            "2026-12-17": 8730
           },
           "cooldownUntil": "2026-12-01T18:02:44.934Z",
           "lastError": "lease failed",
@@ -7052,7 +7052,7 @@
     "ytb-islamic-development-bank-isdb-joint-scholarship-program-": {
       "seedId": "program:ytb-islamic-development-bank-isdb-joint-scholarship-program-",
       "programId": "ytb-islamic-development-bank-isdb-joint-scholarship-program-",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fields",
@@ -7067,7 +7067,7 @@
         "cycles[0].label",
         "fundedLevels"
       ],
-      "attempts": 3,
+      "attempts": 4,
       "notes": "The YTB-IsDB Joint Scholarship Program 2026 is a fully-funded program for Associate, Bachelor, Master's, and PhD studies in Türkiye. Applications are open to students from IsDB member countries (including Pakistan) and Muslim communities. The application period is January 10, 2026, to February 20, 2026.",
       "sources": [
         "https://www.turkiyeburslari.gov.tr/announcements/ytb-islamic-development-bank-isdb-joint-scholarship-program-2026-applicaiton-period-122"
@@ -7082,7 +7082,7 @@
       "inputTokens": 9083,
       "outputTokens": 4674,
       "lastError": null,
-      "updatedAt": "2026-12-02T21:13:36.405Z"
+      "updatedAt": "2026-12-16T22:18:00.691Z"
     },
     "islamic-development-bank-isdb": {
       "seedId": "isdb-scholarship-programmes",
@@ -8075,28 +8075,27 @@
     "sindh-hec-grants": {
       "seedId": "program:sindh-hec-grants",
       "programId": "sindh-hec-grants",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
-        "eligibility.nationalities",
-        "cycles[0].label",
         "fundedLevels",
-        "applicantStages"
+        "eligibility.nationalities",
+        "cycles[0].label"
       ],
       "attempts": 3,
-      "notes": "The Sindh Higher Education Commission provides a Post-Doctoral Fellowship Programme, though the provided official page currently lacks specific eligibility, funding, or application details beyond the program title.",
+      "notes": "The Sindh Higher Education Commission offers a Post-Doctoral Fellowship Programme. The official page provides minimal information regarding specific eligibility criteria, funding details, or application deadlines, serving primarily as a landing page for the commission.",
       "sources": [
         "https://sindhhec.gov.pk/post-doctoral-fellowship/"
       ],
       "sourceHashes": {
         "https://sindhhec.gov.pk/post-doctoral-fellowship/": "555d6865305f7c29731b5a172b8cb4ba0b2f5073a9792eb52f7e9add86d29d28"
       },
-      "lastResearchedAt": "2026-12-09T22:17:52.893Z",
-      "turns": 5,
-      "fetches": 2,
+      "lastResearchedAt": "2026-12-16T22:18:00.691Z",
+      "turns": 8,
+      "fetches": 3,
       "searches": 0,
-      "inputTokens": 10648,
-      "outputTokens": 2418,
+      "inputTokens": 16616,
+      "outputTokens": 4486,
       "lastError": null,
       "updatedAt": "2026-12-16T22:18:00.691Z"
     },

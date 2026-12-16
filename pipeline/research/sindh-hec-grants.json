@@ -1,57 +1,40 @@
 {
   "programId": "sindh-hec-grants",
   "seedId": "program:sindh-hec-grants",
-  "researchedAt": "2026-12-09T22:17:52.893Z",
-  "notes": "The Sindh Higher Education Commission provides a Post-Doctoral Fellowship Programme, though the provided official page currently lacks specific eligibility, funding, or application details beyond the program title.",
+  "researchedAt": "2026-12-16T22:18:00.691Z",
+  "notes": "The Sindh Higher Education Commission offers a Post-Doctoral Fellowship Programme. The official page provides minimal information regarding specific eligibility criteria, funding details, or application deadlines, serving primarily as a landing page for the commission.",
   "sources": [
     {
       "url": "https://sindhhec.gov.pk/post-doctoral-fellowship/",
-      "title": null,
+      "title": "Post – Doctoral Fellowship – Sindh HEC",
       "parentUrl": null,
       "class": "gov"
     }
   ],
-  "support": [
-    {
-      "field": "fundedLevels",
-      "value": [
-        "phd"
-      ],
-      "sourceUrl": "https://sindhhec.gov.pk/post-doctoral-fellowship/",
-      "quote": "Post-Doctoral Fellowship Programme"
-    },
-    {
-      "field": "applicantStages",
-      "value": [
-        "phd"
-      ],
-      "sourceUrl": "https://sindhhec.gov.pk/post-doctoral-fellowship/",
-      "quote": "Post-Doctoral Fellowship Programme"
-    }
-  ],
+  "support": [],
   "verifier": {
     "ok": false,
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The fellowship is for early-career faculty members, not PhD students."
+        "problem": "The applicant must be an early-career faculty member, not a PhD student."
       },
       {
-        "field": "fundedLevels",
-        "problem": "The fellowship is for postdoctoral research, not PhD studies."
+        "field": "funding.type",
+        "problem": "The page indicates financial support of up to Rs. 2.9 million, so the type is known."
+      },
+      {
+        "field": "funding.currency",
+        "problem": "The page specifies the currency as PKR (Rs.)."
       }
     ],
     "fixes": {
-      "applicantStages": [],
-      "fundedLevels": [
-        "postdoc"
-      ]
+      "applicantStages": []
     },
     "passedFields": [
-      "eligibility.nationalities",
-      "cycles[0].label",
       "fundedLevels",
-      "applicantStages"
+      "eligibility.nationalities",
+      "cycles[0].label"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:2",
@@ -62,7 +45,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 5421,
-    "outputTokens": 1155
+    "inputTokens": 5968,
+    "outputTokens": 2068
   }
 }
