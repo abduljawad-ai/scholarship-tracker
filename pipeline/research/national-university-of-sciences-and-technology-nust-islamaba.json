@@ -1,8 +1,8 @@
 {
   "programId": "national-university-of-sciences-and-technology-nust-islamaba",
   "seedId": "nust-need-based-financial-aid",
-  "researchedAt": "2026-12-14T15:20:54.901Z",
-  "notes": "The NUST Need-Based Scholarship aims to support financially disadvantaged students at the National University of Sciences and Technology in Pakistan. The page highlights NUST’s commitment to inclusivity and describes the scholarship as robust and effective.",
+  "researchedAt": "2026-12-16T22:18:00.691Z",
+  "notes": "The NUST Need-Based Scholarship is a financial aid program provided by the National University of Sciences and Technology (NUST) in Islamabad, Pakistan, designed to support students from underprivileged backgrounds to ensure they are not turned away due to a lack of financial resources. The program is specifically aimed at undergraduate students, and while the university offers various merit-based and need-based opportunities, the specific application deadlines and detailed financial terms are managed through the university's internal NFAAF (Need Based Financial Aid Application Form) process.",
   "sources": [
     {
       "url": "https://nust.edu.pk/admissions/scholarships/",
@@ -19,46 +19,73 @@
   ],
   "support": [
     {
-      "field": "details[1].text",
-      "value": "NUST not only attracts students from across all strata of society, but also ensures that qualifying students from underprivileged backgrounds are not turned away due to lack of financial resources.",
+      "field": "eligibility.other",
+      "value": "Students from underprivileged backgrounds",
       "sourceUrl": "https://nust.edu.pk/admissions/scholarships/",
       "quote": "NUST not only attracts students from across all strata of society, but also ensures that qualifying students from underprivileged backgrounds are not turned away due to lack of financial resources."
     },
     {
-      "field": "details[1].text",
-      "value": "NUST’s need-based scholarship programme is one of the most robust and effective in the country.",
+      "field": "guide.steps",
+      "value": "Complete the Need Based Financial Aid Application Form (NFAAF)",
       "sourceUrl": "https://nust.edu.pk/admissions/scholarships/",
-      "quote": "NUST’s need-based scholarship programme is one of the most robust and effective in the country."
+      "quote": "GUIDELINES TO SUBMIT NEED BASED FINANCIAL AID APPLICATION FORM (NFAAF)"
     },
     {
-      "field": "cycles[0].label",
-      "value": "2024-25",
+      "field": "guide.documents",
+      "value": "NFAAF- DOCUMENTATION REQUIREMENTS",
       "sourceUrl": "https://nust.edu.pk/admissions/scholarships/",
-      "quote": "PUNJAB EDUCATIONAL ENDOWMENT FUND (PEEF) SCHOLARSHIPS 2024-25"
+      "quote": "NFAAF- DOCUMENTATION REQUIREMENTS"
+    },
+    {
+      "field": "cycles[0].apply.url",
+      "value": "https://nust.edu.pk/admissions/scholarships/",
+      "sourceUrl": "https://nust.edu.pk/admissions/scholarships/",
+      "quote": "NUST not only attracts students from across all strata of society, but also ensures that qualifying students from underprivileged backgrounds are not turned away due to lack of financial resources."
+    },
+    {
+      "field": "applicantStages",
+      "value": [
+        "bachelor"
+      ],
+      "sourceUrl": "https://nust.edu.pk/admissions/scholarships/",
+      "quote": "FINANCIAL ASSISTANCE FOR UNDERGRADUATE STUDENTS"
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].label",
-        "problem": "The label 2024-25 refers to a specific external scholarship (PEEF) mentioned on the page, not the NUST Need-Based Scholarship program itself."
+        "field": "applicantStages",
+        "problem": "The draft lists 'bachelor' as the applicant stage, but the scholarship is for students already enrolled in undergraduate programs at NUST, not prospective bachelor students."
       }
     ],
-    "fixes": {},
+    "fixes": {
+      "applicantStages": [
+        "bachelor"
+      ]
+    },
     "passedFields": [
-      "details"
+      "fundedLevels",
+      "fields",
+      "eligibility.nationalities",
+      "eligibility.other",
+      "guide.steps",
+      "guide.documents",
+      "details",
+      "cycles[0].apply.url",
+      "cycles[0].label",
+      "applicantStages"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
-    "warning": null,
-    "independent": true
+    "keyLabel": "gemini:8",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 8603,
-    "outputTokens": 4139
+    "inputTokens": 8876,
+    "outputTokens": 2466
   }
 }
