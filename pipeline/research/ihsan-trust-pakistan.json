@@ -1,12 +1,12 @@
 {
   "programId": "ihsan-trust-pakistan",
   "seedId": "ihsan-trust-student-financial-assistance",
-  "researchedAt": "2026-12-09T22:17:52.893Z",
-  "notes": "The Ihsan Trust Qarz-e-Hasna is an interest-free educational loan program designed to assist needy and deserving students enrolled in universities and professional bodies across Pakistan. The program aims to increase financial inclusion and support students in completing their education through a revolving loan model with a high repayment rate.",
+  "researchedAt": "2026-12-16T22:18:00.691Z",
+  "notes": "Ihsan Trust provides interest-free educational loans (Qarz-e-Hasna) to needy and deserving students enrolled in universities and professional bodies across Pakistan to assist with their educational expenses.",
   "sources": [
     {
       "url": "https://ihsantrust.org/",
-      "title": null,
+      "title": "Ihsan Trust",
       "parentUrl": null,
       "class": "official-provider"
     }
@@ -17,12 +17,6 @@
       "value": "Needy and deserving students of universities and professional bodies of Pakistan",
       "sourceUrl": "https://ihsantrust.org/",
       "quote": "Assisting the needy and deserving students of universities and professional bodies of Pakistan through interest free educational loan."
-    },
-    {
-      "field": "funding.type",
-      "value": "tuition",
-      "sourceUrl": "https://ihsantrust.org/",
-      "quote": "Assisting the needy and deserving students of universities and professional bodies of Pakistan through interest free educational loan."
     }
   ],
   "verifier": {
@@ -30,7 +24,7 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicantStages field incorrectly lists the same levels as fundedLevels. Since this is an educational loan for students already enrolled in universities, the applicantStages should reflect the current enrollment status (bachelor, master, phd) rather than being a separate stage."
+        "problem": "The applicantStages field incorrectly lists the funded levels (bachelor, master, phd) instead of the stages of students who are eligible to apply (e.g., students currently enrolled in these programs)."
       }
     ],
     "fixes": {},
@@ -40,11 +34,12 @@
       "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
+      "funding.currency",
       "details",
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -52,7 +47,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6389,
-    "outputTokens": 1647
+    "inputTokens": 6772,
+    "outputTokens": 1457
   }
 }
