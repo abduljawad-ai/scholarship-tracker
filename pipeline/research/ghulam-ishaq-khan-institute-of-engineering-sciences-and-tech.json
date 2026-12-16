@@ -1,8 +1,8 @@
 {
   "programId": "ghulam-ishaq-khan-institute-of-engineering-sciences-and-tech",
   "seedId": "giki-undergraduate-scholarships",
-  "researchedAt": "2026-12-15T22:17:59.911Z",
-  "notes": "The GIKI Undergraduate Scholarships and Financial Assistance page lists multiple fully‑funded and partially‑funded scholarships for students admitted in the 2025‑26 academic year, with eligibility based on domicile, family income, merit, gender and need.",
+  "researchedAt": "2026-12-16T22:18:00.691Z",
+  "notes": "The Ghulam Ishaq Khan Institute of Engineering Sciences and Technology (GIKI) offers a variety of undergraduate scholarships and financial assistance programs for the 2025-26 academic year. These include merit-based awards, need-based financial aid, and specific scholarships for female students and students from particular regions or backgrounds. Applications for most scholarships are processed after admission, though some merit-based awards are determined at the time of admission.",
   "sources": [
     {
       "url": "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/",
@@ -17,36 +17,62 @@
       "class": "edu"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "cycles[0].apply.url",
+      "value": "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/",
+      "sourceUrl": "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/",
+      "quote": "A summary of scholarship opportunities available to GIK Institute undergraduate students."
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "applicantStages",
-        "problem": "The applicant stage for undergraduate scholarships is typically intermediate (students who have completed 12 years of education), not intermediate as a current stage for those already in the program. However, the draft lists 'intermediate' as the applicant stage, which is correct for incoming students, but the field is often used for the current level. Given the context of GIKI, this is acceptable."
+        "field": "eligibility.other",
+        "problem": "The draft includes 'Needy students (2nd year onwards)' and 'Need basis' which are not listed in the provided scholarship criteria excerpt."
       },
       {
-        "field": "cycles[0].status",
-        "problem": "The status 'upcoming' is an assumption; the page does not provide specific dates or status for the 2025-2026 cycle beyond listing it as 'likely to be available'."
+        "field": "funding.otherBenefits",
+        "problem": "The draft includes 'Partially Funded' and 'Tuition Fee' as benefits, but the provided excerpt only lists 'Fully Funded' for the specific scholarships mentioned."
       }
     ],
-    "fixes": {},
+    "fixes": {
+      "eligibility.other": [
+        "KP domiciled with annual family income less than Rs. 1,200,000",
+        "Punjab domiciled with annual family income less than Rs. 500,000",
+        "Eligible for Financial Assistance of GIK; rural area",
+        "KP domiciled with annual family income less than Rs. 840,000",
+        "Engineering: Top 18 positions in admission test. Management Sciences: Top 2 positions in admission test.",
+        "Engineering: Top 7 females. Management: Top 3 females.",
+        "Need-cum-merit basis"
+      ],
+      "funding.otherBenefits": [
+        "Fully Funded"
+      ]
+    },
     "passedFields": [
       "fundedLevels",
+      "applicantStages",
+      "fields",
       "eligibility.nationalities",
-      "details",
-      "cycles[0].label"
+      "funding.type",
+      "funding.currency",
+      "cycles[0].apply.url",
+      "cycles[0].label",
+      "eligibility.other",
+      "funding.otherBenefits"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
-    "warning": null,
-    "independent": true
+    "keyLabel": "gemini:8",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 10318,
-    "outputTokens": 2498
+    "inputTokens": 10119,
+    "outputTokens": 2572
   }
 }

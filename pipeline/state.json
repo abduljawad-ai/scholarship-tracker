@@ -566,7 +566,7 @@
         "2026-12-14": 337,
         "2026-12-15": 75,
         "2026-12-16": 96,
-        "2026-12-17": 39
+        "2026-12-17": 41
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -585,7 +585,7 @@
         "2026-12-14": 1018048,
         "2026-12-15": 232408,
         "2026-12-16": 310866,
-        "2026-12-17": 131949
+        "2026-12-17": 140552
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -693,7 +693,7 @@
             "2026-12-14": 105,
             "2026-12-15": 25,
             "2026-12-16": 31,
-            "2026-12-17": 11
+            "2026-12-17": 12
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -712,7 +712,7 @@
             "2026-12-14": 313405,
             "2026-12-15": 80692,
             "2026-12-16": 102757,
-            "2026-12-17": 35765
+            "2026-12-17": 40256
           },
           "cooldownUntil": "2026-12-10T22:36:41.257Z",
           "lastError": "lease failed",
@@ -738,7 +738,7 @@
             "2026-12-14": 120,
             "2026-12-15": 24,
             "2026-12-16": 33,
-            "2026-12-17": 14
+            "2026-12-17": 15
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -757,7 +757,7 @@
             "2026-12-14": 362907,
             "2026-12-15": 67029,
             "2026-12-16": 105609,
-            "2026-12-17": 48447
+            "2026-12-17": 52559
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -5923,7 +5923,7 @@
     "commonwealth-scholarship-commission-in-the-uk-csc-uk": {
       "seedId": "commonwealth-phd-scholarships-uk",
       "programId": "commonwealth-scholarship-commission-in-the-uk-csc-uk",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -5936,7 +5936,7 @@
         "cycles[0].label",
         "applicantStages"
       ],
-      "attempts": 5,
+      "attempts": 6,
       "notes": "The Commonwealth PhD Scholarships for Least Developed Countries and Vulnerable States are managed by the Commonwealth Scholarship Commission in the UK (CSC UK). Applicants must apply through a nominator, such as a national nominating agency or selected non-governmental organisations, as the CSC does not accept direct applications. The program is intended for PhD study, and candidates are advised to submit applications early due to high system traffic near the deadline.",
       "sources": [
         "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-phd-scholarships-for-least-developed-countries-and-vulnerable-states/",
@@ -5954,7 +5954,7 @@
       "inputTokens": 28705,
       "outputTokens": 7563,
       "lastError": null,
-      "updatedAt": "2026-12-15T22:17:59.911Z"
+      "updatedAt": "2026-12-16T22:18:00.691Z"
     },
     "commonwealth-shared-scholarships": {
       "seedId": "commonwealth-shared-scholarships-uk",
@@ -6305,30 +6305,36 @@
     "ghulam-ishaq-khan-institute-of-engineering-sciences-and-tech": {
       "seedId": "giki-undergraduate-scholarships",
       "programId": "ghulam-ishaq-khan-institute-of-engineering-sciences-and-tech",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
+        "applicantStages",
+        "fields",
         "eligibility.nationalities",
-        "details",
-        "cycles[0].label"
+        "funding.type",
+        "funding.currency",
+        "cycles[0].apply.url",
+        "cycles[0].label",
+        "eligibility.other",
+        "funding.otherBenefits"
       ],
       "attempts": 15,
-      "notes": "The GIKI Undergraduate Scholarships and Financial Assistance page lists multiple fully‑funded and partially‑funded scholarships for students admitted in the 2025‑26 academic year, with eligibility based on domicile, family income, merit, gender and need.",
+      "notes": "The Ghulam Ishaq Khan Institute of Engineering Sciences and Technology (GIKI) offers a variety of undergraduate scholarships and financial assistance programs for the 2025-26 academic year. These include merit-based awards, need-based financial aid, and specific scholarships for female students and students from particular regions or backgrounds. Applications for most scholarships are processed after admission, though some merit-based awards are determined at the time of admission.",
       "sources": [
         "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/",
         "https://giki.edu.pk/"
       ],
       "sourceHashes": {
         "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/": "25dd9cfef3312d0b797d1eb1f9284c885110d84aa114eeb2a60ce2d5a4db10de",
-        "https://giki.edu.pk/": "87aab09e4202ac41fa44f7f9ca3ba29d1a8e29504594dbdf802c49b915f50943"
+        "https://giki.edu.pk/": "5f84c66e125b9a5c579060a9e88d2f1cec231dc46d562858bfb0a3fe9c720b64"
       },
-      "lastResearchedAt": "2026-12-15T22:17:59.911Z",
-      "turns": 48,
-      "fetches": 24,
+      "lastResearchedAt": "2026-12-16T22:18:00.691Z",
+      "turns": 52,
+      "fetches": 26,
       "searches": 0,
-      "inputTokens": 119627,
-      "outputTokens": 35359,
+      "inputTokens": 129746,
+      "outputTokens": 37931,
       "lastError": null,
       "updatedAt": "2026-12-16T22:18:00.691Z"
     },
