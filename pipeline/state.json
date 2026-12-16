@@ -567,7 +567,7 @@
         "2026-12-14": 337,
         "2026-12-15": 75,
         "2026-12-16": 96,
-        "2026-12-17": 83
+        "2026-12-17": 88
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -586,7 +586,7 @@
         "2026-12-14": 1018048,
         "2026-12-15": 232408,
         "2026-12-16": 310866,
-        "2026-12-17": 270730
+        "2026-12-17": 284796
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -650,7 +650,7 @@
             "2026-12-14": 112,
             "2026-12-15": 26,
             "2026-12-16": 32,
-            "2026-12-17": 28
+            "2026-12-17": 31
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -669,7 +669,7 @@
             "2026-12-14": 341736,
             "2026-12-15": 84687,
             "2026-12-16": 102500,
-            "2026-12-17": 88242
+            "2026-12-17": 96886
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -739,7 +739,7 @@
             "2026-12-14": 120,
             "2026-12-15": 24,
             "2026-12-16": 33,
-            "2026-12-17": 30
+            "2026-12-17": 32
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -758,7 +758,7 @@
             "2026-12-14": 362907,
             "2026-12-15": 67029,
             "2026-12-16": 105609,
-            "2026-12-17": 98029
+            "2026-12-17": 103451
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -6852,14 +6852,16 @@
     "university-of-sydney": {
       "seedId": "usyd-international-scholarships",
       "programId": "university-of-sydney",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "details",
-        "cycles[0].label"
+        "cycles[0].apply.url",
+        "cycles[0].label",
+        "title"
       ],
       "attempts": 8,
-      "notes": "The official University of Sydney scholarships page provides only generic information about the availability of many scholarships each year, without specific details on the Vice-Chancellor's International Scholarships Scheme such as eligibility, funding amount, or application dates.",
+      "notes": "The Vice-Chancellor's International Scholarships Scheme is offered by the University of Sydney to support international students. The program provides financial assistance, though specific eligibility criteria, funding amounts, and application deadlines are not detailed on the provided landing page, which directs users to a filtered search tool for specific requirements.",
       "sources": [
         "https://www.sydney.edu.au/scholarships/"
       ],
@@ -6867,12 +6869,12 @@
         "https://www.sydney.edu.au/scholarships/e/vice-chancellor-international-scholarships-scheme.html": "f5f6cb4b986f5d7c6e4be30f4a5a31f2eed73109ae54d53bb4f77218d0b74d78",
         "https://www.sydney.edu.au/scholarships/": "f7ec8e613118fcd2cff6fe237494194543ce69b1d15591b117eb8096ce2628c1"
       },
-      "lastResearchedAt": "2026-12-09T22:17:52.893Z",
-      "turns": 11,
-      "fetches": 4,
+      "lastResearchedAt": "2026-12-16T22:18:00.691Z",
+      "turns": 14,
+      "fetches": 5,
       "searches": 2,
-      "inputTokens": 23870,
-      "outputTokens": 6524,
+      "inputTokens": 30949,
+      "outputTokens": 8089,
       "lastError": null,
       "updatedAt": "2026-12-16T22:18:00.691Z"
     },
@@ -8515,6 +8517,25 @@
       "outputTokens": 3493,
       "lastError": null,
       "updatedAt": "2026-12-15T22:17:59.911Z"
+    },
+    "chevening": {
+      "seedId": "program:chevening",
+      "programId": "chevening",
+      "status": "researching",
+      "verification": null,
+      "passedFields": [],
+      "attempts": 1,
+      "notes": null,
+      "sources": [],
+      "sourceHashes": {},
+      "lastResearchedAt": null,
+      "turns": 0,
+      "fetches": 0,
+      "searches": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "lastError": null,
+      "updatedAt": "2026-12-16T22:18:00.691Z"
     }
   },
   "lastSuccessfulRun": "2026-11-29T15:19:40.113Z"

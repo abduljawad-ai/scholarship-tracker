@@ -1,46 +1,56 @@
 {
   "programId": "university-of-sydney",
   "seedId": "usyd-international-scholarships",
-  "researchedAt": "2026-12-09T22:17:52.893Z",
-  "notes": "The official University of Sydney scholarships page provides only generic information about the availability of many scholarships each year, without specific details on the Vice-Chancellor's International Scholarships Scheme such as eligibility, funding amount, or application dates.",
+  "researchedAt": "2026-12-16T22:18:00.691Z",
+  "notes": "The Vice-Chancellor's International Scholarships Scheme is offered by the University of Sydney to support international students. The program provides financial assistance, though specific eligibility criteria, funding amounts, and application deadlines are not detailed on the provided landing page, which directs users to a filtered search tool for specific requirements.",
   "sources": [
     {
       "url": "https://www.sydney.edu.au/scholarships/",
-      "title": null,
+      "title": "University Scholarships - The University of Sydney",
       "parentUrl": null,
       "class": "edu"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "cycles[0].apply.url",
+      "value": "https://www.sydney.edu.au/scholarships/search.html",
+      "sourceUrl": "https://www.sydney.edu.au/scholarships/",
+      "quote": "https://www.sydney.edu.au/scholarships/search.html"
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "title",
-        "problem": "The title 'Vice-Chancellor's International Scholarships Scheme' is not mentioned in the provided source."
+        "field": "eligibility.nationalities",
+        "problem": "The provided source does not confirm that this scholarship is available to Pakistani students."
       },
       {
-        "field": "cycles",
-        "problem": "The cycle '2024-2025' is not mentioned in the provided source."
+        "field": "title",
+        "problem": "The provided source does not mention a 'Vice-Chancellor's International Scholarships Scheme'."
       }
     ],
     "fixes": {
-      "title": null
+      "eligibility.nationalities": [],
+      "title": "University of Sydney Scholarships"
     },
     "passedFields": [
       "details",
-      "cycles[0].label"
+      "cycles[0].apply.url",
+      "cycles[0].label",
+      "title"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:2",
-    "warning": null,
-    "independent": true
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6246,
-    "outputTokens": 2240
+    "inputTokens": 7079,
+    "outputTokens": 1565
   }
 }
