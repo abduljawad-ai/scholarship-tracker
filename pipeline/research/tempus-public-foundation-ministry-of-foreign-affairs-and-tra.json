@@ -1,8 +1,8 @@
 {
   "programId": "tempus-public-foundation-ministry-of-foreign-affairs-and-tra",
   "seedId": "stipendium-hungaricum-programme",
-  "researchedAt": "2026-12-15T22:17:59.911Z",
-  "notes": "The Stipendium Hungaricum Scholarship Programme is managed by the Tempus Public Foundation and the Ministry of Foreign Affairs and Trade of Hungary. It provides opportunities for international students to pursue higher education in Hungary. The application process is conducted entirely through an online system, and applicants are required to submit various documents, including a medical certificate. Scholarship holders are subject to specific academic requirements, such as a credit minimum and a mandatory Hungarian language course.",
+  "researchedAt": "2026-12-16T22:18:00.691Z",
+  "notes": "The Stipendium Hungaricum Scholarship Programme is administered by the Tempus Public Foundation in Hungary. Applications are submitted online, with required documents including a mandatory medical certificate. Holders must meet a credit minimum and complete a compulsory Hungarian language course.",
   "sources": [
     {
       "url": "https://stipendiumhungaricum.hu/apply/",
@@ -23,30 +23,6 @@
       "value": "https://stipendiumhungaricum.hu/apply/",
       "sourceUrl": "https://stipendiumhungaricum.hu/apply/",
       "quote": "All applications shall be submitted through the online application system of Tempus Public Foundation."
-    },
-    {
-      "field": "eligibility.other",
-      "value": "Must obtain at least 18 credits on the average of the last two semesters where the student status was not interrupted.",
-      "sourceUrl": "https://stipendiumhungaricum.hu/apply/",
-      "quote": "The institute may terminate the status of the scholarship holder by a unilateral declaration after consulting. Tempus Public Foundation […] if the student does not obtain at least 18 credits on the average of the last two semesters where the student status was not interrupted."
-    },
-    {
-      "field": "guide.documents",
-      "value": "Medical certificate",
-      "sourceUrl": "https://stipendiumhungaricum.hu/apply/",
-      "quote": "Click here to download the mandatory medical certificate form."
-    },
-    {
-      "field": "cycles[0].dates.deadline",
-      "value": "2027-01-15",
-      "sourceUrl": "https://stipendiumhungaricum.hu/apply/",
-      "quote": "2027-01-15"
-    },
-    {
-      "field": "funding.tuitionCovered",
-      "value": true,
-      "sourceUrl": "https://stipendiumhungaricum.hu/apply/",
-      "quote": "Click here to see the application guide, documents required for application and the submission deadline to each type of scholarship."
     }
   ],
   "verifier": {
@@ -54,40 +30,28 @@
     "problems": [
       {
         "field": "cycles[0].dates.deadline",
-        "problem": "The deadline is missing from the draft but is provided in the source as 2027-01-15."
-      },
-      {
-        "field": "funding.tuitionCovered",
-        "problem": "The draft states tuition is not covered, but the source explicitly states all tuition fees will be covered."
+        "problem": "The deadline is missing from the draft but is required for an open cycle."
       }
     ],
     "fixes": {
-      "cycles[0].dates.deadline": "2027-01-15",
-      "funding.tuitionCovered": true
+      "cycles[0].dates.deadline": "2027-01-15"
     },
     "passedFields": [
-      "fundedLevels",
-      "applicantStages",
-      "fields",
-      "eligibility.nationalities",
-      "eligibility.other",
-      "guide.documents",
       "details",
       "cycles[0].apply.url",
       "cycles[0].label",
-      "cycles[0].dates.deadline",
-      "funding.tuitionCovered"
+      "cycles[0].dates.deadline"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:8",
-    "warning": "same-provider-key",
-    "independent": false
+    "warning": null,
+    "independent": true
   },
   "usage": {
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 10315,
-    "outputTokens": 2466
+    "inputTokens": 9784,
+    "outputTokens": 3378
   }
 }
