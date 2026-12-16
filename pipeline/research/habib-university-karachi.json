@@ -1,8 +1,8 @@
 {
   "programId": "habib-university-karachi",
   "seedId": "habib-university-scholarships-aid",
-  "researchedAt": "2026-12-15T22:17:59.911Z",
-  "notes": "Habib University in Karachi offers a financial aid program for undergraduate students, including scholarships and grants based on financial need and academic performance. The university provides personalized financial aid plans and supports students through various programs like HU TOPS and HU EOP for specific examination boards.",
+  "researchedAt": "2026-12-16T22:18:00.691Z",
+  "notes": "Habib University offers undergraduate scholarships and financial aid for students admitted to its various BS and BA programs. Financial support is provided through scholarships, grants, and facilitation for student loans, with specific programs like HU TOPS and HU EOP available for students from local examination boards. Scholarships are awarded at the time of admission, and students may also qualify for semester-based academic achievement scholarships during their studies.",
   "sources": [
     {
       "url": "https://habib.edu.pk/admissions/student-finance/",
@@ -20,9 +20,15 @@
   "support": [
     {
       "field": "guide.steps",
-      "value": "Access the scholarship application by logging into the e-application",
+      "value": "Candidates who wish to apply for a Scholarship can access the scholarship application by logging into their e-application.",
       "sourceUrl": "https://habib.edu.pk/admissions/student-finance/",
       "quote": "Candidates who wish to apply for a Scholarship can access the scholarship application by logging into their e-application."
+    },
+    {
+      "field": "guide.tips",
+      "value": "While scholarship opportunities in Round 2 are limited, financial support remains available.",
+      "sourceUrl": "https://habib.edu.pk/admissions/student-finance/",
+      "quote": "While scholarship opportunities in Round 2 are limited, financial support remains available."
     },
     {
       "field": "cycles[0].apply.url",
@@ -36,13 +42,12 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicantStages field is set to 'intermediate', but the scholarship is for undergraduate (bachelor) admission. Applicants for bachelor programs are typically at the intermediate level, but the field should reflect the current status of the applicant, which is correct, however, the draft does not specify if it is for incoming or existing students. The page indicates it is for both. The current value is acceptable, but the field is missing 'bachelor' for existing students."
+        "problem": "The applicantStages field is set to 'intermediate', but the scholarship is for students applying for admission to a bachelor's program. The applicant stage should be the level the student is currently in (e.g., intermediate) to apply for a bachelor's degree."
       }
     ],
     "fixes": {
       "applicantStages": [
-        "intermediate",
-        "bachelor"
+        "intermediate"
       ]
     },
     "passedFields": [
@@ -53,13 +58,14 @@
       "funding.type",
       "funding.otherBenefits",
       "guide.steps",
+      "guide.tips",
       "details",
       "cycles[0].apply.url",
       "cycles[0].label",
       "applicantStages"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:1",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -67,7 +73,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 8510,
-    "outputTokens": 2284
+    "inputTokens": 8769,
+    "outputTokens": 2452
   }
 }
