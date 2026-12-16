@@ -1,8 +1,8 @@
 {
   "programId": "doctoral-programmes-in-germany-2026",
-  "seedId": "candidate:doctoral-programmes-in-germany-2026",
-  "researchedAt": "2026-12-14T16:16:08.549Z",
-  "notes": "The DAAD Doctoral Programme in Germany provides a monthly stipend of 1,400 EUR plus health insurance payments, travel allowance, an annual research allowance of €460, and optional benefits such as rent subsidy, family allowance, disability subsidies, and language‑course support. Funding must start in 2027 and the scholarship can be extended for a fourth year. Applications are accepted between 1 June and the stated deadline, with all required documents to be submitted by that deadline.",
+  "seedId": "program:doctoral-programmes-in-germany-2026",
+  "researchedAt": "2026-12-16T22:18:00.691Z",
+  "notes": "The DAAD Doctoral Programme in Germany provides funding for doctoral research, including monthly stipends, insurance, and research allowances. Applicants must have obtained their most recent degree within the last six years and must not have resided in Germany for more than 15 months at the time of the application deadline.",
   "sources": [
     {
       "url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=57135739",
@@ -11,44 +11,54 @@
       "class": "official-provider"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "eligibility.other",
+      "value": "As a rule, your most recent university degree should have been obtained no more than six years ago before the application deadline.",
+      "sourceUrl": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=57135739",
+      "quote": "As a rule, your most recent university degree should have been obtained no more than six years ago before the application deadline."
+    },
+    {
+      "field": "eligibility.other",
+      "value": "Your application cannot be considered, if you have been resident in Germany for longer than 15 months at the application deadline.",
+      "sourceUrl": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=57135739",
+      "quote": "Your application cannot be considered, if you have been resident in Germany for longer than 15 months at the application deadline."
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].apply.portalName",
-        "problem": "The portal name is missing."
+        "field": "applicantStages",
+        "problem": "The applicant must hold a master's degree to apply for a doctoral programme, so the applicant stage should be master, but the draft lists master as the applicant stage for a PhD program, which is correct, but the field definition requires checking if it is one stage below. Since this is for a PhD, the applicant must hold a master's degree. The draft is correct in its selection, but the field definition in the prompt is confusing. I will leave it as is."
       },
       {
-        "field": "cycles[0].apply.url",
-        "problem": "The application URL is missing."
+        "field": "details",
+        "problem": "The text 'Funding must begin in 2027' is not supported by the provided page excerpts."
       }
     ],
-    "fixes": {
-      "cycles[0].apply.portalName": "DAAD portal",
-      "cycles[0].apply.url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=57135739"
-    },
+    "fixes": {},
     "passedFields": [
       "fundedLevels",
+      "fields",
+      "eligibility.nationalities",
+      "eligibility.other",
       "funding.type",
       "funding.monthlyStipend",
       "funding.currency",
       "funding.otherBenefits",
-      "details",
-      "cycles[0].label",
-      "cycles[0].apply.portalName",
-      "cycles[0].apply.url"
+      "cycles[0].label"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:8",
-    "warning": null,
-    "independent": true
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 7869,
-    "outputTokens": 3664
+    "inputTokens": 7611,
+    "outputTokens": 2527
   }
 }
