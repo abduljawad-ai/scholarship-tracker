@@ -1,12 +1,12 @@
 {
   "programId": "ytb-islamic-development-bank-isdb-joint-scholarship-program-",
   "seedId": "program:ytb-islamic-development-bank-isdb-joint-scholarship-program-",
-  "researchedAt": "2026-12-02T21:13:36.405Z",
-  "notes": "The YTB-IsDB Joint Scholarship Program 2026 is a fully-funded program for Associate, Bachelor, Master's, and PhD studies in Türkiye. Applications are open to students from IsDB member countries (including Pakistan) and Muslim communities. The application period is January 10, 2026, to February 20, 2026.",
+  "researchedAt": "2026-12-16T22:18:00.691Z",
+  "notes": "The YTB – Islamic Development Bank (ISDB) Joint Scholarship Program 2026 is a co-funded initiative by the Presidency for Turks Abroad and Related Communities (YTB) and the Islamic Development Bank (IsDB). It supports high-achieving students from IsDB member countries and Muslim communities in other countries to study in Türkiye, focusing on fields aligned with the Sustainable Development Goals. The scholarship is fully funded, covering tuition, stipends, accommodation, health insurance, language training, and airfare.",
   "sources": [
     {
       "url": "https://www.turkiyeburslari.gov.tr/announcements/ytb-islamic-development-bank-isdb-joint-scholarship-program-2026-applicaiton-period-122",
-      "title": null,
+      "title": "Türkiye Scholarships",
       "parentUrl": null,
       "class": "gov"
     }
@@ -25,8 +25,8 @@
       "quote": "Application Dates: 10 January – 20 February 2026"
     },
     {
-      "field": "cycles[0].apply.url",
-      "value": "https://www.turkiyeburslari.gov.tr/",
+      "field": "guide.steps",
+      "value": "Applications to the joint scholarship program are accepted only through the Türkiye Scholarships official website.",
       "sourceUrl": "https://www.turkiyeburslari.gov.tr/announcements/ytb-islamic-development-bank-isdb-joint-scholarship-program-2026-applicaiton-period-122",
       "quote": "Applications to the joint scholarship program are accepted only through the Türkiye Scholarships official website."
     }
@@ -36,15 +36,11 @@
     "problems": [
       {
         "field": "fundedLevels",
-        "problem": "The draft omitted 'associate' level which is explicitly mentioned in the source."
+        "problem": "The source document explicitly mentions 'Associate' level in addition to Bachelor, Master, and PhD."
       },
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'intermediate', 'bachelor', 'master' as applicant stages, but the source does not specify applicant stages, only that it is open to students from IsDB member countries."
-      },
-      {
-        "field": "funding.monthlyStipend",
-        "problem": "The draft lists this as null, but the source confirms the scholarship covers a monthly stipend."
+        "problem": "The draft lists the same levels as fundedLevels, but applicantStages should represent the current level of the student (e.g., a student applying for a Master's is currently a Bachelor's student)."
       }
     ],
     "fixes": {
@@ -53,9 +49,7 @@
         "bachelor",
         "master",
         "phd"
-      ],
-      "applicantStages": [],
-      "funding.monthlyStipend": "covered"
+      ]
     },
     "passedFields": [
       "fields",
@@ -63,22 +57,23 @@
       "eligibility.other",
       "funding.type",
       "funding.otherBenefits",
+      "guide.steps",
       "details",
       "cycles[0].dates.opens",
       "cycles[0].dates.deadline",
-      "cycles[0].apply.url",
       "cycles[0].label",
       "fundedLevels"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
-    "warning": "same-provider-key"
+    "keyLabel": "gemini:1",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
-    "turns": 2,
+    "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 5132,
-    "outputTokens": 2356
+    "inputTokens": 8465,
+    "outputTokens": 2710
   }
 }
