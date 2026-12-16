@@ -135,7 +135,7 @@
         "2026-12-14": 102,
         "2026-12-15": 19,
         "2026-12-16": 38,
-        "2026-12-17": 12
+        "2026-12-17": 13
       },
       "tokensByDay": {
         "2026-12-01": 113911,
@@ -154,7 +154,7 @@
         "2026-12-14": 248671,
         "2026-12-15": 42046,
         "2026-12-16": 42949,
-        "2026-12-17": 5590
+        "2026-12-17": 6148
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -428,7 +428,7 @@
             "2026-12-14": 14,
             "2026-12-15": 3,
             "2026-12-16": 5,
-            "2026-12-17": 1
+            "2026-12-17": 2
           },
           "tokensByDay": {
             "2026-12-01": 9154,
@@ -447,7 +447,7 @@
             "2026-12-14": 31203,
             "2026-12-15": 7425,
             "2026-12-16": 10823,
-            "2026-12-17": 458
+            "2026-12-17": 1016
           },
           "cooldownUntil": "2026-12-01T18:02:01.890Z",
           "lastError": "lease failed",
@@ -566,7 +566,7 @@
         "2026-12-14": 337,
         "2026-12-15": 75,
         "2026-12-16": 96,
-        "2026-12-17": 36
+        "2026-12-17": 39
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -585,7 +585,7 @@
         "2026-12-14": 1018048,
         "2026-12-15": 232408,
         "2026-12-16": 310866,
-        "2026-12-17": 122268
+        "2026-12-17": 131949
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -649,7 +649,7 @@
             "2026-12-14": 112,
             "2026-12-15": 26,
             "2026-12-16": 32,
-            "2026-12-17": 12
+            "2026-12-17": 14
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -668,7 +668,7 @@
             "2026-12-14": 341736,
             "2026-12-15": 84687,
             "2026-12-16": 102500,
-            "2026-12-17": 41324
+            "2026-12-17": 47737
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -738,7 +738,7 @@
             "2026-12-14": 120,
             "2026-12-15": 24,
             "2026-12-16": 33,
-            "2026-12-17": 13
+            "2026-12-17": 14
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -757,7 +757,7 @@
             "2026-12-14": 362907,
             "2026-12-15": 67029,
             "2026-12-16": 105609,
-            "2026-12-17": 45179
+            "2026-12-17": 48447
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -5959,7 +5959,7 @@
     "commonwealth-shared-scholarships": {
       "seedId": "commonwealth-shared-scholarships-uk",
       "programId": "commonwealth-shared-scholarships",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -5972,7 +5972,7 @@
         "cycles[0].dates.deadline",
         "cycles[0].apply.url"
       ],
-      "attempts": 30,
+      "attempts": 31,
       "notes": "The Commonwealth Shared Scholarships are managed by the Commonwealth Scholarship Commission in the UK (CSC UK) to support students from Commonwealth countries. The program requires applicants to use the official CSC website for all applications and documentation, warning against third-party sites. The application process involves a two-factor authentication system and requires specific reference numbers provided during registration.",
       "sources": [
         "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/",
@@ -5990,7 +5990,7 @@
       "inputTokens": 243398,
       "outputTokens": 69234,
       "lastError": null,
-      "updatedAt": "2026-12-15T22:17:59.911Z"
+      "updatedAt": "2026-12-16T22:18:00.691Z"
     },
     "knight-hennessy-scholars-stanford": {
       "seedId": "knight-hennessy-scholars-stanford",
@@ -6335,31 +6335,32 @@
     "national-university-of-computer-and-emerging-sciences-fast-n": {
       "seedId": "fast-nuces-financial-aid-study-loans",
       "programId": "national-university-of-computer-and-emerging-sciences-fast-n",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
         "eligibility.nationalities",
+        "details",
         "cycles[0].apply.url",
         "cycles[0].label",
         "applicantStages"
       ],
       "attempts": 9,
-      "notes": "The FAST-NUCES Financial Assistance and Scholarships program provides support for students at the National University of Computer and Emerging Sciences in Pakistan. The university offers various scholarship and financial aid opportunities, though specific eligibility criteria and funding details are managed through their internal admissions and financial aid portals.",
+      "notes": "The FAST-NUCES Financial Assistance and Scholarships program provides support for students at the National University of Computer and Emerging Sciences in Pakistan. The university offers various programs including PhD studies, which require specific research milestones such as comprehensive exams, thesis evaluation by foreign experts, and publication in HEC-approved journals.",
       "sources": [
         "https://nu.edu.pk/Admissions/Scholarship",
         "https://nu.edu.pk/"
       ],
       "sourceHashes": {
         "https://nu.edu.pk/Admissions/Scholarship": "a37d9ba1a21c33226c3b81caaca2ee3480f751be417d8193ac9a8ed84dbc8034",
-        "https://nu.edu.pk/": "1b931f6e58d659815c920bf2a34bc284382a3e01e54ea542d0ff9e2ff36f78b8"
+        "https://nu.edu.pk/": "ac26ec1ed50184a28ac402b3c870e5978d209f76bb25b2c4ed8031f1c7f53403"
       },
-      "lastResearchedAt": "2026-12-15T22:17:59.911Z",
-      "turns": 23,
-      "fetches": 12,
+      "lastResearchedAt": "2026-12-16T22:18:00.691Z",
+      "turns": 27,
+      "fetches": 14,
       "searches": 0,
-      "inputTokens": 47734,
-      "outputTokens": 11333,
+      "inputTokens": 56283,
+      "outputTokens": 13289,
       "lastError": null,
       "updatedAt": "2026-12-16T22:18:00.691Z"
     },

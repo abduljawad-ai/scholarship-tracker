@@ -1,8 +1,8 @@
 {
   "programId": "national-university-of-computer-and-emerging-sciences-fast-n",
   "seedId": "fast-nuces-financial-aid-study-loans",
-  "researchedAt": "2026-12-15T22:17:59.911Z",
-  "notes": "The FAST-NUCES Financial Assistance and Scholarships program provides support for students at the National University of Computer and Emerging Sciences in Pakistan. The university offers various scholarship and financial aid opportunities, though specific eligibility criteria and funding details are managed through their internal admissions and financial aid portals.",
+  "researchedAt": "2026-12-16T22:18:00.691Z",
+  "notes": "The FAST-NUCES Financial Assistance and Scholarships program provides support for students at the National University of Computer and Emerging Sciences in Pakistan. The university offers various programs including PhD studies, which require specific research milestones such as comprehensive exams, thesis evaluation by foreign experts, and publication in HEC-approved journals.",
   "sources": [
     {
       "url": "https://nu.edu.pk/Admissions/Scholarship",
@@ -22,7 +22,7 @@
       "field": "cycles[0].apply.url",
       "value": "https://nu.edu.pk/Admissions/Scholarship",
       "sourceUrl": "https://nu.edu.pk/Admissions/Scholarship",
-      "quote": "Financial Assistance/Scholarships"
+      "quote": "Scholarship"
     }
   ],
   "verifier": {
@@ -30,32 +30,29 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicantStages field includes bachelor and master, which are levels being funded, rather than the prior academic stage of the applicant."
+        "problem": "The applicant stage for a PhD program should be 'master', but the draft lists 'master' as the applicant stage for a PhD scholarship, which is correct for entry, but the draft also lists 'phd' as the funded level. However, the draft lists 'master' as the applicant stage, which is correct for a PhD applicant. The issue is that the draft does not specify the applicant stage correctly if it is for existing students. Given the context of PhD programs, the applicant stage should be 'master'."
       },
       {
         "field": "fields",
-        "problem": "The fields list includes specific departments (Civil Engineering, Electrical Engineering) not explicitly confirmed as the only fields for general financial assistance in the provided excerpts."
-      },
-      {
-        "field": "details",
-        "problem": "The details block mentions specific campuses and financial assistance availability which is not explicitly detailed in the provided text excerpts."
+        "problem": "The fields 'Computer Science' and 'Engineering' are not explicitly listed in the provided excerpts as the only fields, and 'Civil Engineering' is mentioned specifically under a PhD program heading, but the general scholarship page does not list these as the specific fields for the scholarship."
       }
     ],
     "fixes": {
       "applicantStages": [
-        "intermediate"
+        "master"
       ],
       "fields": []
     },
     "passedFields": [
       "fundedLevels",
       "eligibility.nationalities",
+      "details",
       "cycles[0].apply.url",
       "cycles[0].label",
       "applicantStages"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -63,7 +60,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 8503,
-    "outputTokens": 1794
+    "inputTokens": 8549,
+    "outputTokens": 1956
   }
 }
