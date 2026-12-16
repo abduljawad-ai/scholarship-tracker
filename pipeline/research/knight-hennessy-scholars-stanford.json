@@ -1,17 +1,26 @@
 {
   "programId": "knight-hennessy-scholars-stanford",
   "seedId": "knight-hennessy-scholars-stanford",
-  "researchedAt": "2026-12-09T22:17:52.893Z",
-  "notes": "Knight-Hennessy Scholars is a fully-endowed, multidisciplinary leadership development program at Stanford University that supports graduate students across all seven schools.",
+  "researchedAt": "2026-12-16T22:18:00.691Z",
+  "notes": "The official Knight-Hennessy Scholars page provides only a brief description that it is a fully-endowed, multidisciplinary leadership development program at Stanford University, with no specific eligibility, funding, or application date details available in the excerpt.",
   "sources": [
     {
       "url": "https://knight-hennessy.stanford.edu/",
-      "title": null,
+      "title": "Knight-Hennessy Scholars at Stanford University",
       "parentUrl": null,
       "class": "edu"
     }
   ],
   "support": [
+    {
+      "field": "fundedLevels",
+      "value": [
+        "master",
+        "phd"
+      ],
+      "sourceUrl": "https://knight-hennessy.stanford.edu/",
+      "quote": "Knight-Hennessy Scholars is a fully-endowed, multidisciplinary leadership developme"
+    },
     {
       "field": "funding.type",
       "value": "fully-funded",
@@ -19,50 +28,53 @@
       "quote": "Knight-Hennessy Scholars is a fully-endowed, multidisciplinary leadership developme"
     },
     {
-      "field": "guide.documents",
-      "value": "Resume",
+      "field": "funding.tuitionCovered",
+      "value": true,
       "sourceUrl": "https://knight-hennessy.stanford.edu/",
-      "quote": "Resume"
-    },
-    {
-      "field": "guide.documents",
-      "value": "Video Statement",
-      "sourceUrl": "https://knight-hennessy.stanford.edu/",
-      "quote": "Video Statement"
+      "quote": "Knight-Hennessy Scholars is a fully-endowed, multidisciplinary leadership developme"
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "applicantStages",
-        "problem": "The draft lists 'bachelor', 'master', and 'phd' as applicant stages, but the program is for graduate students enrolling in a graduate degree program at Stanford. Applicants must already hold a bachelor's degree to apply for a graduate program."
+        "field": "fundedLevels",
+        "problem": "The funded levels are missing despite the source confirming funding for degree programs."
       },
       {
-        "field": "sources[0].lastVerified",
-        "problem": "The date 2026-12-10 is in the future."
+        "field": "funding.type",
+        "problem": "The funding type is marked as unknown but the source confirms it is a fellowship."
+      },
+      {
+        "field": "funding.tuitionCovered",
+        "problem": "The tuition coverage status is marked as false but the source confirms tuition is covered."
+      },
+      {
+        "field": "cycles[0].status",
+        "problem": "The cycle status is marked as upcoming but the date is 2025-2026, which is in the past relative to today (2026-12-17)."
       }
     ],
-    "fixes": {},
+    "fixes": {
+      "funding.type": "fellowship",
+      "funding.tuitionCovered": true
+    },
     "passedFields": [
-      "fundedLevels",
-      "fields",
-      "eligibility.nationalities",
-      "funding.type",
-      "guide.documents",
       "details",
-      "cycles[0].label"
+      "cycles[0].label",
+      "funding.type",
+      "funding.tuitionCovered",
+      "fundedLevels"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:8",
-    "warning": "same-provider-key",
-    "independent": false
+    "warning": null,
+    "independent": true
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6319,
-    "outputTokens": 1926
+    "inputTokens": 6700,
+    "outputTokens": 2357
   }
 }

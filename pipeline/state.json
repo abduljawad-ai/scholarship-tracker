@@ -135,7 +135,7 @@
         "2026-12-14": 102,
         "2026-12-15": 19,
         "2026-12-16": 38,
-        "2026-12-17": 23
+        "2026-12-17": 25
       },
       "tokensByDay": {
         "2026-12-01": 113911,
@@ -154,7 +154,7 @@
         "2026-12-14": 248671,
         "2026-12-15": 42046,
         "2026-12-16": 42949,
-        "2026-12-17": 35431
+        "2026-12-17": 43621
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -179,7 +179,7 @@
             "2026-12-14": 12,
             "2026-12-15": 2,
             "2026-12-16": 5,
-            "2026-12-17": 2
+            "2026-12-17": 3
           },
           "tokensByDay": {
             "2026-12-01": 8376,
@@ -198,7 +198,7 @@
             "2026-12-14": 28779,
             "2026-12-15": 4838,
             "2026-12-16": 2155,
-            "2026-12-17": 5735
+            "2026-12-17": 9885
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -227,7 +227,7 @@
             "2026-12-14": 13,
             "2026-12-15": 2,
             "2026-12-16": 5,
-            "2026-12-17": 3
+            "2026-12-17": 4
           },
           "tokensByDay": {
             "2026-12-01": 10260,
@@ -246,7 +246,7 @@
             "2026-12-14": 32160,
             "2026-12-15": 4365,
             "2026-12-16": 4995,
-            "2026-12-17": 1518
+            "2026-12-17": 5558
           },
           "cooldownUntil": "2026-12-01T18:01:04.926Z",
           "lastError": "lease failed",
@@ -567,7 +567,7 @@
         "2026-12-14": 337,
         "2026-12-15": 75,
         "2026-12-16": 96,
-        "2026-12-17": 65
+        "2026-12-17": 67
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -586,7 +586,7 @@
         "2026-12-14": 1018048,
         "2026-12-15": 232408,
         "2026-12-16": 310866,
-        "2026-12-17": 220082
+        "2026-12-17": 225567
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -739,7 +739,7 @@
             "2026-12-14": 120,
             "2026-12-15": 24,
             "2026-12-16": 33,
-            "2026-12-17": 21
+            "2026-12-17": 23
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -758,7 +758,7 @@
             "2026-12-14": 362907,
             "2026-12-15": 67029,
             "2026-12-16": 105609,
-            "2026-12-17": 72323
+            "2026-12-17": 77808
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -5996,19 +5996,17 @@
     "knight-hennessy-scholars-stanford": {
       "seedId": "knight-hennessy-scholars-stanford",
       "programId": "knight-hennessy-scholars-stanford",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
-        "fundedLevels",
-        "fields",
-        "eligibility.nationalities",
-        "funding.type",
-        "guide.documents",
         "details",
-        "cycles[0].label"
+        "cycles[0].label",
+        "funding.type",
+        "funding.tuitionCovered",
+        "fundedLevels"
       ],
       "attempts": 9,
-      "notes": "Knight-Hennessy Scholars is a fully-endowed, multidisciplinary leadership development program at Stanford University that supports graduate students across all seven schools.",
+      "notes": "The official Knight-Hennessy Scholars page provides only a brief description that it is a fully-endowed, multidisciplinary leadership development program at Stanford University, with no specific eligibility, funding, or application date details available in the excerpt.",
       "sources": [
         "https://knight-hennessy.stanford.edu/"
       ],
@@ -6016,12 +6014,12 @@
         "https://knight-hennessy.stanford.edu/": "dc67fa9368c51ce9c52ba0e40a431d3a8893b86b38330e920b6e285cf004b268",
         "https://knight-hennessy.stanford.edu/admission/preparing-your-applications/application-deadlines": "9e7d5329d7f9efb6acf4849083b9d59093bc626dff50e6c96c16c3513e96ac75"
       },
-      "lastResearchedAt": "2026-12-09T22:17:52.893Z",
-      "turns": 55,
-      "fetches": 5,
+      "lastResearchedAt": "2026-12-16T22:18:00.691Z",
+      "turns": 58,
+      "fetches": 6,
       "searches": 4,
-      "inputTokens": 92782,
-      "outputTokens": 17400,
+      "inputTokens": 99482,
+      "outputTokens": 19757,
       "lastError": null,
       "updatedAt": "2026-12-16T22:18:00.691Z"
     },
@@ -7016,7 +7014,7 @@
     "international-cooperation-and-development-fund-taiwanicdf": {
       "seedId": "taiwan-icdf-higher-education-scholarship",
       "programId": "international-cooperation-and-development-fund-taiwanicdf",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fields",
@@ -7024,7 +7022,7 @@
         "details",
         "cycles[0].label"
       ],
-      "attempts": 30,
+      "attempts": 31,
       "notes": "The TaiwanICDF International Higher Education Scholarship Program is a scholarship initiative provided by the International Cooperation and Development Fund (TaiwanICDF) in Taiwan. It covers various academic themes including Agriculture, Public Health and Medicine, Education, Information and Communications Technology, Environment, and Small and Medium Enterprises. The program provides information on eligibility, application procedures, and regulations, though specific deadlines and funding details are not explicitly listed in the provided excerpts.",
       "sources": [
         "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2"
@@ -7048,7 +7046,7 @@
       "inputTokens": 233896,
       "outputTokens": 56032,
       "lastError": null,
-      "updatedAt": "2026-12-15T22:17:59.911Z"
+      "updatedAt": "2026-12-16T22:18:00.691Z"
     },
     "ytb-islamic-development-bank-isdb-joint-scholarship-program-": {
       "seedId": "program:ytb-islamic-development-bank-isdb-joint-scholarship-program-",
@@ -7330,7 +7328,7 @@
     "world-bank-government-of-japan": {
       "seedId": "world-bank-jjwbgsp-scholarship",
       "programId": "world-bank-government-of-japan",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -7342,7 +7340,7 @@
         "cycles[0].label",
         "funding.tuitionCovered"
       ],
-      "attempts": 7,
+      "attempts": 8,
       "notes": "The Joint Japan/World Bank Graduate Scholarship Program (JJ/WBGSP) provides funding for graduate-level studies, with specific application windows for developing country nationals and Japanese nationals. The program is currently active, though specific application windows for certain cohorts have closed.",
       "sources": [
         "https://www.worldbank.org/en/programs/scholarships"
@@ -7358,7 +7356,7 @@
       "inputTokens": 52524,
       "outputTokens": 9933,
       "lastError": null,
-      "updatedAt": "2026-12-09T22:17:52.893Z"
+      "updatedAt": "2026-12-16T22:18:00.691Z"
     },
     "king-abdullah-university-of-science-and-technology-kaust": {
       "seedId": "kaust-fellowship-saudi-arabia",
