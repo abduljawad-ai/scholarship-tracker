@@ -1,7 +1,7 @@
 {
   "programId": "lahore-university-of-management-sciences-lums",
   "seedId": "lums-financial-aid-program",
-  "researchedAt": "2026-12-15T22:17:59.911Z",
+  "researchedAt": "2026-12-16T22:18:00.691Z",
   "notes": "The Lahore University of Management Sciences (LUMS) provides financial aid and scholarship opportunities for students, including the National Outreach Programme. The official website serves as the primary portal for information regarding these financial support mechanisms for both undergraduate and graduate programmes.",
   "sources": [
     {
@@ -30,14 +30,16 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicantStages field incorrectly lists bachelor and master as applicant stages for a university financial aid program, which typically supports students already enrolled in those programs or incoming students, rather than acting as a prerequisite stage."
+        "problem": "The applicantStages field includes bachelor and master, which are the same as the fundedLevels. Financial aid for students already enrolled in a level should be specified, but the current draft implies these are entry-level stages for new applicants."
       },
       {
-        "field": "cycles[0].status",
-        "problem": "The status is set to upcoming, but the provided page excerpts do not contain information regarding specific application cycles, deadlines, or current status."
+        "field": "cycles[0].apply.portalName",
+        "problem": "The portal name 'LUMS Financial Aid Portal' is not explicitly mentioned in the provided excerpts."
       }
     ],
-    "fixes": {},
+    "fixes": {
+      "cycles[0].apply.portalName": null
+    },
     "passedFields": [
       "fundedLevels",
       "fields",
@@ -47,7 +49,7 @@
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -55,7 +57,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 9008,
-    "outputTokens": 1765
+    "inputTokens": 9005,
+    "outputTokens": 1739
   }
 }
