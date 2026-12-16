@@ -1,7 +1,7 @@
 {
   "programId": "iba-karachi-nthp",
   "seedId": "iba-karachi-nthp",
-  "researchedAt": "2026-12-15T22:17:59.911Z",
+  "researchedAt": "2026-12-16T22:18:00.691Z",
   "notes": "The National Talent Hunt Program (NTHP) at IBA Karachi is a funded orientation and aptitude test preparation program designed to assist academically capable and financially deserving students from Pakistan in preparing for the IBA undergraduate admission process.",
   "sources": [
     {
@@ -42,17 +42,14 @@
     "problems": [
       {
         "field": "cycles[0].label",
-        "problem": "The draft labels the cycle as 'Admission Cycle 2028', but the source excerpt for the dates provided (7 October 2026 to 1 February 2027) refers to 'Admission Cycle 2028' in the text, but the dates provided in the draft for the 2028 cycle are correct according to the excerpt."
-      },
-      {
-        "field": "fundedLevels",
-        "problem": "The program is an orientation and training program, not a degree program, so 'bachelor' is an incorrect classification for fundedLevels."
+        "problem": "The label 'Admission Cycle 2028' contradicts the source which identifies the cycle as 'Admission Cycle 2027' for the dates provided."
       }
     ],
     "fixes": {
-      "fundedLevels": []
+      "cycles[0].label": "Admission Cycle 2027"
     },
     "passedFields": [
+      "fundedLevels",
       "applicantStages",
       "fields",
       "eligibility.minDegree",
@@ -65,10 +62,11 @@
       "cycles[0].dates.opens",
       "cycles[0].dates.deadline",
       "cycles[0].dates.resultsDate",
-      "cycles[0].apply.url"
+      "cycles[0].apply.url",
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -76,7 +74,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 7937,
-    "outputTokens": 2504
+    "inputTokens": 7860,
+    "outputTokens": 2734
   }
 }
