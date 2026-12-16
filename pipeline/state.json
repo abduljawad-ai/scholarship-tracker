@@ -567,7 +567,7 @@
         "2026-12-14": 337,
         "2026-12-15": 75,
         "2026-12-16": 96,
-        "2026-12-17": 49
+        "2026-12-17": 50
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -586,7 +586,7 @@
         "2026-12-14": 1018048,
         "2026-12-15": 232408,
         "2026-12-16": 310866,
-        "2026-12-17": 169778
+        "2026-12-17": 173840
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -694,7 +694,7 @@
             "2026-12-14": 105,
             "2026-12-15": 25,
             "2026-12-16": 31,
-            "2026-12-17": 16
+            "2026-12-17": 17
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -713,7 +713,7 @@
             "2026-12-14": 313405,
             "2026-12-15": 80692,
             "2026-12-16": 102757,
-            "2026-12-17": 54643
+            "2026-12-17": 58705
           },
           "cooldownUntil": "2026-12-10T22:36:41.257Z",
           "lastError": "lease failed",
@@ -7188,32 +7188,34 @@
     "ministry-for-europe-and-foreign-affairs-campus-france": {
       "seedId": "france-excellence-eiffel-scholarship",
       "programId": "ministry-for-europe-and-foreign-affairs-campus-france",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
-        "eligibility.ageMax",
-        "eligibility.other",
+        "applicantStages",
         "details",
         "cycles[0].dates.deadline",
-        "cycles[0].label"
+        "cycles[0].dates.resultsDate",
+        "cycles[0].label",
+        "eligibility.ageMax",
+        "cycles[0].dates.opens"
       ],
       "attempts": 29,
-      "notes": "The France Excellence Eiffel Scholarship Program is a prestigious initiative managed by Campus France on behalf of the French Ministry for Europe and Foreign Affairs. It supports international students pursuing Master's or PhD degrees in France. Applications must be submitted by French higher education institutions rather than directly by students.",
+      "notes": "The France Excellence Eiffel Scholarship Program, run by Campus France, targets international students up to 29 years old for master’s studies and up to 35 years old for PhD studies. Applications are submitted through French higher‑education institutions, with the 2027 call opening in October 2026, deadline on 6 January 2027, and results announced from 12 April 2027.",
       "sources": [
         "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
         "https://www.campusfrance.org/en"
       ],
       "sourceHashes": {
-        "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program": "11d1838035d134c9eee4ab554156740e67692063dcfd8d614b8f014bf445c48e",
-        "https://www.campusfrance.org/en": "37d913e402e9936df4b968079412611a46aebe4b1e73cd7404964322f5d2d4c6"
+        "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program": "2b409e24905fd90905786e222d67a14091e29c8c3c91092f95ab0dd415466b8c",
+        "https://www.campusfrance.org/en": "274451f3ecd643c5537885cc0731df61cb7302968e39c0754d710997599cb27b"
       },
-      "lastResearchedAt": "2026-12-15T22:17:59.911Z",
-      "turns": 105,
-      "fetches": 49,
+      "lastResearchedAt": "2026-12-16T22:18:00.691Z",
+      "turns": 109,
+      "fetches": 51,
       "searches": 10,
-      "inputTokens": 247497,
-      "outputTokens": 69619,
+      "inputTokens": 255970,
+      "outputTokens": 72679,
       "lastError": null,
       "updatedAt": "2026-12-16T22:18:00.691Z"
     },

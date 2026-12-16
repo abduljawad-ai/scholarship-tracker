@@ -1,8 +1,8 @@
 {
   "programId": "ministry-for-europe-and-foreign-affairs-campus-france",
   "seedId": "france-excellence-eiffel-scholarship",
-  "researchedAt": "2026-12-15T22:17:59.911Z",
-  "notes": "The France Excellence Eiffel Scholarship Program is a prestigious initiative managed by Campus France on behalf of the French Ministry for Europe and Foreign Affairs. It supports international students pursuing Master's or PhD degrees in France. Applications must be submitted by French higher education institutions rather than directly by students.",
+  "researchedAt": "2026-12-16T22:18:00.691Z",
+  "notes": "The France Excellence Eiffel Scholarship Program, run by Campus France, targets international students up to 29 years old for master’s studies and up to 35 years old for PhD studies. Applications are submitted through French higher‑education institutions, with the 2027 call opening in October 2026, deadline on 6 January 2027, and results announced from 12 April 2027.",
   "sources": [
     {
       "url": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
@@ -19,51 +19,65 @@
   ],
   "support": [
     {
+      "field": "cycles[0].dates.deadline",
+      "value": "2027-01-06",
+      "sourceUrl": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
+      "quote": "Deadline for the reception of applications by Campus France: January 6, 2027 included."
+    },
+    {
+      "field": "cycles[0].dates.resultsDate",
+      "value": "2027-04-12",
+      "sourceUrl": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
+      "quote": "Publication of results: from the 12th of April, 2027"
+    },
+    {
       "field": "eligibility.ageMax",
       "value": 35,
       "sourceUrl": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
       "quote": "rages applicants from foreign countries up to 29 years old at master’s level, and applicants up to 35 years old at PhD level."
     },
     {
-      "field": "cycles[0].dates.deadline",
-      "value": "2027-01-06",
+      "field": "cycles[0].dates.opens",
+      "value": "2026-10-01",
       "sourceUrl": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
-      "quote": "Deadline for the reception of applications by Campus France: January 6, 2027 included."
+      "quote": "Opening of the call for applications: October 2026"
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "eligibility.nationalities",
-        "problem": "The scholarship is open to foreign students generally, not specifically restricted to Pakistani students."
+        "field": "eligibility.ageMax",
+        "problem": "The page specifies age limits (29 for master, 35 for PhD) which are not captured in the draft."
       },
       {
-        "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the program is for students to enroll in master's and PhD programs; therefore, the applicant stages should be 'bachelor' (for master's applicants) and 'master' (for PhD applicants). The draft is currently correct in its stages, but the eligibility section implies a restriction to Pakistan that is not supported."
+        "field": "cycles[0].dates.opens",
+        "problem": "The page specifies the opening date as October 2026, which is missing."
       }
     ],
     "fixes": {
-      "eligibility.nationalities": []
+      "eligibility.ageMax": null
     },
     "passedFields": [
       "fundedLevels",
-      "eligibility.ageMax",
-      "eligibility.other",
+      "applicantStages",
       "details",
       "cycles[0].dates.deadline",
-      "cycles[0].label"
+      "cycles[0].dates.resultsDate",
+      "cycles[0].label",
+      "eligibility.ageMax",
+      "cycles[0].dates.opens"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
-    "warning": "same-provider-key",
-    "independent": false
+    "keyLabel": "gemini:1",
+    "warning": null,
+    "independent": true
   },
   "usage": {
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 9127,
-    "outputTokens": 2295
+    "inputTokens": 8473,
+    "outputTokens": 3060
   }
 }
