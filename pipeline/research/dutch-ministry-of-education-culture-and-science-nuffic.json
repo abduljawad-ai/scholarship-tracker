@@ -1,67 +1,93 @@
 {
   "programId": "dutch-ministry-of-education-culture-and-science-nuffic",
   "seedId": "netherlands-nl-scholarship",
-  "researchedAt": "2026-12-09T22:17:52.893Z",
-  "notes": "The NL Scholarship is a partial funding opportunity provided by the Dutch Ministry of Education, Culture and Science in collaboration with Dutch research universities and universities of applied sciences for non-EEA students pursuing bachelor's or master's degrees in the Netherlands.",
+  "researchedAt": "2026-12-16T22:18:00.691Z",
+  "notes": "The NL Scholarship is funded by the Dutch Ministry of Education, Culture and Science and Dutch universities, offering €5,000 in the first year for non‑EEA students enrolling in full‑time bachelor or master programmes. It is a partial award, not covering full tuition, and applicants must not hold a Dutch degree.",
   "sources": [
     {
       "url": "https://www.studyinnl.org/finances/nl-scholarship",
-      "title": null,
+      "title": "NL Scholarship | Study in NL",
       "parentUrl": null,
       "class": "official-provider"
     }
   ],
   "support": [
     {
-      "field": "eligibility.other",
-      "value": "Your nationality is non-EEA.",
+      "field": "funding.type",
+      "value": "partial",
       "sourceUrl": "https://www.studyinnl.org/finances/nl-scholarship",
-      "quote": "Your nationality is non-EEA."
+      "quote": "Please note that this is not a full-tuition scholarship."
     },
     {
-      "field": "funding.otherBenefits",
-      "value": "The scholarship amounts to € 5,000.",
+      "field": "funding.tuitionCovered",
+      "value": false,
+      "sourceUrl": "https://www.studyinnl.org/finances/nl-scholarship",
+      "quote": "Please note that this is not a full-tuition scholarship."
+    },
+    {
+      "field": "funding.currency",
+      "value": "EUR",
       "sourceUrl": "https://www.studyinnl.org/finances/nl-scholarship",
       "quote": "The scholarship amounts to € 5,000."
     },
     {
-      "field": "guide.steps",
-      "value": "Apply for a full-time bachelor’s or master’s programme at one of the participating Dutch higher education institutions.",
+      "field": "funding.otherBenefits",
+      "value": [
+        "€5,000 in the first year of studies"
+      ],
       "sourceUrl": "https://www.studyinnl.org/finances/nl-scholarship",
-      "quote": "You are applying for a full-time bachelor’s or master’s programme at one of the participating Dutch higher education institutions."
+      "quote": "The scholarship amounts to € 5,000. You will receive this in the first year of your studies."
+    },
+    {
+      "field": "eligibility.other",
+      "value": [
+        "You do not have a degree from an education institution in the Netherlands."
+      ],
+      "sourceUrl": "https://www.studyinnl.org/finances/nl-scholarship",
+      "quote": "You do not have a degree from an education institution in the Netherlands."
+    },
+    {
+      "field": "eligibility.nationalities",
+      "value": [
+        "non-EEA"
+      ],
+      "sourceUrl": "https://www.studyinnl.org/finances/nl-scholarship",
+      "quote": "Your nationality is non-EEA."
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "applicantStages",
-        "problem": "The applicantStages field incorrectly lists 'bachelor' as a stage for a scholarship that funds bachelor's degrees. For a bachelor's degree, the applicant stage should be 'intermediate'."
+        "field": "eligibility.nationalities",
+        "problem": "The draft leaves the nationalities field empty, but the page specifies that the scholarship is for international students from outside the European Economic Area (EEA)."
       }
     ],
-    "fixes": {},
+    "fixes": {
+      "eligibility.nationalities": [
+        "non-EEA"
+      ]
+    },
     "passedFields": [
       "fundedLevels",
-      "fields",
-      "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
       "funding.currency",
       "funding.otherBenefits",
-      "guide.steps",
       "details",
-      "cycles[0].label"
+      "cycles[0].label",
+      "eligibility.nationalities"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
-    "warning": "same-provider-key",
-    "independent": false
+    "keyLabel": "gemini:1",
+    "warning": null,
+    "independent": true
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6623,
-    "outputTokens": 2118
+    "inputTokens": 7257,
+    "outputTokens": 3851
   }
 }
