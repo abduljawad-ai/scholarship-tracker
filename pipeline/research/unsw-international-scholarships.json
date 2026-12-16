@@ -1,50 +1,61 @@
 {
   "programId": "unsw-international-scholarships",
   "seedId": "unsw-international-scholarships",
-  "researchedAt": "2026-12-09T22:17:52.893Z",
-  "notes": "The UNSW Scholarships homepage provides navigation but contains no specific details about the International Student Award, such as eligibility, funding, application dates, or process. Consequently, all fields that require factual information are left empty or set to null, and no support citations are needed.",
+  "researchedAt": "2026-12-16T22:18:00.691Z",
+  "notes": "The International Student Award is a scholarship program offered by the University of New South Wales (UNSW Sydney) in Australia. The official website provides general information regarding scholarship applications, including guidance on how to apply and access to the university's broader research and study resources.",
   "sources": [
     {
       "url": "https://www.scholarships.unsw.edu.au/",
-      "title": null,
+      "title": "Home | Scholarships",
       "parentUrl": null,
       "class": "edu"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "guide.steps",
+      "value": "Submit your completed application by the deadline.",
+      "sourceUrl": "https://www.scholarships.unsw.edu.au/",
+      "quote": "Submit your completed application by the deadline."
+    },
+    {
+      "field": "cycles[0].apply.url",
+      "value": "https://www.scholarships.unsw.edu.au/",
+      "sourceUrl": "https://www.scholarships.unsw.edu.au/",
+      "quote": "Scholarships"
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "title",
-        "problem": "The title 'International Student Award' is not mentioned in the provided source."
+        "field": "applicantStages",
+        "problem": "The applicantStages field incorrectly includes 'bachelor' as a stage for a scholarship that funds bachelor degrees; it should only reflect the current level of the student."
       },
       {
-        "field": "cycles[0].label",
-        "problem": "The label '2024-2025' is not supported by the source, which lists 2027 cycles."
-      },
-      {
-        "field": "sources[0].lastVerified",
-        "problem": "The date '2026-12-10' is in the future relative to the current date."
+        "field": "cycles[0].status",
+        "problem": "The status is marked as upcoming, but the page lists a specific scholarship for international students with a deadline of 26 February 2026, which has passed."
       }
     ],
-    "fixes": {
-      "title": null,
-      "cycles[0].label": "2027"
-    },
+    "fixes": {},
     "passedFields": [
+      "fundedLevels",
+      "eligibility.nationalities",
+      "guide.steps",
+      "details",
+      "cycles[0].apply.url",
       "cycles[0].label"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:8",
-    "warning": null,
-    "independent": true
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6334,
-    "outputTokens": 1997
+    "inputTokens": 7258,
+    "outputTokens": 1659
   }
 }
