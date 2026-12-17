@@ -1,8 +1,8 @@
 {
   "programId": "ytb-islamic-development-bank-isdb-joint-scholarship-program-",
   "seedId": "program:ytb-islamic-development-bank-isdb-joint-scholarship-program-",
-  "researchedAt": "2026-12-16T22:18:00.691Z",
-  "notes": "The YTB – Islamic Development Bank (ISDB) Joint Scholarship Program 2026 is a co-funded initiative by the Presidency for Turks Abroad and Related Communities (YTB) and the Islamic Development Bank (IsDB). It supports high-achieving students from IsDB member countries and Muslim communities in other countries to study in Türkiye, focusing on fields aligned with the Sustainable Development Goals. The scholarship is fully funded, covering tuition, stipends, accommodation, health insurance, language training, and airfare.",
+  "researchedAt": "2026-12-17T22:18:00.034Z",
+  "notes": "The YTB – Islamic Development Bank (ISDB) Joint Scholarship Program 2026 is a co-funded initiative by the Presidency for Turks Abroad and Related Communities (YTB) and the Islamic Development Bank (IsDB). It supports high-achieving students from IsDB member countries and Muslim communities globally to pursue education in Türkiye, focusing on fields aligned with Sustainable Development Goals.",
   "sources": [
     {
       "url": "https://www.turkiyeburslari.gov.tr/announcements/ytb-islamic-development-bank-isdb-joint-scholarship-program-2026-applicaiton-period-122",
@@ -23,12 +23,6 @@
       "value": "2026-02-20",
       "sourceUrl": "https://www.turkiyeburslari.gov.tr/announcements/ytb-islamic-development-bank-isdb-joint-scholarship-program-2026-applicaiton-period-122",
       "quote": "Application Dates: 10 January – 20 February 2026"
-    },
-    {
-      "field": "guide.steps",
-      "value": "Applications to the joint scholarship program are accepted only through the Türkiye Scholarships official website.",
-      "sourceUrl": "https://www.turkiyeburslari.gov.tr/announcements/ytb-islamic-development-bank-isdb-joint-scholarship-program-2026-applicaiton-period-122",
-      "quote": "Applications to the joint scholarship program are accepted only through the Türkiye Scholarships official website."
     }
   ],
   "verifier": {
@@ -36,11 +30,11 @@
     "problems": [
       {
         "field": "fundedLevels",
-        "problem": "The source document explicitly mentions 'Associate' level in addition to Bachelor, Master, and PhD."
+        "problem": "The field is empty but the source confirms scholarships are offered at Associate, Bachelor, Master’s, and PhD levels."
       },
       {
-        "field": "applicantStages",
-        "problem": "The draft lists the same levels as fundedLevels, but applicantStages should represent the current level of the student (e.g., a student applying for a Master's is currently a Bachelor's student)."
+        "field": "apply.url",
+        "problem": "The field is null but the source indicates applications are accepted through the Türkiye Scholarships official website."
       }
     ],
     "fixes": {
@@ -57,7 +51,6 @@
       "eligibility.other",
       "funding.type",
       "funding.otherBenefits",
-      "guide.steps",
       "details",
       "cycles[0].dates.opens",
       "cycles[0].dates.deadline",
@@ -73,7 +66,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 8465,
-    "outputTokens": 2710
+    "inputTokens": 8123,
+    "outputTokens": 2375
   }
 }
