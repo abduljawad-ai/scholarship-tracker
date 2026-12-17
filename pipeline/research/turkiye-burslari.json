@@ -1,13 +1,31 @@
 {
   "programId": "turkiye-burslari",
   "seedId": "turkiye",
-  "researchedAt": "2026-12-02T21:13:36.405Z",
-  "notes": "The official Türkiye Scholarships 2026 announcement page has been read. It confirms the program is fully funded, covers bachelor, master, and PhD levels, and is open to international students including Pakistanis. The application period is 10 January – 20 February 2026.",
+  "researchedAt": "2026-12-17T22:18:00.034Z",
+  "notes": "Türkiye Scholarships is a comprehensive, merit-based, and competitive government-funded program for international students at all levels of higher education, including associate, bachelor's, master's, and doctoral degrees. The program covers tuition, accommodation, and health insurance, and provides university placement. Applications are open to citizens of all countries, with specific age and academic achievement requirements based on the level of study.",
   "sources": [
     {
       "url": "https://www.turkiyeburslari.gov.tr/announcements/turkiye-scholarships-2026-applications-121",
-      "title": null,
+      "title": "Türkiye Scholarships",
       "parentUrl": null,
+      "class": "gov"
+    },
+    {
+      "url": "https://www.turkiyeburslari.gov.tr/scholarshipsprograms",
+      "title": "Türkiye Scholarships | Criteria & Scholarship Programs",
+      "parentUrl": "https://www.turkiyeburslari.gov.tr/announcements/turkiye-scholarships-2026-applications-121",
+      "class": "gov"
+    },
+    {
+      "url": "https://www.turkiyeburslari.gov.tr/en",
+      "title": "Türkiye Scholarships",
+      "parentUrl": "https://www.turkiyeburslari.gov.tr/announcements/turkiye-scholarships-2026-applications-121",
+      "class": "gov"
+    },
+    {
+      "url": "https://www.turkiyeburslari.gov.tr/scholarshipsprocess",
+      "title": "Türkiye Scholarships | Scholarship Procedures",
+      "parentUrl": "https://www.turkiyeburslari.gov.tr/announcements/turkiye-scholarships-2026-applications-121",
       "class": "gov"
     }
   ],
@@ -16,13 +34,13 @@
       "field": "cycles[0].dates.opens",
       "value": "2026-01-10",
       "sourceUrl": "https://www.turkiyeburslari.gov.tr/announcements/turkiye-scholarships-2026-applications-121",
-      "quote": "Application Dates: 10 January – 20 February 2026"
+      "quote": "Türkiye Scholarships applications for 2026 will be received in one period, and applications will be open between 10th January- 20th February 2026 for international students from all countries."
     },
     {
       "field": "cycles[0].dates.deadline",
       "value": "2026-02-20",
       "sourceUrl": "https://www.turkiyeburslari.gov.tr/announcements/turkiye-scholarships-2026-applications-121",
-      "quote": "Application Dates: 10 January – 20 February 2026"
+      "quote": "Türkiye Scholarships applications for 2026 will be received in one period, and applications will be open between 10th January- 20th February 2026 for international students from all countries."
     }
   ],
   "verifier": {
@@ -30,46 +48,31 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the source indicates applications are open for those wishing to pursue these degrees, implying the applicant must hold the preceding level (e.g., intermediate for bachelor, bachelor for master)."
-      },
-      {
-        "field": "fundedLevels",
-        "problem": "The source explicitly mentions 'associate' degrees as a funded level, which is missing from the draft."
+        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the scholarship is for pursuing those degrees, not for students already enrolled in them. Applicants for bachelor's must be at the intermediate stage, and applicants for master's must be at the bachelor's stage."
       }
     ],
-    "fixes": {
-      "applicantStages": [
-        "intermediate",
-        "bachelor"
-      ],
-      "fundedLevels": [
-        "associate",
-        "bachelor",
-        "master",
-        "phd"
-      ]
-    },
+    "fixes": {},
     "passedFields": [
+      "fundedLevels",
+      "fields",
       "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
       "funding.otherBenefits",
       "details",
       "cycles[0].dates.opens",
-      "cycles[0].dates.deadline",
-      "cycles[0].label",
-      "applicantStages",
-      "fundedLevels"
+      "cycles[0].label"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:8",
-    "warning": "same-provider-key"
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
-    "turns": 2,
-    "fetches": 1,
+    "turns": 3,
+    "fetches": 4,
     "searches": 0,
-    "inputTokens": 4920,
-    "outputTokens": 1756
+    "inputTokens": 12222,
+    "outputTokens": 2424
   }
 }
