@@ -1,7 +1,7 @@
 {
   "programId": "lahore-university-of-management-sciences-lums",
   "seedId": "lums-financial-aid-program",
-  "researchedAt": "2026-12-16T22:18:00.691Z",
+  "researchedAt": "2026-12-17T22:18:00.034Z",
   "notes": "The Lahore University of Management Sciences (LUMS) provides financial aid and scholarship opportunities for students, including the National Outreach Programme. The official website serves as the primary portal for information regarding these financial support mechanisms for both undergraduate and graduate programmes.",
   "sources": [
     {
@@ -30,15 +30,15 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicantStages field includes bachelor and master, which are the same as the fundedLevels. Financial aid for students already enrolled in a level should be specified, but the current draft implies these are entry-level stages for new applicants."
+        "problem": "The applicantStages field incorrectly lists bachelor and master as current stages for a scholarship that is for students already enrolled at the university; the page does not specify applicant stages, and the draft includes levels that are not supported as current applicant stages."
       },
       {
-        "field": "cycles[0].apply.portalName",
-        "problem": "The portal name 'LUMS Financial Aid Portal' is not explicitly mentioned in the provided excerpts."
+        "field": "funding.type",
+        "problem": "The funding type is marked as unknown, but the page refers to financial aid and scholarships, which should be categorized based on available information."
       }
     ],
     "fixes": {
-      "cycles[0].apply.portalName": null
+      "funding.type": null
     },
     "passedFields": [
       "fundedLevels",
@@ -46,10 +46,11 @@
       "eligibility.nationalities",
       "details",
       "cycles[0].apply.url",
-      "cycles[0].label"
+      "cycles[0].label",
+      "funding.type"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -57,7 +58,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 9005,
-    "outputTokens": 1739
+    "inputTokens": 9009,
+    "outputTokens": 1752
   }
 }
