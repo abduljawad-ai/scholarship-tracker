@@ -1,8 +1,8 @@
 {
   "programId": "ministry-for-europe-and-foreign-affairs-campus-france",
   "seedId": "france-excellence-eiffel-scholarship",
-  "researchedAt": "2026-12-16T22:18:00.691Z",
-  "notes": "The France Excellence Eiffel Scholarship Program, run by Campus France, targets international students up to 29 years old for master’s studies and up to 35 years old for PhD studies. Applications are submitted through French higher‑education institutions, with the 2027 call opening in October 2026, deadline on 6 January 2027, and results announced from 12 April 2027.",
+  "researchedAt": "2026-12-17T22:18:00.034Z",
+  "notes": "The France Excellence Eiffel Scholarship Program is a prestigious initiative managed by Campus France on behalf of the French Ministry for Europe and Foreign Affairs. It supports international students pursuing Master's or PhD degrees in France. Applications must be submitted by French higher education institutions rather than directly by students.",
   "sources": [
     {
       "url": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
@@ -19,65 +19,51 @@
   ],
   "support": [
     {
-      "field": "cycles[0].dates.deadline",
-      "value": "2027-01-06",
-      "sourceUrl": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
-      "quote": "Deadline for the reception of applications by Campus France: January 6, 2027 included."
-    },
-    {
-      "field": "cycles[0].dates.resultsDate",
-      "value": "2027-04-12",
-      "sourceUrl": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
-      "quote": "Publication of results: from the 12th of April, 2027"
-    },
-    {
       "field": "eligibility.ageMax",
       "value": 35,
       "sourceUrl": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
       "quote": "rages applicants from foreign countries up to 29 years old at master’s level, and applicants up to 35 years old at PhD level."
     },
     {
-      "field": "cycles[0].dates.opens",
-      "value": "2026-10-01",
+      "field": "cycles[0].dates.deadline",
+      "value": "2027-01-06",
       "sourceUrl": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
-      "quote": "Opening of the call for applications: October 2026"
+      "quote": "Deadline for the reception of applications by Campus France: January 6, 2027 included."
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "eligibility.ageMax",
-        "problem": "The page specifies age limits (29 for master, 35 for PhD) which are not captured in the draft."
+        "field": "eligibility.nationalities",
+        "problem": "The provided source does not list Pakistan as an eligible nationality; the program is open to foreign students generally, but the draft incorrectly restricts it to PK."
       },
       {
-        "field": "cycles[0].dates.opens",
-        "problem": "The page specifies the opening date as October 2026, which is missing."
+        "field": "applicantStages",
+        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the program is for students enrolling in master's or PhD programs, meaning the applicant stages should be 'bachelor' (for master's applicants) and 'master' (for PhD applicants). However, the draft includes 'master' as an applicant stage for a master's level scholarship, which is incorrect."
       }
     ],
     "fixes": {
-      "eligibility.ageMax": null
+      "eligibility.nationalities": null
     },
     "passedFields": [
       "fundedLevels",
-      "applicantStages",
+      "eligibility.ageMax",
+      "eligibility.other",
       "details",
       "cycles[0].dates.deadline",
-      "cycles[0].dates.resultsDate",
-      "cycles[0].label",
-      "eligibility.ageMax",
-      "cycles[0].dates.opens"
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
-    "warning": null,
-    "independent": true
+    "keyLabel": "gemini:8",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 8473,
-    "outputTokens": 3060
+    "inputTokens": 8974,
+    "outputTokens": 2326
   }
 }
