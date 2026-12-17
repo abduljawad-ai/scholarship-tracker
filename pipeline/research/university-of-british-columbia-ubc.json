@@ -1,8 +1,8 @@
 {
   "programId": "university-of-british-columbia-ubc",
   "seedId": "ubc-international-scholars-program",
-  "researchedAt": "2026-12-16T22:18:00.691Z",
-  "notes": "The International Scholars Program at the University of British Columbia (UBC) provides financial support for international undergraduate students. The program requires a specific application process separate from the general university admission, with deadlines for both the application and supporting documents.",
+  "researchedAt": "2026-12-17T22:18:00.034Z",
+  "notes": "The International Scholars Program at UBC is an award for international undergraduate applicants, with an application deadline of December 2 (extended) and a separate document deadline of January 31. Early submission is encouraged, and nominators must provide recommendations before the deadline. The scholarship details are limited, so many fields remain unspecified.",
   "sources": [
     {
       "url": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/",
@@ -13,16 +13,34 @@
   ],
   "support": [
     {
-      "field": "guide.tips",
+      "field": "guide.steps[0]",
+      "value": "Submit your International Scholars Program application by December 2 at 12:00PM PCT (deadline extended).",
+      "sourceUrl": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/",
+      "quote": "Submit your International Scholars Program application by December 2 at 12:00PM PCT (deadline extended)."
+    },
+    {
+      "field": "guide.steps[1]",
+      "value": "The nominator and teacher recommendations need to be completed and submitted a few days before November 15 December 2 (deadline extended).",
+      "sourceUrl": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/",
+      "quote": "The nominator and teacher recommendations need to be completed and submitted a few days before November 15 December 2 (deadline extended)"
+    },
+    {
+      "field": "guide.tips[0]",
       "value": "Applications started shortly before the deadline are less likely to be successful, so beginning early will help ensure you have enough time to complete each step carefully.",
       "sourceUrl": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/",
       "quote": "Applications started shortly before the deadline are less likely to be successful, so beginning early will help ensure you have enough time to complete each step carefully."
     },
     {
-      "field": "guide.documents",
-      "value": "The nominator and teacher recommendations need to be completed and submitted a few days before November 15 December 2 (deadline extended)",
+      "field": "guide.tips[1]",
+      "value": "It’s recommended to submit well in advance of the deadline in case of technical difficulties.",
       "sourceUrl": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/",
-      "quote": "The nominator and teacher recommendations need to be completed and submitted a few days before November 15 December 2 (deadline extended)"
+      "quote": "It’s recommended to submit well in advance of the deadline in case of technical difficulties."
+    },
+    {
+      "field": "guide.timeline[0]",
+      "value": "As a UBC International Scholars Program applicant, your document deadline is January 31 and not the date listed in the “Your UBC Application – Next Steps” email.",
+      "sourceUrl": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/",
+      "quote": "As a UBC International Scholars Program applicant, your document deadline is January 31 and not the date listed in the “Your UBC Application – Next Steps” email."
     }
   ],
   "verifier": {
@@ -30,39 +48,56 @@
     "problems": [
       {
         "field": "cycles[0].status",
-        "problem": "The page states that applications for September 2027 are now closed."
+        "problem": "The page states that applications for September 2027 are closed, so the status should be closed."
       },
       {
         "field": "cycles[0].dates.deadline",
-        "problem": "The deadline for the current cycle is not provided; the page mentions a past deadline of December 2."
+        "problem": "The deadline for the International Scholars Program is December 2."
+      },
+      {
+        "field": "guide.steps",
+        "problem": "The guide.steps array is empty despite supporting facts being provided."
+      },
+      {
+        "field": "guide.tips",
+        "problem": "The guide.tips array is empty despite supporting facts being provided."
+      },
+      {
+        "field": "guide.timeline",
+        "problem": "The guide.timeline array is empty despite supporting facts being provided."
       }
     ],
     "fixes": {
       "cycles[0].status": "closed",
-      "cycles[0].dates.deadline": null
+      "guide.steps": [
+        "Submit your International Scholars Program application by December 2 at 12:00PM PCT (deadline extended).",
+        "The nominator and teacher recommendations need to be completed and submitted a few days before December 2 (deadline extended)."
+      ],
+      "guide.tips": [
+        "Applications started shortly before the deadline are less likely to be successful, so beginning early will help ensure you have enough time to complete each step carefully.",
+        "It’s recommended to submit well in advance of the deadline in case of technical difficulties."
+      ],
+      "guide.timeline": [
+        "As a UBC International Scholars Program applicant, your document deadline is January 31 and not the date listed in the “Your UBC Application – Next Steps” email."
+      ]
     },
     "passedFields": [
-      "fundedLevels",
-      "applicantStages",
-      "fields",
       "eligibility.nationalities",
-      "eligibility.other",
-      "guide.documents",
+      "cycles[0].status",
+      "guide.steps",
       "guide.tips",
-      "details",
-      "cycles[0].label",
-      "cycles[0].status"
+      "guide.timeline"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
-    "warning": "same-provider-key",
-    "independent": false
+    "keyLabel": "gemini:1",
+    "warning": null,
+    "independent": true
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 7725,
-    "outputTokens": 2108
+    "inputTokens": 7935,
+    "outputTokens": 3995
   }
 }

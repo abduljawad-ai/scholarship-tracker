@@ -586,7 +586,7 @@
         "2026-12-15": 75,
         "2026-12-16": 96,
         "2026-12-17": 123,
-        "2026-12-18": 60
+        "2026-12-18": 62
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -606,7 +606,7 @@
         "2026-12-15": 232408,
         "2026-12-16": 310866,
         "2026-12-17": 391020,
-        "2026-12-18": 205720
+        "2026-12-18": 211410
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -671,7 +671,7 @@
             "2026-12-15": 26,
             "2026-12-16": 32,
             "2026-12-17": 43,
-            "2026-12-18": 19
+            "2026-12-18": 20
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -691,7 +691,7 @@
             "2026-12-15": 84687,
             "2026-12-16": 102500,
             "2026-12-17": 134534,
-            "2026-12-18": 64700
+            "2026-12-18": 66410
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -717,7 +717,7 @@
             "2026-12-15": 25,
             "2026-12-16": 31,
             "2026-12-17": 40,
-            "2026-12-18": 21
+            "2026-12-18": 22
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -737,7 +737,7 @@
             "2026-12-15": 80692,
             "2026-12-16": 102757,
             "2026-12-17": 133248,
-            "2026-12-18": 71332
+            "2026-12-18": 75312
           },
           "cooldownUntil": "2026-12-10T22:36:41.257Z",
           "lastError": "lease failed",
@@ -6445,7 +6445,7 @@
     "national-university-of-computer-and-emerging-sciences-fast-n": {
       "seedId": "fast-nuces-financial-aid-study-loans",
       "programId": "national-university-of-computer-and-emerging-sciences-fast-n",
-      "status": "researching",
+      "status": "blocked",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -6466,12 +6466,12 @@
         "https://nu.edu.pk/": "ac26ec1ed50184a28ac402b3c870e5978d209f76bb25b2c4ed8031f1c7f53403"
       },
       "lastResearchedAt": "2026-12-16T22:18:00.691Z",
-      "turns": 27,
+      "turns": 28,
       "fetches": 14,
       "searches": 0,
-      "inputTokens": 56283,
-      "outputTokens": 13289,
-      "lastError": null,
+      "inputTokens": 56586,
+      "outputTokens": 13489,
+      "lastError": "no page read",
       "updatedAt": "2026-12-17T22:18:00.034Z"
     },
     "australian-government-department-of-foreign-affairs-and-trad": {
@@ -6995,22 +6995,17 @@
     "university-of-british-columbia-ubc": {
       "seedId": "ubc-international-scholars-program",
       "programId": "university-of-british-columbia-ubc",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
-        "fundedLevels",
-        "applicantStages",
-        "fields",
         "eligibility.nationalities",
-        "eligibility.other",
-        "guide.documents",
+        "cycles[0].status",
+        "guide.steps",
         "guide.tips",
-        "details",
-        "cycles[0].label",
-        "cycles[0].status"
+        "guide.timeline"
       ],
       "attempts": 32,
-      "notes": "The International Scholars Program at the University of British Columbia (UBC) provides financial support for international undergraduate students. The program requires a specific application process separate from the general university admission, with deadlines for both the application and supporting documents.",
+      "notes": "The International Scholars Program at UBC is an award for international undergraduate applicants, with an application deadline of December 2 (extended) and a separate document deadline of January 31. Early submission is encouraged, and nominators must provide recommendations before the deadline. The scholarship details are limited, so many fields remain unspecified.",
       "sources": [
         "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/"
       ],
@@ -7018,12 +7013,12 @@
         "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/": "b9d58dd7f0135807090d30725b793491a8b23595d6a0a73a00cf88e0f0a42b24",
         "https://undergraduatescholarships.ubc.ca/prog/2027_international_scholars_program_application/": "968f410b3e708c634d5dfdd18bd5ee2f52899abcee4a9b6aeabd3252f6a17b44"
       },
-      "lastResearchedAt": "2026-12-16T22:18:00.691Z",
-      "turns": 82,
-      "fetches": 32,
+      "lastResearchedAt": "2026-12-17T22:18:00.034Z",
+      "turns": 85,
+      "fetches": 33,
       "searches": 3,
-      "inputTokens": 190260,
-      "outputTokens": 52556,
+      "inputTokens": 198195,
+      "outputTokens": 56551,
       "lastError": null,
       "updatedAt": "2026-12-17T22:18:00.034Z"
     },
