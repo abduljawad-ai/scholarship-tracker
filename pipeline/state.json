@@ -586,7 +586,7 @@
         "2026-12-15": 75,
         "2026-12-16": 96,
         "2026-12-17": 123,
-        "2026-12-18": 40
+        "2026-12-18": 41
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -606,7 +606,7 @@
         "2026-12-15": 232408,
         "2026-12-16": 310866,
         "2026-12-17": 391020,
-        "2026-12-18": 144653
+        "2026-12-18": 149439
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -671,7 +671,7 @@
             "2026-12-15": 26,
             "2026-12-16": 32,
             "2026-12-17": 43,
-            "2026-12-18": 13
+            "2026-12-18": 14
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -691,7 +691,7 @@
             "2026-12-15": 84687,
             "2026-12-16": 102500,
             "2026-12-17": 134534,
-            "2026-12-18": 45398
+            "2026-12-18": 50184
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -6569,16 +6569,24 @@
     "tempus-public-foundation-ministry-of-foreign-affairs-and-tra": {
       "seedId": "stipendium-hungaricum-programme",
       "programId": "tempus-public-foundation-ministry-of-foreign-affairs-and-tra",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
+        "fundedLevels",
+        "applicantStages",
+        "fields",
+        "eligibility.nationalities",
+        "eligibility.other",
+        "guide.documents",
         "details",
         "cycles[0].apply.url",
         "cycles[0].label",
-        "cycles[0].dates.deadline"
+        "cycles[0].dates.deadline",
+        "funding.tuitionCovered",
+        "funding.type"
       ],
       "attempts": 32,
-      "notes": "The Stipendium Hungaricum Scholarship Programme is administered by the Tempus Public Foundation in Hungary. Applications are submitted online, with required documents including a mandatory medical certificate. Holders must meet a credit minimum and complete a compulsory Hungarian language course.",
+      "notes": "The Stipendium Hungaricum Scholarship Programme is managed by the Tempus Public Foundation and the Ministry of Foreign Affairs and Trade of Hungary. It provides opportunities for international students to pursue higher education in Hungary. The application process is conducted entirely through an online system, and applicants are required to submit various documents, including a medical certificate. Scholarship holders are subject to specific academic requirements, such as a credit minimum and a mandatory Hungarian language course.",
       "sources": [
         "https://stipendiumhungaricum.hu/apply/",
         "https://stipendiumhungaricum.hu/"
@@ -6591,12 +6599,12 @@
         "https://stipendiumhungaricum.hu/wp-content/uploads/2025/10/BA_MA_OTM_Call_for_Applications_2026_27.pdf": "1642e705b8dea778ed224b85597bfdce93ea7263b60a65136ebee474cc264a89",
         "https://stipendiumhungaricum.hu/": "067591bae535b83f3cb1964c08ef47189626ff5d131403aa4351c8f483840fda"
       },
-      "lastResearchedAt": "2026-12-16T22:18:00.691Z",
-      "turns": 116,
-      "fetches": 63,
+      "lastResearchedAt": "2026-12-17T22:18:00.034Z",
+      "turns": 120,
+      "fetches": 65,
       "searches": 5,
-      "inputTokens": 284492,
-      "outputTokens": 85677,
+      "inputTokens": 294835,
+      "outputTokens": 88286,
       "lastError": null,
       "updatedAt": "2026-12-17T22:18:00.034Z"
     },
