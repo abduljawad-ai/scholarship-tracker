@@ -1,8 +1,8 @@
 {
   "programId": "king-abdullah-university-of-science-and-technology-kaust",
   "seedId": "kaust-fellowship-saudi-arabia",
-  "researchedAt": "2026-12-16T22:18:00.691Z",
-  "notes": "The KAUST Fellowship page returned a 404 error, providing only generic navigation text about KAUST as a graduate research university. No specific information on eligibility, funding, application dates, or process was available, so the draft contains only confirmed facts and leaves most fields empty or null.",
+  "researchedAt": "2026-12-17T22:18:00.034Z",
+  "notes": "The KAUST Fellowship is a graduate research program at King Abdullah University of Science and Technology in Saudi Arabia, covering various scientific and engineering disciplines. The provided official page excerpt was a 404 error page, resulting in no specific eligibility, funding, or cycle details being available.",
   "sources": [
     {
       "url": "https://www.kaust.edu.sa/en/study/fellowship",
@@ -16,25 +16,37 @@
     "ok": false,
     "problems": [
       {
-        "field": "cycles",
-        "problem": "The provided URL is a 404 error page and does not contain information about a specific fellowship program, its cycles, or application details."
+        "field": "applicantStages",
+        "problem": "The draft lists 'master' as an applicant stage for a program that funds master's degrees, which is incorrect; applicants for a master's degree must hold a bachelor's degree."
+      },
+      {
+        "field": "eligibility.nationalities",
+        "problem": "The provided source does not mention eligibility for Pakistani students."
+      },
+      {
+        "field": "funding",
+        "problem": "The source does not provide information regarding funding, tuition coverage, or stipends."
       }
     ],
-    "fixes": {},
+    "fixes": {
+      "eligibility.nationalities": []
+    },
     "passedFields": [
+      "fundedLevels",
+      "fields",
       "details",
       "cycles[0].label"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:2",
-    "warning": null,
-    "independent": true
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6783,
-    "outputTokens": 2104
+    "inputTokens": 6957,
+    "outputTokens": 1428
   }
 }
