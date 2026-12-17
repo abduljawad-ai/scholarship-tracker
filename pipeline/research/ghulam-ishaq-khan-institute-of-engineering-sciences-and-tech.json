@@ -1,7 +1,7 @@
 {
   "programId": "ghulam-ishaq-khan-institute-of-engineering-sciences-and-tech",
   "seedId": "giki-undergraduate-scholarships",
-  "researchedAt": "2026-12-16T22:18:00.691Z",
+  "researchedAt": "2026-12-17T22:18:00.034Z",
   "notes": "The Ghulam Ishaq Khan Institute of Engineering Sciences and Technology (GIKI) offers a variety of undergraduate scholarships and financial assistance programs for the 2025-26 academic year. These include merit-based awards, need-based financial aid, and specific scholarships for female students and students from particular regions or backgrounds. Applications for most scholarships are processed after admission, though some merit-based awards are determined at the time of admission.",
   "sources": [
     {
@@ -23,6 +23,12 @@
       "value": "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/",
       "sourceUrl": "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/",
       "quote": "A summary of scholarship opportunities available to GIK Institute undergraduate students."
+    },
+    {
+      "field": "eligibility.other",
+      "value": "KP domiciled with annual family income less than Rs. 1,200,000",
+      "sourceUrl": "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/",
+      "quote": "KP domiciled with annual family income less than Rs. 1,200,000"
     }
   ],
   "verifier": {
@@ -30,11 +36,11 @@
     "problems": [
       {
         "field": "eligibility.other",
-        "problem": "The draft includes 'Needy students (2nd year onwards)' and 'Need basis' which are not listed in the provided scholarship criteria excerpt."
+        "problem": "The list contains redundant and vague entries like 'Need-cum-merit basis', 'Needy students (2nd year onwards)', and 'Need basis' which are not specific eligibility criteria listed in the source table."
       },
       {
         "field": "funding.otherBenefits",
-        "problem": "The draft includes 'Partially Funded' and 'Tuition Fee' as benefits, but the provided excerpt only lists 'Fully Funded' for the specific scholarships mentioned."
+        "problem": "The list includes 'Partially Funded' which contradicts the source table where all listed scholarships are explicitly marked as 'Fully Funded'."
       }
     ],
     "fixes": {
@@ -44,11 +50,11 @@
         "Eligible for Financial Assistance of GIK; rural area",
         "KP domiciled with annual family income less than Rs. 840,000",
         "Engineering: Top 18 positions in admission test. Management Sciences: Top 2 positions in admission test.",
-        "Engineering: Top 7 females. Management: Top 3 females.",
-        "Need-cum-merit basis"
+        "Engineering: Top 7 females. Management: Top 3 females."
       ],
       "funding.otherBenefits": [
-        "Fully Funded"
+        "Fully Funded",
+        "Tuition Fee"
       ]
     },
     "passedFields": [
@@ -64,7 +70,7 @@
       "funding.otherBenefits"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -72,7 +78,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 10119,
-    "outputTokens": 2572
+    "inputTokens": 10126,
+    "outputTokens": 2764
   }
 }
