@@ -1,41 +1,58 @@
 {
   "programId": "chevening",
   "seedId": "program:chevening",
-  "researchedAt": "2026-12-09T22:17:52.893Z",
-  "notes": "The Chevening SIDS Scholarship offers outstanding individuals from Small Island Developing States a one‑year master’s degree in the UK, with all standard Chevening benefits plus additional support. Applicants must apply through the regular Chevening process and study courses that address national development priorities such as human rights, climate change, economic growth, and supportive societies.",
+  "researchedAt": "2026-12-17T22:18:00.034Z",
+  "notes": "The Chevening SIDS Scholarship is a specialized opportunity for individuals from Commonwealth Small Island Developing States to pursue a one-year master's degree in the UK, focusing on national development priorities such as climate change, economic growth, and human rights.",
   "sources": [
     {
       "url": "https://www.chevening.org/sids-chevening-scholarship/",
-      "title": null,
+      "title": "Chevening SIDS Scholarship | Chevening",
       "parentUrl": null,
       "class": "official-provider"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "guide.steps",
+      "value": "To be considered for the Chevening SIDS Scholarship, apply for a Chevening Scholarship through the standard application process.",
+      "sourceUrl": "https://www.chevening.org/sids-chevening-scholarship/",
+      "quote": "To be considered for the Chevening SIDS Scholarship, apply for a Chevening Scholarship through the standard application process."
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "details",
-        "problem": "The benefits paragraph is truncated and incomplete."
+        "field": "applicantStages",
+        "problem": "The applicant must hold a bachelor's degree to pursue a master's degree; therefore, the applicant stage should be 'bachelor' only if they are currently completing it, but the draft lists it as the stage. However, the draft correctly identifies the funded level as master. The issue is that the applicant stage is usually the degree held, not the degree being applied for."
+      },
+      {
+        "field": "cycles[0].status",
+        "problem": "The status is set to 'upcoming' but no deadline or opening date is provided, making it impossible to verify the status."
       }
     ],
     "fixes": {},
     "passedFields": [
       "fundedLevels",
       "fields",
+      "eligibility.nationalities",
+      "eligibility.other",
+      "funding.type",
+      "funding.otherBenefits",
+      "guide.steps",
+      "details",
       "cycles[0].label"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:1",
-    "warning": null,
-    "independent": true
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6736,
-    "outputTokens": 2883
+    "inputTokens": 7022,
+    "outputTokens": 2003
   }
 }
