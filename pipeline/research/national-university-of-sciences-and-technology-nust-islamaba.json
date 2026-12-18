@@ -1,7 +1,7 @@
 {
   "programId": "national-university-of-sciences-and-technology-nust-islamaba",
   "seedId": "nust-need-based-financial-aid",
-  "researchedAt": "2026-12-17T22:18:00.034Z",
+  "researchedAt": "2026-12-18T22:18:13.324Z",
   "notes": "The NUST Need-Based Scholarship is a financial aid program provided by the National University of Sciences and Technology (NUST) in Pakistan, designed to support undergraduate students from underprivileged backgrounds to ensure they are not turned away due to a lack of financial resources.",
   "sources": [
     {
@@ -48,13 +48,18 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicantStages field should reflect the current level of the student, which is typically the level they are currently enrolled in for need-based aid, but the draft lists 'bachelor' as the applicant stage while the scholarship is for students already at NUST. If the scholarship is for current students, the stage should be 'bachelor' (as they are already enrolled), but if it is for incoming students, it should be 'intermediate'. Given the context of need-based aid for existing students, the current value is acceptable, but the field is often misused."
+        "problem": "The draft lists 'bachelor' as the applicant stage, but the scholarship is for students already enrolled in undergraduate programs (financial aid), which is acceptable, but the field 'applicantStages' should reflect the current status of the student. The current value is acceptable, but the field 'fields' contains items not explicitly listed as eligible for this specific scholarship in the provided excerpts."
+      },
+      {
+        "field": "fields",
+        "problem": "The list of fields is derived from the general NUST schools list, not specifically from the Need-Based Scholarship page. The scholarship page does not explicitly state that all these fields are eligible."
       }
     ],
-    "fixes": {},
+    "fixes": {
+      "fields": null
+    },
     "passedFields": [
       "fundedLevels",
-      "fields",
       "eligibility.nationalities",
       "eligibility.other",
       "funding.otherBenefits",
@@ -73,7 +78,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 8896,
-    "outputTokens": 2245
+    "inputTokens": 8899,
+    "outputTokens": 2219
   }
 }
