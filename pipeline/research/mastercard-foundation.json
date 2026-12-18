@@ -1,8 +1,8 @@
 {
   "programId": "mastercard-foundation",
   "seedId": "mastercard-foundation-scholars-program",
-  "researchedAt": "2026-12-17T22:18:00.034Z",
-  "notes": "The Mastercard Foundation Scholars Program is a global initiative implemented through a network of partner universities and NGOs. It provides comprehensive financial, academic, and psychosocial support to students from underrepresented backgrounds. The program does not have a centralized application process; instead, each partner institution manages its own selection and deadlines.",
+  "researchedAt": "2026-12-18T22:18:13.324Z",
+  "notes": "The Mastercard Foundation Scholars Program provides comprehensive financial, academic, and psychosocial support to students from underrepresented backgrounds. The program is implemented through a network of partner universities and NGOs, which manage their own application processes, deadlines, and eligibility criteria. The foundation does not provide direct financial support to individuals outside of these specific partner-managed programs.",
   "sources": [
     {
       "url": "https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/",
@@ -14,9 +14,15 @@
   "support": [
     {
       "field": "guide.steps",
-      "value": "Please check the Program website of the partner institution(s) of your choice for the specific deadline.",
+      "value": "Check the Program website of the partner institution(s) of your choice for the specific deadline.",
       "sourceUrl": "https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/",
       "quote": "Please check the Program website of the partner institution(s) of your choice for the specific deadline."
+    },
+    {
+      "field": "guide.tips",
+      "value": "The application process and decision-making are managed by each partner university in the Mastercard Foundation Scholars Program.",
+      "sourceUrl": "https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/",
+      "quote": "The application process and decision-making are managed by each partner university in the Mastercard Foundation Scholars Program."
     }
   ],
   "verifier": {
@@ -24,7 +30,7 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicantStages field incorrectly includes bachelor and master, which are the same as the fundedLevels. For a scholarship to pursue a higher degree, the applicant stage should be the level below the funded level."
+        "problem": "The applicantStages field incorrectly lists 'bachelor' as an applicant stage for a program that funds bachelor degrees; it should reflect the stage prior to the funded level (e.g., intermediate for bachelor)."
       }
     ],
     "fixes": {},
@@ -36,6 +42,7 @@
       "funding.type",
       "funding.otherBenefits",
       "guide.steps",
+      "guide.tips",
       "details",
       "cycles[0].label"
     ],
@@ -48,7 +55,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 7585,
-    "outputTokens": 2073
+    "inputTokens": 7743,
+    "outputTokens": 2106
   }
 }
