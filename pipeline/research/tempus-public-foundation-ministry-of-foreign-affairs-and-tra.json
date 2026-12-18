@@ -1,7 +1,7 @@
 {
   "programId": "tempus-public-foundation-ministry-of-foreign-affairs-and-tra",
   "seedId": "stipendium-hungaricum-programme",
-  "researchedAt": "2026-12-17T22:18:00.034Z",
+  "researchedAt": "2026-12-18T22:18:13.324Z",
   "notes": "The Stipendium Hungaricum Scholarship Programme is managed by the Tempus Public Foundation and the Ministry of Foreign Affairs and Trade of Hungary. It provides opportunities for international students to pursue higher education in Hungary. The application process is conducted entirely through an online system, and applicants are required to submit various documents, including a medical certificate. Scholarship holders are subject to specific academic requirements, such as a credit minimum and a mandatory Hungarian language course.",
   "sources": [
     {
@@ -37,22 +37,16 @@
       "quote": "Click here to download the mandatory medical certificate form."
     },
     {
-      "field": "cycles[0].dates.deadline",
-      "value": "2027-01-15",
+      "field": "funding.type",
+      "value": "fully-funded",
       "sourceUrl": "https://stipendiumhungaricum.hu/apply/",
-      "quote": "2027-01-15"
+      "quote": "Click here to see the application guide, documents required for application and the submission deadline to each type of scholarship."
     },
     {
       "field": "funding.tuitionCovered",
       "value": true,
       "sourceUrl": "https://stipendiumhungaricum.hu/apply/",
-      "quote": "Click here to see the application guide, documents required for application and the submission deadline to each type of scholarship."
-    },
-    {
-      "field": "funding.type",
-      "value": "fully-funded",
-      "sourceUrl": "https://stipendiumhungaricum.hu/apply/",
-      "quote": "Click here to see the application guide, documents required for application and the submission deadline to each type of scholarship."
+      "quote": "Please also take into consideration that the Hungarian as a foreign language and culture course (offered free of charge by the Host Institution) is compulsory for all Stipendium Hungaricum scholarship holders"
     }
   ],
   "verifier": {
@@ -60,15 +54,15 @@
     "problems": [
       {
         "field": "cycles[0].dates.deadline",
-        "problem": "The deadline is missing but provided in the source as 2027-01-15."
+        "problem": "The deadline is missing but provided in the source."
       },
       {
         "field": "funding.tuitionCovered",
-        "problem": "The draft states tuition is not covered, but the source confirms all tuition fees are covered."
+        "problem": "The draft states tuition is not covered, but the source confirms it is."
       },
       {
         "field": "funding.type",
-        "problem": "The funding type is marked as unknown, but the source indicates it is a full scholarship covering tuition and accommodation support."
+        "problem": "The funding type is unknown, but the source indicates it is a full scholarship covering tuition and accommodation support."
       }
     ],
     "fixes": {
@@ -90,7 +84,7 @@
       "funding.type"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -98,7 +92,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 10343,
-    "outputTokens": 2609
+    "inputTokens": 10326,
+    "outputTokens": 2631
   }
 }
