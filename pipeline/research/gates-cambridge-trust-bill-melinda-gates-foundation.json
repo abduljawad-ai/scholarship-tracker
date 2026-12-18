@@ -1,7 +1,7 @@
 {
   "programId": "gates-cambridge-trust-bill-melinda-gates-foundation",
   "seedId": "gates-cambridge-scholarship",
-  "researchedAt": "2026-12-17T22:18:00.034Z",
+  "researchedAt": "2026-12-18T22:18:13.324Z",
   "notes": "The Gates Cambridge Scholarship is an international programme at the University of Cambridge for outstanding postgraduate students who demonstrate social leadership and a commitment to improving the lives of others. Established in 2000 with a gift from the Gates Foundation, it supports students across various fields of study.",
   "sources": [
     {
@@ -36,25 +36,26 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicantStages field incorrectly lists 'bachelor' and 'master' as the current stage for applicants. The scholarship is for postgraduate study, meaning applicants must hold a bachelor's degree to apply for a master's, or a master's degree to apply for a PhD. The current draft implies students are currently in these stages, which is inconsistent with the requirement for postgraduate applicants."
+        "problem": "The applicant must hold a bachelor's degree to apply for a master's or PhD, so the applicant stage should be 'bachelor' only, not 'master'."
       },
       {
-        "field": "funding.type",
-        "problem": "The excerpt does not explicitly state the scholarship is 'fully-funded', only that it is an international scholarship programme."
+        "field": "funding.tuitionCovered",
+        "problem": "The draft claims tuition is covered, but the provided excerpts do not explicitly confirm this."
       }
     ],
     "fixes": {
-      "funding.type": null
+      "funding.tuitionCovered": null
     },
     "passedFields": [
       "fundedLevels",
       "fields",
       "eligibility.nationalities",
       "eligibility.other",
+      "funding.type",
       "details",
       "cycles[0].apply.url",
       "cycles[0].label",
-      "funding.type"
+      "funding.tuitionCovered"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:2",
@@ -65,7 +66,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 7137,
-    "outputTokens": 1793
+    "inputTokens": 7091,
+    "outputTokens": 1662
   }
 }
