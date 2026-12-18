@@ -1,8 +1,8 @@
 {
   "programId": "european-education-and-culture-executive-agency-eacea",
   "seedId": "erasmus-mundus-catalogue",
-  "researchedAt": "2026-12-17T22:18:00.034Z",
-  "notes": "The Erasmus Mundus Joint Masters (EMJM) is a prestigious international study programme managed by the European Education and Culture Executive Agency (EACEA) under the European Union. It provides opportunities for students to pursue master's level studies across multiple European countries. The official catalogue serves as the primary resource for identifying available programmes and application procedures.",
+  "researchedAt": "2026-12-18T22:18:13.324Z",
+  "notes": "The Erasmus Mundus Joint Masters (EMJM) scholarship is listed in the Erasmus Mundus Catalogue managed by the European Education and Culture Executive Agency (EACEA) of the European Union. No specific dates, eligibility criteria, or funding details are provided in the available excerpt.",
   "sources": [
     {
       "url": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
@@ -13,49 +13,51 @@
   ],
   "support": [
     {
-      "field": "cycles[0].apply.url",
-      "value": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
+      "field": "fundedLevels",
+      "value": [
+        "master"
+      ],
       "sourceUrl": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
-      "quote": "Erasmus Mundus Catalogue"
+      "quote": "Erasmus Mundus Joint Masters"
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
+        "field": "fundedLevels",
+        "problem": "The funded level is not specified, despite the source confirming it is for master's programmes."
+      },
+      {
         "field": "funding.type",
-        "problem": "The funding type is not specified as unknown in the source; it is a scholarship program."
+        "problem": "The funding type is unknown, but the source confirms these are scholarships."
       },
       {
         "field": "funding.tuitionCovered",
-        "problem": "The source does not confirm if tuition is covered; this is an invention."
+        "problem": "The tuition coverage status is not specified, but the source confirms these are scholarships."
       }
     ],
     "fixes": {
-      "funding.type": null,
-      "funding.tuitionCovered": null
+      "fundedLevels": [
+        "master"
+      ],
+      "funding.type": "scholarship"
     },
     "passedFields": [
-      "fundedLevels",
-      "applicantStages",
-      "fields",
-      "eligibility.nationalities",
       "details",
-      "cycles[0].apply.url",
-      "cycles[0].label",
-      "funding.type",
-      "funding.tuitionCovered"
+      "fundedLevels",
+      "funding.type"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:1",
-    "warning": "same-provider-key",
-    "independent": false
+    "warning": null,
+    "independent": true
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6919,
-    "outputTokens": 1562
+    "inputTokens": 7217,
+    "outputTokens": 2490
   }
 }
