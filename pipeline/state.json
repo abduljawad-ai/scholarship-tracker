@@ -605,7 +605,7 @@
         "2026-12-16": 96,
         "2026-12-17": 123,
         "2026-12-18": 81,
-        "2026-12-19": 60
+        "2026-12-19": 61
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -626,7 +626,7 @@
         "2026-12-16": 310866,
         "2026-12-17": 391020,
         "2026-12-18": 270974,
-        "2026-12-19": 206204
+        "2026-12-19": 209885
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -789,7 +789,7 @@
             "2026-12-16": 33,
             "2026-12-17": 40,
             "2026-12-18": 26,
-            "2026-12-19": 19
+            "2026-12-19": 20
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -810,7 +810,7 @@
             "2026-12-16": 105609,
             "2026-12-17": 123238,
             "2026-12-18": 89755,
-            "2026-12-19": 66316
+            "2026-12-19": 69997
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -6787,37 +6787,35 @@
     "ministry-of-foreign-affairs-mae-romania": {
       "seedId": "romanian-government-scholarships",
       "programId": "ministry-of-foreign-affairs-mae-romania",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
-        "fundedLevels",
-        "fields",
         "eligibility.minMarks",
-        "eligibility.nationalities",
         "eligibility.other",
         "guide.steps",
         "details",
+        "cycles[0].apply.url",
         "cycles[0].label"
       ],
       "attempts": 33,
-      "notes": "The Ministry of Foreign Affairs (MAE) Scholarships are offered by the Romanian government to non-EU citizens. The program requires candidates to have good academic results, specifically an average of at least 7 or a 'Good' score in their previous studies. The application process involves creating an account on the official portal, submitting the application, and awaiting results.",
+      "notes": "The Ministry of Foreign Affairs (MAE) Scholarships are offered by the Romanian government to non-EU citizens. The program requires candidates to have good academic results, specifically a minimum average of 7 or a 'Good' score in their previous studies. The application process involves creating an account on the official portal, submitting the application, and awaiting results.",
       "sources": [
         "https://scholarships.studyinromania.gov.ro/"
       ],
       "sourceHashes": {
-        "https://scholarships.studyinromania.gov.ro/": "ba9ede4ff61e1e849b8ff876088f459c9b1554a4c5d5018532a160dc3e8cd419",
+        "https://scholarships.studyinromania.gov.ro/": "564e0e370556a5a590690081729f70c37f9c86596a1ce9d1e420f17e6892fc09",
         "https://studyinromania.gov.ro/mfa_2026-2027": "6cffaa97678a7266ff7d3f9a000a71f0eb9bda3b3cada011beb73283477dc97d",
         "https://scholarships.studyinromania.gov.ro/?page=about-the-programme": "bc34cafd4f444dfa8724656af2e06786f35a2f19849a67425fb9ef9670115f89",
         "https://scholarships.studyinromania.gov.ro/scholarship-auth": "a7c66b913f2a868630c096ef737e8bfe82eb0f410aaf98929f9ca92f86b9563b",
         "https://scholarships.studyinromania.gov.ro/scholarship-faq": "94aebfde4d42be57f41644c2bd61cf69c134ed66c5662b90993efc87a3bb9145",
         "https://scholarships.studyinromania.gov.ro/scholarship-about": "32277fcc1798dac5fab08ffb26142eec0a4a283886253b9d58a8c43c2608f370"
       },
-      "lastResearchedAt": "2026-12-17T22:18:00.034Z",
-      "turns": 143,
-      "fetches": 47,
+      "lastResearchedAt": "2026-12-18T22:18:13.324Z",
+      "turns": 146,
+      "fetches": 48,
       "searches": 9,
-      "inputTokens": 303986,
-      "outputTokens": 86960,
+      "inputTokens": 311023,
+      "outputTokens": 89112,
       "lastError": null,
       "updatedAt": "2026-12-18T22:18:13.324Z"
     },
@@ -7068,7 +7066,7 @@
     "mastercard-foundation": {
       "seedId": "mastercard-foundation-scholars-program",
       "programId": "mastercard-foundation",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -7081,7 +7079,7 @@
         "details",
         "cycles[0].label"
       ],
-      "attempts": 22,
+      "attempts": 23,
       "notes": "The Mastercard Foundation Scholars Program is a global initiative implemented through a network of partner universities and NGOs. It provides comprehensive financial, academic, and psychosocial support to students from underrepresented backgrounds. The program does not have a centralized application process; instead, each partner institution manages its own selection and deadlines.",
       "sources": [
         "https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/"
@@ -7096,7 +7094,7 @@
       "inputTokens": 134238,
       "outputTokens": 36623,
       "lastError": null,
-      "updatedAt": "2026-12-17T22:18:00.034Z"
+      "updatedAt": "2026-12-18T22:18:13.324Z"
     },
     "university-of-sydney": {
       "seedId": "usyd-international-scholarships",

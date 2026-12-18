@@ -1,8 +1,8 @@
 {
   "programId": "ministry-of-foreign-affairs-mae-romania",
   "seedId": "romanian-government-scholarships",
-  "researchedAt": "2026-12-17T22:18:00.034Z",
-  "notes": "The Ministry of Foreign Affairs (MAE) Scholarships are offered by the Romanian government to non-EU citizens. The program requires candidates to have good academic results, specifically an average of at least 7 or a 'Good' score in their previous studies. The application process involves creating an account on the official portal, submitting the application, and awaiting results.",
+  "researchedAt": "2026-12-18T22:18:13.324Z",
+  "notes": "The Ministry of Foreign Affairs (MAE) Scholarships are offered by the Romanian government to non-EU citizens. The program requires candidates to have good academic results, specifically a minimum average of 7 or a 'Good' score in their previous studies. The application process involves creating an account on the official portal, submitting the application, and awaiting results.",
   "sources": [
     {
       "url": "https://scholarships.studyinromania.gov.ro/",
@@ -14,7 +14,13 @@
   "support": [
     {
       "field": "eligibility.other",
-      "value": "Candidates must have good results in education, respectively an average of the study years, for the last graduated school, of at least 7 (seven) corresponding to the scoring system in Romania or the 'Good' score",
+      "value": "Non-EU citizens",
+      "sourceUrl": "https://scholarships.studyinromania.gov.ro/",
+      "quote": "The annual scholarship programme for foreign citizens offered by the Romanian state, through the Ministry of Foreign Affairs, based on Government Decision no. 288/1993"
+    },
+    {
+      "field": "eligibility.minMarks",
+      "value": "7",
       "sourceUrl": "https://scholarships.studyinromania.gov.ro/",
       "quote": "Only candidates having good results in education, respectively an average of the study years, for the last graduated school, of at least 7 (seven) corresponding to the scoring system in Romania or the \"Good\" score, as the case, are eligible."
     },
@@ -25,41 +31,39 @@
       "quote": "1\nCreate an account"
     },
     {
-      "field": "guide.steps",
-      "value": "Apply for a scholarship",
+      "field": "cycles[0].apply.url",
+      "value": "https://scholarships.studyinromania.gov.ro/",
       "sourceUrl": "https://scholarships.studyinromania.gov.ro/",
-      "quote": "2\nApply for a scholarship"
-    },
-    {
-      "field": "guide.steps",
-      "value": "Get an answer",
-      "sourceUrl": "https://scholarships.studyinromania.gov.ro/",
-      "quote": "3\nGet an answer"
-    },
-    {
-      "field": "guide.steps",
-      "value": "Study in Romania",
-      "sourceUrl": "https://scholarships.studyinromania.gov.ro/",
-      "quote": "4\nStudy in Romania"
+      "quote": "Apply for Romania Government Scholarships | Study in Romania"
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
+        "field": "fundedLevels",
+        "problem": "The funded levels are missing despite the source mentioning scholarships for foreign citizens to study in Romania."
+      },
+      {
         "field": "applicantStages",
-        "problem": "The applicantStages field incorrectly lists bachelor and master as current stages for applicants who are applying for those same levels; applicants for bachelor should be intermediate, and applicants for master should be bachelor."
+        "problem": "The applicant stages are missing."
+      },
+      {
+        "field": "fields",
+        "problem": "The fields of study are missing."
       }
     ],
-    "fixes": {},
+    "fixes": {
+      "fundedLevels": null,
+      "applicantStages": null,
+      "fields": null
+    },
     "passedFields": [
-      "fundedLevels",
-      "fields",
       "eligibility.minMarks",
-      "eligibility.nationalities",
       "eligibility.other",
       "guide.steps",
       "details",
+      "cycles[0].apply.url",
       "cycles[0].label"
     ],
     "provider": "gemini",
@@ -71,7 +75,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 7145,
-    "outputTokens": 2083
+    "inputTokens": 7037,
+    "outputTokens": 2152
   }
 }
