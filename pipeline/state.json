@@ -137,7 +137,7 @@
         "2026-12-16": 38,
         "2026-12-17": 33,
         "2026-12-18": 18,
-        "2026-12-19": 5
+        "2026-12-19": 6
       },
       "tokensByDay": {
         "2026-12-01": 113911,
@@ -158,7 +158,7 @@
         "2026-12-16": 42949,
         "2026-12-17": 77036,
         "2026-12-18": 18711,
-        "2026-12-19": 466
+        "2026-12-19": 1064
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -449,7 +449,8 @@
             "2026-12-15": 3,
             "2026-12-16": 5,
             "2026-12-17": 4,
-            "2026-12-18": 2
+            "2026-12-18": 2,
+            "2026-12-19": 1
           },
           "tokensByDay": {
             "2026-12-01": 9154,
@@ -469,7 +470,8 @@
             "2026-12-15": 7425,
             "2026-12-16": 10823,
             "2026-12-17": 9731,
-            "2026-12-18": 982
+            "2026-12-18": 982,
+            "2026-12-19": 598
           },
           "cooldownUntil": "2026-12-01T18:02:01.890Z",
           "lastError": "lease failed",
@@ -595,7 +597,7 @@
         "2026-12-16": 96,
         "2026-12-17": 123,
         "2026-12-18": 81,
-        "2026-12-19": 12
+        "2026-12-19": 13
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -616,7 +618,7 @@
         "2026-12-16": 310866,
         "2026-12-17": 391020,
         "2026-12-18": 270974,
-        "2026-12-19": 51956
+        "2026-12-19": 56014
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -779,7 +781,7 @@
             "2026-12-16": 33,
             "2026-12-17": 40,
             "2026-12-18": 26,
-            "2026-12-19": 3
+            "2026-12-19": 4
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -800,7 +802,7 @@
             "2026-12-16": 105609,
             "2026-12-17": 123238,
             "2026-12-18": 89755,
-            "2026-12-19": 11060
+            "2026-12-19": 15118
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -6113,7 +6115,7 @@
     "institute-of-business-administration-iba-karachi": {
       "seedId": "iba-karachi-financial-assistance",
       "programId": "institute-of-business-administration-iba-karachi",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -6121,27 +6123,28 @@
         "eligibility.nationalities",
         "eligibility.other",
         "funding.type",
+        "funding.currency",
         "funding.otherBenefits",
         "guide.steps",
         "cycles[0].apply.url",
         "cycles[0].label"
       ],
       "attempts": 9,
-      "notes": "The IBA Karachi Financial Assistance Program provides need-based support to eligible students through four primary mechanisms: fee installment plans, Qarz-e-Hasna (interest-free loans), need-based scholarships, and the National Talent Hunt Program (NTHP). The program is administered by the Financial Assistance department, which supports approximately 43% of the student body.",
+      "notes": "The IBA Karachi Financial Assistance Program provides need-based support to eligible students through four primary mechanisms: the Fee Installment Plan, Qarz-e-Hasna (interest-free loans), need-based scholarships, and the National Talent Hunt Program (NTHP) Orientation. The program is administered by the Financial Assistance department, which offers guidance on application procedures and eligibility criteria for each specific support type.",
       "sources": [
         "https://www.iba.edu.pk/financialassistance/",
         "https://www.iba.edu.pk/"
       ],
       "sourceHashes": {
         "https://www.iba.edu.pk/financialassistance/": "23e6221b8deeef72dcd8209488be9d11a79c26bf9a2521833dd851492918f50f",
-        "https://www.iba.edu.pk/": "ad2b07c393a42541db05c4d52230b2db59cd5ef44624900feb08e2cd41e4556e"
+        "https://www.iba.edu.pk/": "0a9c16f60ba333d6596a6b13fbccb0c6cba969f8f8a46d22d8692dec07397384"
       },
-      "lastResearchedAt": "2026-12-16T22:18:00.691Z",
-      "turns": 26,
-      "fetches": 14,
+      "lastResearchedAt": "2026-12-18T22:18:13.324Z",
+      "turns": 30,
+      "fetches": 16,
       "searches": 0,
-      "inputTokens": 55076,
-      "outputTokens": 15604,
+      "inputTokens": 63911,
+      "outputTokens": 18040,
       "lastError": null,
       "updatedAt": "2026-12-18T22:18:13.324Z"
     },
@@ -7823,7 +7826,7 @@
     "hec-overseas-scholarships-ms-phd": {
       "seedId": "hec-overseas-scholarships-ms-phd",
       "programId": "hec-overseas-scholarships-ms-phd",
-      "status": "blocked",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -7834,7 +7837,7 @@
         "cycles[0].label",
         "funding.tuitionCovered"
       ],
-      "attempts": 3,
+      "attempts": 4,
       "notes": "The HEC Phase‑III overseas PhD scholarship provides up to USD 1,600 monthly maintenance allowance and up to USD 4,000 per year tuition support for a maximum of two years, with health‑insurance costs reimbursed on actual basis.",
       "sources": [
         "https://www.hec.gov.pk/english/scholarshipsgrants/OSSPhase-III/Pages/List-of-Foreign-Partner-Universities.aspx"
@@ -7848,8 +7851,8 @@
       "searches": 0,
       "inputTokens": 7645,
       "outputTokens": 3100,
-      "lastError": "no page read",
-      "updatedAt": "2026-12-16T22:18:00.691Z"
+      "lastError": null,
+      "updatedAt": "2026-12-18T22:18:13.324Z"
     },
     "hec-us-pakistan-knowledge-corridor": {
       "seedId": "hec-us-pakistan-knowledge-corridor",
