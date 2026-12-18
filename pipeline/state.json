@@ -605,7 +605,7 @@
         "2026-12-16": 96,
         "2026-12-17": 123,
         "2026-12-18": 81,
-        "2026-12-19": 74
+        "2026-12-19": 76
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -626,7 +626,7 @@
         "2026-12-16": 310866,
         "2026-12-17": 391020,
         "2026-12-18": 270974,
-        "2026-12-19": 247722
+        "2026-12-19": 254333
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -692,7 +692,7 @@
             "2026-12-16": 32,
             "2026-12-17": 43,
             "2026-12-18": 27,
-            "2026-12-19": 24
+            "2026-12-19": 25
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -713,7 +713,7 @@
             "2026-12-16": 102500,
             "2026-12-17": 134534,
             "2026-12-18": 89192,
-            "2026-12-19": 86098
+            "2026-12-19": 88716
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -789,7 +789,7 @@
             "2026-12-16": 33,
             "2026-12-17": 40,
             "2026-12-18": 26,
-            "2026-12-19": 24
+            "2026-12-19": 25
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -810,7 +810,7 @@
             "2026-12-16": 105609,
             "2026-12-17": 123238,
             "2026-12-18": 89755,
-            "2026-12-19": 80158
+            "2026-12-19": 84151
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -7128,17 +7128,25 @@
     "university-of-british-columbia-ubc": {
       "seedId": "ubc-international-scholars-program",
       "programId": "university-of-british-columbia-ubc",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
+        "fundedLevels",
+        "applicantStages",
+        "fields",
         "eligibility.nationalities",
-        "cycles[0].status",
+        "eligibility.other",
         "guide.steps",
+        "guide.documents",
         "guide.tips",
-        "guide.timeline"
+        "guide.timeline",
+        "details",
+        "cycles[0].label",
+        "cycles[0].status",
+        "cycles[0].dates.deadline"
       ],
       "attempts": 33,
-      "notes": "The International Scholars Program at UBC is an award for international undergraduate applicants, with an application deadline of December 2 (extended) and a separate document deadline of January 31. Early submission is encouraged, and nominators must provide recommendations before the deadline. The scholarship details are limited, so many fields remain unspecified.",
+      "notes": "The International Scholars Program at the University of British Columbia (UBC) provides financial support for international undergraduate students. The program requires a specific application process separate from the general university admission, with a primary deadline of December 2.",
       "sources": [
         "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/"
       ],
@@ -7146,12 +7154,12 @@
         "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/": "b9d58dd7f0135807090d30725b793491a8b23595d6a0a73a00cf88e0f0a42b24",
         "https://undergraduatescholarships.ubc.ca/prog/2027_international_scholars_program_application/": "968f410b3e708c634d5dfdd18bd5ee2f52899abcee4a9b6aeabd3252f6a17b44"
       },
-      "lastResearchedAt": "2026-12-17T22:18:00.034Z",
-      "turns": 85,
-      "fetches": 33,
+      "lastResearchedAt": "2026-12-18T22:18:13.324Z",
+      "turns": 88,
+      "fetches": 34,
       "searches": 3,
-      "inputTokens": 198195,
-      "outputTokens": 56551,
+      "inputTokens": 206153,
+      "outputTokens": 59002,
       "lastError": null,
       "updatedAt": "2026-12-18T22:18:13.324Z"
     },
@@ -8575,7 +8583,7 @@
     "chinese-government-scholarship-programme-type-a-for-academic-2026": {
       "seedId": "program:chinese-government-scholarship-programme-type-a-for-academic-2026",
       "programId": "chinese-government-scholarship-programme-type-a-for-academic-2026",
-      "status": "blocked",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -8589,7 +8597,7 @@
         "funding.type",
         "funding.tuitionCovered"
       ],
-      "attempts": 3,
+      "attempts": 4,
       "notes": "The Chinese Government Scholarship Programme (Type-A) for the 2027–28 academic year is offered through the Higher Education Commission (HEC) of Pakistan for Pakistani/AJK nationals. Applicants are required to obtain valid HAT or USAT test scores before applying via the Learning Opportunities Abroad (LOA) portal.",
       "sources": [
         "https://www.hec.gov.pk/english/scholarshipsgrants/lao/pages/default.aspx"
@@ -8603,8 +8611,8 @@
       "searches": 0,
       "inputTokens": 7126,
       "outputTokens": 2080,
-      "lastError": "no page read",
-      "updatedAt": "2026-12-16T22:18:00.691Z"
+      "lastError": null,
+      "updatedAt": "2026-12-18T22:18:13.324Z"
     },
     "federal-commission-for-scholarships-for-foreign-students-fcs-2026": {
       "seedId": "candidate:federal-commission-for-scholarships-for-foreign-students-fcs-2026",
@@ -8919,7 +8927,7 @@
     "applications-open-for-2027-fulbright-scholarship-program-2026": {
       "seedId": "program:applications-open-for-2027-fulbright-scholarship-program-2026",
       "programId": "applications-open-for-2027-fulbright-scholarship-program-2026",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -8934,7 +8942,7 @@
         "cycles[0].label",
         "cycles[0].apply.url"
       ],
-      "attempts": 2,
+      "attempts": 3,
       "notes": "The 2027 Fulbright Student Program, managed by the United States Educational Foundation in Pakistan (USEFP), provides funding for graduate studies in the United States for Pakistani students. The program is jointly funded by the US and Pakistani governments and covers tuition, living expenses, insurance, and air travel. Applications are open for all fields of study, with a particular focus on science, technology, AI, trade, economics, and natural resource management, while excluding clinical medicine.",
       "sources": [
         "https://tribune.com.pk/story/2593609/applications-open-for-2027-fulbright-scholarship-program"
@@ -8949,7 +8957,7 @@
       "inputTokens": 14717,
       "outputTokens": 5618,
       "lastError": null,
-      "updatedAt": "2026-12-17T22:18:00.034Z"
+      "updatedAt": "2026-12-18T22:18:13.324Z"
     }
   },
   "lastSuccessfulRun": "2026-11-29T15:19:40.113Z"
