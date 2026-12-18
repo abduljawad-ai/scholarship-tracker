@@ -1,8 +1,8 @@
 {
   "programId": "ytb-islamic-development-bank-isdb-joint-scholarship-program-",
   "seedId": "program:ytb-islamic-development-bank-isdb-joint-scholarship-program-",
-  "researchedAt": "2026-12-17T22:18:00.034Z",
-  "notes": "The YTB – Islamic Development Bank (ISDB) Joint Scholarship Program 2026 is a co-funded initiative by the Presidency for Turks Abroad and Related Communities (YTB) and the Islamic Development Bank (IsDB). It supports high-achieving students from IsDB member countries and Muslim communities globally to pursue education in Türkiye, focusing on fields aligned with Sustainable Development Goals.",
+  "researchedAt": "2026-12-18T22:18:13.324Z",
+  "notes": "The YTB – Islamic Development Bank (ISDB) Joint Scholarship Program 2026 is a collaborative initiative between the Presidency for Turks Abroad and Related Communities (YTB) and the Islamic Development Bank (IsDB). It supports high-achieving students from IsDB member countries and Muslim communities in other nations to pursue education at prestigious Turkish universities, focusing on fields aligned with Sustainable Development Goals.",
   "sources": [
     {
       "url": "https://www.turkiyeburslari.gov.tr/announcements/ytb-islamic-development-bank-isdb-joint-scholarship-program-2026-applicaiton-period-122",
@@ -23,6 +23,18 @@
       "value": "2026-02-20",
       "sourceUrl": "https://www.turkiyeburslari.gov.tr/announcements/ytb-islamic-development-bank-isdb-joint-scholarship-program-2026-applicaiton-period-122",
       "quote": "Application Dates: 10 January – 20 February 2026"
+    },
+    {
+      "field": "guide.steps",
+      "value": "Applications to the joint scholarship program are accepted only through the Türkiye Scholarships official website.",
+      "sourceUrl": "https://www.turkiyeburslari.gov.tr/announcements/ytb-islamic-development-bank-isdb-joint-scholarship-program-2026-applicaiton-period-122",
+      "quote": "Applications to the joint scholarship program are accepted only through the Türkiye Scholarships official website."
+    },
+    {
+      "field": "guide.timeline",
+      "value": "Application Dates: 10 January – 20 February 2026",
+      "sourceUrl": "https://www.turkiyeburslari.gov.tr/announcements/ytb-islamic-development-bank-isdb-joint-scholarship-program-2026-applicaiton-period-122",
+      "quote": "Application Dates: 10 January – 20 February 2026"
     }
   ],
   "verifier": {
@@ -30,11 +42,11 @@
     "problems": [
       {
         "field": "fundedLevels",
-        "problem": "The field is empty but the source confirms scholarships are offered at Associate, Bachelor, Master’s, and PhD levels."
+        "problem": "The source document includes 'Associate' level, which is missing from the draft."
       },
       {
-        "field": "apply.url",
-        "problem": "The field is null but the source indicates applications are accepted through the Türkiye Scholarships official website."
+        "field": "applicantStages",
+        "problem": "The draft lists 'intermediate', 'bachelor', and 'master' as applicant stages, but the source does not specify these as the required current stages for applicants."
       }
     ],
     "fixes": {
@@ -43,7 +55,8 @@
         "bachelor",
         "master",
         "phd"
-      ]
+      ],
+      "applicantStages": null
     },
     "passedFields": [
       "fields",
@@ -51,6 +64,8 @@
       "eligibility.other",
       "funding.type",
       "funding.otherBenefits",
+      "guide.steps",
+      "guide.timeline",
       "details",
       "cycles[0].dates.opens",
       "cycles[0].dates.deadline",
@@ -58,7 +73,7 @@
       "fundedLevels"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -66,7 +81,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 8123,
-    "outputTokens": 2375
+    "inputTokens": 8466,
+    "outputTokens": 2689
   }
 }
