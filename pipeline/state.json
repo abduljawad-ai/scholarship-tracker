@@ -605,7 +605,7 @@
         "2026-12-16": 96,
         "2026-12-17": 123,
         "2026-12-18": 81,
-        "2026-12-19": 79
+        "2026-12-19": 80
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -626,7 +626,7 @@
         "2026-12-16": 310866,
         "2026-12-17": 391020,
         "2026-12-18": 270974,
-        "2026-12-19": 261552
+        "2026-12-19": 265507
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -789,7 +789,7 @@
             "2026-12-16": 33,
             "2026-12-17": 40,
             "2026-12-18": 26,
-            "2026-12-19": 25
+            "2026-12-19": 26
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -810,7 +810,7 @@
             "2026-12-16": 105609,
             "2026-12-17": 123238,
             "2026-12-18": 89755,
-            "2026-12-19": 84151
+            "2026-12-19": 88106
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -8743,7 +8743,7 @@
     "helmut-schmidt-programme-master-s-scholarships-for-public-po-2026": {
       "seedId": "program:helmut-schmidt-programme-master-s-scholarships-for-public-po-2026",
       "programId": "helmut-schmidt-programme-master-s-scholarships-for-public-po-2026",
-      "status": "blocked",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -8756,7 +8756,7 @@
         "cycles[0].dates.deadline",
         "cycles[0].label"
       ],
-      "attempts": 2,
+      "attempts": 3,
       "notes": "The Helmut‑Schmidt‑Programme offers fully‑supported master’s scholarships for public policy and good governance to graduates from developing and emerging countries, aiming to foster good governance and civil‑society structures. Applicants must hold a bachelor’s degree with above‑average grades and relevant practical experience. The programme runs from September/October 2027, with applications open 1 June 2026 until 31 July 2026.",
       "sources": [
         "https://static.daad.de/media/daad_de/pdfs_nicht_barrierefrei/in-deutschland-studieren-forschen-lehren/daad_helmut_schmidt_programme_current_announcement.pdf"
@@ -8770,8 +8770,8 @@
       "searches": 0,
       "inputTokens": 7765,
       "outputTokens": 3493,
-      "lastError": "no page read",
-      "updatedAt": "2026-12-17T22:18:00.034Z"
+      "lastError": null,
+      "updatedAt": "2026-12-18T22:18:13.324Z"
     },
     "chevening": {
       "seedId": "program:chevening",
@@ -8927,35 +8927,30 @@
     "applications-open-for-2027-fulbright-scholarship-program-2026": {
       "seedId": "program:applications-open-for-2027-fulbright-scholarship-program-2026",
       "programId": "applications-open-for-2027-fulbright-scholarship-program-2026",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
-        "fundedLevels",
-        "applicantStages",
         "fields",
-        "eligibility.nationalities",
-        "eligibility.other",
         "funding.type",
-        "funding.otherBenefits",
-        "details",
         "cycles[0].dates.deadline",
+        "cycles[0].apply.url",
         "cycles[0].label",
-        "cycles[0].apply.url"
+        "fundedLevels"
       ],
       "attempts": 3,
-      "notes": "The 2027 Fulbright Student Program, managed by the United States Educational Foundation in Pakistan (USEFP), provides funding for graduate studies in the United States for Pakistani students. The program is jointly funded by the US and Pakistani governments and covers tuition, living expenses, insurance, and air travel. Applications are open for all fields of study, with a particular focus on science, technology, AI, trade, economics, and natural resource management, while excluding clinical medicine.",
+      "notes": "The 2027 Fulbright Student Program, administered by the United States Educational Foundation in Pakistan (USEFP), offers fully‑funded graduate study scholarships to Pakistani applicants across all fields, with a focus on science, technology, AI, trade, economics, natural resource management and non‑clinical public health. Applications are submitted via the USEFP portal by 1 April 2026.",
       "sources": [
         "https://tribune.com.pk/story/2593609/applications-open-for-2027-fulbright-scholarship-program"
       ],
       "sourceHashes": {
-        "https://tribune.com.pk/story/2593609/applications-open-for-2027-fulbright-scholarship-program": "401e51123a0884e4a5c1175610d07aab8de6a47fef618df5f12d67a007afcabe"
+        "https://tribune.com.pk/story/2593609/applications-open-for-2027-fulbright-scholarship-program": "f7bbc646f000c2db41ae23443a937f8770ec9104e603256830ad5394c55a9025"
       },
-      "lastResearchedAt": "2026-12-17T22:18:00.034Z",
-      "turns": 6,
-      "fetches": 2,
+      "lastResearchedAt": "2026-12-18T22:18:13.324Z",
+      "turns": 9,
+      "fetches": 3,
       "searches": 0,
-      "inputTokens": 14717,
-      "outputTokens": 5618,
+      "inputTokens": 21939,
+      "outputTokens": 9050,
       "lastError": null,
       "updatedAt": "2026-12-18T22:18:13.324Z"
     },
