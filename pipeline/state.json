@@ -605,7 +605,7 @@
         "2026-12-16": 96,
         "2026-12-17": 123,
         "2026-12-18": 81,
-        "2026-12-19": 66
+        "2026-12-19": 69
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -626,7 +626,7 @@
         "2026-12-16": 310866,
         "2026-12-17": 391020,
         "2026-12-18": 270974,
-        "2026-12-19": 226105
+        "2026-12-19": 234245
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -692,7 +692,7 @@
             "2026-12-16": 32,
             "2026-12-17": 43,
             "2026-12-18": 27,
-            "2026-12-19": 22
+            "2026-12-19": 23
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -713,7 +713,7 @@
             "2026-12-16": 102500,
             "2026-12-17": 134534,
             "2026-12-18": 89192,
-            "2026-12-19": 78882
+            "2026-12-19": 82300
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -740,7 +740,7 @@
             "2026-12-16": 31,
             "2026-12-17": 40,
             "2026-12-18": 28,
-            "2026-12-19": 23
+            "2026-12-19": 24
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -761,7 +761,7 @@
             "2026-12-16": 102757,
             "2026-12-17": 133248,
             "2026-12-18": 92027,
-            "2026-12-19": 73814
+            "2026-12-19": 76130
           },
           "cooldownUntil": "2026-12-10T22:36:41.257Z",
           "lastError": "lease failed",
@@ -789,7 +789,7 @@
             "2026-12-16": 33,
             "2026-12-17": 40,
             "2026-12-18": 26,
-            "2026-12-19": 21
+            "2026-12-19": 22
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -810,7 +810,7 @@
             "2026-12-16": 105609,
             "2026-12-17": 123238,
             "2026-12-18": 89755,
-            "2026-12-19": 73409
+            "2026-12-19": 75815
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -7259,16 +7259,22 @@
     "international-cooperation-and-development-fund-taiwanicdf": {
       "seedId": "taiwan-icdf-higher-education-scholarship",
       "programId": "international-cooperation-and-development-fund-taiwanicdf",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
-      "passedFields": [],
+      "passedFields": [
+        "fundedLevels",
+        "fields",
+        "guide.steps",
+        "details",
+        "cycles[0].label"
+      ],
       "attempts": 33,
-      "notes": "The TaiwanICDF International Higher Education Scholarship Program is listed on the TaiwanICDF website, but the provided excerpt contains only navigation elements and no specific details about eligibility, funding amounts, application dates, or procedures.",
+      "notes": "The TaiwanICDF International Higher Education Scholarship Program is an initiative by the International Cooperation and Development Fund in Taiwan, offering support across various academic fields including Agriculture, Public Health, Education, ICT, Environment, and SMEs.",
       "sources": [
         "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2"
       ],
       "sourceHashes": {
-        "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2": "520c6620c172283fe8e31cd0c301c3237aa3baa591579052b82c7deeca4a5d4c",
+        "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2": "378ca71bf35237a89edc05f966c2eb57ca2070b718e49cf1aa03ba30c7360c60",
         "https://www.icdf.org.tw/wSite/ct?xItem=12505&ctNode=31561&mp=2": "7cdcc7924a2b28239f21e2f80d691f06be9988cf41c567e0f41dd892f11a96c7",
         "https://www.icdf.org.tw/wSite/np?ctNode=31562&mp=2": "62166f68e8d209ea5b61bbfa0402841bca93ff8c5057ad8623b6df8996d133c8",
         "https://www.icdf.org.tw/wSite/DownloadFile?file=f1796030405941.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v1.pdf&type=attach": "907553a864151b55c01dddaa5317ef00a5f043fe87097ad3f427fc07f727ff84",
@@ -7279,12 +7285,12 @@
         "https://www.icdf.org.tw/wSite/np?ctNode=31566&mp=2": "ed24fbd6e5e8ff897495c5c48b5265d02d79c64daa9c0e81c39df7e9cd2dd534",
         "https://web.icdf.org.tw/ICDF%5FTSP/WelcomeStart.aspx": "5db1dbf7a458ef1cee35a56bb0ca70ec2ba3e9761d6d11d3cd34088bf3a63416"
       },
-      "lastResearchedAt": "2026-12-17T22:18:00.034Z",
-      "turns": 110,
-      "fetches": 45,
+      "lastResearchedAt": "2026-12-18T22:18:13.324Z",
+      "turns": 113,
+      "fetches": 46,
       "searches": 13,
-      "inputTokens": 247954,
-      "outputTokens": 61281,
+      "inputTokens": 255416,
+      "outputTokens": 63055,
       "lastError": null,
       "updatedAt": "2026-12-18T22:18:13.324Z"
     },
