@@ -1,8 +1,8 @@
 {
   "programId": "ministry-for-europe-and-foreign-affairs-campus-france",
   "seedId": "france-excellence-eiffel-scholarship",
-  "researchedAt": "2026-12-17T22:18:00.034Z",
-  "notes": "The France Excellence Eiffel Scholarship Program is a prestigious initiative managed by Campus France on behalf of the French Ministry for Europe and Foreign Affairs. It supports international students pursuing Master's or PhD degrees in France. Applications must be submitted by French higher education institutions rather than directly by students.",
+  "researchedAt": "2026-12-18T22:18:13.324Z",
+  "notes": "The France Excellence Eiffel Scholarship Program, run by Campus France, offers fully‑funded scholarships for master’s and PhD studies to international students, with age limits of 29 for master’s and 35 for PhD. The 2027 call opened in October 2026, applications close on 6 January 2027 and results are announced from 12 April 2027.",
   "sources": [
     {
       "url": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
@@ -19,12 +19,6 @@
   ],
   "support": [
     {
-      "field": "eligibility.ageMax",
-      "value": 35,
-      "sourceUrl": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
-      "quote": "rages applicants from foreign countries up to 29 years old at master’s level, and applicants up to 35 years old at PhD level."
-    },
-    {
       "field": "cycles[0].dates.deadline",
       "value": "2027-01-06",
       "sourceUrl": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
@@ -35,35 +29,36 @@
     "ok": false,
     "problems": [
       {
-        "field": "eligibility.nationalities",
-        "problem": "The provided source does not list Pakistan as an eligible nationality; the program is open to foreign students generally, but the draft incorrectly restricts it to PK."
+        "field": "applicantStages",
+        "problem": "The draft lists master and phd as applicant stages, but the scholarship is for students to enroll in these programs, meaning they should be at the bachelor and master levels respectively."
       },
       {
-        "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the program is for students enrolling in master's or PhD programs, meaning the applicant stages should be 'bachelor' (for master's applicants) and 'master' (for PhD applicants). However, the draft includes 'master' as an applicant stage for a master's level scholarship, which is incorrect."
+        "field": "details",
+        "problem": "The first bullet point contains a typo 'rages' instead of 'encourages' and is missing the subject."
       }
     ],
     "fixes": {
-      "eligibility.nationalities": null
+      "applicantStages": [
+        "bachelor",
+        "master"
+      ]
     },
     "passedFields": [
       "fundedLevels",
-      "eligibility.ageMax",
-      "eligibility.other",
-      "details",
       "cycles[0].dates.deadline",
-      "cycles[0].label"
+      "cycles[0].label",
+      "applicantStages"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
-    "warning": "same-provider-key",
-    "independent": false
+    "keyLabel": "gemini:2",
+    "warning": null,
+    "independent": true
   },
   "usage": {
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 8974,
-    "outputTokens": 2326
+    "inputTokens": 8619,
+    "outputTokens": 3454
   }
 }
