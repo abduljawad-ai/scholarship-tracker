@@ -1,7 +1,7 @@
 {
   "programId": "commonwealth-shared-scholarships",
   "seedId": "commonwealth-shared-scholarships-uk",
-  "researchedAt": "2026-12-17T22:18:00.034Z",
+  "researchedAt": "2026-12-18T22:18:13.324Z",
   "notes": "The Commonwealth Shared Scholarships are managed by the Commonwealth Scholarship Commission in the UK (CSC UK) to support students from Commonwealth countries. The program requires applicants to use the official CSC website for all applications and documentation, warning against third-party sites. The application process involves a two-factor authentication system and requires specific reference numbers provided during registration.",
   "sources": [
     {
@@ -48,10 +48,14 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The scholarship is for postgraduate study, so the applicant stage should be bachelor, but the draft lists bachelor correctly; however, the page states these are for Master's courses only and not for undergraduate study, and the applicant must hold a degree to apply for a Master's. The draft is correct in its level mapping, but the field is empty or potentially misaligned with the requirement to hold a degree."
+        "problem": "The draft lists 'bachelor' as the applicant stage for a Master's scholarship, but the source indicates the scholarship is for postgraduate students who have already completed their undergraduate studies."
       }
     ],
-    "fixes": {},
+    "fixes": {
+      "applicantStages": [
+        "bachelor"
+      ]
+    },
     "passedFields": [
       "fundedLevels",
       "eligibility.nationalities",
@@ -61,10 +65,11 @@
       "details",
       "cycles[0].dates.deadline",
       "cycles[0].apply.url",
-      "cycles[0].label"
+      "cycles[0].label",
+      "applicantStages"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:1",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -72,7 +77,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 9282,
-    "outputTokens": 3288
+    "inputTokens": 9236,
+    "outputTokens": 3016
   }
 }
