@@ -1,8 +1,8 @@
 {
   "programId": "phdfellowship-2026",
-  "seedId": "candidate:phdfellowship-2026",
-  "researchedAt": "2026-12-15T22:17:59.911Z",
-  "notes": "The FAST-NU PhD Fellowship is a three-year program for PhD students at the National University of Computer and Emerging Sciences (FAST-NU), Pakistan. It provides a tuition fee exemption and requires the awardee to teach one undergraduate course per semester after the first year. Applicants must not be employed elsewhere or must resign/take leave to commence the fellowship.",
+  "seedId": "program:phdfellowship-2026",
+  "researchedAt": "2026-12-18T22:18:13.324Z",
+  "notes": "The PhD Fellowship at FAST-NU provides tuition exemption for a three-year period. Recipients are required to teach one undergraduate course per semester after the first year and must adhere to specific research publication and thesis submission timelines. Applicants must be full-time students and cannot hold other employment.",
   "sources": [
     {
       "url": "https://nu.edu.pk/Admissions/PhdFellowship",
@@ -30,7 +30,7 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicant stage for a PhD fellowship should be 'master', not 'phd', as the applicant must already hold a master's degree to apply for a PhD program."
+        "problem": "The applicant must hold a Master's degree to apply for a PhD fellowship; applicantStages should reflect the current level of the student, not the level being funded."
       }
     ],
     "fixes": {
@@ -50,7 +50,7 @@
       "applicantStages"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:1",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -58,7 +58,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6744,
-    "outputTokens": 2119
+    "inputTokens": 6713,
+    "outputTokens": 1997
   }
 }
