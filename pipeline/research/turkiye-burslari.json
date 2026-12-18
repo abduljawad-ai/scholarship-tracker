@@ -1,8 +1,8 @@
 {
   "programId": "turkiye-burslari",
   "seedId": "turkiye",
-  "researchedAt": "2026-12-17T22:18:00.034Z",
-  "notes": "Türkiye Scholarships is a comprehensive, merit-based, and competitive government-funded program for international students at all levels of higher education, including associate, bachelor's, master's, and doctoral degrees. The program covers tuition, accommodation, and health insurance, and provides university placement. Applications are open to citizens of all countries, with specific age and academic achievement requirements based on the level of study.",
+  "researchedAt": "2026-12-18T22:18:13.324Z",
+  "notes": "Türkiye Scholarships is a comprehensive, government-funded, merit-based program for international students to pursue associate, bachelor's, master's, PhD, and research degrees at prestigious universities in Türkiye. The program is highly competitive and covers various academic fields, offering financial support and university placement for students from all countries.",
   "sources": [
     {
       "url": "https://www.turkiyeburslari.gov.tr/announcements/turkiye-scholarships-2026-applications-121",
@@ -34,13 +34,13 @@
       "field": "cycles[0].dates.opens",
       "value": "2026-01-10",
       "sourceUrl": "https://www.turkiyeburslari.gov.tr/announcements/turkiye-scholarships-2026-applications-121",
-      "quote": "Türkiye Scholarships applications for 2026 will be received in one period, and applications will be open between 10th January- 20th February 2026 for international students from all countries."
+      "quote": "Application Dates: 10 January – 20 February 2026"
     },
     {
       "field": "cycles[0].dates.deadline",
       "value": "2026-02-20",
       "sourceUrl": "https://www.turkiyeburslari.gov.tr/announcements/turkiye-scholarships-2026-applications-121",
-      "quote": "Türkiye Scholarships applications for 2026 will be received in one period, and applications will be open between 10th January- 20th February 2026 for international students from all countries."
+      "quote": "Application Dates: 10 January – 20 February 2026"
     }
   ],
   "verifier": {
@@ -48,7 +48,7 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the scholarship is for pursuing those degrees, not for students already enrolled in them. Applicants for bachelor's must be at the intermediate stage, and applicants for master's must be at the bachelor's stage."
+        "problem": "The applicantStages field incorrectly includes bachelor and master, which are the levels being funded, rather than the prerequisite levels (e.g., intermediate for bachelor, bachelor for master)."
       }
     ],
     "fixes": {},
@@ -61,10 +61,11 @@
       "funding.otherBenefits",
       "details",
       "cycles[0].dates.opens",
+      "cycles[0].dates.deadline",
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:1",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -72,7 +73,7 @@
     "turns": 3,
     "fetches": 4,
     "searches": 0,
-    "inputTokens": 12222,
-    "outputTokens": 2424
+    "inputTokens": 11612,
+    "outputTokens": 2379
   }
 }
