@@ -1,18 +1,18 @@
 {
   "programId": "aga-khan-university-aku-karachi",
   "seedId": "aku-financial-assistance-programme",
-  "researchedAt": "2026-12-11T22:18:07.551Z",
-  "notes": "The Aga Khan University (AKU) in Pakistan provides financial assistance to selected students who are unable to afford the tuition fees for their programmes. The university offers specific application forms for both new and onboard students, with procedures for application and award of financial assistance.",
+  "researchedAt": "2026-12-18T22:18:13.324Z",
+  "notes": "Aga Khan University provides financial assistance to students in Pakistan who are selected for their programmes but are unable to meet the full cost of tuition. The university maintains separate application processes for new and onboard students.",
   "sources": [
     {
       "url": "https://www.aku.edu/admissions/fees-and-funding/Pages/financial-assistance-pk.aspx",
-      "title": null,
+      "title": "Financial Assistance Pakistan, Fees and Funding | Admissions | The Aga Khan University |",
       "parentUrl": null,
       "class": "edu"
     },
     {
       "url": "https://www.aku.edu/admissions/fees-and-funding/Pages/home.aspx",
-      "title": null,
+      "title": "Fees and Funding | Admissions | The Aga Khan University",
       "parentUrl": "https://www.aku.edu/admissions/fees-and-funding/Pages/financial-assistance-pk.aspx",
       "class": "edu"
     }
@@ -20,21 +20,27 @@
   "support": [
     {
       "field": "eligibility.other",
-      "value": "Selected students who are unable to afford fees",
+      "value": "Must be selected for an AKU programme",
       "sourceUrl": "https://www.aku.edu/admissions/fees-and-funding/Pages/financial-assistance-pk.aspx",
       "quote": "However, for students who are selected and are unable t"
+    },
+    {
+      "field": "guide.steps",
+      "value": "Complete the application form for new students",
+      "sourceUrl": "https://www.aku.edu/admissions/fees-and-funding/Pages/home.aspx",
+      "quote": "Applicatio​n form for new students"
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "funding.type",
-        "problem": "The funding is described as a combination of grant-in-aid and student loan, which is not strictly 'partial' as it can cover the cost of education to the extent possible."
+        "field": "applicantStages",
+        "problem": "The applicantStages field incorrectly lists the same levels as fundedLevels. Financial assistance is for students who have already secured admission to these programmes, so the applicant must already be at the bachelor, master, or phd level."
       },
       {
-        "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the source indicates financial assistance is available for students who have already secured admission to University programmes, which includes both new and onboard students."
+        "field": "details",
+        "problem": "The text in the details block contains a slight inaccuracy compared to the source text; the source states 'unable to pay for their cost of education' rather than 'unable to meet the cost of tuition'."
       }
     ],
     "fixes": {},
@@ -43,11 +49,12 @@
       "fields",
       "eligibility.nationalities",
       "eligibility.other",
-      "details",
+      "funding.type",
+      "guide.steps",
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:1",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -55,7 +62,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 8167,
-    "outputTokens": 2073
+    "inputTokens": 8707,
+    "outputTokens": 1992
   }
 }
