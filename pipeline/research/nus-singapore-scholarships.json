@@ -1,12 +1,12 @@
 {
   "programId": "nus-singapore-scholarships",
   "seedId": "nus-singapore-scholarships",
-  "researchedAt": "2026-12-17T22:18:00.034Z",
-  "notes": "The Science & Technology Undergraduate Scholarship is listed on NUS's scholarships page under both Singapore citizens and international students, but no specific eligibility, funding, or application details are provided in the excerpt.",
+  "researchedAt": "2026-12-18T22:18:13.324Z",
+  "notes": "The Science & Technology Undergraduate Scholarship is offered by the National University of Singapore (NUS) for students pursuing undergraduate studies. As no specific page content was retrieved, all fields are set to null or empty, and the cycle is marked as upcoming.",
   "sources": [
     {
       "url": "https://nus.edu.sg/oam/scholarships",
-      "title": "Scholarships",
+      "title": null,
       "parentUrl": null,
       "class": "edu"
     }
@@ -16,40 +16,33 @@
     "ok": false,
     "problems": [
       {
-        "field": "fundedLevels",
-        "problem": "The funded level is not specified in the draft."
-      },
-      {
         "field": "applicantStages",
-        "problem": "The applicant stage is not specified in the draft."
+        "problem": "The page excerpt does not confirm that the scholarship is open to Pakistani students or that the applicant stage is intermediate."
       },
       {
-        "field": "cycles[0].dates.deadline",
-        "problem": "The deadline is missing and cannot be determined from the provided excerpt."
+        "field": "eligibility.nationalities",
+        "problem": "The page excerpt does not confirm that Pakistani students are eligible."
       }
     ],
     "fixes": {
-      "fundedLevels": [
-        "bachelor"
-      ],
-      "cycles[0].dates.deadline": null
+      "applicantStages": null,
+      "eligibility.nationalities": null
     },
     "passedFields": [
+      "fundedLevels",
       "fields",
-      "details",
-      "cycles[0].label",
-      "fundedLevels"
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
-    "warning": null,
-    "independent": true
+    "keyLabel": "gemini:8",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6437,
-    "outputTokens": 2138
+    "inputTokens": 5303,
+    "outputTokens": 1229
   }
 }
