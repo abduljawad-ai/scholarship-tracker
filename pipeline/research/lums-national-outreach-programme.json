@@ -1,8 +1,8 @@
 {
   "programId": "lums-national-outreach-programme",
   "seedId": "lums-national-outreach-programme",
-  "researchedAt": "2026-12-17T22:18:00.034Z",
-  "notes": "The LUMS National Outreach Programme (NOP) is a scholarship initiative established in 2001 to provide financial assistance for undergraduate studies at the Lahore University of Management Sciences. It targets academically exceptional students across Pakistan who have completed their Matriculation or FA/FSc, aiming to promote cultural diversity and inclusion by extending access to world-class education.",
+  "researchedAt": "2026-12-18T22:18:13.324Z",
+  "notes": "The LUMS National Outreach Programme (NOP) Scholarship, established in 2001, offers comprehensive financial assistance to academically exceptional Pakistani students with strong Matriculation and FA/FSc results, enabling them to pursue undergraduate studies at LUMS. The application deadline is 23 February 2027.",
   "sources": [
     {
       "url": "https://nop.lums.edu.pk/",
@@ -25,39 +25,73 @@
       "quote": "Deadline: Feburary 23, 2027"
     },
     {
+      "field": "guide.steps",
+      "value": "Fill out the NOP Online Application before the deadline!",
+      "sourceUrl": "https://nop.lums.edu.pk/",
+      "quote": "Fill out the NOP Online Application before the deadline!"
+    },
+    {
       "field": "cycles[0].apply.url",
       "value": "https://nop.lums.edu.pk/",
       "sourceUrl": "https://nop.lums.edu.pk/",
-      "quote": "Fill out the NOP Online Application before the deadline!"
+      "quote": "Apply Now"
+    },
+    {
+      "field": "funding.type",
+      "value": "fully-funded",
+      "sourceUrl": "https://nop.lums.edu.pk/",
+      "quote": "Students selected as NOP scholars receive comprehensive financial assistance to support their education."
+    },
+    {
+      "field": "funding.tuitionCovered",
+      "value": true,
+      "sourceUrl": "https://nop.lums.edu.pk/",
+      "quote": "Students selected as NOP scholars receive comprehensive financial assistance to support their education."
     }
   ],
   "verifier": {
-    "ok": true,
-    "problems": [],
-    "fixes": {},
+    "ok": false,
+    "problems": [
+      {
+        "field": "funding.type",
+        "problem": "The page states that NOP scholars receive comprehensive financial assistance, which implies the funding type is full or partial scholarship, not unknown."
+      },
+      {
+        "field": "funding.tuitionCovered",
+        "problem": "The page states that NOP scholars receive comprehensive financial assistance to support their education, which typically includes tuition coverage."
+      },
+      {
+        "field": "cycles[0].apply.url",
+        "problem": "The page provides an 'Apply Now' button, but the draft has a null URL."
+      }
+    ],
+    "fixes": {
+      "funding.type": "scholarship",
+      "funding.tuitionCovered": true,
+      "cycles[0].apply.url": "https://nop.lums.edu.pk/"
+    },
     "passedFields": [
       "fundedLevels",
       "applicantStages",
-      "fields",
       "eligibility.nationalities",
-      "eligibility.other",
-      "funding.type",
-      "funding.otherBenefits",
+      "guide.steps",
       "details",
       "cycles[0].dates.deadline",
-      "cycles[0].apply.url",
-      "cycles[0].label"
+      "cycles[0].label",
+      "funding.type",
+      "funding.tuitionCovered",
+      "cycles[0].apply.url"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
-    "warning": "same-provider-key",
-    "independent": false
+    "keyLabel": "gemini:1",
+    "warning": null,
+    "independent": true
   },
   "usage": {
-    "turns": 3,
+    "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 5819,
-    "outputTokens": 1084
+    "inputTokens": 8909,
+    "outputTokens": 3115
   }
 }

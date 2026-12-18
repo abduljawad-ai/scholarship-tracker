@@ -137,7 +137,7 @@
         "2026-12-16": 38,
         "2026-12-17": 33,
         "2026-12-18": 18,
-        "2026-12-19": 14
+        "2026-12-19": 15
       },
       "tokensByDay": {
         "2026-12-01": 113911,
@@ -158,7 +158,7 @@
         "2026-12-16": 42949,
         "2026-12-17": 77036,
         "2026-12-18": 18711,
-        "2026-12-19": 9503
+        "2026-12-19": 10061
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -504,7 +504,7 @@
             "2026-12-16": 4,
             "2026-12-17": 4,
             "2026-12-18": 2,
-            "2026-12-19": 1
+            "2026-12-19": 2
           },
           "tokensByDay": {
             "2026-12-01": 8700,
@@ -525,7 +525,7 @@
             "2026-12-16": 4948,
             "2026-12-17": 8730,
             "2026-12-18": 1024,
-            "2026-12-19": 523
+            "2026-12-19": 1081
           },
           "cooldownUntil": "2026-12-01T18:02:44.934Z",
           "lastError": "lease failed",
@@ -605,7 +605,7 @@
         "2026-12-16": 96,
         "2026-12-17": 123,
         "2026-12-18": 81,
-        "2026-12-19": 32
+        "2026-12-19": 33
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -626,7 +626,7 @@
         "2026-12-16": 310866,
         "2026-12-17": 391020,
         "2026-12-18": 270974,
-        "2026-12-19": 112489
+        "2026-12-19": 116696
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -692,7 +692,7 @@
             "2026-12-16": 32,
             "2026-12-17": 43,
             "2026-12-18": 27,
-            "2026-12-19": 10
+            "2026-12-19": 11
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -713,7 +713,7 @@
             "2026-12-16": 102500,
             "2026-12-17": 134534,
             "2026-12-18": 89192,
-            "2026-12-19": 34925
+            "2026-12-19": 39132
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -6196,7 +6196,7 @@
     "commonwealth-shared-scholarships": {
       "seedId": "commonwealth-shared-scholarships-uk",
       "programId": "commonwealth-shared-scholarships",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -6209,7 +6209,7 @@
         "cycles[0].apply.url",
         "cycles[0].label"
       ],
-      "attempts": 32,
+      "attempts": 33,
       "notes": "The Commonwealth Shared Scholarships are managed by the Commonwealth Scholarship Commission in the UK (CSC UK) to support students from Commonwealth countries. The program requires applicants to use the official CSC website for all applications and documentation, warning against third-party sites. The application process involves a two-factor authentication system and requires specific reference numbers provided during registration.",
       "sources": [
         "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/",
@@ -6227,7 +6227,7 @@
       "inputTokens": 261926,
       "outputTokens": 75317,
       "lastError": null,
-      "updatedAt": "2026-12-17T22:18:00.034Z"
+      "updatedAt": "2026-12-18T22:18:13.324Z"
     },
     "knight-hennessy-scholars-stanford": {
       "seedId": "knight-hennessy-scholars-stanford",
@@ -8041,23 +8041,22 @@
     "lums-national-outreach-programme": {
       "seedId": "lums-national-outreach-programme",
       "programId": "lums-national-outreach-programme",
-      "status": "researching",
-      "verification": "passed",
+      "status": "published",
+      "verification": "partial",
       "passedFields": [
         "fundedLevels",
         "applicantStages",
-        "fields",
         "eligibility.nationalities",
-        "eligibility.other",
-        "funding.type",
-        "funding.otherBenefits",
+        "guide.steps",
         "details",
         "cycles[0].dates.deadline",
-        "cycles[0].apply.url",
-        "cycles[0].label"
+        "cycles[0].label",
+        "funding.type",
+        "funding.tuitionCovered",
+        "cycles[0].apply.url"
       ],
       "attempts": 28,
-      "notes": "The LUMS National Outreach Programme (NOP) is a scholarship initiative established in 2001 to provide financial assistance for undergraduate studies at the Lahore University of Management Sciences. It targets academically exceptional students across Pakistan who have completed their Matriculation or FA/FSc, aiming to promote cultural diversity and inclusion by extending access to world-class education.",
+      "notes": "The LUMS National Outreach Programme (NOP) Scholarship, established in 2001, offers comprehensive financial assistance to academically exceptional Pakistani students with strong Matriculation and FA/FSc results, enabling them to pursue undergraduate studies at LUMS. The application deadline is 23 February 2027.",
       "sources": [
         "https://nop.lums.edu.pk/",
         "https://lums.edu.pk/financial-aid"
@@ -8069,12 +8068,12 @@
         "https://nopscs.lums.edu.pk/application/index.php": "5ba3afbea68cea7a527684ce798af12f2dbc860813397561674053b7d79b3f6c",
         "https://lums.edu.pk/financial-aid": "ca4c835cf95504624981400796dc1ba2018e255bd35789b5447ae166e0db0734"
       },
-      "lastResearchedAt": "2026-12-17T22:18:00.034Z",
-      "turns": 101,
-      "fetches": 54,
+      "lastResearchedAt": "2026-12-18T22:18:13.324Z",
+      "turns": 105,
+      "fetches": 56,
       "searches": 4,
-      "inputTokens": 207535,
-      "outputTokens": 45825,
+      "inputTokens": 216444,
+      "outputTokens": 48940,
       "lastError": null,
       "updatedAt": "2026-12-18T22:18:13.324Z"
     },
