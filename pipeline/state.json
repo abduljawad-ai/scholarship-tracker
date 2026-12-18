@@ -605,7 +605,7 @@
         "2026-12-16": 96,
         "2026-12-17": 123,
         "2026-12-18": 81,
-        "2026-12-19": 69
+        "2026-12-19": 70
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -626,7 +626,7 @@
         "2026-12-16": 310866,
         "2026-12-17": 391020,
         "2026-12-18": 270974,
-        "2026-12-19": 234245
+        "2026-12-19": 237392
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -789,7 +789,7 @@
             "2026-12-16": 33,
             "2026-12-17": 40,
             "2026-12-18": 26,
-            "2026-12-19": 22
+            "2026-12-19": 23
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -810,7 +810,7 @@
             "2026-12-16": 105609,
             "2026-12-17": 123238,
             "2026-12-18": 89755,
-            "2026-12-19": 75815
+            "2026-12-19": 78962
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -7602,13 +7602,15 @@
     "king-abdullah-university-of-science-and-technology-kaust": {
       "seedId": "kaust-fellowship-saudi-arabia",
       "programId": "king-abdullah-university-of-science-and-technology-kaust",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
         "fields",
         "details",
-        "cycles[0].label"
+        "cycles[0].label",
+        "funding.type",
+        "funding.tuitionCovered"
       ],
       "attempts": 28,
       "notes": "The KAUST Fellowship is a graduate research program at King Abdullah University of Science and Technology in Saudi Arabia, covering various scientific and engineering disciplines. The provided official page excerpt was a 404 error page, resulting in no specific eligibility, funding, or cycle details being available.",
@@ -7622,12 +7624,12 @@
         "https://admissions.kaust.edu.sa/fees-funding": "a5d63c906a47c2e98f5f25be951d6753442b28c81674f38861a1be8311abd573",
         "https://admissions.kaust.edu.sa/how-to-apply/admission-timelines": "657ff534c06e0ea90ea52b4cc3ef3bf35e6e1cb5ed0241919bd8886f314ebed3"
       },
-      "lastResearchedAt": "2026-12-17T22:18:00.034Z",
-      "turns": 78,
-      "fetches": 28,
+      "lastResearchedAt": "2026-12-18T22:18:13.324Z",
+      "turns": 81,
+      "fetches": 29,
       "searches": 6,
-      "inputTokens": 170986,
-      "outputTokens": 37552,
+      "inputTokens": 177948,
+      "outputTokens": 39012,
       "lastError": null,
       "updatedAt": "2026-12-18T22:18:13.324Z"
     },

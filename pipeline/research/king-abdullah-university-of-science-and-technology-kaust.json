@@ -1,7 +1,7 @@
 {
   "programId": "king-abdullah-university-of-science-and-technology-kaust",
   "seedId": "kaust-fellowship-saudi-arabia",
-  "researchedAt": "2026-12-17T22:18:00.034Z",
+  "researchedAt": "2026-12-18T22:18:13.324Z",
   "notes": "The KAUST Fellowship is a graduate research program at King Abdullah University of Science and Technology in Saudi Arabia, covering various scientific and engineering disciplines. The provided official page excerpt was a 404 error page, resulting in no specific eligibility, funding, or cycle details being available.",
   "sources": [
     {
@@ -16,29 +16,38 @@
     "ok": false,
     "problems": [
       {
-        "field": "applicantStages",
-        "problem": "The draft lists 'master' as an applicant stage for a program that funds master's degrees, which is incorrect; applicants for a master's degree must hold a bachelor's degree."
-      },
-      {
         "field": "eligibility.nationalities",
-        "problem": "The provided source does not mention eligibility for Pakistani students."
+        "problem": "The provided excerpt does not mention that the fellowship is restricted to or specifically for Pakistani students."
       },
       {
-        "field": "funding",
-        "problem": "The source does not provide information regarding funding, tuition coverage, or stipends."
+        "field": "applicantStages",
+        "problem": "The excerpt does not specify the required applicant stages; the draft incorrectly lists bachelor and master."
+      },
+      {
+        "field": "funding.type",
+        "problem": "The excerpt does not provide information on funding type; it is unknown."
+      },
+      {
+        "field": "funding.tuitionCovered",
+        "problem": "The excerpt does not confirm that tuition is covered."
       }
     ],
     "fixes": {
-      "eligibility.nationalities": []
+      "eligibility.nationalities": [],
+      "applicantStages": [],
+      "funding.type": null,
+      "funding.tuitionCovered": null
     },
     "passedFields": [
       "fundedLevels",
       "fields",
       "details",
-      "cycles[0].label"
+      "cycles[0].label",
+      "funding.type",
+      "funding.tuitionCovered"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:1",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -46,7 +55,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6957,
-    "outputTokens": 1428
+    "inputTokens": 6962,
+    "outputTokens": 1460
   }
 }
