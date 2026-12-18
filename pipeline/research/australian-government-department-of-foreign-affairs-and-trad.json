@@ -1,12 +1,12 @@
 {
   "programId": "australian-government-department-of-foreign-affairs-and-trad",
   "seedId": "australia-awards-pakistan-intake",
-  "researchedAt": "2026-12-15T22:17:59.911Z",
-  "notes": "The Australia Awards Scholarships page for Pakistan announces that applications will reopen in early 2027 but provides no specific dates, eligibility details, funding specifics, or application steps.",
+  "researchedAt": "2026-12-18T22:18:13.324Z",
+  "notes": "The official website for the Australia Awards Scholarships in Pakistan is currently inaccessible due to a verification challenge, preventing the extraction of specific program details, eligibility criteria, or application deadlines.",
   "sources": [
     {
       "url": "https://australiaawardspakistan.org/",
-      "title": "Home - Pakistan - Australia Awards - South Asia & Mongolia",
+      "title": "One moment, please...",
       "parentUrl": null,
       "class": "official-provider"
     }
@@ -16,26 +16,31 @@
     "ok": false,
     "problems": [
       {
-        "field": "funding.type",
-        "problem": "The funding type is not specified as unknown in the source; it is a government scholarship."
+        "field": "provider",
+        "problem": "The provided source is a landing page that does not contain information to verify the provider name or details."
+      },
+      {
+        "field": "cycles",
+        "problem": "The provided source is a landing page that does not contain information to verify cycle status or dates."
       }
     ],
-    "fixes": {},
+    "fixes": {
+      "provider": null
+    },
     "passedFields": [
       "eligibility.nationalities",
-      "details",
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
-    "warning": null,
-    "independent": true
+    "keyLabel": "gemini:1",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6453,
-    "outputTokens": 1728
+    "inputTokens": 5332,
+    "outputTokens": 1062
   }
 }
