@@ -1,8 +1,8 @@
 {
   "programId": "gates-cambridge-scholarship",
   "seedId": "program:gates-cambridge-scholarship",
-  "researchedAt": "2026-12-18T22:18:13.324Z",
-  "notes": "The Gates Cambridge Scholarship, offered by the Gates Cambridge Trust in the United Kingdom, provides around 70 full-cost postgraduate scholarships each year to outstanding international applicants for any subject at Cambridge. Selection is based on intellectual ability, course choice, commitment to improving lives, and leadership potential. The award covers full tuition and living costs for master's and PhD programmes.",
+  "researchedAt": "2026-12-19T22:17:59.631Z",
+  "notes": "The Gates Cambridge Scholarship, offered by the Gates Cambridge Trust in the United Kingdom, provides around 70 fully funded postgraduate scholarships each year to outstanding international applicants for any subject at Cambridge. Selection is based on intellectual ability, course choice rationale, commitment to improving lives, and leadership potential.",
   "sources": [
     {
       "url": "https://www.gatescambridge.org/programme/the-scholarship/",
@@ -17,26 +17,19 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicantStages field incorrectly lists 'master' as a stage for applicants; the scholarship is for postgraduate study, meaning applicants typically hold a bachelor's degree."
-      },
-      {
-        "field": "cycles[0].label",
-        "problem": "The cycle label '2024-2025' is in the past relative to today's date (2026-12-19)."
-      },
-      {
-        "field": "cycles[0].status",
-        "problem": "The cycle status 'upcoming' is incorrect for a 2024-2025 cycle, which has already passed."
+        "problem": "The applicantStages field incorrectly lists 'master' as a current stage for a PhD scholarship; applicants must hold a bachelor's degree to apply for a postgraduate degree."
       }
     ],
     "fixes": {},
     "passedFields": [
       "fundedLevels",
+      "eligibility.nationalities",
       "funding.type",
-      "funding.otherBenefits",
-      "details"
+      "details",
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:1",
     "warning": null,
     "independent": true
   },
@@ -44,7 +37,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6467,
-    "outputTokens": 2334
+    "inputTokens": 6318,
+    "outputTokens": 2406
   }
 }
