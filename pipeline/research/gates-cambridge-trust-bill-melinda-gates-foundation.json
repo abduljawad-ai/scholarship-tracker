@@ -1,7 +1,7 @@
 {
   "programId": "gates-cambridge-trust-bill-melinda-gates-foundation",
   "seedId": "gates-cambridge-scholarship",
-  "researchedAt": "2026-12-18T22:18:13.324Z",
+  "researchedAt": "2026-12-19T22:17:59.631Z",
   "notes": "The Gates Cambridge Scholarship is an international programme at the University of Cambridge for outstanding postgraduate students who demonstrate social leadership and a commitment to improving the lives of others. Established in 2000 with a gift from the Gates Foundation, it supports students across various fields of study.",
   "sources": [
     {
@@ -36,29 +36,28 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicant must hold a bachelor's degree to apply for a master's or PhD, so the applicant stage should be 'bachelor' only, not 'master'."
+        "problem": "The draft lists 'bachelor' and 'master' as applicant stages for a postgraduate scholarship. Applicants for postgraduate studies must hold a bachelor's degree, so the applicant stage should be 'bachelor' for master's applicants and 'master' for PhD applicants. The current list is redundant and potentially misleading."
       },
       {
-        "field": "funding.tuitionCovered",
-        "problem": "The draft claims tuition is covered, but the provided excerpts do not explicitly confirm this."
+        "field": "funding.type",
+        "problem": "The page excerpt does not explicitly state the scholarship is 'fully-funded', only that it is an international scholarship programme."
       }
     ],
     "fixes": {
-      "funding.tuitionCovered": null
+      "funding.type": null
     },
     "passedFields": [
       "fundedLevels",
       "fields",
       "eligibility.nationalities",
       "eligibility.other",
-      "funding.type",
       "details",
       "cycles[0].apply.url",
       "cycles[0].label",
-      "funding.tuitionCovered"
+      "funding.type"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -66,7 +65,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 7091,
-    "outputTokens": 1662
+    "inputTokens": 7123,
+    "outputTokens": 1779
   }
 }
