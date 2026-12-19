@@ -1,8 +1,8 @@
 {
   "programId": "international-cooperation-and-development-fund-taiwanicdf",
   "seedId": "taiwan-icdf-higher-education-scholarship",
-  "researchedAt": "2026-12-18T22:18:13.324Z",
-  "notes": "The TaiwanICDF International Higher Education Scholarship Program is an initiative by the International Cooperation and Development Fund in Taiwan, offering support across various academic fields including Agriculture, Public Health, Education, ICT, Environment, and SMEs.",
+  "researchedAt": "2026-12-19T22:17:59.631Z",
+  "notes": "The TaiwanICDF International Higher Education Scholarship Program is an initiative by the International Cooperation and Development Fund (TaiwanICDF) that supports international students pursuing higher education in Taiwan across various academic themes including agriculture, public health, education, ICT, environment, and business.",
   "sources": [
     {
       "url": "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2",
@@ -13,28 +13,28 @@
   ],
   "support": [
     {
-      "field": "fields",
-      "value": [
-        "Agriculture",
-        "Public Health and Medicine",
-        "Education",
-        "Information and Communications Technology",
-        "Environment",
-        "Small and Medium Enterprises"
-      ],
+      "field": "guide.steps",
+      "value": "Eligibility",
       "sourceUrl": "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2",
-      "quote": "Themes ---Select---AgriculturePublic Health and MedicineEducationInformation and Communications TechnologyEnvironmentSmall and Medium Enterprises"
+      "quote": "1. Eligibility"
     },
     {
       "field": "guide.steps",
-      "value": [
-        "Eligibility",
-        "Application Procedure",
-        "Regulations",
-        "Apply Now"
-      ],
+      "value": "Application Procedure",
       "sourceUrl": "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2",
-      "quote": "1. Eligibility 2. Application Procedure 3. Regulations 4. Apply Now"
+      "quote": "2. Application Procedure"
+    },
+    {
+      "field": "guide.steps",
+      "value": "Regulations",
+      "sourceUrl": "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2",
+      "quote": "3. Regulations"
+    },
+    {
+      "field": "guide.steps",
+      "value": "Apply Now",
+      "sourceUrl": "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2",
+      "quote": "4. Apply Now"
     }
   ],
   "verifier": {
@@ -42,15 +42,16 @@
     "problems": [
       {
         "field": "eligibility.nationalities",
-        "problem": "The draft claims 'all' nationalities are eligible, but the source does not support this and the program is typically restricted to partner countries."
+        "problem": "The draft claims 'all' nationalities are eligible, but the provided page excerpt does not support this and the program is known to be restricted to partner countries."
       },
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the scholarship is for pursuing degrees, not for students already at those levels."
+        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the page does not specify the applicant's current stage requirements."
       }
     ],
     "fixes": {
-      "eligibility.nationalities": null
+      "eligibility.nationalities": null,
+      "applicantStages": []
     },
     "passedFields": [
       "fundedLevels",
@@ -60,7 +61,7 @@
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -68,7 +69,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 7462,
-    "outputTokens": 1774
+    "inputTokens": 7527,
+    "outputTokens": 1985
   }
 }
