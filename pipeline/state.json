@@ -624,7 +624,7 @@
         "2026-12-17": 123,
         "2026-12-18": 81,
         "2026-12-19": 95,
-        "2026-12-20": 50
+        "2026-12-20": 57
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -646,7 +646,7 @@
         "2026-12-17": 391020,
         "2026-12-18": 270974,
         "2026-12-19": 315013,
-        "2026-12-20": 168138
+        "2026-12-20": 184806
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -713,7 +713,7 @@
             "2026-12-17": 43,
             "2026-12-18": 27,
             "2026-12-19": 31,
-            "2026-12-20": 17
+            "2026-12-20": 20
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -735,7 +735,7 @@
             "2026-12-17": 134534,
             "2026-12-18": 89192,
             "2026-12-19": 107855,
-            "2026-12-20": 58334
+            "2026-12-20": 66631
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -763,7 +763,7 @@
             "2026-12-17": 40,
             "2026-12-18": 28,
             "2026-12-19": 33,
-            "2026-12-20": 17
+            "2026-12-20": 19
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -785,13 +785,13 @@
             "2026-12-17": 133248,
             "2026-12-18": 92027,
             "2026-12-19": 101846,
-            "2026-12-20": 59588
+            "2026-12-20": 63098
           },
-          "cooldownUntil": "2026-12-10T22:36:41.257Z",
+          "cooldownUntil": "2026-12-19T22:29:00.020Z",
           "lastError": "lease failed",
           "fingerprint": "63c436fd852eb9ba",
           "disabledAt": null,
-          "lastFailureKind": "request"
+          "lastFailureKind": "quota"
         },
         "gemini:8": {
           "callsByDay": {
@@ -814,7 +814,7 @@
             "2026-12-17": 40,
             "2026-12-18": 26,
             "2026-12-19": 31,
-            "2026-12-20": 16
+            "2026-12-20": 18
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -836,7 +836,7 @@
             "2026-12-17": 123238,
             "2026-12-18": 89755,
             "2026-12-19": 105312,
-            "2026-12-20": 50216
+            "2026-12-20": 55077
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -6446,14 +6446,14 @@
     "nus-singapore-scholarships": {
       "seedId": "nus-singapore-scholarships",
       "programId": "nus-singapore-scholarships",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
         "fields",
         "cycles[0].label"
       ],
-      "attempts": 33,
+      "attempts": 34,
       "notes": "The Science & Technology Undergraduate Scholarship is offered by the National University of Singapore (NUS) for students pursuing undergraduate studies. As no specific page content was retrieved, all fields are set to null or empty, and the cycle is marked as upcoming.",
       "sources": [
         "https://nus.edu.sg/oam/scholarships"
@@ -6473,7 +6473,7 @@
       "inputTokens": 175822,
       "outputTokens": 46416,
       "lastError": null,
-      "updatedAt": "2026-12-18T22:18:13.324Z"
+      "updatedAt": "2026-12-19T22:17:59.631Z"
     },
     "unsw-international-scholarships": {
       "seedId": "unsw-international-scholarships",
@@ -7217,7 +7217,7 @@
     "university-of-british-columbia-ubc": {
       "seedId": "ubc-international-scholars-program",
       "programId": "university-of-british-columbia-ubc",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -7234,7 +7234,7 @@
         "cycles[0].status",
         "cycles[0].dates.deadline"
       ],
-      "attempts": 33,
+      "attempts": 34,
       "notes": "The International Scholars Program at the University of British Columbia (UBC) provides financial support for international undergraduate students. The program requires a specific application process separate from the general university admission, with a primary deadline of December 2.",
       "sources": [
         "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/"
@@ -7250,7 +7250,7 @@
       "inputTokens": 206153,
       "outputTokens": 59002,
       "lastError": null,
-      "updatedAt": "2026-12-18T22:18:13.324Z"
+      "updatedAt": "2026-12-19T22:17:59.631Z"
     },
     "hec-law-graduates-scholarship-program": {
       "seedId": "hec-law-graduates-scholarship-program",
@@ -7702,15 +7702,14 @@
     "king-abdullah-university-of-science-and-technology-kaust": {
       "seedId": "kaust-fellowship-saudi-arabia",
       "programId": "king-abdullah-university-of-science-and-technology-kaust",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
         "fields",
         "details",
         "cycles[0].label",
-        "funding.type",
-        "funding.tuitionCovered"
+        "funding.type"
       ],
       "attempts": 29,
       "notes": "The KAUST Fellowship is a graduate research program at King Abdullah University of Science and Technology in Saudi Arabia, covering various scientific and engineering disciplines. The provided official page excerpt was a 404 error page, resulting in no specific eligibility, funding, or cycle details being available.",
@@ -7724,12 +7723,12 @@
         "https://admissions.kaust.edu.sa/fees-funding": "a5d63c906a47c2e98f5f25be951d6753442b28c81674f38861a1be8311abd573",
         "https://admissions.kaust.edu.sa/how-to-apply/admission-timelines": "657ff534c06e0ea90ea52b4cc3ef3bf35e6e1cb5ed0241919bd8886f314ebed3"
       },
-      "lastResearchedAt": "2026-12-18T22:18:13.324Z",
-      "turns": 81,
-      "fetches": 29,
+      "lastResearchedAt": "2026-12-19T22:17:59.631Z",
+      "turns": 84,
+      "fetches": 30,
       "searches": 6,
-      "inputTokens": 177948,
-      "outputTokens": 39012,
+      "inputTokens": 184898,
+      "outputTokens": 40359,
       "lastError": null,
       "updatedAt": "2026-12-19T22:17:59.631Z"
     },
