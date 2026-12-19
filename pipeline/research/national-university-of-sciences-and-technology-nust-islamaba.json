@@ -1,8 +1,8 @@
 {
   "programId": "national-university-of-sciences-and-technology-nust-islamaba",
   "seedId": "nust-need-based-financial-aid",
-  "researchedAt": "2026-12-18T22:18:13.324Z",
-  "notes": "The NUST Need-Based Scholarship is a financial aid program provided by the National University of Sciences and Technology (NUST) in Pakistan, designed to support undergraduate students from underprivileged backgrounds to ensure they are not turned away due to a lack of financial resources.",
+  "researchedAt": "2026-12-19T22:17:59.631Z",
+  "notes": "The NUST Need-Based Scholarship is a financial aid program provided by the National University of Sciences and Technology (NUST) in Islamabad, Pakistan, designed to support students from underprivileged backgrounds to ensure they are not turned away due to a lack of financial resources.",
   "sources": [
     {
       "url": "https://nust.edu.pk/admissions/scholarships/",
@@ -20,7 +20,7 @@
   "support": [
     {
       "field": "eligibility.other",
-      "value": "Underprivileged background",
+      "value": "Students from underprivileged backgrounds",
       "sourceUrl": "https://nust.edu.pk/admissions/scholarships/",
       "quote": "NUST not only attracts students from across all strata of society, but also ensures that qualifying students from underprivileged backgrounds are not turned away due to lack of financial resources."
     },
@@ -32,15 +32,9 @@
     },
     {
       "field": "guide.documents",
-      "value": "Documentation requirements as per NFAAF guidelines",
+      "value": "Documentation requirements as specified in NFAAF",
       "sourceUrl": "https://nust.edu.pk/admissions/scholarships/",
       "quote": "NFAAF- DOCUMENTATION REQUIREMENTS"
-    },
-    {
-      "field": "cycles[0].apply.url",
-      "value": "https://nust.edu.pk/admissions/scholarships/",
-      "sourceUrl": "https://nust.edu.pk/admissions/scholarships/",
-      "quote": "NUST not only attracts students from across all strata of society, but also ensures that qualifying students from underprivileged backgrounds are not turned away due to lack of financial resources."
     }
   ],
   "verifier": {
@@ -48,29 +42,31 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' as the applicant stage, but the scholarship is for students already enrolled in undergraduate programs (financial aid), which is acceptable, but the field 'applicantStages' should reflect the current status of the student. The current value is acceptable, but the field 'fields' contains items not explicitly listed as eligible for this specific scholarship in the provided excerpts."
+        "problem": "The draft lists 'bachelor' as the applicant stage, but the scholarship is for students already enrolled in undergraduate programs, which should be reflected as the current level of study."
       },
       {
         "field": "fields",
-        "problem": "The list of fields is derived from the general NUST schools list, not specifically from the Need-Based Scholarship page. The scholarship page does not explicitly state that all these fields are eligible."
+        "problem": "The list of fields is overly specific and not explicitly defined as the scope for this specific need-based scholarship in the provided excerpts."
       }
     ],
     "fixes": {
-      "fields": null
+      "applicantStages": [
+        "bachelor"
+      ],
+      "fields": []
     },
     "passedFields": [
       "fundedLevels",
       "eligibility.nationalities",
       "eligibility.other",
-      "funding.otherBenefits",
       "guide.steps",
       "guide.documents",
       "details",
-      "cycles[0].apply.url",
-      "cycles[0].label"
+      "cycles[0].label",
+      "applicantStages"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -78,7 +74,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 8899,
-    "outputTokens": 2219
+    "inputTokens": 8711,
+    "outputTokens": 2242
   }
 }

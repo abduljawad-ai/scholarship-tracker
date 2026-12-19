@@ -621,7 +621,7 @@
         "2026-12-17": 123,
         "2026-12-18": 81,
         "2026-12-19": 95,
-        "2026-12-20": 17
+        "2026-12-20": 20
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -643,7 +643,7 @@
         "2026-12-17": 391020,
         "2026-12-18": 270974,
         "2026-12-19": 315013,
-        "2026-12-20": 60908
+        "2026-12-20": 71547
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -710,7 +710,7 @@
             "2026-12-17": 43,
             "2026-12-18": 27,
             "2026-12-19": 31,
-            "2026-12-20": 6
+            "2026-12-20": 7
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -732,7 +732,7 @@
             "2026-12-17": 134534,
             "2026-12-18": 89192,
             "2026-12-19": 107855,
-            "2026-12-20": 22731
+            "2026-12-20": 26653
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -760,7 +760,7 @@
             "2026-12-17": 40,
             "2026-12-18": 28,
             "2026-12-19": 33,
-            "2026-12-20": 6
+            "2026-12-20": 7
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -782,7 +782,7 @@
             "2026-12-17": 133248,
             "2026-12-18": 92027,
             "2026-12-19": 101846,
-            "2026-12-20": 22582
+            "2026-12-20": 26576
           },
           "cooldownUntil": "2026-12-10T22:36:41.257Z",
           "lastError": "lease failed",
@@ -811,7 +811,7 @@
             "2026-12-17": 40,
             "2026-12-18": 26,
             "2026-12-19": 31,
-            "2026-12-20": 5
+            "2026-12-20": 6
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -833,7 +833,7 @@
             "2026-12-17": 123238,
             "2026-12-18": 89755,
             "2026-12-19": 105312,
-            "2026-12-20": 15595
+            "2026-12-20": 18318
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -6980,21 +6980,20 @@
     "national-university-of-sciences-and-technology-nust-islamaba": {
       "seedId": "nust-need-based-financial-aid",
       "programId": "national-university-of-sciences-and-technology-nust-islamaba",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
         "eligibility.nationalities",
         "eligibility.other",
-        "funding.otherBenefits",
         "guide.steps",
         "guide.documents",
         "details",
-        "cycles[0].apply.url",
-        "cycles[0].label"
+        "cycles[0].label",
+        "applicantStages"
       ],
       "attempts": 13,
-      "notes": "The NUST Need-Based Scholarship is a financial aid program provided by the National University of Sciences and Technology (NUST) in Pakistan, designed to support undergraduate students from underprivileged backgrounds to ensure they are not turned away due to a lack of financial resources.",
+      "notes": "The NUST Need-Based Scholarship is a financial aid program provided by the National University of Sciences and Technology (NUST) in Islamabad, Pakistan, designed to support students from underprivileged backgrounds to ensure they are not turned away due to a lack of financial resources.",
       "sources": [
         "https://nust.edu.pk/admissions/scholarships/",
         "https://nust.edu.pk/"
@@ -7002,14 +7001,14 @@
       "sourceHashes": {
         "https://nust.edu.pk/admissions/scholarships/": "528ae0625777a28a8e62111979199399c90f7628376936ed6f9f6451f2247b72",
         "https://nust.edu.pk/admissions/scholarships/punjab-educational-endowment-fund-peef-scholarships/": "737d35c20e78fde21fcb081b018f72c07be2a26b933631a6579a095eb8df9a8a",
-        "https://nust.edu.pk/": "c53dcfa18f690b05c44d7e96694348b6dabd53ba365386910e4f89bc704c250e"
+        "https://nust.edu.pk/": "4e5cb74a145df06eff82fedda89883410f0f69e82a83179f892f7ea2f5b7b68d"
       },
-      "lastResearchedAt": "2026-12-18T22:18:13.324Z",
-      "turns": 50,
-      "fetches": 21,
+      "lastResearchedAt": "2026-12-19T22:17:59.631Z",
+      "turns": 54,
+      "fetches": 23,
       "searches": 4,
-      "inputTokens": 120539,
-      "outputTokens": 27867,
+      "inputTokens": 129250,
+      "outputTokens": 30109,
       "lastError": null,
       "updatedAt": "2026-12-19T22:17:59.631Z"
     },
