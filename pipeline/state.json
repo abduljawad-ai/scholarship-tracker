@@ -138,7 +138,7 @@
         "2026-12-17": 33,
         "2026-12-18": 18,
         "2026-12-19": 23,
-        "2026-12-20": 11
+        "2026-12-20": 12
       },
       "tokensByDay": {
         "2026-12-01": 113911,
@@ -160,7 +160,7 @@
         "2026-12-17": 77036,
         "2026-12-18": 18711,
         "2026-12-19": 29619,
-        "2026-12-20": 4091
+        "2026-12-20": 8457
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -362,7 +362,7 @@
             "2026-12-17": 4,
             "2026-12-18": 2,
             "2026-12-19": 3,
-            "2026-12-20": 1
+            "2026-12-20": 2
           },
           "tokensByDay": {
             "2026-12-01": 9462,
@@ -384,7 +384,7 @@
             "2026-12-17": 8704,
             "2026-12-18": 561,
             "2026-12-19": 5469,
-            "2026-12-20": 465
+            "2026-12-20": 4831
           },
           "cooldownUntil": "2026-12-01T18:11:25.768Z",
           "lastError": "lease failed",
@@ -6714,28 +6714,29 @@
     "australian-government-department-of-foreign-affairs-and-trad": {
       "seedId": "australia-awards-pakistan-intake",
       "programId": "australian-government-department-of-foreign-affairs-and-trad",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "eligibility.nationalities",
+        "details",
         "cycles[0].label"
       ],
       "attempts": 16,
-      "notes": "The official website for the Australia Awards Scholarships in Pakistan is currently inaccessible due to a verification challenge, preventing the extraction of specific program details, eligibility criteria, or application deadlines.",
+      "notes": "The Australia Awards Scholarships for Pakistan are a government-funded program managed by the Australian Department of Foreign Affairs and Trade. While the program is currently in an upcoming phase with applications scheduled to reopen in early 2027, specific eligibility criteria, funding details, and application deadlines are not currently listed on the official portal.",
       "sources": [
         "https://australiaawardspakistan.org/"
       ],
       "sourceHashes": {
-        "https://australiaawardspakistan.org/": "ec19877dc124a3f17a2543dbb11f50aba62ac4f60f356fcdb3700d387f2148e0",
+        "https://australiaawardspakistan.org/": "810377c9f3d9897c563516d31e5f905b7fbc2dfd4d033a99d685b4af82d5a564",
         "https://australiaawardspakistan.org/application-documentation-for-intake-2027/": "1a1ca38f4685b76c60f108c36f2b6681736aae4b1d5fe108b4fa5dfb9ec5b1b0",
         "https://australiaawardspakistan.org/wp-content/uploads/sites/7/2026/01/Country-Profile-Intake-2027.pdf": "a9b2319d0a90a899f8cac78e15cd033df939a69c345cf0a16ee1e1ae733533de"
       },
-      "lastResearchedAt": "2026-12-18T22:18:13.324Z",
-      "turns": 50,
-      "fetches": 16,
+      "lastResearchedAt": "2026-12-19T22:17:59.631Z",
+      "turns": 53,
+      "fetches": 17,
       "searches": 6,
-      "inputTokens": 95788,
-      "outputTokens": 22958,
+      "inputTokens": 102347,
+      "outputTokens": 25606,
       "lastError": null,
       "updatedAt": "2026-12-19T22:17:59.631Z"
     },
@@ -6803,7 +6804,7 @@
     "tempus-public-foundation-ministry-of-foreign-affairs-and-tra": {
       "seedId": "stipendium-hungaricum-programme",
       "programId": "tempus-public-foundation-ministry-of-foreign-affairs-and-tra",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -6819,7 +6820,7 @@
         "funding.tuitionCovered",
         "funding.type"
       ],
-      "attempts": 33,
+      "attempts": 34,
       "notes": "The Stipendium Hungaricum Scholarship Programme is managed by the Tempus Public Foundation and the Ministry of Foreign Affairs and Trade of Hungary. It provides opportunities for international students to pursue higher education in Hungary. The application process is conducted entirely through an online system, and applicants are required to submit various documents, including a medical certificate. Scholarship holders are subject to specific academic requirements, such as a credit minimum and a mandatory Hungarian language course.",
       "sources": [
         "https://stipendiumhungaricum.hu/apply/",
@@ -6840,7 +6841,7 @@
       "inputTokens": 305161,
       "outputTokens": 90917,
       "lastError": null,
-      "updatedAt": "2026-12-18T22:18:13.324Z"
+      "updatedAt": "2026-12-19T22:17:59.631Z"
     },
     "the-rhodes-trust-university-of-oxford": {
       "seedId": "rhodes-scholarship-for-pakistan",

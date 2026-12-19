@@ -1,34 +1,36 @@
 {
   "programId": "australian-government-department-of-foreign-affairs-and-trad",
   "seedId": "australia-awards-pakistan-intake",
-  "researchedAt": "2026-12-18T22:18:13.324Z",
-  "notes": "The official website for the Australia Awards Scholarships in Pakistan is currently inaccessible due to a verification challenge, preventing the extraction of specific program details, eligibility criteria, or application deadlines.",
+  "researchedAt": "2026-12-19T22:17:59.631Z",
+  "notes": "The Australia Awards Scholarships for Pakistan are a government-funded program managed by the Australian Department of Foreign Affairs and Trade. While the program is currently in an upcoming phase with applications scheduled to reopen in early 2027, specific eligibility criteria, funding details, and application deadlines are not currently listed on the official portal.",
   "sources": [
     {
       "url": "https://australiaawardspakistan.org/",
-      "title": "One moment, please...",
+      "title": "Home - Pakistan - Australia Awards - South Asia & Mongolia",
       "parentUrl": null,
       "class": "official-provider"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "cycles[0].dates.opens",
+      "value": "2027-01-01",
+      "sourceUrl": "https://australiaawardspakistan.org/",
+      "quote": "Applications for Australia Awards Scholarships will reopen in early 2027"
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "provider",
-        "problem": "The provided source is a landing page that does not contain information to verify the provider name or details."
-      },
-      {
-        "field": "cycles",
-        "problem": "The provided source is a landing page that does not contain information to verify cycle status or dates."
+        "field": "cycles[0].dates.opens",
+        "problem": "The draft lists the opening date as null, but the provided support fact indicates it is 2027-01-01."
       }
     ],
-    "fixes": {
-      "provider": null
-    },
+    "fixes": {},
     "passedFields": [
       "eligibility.nationalities",
+      "details",
       "cycles[0].label"
     ],
     "provider": "gemini",
@@ -40,7 +42,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 5332,
-    "outputTokens": 1062
+    "inputTokens": 6559,
+    "outputTokens": 2648
   }
 }
