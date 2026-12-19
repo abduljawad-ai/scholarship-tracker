@@ -1,7 +1,7 @@
 {
   "programId": "institute-of-business-administration-iba-karachi",
   "seedId": "iba-karachi-financial-assistance",
-  "researchedAt": "2026-12-18T22:18:13.324Z",
+  "researchedAt": "2026-12-19T22:17:59.631Z",
   "notes": "The IBA Karachi Financial Assistance Program provides need-based support to eligible students through four primary mechanisms: the Fee Installment Plan, Qarz-e-Hasna (interest-free loans), need-based scholarships, and the National Talent Hunt Program (NTHP) Orientation. The program is administered by the Financial Assistance department, which offers guidance on application procedures and eligibility criteria for each specific support type.",
   "sources": [
     {
@@ -42,11 +42,11 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicantStages field should reflect the current level of the student, not the level being funded. Since this is financial aid for currently enrolled students, the stages should be consistent with the levels they are currently pursuing."
+        "problem": "The draft lists bachelor, master, and phd as applicant stages, but financial aid is for students already enrolled in these programs at IBA, not for prospective applicants at these levels."
       },
       {
         "field": "details",
-        "problem": "The details block mentions the National Talent Hunt Program (NTHP) Orientation as a principal program, but the excerpt describes it as a separate program with its own application process, not as a form of financial assistance like the others."
+        "problem": "The details block includes the National Talent Hunt Program (NTHP) Orientation as a principal financial assistance program, but the excerpt lists it as a separate program category, not a financial assistance program itself."
       }
     ],
     "fixes": {},
@@ -71,7 +71,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 8835,
-    "outputTokens": 2436
+    "inputTokens": 8822,
+    "outputTokens": 2376
   }
 }
