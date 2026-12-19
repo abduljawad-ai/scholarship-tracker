@@ -1,8 +1,8 @@
 {
   "programId": "scholarship-faq-study-in-romania-ndash-mae-scholarships-info-2026",
   "seedId": "program:scholarship-faq-study-in-romania-ndash-mae-scholarships-info-2026",
-  "researchedAt": "2026-12-18T22:18:13.324Z",
-  "notes": "The MAE Scholarships, offered by the Romanian Ministry of Foreign Affairs, provide opportunities for foreign citizens from non-EU countries to pursue studies in Romania. Applicants must meet specific academic criteria, including a minimum average grade of 7 or 'Good', and submit a complete application file online through the official portal.",
+  "researchedAt": "2026-12-19T22:17:59.631Z",
+  "notes": "The MAE Scholarships, offered by the Romanian Ministry of Foreign Affairs, provide opportunities for foreign citizens from non-EU countries to pursue academic studies in Romania. Applicants must meet specific academic performance criteria and submit a complete online application through the official portal during the designated application window.",
   "sources": [
     {
       "url": "https://scholarships.studyinromania.gov.ro/scholarship-faq",
@@ -42,11 +42,11 @@
     "problems": [
       {
         "field": "cycles[0].status",
-        "problem": "The deadline 2026-03-31 has passed relative to today's date of 2026-12-19, so the status must be closed."
+        "problem": "The deadline 2026-03-31 has passed relative to today's date of 2026-12-20, so the status must be closed."
       },
       {
         "field": "cycles[0].dates.opens",
-        "problem": "The field is null but the source provides the date 2026-02-16."
+        "problem": "The field is null but the support facts provide the value 2026-02-16."
       }
     ],
     "fixes": {
@@ -54,6 +54,7 @@
     },
     "passedFields": [
       "eligibility.minMarks",
+      "eligibility.nationalities",
       "eligibility.other",
       "details",
       "cycles[0].dates.deadline",
@@ -62,15 +63,15 @@
       "cycles[0].dates.opens"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:1",
     "warning": "same-provider-key",
     "independent": false
   },
   "usage": {
-    "turns": 3,
+    "turns": 4,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 7432,
-    "outputTokens": 2505
+    "inputTokens": 9939,
+    "outputTokens": 5638
   }
 }
