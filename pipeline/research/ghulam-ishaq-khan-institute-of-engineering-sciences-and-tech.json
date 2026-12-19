@@ -1,7 +1,7 @@
 {
   "programId": "ghulam-ishaq-khan-institute-of-engineering-sciences-and-tech",
   "seedId": "giki-undergraduate-scholarships",
-  "researchedAt": "2026-12-18T22:18:13.324Z",
+  "researchedAt": "2026-12-19T22:17:59.631Z",
   "notes": "The Ghulam Ishaq Khan Institute of Engineering Sciences and Technology (GIKI) offers a variety of undergraduate scholarships and financial assistance programs for the 2025-26 academic year. These include merit-based awards, need-based financial aid, and specific scholarships for female students and students from particular regions or backgrounds. Applications for most scholarships are processed after admission, though some merit-based awards are determined at the time of admission.",
   "sources": [
     {
@@ -36,11 +36,11 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'intermediate' as the applicant stage, but the scholarship is for students already admitted to GIK Institute (undergraduate level). The applicant stage should be 'bachelor' for students already enrolled."
+        "problem": "The applicantStages should be 'bachelor' because these scholarships are for students already admitted to or studying at the undergraduate level, not 'intermediate' (which implies pre-university)."
       },
       {
         "field": "eligibility.other",
-        "problem": "The list contains redundant and poorly formatted entries. 'Needy students (2nd year onwards)' and 'Need basis' are not explicitly listed as separate criteria in the provided table."
+        "problem": "The list contains redundant and vague entries like 'Need-cum-merit basis', 'Needy students (2nd year onwards)', and 'Need basis' which are not specific eligibility criteria listed in the table."
       }
     ],
     "fixes": {
@@ -61,7 +61,7 @@
       "eligibility.other"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -69,7 +69,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 10133,
-    "outputTokens": 2493
+    "inputTokens": 10134,
+    "outputTokens": 2620
   }
 }
