@@ -624,7 +624,7 @@
         "2026-12-17": 123,
         "2026-12-18": 81,
         "2026-12-19": 95,
-        "2026-12-20": 49
+        "2026-12-20": 50
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -646,7 +646,7 @@
         "2026-12-17": 391020,
         "2026-12-18": 270974,
         "2026-12-19": 315013,
-        "2026-12-20": 164442
+        "2026-12-20": 168138
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -814,7 +814,7 @@
             "2026-12-17": 40,
             "2026-12-18": 26,
             "2026-12-19": 31,
-            "2026-12-20": 15
+            "2026-12-20": 16
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -836,7 +836,7 @@
             "2026-12-17": 123238,
             "2026-12-18": 89755,
             "2026-12-19": 105312,
-            "2026-12-20": 46520
+            "2026-12-20": 50216
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -6876,15 +6876,15 @@
     "ministry-of-foreign-affairs-mae-romania": {
       "seedId": "romanian-government-scholarships",
       "programId": "ministry-of-foreign-affairs-mae-romania",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
-        "eligibility.minMarks",
         "eligibility.other",
         "guide.steps",
         "details",
         "cycles[0].apply.url",
-        "cycles[0].label"
+        "cycles[0].label",
+        "eligibility.nationalities"
       ],
       "attempts": 34,
       "notes": "The Ministry of Foreign Affairs (MAE) Scholarships are offered by the Romanian government to non-EU citizens. The program requires candidates to have good academic results, specifically a minimum average of 7 or a 'Good' score in their previous studies. The application process involves creating an account on the official portal, submitting the application, and awaiting results.",
@@ -6892,19 +6892,19 @@
         "https://scholarships.studyinromania.gov.ro/"
       ],
       "sourceHashes": {
-        "https://scholarships.studyinromania.gov.ro/": "564e0e370556a5a590690081729f70c37f9c86596a1ce9d1e420f17e6892fc09",
+        "https://scholarships.studyinromania.gov.ro/": "43c68bf429ac9a430c5528530fb096a1a9ce12a328b6b2606b3a14f0754517de",
         "https://studyinromania.gov.ro/mfa_2026-2027": "6cffaa97678a7266ff7d3f9a000a71f0eb9bda3b3cada011beb73283477dc97d",
         "https://scholarships.studyinromania.gov.ro/?page=about-the-programme": "bc34cafd4f444dfa8724656af2e06786f35a2f19849a67425fb9ef9670115f89",
         "https://scholarships.studyinromania.gov.ro/scholarship-auth": "a7c66b913f2a868630c096ef737e8bfe82eb0f410aaf98929f9ca92f86b9563b",
         "https://scholarships.studyinromania.gov.ro/scholarship-faq": "94aebfde4d42be57f41644c2bd61cf69c134ed66c5662b90993efc87a3bb9145",
         "https://scholarships.studyinromania.gov.ro/scholarship-about": "32277fcc1798dac5fab08ffb26142eec0a4a283886253b9d58a8c43c2608f370"
       },
-      "lastResearchedAt": "2026-12-18T22:18:13.324Z",
-      "turns": 146,
-      "fetches": 48,
+      "lastResearchedAt": "2026-12-19T22:17:59.631Z",
+      "turns": 149,
+      "fetches": 49,
       "searches": 9,
-      "inputTokens": 311023,
-      "outputTokens": 89112,
+      "inputTokens": 318243,
+      "outputTokens": 91407,
       "lastError": null,
       "updatedAt": "2026-12-19T22:17:59.631Z"
     },
@@ -7354,7 +7354,7 @@
     "international-cooperation-and-development-fund-taiwanicdf": {
       "seedId": "taiwan-icdf-higher-education-scholarship",
       "programId": "international-cooperation-and-development-fund-taiwanicdf",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -7363,7 +7363,7 @@
         "details",
         "cycles[0].label"
       ],
-      "attempts": 33,
+      "attempts": 34,
       "notes": "The TaiwanICDF International Higher Education Scholarship Program is an initiative by the International Cooperation and Development Fund in Taiwan, offering support across various academic fields including Agriculture, Public Health, Education, ICT, Environment, and SMEs.",
       "sources": [
         "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2"
@@ -7387,7 +7387,7 @@
       "inputTokens": 255416,
       "outputTokens": 63055,
       "lastError": null,
-      "updatedAt": "2026-12-18T22:18:13.324Z"
+      "updatedAt": "2026-12-19T22:17:59.631Z"
     },
     "ytb-islamic-development-bank-isdb-joint-scholarship-program-": {
       "seedId": "program:ytb-islamic-development-bank-isdb-joint-scholarship-program-",
@@ -7702,7 +7702,7 @@
     "king-abdullah-university-of-science-and-technology-kaust": {
       "seedId": "kaust-fellowship-saudi-arabia",
       "programId": "king-abdullah-university-of-science-and-technology-kaust",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -7712,7 +7712,7 @@
         "funding.type",
         "funding.tuitionCovered"
       ],
-      "attempts": 28,
+      "attempts": 29,
       "notes": "The KAUST Fellowship is a graduate research program at King Abdullah University of Science and Technology in Saudi Arabia, covering various scientific and engineering disciplines. The provided official page excerpt was a 404 error page, resulting in no specific eligibility, funding, or cycle details being available.",
       "sources": [
         "https://www.kaust.edu.sa/en/study/fellowship"
@@ -7731,7 +7731,7 @@
       "inputTokens": 177948,
       "outputTokens": 39012,
       "lastError": null,
-      "updatedAt": "2026-12-18T22:18:13.324Z"
+      "updatedAt": "2026-12-19T22:17:59.631Z"
     },
     "oead-austrian-agency-for-education-and-internationalisation": {
       "seedId": "austrian-development-cooperation-scholarships",

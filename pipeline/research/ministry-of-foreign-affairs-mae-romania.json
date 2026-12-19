@@ -1,7 +1,7 @@
 {
   "programId": "ministry-of-foreign-affairs-mae-romania",
   "seedId": "romanian-government-scholarships",
-  "researchedAt": "2026-12-18T22:18:13.324Z",
+  "researchedAt": "2026-12-19T22:17:59.631Z",
   "notes": "The Ministry of Foreign Affairs (MAE) Scholarships are offered by the Romanian government to non-EU citizens. The program requires candidates to have good academic results, specifically a minimum average of 7 or a 'Good' score in their previous studies. The application process involves creating an account on the official portal, submitting the application, and awaiting results.",
   "sources": [
     {
@@ -13,61 +13,72 @@
   ],
   "support": [
     {
-      "field": "eligibility.other",
-      "value": "Non-EU citizens",
+      "field": "eligibility.nationalities",
+      "value": [
+        "non-EU"
+      ],
       "sourceUrl": "https://scholarships.studyinromania.gov.ro/",
       "quote": "The annual scholarship programme for foreign citizens offered by the Romanian state, through the Ministry of Foreign Affairs, based on Government Decision no. 288/1993"
     },
     {
-      "field": "eligibility.minMarks",
-      "value": "7",
+      "field": "eligibility.other",
+      "value": [
+        "Only candidates having good results in education, respectively an average of the study years, for the last graduated school, of at least 7 (seven) corresponding to the scoring system in Romania or the \"Good\" score, as the case, are eligible."
+      ],
       "sourceUrl": "https://scholarships.studyinromania.gov.ro/",
       "quote": "Only candidates having good results in education, respectively an average of the study years, for the last graduated school, of at least 7 (seven) corresponding to the scoring system in Romania or the \"Good\" score, as the case, are eligible."
     },
     {
       "field": "guide.steps",
-      "value": "Create an account",
+      "value": [
+        "Create an account",
+        "Apply for a scholarship",
+        "Get an answer",
+        "Study in Romania"
+      ],
       "sourceUrl": "https://scholarships.studyinromania.gov.ro/",
-      "quote": "1\nCreate an account"
+      "quote": "1\nCreate an account\n2\nApply for a scholarship\n3\nGet an answer\n4\nStudy in Romania"
     },
     {
       "field": "cycles[0].apply.url",
       "value": "https://scholarships.studyinromania.gov.ro/",
       "sourceUrl": "https://scholarships.studyinromania.gov.ro/",
       "quote": "Apply for Romania Government Scholarships | Study in Romania"
+    },
+    {
+      "field": "eligibility.nationalities",
+      "value": [
+        "non-EU"
+      ],
+      "sourceUrl": "https://scholarships.studyinromania.gov.ro/",
+      "quote": "Ministry of Foreign Affairs Scholarships for non-EU citizens"
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "fundedLevels",
-        "problem": "The funded levels are missing despite the source mentioning scholarships for foreign citizens to study in Romania."
+        "field": "eligibility.nationalities",
+        "problem": "The draft lists 'non-EU' as a string in an array, but the source confirms the scholarship is specifically for 'non-EU citizens'."
       },
       {
-        "field": "applicantStages",
-        "problem": "The applicant stages are missing."
-      },
-      {
-        "field": "fields",
-        "problem": "The fields of study are missing."
+        "field": "eligibility.minMarks",
+        "problem": "The field minMarks is intended for a numeric value, but the requirement is a minimum average of 7, which is better represented in the 'other' eligibility field."
       }
     ],
     "fixes": {
-      "fundedLevels": null,
-      "applicantStages": null,
-      "fields": null
+      "eligibility.minMarks": null
     },
     "passedFields": [
-      "eligibility.minMarks",
       "eligibility.other",
       "guide.steps",
       "details",
       "cycles[0].apply.url",
-      "cycles[0].label"
+      "cycles[0].label",
+      "eligibility.nationalities"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -75,7 +86,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 7037,
-    "outputTokens": 2152
+    "inputTokens": 7220,
+    "outputTokens": 2295
   }
 }
