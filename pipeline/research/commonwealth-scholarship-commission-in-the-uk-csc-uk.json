@@ -1,7 +1,7 @@
 {
   "programId": "commonwealth-scholarship-commission-in-the-uk-csc-uk",
   "seedId": "commonwealth-phd-scholarships-uk",
-  "researchedAt": "2026-12-18T22:18:13.324Z",
+  "researchedAt": "2026-12-19T22:17:59.631Z",
   "notes": "The Commonwealth PhD Scholarships for Least Developed Countries and Vulnerable States are managed by the Commonwealth Scholarship Commission in the UK (CSC UK). Applicants must apply through a nominator, such as a national nominating agency or selected non-governmental organisations, as the CSC does not accept direct applications. The program is intended for PhD study, and candidates are advised to submit applications early due to high system traffic near the deadline.",
   "sources": [
     {
@@ -35,12 +35,6 @@
       "value": "https://cscuk.fcdo.gov.uk/",
       "sourceUrl": "https://cscuk.fcdo.gov.uk/scholarships-filter-search/",
       "quote": "Applications for Commonwealth Scholarships are only managed directly by the CSC which can be accessed via the application pages on the CSC website: https://cscuk.fcdo.gov.uk/"
-    },
-    {
-      "field": "cycles[0].dates.resultsDate",
-      "value": "2027-07-01",
-      "sourceUrl": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-phd-scholarships-for-least-developed-countries-and-vulnerable-states/",
-      "quote": "Applicants can expect to hear the outcome of their applications by July 2027."
     }
   ],
   "verifier": {
@@ -48,14 +42,14 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicant stage for a PhD scholarship is typically a Master's degree, not 'master' as a current stage if the applicant is already a master student, but the draft lists 'master' as the stage. However, the draft lists 'master' as the applicant stage for a PhD scholarship, which is correct, but the field is defined as the applicant's current level. The draft is correct, but the field 'applicantStages' should be 'master' for a PhD applicant."
-      },
-      {
-        "field": "cycles[0].dates.resultsDate",
-        "problem": "The page excerpt states that applicants can expect to hear the outcome of their applications by July 2027, but the field is null."
+        "problem": "The applicant stage for a PhD scholarship is typically a Master's degree, but the draft lists 'master' as the stage. However, the page does not explicitly state the required applicant stage, and the current draft is inconsistent with the definition provided in the instructions."
       }
     ],
-    "fixes": {},
+    "fixes": {
+      "applicantStages": [
+        "master"
+      ]
+    },
     "passedFields": [
       "fundedLevels",
       "eligibility.nationalities",
@@ -65,10 +59,10 @@
       "details",
       "cycles[0].apply.url",
       "cycles[0].label",
-      "cycles[0].dates.resultsDate"
+      "applicantStages"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -76,7 +70,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 9640,
-    "outputTokens": 3249
+    "inputTokens": 9554,
+    "outputTokens": 2947
   }
 }
