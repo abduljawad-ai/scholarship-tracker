@@ -624,7 +624,7 @@
         "2026-12-17": 123,
         "2026-12-18": 81,
         "2026-12-19": 95,
-        "2026-12-20": 65
+        "2026-12-20": 66
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -646,7 +646,7 @@
         "2026-12-17": 391020,
         "2026-12-18": 270974,
         "2026-12-19": 315013,
-        "2026-12-20": 207907
+        "2026-12-20": 211735
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -814,7 +814,7 @@
             "2026-12-17": 40,
             "2026-12-18": 26,
             "2026-12-19": 31,
-            "2026-12-20": 21
+            "2026-12-20": 22
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -836,7 +836,7 @@
             "2026-12-17": 123238,
             "2026-12-18": 89755,
             "2026-12-19": 105312,
-            "2026-12-20": 64111
+            "2026-12-20": 67939
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -9022,30 +9022,33 @@
     "applications-open-for-2027-fulbright-scholarship-program-2026": {
       "seedId": "program:applications-open-for-2027-fulbright-scholarship-program-2026",
       "programId": "applications-open-for-2027-fulbright-scholarship-program-2026",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
+        "fundedLevels",
         "fields",
+        "eligibility.nationalities",
         "funding.type",
+        "funding.otherBenefits",
+        "details",
         "cycles[0].dates.deadline",
         "cycles[0].apply.url",
-        "cycles[0].label",
-        "fundedLevels"
+        "cycles[0].label"
       ],
       "attempts": 4,
-      "notes": "The 2027 Fulbright Student Program, administered by the United States Educational Foundation in Pakistan (USEFP), offers fully‑funded graduate study scholarships to Pakistani applicants across all fields, with a focus on science, technology, AI, trade, economics, natural resource management and non‑clinical public health. Applications are submitted via the USEFP portal by 1 April 2026.",
+      "notes": "The 2027 Fulbright Student Program, administered by the United States Educational Foundation in Pakistan (USEFP), offers fully‑funded graduate study scholarships for Pakistani nationals in any field, with a focus on science, technology, AI, trade, economics, natural resource management and non‑clinical public health. Applications are submitted via the USEFP portal by 1 April 2026.",
       "sources": [
         "https://tribune.com.pk/story/2593609/applications-open-for-2027-fulbright-scholarship-program"
       ],
       "sourceHashes": {
-        "https://tribune.com.pk/story/2593609/applications-open-for-2027-fulbright-scholarship-program": "f7bbc646f000c2db41ae23443a937f8770ec9104e603256830ad5394c55a9025"
+        "https://tribune.com.pk/story/2593609/applications-open-for-2027-fulbright-scholarship-program": "c1c5e8687cb079d62e80e35aee2c414159f69a9d31f630bd82fc298eabd74356"
       },
-      "lastResearchedAt": "2026-12-18T22:18:13.324Z",
-      "turns": 9,
-      "fetches": 3,
+      "lastResearchedAt": "2026-12-19T22:17:59.631Z",
+      "turns": 12,
+      "fetches": 4,
       "searches": 0,
-      "inputTokens": 21939,
-      "outputTokens": 9050,
+      "inputTokens": 29435,
+      "outputTokens": 12753,
       "lastError": null,
       "updatedAt": "2026-12-19T22:17:59.631Z"
     },
