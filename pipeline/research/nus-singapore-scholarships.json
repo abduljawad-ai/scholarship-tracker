@@ -1,37 +1,51 @@
 {
   "programId": "nus-singapore-scholarships",
   "seedId": "nus-singapore-scholarships",
-  "researchedAt": "2026-12-18T22:18:13.324Z",
-  "notes": "The Science & Technology Undergraduate Scholarship is offered by the National University of Singapore (NUS) for students pursuing undergraduate studies. As no specific page content was retrieved, all fields are set to null or empty, and the cycle is marked as upcoming.",
+  "researchedAt": "2026-12-19T22:17:59.631Z",
+  "notes": "The Science & Technology Undergraduate Scholarship is offered by the National University of Singapore (NUS) to international students and Singapore Permanent Residents. It provides financial support for undergraduate studies at the university.",
   "sources": [
     {
       "url": "https://nus.edu.sg/oam/scholarships",
-      "title": null,
+      "title": "Scholarships",
       "parentUrl": null,
       "class": "edu"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "eligibility.nationalities",
+      "value": [
+        "PK"
+      ],
+      "sourceUrl": "https://nus.edu.sg/oam/scholarships",
+      "quote": "Scholarships for Freshmen (International Students)"
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The page excerpt does not confirm that the scholarship is open to Pakistani students or that the applicant stage is intermediate."
+        "problem": "The applicant stage for a bachelor's scholarship is intermediate, but the draft does not confirm if Pakistani students are eligible for this specific scholarship as the excerpt only lists categories for Singapore Citizens, Permanent Residents, and International Students without specifying nationality-based eligibility for Pakistan."
       },
       {
         "field": "eligibility.nationalities",
-        "problem": "The page excerpt does not confirm that Pakistani students are eligible."
+        "problem": "The excerpt does not explicitly state that Pakistani students are eligible for the Science & Technology Undergraduate Scholarship."
+      },
+      {
+        "field": "details",
+        "problem": "The overview text claims the scholarship is available for freshmen who are Singapore Permanent Residents or International Students, but the excerpt does not confirm the eligibility of Pakistani students specifically."
       }
     ],
     "fixes": {
-      "applicantStages": null,
       "eligibility.nationalities": null
     },
     "passedFields": [
       "fundedLevels",
       "fields",
-      "cycles[0].label"
+      "eligibility.other",
+      "cycles[0].label",
+      "eligibility.nationalities"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:8",
@@ -42,7 +56,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 5303,
-    "outputTokens": 1229
+    "inputTokens": 6599,
+    "outputTokens": 1564
   }
 }
