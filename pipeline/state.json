@@ -643,7 +643,7 @@
         "2026-12-18": 81,
         "2026-12-19": 95,
         "2026-12-20": 69,
-        "2026-12-21": 40
+        "2026-12-21": 42
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -666,7 +666,7 @@
         "2026-12-18": 270974,
         "2026-12-19": 315013,
         "2026-12-20": 220873,
-        "2026-12-21": 136259
+        "2026-12-21": 141524
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -734,7 +734,7 @@
             "2026-12-18": 27,
             "2026-12-19": 31,
             "2026-12-20": 23,
-            "2026-12-21": 13
+            "2026-12-21": 14
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -757,7 +757,7 @@
             "2026-12-18": 89192,
             "2026-12-19": 107855,
             "2026-12-20": 75001,
-            "2026-12-21": 46111
+            "2026-12-21": 49402
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -839,7 +839,7 @@
             "2026-12-18": 26,
             "2026-12-19": 31,
             "2026-12-20": 23,
-            "2026-12-21": 14
+            "2026-12-21": 15
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -862,7 +862,7 @@
             "2026-12-18": 89755,
             "2026-12-19": 105312,
             "2026-12-20": 71217,
-            "2026-12-21": 47043
+            "2026-12-21": 49017
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -7770,20 +7770,18 @@
     "gates-cambridge-trust-bill-melinda-gates-foundation": {
       "seedId": "gates-cambridge-scholarship",
       "programId": "gates-cambridge-trust-bill-melinda-gates-foundation",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
-        "fundedLevels",
-        "fields",
-        "eligibility.nationalities",
-        "eligibility.other",
         "details",
-        "cycles[0].apply.url",
         "cycles[0].label",
-        "funding.type"
+        "eligibility.nationalities",
+        "funding.type",
+        "funding.tuitionCovered",
+        "fundedLevels"
       ],
       "attempts": 35,
-      "notes": "The Gates Cambridge Scholarship is an international programme at the University of Cambridge for outstanding postgraduate students who demonstrate social leadership and a commitment to improving the lives of others. Established in 2000 with a gift from the Gates Foundation, it supports students across various fields of study.",
+      "notes": "The Gates Cambridge Scholarship is an international programme at the University of Cambridge supporting outstanding postgraduate students with a focus on social leadership and improving lives, founded in 2000 with a Gates Foundation gift.",
       "sources": [
         "https://www.gatescambridge.org/"
       ],
@@ -7795,12 +7793,12 @@
         "https://www.gatescambridge.org/apply/eligibility/": "8386ceb0c064e9a03c0bc3009c7bea0197965736e4defd5946db04e173122396",
         "https://www.gatescambridge.org/apply/eligibility": "8386ceb0c064e9a03c0bc3009c7bea0197965736e4defd5946db04e173122396"
       },
-      "lastResearchedAt": "2026-12-19T22:17:59.631Z",
-      "turns": 130,
-      "fetches": 61,
+      "lastResearchedAt": "2026-12-20T22:17:59.968Z",
+      "turns": 133,
+      "fetches": 62,
       "searches": 4,
-      "inputTokens": 277454,
-      "outputTokens": 69987,
+      "inputTokens": 284054,
+      "outputTokens": 72364,
       "lastError": null,
       "updatedAt": "2026-12-20T22:17:59.968Z"
     },
