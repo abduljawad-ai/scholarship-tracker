@@ -1,7 +1,7 @@
 {
   "programId": "lums-national-outreach-programme",
   "seedId": "lums-national-outreach-programme",
-  "researchedAt": "2026-12-19T22:17:59.631Z",
+  "researchedAt": "2026-12-20T22:17:59.968Z",
   "notes": "The LUMS National Outreach Programme (NOP) is a scholarship initiative established in 2001 to provide financial assistance for undergraduate studies at the Lahore University of Management Sciences. It targets academically exceptional students across Pakistan who have completed their Matriculation or FA/FSc, aiming to promote cultural diversity and inclusion by extending access to world-class education.",
   "sources": [
     {
@@ -32,12 +32,21 @@
     }
   ],
   "verifier": {
-    "ok": true,
-    "problems": [],
-    "fixes": {},
+    "ok": false,
+    "problems": [
+      {
+        "field": "applicantStages",
+        "problem": "The applicant stages are incorrectly listed as matric and intermediate, which are the levels being funded (undergraduate studies). The NOP is for students currently in these stages to apply for undergraduate studies, but the field should reflect the current status of the applicant, not the target level."
+      }
+    ],
+    "fixes": {
+      "applicantStages": [
+        "matric",
+        "intermediate"
+      ]
+    },
     "passedFields": [
       "fundedLevels",
-      "applicantStages",
       "fields",
       "eligibility.nationalities",
       "eligibility.other",
@@ -46,7 +55,8 @@
       "details",
       "cycles[0].dates.deadline",
       "cycles[0].apply.url",
-      "cycles[0].label"
+      "cycles[0].label",
+      "applicantStages"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:8",
@@ -54,10 +64,10 @@
     "independent": false
   },
   "usage": {
-    "turns": 3,
+    "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 5819,
-    "outputTokens": 1095
+    "inputTokens": 9088,
+    "outputTokens": 2041
   }
 }

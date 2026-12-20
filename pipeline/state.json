@@ -643,7 +643,7 @@
         "2026-12-18": 81,
         "2026-12-19": 95,
         "2026-12-20": 69,
-        "2026-12-21": 14
+        "2026-12-21": 15
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -666,7 +666,7 @@
         "2026-12-18": 270974,
         "2026-12-19": 315013,
         "2026-12-20": 220873,
-        "2026-12-21": 48059
+        "2026-12-21": 52169
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -786,7 +786,7 @@
             "2026-12-18": 28,
             "2026-12-19": 33,
             "2026-12-20": 23,
-            "2026-12-21": 5
+            "2026-12-21": 6
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -809,7 +809,7 @@
             "2026-12-18": 92027,
             "2026-12-19": 101846,
             "2026-12-20": 74655,
-            "2026-12-21": 15242
+            "2026-12-21": 19352
           },
           "cooldownUntil": "2026-12-19T22:29:00.020Z",
           "lastError": "lease failed",
@@ -8313,11 +8313,10 @@
     "lums-national-outreach-programme": {
       "seedId": "lums-national-outreach-programme",
       "programId": "lums-national-outreach-programme",
-      "status": "researching",
-      "verification": "passed",
+      "status": "published",
+      "verification": "partial",
       "passedFields": [
         "fundedLevels",
-        "applicantStages",
         "fields",
         "eligibility.nationalities",
         "eligibility.other",
@@ -8326,7 +8325,8 @@
         "details",
         "cycles[0].dates.deadline",
         "cycles[0].apply.url",
-        "cycles[0].label"
+        "cycles[0].label",
+        "applicantStages"
       ],
       "attempts": 30,
       "notes": "The LUMS National Outreach Programme (NOP) is a scholarship initiative established in 2001 to provide financial assistance for undergraduate studies at the Lahore University of Management Sciences. It targets academically exceptional students across Pakistan who have completed their Matriculation or FA/FSc, aiming to promote cultural diversity and inclusion by extending access to world-class education.",
@@ -8341,12 +8341,12 @@
         "https://nopscs.lums.edu.pk/application/index.php": "5ba3afbea68cea7a527684ce798af12f2dbc860813397561674053b7d79b3f6c",
         "https://lums.edu.pk/financial-aid": "ca4c835cf95504624981400796dc1ba2018e255bd35789b5447ae166e0db0734"
       },
-      "lastResearchedAt": "2026-12-19T22:17:59.631Z",
-      "turns": 108,
-      "fetches": 58,
+      "lastResearchedAt": "2026-12-20T22:17:59.968Z",
+      "turns": 112,
+      "fetches": 60,
       "searches": 4,
-      "inputTokens": 222263,
-      "outputTokens": 50035,
+      "inputTokens": 231351,
+      "outputTokens": 52076,
       "lastError": null,
       "updatedAt": "2026-12-20T22:17:59.968Z"
     },
