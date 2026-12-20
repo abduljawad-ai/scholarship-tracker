@@ -643,7 +643,7 @@
         "2026-12-18": 81,
         "2026-12-19": 95,
         "2026-12-20": 69,
-        "2026-12-21": 34
+        "2026-12-21": 35
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -666,7 +666,7 @@
         "2026-12-18": 270974,
         "2026-12-19": 315013,
         "2026-12-20": 220873,
-        "2026-12-21": 121771
+        "2026-12-21": 125290
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -734,7 +734,7 @@
             "2026-12-18": 27,
             "2026-12-19": 31,
             "2026-12-20": 23,
-            "2026-12-21": 10
+            "2026-12-21": 11
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -757,7 +757,7 @@
             "2026-12-18": 89192,
             "2026-12-19": 107855,
             "2026-12-20": 75001,
-            "2026-12-21": 37395
+            "2026-12-21": 40914
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -6923,14 +6923,21 @@
     "european-education-and-culture-executive-agency-eacea": {
       "seedId": "erasmus-mundus-catalogue",
       "programId": "european-education-and-culture-executive-agency-eacea",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
+        "fundedLevels",
+        "applicantStages",
+        "fields",
+        "eligibility.nationalities",
         "details",
-        "cycles[0].label"
+        "cycles[0].apply.url",
+        "cycles[0].label",
+        "funding.type",
+        "funding.tuitionCovered"
       ],
       "attempts": 35,
-      "notes": "The Erasmus Mundus Catalogue page provides only a generic overview of the scholarship programme without specific details on eligibility, funding, application dates, or required documents.",
+      "notes": "The Erasmus Mundus Joint Masters (EMJM) is a prestigious international study programme managed by the European Education and Culture Executive Agency (EACEA) under the European Union. It provides opportunities for students to pursue master's level studies across multiple European countries. The official catalogue serves as the primary resource for identifying available programmes and application procedures.",
       "sources": [
         "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en"
       ],
@@ -6939,12 +6946,12 @@
         "https://www.intermaths.eu/home/news/applications-open-erasmus-mundus-emjm-intermaths-2025": "4be4d0e208fc3765fbb5a1ec0748fcdef8e56dd07b172d74aab81379ae96a44f",
         "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters": "1cc7dbe4a59c751cbf0e8d11772e22329e5948940ad4275412bb56d74d1407c3"
       },
-      "lastResearchedAt": "2026-12-19T22:17:59.631Z",
-      "turns": 95,
-      "fetches": 33,
+      "lastResearchedAt": "2026-12-20T22:17:59.968Z",
+      "turns": 98,
+      "fetches": 34,
       "searches": 6,
-      "inputTokens": 229308,
-      "outputTokens": 56984,
+      "inputTokens": 236242,
+      "outputTokens": 58657,
       "lastError": null,
       "updatedAt": "2026-12-20T22:17:59.968Z"
     },

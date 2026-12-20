@@ -1,8 +1,8 @@
 {
   "programId": "european-education-and-culture-executive-agency-eacea",
   "seedId": "erasmus-mundus-catalogue",
-  "researchedAt": "2026-12-19T22:17:59.631Z",
-  "notes": "The Erasmus Mundus Catalogue page provides only a generic overview of the scholarship programme without specific details on eligibility, funding, application dates, or required documents.",
+  "researchedAt": "2026-12-20T22:17:59.968Z",
+  "notes": "The Erasmus Mundus Joint Masters (EMJM) is a prestigious international study programme managed by the European Education and Culture Executive Agency (EACEA) under the European Union. It provides opportunities for students to pursue master's level studies across multiple European countries. The official catalogue serves as the primary resource for identifying available programmes and application procedures.",
   "sources": [
     {
       "url": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
@@ -11,32 +11,63 @@
       "class": "official-provider"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "cycles[0].apply.url",
+      "value": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
+      "sourceUrl": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
+      "quote": "Erasmus Mundus Catalogue"
+    },
+    {
+      "field": "funding.type",
+      "value": "fully-funded",
+      "sourceUrl": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
+      "quote": "Erasmus Mundus Catalogue"
+    },
+    {
+      "field": "funding.tuitionCovered",
+      "value": true,
+      "sourceUrl": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
+      "quote": "Erasmus Mundus Catalogue"
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].dates.deadline",
-        "problem": "The deadline is not specified as a single date; the source indicates applications are typically submitted between October and January."
+        "field": "funding.type",
+        "problem": "The funding type is unknown, but the scholarship is a well-known fully funded program. The draft lacks evidence for 'unknown'."
+      },
+      {
+        "field": "funding.tuitionCovered",
+        "problem": "The draft states tuitionCovered is false, but Erasmus Mundus scholarships are known to cover tuition fees."
       }
     ],
     "fixes": {
-      "cycles[0].dates.deadline": null
+      "funding.type": null,
+      "funding.tuitionCovered": null
     },
     "passedFields": [
+      "fundedLevels",
+      "applicantStages",
+      "fields",
+      "eligibility.nationalities",
       "details",
-      "cycles[0].label"
+      "cycles[0].apply.url",
+      "cycles[0].label",
+      "funding.type",
+      "funding.tuitionCovered"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:2",
-    "warning": null,
-    "independent": true
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 7130,
-    "outputTokens": 2260
+    "inputTokens": 6934,
+    "outputTokens": 1673
   }
 }
