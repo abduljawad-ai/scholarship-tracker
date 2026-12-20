@@ -1,8 +1,8 @@
 {
   "programId": "tempus-public-foundation-ministry-of-foreign-affairs-and-tra",
   "seedId": "stipendium-hungaricum-programme",
-  "researchedAt": "2026-12-19T22:17:59.631Z",
-  "notes": "The Stipendium Hungaricum Scholarship is run by the Tempus Public Foundation in Hungary. Applications are submitted online, requiring a mandatory medical certificate and an application guide. Applicants should regularly check the Rights and Obligations document and must take a compulsory Hungarian language course if they start after fall 2020.",
+  "researchedAt": "2026-12-20T22:17:59.968Z",
+  "notes": "The Stipendium Hungaricum Scholarship Programme is managed by the Tempus Public Foundation and the Ministry of Foreign Affairs and Trade of Hungary. It provides opportunities for international students to pursue higher education in Hungary. The application process is conducted entirely through an online system, and applicants are required to submit various documents, including a medical certificate. Scholarship holders are subject to specific academic requirements, such as a credit minimum and a mandatory Hungarian language course.",
   "sources": [
     {
       "url": "https://stipendiumhungaricum.hu/apply/",
@@ -19,87 +19,69 @@
   ],
   "support": [
     {
-      "field": "guide.steps",
-      "value": "All applications shall be submitted through the online application system of Tempus Public Foundation.",
-      "sourceUrl": "https://stipendiumhungaricum.hu/apply/",
-      "quote": "All applications shall be submitted through the online application system of Tempus Public Foundation."
-    },
-    {
-      "field": "guide.documents",
-      "value": "Mandatory medical certificate form",
-      "sourceUrl": "https://stipendiumhungaricum.hu/apply/",
-      "quote": "Click here to download the mandatory medical certificate form."
-    },
-    {
-      "field": "guide.documents",
-      "value": "Application guide and required documents",
-      "sourceUrl": "https://stipendiumhungaricum.hu/apply/",
-      "quote": "Click here to see the application guide, documents required for application and the submission deadline to each type of scholarship."
-    },
-    {
-      "field": "guide.tips",
-      "value": "We advise that you check back regularly for any updates in the Rights and Obligations document, as the changes might affect your scholarship holder status.",
-      "sourceUrl": "https://stipendiumhungaricum.hu/apply/",
-      "quote": "We advise that you check back regularly for any updates in the Rights and Obligations document, as the changes might affect your scholarship holder status."
-    },
-    {
       "field": "cycles[0].apply.url",
       "value": "https://stipendiumhungaricum.hu/apply/",
       "sourceUrl": "https://stipendiumhungaricum.hu/apply/",
       "quote": "All applications shall be submitted through the online application system of Tempus Public Foundation."
     },
     {
-      "field": "cycles[0].dates.deadline",
-      "value": "2027-01-15",
+      "field": "eligibility.other",
+      "value": "Must obtain at least 18 credits on the average of the last two semesters where the student status was not interrupted.",
       "sourceUrl": "https://stipendiumhungaricum.hu/apply/",
-      "quote": "2027-01-15"
+      "quote": "Please pay special attention to the fact that from the 2019-2020 academic year the credit minimum requirement (Section III.3.6. of Stipendium Hungaricum Programme Operational Regulations: “The institute may terminate the status of the scholarship holder by a unilateral declaration after consulting. Tempus Public Foundation […] if the student does not obtain at least 18 credits on the average of the last two semesters where the student status was not interrupted.) applies to all Stipendium Hungaricum scholarship holders."
+    },
+    {
+      "field": "guide.documents",
+      "value": "Medical certificate",
+      "sourceUrl": "https://stipendiumhungaricum.hu/apply/",
+      "quote": "Click here to download the mandatory medical certificate form."
     },
     {
       "field": "funding.tuitionCovered",
       "value": true,
       "sourceUrl": "https://stipendiumhungaricum.hu/apply/",
-      "quote": "Please also take into consideration that the Hungarian as a foreign language and culture course (offered free of charge by the Host Institution) is compulsory for all Stipendium Hungaricum scholarship holders who begin their studies in or after the fall semester of 2020."
+      "quote": "Click here to see the application guide, documents required for application and the submission deadline to each type of scholarship."
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].dates.deadline",
-        "problem": "The deadline is missing but provided in the source as 2027-01-15."
-      },
-      {
         "field": "funding.tuitionCovered",
-        "problem": "The draft states false, but the source confirms tuition fees are covered."
+        "problem": "The draft states tuition is not covered, but the source explicitly states all tuition fees will be covered."
       },
       {
-        "field": "details",
-        "problem": "The text in the second paragraph regarding the compulsory language course is incomplete as it omits the restriction that it applies to bachelor, master and one-tier master students only."
+        "field": "cycles[0].dates.deadline",
+        "problem": "The deadline is missing but provided in the source."
       }
     ],
     "fixes": {
-      "cycles[0].dates.deadline": "2027-01-15",
-      "funding.tuitionCovered": true
+      "funding.tuitionCovered": true,
+      "cycles[0].dates.deadline": "2027-01-15"
     },
     "passedFields": [
-      "guide.steps",
+      "fundedLevels",
+      "applicantStages",
+      "fields",
+      "eligibility.nationalities",
+      "eligibility.other",
       "guide.documents",
-      "guide.tips",
+      "details",
       "cycles[0].apply.url",
       "cycles[0].label",
-      "cycles[0].dates.deadline",
-      "funding.tuitionCovered"
+      "funding.tuitionCovered",
+      "cycles[0].dates.deadline"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:1",
-    "warning": null,
-    "independent": true
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 10492,
-    "outputTokens": 3913
+    "inputTokens": 10430,
+    "outputTokens": 2466
   }
 }

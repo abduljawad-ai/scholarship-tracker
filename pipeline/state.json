@@ -139,7 +139,7 @@
         "2026-12-18": 18,
         "2026-12-19": 23,
         "2026-12-20": 21,
-        "2026-12-21": 12
+        "2026-12-21": 13
       },
       "tokensByDay": {
         "2026-12-01": 113911,
@@ -162,7 +162,7 @@
         "2026-12-18": 18711,
         "2026-12-19": 29619,
         "2026-12-20": 42195,
-        "2026-12-21": 6304
+        "2026-12-21": 6809
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -480,7 +480,7 @@
             "2026-12-18": 2,
             "2026-12-19": 3,
             "2026-12-20": 2,
-            "2026-12-21": 1
+            "2026-12-21": 2
           },
           "tokensByDay": {
             "2026-12-01": 9154,
@@ -503,7 +503,7 @@
             "2026-12-18": 982,
             "2026-12-19": 10191,
             "2026-12-20": 6308,
-            "2026-12-21": 483
+            "2026-12-21": 988
           },
           "cooldownUntil": "2026-12-01T18:02:01.890Z",
           "lastError": "lease failed",
@@ -643,7 +643,7 @@
         "2026-12-18": 81,
         "2026-12-19": 95,
         "2026-12-20": 69,
-        "2026-12-21": 27
+        "2026-12-21": 33
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -666,7 +666,7 @@
         "2026-12-18": 270974,
         "2026-12-19": 315013,
         "2026-12-20": 220873,
-        "2026-12-21": 97568
+        "2026-12-21": 120003
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -734,7 +734,7 @@
             "2026-12-18": 27,
             "2026-12-19": 31,
             "2026-12-20": 23,
-            "2026-12-21": 7
+            "2026-12-21": 9
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -757,7 +757,7 @@
             "2026-12-18": 89192,
             "2026-12-19": 107855,
             "2026-12-20": 75001,
-            "2026-12-21": 26354
+            "2026-12-21": 35627
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -786,7 +786,7 @@
             "2026-12-18": 28,
             "2026-12-19": 33,
             "2026-12-20": 23,
-            "2026-12-21": 10
+            "2026-12-21": 12
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -809,7 +809,7 @@
             "2026-12-18": 92027,
             "2026-12-19": 101846,
             "2026-12-20": 74655,
-            "2026-12-21": 34682
+            "2026-12-21": 41163
           },
           "cooldownUntil": "2026-12-19T22:29:00.020Z",
           "lastError": "lease failed",
@@ -839,7 +839,7 @@
             "2026-12-18": 26,
             "2026-12-19": 31,
             "2026-12-20": 23,
-            "2026-12-21": 10
+            "2026-12-21": 12
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -862,7 +862,7 @@
             "2026-12-18": 89755,
             "2026-12-19": 105312,
             "2026-12-20": 71217,
-            "2026-12-21": 36532
+            "2026-12-21": 43213
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -6923,13 +6923,13 @@
     "european-education-and-culture-executive-agency-eacea": {
       "seedId": "erasmus-mundus-catalogue",
       "programId": "european-education-and-culture-executive-agency-eacea",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "details",
         "cycles[0].label"
       ],
-      "attempts": 34,
+      "attempts": 35,
       "notes": "The Erasmus Mundus Catalogue page provides only a generic overview of the scholarship programme without specific details on eligibility, funding, application dates, or required documents.",
       "sources": [
         "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en"
@@ -6946,7 +6946,7 @@
       "inputTokens": 229308,
       "outputTokens": 56984,
       "lastError": null,
-      "updatedAt": "2026-12-19T22:17:59.631Z"
+      "updatedAt": "2026-12-20T22:17:59.968Z"
     },
     "swedish-institute-si-government-of-sweden": {
       "seedId": "swedish-institute-scholarships-global-professionals",
@@ -6983,19 +6983,23 @@
     "tempus-public-foundation-ministry-of-foreign-affairs-and-tra": {
       "seedId": "stipendium-hungaricum-programme",
       "programId": "tempus-public-foundation-ministry-of-foreign-affairs-and-tra",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
-        "guide.steps",
+        "fundedLevels",
+        "applicantStages",
+        "fields",
+        "eligibility.nationalities",
+        "eligibility.other",
         "guide.documents",
-        "guide.tips",
+        "details",
         "cycles[0].apply.url",
         "cycles[0].label",
-        "cycles[0].dates.deadline",
-        "funding.tuitionCovered"
+        "funding.tuitionCovered",
+        "cycles[0].dates.deadline"
       ],
       "attempts": 35,
-      "notes": "The Stipendium Hungaricum Scholarship is run by the Tempus Public Foundation in Hungary. Applications are submitted online, requiring a mandatory medical certificate and an application guide. Applicants should regularly check the Rights and Obligations document and must take a compulsory Hungarian language course if they start after fall 2020.",
+      "notes": "The Stipendium Hungaricum Scholarship Programme is managed by the Tempus Public Foundation and the Ministry of Foreign Affairs and Trade of Hungary. It provides opportunities for international students to pursue higher education in Hungary. The application process is conducted entirely through an online system, and applicants are required to submit various documents, including a medical certificate. Scholarship holders are subject to specific academic requirements, such as a credit minimum and a mandatory Hungarian language course.",
       "sources": [
         "https://stipendiumhungaricum.hu/apply/",
         "https://stipendiumhungaricum.hu/"
@@ -7008,12 +7012,12 @@
         "https://stipendiumhungaricum.hu/wp-content/uploads/2025/10/BA_MA_OTM_Call_for_Applications_2026_27.pdf": "1642e705b8dea778ed224b85597bfdce93ea7263b60a65136ebee474cc264a89",
         "https://stipendiumhungaricum.hu/": "067591bae535b83f3cb1964c08ef47189626ff5d131403aa4351c8f483840fda"
       },
-      "lastResearchedAt": "2026-12-19T22:17:59.631Z",
-      "turns": 128,
-      "fetches": 69,
+      "lastResearchedAt": "2026-12-20T22:17:59.968Z",
+      "turns": 132,
+      "fetches": 71,
       "searches": 5,
-      "inputTokens": 315653,
-      "outputTokens": 94830,
+      "inputTokens": 326083,
+      "outputTokens": 97296,
       "lastError": null,
       "updatedAt": "2026-12-20T22:17:59.968Z"
     },
@@ -7698,7 +7702,7 @@
     "ministry-for-europe-and-foreign-affairs-campus-france": {
       "seedId": "france-excellence-eiffel-scholarship",
       "programId": "ministry-for-europe-and-foreign-affairs-campus-france",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -7710,7 +7714,7 @@
         "cycles[0].label",
         "applicantStages"
       ],
-      "attempts": 32,
+      "attempts": 33,
       "notes": "The France Excellence Eiffel Scholarship Program, run by Campus France, targets international students up to 29 years old for master’s studies and up to 35 years old for PhD studies. Applications are submitted through French higher‑education institutions, with the 2027 call opening in October 2026, deadline on 6 January 2027, and results announced from 12 April 2027.",
       "sources": [
         "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
@@ -7727,7 +7731,7 @@
       "inputTokens": 282339,
       "outputTokens": 81446,
       "lastError": null,
-      "updatedAt": "2026-12-19T22:17:59.631Z"
+      "updatedAt": "2026-12-20T22:17:59.968Z"
     },
     "ned-university-of-engineering-technology-neduet-karachi": {
       "seedId": "neduet-scholarships",
