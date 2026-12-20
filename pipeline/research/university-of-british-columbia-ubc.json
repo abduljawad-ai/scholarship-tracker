@@ -1,8 +1,8 @@
 {
   "programId": "university-of-british-columbia-ubc",
   "seedId": "ubc-international-scholars-program",
-  "researchedAt": "2026-12-19T22:17:59.631Z",
-  "notes": "The International Scholars Program at UBC is an award for international undergraduate students. The page provides only application deadline information, indicating submissions should be made by December 2 at 12:00 PM PCT. No details on eligibility criteria, funding amounts, or application steps are given, so those fields are left empty or unknown.",
+  "researchedAt": "2026-12-20T22:17:59.968Z",
+  "notes": "The International Scholars Program at the University of British Columbia (UBC) provides financial support for international undergraduate students. The program requires a specific application process separate from the general university admission, with deadlines for both the application and supporting documents.",
   "sources": [
     {
       "url": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/",
@@ -13,10 +13,16 @@
   ],
   "support": [
     {
-      "field": "cycles[0].dates.deadline",
-      "value": "2024-12-02",
+      "field": "guide.tips",
+      "value": "Applications started shortly before the deadline are less likely to be successful, so beginning early will help ensure you have enough time to complete each step carefully.",
       "sourceUrl": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/",
-      "quote": "Submit your International Scholars Program application by December 2 at 12:00PM PCT (deadline extended)."
+      "quote": "Applications started shortly before the deadline are less likely to be successful, so beginning early will help ensure you have enough time to complete each step carefully."
+    },
+    {
+      "field": "guide.documents",
+      "value": "The nominator and teacher recommendations need to be completed and submitted a few days before November 15 December 2 (deadline extended)",
+      "sourceUrl": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/",
+      "quote": "The nominator and teacher recommendations need to be completed and submitted a few days before November 15 December 2 (deadline extended)"
     }
   ],
   "verifier": {
@@ -24,32 +30,46 @@
     "problems": [
       {
         "field": "cycles[0].status",
-        "problem": "The deadline 2024-12-02 has passed, so the status must be closed."
+        "problem": "The page states that applications for September 2027 are now closed, so the status should be closed."
       },
       {
-        "field": "cycles[0].label",
-        "problem": "The label 2024-2025 is outdated as the deadline has passed."
+        "field": "funding.type",
+        "problem": "The funding type is not unknown; the page describes it as a scholarship/award program for international students."
+      },
+      {
+        "field": "funding.tuitionCovered",
+        "problem": "The page does not explicitly state that tuition is covered; it refers to financial need and awards."
       }
     ],
     "fixes": {
-      "cycles[0].status": "closed"
+      "cycles[0].status": "closed",
+      "funding.type": "scholarship",
+      "funding.tuitionCovered": null
     },
     "passedFields": [
+      "fundedLevels",
+      "applicantStages",
+      "fields",
       "eligibility.nationalities",
+      "eligibility.other",
+      "guide.documents",
+      "guide.tips",
       "details",
-      "cycles[0].dates.deadline",
-      "cycles[0].status"
+      "cycles[0].label",
+      "cycles[0].status",
+      "funding.type",
+      "funding.tuitionCovered"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
-    "warning": null,
-    "independent": true
+    "keyLabel": "gemini:8",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 7127,
-    "outputTokens": 2604
+    "inputTokens": 7756,
+    "outputTokens": 2315
   }
 }

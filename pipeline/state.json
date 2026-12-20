@@ -643,7 +643,7 @@
         "2026-12-18": 81,
         "2026-12-19": 95,
         "2026-12-20": 69,
-        "2026-12-21": 52
+        "2026-12-21": 53
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -666,7 +666,7 @@
         "2026-12-18": 270974,
         "2026-12-19": 315013,
         "2026-12-20": 220873,
-        "2026-12-21": 170921
+        "2026-12-21": 174942
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -786,7 +786,7 @@
             "2026-12-18": 28,
             "2026-12-19": 33,
             "2026-12-20": 23,
-            "2026-12-21": 17
+            "2026-12-21": 18
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -809,7 +809,7 @@
             "2026-12-18": 92027,
             "2026-12-19": 101846,
             "2026-12-20": 74655,
-            "2026-12-21": 54806
+            "2026-12-21": 58827
           },
           "cooldownUntil": "2026-12-19T22:29:00.020Z",
           "lastError": "lease failed",
@@ -7402,16 +7402,24 @@
     "university-of-british-columbia-ubc": {
       "seedId": "ubc-international-scholars-program",
       "programId": "university-of-british-columbia-ubc",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
+        "fundedLevels",
+        "applicantStages",
+        "fields",
         "eligibility.nationalities",
+        "eligibility.other",
+        "guide.documents",
+        "guide.tips",
         "details",
-        "cycles[0].dates.deadline",
-        "cycles[0].status"
+        "cycles[0].label",
+        "cycles[0].status",
+        "funding.type",
+        "funding.tuitionCovered"
       ],
       "attempts": 35,
-      "notes": "The International Scholars Program at UBC is an award for international undergraduate students. The page provides only application deadline information, indicating submissions should be made by December 2 at 12:00 PM PCT. No details on eligibility criteria, funding amounts, or application steps are given, so those fields are left empty or unknown.",
+      "notes": "The International Scholars Program at the University of British Columbia (UBC) provides financial support for international undergraduate students. The program requires a specific application process separate from the general university admission, with deadlines for both the application and supporting documents.",
       "sources": [
         "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/"
       ],
@@ -7419,12 +7427,12 @@
         "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/": "b9d58dd7f0135807090d30725b793491a8b23595d6a0a73a00cf88e0f0a42b24",
         "https://undergraduatescholarships.ubc.ca/prog/2027_international_scholars_program_application/": "968f410b3e708c634d5dfdd18bd5ee2f52899abcee4a9b6aeabd3252f6a17b44"
       },
-      "lastResearchedAt": "2026-12-19T22:17:59.631Z",
-      "turns": 91,
-      "fetches": 35,
+      "lastResearchedAt": "2026-12-20T22:17:59.968Z",
+      "turns": 94,
+      "fetches": 36,
       "searches": 3,
-      "inputTokens": 213280,
-      "outputTokens": 61606,
+      "inputTokens": 221036,
+      "outputTokens": 63921,
       "lastError": null,
       "updatedAt": "2026-12-20T22:17:59.968Z"
     },
