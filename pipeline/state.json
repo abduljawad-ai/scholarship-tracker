@@ -643,7 +643,7 @@
         "2026-12-18": 81,
         "2026-12-19": 95,
         "2026-12-20": 69,
-        "2026-12-21": 57
+        "2026-12-21": 59
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -666,7 +666,7 @@
         "2026-12-18": 270974,
         "2026-12-19": 315013,
         "2026-12-20": 220873,
-        "2026-12-21": 187755
+        "2026-12-21": 193229
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -786,7 +786,7 @@
             "2026-12-18": 28,
             "2026-12-19": 33,
             "2026-12-20": 23,
-            "2026-12-21": 19
+            "2026-12-21": 20
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -809,7 +809,7 @@
             "2026-12-18": 92027,
             "2026-12-19": 101846,
             "2026-12-20": 74655,
-            "2026-12-21": 62629
+            "2026-12-21": 66022
           },
           "cooldownUntil": "2026-12-19T22:29:00.020Z",
           "lastError": "lease failed",
@@ -839,7 +839,7 @@
             "2026-12-18": 26,
             "2026-12-19": 31,
             "2026-12-20": 23,
-            "2026-12-21": 19
+            "2026-12-21": 20
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -862,7 +862,7 @@
             "2026-12-18": 89755,
             "2026-12-19": 105312,
             "2026-12-20": 71217,
-            "2026-12-21": 60726
+            "2026-12-21": 62807
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -9027,7 +9027,7 @@
         "cycles[0].dates.deadline",
         "cycles[0].label"
       ],
-      "attempts": 3,
+      "attempts": 4,
       "notes": "The Helmut‑Schmidt‑Programme offers fully‑supported master’s scholarships for public policy and good governance to graduates from developing and emerging countries, aiming to foster good governance and civil‑society structures. Applicants must hold a bachelor’s degree with above‑average grades and relevant practical experience. The programme runs from September/October 2027, with applications open 1 June 2026 until 31 July 2026.",
       "sources": [
         "https://static.daad.de/media/daad_de/pdfs_nicht_barrierefrei/in-deutschland-studieren-forschen-lehren/daad_helmut_schmidt_programme_current_announcement.pdf"
@@ -9042,7 +9042,7 @@
       "inputTokens": 7765,
       "outputTokens": 3493,
       "lastError": "no page read",
-      "updatedAt": "2026-12-18T22:18:13.324Z"
+      "updatedAt": "2026-12-20T22:17:59.968Z"
     },
     "chevening": {
       "seedId": "program:chevening",
@@ -9252,19 +9252,31 @@
     "gates-cambridge-scholarship": {
       "seedId": "program:gates-cambridge-scholarship",
       "programId": "gates-cambridge-scholarship",
-      "status": "researching",
-      "verification": null,
-      "passedFields": [],
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fundedLevels",
+        "fields",
+        "eligibility.nationalities",
+        "eligibility.other",
+        "funding.type",
+        "details",
+        "cycles[0].label"
+      ],
       "attempts": 1,
-      "notes": null,
-      "sources": [],
-      "sourceHashes": {},
-      "lastResearchedAt": null,
-      "turns": 0,
-      "fetches": 0,
+      "notes": "The Gates Cambridge Scholarship is a prestigious, fully-funded program for international students to pursue postgraduate degrees at the University of Cambridge. It focuses on academic excellence, leadership potential, and a commitment to improving the lives of others.",
+      "sources": [
+        "https://www.gatescambridge.org/programme/the-scholarship/"
+      ],
+      "sourceHashes": {
+        "https://www.gatescambridge.org/programme/the-scholarship/": "ceac254e16dcf2f854748c002fc28756a80291069365e38b83356968675ef9ec"
+      },
+      "lastResearchedAt": "2026-12-20T22:17:59.968Z",
+      "turns": 3,
+      "fetches": 1,
       "searches": 0,
-      "inputTokens": 0,
-      "outputTokens": 0,
+      "inputTokens": 6665,
+      "outputTokens": 1983,
       "lastError": null,
       "updatedAt": "2026-12-20T22:17:59.968Z"
     }
