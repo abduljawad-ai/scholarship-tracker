@@ -643,7 +643,7 @@
         "2026-12-18": 81,
         "2026-12-19": 95,
         "2026-12-20": 69,
-        "2026-12-21": 42
+        "2026-12-21": 43
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -666,7 +666,7 @@
         "2026-12-18": 270974,
         "2026-12-19": 315013,
         "2026-12-20": 220873,
-        "2026-12-21": 141524
+        "2026-12-21": 144934
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -786,7 +786,7 @@
             "2026-12-18": 28,
             "2026-12-19": 33,
             "2026-12-20": 23,
-            "2026-12-21": 13
+            "2026-12-21": 14
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -809,7 +809,7 @@
             "2026-12-18": 92027,
             "2026-12-19": 101846,
             "2026-12-20": 74655,
-            "2026-12-21": 43105
+            "2026-12-21": 46515
           },
           "cooldownUntil": "2026-12-19T22:29:00.020Z",
           "lastError": "lease failed",
@@ -7497,18 +7497,20 @@
     "schwarzman-college-tsinghua-university": {
       "seedId": "schwarzman-scholars-program",
       "programId": "schwarzman-college-tsinghua-university",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
+        "applicantStages",
         "fields",
         "eligibility.nationalities",
+        "eligibility.other",
         "funding.type",
         "details",
         "cycles[0].label"
       ],
       "attempts": 35,
-      "notes": "The Schwarzman Scholars Program is a prestigious, fully funded one-year master's degree in global affairs at Tsinghua University in Beijing, China. It is designed to foster leadership development and provide an understanding of China's role in the 21st-century geopolitical landscape.",
+      "notes": "The Schwarzman Scholars Program is a prestigious, fully funded one-year master's degree in global affairs at Tsinghua University in Beijing, China. It is designed to foster leadership development and provide an understanding of China's role in the 21st-century geopolitical landscape. The program is open to international applicants, and while the official website provides comprehensive information on the program's mission and curriculum, specific application deadlines and procedural steps are not explicitly detailed in the provided excerpts.",
       "sources": [
         "https://www.schwarzmanscholars.org/"
       ],
@@ -7518,12 +7520,12 @@
         "https://www.schwarzmanscholars.org/admissions/": "29b73ea7e725de6eb50046a8e4db235ec587b3b996736965e8b884f39c06717d",
         "https://connect.schwarzmanscholars.org/apply/": "61a0a7a5dc1430b685a997efdc4ad34286e4e97c15f42e2a795efd65523c5d21"
       },
-      "lastResearchedAt": "2026-12-19T22:17:59.631Z",
-      "turns": 105,
-      "fetches": 36,
+      "lastResearchedAt": "2026-12-20T22:17:59.968Z",
+      "turns": 108,
+      "fetches": 37,
       "searches": 5,
-      "inputTokens": 221538,
-      "outputTokens": 60358,
+      "inputTokens": 228327,
+      "outputTokens": 62111,
       "lastError": null,
       "updatedAt": "2026-12-20T22:17:59.968Z"
     },
