@@ -1,0 +1,55 @@
+{
+  "programId": "postgraduate-pakistan-scholarship-2026",
+  "seedId": "candidate:postgraduate-pakistan-scholarship-2026",
+  "researchedAt": "2026-12-20T22:17:59.968Z",
+  "notes": "The Postgraduate Pakistan Scholarship at the University of Stirling offers a £4,000 tuition fee waiver to full‑time, on‑campus postgraduate taught students living in Pakistan. Applicants must have a conditional or unconditional offer for a September 2026, January 2027, September 2027 or January 2028 start, be classified as International for fee purposes, and cannot combine it with other Stirling awards except sports scholarships. No separate application is required; eligible students are identified automatically and must pay a £1,000 deposit to secure the award.",
+  "sources": [
+    {
+      "url": "https://www.stir.ac.uk/scholarships/general/postgraduate/postgraduate-pakistan-scholarship/",
+      "title": "Postgraduate Pakistan Scholarship | Scholarships | University of Stirling",
+      "parentUrl": null,
+      "class": "edu"
+    }
+  ],
+  "support": [],
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "applicantStages",
+        "problem": "The applicant must hold a bachelor's degree to apply for a master's program; bachelor is the level being funded, not the applicant's current stage."
+      },
+      {
+        "field": "funding.tuitionCovered",
+        "problem": "The scholarship is a £4,000 tuition fee waiver, which is a partial coverage, not a full tuition coverage."
+      },
+      {
+        "field": "cycles[0].status",
+        "problem": "The cycle includes dates that have already passed (e.g., January 2027 start), so the status should be updated to reflect that some deadlines have passed."
+      }
+    ],
+    "fixes": {
+      "applicantStages": [],
+      "funding.tuitionCovered": false
+    },
+    "passedFields": [
+      "fundedLevels",
+      "eligibility.nationalities",
+      "funding.type",
+      "details",
+      "cycles[0].label",
+      "funding.tuitionCovered"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:1",
+    "warning": null,
+    "independent": true
+  },
+  "usage": {
+    "turns": 3,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 7878,
+    "outputTokens": 3069
+  }
+}
