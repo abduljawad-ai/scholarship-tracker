@@ -1,8 +1,8 @@
 {
   "programId": "applications-open-for-2027-fulbright-scholarship-program-2026",
   "seedId": "program:applications-open-for-2027-fulbright-scholarship-program-2026",
-  "researchedAt": "2026-12-19T22:17:59.631Z",
-  "notes": "The 2027 Fulbright Student Program, administered by the United States Educational Foundation in Pakistan (USEFP), offers fully‑funded graduate study scholarships for Pakistani nationals in any field, with a focus on science, technology, AI, trade, economics, natural resource management and non‑clinical public health. Applications are submitted via the USEFP portal by 1 April 2026.",
+  "researchedAt": "2026-12-20T22:17:59.968Z",
+  "notes": "The 2027 Fulbright Student Program, managed by the United States Educational Foundation in Pakistan (USEFP), provides funding for graduate studies in the United States for Pakistani students. The program is jointly funded by the US and Pakistani governments and covers tuition, living expenses, insurance, and air travel. Applications are open for all fields of study, with a specific focus on science, technology, AI, trade, economics, and natural resource management, while excluding clinical medicine.",
   "sources": [
     {
       "url": "https://tribune.com.pk/story/2593609/applications-open-for-2027-fulbright-scholarship-program",
@@ -16,45 +16,63 @@
       "field": "cycles[0].dates.deadline",
       "value": "2026-04-01",
       "sourceUrl": "https://tribune.com.pk/story/2593609/applications-open-for-2027-fulbright-scholarship-program",
-      "quote": "The application portal is open at www.usefp.org. The deadline for submissions is April 1, 2026."
+      "quote": "The deadline for submissions is April 1, 2026."
+    },
+    {
+      "field": "cycles[0].apply.url",
+      "value": "http://www.usefp.org",
+      "sourceUrl": "https://tribune.com.pk/story/2593609/applications-open-for-2027-fulbright-scholarship-program",
+      "quote": "The application portal is open at www.usefp.org."
     },
     {
       "field": "cycles[0].apply.url",
       "value": "https://www.usefp.org",
       "sourceUrl": "https://tribune.com.pk/story/2593609/applications-open-for-2027-fulbright-scholarship-program",
-      "quote": "The application portal is open at www.usefp.org. The deadline for submissions is April 1, 2026."
+      "quote": "The application portal is open at www.usefp.org."
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].status",
-        "problem": "The deadline of 2026-04-01 has passed as of today (2026-12-20), so the status must be closed."
+        "field": "applicantStages",
+        "problem": "The applicant stage for a master's degree should be bachelor, but for a PhD it should be master. The current list is incomplete."
+      },
+      {
+        "field": "cycles[0].apply.url",
+        "problem": "The URL must use https."
       }
     ],
-    "fixes": {},
+    "fixes": {
+      "applicantStages": [
+        "bachelor",
+        "master"
+      ],
+      "cycles[0].apply.url": "https://www.usefp.org"
+    },
     "passedFields": [
       "fundedLevels",
       "fields",
       "eligibility.nationalities",
+      "eligibility.other",
       "funding.type",
       "funding.otherBenefits",
       "details",
       "cycles[0].dates.deadline",
-      "cycles[0].apply.url",
-      "cycles[0].label"
+      "cycles[0].label",
+      "applicantStages",
+      "cycles[0].apply.url"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:8",
-    "warning": null,
-    "independent": true
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 7496,
-    "outputTokens": 3703
+    "inputTokens": 7494,
+    "outputTokens": 2145
   }
 }
