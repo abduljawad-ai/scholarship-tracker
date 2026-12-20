@@ -139,7 +139,7 @@
         "2026-12-18": 18,
         "2026-12-19": 23,
         "2026-12-20": 21,
-        "2026-12-21": 13
+        "2026-12-21": 14
       },
       "tokensByDay": {
         "2026-12-01": 113911,
@@ -162,7 +162,7 @@
         "2026-12-18": 18711,
         "2026-12-19": 29619,
         "2026-12-20": 42195,
-        "2026-12-21": 6809
+        "2026-12-21": 11286
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -534,7 +534,7 @@
             "2026-12-18": 2,
             "2026-12-19": 3,
             "2026-12-20": 2,
-            "2026-12-21": 1
+            "2026-12-21": 2
           },
           "tokensByDay": {
             "2026-12-01": 8700,
@@ -557,7 +557,7 @@
             "2026-12-18": 1024,
             "2026-12-19": 4625,
             "2026-12-20": 970,
-            "2026-12-21": 531
+            "2026-12-21": 5008
           },
           "cooldownUntil": "2026-12-01T18:02:44.934Z",
           "lastError": "lease failed",
@@ -643,7 +643,7 @@
         "2026-12-18": 81,
         "2026-12-19": 95,
         "2026-12-20": 69,
-        "2026-12-21": 33
+        "2026-12-21": 34
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -666,7 +666,7 @@
         "2026-12-18": 270974,
         "2026-12-19": 315013,
         "2026-12-20": 220873,
-        "2026-12-21": 120003
+        "2026-12-21": 121771
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -734,7 +734,7 @@
             "2026-12-18": 27,
             "2026-12-19": 31,
             "2026-12-20": 23,
-            "2026-12-21": 9
+            "2026-12-21": 10
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -757,7 +757,7 @@
             "2026-12-18": 89192,
             "2026-12-19": 107855,
             "2026-12-20": 75001,
-            "2026-12-21": 35627
+            "2026-12-21": 37395
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -7702,34 +7702,33 @@
     "ministry-for-europe-and-foreign-affairs-campus-france": {
       "seedId": "france-excellence-eiffel-scholarship",
       "programId": "ministry-for-europe-and-foreign-affairs-campus-france",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
         "eligibility.ageMax",
-        "eligibility.nationalities",
+        "eligibility.other",
         "details",
         "cycles[0].dates.deadline",
-        "cycles[0].dates.resultsDate",
         "cycles[0].label",
         "applicantStages"
       ],
       "attempts": 33,
-      "notes": "The France Excellence Eiffel Scholarship Program, run by Campus France, targets international students up to 29 years old for master’s studies and up to 35 years old for PhD studies. Applications are submitted through French higher‑education institutions, with the 2027 call opening in October 2026, deadline on 6 January 2027, and results announced from 12 April 2027.",
+      "notes": "The France Excellence Eiffel Scholarship Program is a prestigious initiative by the French Ministry for Europe and Foreign Affairs, managed by Campus France, designed to support international students at the master's and PhD levels. Applications must be submitted by French higher education institutions rather than directly by students.",
       "sources": [
         "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
         "https://www.campusfrance.org/en"
       ],
       "sourceHashes": {
-        "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program": "2b246b9250d6e1051e2b58f70f2a5ab75fee99029f0b2997d952d4f1cb2958b4",
-        "https://www.campusfrance.org/en": "551d779385a8d48e3b981cd2b80e93f65aa72f938a3c942d40262321f2a33bad"
+        "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program": "33c11e74030c9b91c5ad0d407a9bf4d2b20ec23b6a783678e4ca1ad8da2e8018",
+        "https://www.campusfrance.org/en": "ac878ebf21a3fd4c5bc01a90f1dcf2b338ddde29d8312ea8d5415dde5dd9b717"
       },
-      "lastResearchedAt": "2026-12-19T22:17:59.631Z",
-      "turns": 121,
-      "fetches": 57,
+      "lastResearchedAt": "2026-12-20T22:17:59.968Z",
+      "turns": 125,
+      "fetches": 59,
       "searches": 10,
-      "inputTokens": 282339,
-      "outputTokens": 81446,
+      "inputTokens": 291044,
+      "outputTokens": 84404,
       "lastError": null,
       "updatedAt": "2026-12-20T22:17:59.968Z"
     },
