@@ -1,7 +1,7 @@
 {
   "programId": "lahore-university-of-management-sciences-lums",
   "seedId": "lums-financial-aid-program",
-  "researchedAt": "2026-12-19T22:17:59.631Z",
+  "researchedAt": "2026-12-20T22:17:59.968Z",
   "notes": "The Lahore University of Management Sciences (LUMS) provides financial aid and scholarship opportunities for students, including the National Outreach Programme. The official website serves as the primary portal for information regarding these financial support mechanisms for both undergraduate and graduate programmes.",
   "sources": [
     {
@@ -30,27 +30,24 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicantStages field incorrectly lists bachelor and master as stages for applicants, which implies they are applying for higher degrees while already holding those degrees, whereas the page describes financial aid for students already enrolled at LUMS."
+        "problem": "The applicantStages field includes bachelor and master, which are levels being funded, rather than the prior academic stages required for admission to those programs."
       },
       {
-        "field": "funding.type",
-        "problem": "The funding type is marked as unknown, but the page confirms the existence of financial aid and scholarship programmes."
+        "field": "cycles[0].status",
+        "problem": "The status is set to upcoming, but there is no deadline or opening date provided to verify this status."
       }
     ],
-    "fixes": {
-      "funding.type": "scholarship"
-    },
+    "fixes": {},
     "passedFields": [
       "fundedLevels",
       "fields",
       "eligibility.nationalities",
       "details",
       "cycles[0].apply.url",
-      "cycles[0].label",
-      "funding.type"
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:1",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -58,7 +55,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 9006,
-    "outputTokens": 1693
+    "inputTokens": 9004,
+    "outputTokens": 1721
   }
 }
