@@ -139,7 +139,7 @@
         "2026-12-18": 18,
         "2026-12-19": 23,
         "2026-12-20": 21,
-        "2026-12-21": 22
+        "2026-12-21": 23
       },
       "tokensByDay": {
         "2026-12-01": 113911,
@@ -162,7 +162,7 @@
         "2026-12-18": 18711,
         "2026-12-19": 29619,
         "2026-12-20": 42195,
-        "2026-12-21": 44329
+        "2026-12-21": 48857
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -587,7 +587,7 @@
             "2026-12-18": 2,
             "2026-12-19": 2,
             "2026-12-20": 2,
-            "2026-12-21": 2
+            "2026-12-21": 3
           },
           "tokensByDay": {
             "2026-12-01": 52119,
@@ -610,7 +610,7 @@
             "2026-12-18": 4565,
             "2026-12-19": 1122,
             "2026-12-20": 4972,
-            "2026-12-21": 4557
+            "2026-12-21": 9085
           },
           "cooldownUntil": "2026-12-01T18:02:37.848Z",
           "lastError": "lease failed",
@@ -643,7 +643,7 @@
         "2026-12-18": 81,
         "2026-12-19": 95,
         "2026-12-20": 69,
-        "2026-12-21": 65
+        "2026-12-21": 66
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -666,7 +666,7 @@
         "2026-12-18": 270974,
         "2026-12-19": 315013,
         "2026-12-20": 220873,
-        "2026-12-21": 209876
+        "2026-12-21": 213474
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -734,7 +734,7 @@
             "2026-12-18": 27,
             "2026-12-19": 31,
             "2026-12-20": 23,
-            "2026-12-21": 21
+            "2026-12-21": 22
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -757,7 +757,7 @@
             "2026-12-18": 89192,
             "2026-12-19": 107855,
             "2026-12-20": 75001,
-            "2026-12-21": 69596
+            "2026-12-21": 73194
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -9283,19 +9283,31 @@
     "g-t-group-funds-merit-scholarships-at-hu-2026": {
       "seedId": "candidate:g-t-group-funds-merit-scholarships-at-hu-2026",
       "programId": "g-t-group-funds-merit-scholarships-at-hu-2026",
-      "status": "researching",
-      "verification": null,
-      "passedFields": [],
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fundedLevels",
+        "fields",
+        "eligibility.nationalities",
+        "eligibility.other",
+        "details",
+        "cycles[0].apply.url",
+        "cycles[0].label"
+      ],
       "attempts": 1,
-      "notes": null,
-      "sources": [],
-      "sourceHashes": {},
-      "lastResearchedAt": null,
-      "turns": 0,
-      "fetches": 0,
+      "notes": "The G&T Group Merit Scholarship at Habib University is an endowed scholarship established in 2021 by the Diwan and Bilwani families to support high-merit students. The program is designed to assist brilliant and hardworking students in obtaining a world-class education at Habib University, reflecting the institution's commitment to community-owned higher education in Pakistan.",
+      "sources": [
+        "https://habib.edu.pk/HU-news/gt-group-dedicates-scholarship-for-high-merit-students/"
+      ],
+      "sourceHashes": {
+        "https://habib.edu.pk/HU-news/gt-group-dedicates-scholarship-for-high-merit-students/": "be238e7aca2b663cb65806857e369537103c236f5821aec0a48f683b13b96d43"
+      },
+      "lastResearchedAt": "2026-12-20T22:17:59.968Z",
+      "turns": 3,
+      "fetches": 1,
       "searches": 0,
-      "inputTokens": 0,
-      "outputTokens": 0,
+      "inputTokens": 7230,
+      "outputTokens": 1564,
       "lastError": null,
       "updatedAt": "2026-12-20T22:17:59.968Z"
     },
@@ -9321,6 +9333,25 @@
     "eligibility-admission-cycle-2027-national-talent-hunt-orient-2026": {
       "seedId": "candidate:eligibility-admission-cycle-2027-national-talent-hunt-orient-2026",
       "programId": "eligibility-admission-cycle-2027-national-talent-hunt-orient-2026",
+      "status": "researching",
+      "verification": null,
+      "passedFields": [],
+      "attempts": 1,
+      "notes": null,
+      "sources": [],
+      "sourceHashes": {},
+      "lastResearchedAt": null,
+      "turns": 0,
+      "fetches": 0,
+      "searches": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "lastError": null,
+      "updatedAt": "2026-12-20T22:17:59.968Z"
+    },
+    "hec-announces-160-fully-funded-scholarships-for-pakistani-st-2026": {
+      "seedId": "candidate:hec-announces-160-fully-funded-scholarships-for-pakistani-st-2026",
+      "programId": "hec-announces-160-fully-funded-scholarships-for-pakistani-st-2026",
       "status": "researching",
       "verification": null,
       "passedFields": [],

@@ -1,0 +1,54 @@
+{
+  "programId": "g-t-group-funds-merit-scholarships-at-hu-2026",
+  "seedId": "candidate:g-t-group-funds-merit-scholarships-at-hu-2026",
+  "researchedAt": "2026-12-20T22:17:59.968Z",
+  "notes": "The G&T Group Merit Scholarship at Habib University is an endowed scholarship established in 2021 by the Diwan and Bilwani families to support high-merit students. The program is designed to assist brilliant and hardworking students in obtaining a world-class education at Habib University, reflecting the institution's commitment to community-owned higher education in Pakistan.",
+  "sources": [
+    {
+      "url": "https://habib.edu.pk/HU-news/gt-group-dedicates-scholarship-for-high-merit-students/",
+      "title": "G&T Group Funds Merit Scholarships at HU",
+      "parentUrl": null,
+      "class": "edu"
+    }
+  ],
+  "support": [
+    {
+      "field": "cycles[0].apply.url",
+      "value": "https://habib.edu.pk/admissions/",
+      "sourceUrl": "https://habib.edu.pk/HU-news/gt-group-dedicates-scholarship-for-high-merit-students/",
+      "quote": "Apply for Admissions"
+    }
+  ],
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "applicantStages",
+        "problem": "The draft lists 'intermediate' as the applicant stage for a bachelor's scholarship, but the source does not specify the required applicant stage."
+      }
+    ],
+    "fixes": {
+      "applicantStages": []
+    },
+    "passedFields": [
+      "fundedLevels",
+      "fields",
+      "eligibility.nationalities",
+      "eligibility.other",
+      "details",
+      "cycles[0].apply.url",
+      "cycles[0].label"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:2",
+    "warning": "same-provider-key",
+    "independent": false
+  },
+  "usage": {
+    "turns": 3,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 7230,
+    "outputTokens": 1564
+  }
+}
