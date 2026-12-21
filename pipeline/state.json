@@ -140,7 +140,7 @@
         "2026-12-19": 23,
         "2026-12-20": 21,
         "2026-12-21": 27,
-        "2026-12-22": 15
+        "2026-12-22": 16
       },
       "tokensByDay": {
         "2026-12-01": 113911,
@@ -164,7 +164,7 @@
         "2026-12-19": 29619,
         "2026-12-20": 42195,
         "2026-12-21": 67887,
-        "2026-12-22": 25550
+        "2026-12-22": 29988
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -194,7 +194,7 @@
             "2026-12-19": 3,
             "2026-12-20": 3,
             "2026-12-21": 3,
-            "2026-12-22": 1
+            "2026-12-22": 2
           },
           "tokensByDay": {
             "2026-12-01": 8376,
@@ -218,7 +218,7 @@
             "2026-12-19": 1074,
             "2026-12-20": 4567,
             "2026-12-21": 8734,
-            "2026-12-22": 593
+            "2026-12-22": 5031
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -9644,19 +9644,30 @@
     "idb-signs-an-mou-with-king-abdullah-university-of-science-te-2026": {
       "seedId": "candidate:idb-signs-an-mou-with-king-abdullah-university-of-science-te-2026",
       "programId": "idb-signs-an-mou-with-king-abdullah-university-of-science-te-2026",
-      "status": "researching",
-      "verification": null,
-      "passedFields": [],
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fundedLevels",
+        "fields",
+        "eligibility.nationalities",
+        "eligibility.other",
+        "funding.type",
+        "details"
+      ],
       "attempts": 1,
-      "notes": null,
-      "sources": [],
-      "sourceHashes": {},
-      "lastResearchedAt": null,
-      "turns": 0,
-      "fetches": 0,
+      "notes": "The IDB-KAUST PhD Scholarship Program is a joint initiative between the Islamic Development Bank and King Abdullah University of Science and Technology, offering full-time 4-year PhD opportunities in various scientific and engineering fields for students from IDB member and non-member countries.",
+      "sources": [
+        "https://www.isdb.org/news/idb-signs-an-mou-with-king-abdullah-university-of-science-technology-to-launch-the-idb-kaust-phd-scholarship-program"
+      ],
+      "sourceHashes": {
+        "https://www.isdb.org/news/idb-signs-an-mou-with-king-abdullah-university-of-science-technology-to-launch-the-idb-kaust-phd-scholarship-program": "6273c36939abadff29132d2d79d4d09e50c7c4195d1ad38ef1b5e0b8cb64f630"
+      },
+      "lastResearchedAt": "2026-12-21T22:17:57.979Z",
+      "turns": 3,
+      "fetches": 1,
       "searches": 0,
-      "inputTokens": 0,
-      "outputTokens": 0,
+      "inputTokens": 7845,
+      "outputTokens": 2989,
       "lastError": null,
       "updatedAt": "2026-12-21T22:17:57.979Z"
     },
