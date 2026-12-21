@@ -1,8 +1,8 @@
 {
   "programId": "king-abdullah-university-of-science-and-technology-kaust",
   "seedId": "kaust-fellowship-saudi-arabia",
-  "researchedAt": "2026-12-20T22:17:59.968Z",
-  "notes": "The KAUST Fellowship is a graduate research program at King Abdullah University of Science and Technology in Saudi Arabia, covering various scientific and engineering disciplines. The provided official page excerpt was a 404 error page, resulting in no specific eligibility, funding, or cycle details being available.",
+  "researchedAt": "2026-12-21T22:17:57.979Z",
+  "notes": "The KAUST Fellowship page excerpt provides only generic navigation text and no specific details about eligibility, funding, application dates, or process. Consequently, the draft contains minimal information, with most fields left empty or set to null due to lack of explicit data.",
   "sources": [
     {
       "url": "https://www.kaust.edu.sa/en/study/fellowship",
@@ -16,40 +16,28 @@
     "ok": false,
     "problems": [
       {
-        "field": "applicantStages",
-        "problem": "The page does not specify that applicants must be at the bachelor or master level; it only lists the degree programs offered."
-      },
-      {
-        "field": "eligibility.nationalities",
-        "problem": "The page does not state that the fellowship is restricted to or specifically for Pakistani students."
-      },
-      {
-        "field": "funding.type",
-        "problem": "The page does not provide information regarding funding, stipends, or tuition coverage."
+        "field": "title",
+        "problem": "The provided source URL is a 404 error page and does not contain information about a 'KAUST Fellowship'."
       }
     ],
     "fixes": {
-      "applicantStages": null,
-      "eligibility.nationalities": null,
-      "funding.type": null
+      "title": null,
+      "provider": null,
+      "country": null
     },
     "passedFields": [
-      "fundedLevels",
-      "fields",
-      "details",
-      "cycles[0].label",
-      "funding.type"
+      "cycles[0].label"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:1",
-    "warning": "same-provider-key",
-    "independent": false
+    "warning": null,
+    "independent": true
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6950,
-    "outputTokens": 1341
+    "inputTokens": 6722,
+    "outputTokens": 1511
   }
 }
