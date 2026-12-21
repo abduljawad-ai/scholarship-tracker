@@ -662,7 +662,7 @@
         "2026-12-19": 95,
         "2026-12-20": 69,
         "2026-12-21": 70,
-        "2026-12-22": 73
+        "2026-12-22": 78
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -686,7 +686,7 @@
         "2026-12-19": 315013,
         "2026-12-20": 220873,
         "2026-12-21": 225179,
-        "2026-12-22": 238836
+        "2026-12-22": 253426
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -755,7 +755,7 @@
             "2026-12-19": 31,
             "2026-12-20": 23,
             "2026-12-21": 23,
-            "2026-12-22": 24
+            "2026-12-22": 25
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -779,7 +779,7 @@
             "2026-12-19": 107855,
             "2026-12-20": 75001,
             "2026-12-21": 76669,
-            "2026-12-22": 74215
+            "2026-12-22": 76197
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -809,7 +809,7 @@
             "2026-12-19": 33,
             "2026-12-20": 23,
             "2026-12-21": 23,
-            "2026-12-22": 24
+            "2026-12-22": 26
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -833,7 +833,7 @@
             "2026-12-19": 101846,
             "2026-12-20": 74655,
             "2026-12-21": 74417,
-            "2026-12-22": 81957
+            "2026-12-22": 87616
           },
           "cooldownUntil": "2026-12-19T22:29:00.020Z",
           "lastError": "lease failed",
@@ -864,7 +864,7 @@
             "2026-12-19": 31,
             "2026-12-20": 23,
             "2026-12-21": 24,
-            "2026-12-22": 25
+            "2026-12-22": 27
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -888,7 +888,7 @@
             "2026-12-19": 105312,
             "2026-12-20": 71217,
             "2026-12-21": 74093,
-            "2026-12-22": 82664
+            "2026-12-22": 89613
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -9480,33 +9480,39 @@
     "hu-holds-4th-meritorious-awards-ceremony-2026": {
       "seedId": "candidate:hu-holds-4th-meritorious-awards-ceremony-2026",
       "programId": "hu-holds-4th-meritorious-awards-ceremony-2026",
-      "status": "researching",
-      "verification": "failed",
-      "passedFields": [],
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "eligibility.nationalities",
+        "eligibility.other",
+        "funding.otherBenefits",
+        "details",
+        "cycles[0].label"
+      ],
       "attempts": 2,
-      "notes": "The 4th Annual Meritorious Awards ceremony at Habib University recognized high‑achieving secondary students from Karachi schools, emphasizing university‑school collaboration and celebrating academic excellence.",
+      "notes": "The Habib University Meritorious Awards ceremony is an annual event designed to recognize academic excellence and foster connections between the university and high school communities in Karachi. The program identifies noteworthy students from selected schools who demonstrate dedication, a passion for learning, and respect for their surroundings, though it does not function as a traditional scholarship application process with a public deadline.",
       "sources": [
         "https://habib.edu.pk/HU-news/habib-universitys-4th-annual-meritorious-awards-ceremony-remember/"
       ],
       "sourceHashes": {
         "https://habib.edu.pk/HU-news/habib-universitys-4th-annual-meritorious-awards-ceremony-remember/": "5d3331a68dbf5bfe9dce73b72cdd7f9be0031519a67ee1d621625de5f5bdb2a3"
       },
-      "lastResearchedAt": null,
-      "turns": 3,
-      "fetches": 1,
+      "lastResearchedAt": "2026-12-21T22:17:57.979Z",
+      "turns": 6,
+      "fetches": 2,
       "searches": 0,
-      "inputTokens": 6759,
-      "outputTokens": 3050,
+      "inputTokens": 13887,
+      "outputTokens": 4853,
       "lastError": null,
       "updatedAt": "2026-12-21T22:17:57.979Z"
     },
     "eligibility-admission-cycle-2027-national-talent-hunt-orient-2026": {
       "seedId": "candidate:eligibility-admission-cycle-2027-national-talent-hunt-orient-2026",
       "programId": "eligibility-admission-cycle-2027-national-talent-hunt-orient-2026",
-      "status": "failed",
+      "status": "researching",
       "verification": null,
       "passedFields": [],
-      "attempts": 1,
+      "attempts": 2,
       "notes": null,
       "sources": [],
       "sourceHashes": {},
@@ -9516,16 +9522,16 @@
       "searches": 0,
       "inputTokens": 5026,
       "outputTokens": 3416,
-      "lastError": "empty draft",
-      "updatedAt": "2026-12-20T22:17:59.968Z"
+      "lastError": null,
+      "updatedAt": "2026-12-21T22:17:57.979Z"
     },
     "hec-announces-160-fully-funded-scholarships-for-pakistani-st-2026": {
       "seedId": "candidate:hec-announces-160-fully-funded-scholarships-for-pakistani-st-2026",
       "programId": "hec-announces-160-fully-funded-scholarships-for-pakistani-st-2026",
-      "status": "failed",
+      "status": "researching",
       "verification": null,
       "passedFields": [],
-      "attempts": 1,
+      "attempts": 2,
       "notes": null,
       "sources": [],
       "sourceHashes": {},
@@ -9535,8 +9541,8 @@
       "searches": 0,
       "inputTokens": 5084,
       "outputTokens": 5610,
-      "lastError": "empty draft",
-      "updatedAt": "2026-12-20T22:17:59.968Z"
+      "lastError": null,
+      "updatedAt": "2026-12-21T22:17:57.979Z"
     },
     "postgraduate-pakistan-scholarship-2026": {
       "seedId": "candidate:postgraduate-pakistan-scholarship-2026",
