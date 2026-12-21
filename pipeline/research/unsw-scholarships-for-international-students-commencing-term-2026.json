@@ -1,8 +1,8 @@
 {
   "programId": "unsw-scholarships-for-international-students-commencing-term-2026",
-  "seedId": "candidate:unsw-scholarships-for-international-students-commencing-term-2026",
-  "researchedAt": "2026-12-14T16:16:08.549Z",
-  "notes": "The UNSW Scholarships for International Students Commencing Term 2, 2027 are offered by the University of New South Wales (UNSW) in Australia. The program is open to international students, and the application period is specified as opening on 1 December 2026 and closing on 26 February 2026.",
+  "seedId": "program:unsw-scholarships-for-international-students-commencing-term-2026",
+  "researchedAt": "2026-12-21T22:17:57.979Z",
+  "notes": "The UNSW Scholarships for International Students Commencing Term 2, 2027 is an official scholarship program offered by the University of New South Wales in Australia. The program is currently in the planning stages for the 2027 intake, with application dates specified for the upcoming cycle.",
   "sources": [
     {
       "url": "https://www.scholarships.unsw.edu.au/unsw-scholarships-international-students-commencing-term-2-2027",
@@ -17,12 +17,6 @@
       "value": "2026-12-01",
       "sourceUrl": "https://www.scholarships.unsw.edu.au/unsw-scholarships-international-students-commencing-term-2-2027",
       "quote": "Applications for UNSW Scholarships for the UNSW Scholarships for International Students Commencing Term 2, 2027 will open from 1 December 2026 to 26 February 2026."
-    },
-    {
-      "field": "cycles[0].dates.deadline",
-      "value": "2026-02-26",
-      "sourceUrl": "https://www.scholarships.unsw.edu.au/unsw-scholarships-international-students-commencing-term-2-2027",
-      "quote": "Applications for UNSW Scholarships for the UNSW Scholarships for International Students Commencing Term 2, 2027 will open from 1 December 2026 to 26 February 2026."
     }
   ],
   "verifier": {
@@ -30,11 +24,7 @@
     "problems": [
       {
         "field": "cycles[0].dates.deadline",
-        "problem": "The deadline year 2026 is logically inconsistent with the opening date of 2026-12-01 and the scholarship term of 2027, suggesting a typo in the source text (26 February 2026 is in the past relative to the opening date)."
-      },
-      {
-        "field": "cycles[0].status",
-        "problem": "The cycle status is marked as upcoming, but the deadline (even if corrected to 2027) is not clearly defined as future-dated relative to the opening date in the source text."
+        "problem": "The deadline year in the source text (26 February 2026) is logically inconsistent with the opening date (1 December 2026) and the scholarship title (Term 2, 2027). It is likely a typo in the source, but as it is a past date relative to the opening, it cannot be accepted as a valid future deadline."
       }
     ],
     "fixes": {
@@ -46,7 +36,7 @@
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -54,7 +44,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 7693,
-    "outputTokens": 1701
+    "inputTokens": 7537,
+    "outputTokens": 1415
   }
 }
