@@ -1,0 +1,80 @@
+{
+  "programId": "hec-announces-160-fully-funded-scholarships-for-pakistani-st-2026",
+  "seedId": "candidate:hec-announces-160-fully-funded-scholarships-for-pakistani-st-2026",
+  "researchedAt": "2026-12-21T22:17:57.979Z",
+  "notes": "The Higher Education Commission (HEC) of Pakistan is offering 160 fully funded scholarships for undergraduate students to participate in an international exchange semester. The program aims to promote academic mobility and strengthen professional linkages between institutions. Eligible students must be currently enrolled in an undergraduate program in Pakistan or AJK, have a minimum CGPA of 2.5, and be between 19 and 25 years old.",
+  "sources": [
+    {
+      "url": "https://arynews.tv/hec-announces-160-fully-funded-scholarships-for-pakistani-students-to-study-abroad",
+      "title": "HEC announces 160 fully funded scholarships for Pakistani students to study abroad",
+      "parentUrl": null,
+      "class": "official-provider"
+    }
+  ],
+  "support": [
+    {
+      "field": "cycles[0].dates.deadline",
+      "value": "2026-12-31",
+      "sourceUrl": "https://arynews.tv/hec-announces-160-fully-funded-scholarships-for-pakistani-students-to-study-abroad",
+      "quote": "December 31, 2026"
+    },
+    {
+      "field": "cycles[0].apply.url",
+      "value": "https://scholarship.hec.gov.pk",
+      "sourceUrl": "https://arynews.tv/hec-announces-160-fully-funded-scholarships-for-pakistani-students-to-study-abroad",
+      "quote": "Online Application Portal: https://scholarship.hec.gov.pk"
+    },
+    {
+      "field": "guide.steps",
+      "value": "Apply online through the HEC scholarship portal.",
+      "sourceUrl": "https://arynews.tv/hec-announces-160-fully-funded-scholarships-for-pakistani-students-to-study-abroad",
+      "quote": "Interested and eligible students can apply online through the HEC scholarship portal."
+    },
+    {
+      "field": "guide.documents",
+      "value": "Acceptance letter, NOC/Bonafide, Academic transcripts.",
+      "sourceUrl": "https://arynews.tv/hec-announces-160-fully-funded-scholarships-for-pakistani-students-to-study-abroad",
+      "quote": "Acceptance letter from the host university. NOC or Bonafide Certificate from the parent university. Academic documents, including transcripts and other relevant records."
+    }
+  ],
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "eligibility.ageMax",
+        "problem": "The draft states ageMax is 25, but the source excerpt specifies a range of 19 to 25 years. The field should be null as it is a range, not a single maximum value."
+      }
+    ],
+    "fixes": {
+      "eligibility.ageMax": null
+    },
+    "passedFields": [
+      "fundedLevels",
+      "applicantStages",
+      "fields",
+      "eligibility.minDegree",
+      "eligibility.minMarks",
+      "eligibility.nationalities",
+      "eligibility.other",
+      "funding.type",
+      "funding.otherBenefits",
+      "guide.steps",
+      "guide.documents",
+      "details",
+      "cycles[0].dates.deadline",
+      "cycles[0].apply.url",
+      "cycles[0].label"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:2",
+    "warning": "same-provider-key",
+    "independent": false
+  },
+  "usage": {
+    "turns": 3,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 7829,
+    "outputTokens": 2537
+  }
+}

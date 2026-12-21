@@ -662,7 +662,7 @@
         "2026-12-19": 95,
         "2026-12-20": 69,
         "2026-12-21": 70,
-        "2026-12-22": 79
+        "2026-12-22": 85
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -686,7 +686,7 @@
         "2026-12-19": 315013,
         "2026-12-20": 220873,
         "2026-12-21": 225179,
-        "2026-12-22": 257067
+        "2026-12-22": 276979
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -755,7 +755,7 @@
             "2026-12-19": 31,
             "2026-12-20": 23,
             "2026-12-21": 23,
-            "2026-12-22": 25
+            "2026-12-22": 28
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -779,7 +779,7 @@
             "2026-12-19": 107855,
             "2026-12-20": 75001,
             "2026-12-21": 76669,
-            "2026-12-22": 76197
+            "2026-12-22": 86563
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -809,7 +809,7 @@
             "2026-12-19": 33,
             "2026-12-20": 23,
             "2026-12-21": 23,
-            "2026-12-22": 27
+            "2026-12-22": 28
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -833,7 +833,7 @@
             "2026-12-19": 101846,
             "2026-12-20": 74655,
             "2026-12-21": 74417,
-            "2026-12-22": 91257
+            "2026-12-22": 94407
           },
           "cooldownUntil": "2026-12-19T22:29:00.020Z",
           "lastError": "lease failed",
@@ -864,7 +864,7 @@
             "2026-12-19": 31,
             "2026-12-20": 23,
             "2026-12-21": 24,
-            "2026-12-22": 27
+            "2026-12-22": 29
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -888,7 +888,7 @@
             "2026-12-19": 105312,
             "2026-12-20": 71217,
             "2026-12-21": 74093,
-            "2026-12-22": 89613
+            "2026-12-22": 96009
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -9544,19 +9544,39 @@
     "hec-announces-160-fully-funded-scholarships-for-pakistani-st-2026": {
       "seedId": "candidate:hec-announces-160-fully-funded-scholarships-for-pakistani-st-2026",
       "programId": "hec-announces-160-fully-funded-scholarships-for-pakistani-st-2026",
-      "status": "researching",
-      "verification": null,
-      "passedFields": [],
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fundedLevels",
+        "applicantStages",
+        "fields",
+        "eligibility.minDegree",
+        "eligibility.minMarks",
+        "eligibility.nationalities",
+        "eligibility.other",
+        "funding.type",
+        "funding.otherBenefits",
+        "guide.steps",
+        "guide.documents",
+        "details",
+        "cycles[0].dates.deadline",
+        "cycles[0].apply.url",
+        "cycles[0].label"
+      ],
       "attempts": 2,
-      "notes": null,
-      "sources": [],
-      "sourceHashes": {},
-      "lastResearchedAt": null,
-      "turns": 2,
-      "fetches": 1,
+      "notes": "The Higher Education Commission (HEC) of Pakistan is offering 160 fully funded scholarships for undergraduate students to participate in an international exchange semester. The program aims to promote academic mobility and strengthen professional linkages between institutions. Eligible students must be currently enrolled in an undergraduate program in Pakistan or AJK, have a minimum CGPA of 2.5, and be between 19 and 25 years old.",
+      "sources": [
+        "https://arynews.tv/hec-announces-160-fully-funded-scholarships-for-pakistani-students-to-study-abroad"
+      ],
+      "sourceHashes": {
+        "https://arynews.tv/hec-announces-160-fully-funded-scholarships-for-pakistani-students-to-study-abroad": "854dd4d9705f5ac9c172b524b71dcd3ecbef0bdb3d8a2d259e938e1439acf1a6"
+      },
+      "lastResearchedAt": "2026-12-21T22:17:57.979Z",
+      "turns": 5,
+      "fetches": 2,
       "searches": 0,
-      "inputTokens": 5084,
-      "outputTokens": 5610,
+      "inputTokens": 12913,
+      "outputTokens": 8147,
       "lastError": null,
       "updatedAt": "2026-12-21T22:17:57.979Z"
     },
@@ -9624,6 +9644,25 @@
     "idb-signs-an-mou-with-king-abdullah-university-of-science-te-2026": {
       "seedId": "candidate:idb-signs-an-mou-with-king-abdullah-university-of-science-te-2026",
       "programId": "idb-signs-an-mou-with-king-abdullah-university-of-science-te-2026",
+      "status": "researching",
+      "verification": null,
+      "passedFields": [],
+      "attempts": 1,
+      "notes": null,
+      "sources": [],
+      "sourceHashes": {},
+      "lastResearchedAt": null,
+      "turns": 0,
+      "fetches": 0,
+      "searches": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "lastError": null,
+      "updatedAt": "2026-12-21T22:17:57.979Z"
+    },
+    "idb-launches-joint-scholarship-programme-with-cambridge-univ-2026": {
+      "seedId": "candidate:idb-launches-joint-scholarship-programme-with-cambridge-univ-2026",
+      "programId": "idb-launches-joint-scholarship-programme-with-cambridge-univ-2026",
       "status": "researching",
       "verification": null,
       "passedFields": [],
