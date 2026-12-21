@@ -1,7 +1,7 @@
 {
   "programId": "ghulam-ishaq-khan-institute-of-engineering-sciences-and-tech",
   "seedId": "giki-undergraduate-scholarships",
-  "researchedAt": "2026-12-20T22:17:59.968Z",
+  "researchedAt": "2026-12-21T22:17:57.979Z",
   "notes": "The Ghulam Ishaq Khan Institute of Engineering Sciences and Technology (GIKI) offers a variety of undergraduate scholarships and financial assistance programs for the 2025-26 academic year. These include merit-based awards, need-based financial aid, and specific scholarships for female students and students from particular regions or backgrounds. Applications for most scholarships are processed after admission, though some merit-based awards are determined at the time of admission.",
   "sources": [
     {
@@ -23,21 +23,38 @@
       "value": "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/",
       "sourceUrl": "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/",
       "quote": "A summary of scholarship opportunities available to GIK Institute undergraduate students."
+    },
+    {
+      "field": "funding.otherBenefits",
+      "value": "Full or partial Scholarships and Financial Assistance",
+      "sourceUrl": "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/",
+      "quote": "Following full or partial Scholarships and Financial Assistance are likely to be available for those to be admitted in the academic year 2025-26."
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
+        "field": "applicantStages",
+        "problem": "The applicant stage for undergraduate scholarships is typically students who have completed intermediate, not intermediate itself."
+      },
+      {
         "field": "eligibility.other",
-        "problem": "The list includes items like 'Need-cum-merit basis', 'Needy students (2nd year onwards)', and 'Need basis' which are not specific eligibility criteria listed in the provided source table."
+        "problem": "The list contains redundant and vague entries like 'Need-cum-merit basis', 'Needy students (2nd year onwards)', and 'Need basis' which are not specific eligibility criteria listed in the table."
       },
       {
         "field": "funding.otherBenefits",
-        "problem": "The list includes 'Partially Funded' which contradicts the source table where all listed scholarships are explicitly marked as 'Fully Funded'."
+        "problem": "The list includes 'Partially Funded' which contradicts the specific scholarship entries in the source that are all listed as 'Fully Funded'."
+      },
+      {
+        "field": "cycles[0].label",
+        "problem": "The cycle 2025-26 is for a past academic year relative to the current date of 2026-12-22."
       }
     ],
     "fixes": {
+      "applicantStages": [
+        "intermediate"
+      ],
       "eligibility.other": [
         "KP domiciled with annual family income less than Rs. 1,200,000",
         "Punjab domiciled with annual family income less than Rs. 500,000",
@@ -47,19 +64,17 @@
         "Engineering: Top 7 females. Management: Top 3 females."
       ],
       "funding.otherBenefits": [
-        "Fully Funded",
-        "Tuition Fee"
+        "Fully Funded"
       ]
     },
     "passedFields": [
       "fundedLevels",
-      "applicantStages",
       "fields",
       "eligibility.nationalities",
       "funding.type",
       "funding.currency",
       "cycles[0].apply.url",
-      "cycles[0].label",
+      "applicantStages",
       "eligibility.other",
       "funding.otherBenefits"
     ],
@@ -72,7 +87,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 10124,
-    "outputTokens": 2417
+    "inputTokens": 10191,
+    "outputTokens": 2831
   }
 }

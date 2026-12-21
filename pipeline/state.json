@@ -662,7 +662,7 @@
         "2026-12-19": 95,
         "2026-12-20": 69,
         "2026-12-21": 70,
-        "2026-12-22": 23
+        "2026-12-22": 24
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -686,7 +686,7 @@
         "2026-12-19": 315013,
         "2026-12-20": 220873,
         "2026-12-21": 225179,
-        "2026-12-22": 77373
+        "2026-12-22": 82083
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -809,7 +809,7 @@
             "2026-12-19": 33,
             "2026-12-20": 23,
             "2026-12-21": 23,
-            "2026-12-22": 7
+            "2026-12-22": 8
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -833,7 +833,7 @@
             "2026-12-19": 101846,
             "2026-12-20": 74655,
             "2026-12-21": 74417,
-            "2026-12-22": 23825
+            "2026-12-22": 28535
           },
           "cooldownUntil": "2026-12-19T22:29:00.020Z",
           "lastError": "lease failed",
@@ -6666,7 +6666,7 @@
     "commonwealth-shared-scholarships": {
       "seedId": "commonwealth-shared-scholarships-uk",
       "programId": "commonwealth-shared-scholarships",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -6680,7 +6680,7 @@
         "cycles[0].label",
         "applicantStages"
       ],
-      "attempts": 35,
+      "attempts": 36,
       "notes": "The Commonwealth Shared Scholarships are managed by the Commonwealth Scholarship Commission in the UK (CSC UK) to support students from Commonwealth countries. The program requires applicants to use the official CSC website for all applications and documentation, warning against third-party sites. The application process involves a two-factor authentication system and requires specific reference numbers provided during registration.",
       "sources": [
         "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/",
@@ -6698,7 +6698,7 @@
       "inputTokens": 289674,
       "outputTokens": 83486,
       "lastError": null,
-      "updatedAt": "2026-12-20T22:17:59.968Z"
+      "updatedAt": "2026-12-21T22:17:57.979Z"
     },
     "knight-hennessy-scholars-stanford": {
       "seedId": "knight-hennessy-scholars-stanford",
@@ -7021,17 +7021,16 @@
     "ghulam-ishaq-khan-institute-of-engineering-sciences-and-tech": {
       "seedId": "giki-undergraduate-scholarships",
       "programId": "ghulam-ishaq-khan-institute-of-engineering-sciences-and-tech",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
-        "applicantStages",
         "fields",
         "eligibility.nationalities",
         "funding.type",
         "funding.currency",
         "cycles[0].apply.url",
-        "cycles[0].label",
+        "applicantStages",
         "eligibility.other",
         "funding.otherBenefits"
       ],
@@ -7043,14 +7042,14 @@
       ],
       "sourceHashes": {
         "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/": "25dd9cfef3312d0b797d1eb1f9284c885110d84aa114eeb2a60ce2d5a4db10de",
-        "https://giki.edu.pk/": "0cdb8f6f894468b1e7cb05fff1030bdf4bf171692b9beb38eb45bc7866be244c"
+        "https://giki.edu.pk/": "cd04eec80a12865547969e2a38764c82a304ef5e6178358b2a6fc16361fa2f00"
       },
-      "lastResearchedAt": "2026-12-20T22:17:59.968Z",
-      "turns": 68,
-      "fetches": 34,
+      "lastResearchedAt": "2026-12-21T22:17:57.979Z",
+      "turns": 72,
+      "fetches": 36,
       "searches": 0,
-      "inputTokens": 170263,
-      "outputTokens": 48225,
+      "inputTokens": 180454,
+      "outputTokens": 51056,
       "lastError": null,
       "updatedAt": "2026-12-21T22:17:57.979Z"
     },
