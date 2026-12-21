@@ -140,7 +140,7 @@
         "2026-12-19": 23,
         "2026-12-20": 21,
         "2026-12-21": 27,
-        "2026-12-22": 8
+        "2026-12-22": 10
       },
       "tokensByDay": {
         "2026-12-01": 113911,
@@ -164,7 +164,7 @@
         "2026-12-19": 29619,
         "2026-12-20": 42195,
         "2026-12-21": 67887,
-        "2026-12-22": 6230
+        "2026-12-22": 6692
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -252,7 +252,7 @@
             "2026-12-19": 3,
             "2026-12-20": 3,
             "2026-12-21": 4,
-            "2026-12-22": 1
+            "2026-12-22": 2
           },
           "tokensByDay": {
             "2026-12-01": 10260,
@@ -323,7 +323,7 @@
             "2026-12-19": 3,
             "2026-12-20": 3,
             "2026-12-21": 4,
-            "2026-12-22": 1
+            "2026-12-22": 2
           },
           "tokensByDay": {
             "2026-12-01": 6720,
@@ -347,7 +347,7 @@
             "2026-12-19": 938,
             "2026-12-20": 5766,
             "2026-12-21": 9866,
-            "2026-12-22": 508
+            "2026-12-22": 970
           },
           "cooldownUntil": "2026-12-01T18:09:19.759Z",
           "lastError": "lease failed",
@@ -662,7 +662,7 @@
         "2026-12-19": 95,
         "2026-12-20": 69,
         "2026-12-21": 70,
-        "2026-12-22": 24
+        "2026-12-22": 28
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -686,7 +686,7 @@
         "2026-12-19": 315013,
         "2026-12-20": 220873,
         "2026-12-21": 225179,
-        "2026-12-22": 82083
+        "2026-12-22": 97771
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -755,7 +755,7 @@
             "2026-12-19": 31,
             "2026-12-20": 23,
             "2026-12-21": 23,
-            "2026-12-22": 7
+            "2026-12-22": 10
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -779,7 +779,7 @@
             "2026-12-19": 107855,
             "2026-12-20": 75001,
             "2026-12-21": 76669,
-            "2026-12-22": 21291
+            "2026-12-22": 33923
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -864,7 +864,7 @@
             "2026-12-19": 31,
             "2026-12-20": 23,
             "2026-12-21": 24,
-            "2026-12-22": 9
+            "2026-12-22": 10
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -888,7 +888,7 @@
             "2026-12-19": 105312,
             "2026-12-20": 71217,
             "2026-12-21": 74093,
-            "2026-12-22": 32257
+            "2026-12-22": 35313
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -6666,19 +6666,18 @@
     "commonwealth-shared-scholarships": {
       "seedId": "commonwealth-shared-scholarships-uk",
       "programId": "commonwealth-shared-scholarships",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
+        "applicantStages",
         "eligibility.nationalities",
         "eligibility.other",
         "guide.steps",
         "guide.documents",
         "details",
         "cycles[0].dates.deadline",
-        "cycles[0].apply.url",
-        "cycles[0].label",
-        "applicantStages"
+        "cycles[0].apply.url"
       ],
       "attempts": 36,
       "notes": "The Commonwealth Shared Scholarships are managed by the Commonwealth Scholarship Commission in the UK (CSC UK) to support students from Commonwealth countries. The program requires applicants to use the official CSC website for all applications and documentation, warning against third-party sites. The application process involves a two-factor authentication system and requires specific reference numbers provided during registration.",
@@ -6691,12 +6690,12 @@
         "https://cscuk.fcdo.gov.uk/apply/": "f4e25790ee3db4ddacd10fa18d99e4fe7c6e7b621de819ab33a8682e0e27a547",
         "https://cscuk.fcdo.gov.uk/scholarships-filter-search/": "ab45d0f9e27ddcd5e2f5a7702d60f7f64cc364605b72fd286cfdf1b8fa8b3d40"
       },
-      "lastResearchedAt": "2026-12-20T22:17:59.968Z",
-      "turns": 129,
-      "fetches": 63,
+      "lastResearchedAt": "2026-12-21T22:17:57.979Z",
+      "turns": 132,
+      "fetches": 65,
       "searches": 9,
-      "inputTokens": 289674,
-      "outputTokens": 83486,
+      "inputTokens": 298583,
+      "outputTokens": 85884,
       "lastError": null,
       "updatedAt": "2026-12-21T22:17:57.979Z"
     },
@@ -7184,7 +7183,7 @@
     "tempus-public-foundation-ministry-of-foreign-affairs-and-tra": {
       "seedId": "stipendium-hungaricum-programme",
       "programId": "tempus-public-foundation-ministry-of-foreign-affairs-and-tra",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -7199,7 +7198,7 @@
         "funding.tuitionCovered",
         "cycles[0].dates.deadline"
       ],
-      "attempts": 35,
+      "attempts": 36,
       "notes": "The Stipendium Hungaricum Scholarship Programme is managed by the Tempus Public Foundation and the Ministry of Foreign Affairs and Trade of Hungary. It provides opportunities for international students to pursue higher education in Hungary. The application process is conducted entirely through an online system, and applicants are required to submit various documents, including a medical certificate. Scholarship holders are subject to specific academic requirements, such as a credit minimum and a mandatory Hungarian language course.",
       "sources": [
         "https://stipendiumhungaricum.hu/apply/",
@@ -7220,7 +7219,7 @@
       "inputTokens": 326083,
       "outputTokens": 97296,
       "lastError": null,
-      "updatedAt": "2026-12-20T22:17:59.968Z"
+      "updatedAt": "2026-12-21T22:17:57.979Z"
     },
     "the-rhodes-trust-university-of-oxford": {
       "seedId": "rhodes-scholarship-for-pakistan",
