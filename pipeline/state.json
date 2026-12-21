@@ -662,7 +662,7 @@
         "2026-12-19": 95,
         "2026-12-20": 69,
         "2026-12-21": 70,
-        "2026-12-22": 41
+        "2026-12-22": 45
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -686,7 +686,7 @@
         "2026-12-19": 315013,
         "2026-12-20": 220873,
         "2026-12-21": 225179,
-        "2026-12-22": 144279
+        "2026-12-22": 156487
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -755,7 +755,7 @@
             "2026-12-19": 31,
             "2026-12-20": 23,
             "2026-12-21": 23,
-            "2026-12-22": 15
+            "2026-12-22": 16
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -779,7 +779,7 @@
             "2026-12-19": 107855,
             "2026-12-20": 75001,
             "2026-12-21": 76669,
-            "2026-12-22": 48321
+            "2026-12-22": 51554
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -809,7 +809,7 @@
             "2026-12-19": 33,
             "2026-12-20": 23,
             "2026-12-21": 23,
-            "2026-12-22": 12
+            "2026-12-22": 14
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -833,7 +833,7 @@
             "2026-12-19": 101846,
             "2026-12-20": 74655,
             "2026-12-21": 74417,
-            "2026-12-22": 46119
+            "2026-12-22": 53024
           },
           "cooldownUntil": "2026-12-19T22:29:00.020Z",
           "lastError": "lease failed",
@@ -864,7 +864,7 @@
             "2026-12-19": 31,
             "2026-12-20": 23,
             "2026-12-21": 24,
-            "2026-12-22": 14
+            "2026-12-22": 15
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -888,7 +888,7 @@
             "2026-12-19": 105312,
             "2026-12-20": 71217,
             "2026-12-21": 74093,
-            "2026-12-22": 49839
+            "2026-12-22": 51909
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -7539,7 +7539,7 @@
     "mastercard-foundation": {
       "seedId": "mastercard-foundation-scholars-program",
       "programId": "mastercard-foundation",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -7553,7 +7553,7 @@
         "details",
         "cycles[0].label"
       ],
-      "attempts": 23,
+      "attempts": 24,
       "notes": "The Mastercard Foundation Scholars Program provides comprehensive financial, academic, and psychosocial support to students from underrepresented backgrounds. The program is implemented through a network of partner universities and NGOs, which manage their own application processes, deadlines, and eligibility criteria. The foundation does not provide direct financial support to individuals outside of these specific partner-managed programs.",
       "sources": [
         "https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/"
@@ -7568,7 +7568,7 @@
       "inputTokens": 141981,
       "outputTokens": 38729,
       "lastError": null,
-      "updatedAt": "2026-12-18T22:18:13.324Z"
+      "updatedAt": "2026-12-21T22:17:57.979Z"
     },
     "university-of-sydney": {
       "seedId": "usyd-international-scholarships",
@@ -7737,10 +7737,10 @@
     "international-cooperation-and-development-fund-taiwanicdf": {
       "seedId": "taiwan-icdf-higher-education-scholarship",
       "programId": "international-cooperation-and-development-fund-taiwanicdf",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [],
-      "attempts": 35,
+      "attempts": 36,
       "notes": "The official TaiwanICDF page lists the scholarship program sections but provides no specific details on eligibility, funding amounts, application dates, or required documents.",
       "sources": [
         "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2"
@@ -7764,7 +7764,7 @@
       "inputTokens": 269904,
       "outputTokens": 67270,
       "lastError": null,
-      "updatedAt": "2026-12-20T22:17:59.968Z"
+      "updatedAt": "2026-12-21T22:17:57.979Z"
     },
     "ytb-islamic-development-bank-isdb-joint-scholarship-program-": {
       "seedId": "program:ytb-islamic-development-bank-isdb-joint-scholarship-program-",
@@ -7969,35 +7969,37 @@
     "gates-cambridge-trust-bill-melinda-gates-foundation": {
       "seedId": "gates-cambridge-scholarship",
       "programId": "gates-cambridge-trust-bill-melinda-gates-foundation",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
+        "fundedLevels",
+        "fields",
+        "eligibility.other",
+        "funding.type",
         "details",
         "cycles[0].label",
         "eligibility.nationalities",
-        "funding.type",
-        "funding.tuitionCovered",
-        "fundedLevels"
+        "applicantStages"
       ],
       "attempts": 36,
-      "notes": "The Gates Cambridge Scholarship is an international programme at the University of Cambridge supporting outstanding postgraduate students with a focus on social leadership and improving lives, founded in 2000 with a Gates Foundation gift.",
+      "notes": "The Gates Cambridge Scholarship is an international programme at the University of Cambridge for outstanding postgraduate students who demonstrate social leadership and a commitment to improving the lives of others. Established in 2000 with a gift from the Gates Foundation, the scholarship supports postgraduate study across various fields.",
       "sources": [
         "https://www.gatescambridge.org/"
       ],
       "sourceHashes": {
         "https://www.gatescambridge.org/apply/timeline/": "1c3c27db28054783ef3ac64cbe5d80444546ef5a0278387608e50d0173e257ef",
         "https://www.gatescambridge.org/apply/": "2e577ef3f233892fd6a18bbfad3adfc1d4256e48b852e90074d8657fb579746b",
-        "https://www.gatescambridge.org/": "042b830035a7d1896d56dd519c8f4454b38ec091d3ed4be6f67ecb8f9dbb4174",
+        "https://www.gatescambridge.org/": "f9779f250ad8db542173f29b51b7c12d1428a33dc321e3a7560d345b8b4efcd1",
         "https://www.gatescambridge.org/apply/how-to-apply/": "2d3901c97b1c0b4315b7e2037abaec28d95e02f1ff6de51107e27853247e2128",
         "https://www.gatescambridge.org/apply/eligibility/": "8386ceb0c064e9a03c0bc3009c7bea0197965736e4defd5946db04e173122396",
         "https://www.gatescambridge.org/apply/eligibility": "8386ceb0c064e9a03c0bc3009c7bea0197965736e4defd5946db04e173122396"
       },
-      "lastResearchedAt": "2026-12-20T22:17:59.968Z",
-      "turns": 133,
-      "fetches": 62,
+      "lastResearchedAt": "2026-12-21T22:17:57.979Z",
+      "turns": 136,
+      "fetches": 63,
       "searches": 4,
-      "inputTokens": 284054,
-      "outputTokens": 72364,
+      "inputTokens": 290852,
+      "outputTokens": 73947,
       "lastError": null,
       "updatedAt": "2026-12-21T22:17:57.979Z"
     },
@@ -8075,7 +8077,7 @@
     "king-abdullah-university-of-science-and-technology-kaust": {
       "seedId": "kaust-fellowship-saudi-arabia",
       "programId": "king-abdullah-university-of-science-and-technology-kaust",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -8084,7 +8086,7 @@
         "cycles[0].label",
         "funding.type"
       ],
-      "attempts": 30,
+      "attempts": 31,
       "notes": "The KAUST Fellowship is a graduate research program at King Abdullah University of Science and Technology in Saudi Arabia, covering various scientific and engineering disciplines. The provided official page excerpt was a 404 error page, resulting in no specific eligibility, funding, or cycle details being available.",
       "sources": [
         "https://www.kaust.edu.sa/en/study/fellowship"
@@ -8103,7 +8105,7 @@
       "inputTokens": 191848,
       "outputTokens": 41700,
       "lastError": null,
-      "updatedAt": "2026-12-20T22:17:59.968Z"
+      "updatedAt": "2026-12-21T22:17:57.979Z"
     },
     "oead-austrian-agency-for-education-and-internationalisation": {
       "seedId": "austrian-development-cooperation-scholarships",

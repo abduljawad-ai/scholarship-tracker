@@ -1,8 +1,8 @@
 {
   "programId": "gates-cambridge-trust-bill-melinda-gates-foundation",
   "seedId": "gates-cambridge-scholarship",
-  "researchedAt": "2026-12-20T22:17:59.968Z",
-  "notes": "The Gates Cambridge Scholarship is an international programme at the University of Cambridge supporting outstanding postgraduate students with a focus on social leadership and improving lives, founded in 2000 with a Gates Foundation gift.",
+  "researchedAt": "2026-12-21T22:17:57.979Z",
+  "notes": "The Gates Cambridge Scholarship is an international programme at the University of Cambridge for outstanding postgraduate students who demonstrate social leadership and a commitment to improving the lives of others. Established in 2000 with a gift from the Gates Foundation, the scholarship supports postgraduate study across various fields.",
   "sources": [
     {
       "url": "https://www.gatescambridge.org/",
@@ -13,68 +13,58 @@
   ],
   "support": [
     {
-      "field": "fundedLevels",
-      "value": [
-        "master",
-        "phd"
-      ],
-      "sourceUrl": "https://www.gatescambridge.org/",
-      "quote": "Gates Cambridge is an international scholarship programme at the University of Cambridge for outstanding postgraduate students"
-    },
-    {
       "field": "eligibility.nationalities",
       "value": [
-        "International"
+        "PK"
       ],
       "sourceUrl": "https://www.gatescambridge.org/",
       "quote": "Gates Cambridge is an international scholarship programme"
+    },
+    {
+      "field": "applicantStages",
+      "value": [
+        "bachelor",
+        "master"
+      ],
+      "sourceUrl": "https://www.gatescambridge.org/",
+      "quote": "Gates Cambridge is an international scholarship programme at the University of Cambridge for outstanding postgraduate students"
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "fundedLevels",
-        "problem": "The funded levels are missing; the excerpt states it is for postgraduate students."
+        "field": "applicantStages",
+        "problem": "The applicantStages field incorrectly lists 'master' as a current stage for a scholarship that funds master's degrees; applicants for a master's degree must hold a bachelor's degree."
       },
       {
         "field": "eligibility.nationalities",
-        "problem": "The nationality eligibility is missing; the excerpt states it is an international scholarship."
-      },
-      {
-        "field": "funding.type",
-        "problem": "The funding type is unknown; the excerpt identifies it as a scholarship programme."
-      },
-      {
-        "field": "funding.tuitionCovered",
-        "problem": "The tuition coverage status is missing."
+        "problem": "The provided excerpt does not confirm that Pakistani students are eligible."
       }
     ],
     "fixes": {
-      "eligibility.nationalities": [
-        "all"
-      ],
-      "funding.type": "scholarship",
-      "funding.tuitionCovered": true
+      "eligibility.nationalities": []
     },
     "passedFields": [
+      "fundedLevels",
+      "fields",
+      "eligibility.other",
+      "funding.type",
       "details",
       "cycles[0].label",
       "eligibility.nationalities",
-      "funding.type",
-      "funding.tuitionCovered",
-      "fundedLevels"
+      "applicantStages"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
-    "warning": null,
-    "independent": true
+    "keyLabel": "gemini:8",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6600,
-    "outputTokens": 2377
+    "inputTokens": 6798,
+    "outputTokens": 1583
   }
 }
