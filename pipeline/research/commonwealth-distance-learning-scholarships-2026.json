@@ -1,8 +1,8 @@
 {
   "programId": "commonwealth-distance-learning-scholarships-2026",
-  "seedId": "candidate:commonwealth-distance-learning-scholarships-2026",
-  "researchedAt": "2026-12-14T15:43:47.444Z",
-  "notes": "The Commonwealth Distance Learning Scholarships, funded by the UK Foreign, Commonwealth and Development Office, support part‑time Master's study by distance learning for candidates from low‑ and middle‑income Commonwealth countries, covering tuition and a study support grant for summer residences over two years.",
+  "seedId": "program:commonwealth-distance-learning-scholarships-2026",
+  "researchedAt": "2026-12-21T22:17:57.979Z",
+  "notes": "The Commonwealth Distance Learning Scholarships, funded by the UK Foreign, Commonwealth and Development Office, support part‑time Master's study by distance learning for candidates from low‑ and middle‑income Commonwealth countries, covering tuition and a study support grant for summer residences. The scheme runs annually, with new students starting in 2027‑28, but specific application dates are not yet published.",
   "sources": [
     {
       "url": "https://www.law.ox.ac.uk/commonwealth-distance-learning-scholarships",
@@ -17,25 +17,23 @@
     "problems": [
       {
         "field": "cycles[0].status",
-        "problem": "The source explicitly states '2027/28 - no scholarships available'."
+        "problem": "The source explicitly states that for 2027/28, no scholarships are available."
       },
       {
-        "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' as the applicant stage, but the scholarship is for a Master's degree; the source does not specify the applicant's current degree level, so this should be null."
+        "field": "details",
+        "problem": "The text in the final paragraph is truncated and incomplete."
       }
     ],
-    "fixes": {
-      "applicantStages": []
-    },
+    "fixes": {},
     "passedFields": [
       "fundedLevels",
+      "applicantStages",
       "funding.type",
       "funding.otherBenefits",
-      "details",
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:8",
     "warning": null,
     "independent": true
   },
@@ -43,7 +41,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6820,
-    "outputTokens": 2644
+    "inputTokens": 6996,
+    "outputTokens": 3360
   }
 }
