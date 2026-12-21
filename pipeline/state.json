@@ -140,7 +140,7 @@
         "2026-12-19": 23,
         "2026-12-20": 21,
         "2026-12-21": 27,
-        "2026-12-22": 10
+        "2026-12-22": 11
       },
       "tokensByDay": {
         "2026-12-01": 113911,
@@ -164,7 +164,7 @@
         "2026-12-19": 29619,
         "2026-12-20": 42195,
         "2026-12-21": 67887,
-        "2026-12-22": 6692
+        "2026-12-22": 7197
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -380,7 +380,7 @@
             "2026-12-19": 3,
             "2026-12-20": 3,
             "2026-12-21": 4,
-            "2026-12-22": 1
+            "2026-12-22": 2
           },
           "tokensByDay": {
             "2026-12-01": 9462,
@@ -404,7 +404,7 @@
             "2026-12-19": 5469,
             "2026-12-20": 8530,
             "2026-12-21": 10719,
-            "2026-12-22": 496
+            "2026-12-22": 1001
           },
           "cooldownUntil": "2026-12-01T18:11:25.768Z",
           "lastError": "lease failed",
@@ -662,7 +662,7 @@
         "2026-12-19": 95,
         "2026-12-20": 69,
         "2026-12-21": 70,
-        "2026-12-22": 28
+        "2026-12-22": 34
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -686,7 +686,7 @@
         "2026-12-19": 315013,
         "2026-12-20": 220873,
         "2026-12-21": 225179,
-        "2026-12-22": 97771
+        "2026-12-22": 123925
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -755,7 +755,7 @@
             "2026-12-19": 31,
             "2026-12-20": 23,
             "2026-12-21": 23,
-            "2026-12-22": 10
+            "2026-12-22": 12
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -779,7 +779,7 @@
             "2026-12-19": 107855,
             "2026-12-20": 75001,
             "2026-12-21": 76669,
-            "2026-12-22": 33923
+            "2026-12-22": 40281
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -809,7 +809,7 @@
             "2026-12-19": 33,
             "2026-12-20": 23,
             "2026-12-21": 23,
-            "2026-12-22": 8
+            "2026-12-22": 10
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -833,7 +833,7 @@
             "2026-12-19": 101846,
             "2026-12-20": 74655,
             "2026-12-21": 74417,
-            "2026-12-22": 28535
+            "2026-12-22": 39202
           },
           "cooldownUntil": "2026-12-19T22:29:00.020Z",
           "lastError": "lease failed",
@@ -864,7 +864,7 @@
             "2026-12-19": 31,
             "2026-12-20": 23,
             "2026-12-21": 24,
-            "2026-12-22": 10
+            "2026-12-22": 12
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -888,7 +888,7 @@
             "2026-12-19": 105312,
             "2026-12-20": 71217,
             "2026-12-21": 74093,
-            "2026-12-22": 35313
+            "2026-12-22": 44442
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -6630,8 +6630,8 @@
     "commonwealth-scholarship-commission-in-the-uk-csc-uk": {
       "seedId": "commonwealth-phd-scholarships-uk",
       "programId": "commonwealth-scholarship-commission-in-the-uk-csc-uk",
-      "status": "researching",
-      "verification": "partial",
+      "status": "failed",
+      "verification": "failed",
       "passedFields": [
         "fundedLevels",
         "eligibility.nationalities",
@@ -6655,12 +6655,12 @@
         "https://cscuk.fcdo.gov.uk/scholarships-filter-search/": "ab45d0f9e27ddcd5e2f5a7702d60f7f64cc364605b72fd286cfdf1b8fa8b3d40"
       },
       "lastResearchedAt": "2026-12-20T22:17:59.968Z",
-      "turns": 32,
-      "fetches": 15,
+      "turns": 34,
+      "fetches": 17,
       "searches": 2,
-      "inputTokens": 76842,
-      "outputTokens": 22245,
-      "lastError": null,
+      "inputTokens": 83131,
+      "outputTokens": 27806,
+      "lastError": "no passed fields",
       "updatedAt": "2026-12-21T22:17:57.979Z"
     },
     "commonwealth-shared-scholarships": {
@@ -7116,7 +7116,7 @@
     "european-education-and-culture-executive-agency-eacea": {
       "seedId": "erasmus-mundus-catalogue",
       "programId": "european-education-and-culture-executive-agency-eacea",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -7129,7 +7129,7 @@
         "funding.type",
         "funding.tuitionCovered"
       ],
-      "attempts": 35,
+      "attempts": 36,
       "notes": "The Erasmus Mundus Joint Masters (EMJM) is a prestigious international study programme managed by the European Education and Culture Executive Agency (EACEA) under the European Union. It provides opportunities for students to pursue master's level studies across multiple European countries. The official catalogue serves as the primary resource for identifying available programmes and application procedures.",
       "sources": [
         "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en"
@@ -7146,7 +7146,7 @@
       "inputTokens": 236242,
       "outputTokens": 58657,
       "lastError": null,
-      "updatedAt": "2026-12-20T22:17:59.968Z"
+      "updatedAt": "2026-12-21T22:17:57.979Z"
     },
     "swedish-institute-si-government-of-sweden": {
       "seedId": "swedish-institute-scholarships-global-professionals",
@@ -7183,7 +7183,7 @@
     "tempus-public-foundation-ministry-of-foreign-affairs-and-tra": {
       "seedId": "stipendium-hungaricum-programme",
       "programId": "tempus-public-foundation-ministry-of-foreign-affairs-and-tra",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -7212,12 +7212,12 @@
         "https://stipendiumhungaricum.hu/wp-content/uploads/2025/10/BA_MA_OTM_Call_for_Applications_2026_27.pdf": "1642e705b8dea778ed224b85597bfdce93ea7263b60a65136ebee474cc264a89",
         "https://stipendiumhungaricum.hu/": "067591bae535b83f3cb1964c08ef47189626ff5d131403aa4351c8f483840fda"
       },
-      "lastResearchedAt": "2026-12-20T22:17:59.968Z",
-      "turns": 132,
-      "fetches": 71,
+      "lastResearchedAt": "2026-12-21T22:17:57.979Z",
+      "turns": 136,
+      "fetches": 73,
       "searches": 5,
-      "inputTokens": 326083,
-      "outputTokens": 97296,
+      "inputTokens": 336390,
+      "outputTokens": 99618,
       "lastError": null,
       "updatedAt": "2026-12-21T22:17:57.979Z"
     },
@@ -7906,7 +7906,7 @@
     "ministry-for-europe-and-foreign-affairs-campus-france": {
       "seedId": "france-excellence-eiffel-scholarship",
       "programId": "ministry-for-europe-and-foreign-affairs-campus-france",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -7917,7 +7917,7 @@
         "cycles[0].label",
         "applicantStages"
       ],
-      "attempts": 33,
+      "attempts": 34,
       "notes": "The France Excellence Eiffel Scholarship Program is a prestigious initiative by the French Ministry for Europe and Foreign Affairs, managed by Campus France, designed to support international students at the master's and PhD levels. Applications must be submitted by French higher education institutions rather than directly by students.",
       "sources": [
         "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
@@ -7934,7 +7934,7 @@
       "inputTokens": 291044,
       "outputTokens": 84404,
       "lastError": null,
-      "updatedAt": "2026-12-20T22:17:59.968Z"
+      "updatedAt": "2026-12-21T22:17:57.979Z"
     },
     "ned-university-of-engineering-technology-neduet-karachi": {
       "seedId": "neduet-scholarships",
