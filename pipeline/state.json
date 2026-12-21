@@ -662,7 +662,7 @@
         "2026-12-19": 95,
         "2026-12-20": 69,
         "2026-12-21": 70,
-        "2026-12-22": 38
+        "2026-12-22": 41
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -686,7 +686,7 @@
         "2026-12-19": 315013,
         "2026-12-20": 220873,
         "2026-12-21": 225179,
-        "2026-12-22": 136029
+        "2026-12-22": 144279
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -755,7 +755,7 @@
             "2026-12-19": 31,
             "2026-12-20": 23,
             "2026-12-21": 23,
-            "2026-12-22": 13
+            "2026-12-22": 15
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -779,7 +779,7 @@
             "2026-12-19": 107855,
             "2026-12-20": 75001,
             "2026-12-21": 76669,
-            "2026-12-22": 42046
+            "2026-12-22": 48321
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -864,7 +864,7 @@
             "2026-12-19": 31,
             "2026-12-20": 23,
             "2026-12-21": 24,
-            "2026-12-22": 13
+            "2026-12-22": 14
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -888,7 +888,7 @@
             "2026-12-19": 105312,
             "2026-12-20": 71217,
             "2026-12-21": 74093,
-            "2026-12-22": 47864
+            "2026-12-22": 49839
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -7705,35 +7705,32 @@
     "schwarzman-college-tsinghua-university": {
       "seedId": "schwarzman-scholars-program",
       "programId": "schwarzman-college-tsinghua-university",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
-        "applicantStages",
         "fields",
-        "eligibility.nationalities",
-        "eligibility.other",
         "funding.type",
         "details",
         "cycles[0].label"
       ],
       "attempts": 36,
-      "notes": "The Schwarzman Scholars Program is a prestigious, fully funded one-year master's degree in global affairs at Tsinghua University in Beijing, China. It is designed to foster leadership development and provide an understanding of China's role in the 21st-century geopolitical landscape. The program is open to international applicants, and while the official website provides comprehensive information on the program's mission and curriculum, specific application deadlines and procedural steps are not explicitly detailed in the provided excerpts.",
+      "notes": "The Schwarzman Scholars Program is a prestigious, fully funded one-year master's degree in global affairs at Tsinghua University in Beijing, China. It is designed to foster leadership development and provide an understanding of China's role in the 21st-century geopolitical landscape.",
       "sources": [
         "https://www.schwarzmanscholars.org/"
       ],
       "sourceHashes": {
-        "https://www.schwarzmanscholars.org/": "afedb731ebe6afa71a204040edfc136781d513f6f05ad80f38626c01538a9b44",
+        "https://www.schwarzmanscholars.org/": "558c825adc9256ffb8af46827ff8c7601ed28f45713ef78f15875a0cea7aaec9",
         "https://www.schwarzmanscholars.org/admissions/application-instructions/": "77ec93ed5a10dd2843ad2ad8ff2f188fbb1b089394e191a88af8f2f6b211efd5",
         "https://www.schwarzmanscholars.org/admissions/": "29b73ea7e725de6eb50046a8e4db235ec587b3b996736965e8b884f39c06717d",
         "https://connect.schwarzmanscholars.org/apply/": "61a0a7a5dc1430b685a997efdc4ad34286e4e97c15f42e2a795efd65523c5d21"
       },
-      "lastResearchedAt": "2026-12-20T22:17:59.968Z",
-      "turns": 108,
-      "fetches": 37,
+      "lastResearchedAt": "2026-12-21T22:17:57.979Z",
+      "turns": 111,
+      "fetches": 38,
       "searches": 5,
-      "inputTokens": 228327,
-      "outputTokens": 62111,
+      "inputTokens": 235084,
+      "outputTokens": 63604,
       "lastError": null,
       "updatedAt": "2026-12-21T22:17:57.979Z"
     },
@@ -7972,7 +7969,7 @@
     "gates-cambridge-trust-bill-melinda-gates-foundation": {
       "seedId": "gates-cambridge-scholarship",
       "programId": "gates-cambridge-trust-bill-melinda-gates-foundation",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "details",
@@ -7982,7 +7979,7 @@
         "funding.tuitionCovered",
         "fundedLevels"
       ],
-      "attempts": 35,
+      "attempts": 36,
       "notes": "The Gates Cambridge Scholarship is an international programme at the University of Cambridge supporting outstanding postgraduate students with a focus on social leadership and improving lives, founded in 2000 with a Gates Foundation gift.",
       "sources": [
         "https://www.gatescambridge.org/"
@@ -8002,7 +7999,7 @@
       "inputTokens": 284054,
       "outputTokens": 72364,
       "lastError": null,
-      "updatedAt": "2026-12-20T22:17:59.968Z"
+      "updatedAt": "2026-12-21T22:17:57.979Z"
     },
     "irish-research-council-research-ireland": {
       "seedId": "government-of-ireland-postgraduate-scholarship",
@@ -9445,37 +9442,6 @@
       "inputTokens": 0,
       "outputTokens": 0,
       "lastError": "no page read",
-      "updatedAt": "2026-12-20T22:17:59.968Z"
-    },
-    "gates-cambridge-scholarship": {
-      "seedId": "program:gates-cambridge-scholarship",
-      "programId": "gates-cambridge-scholarship",
-      "status": "published",
-      "verification": "partial",
-      "passedFields": [
-        "fundedLevels",
-        "fields",
-        "eligibility.nationalities",
-        "eligibility.other",
-        "funding.type",
-        "details",
-        "cycles[0].label"
-      ],
-      "attempts": 1,
-      "notes": "The Gates Cambridge Scholarship is a prestigious, fully-funded program for international students to pursue postgraduate degrees at the University of Cambridge. It focuses on academic excellence, leadership potential, and a commitment to improving the lives of others.",
-      "sources": [
-        "https://www.gatescambridge.org/programme/the-scholarship/"
-      ],
-      "sourceHashes": {
-        "https://www.gatescambridge.org/programme/the-scholarship/": "ceac254e16dcf2f854748c002fc28756a80291069365e38b83356968675ef9ec"
-      },
-      "lastResearchedAt": "2026-12-20T22:17:59.968Z",
-      "turns": 3,
-      "fetches": 1,
-      "searches": 0,
-      "inputTokens": 6665,
-      "outputTokens": 1983,
-      "lastError": null,
       "updatedAt": "2026-12-20T22:17:59.968Z"
     },
     "g-t-group-funds-merit-scholarships-at-hu-2026": {
