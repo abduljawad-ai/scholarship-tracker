@@ -1,7 +1,7 @@
 {
   "programId": "nus-singapore-scholarships",
   "seedId": "nus-singapore-scholarships",
-  "researchedAt": "2026-12-20T22:17:59.968Z",
+  "researchedAt": "2026-12-21T22:17:57.979Z",
   "notes": "The Science & Technology Undergraduate Scholarship is offered by the National University of Singapore (NUS) to international students and Singapore Permanent Residents. It provides financial support for undergraduate studies at the university.",
   "sources": [
     {
@@ -11,28 +11,47 @@
       "class": "edu"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "eligibility.nationalities",
+      "value": [
+        "international"
+      ],
+      "sourceUrl": "https://nus.edu.sg/oam/scholarships",
+      "quote": "Scholarships for Freshmen (International Students)"
+    },
+    {
+      "field": "applicantStages",
+      "value": [
+        "bachelor"
+      ],
+      "sourceUrl": "https://nus.edu.sg/oam/scholarships",
+      "quote": "Scholarships for Freshmen (International Students)"
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
         "field": "eligibility.nationalities",
-        "problem": "The provided source does not confirm that Pakistani students are eligible for this scholarship."
+        "problem": "The provided excerpt does not state that Pakistani students are eligible for this scholarship."
       },
       {
-        "field": "details",
-        "problem": "The overview text claims the scholarship is available to International Students, but the source lists it under 'Scholarships for Freshmen (Singapore Permanent Residents)' and 'Scholarships for Freshmen (International Students)' separately, and the draft's eligibility section is not fully supported by the provided excerpt regarding specific nationality inclusion."
+        "field": "applicantStages",
+        "problem": "The draft lists 'intermediate' as the applicant stage, but the scholarship is for 'Freshmen', which implies students applying for admission to the bachelor level, not necessarily those who have completed intermediate."
       }
     ],
     "fixes": {
-      "eligibility.nationalities": null
+      "eligibility.nationalities": []
     },
     "passedFields": [
       "fundedLevels",
-      "applicantStages",
       "fields",
       "eligibility.other",
-      "cycles[0].label"
+      "details",
+      "cycles[0].label",
+      "eligibility.nationalities",
+      "applicantStages"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:2",
@@ -43,7 +62,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6568,
-    "outputTokens": 1543
+    "inputTokens": 6546,
+    "outputTokens": 1439
   }
 }

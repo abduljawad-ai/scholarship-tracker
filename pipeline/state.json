@@ -140,7 +140,7 @@
         "2026-12-19": 23,
         "2026-12-20": 21,
         "2026-12-21": 27,
-        "2026-12-22": 14
+        "2026-12-22": 15
       },
       "tokensByDay": {
         "2026-12-01": 113911,
@@ -164,7 +164,7 @@
         "2026-12-19": 29619,
         "2026-12-20": 42195,
         "2026-12-21": 67887,
-        "2026-12-22": 20924
+        "2026-12-22": 25550
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -604,7 +604,7 @@
             "2026-12-19": 2,
             "2026-12-20": 2,
             "2026-12-21": 3,
-            "2026-12-22": 1
+            "2026-12-22": 2
           },
           "tokensByDay": {
             "2026-12-01": 52119,
@@ -628,7 +628,7 @@
             "2026-12-19": 1122,
             "2026-12-20": 4972,
             "2026-12-21": 9085,
-            "2026-12-22": 516
+            "2026-12-22": 5142
           },
           "cooldownUntil": "2026-12-01T18:02:37.848Z",
           "lastError": "lease failed",
@@ -662,7 +662,7 @@
         "2026-12-19": 95,
         "2026-12-20": 69,
         "2026-12-21": 70,
-        "2026-12-22": 55
+        "2026-12-22": 59
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -686,7 +686,7 @@
         "2026-12-19": 315013,
         "2026-12-20": 220873,
         "2026-12-21": 225179,
-        "2026-12-22": 185763
+        "2026-12-22": 194927
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -755,7 +755,7 @@
             "2026-12-19": 31,
             "2026-12-20": 23,
             "2026-12-21": 23,
-            "2026-12-22": 18
+            "2026-12-22": 20
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -779,7 +779,7 @@
             "2026-12-19": 107855,
             "2026-12-20": 75001,
             "2026-12-21": 76669,
-            "2026-12-22": 57456
+            "2026-12-22": 62398
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -809,7 +809,7 @@
             "2026-12-19": 33,
             "2026-12-20": 23,
             "2026-12-21": 23,
-            "2026-12-22": 18
+            "2026-12-22": 19
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -833,7 +833,7 @@
             "2026-12-19": 101846,
             "2026-12-20": 74655,
             "2026-12-21": 74417,
-            "2026-12-22": 63160
+            "2026-12-22": 65237
           },
           "cooldownUntil": "2026-12-19T22:29:00.020Z",
           "lastError": "lease failed",
@@ -864,7 +864,7 @@
             "2026-12-19": 31,
             "2026-12-20": 23,
             "2026-12-21": 24,
-            "2026-12-22": 19
+            "2026-12-22": 20
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -888,7 +888,7 @@
             "2026-12-19": 105312,
             "2026-12-20": 71217,
             "2026-12-21": 74093,
-            "2026-12-22": 65147
+            "2026-12-22": 67292
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -6818,14 +6818,16 @@
     "nus-singapore-scholarships": {
       "seedId": "nus-singapore-scholarships",
       "programId": "nus-singapore-scholarships",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
-        "applicantStages",
         "fields",
         "eligibility.other",
-        "cycles[0].label"
+        "details",
+        "cycles[0].label",
+        "eligibility.nationalities",
+        "applicantStages"
       ],
       "attempts": 36,
       "notes": "The Science & Technology Undergraduate Scholarship is offered by the National University of Singapore (NUS) to international students and Singapore Permanent Residents. It provides financial support for undergraduate studies at the university.",
@@ -6840,12 +6842,12 @@
         "https://nus.edu.sg/oam/scholarships/scholarships-for-freshmen-international-students": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "https://nus.edu.sg/oam/scholarships/scholarships-for-freshmen-singapore-permanent-residents/science-technology-undergraduate-scholarship": "1636db5575b3c7cf4ebb4509bba169dc78e120c5ff2c084a2cc68b6f592f9f71"
       },
-      "lastResearchedAt": "2026-12-20T22:17:59.968Z",
-      "turns": 97,
-      "fetches": 40,
+      "lastResearchedAt": "2026-12-21T22:17:57.979Z",
+      "turns": 100,
+      "fetches": 41,
       "searches": 4,
-      "inputTokens": 188989,
-      "outputTokens": 49523,
+      "inputTokens": 195535,
+      "outputTokens": 50962,
       "lastError": null,
       "updatedAt": "2026-12-21T22:17:57.979Z"
     },
@@ -8838,9 +8840,9 @@
       "updatedAt": "2026-12-17T22:18:00.034Z"
     },
     "commonwealth-distance-learning-scholarships-2026": {
-      "seedId": "candidate:commonwealth-distance-learning-scholarships-2026",
+      "seedId": "program:commonwealth-distance-learning-scholarships-2026",
       "programId": "commonwealth-distance-learning-scholarships-2026",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -8849,7 +8851,7 @@
         "details",
         "cycles[0].label"
       ],
-      "attempts": 1,
+      "attempts": 2,
       "notes": "The Commonwealth Distance Learning Scholarships, funded by the UK Foreign, Commonwealth and Development Office, support part‑time Master's study by distance learning for candidates from low‑ and middle‑income Commonwealth countries, covering tuition and a study support grant for summer residences over two years.",
       "sources": [
         "https://www.law.ox.ac.uk/commonwealth-distance-learning-scholarships"
@@ -8864,7 +8866,7 @@
       "inputTokens": 6820,
       "outputTokens": 2644,
       "lastError": null,
-      "updatedAt": "2026-12-14T15:43:47.444Z"
+      "updatedAt": "2026-12-21T22:17:57.979Z"
     },
     "study-scholarships-for-stem-disciplines-2026": {
       "seedId": "program:study-scholarships-for-stem-disciplines-2026",
