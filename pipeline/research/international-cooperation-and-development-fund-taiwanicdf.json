@@ -1,8 +1,8 @@
 {
   "programId": "international-cooperation-and-development-fund-taiwanicdf",
   "seedId": "taiwan-icdf-higher-education-scholarship",
-  "researchedAt": "2026-12-20T22:17:59.968Z",
-  "notes": "The official TaiwanICDF page lists the scholarship program sections but provides no specific details on eligibility, funding amounts, application dates, or required documents.",
+  "researchedAt": "2026-12-21T22:17:57.979Z",
+  "notes": "The TaiwanICDF International Higher Education Scholarship Program is a government-funded initiative providing support for international students to pursue higher education in Taiwan. The program covers various academic themes including agriculture, public health, education, ICT, environment, and business.",
   "sources": [
     {
       "url": "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2",
@@ -11,31 +11,53 @@
       "class": "official-provider"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "fields",
+      "value": "Agriculture",
+      "sourceUrl": "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2",
+      "quote": "Agriculture"
+    },
+    {
+      "field": "guide.steps",
+      "value": "Eligibility",
+      "sourceUrl": "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2",
+      "quote": "1. Eligibility"
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].label",
-        "problem": "The cycle label 2024-2025 is outdated and does not reflect the current date of 2026-12-21."
+        "field": "applicantStages",
+        "problem": "The draft lists bachelor and master as applicant stages, but the provided source does not specify eligibility requirements for applicant stages."
       },
       {
-        "field": "cycles[0].status",
-        "problem": "The status is set to upcoming for a past cycle."
+        "field": "fundedLevels",
+        "problem": "The draft lists bachelor, master, and phd, but the provided source does not confirm these specific levels are funded."
       }
     ],
-    "fixes": {},
-    "passedFields": [],
+    "fixes": {
+      "applicantStages": [],
+      "fundedLevels": []
+    },
+    "passedFields": [
+      "fields",
+      "eligibility.nationalities",
+      "guide.steps",
+      "details",
+      "cycles[0].label"
+    ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
-    "warning": null,
-    "independent": true
+    "keyLabel": "gemini:2",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6961,
-    "outputTokens": 2230
+    "inputTokens": 7359,
+    "outputTokens": 1866
   }
 }

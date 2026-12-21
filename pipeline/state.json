@@ -662,7 +662,7 @@
         "2026-12-19": 95,
         "2026-12-20": 69,
         "2026-12-21": 70,
-        "2026-12-22": 51
+        "2026-12-22": 52
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -686,7 +686,7 @@
         "2026-12-19": 315013,
         "2026-12-20": 220873,
         "2026-12-21": 225179,
-        "2026-12-22": 173126
+        "2026-12-22": 176727
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -755,7 +755,7 @@
             "2026-12-19": 31,
             "2026-12-20": 23,
             "2026-12-21": 23,
-            "2026-12-22": 17
+            "2026-12-22": 18
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -779,7 +779,7 @@
             "2026-12-19": 107855,
             "2026-12-20": 75001,
             "2026-12-21": 76669,
-            "2026-12-22": 53855
+            "2026-12-22": 57456
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -7737,16 +7737,22 @@
     "international-cooperation-and-development-fund-taiwanicdf": {
       "seedId": "taiwan-icdf-higher-education-scholarship",
       "programId": "international-cooperation-and-development-fund-taiwanicdf",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
-      "passedFields": [],
+      "passedFields": [
+        "fields",
+        "eligibility.nationalities",
+        "guide.steps",
+        "details",
+        "cycles[0].label"
+      ],
       "attempts": 36,
-      "notes": "The official TaiwanICDF page lists the scholarship program sections but provides no specific details on eligibility, funding amounts, application dates, or required documents.",
+      "notes": "The TaiwanICDF International Higher Education Scholarship Program is a government-funded initiative providing support for international students to pursue higher education in Taiwan. The program covers various academic themes including agriculture, public health, education, ICT, environment, and business.",
       "sources": [
         "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2"
       ],
       "sourceHashes": {
-        "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2": "7889849e3c43e46a2fdf1dbd4b827fe6bcb66e9c2a55ddf2a2504c18752bb56b",
+        "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2": "4276ba6e157af0d383289dc16f3c28e1215502253adbb06c110bcbd1489eb431",
         "https://www.icdf.org.tw/wSite/ct?xItem=12505&ctNode=31561&mp=2": "7cdcc7924a2b28239f21e2f80d691f06be9988cf41c567e0f41dd892f11a96c7",
         "https://www.icdf.org.tw/wSite/np?ctNode=31562&mp=2": "62166f68e8d209ea5b61bbfa0402841bca93ff8c5057ad8623b6df8996d133c8",
         "https://www.icdf.org.tw/wSite/DownloadFile?file=f1796030405941.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v1.pdf&type=attach": "907553a864151b55c01dddaa5317ef00a5f043fe87097ad3f427fc07f727ff84",
@@ -7757,12 +7763,12 @@
         "https://www.icdf.org.tw/wSite/np?ctNode=31566&mp=2": "ed24fbd6e5e8ff897495c5c48b5265d02d79c64daa9c0e81c39df7e9cd2dd534",
         "https://web.icdf.org.tw/ICDF%5FTSP/WelcomeStart.aspx": "5db1dbf7a458ef1cee35a56bb0ca70ec2ba3e9761d6d11d3cd34088bf3a63416"
       },
-      "lastResearchedAt": "2026-12-20T22:17:59.968Z",
-      "turns": 119,
-      "fetches": 48,
+      "lastResearchedAt": "2026-12-21T22:17:57.979Z",
+      "turns": 122,
+      "fetches": 49,
       "searches": 13,
-      "inputTokens": 269904,
-      "outputTokens": 67270,
+      "inputTokens": 277263,
+      "outputTokens": 69136,
       "lastError": null,
       "updatedAt": "2026-12-21T22:17:57.979Z"
     },
