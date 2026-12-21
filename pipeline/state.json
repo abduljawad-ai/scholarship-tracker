@@ -662,7 +662,7 @@
         "2026-12-19": 95,
         "2026-12-20": 69,
         "2026-12-21": 70,
-        "2026-12-22": 85
+        "2026-12-22": 87
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -686,7 +686,7 @@
         "2026-12-19": 315013,
         "2026-12-20": 220873,
         "2026-12-21": 225179,
-        "2026-12-22": 276979
+        "2026-12-22": 282463
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -755,7 +755,7 @@
             "2026-12-19": 31,
             "2026-12-20": 23,
             "2026-12-21": 23,
-            "2026-12-22": 28
+            "2026-12-22": 29
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -779,7 +779,7 @@
             "2026-12-19": 107855,
             "2026-12-20": 75001,
             "2026-12-21": 76669,
-            "2026-12-22": 86563
+            "2026-12-22": 90009
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -809,7 +809,7 @@
             "2026-12-19": 33,
             "2026-12-20": 23,
             "2026-12-21": 23,
-            "2026-12-22": 28
+            "2026-12-22": 29
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -833,7 +833,7 @@
             "2026-12-19": 101846,
             "2026-12-20": 74655,
             "2026-12-21": 74417,
-            "2026-12-22": 94407
+            "2026-12-22": 96445
           },
           "cooldownUntil": "2026-12-19T22:29:00.020Z",
           "lastError": "lease failed",
@@ -9146,7 +9146,7 @@
     "phdfellowship-2026": {
       "seedId": "program:phdfellowship-2026",
       "programId": "phdfellowship-2026",
-      "status": "researching",
+      "status": "blocked",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -9173,7 +9173,7 @@
       "searches": 0,
       "inputTokens": 13457,
       "outputTokens": 4116,
-      "lastError": null,
+      "lastError": "no page read",
       "updatedAt": "2026-12-21T22:17:57.979Z"
     },
     "commonwealth-masters-scholarships-2026": {
@@ -9674,20 +9674,24 @@
     "idb-launches-joint-scholarship-programme-with-cambridge-univ-2026": {
       "seedId": "candidate:idb-launches-joint-scholarship-programme-with-cambridge-univ-2026",
       "programId": "idb-launches-joint-scholarship-programme-with-cambridge-univ-2026",
-      "status": "researching",
-      "verification": null,
+      "status": "failed",
+      "verification": "failed",
       "passedFields": [],
       "attempts": 1,
-      "notes": null,
-      "sources": [],
-      "sourceHashes": {},
+      "notes": "The Islamic Development Bank (IsDB) has established a joint scholarship programme with the University of Cambridge. The program is part of the IsDB's broader scholarship initiatives, which include various programs for member and non-member countries, though specific eligibility and application details for the Cambridge partnership are not detailed on the provided landing page.",
+      "sources": [
+        "https://www.isdb.org/news/idb-launches-joint-scholarship-programme-with-cambridge-university"
+      ],
+      "sourceHashes": {
+        "https://www.isdb.org/news/idb-launches-joint-scholarship-programme-with-cambridge-university": "91f362b9aaef5889ab99a80caa96cdf64387f22dbc8b2a6566a3277ef2ba064d"
+      },
       "lastResearchedAt": null,
-      "turns": 0,
-      "fetches": 0,
+      "turns": 3,
+      "fetches": 1,
       "searches": 0,
-      "inputTokens": 0,
-      "outputTokens": 0,
-      "lastError": null,
+      "inputTokens": 7313,
+      "outputTokens": 1321,
+      "lastError": "discovered page has no scholarship evidence",
       "updatedAt": "2026-12-21T22:17:57.979Z"
     }
   },
