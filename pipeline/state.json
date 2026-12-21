@@ -140,7 +140,7 @@
         "2026-12-19": 23,
         "2026-12-20": 21,
         "2026-12-21": 27,
-        "2026-12-22": 5
+        "2026-12-22": 6
       },
       "tokensByDay": {
         "2026-12-01": 113911,
@@ -164,7 +164,7 @@
         "2026-12-19": 29619,
         "2026-12-20": 42195,
         "2026-12-21": 67887,
-        "2026-12-22": 4623
+        "2026-12-22": 5121
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -546,7 +546,8 @@
             "2026-12-18": 2,
             "2026-12-19": 3,
             "2026-12-20": 2,
-            "2026-12-21": 3
+            "2026-12-21": 3,
+            "2026-12-22": 1
           },
           "tokensByDay": {
             "2026-12-01": 8700,
@@ -569,7 +570,8 @@
             "2026-12-18": 1024,
             "2026-12-19": 4625,
             "2026-12-20": 970,
-            "2026-12-21": 9772
+            "2026-12-21": 9772,
+            "2026-12-22": 498
           },
           "cooldownUntil": "2026-12-01T18:02:44.934Z",
           "lastError": "lease failed",
@@ -656,7 +658,7 @@
         "2026-12-19": 95,
         "2026-12-20": 69,
         "2026-12-21": 70,
-        "2026-12-22": 13
+        "2026-12-22": 15
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -680,7 +682,7 @@
         "2026-12-19": 315013,
         "2026-12-20": 220873,
         "2026-12-21": 225179,
-        "2026-12-22": 46497
+        "2026-12-22": 52883
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -749,7 +751,7 @@
             "2026-12-19": 31,
             "2026-12-20": 23,
             "2026-12-21": 23,
-            "2026-12-22": 4
+            "2026-12-22": 5
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -773,7 +775,7 @@
             "2026-12-19": 107855,
             "2026-12-20": 75001,
             "2026-12-21": 76669,
-            "2026-12-22": 11533
+            "2026-12-22": 13925
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -803,7 +805,7 @@
             "2026-12-19": 33,
             "2026-12-20": 23,
             "2026-12-21": 23,
-            "2026-12-22": 4
+            "2026-12-22": 5
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -827,7 +829,7 @@
             "2026-12-19": 101846,
             "2026-12-20": 74655,
             "2026-12-21": 74417,
-            "2026-12-22": 14691
+            "2026-12-22": 18685
           },
           "cooldownUntil": "2026-12-19T22:29:00.020Z",
           "lastError": "lease failed",
@@ -7356,7 +7358,7 @@
     "national-university-of-sciences-and-technology-nust-islamaba": {
       "seedId": "nust-need-based-financial-aid",
       "programId": "national-university-of-sciences-and-technology-nust-islamaba",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -7369,7 +7371,7 @@
         "cycles[0].label",
         "applicantStages"
       ],
-      "attempts": 14,
+      "attempts": 15,
       "notes": "The NUST Need-Based Scholarship is a financial aid program provided by the National University of Sciences and Technology (NUST) in Pakistan, designed to support students from underprivileged backgrounds to ensure they are not turned away due to a lack of financial resources.",
       "sources": [
         "https://nust.edu.pk/admissions/scholarships/",
@@ -7387,7 +7389,7 @@
       "inputTokens": 137807,
       "outputTokens": 32189,
       "lastError": null,
-      "updatedAt": "2026-12-20T22:17:59.968Z"
+      "updatedAt": "2026-12-21T22:17:57.979Z"
     },
     "ministry-of-foreign-affairs-brunei-darussalam": {
       "seedId": "brunei-darussalam-government-scholarship",
@@ -8515,10 +8517,11 @@
     "lums-national-outreach-programme": {
       "seedId": "lums-national-outreach-programme",
       "programId": "lums-national-outreach-programme",
-      "status": "researching",
-      "verification": "partial",
+      "status": "published",
+      "verification": "passed",
       "passedFields": [
         "fundedLevels",
+        "applicantStages",
         "fields",
         "eligibility.nationalities",
         "eligibility.other",
@@ -8527,8 +8530,7 @@
         "details",
         "cycles[0].dates.deadline",
         "cycles[0].apply.url",
-        "cycles[0].label",
-        "applicantStages"
+        "cycles[0].label"
       ],
       "attempts": 31,
       "notes": "The LUMS National Outreach Programme (NOP) is a scholarship initiative established in 2001 to provide financial assistance for undergraduate studies at the Lahore University of Management Sciences. It targets academically exceptional students across Pakistan who have completed their Matriculation or FA/FSc, aiming to promote cultural diversity and inclusion by extending access to world-class education.",
@@ -8543,12 +8545,12 @@
         "https://nopscs.lums.edu.pk/application/index.php": "5ba3afbea68cea7a527684ce798af12f2dbc860813397561674053b7d79b3f6c",
         "https://lums.edu.pk/financial-aid": "ca4c835cf95504624981400796dc1ba2018e255bd35789b5447ae166e0db0734"
       },
-      "lastResearchedAt": "2026-12-20T22:17:59.968Z",
-      "turns": 112,
-      "fetches": 60,
+      "lastResearchedAt": "2026-12-21T22:17:57.979Z",
+      "turns": 115,
+      "fetches": 62,
       "searches": 4,
-      "inputTokens": 231351,
-      "outputTokens": 52076,
+      "inputTokens": 237170,
+      "outputTokens": 53158,
       "lastError": null,
       "updatedAt": "2026-12-21T22:17:57.979Z"
     },
