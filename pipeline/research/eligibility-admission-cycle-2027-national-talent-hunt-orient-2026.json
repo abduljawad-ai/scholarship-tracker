@@ -1,0 +1,69 @@
+{
+  "programId": "eligibility-admission-cycle-2027-national-talent-hunt-orient-2026",
+  "seedId": "candidate:eligibility-admission-cycle-2027-national-talent-hunt-orient-2026",
+  "researchedAt": "2026-12-21T22:17:57.979Z",
+  "notes": "The National Talent Hunt Orientation Program (NTHP) at IBA Karachi is an orientation program for financially deserving students who have completed their HSSC-I examination with at least 80% marks. The program targets students from specific districts across Pakistan, providing them with orientation and preparation for the IBA admission process.",
+  "sources": [
+    {
+      "url": "https://nthp.iba.edu.pk/eligibility-cycle2027.php",
+      "title": "Eligibility Admission Cycle 2027 - National Talent Hunt Orientation Program - IBA Karachi",
+      "parentUrl": null,
+      "class": "edu"
+    }
+  ],
+  "support": [
+    {
+      "field": "eligibility.minMarks",
+      "value": "80%",
+      "sourceUrl": "https://nthp.iba.edu.pk/eligibility-cycle2027.php",
+      "quote": "80% or above marks in HSSC-I examination from any Board of Secondary & Intermediate Education of Pakistan in the year 2026."
+    },
+    {
+      "field": "eligibility.other",
+      "value": "Financially deserving",
+      "sourceUrl": "https://nthp.iba.edu.pk/eligibility-cycle2027.php",
+      "quote": "Financially deserving students eligible:"
+    }
+  ],
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "funding.type",
+        "problem": "The page indicates this is a scholarship/financial aid program, but the type is set to unknown."
+      },
+      {
+        "field": "funding.tuitionCovered",
+        "problem": "The page mentions financial aid and the program is a talent hunt/scholarship, implying tuition coverage, but it is set to false."
+      }
+    ],
+    "fixes": {
+      "funding.type": "scholarship",
+      "funding.tuitionCovered": true
+    },
+    "passedFields": [
+      "fundedLevels",
+      "applicantStages",
+      "fields",
+      "eligibility.minDegree",
+      "eligibility.minMarks",
+      "eligibility.nationalities",
+      "eligibility.other",
+      "details",
+      "cycles[0].label",
+      "funding.type",
+      "funding.tuitionCovered"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:1",
+    "warning": "same-provider-key",
+    "independent": false
+  },
+  "usage": {
+    "turns": 3,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 7302,
+    "outputTokens": 1998
+  }
+}

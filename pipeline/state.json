@@ -662,7 +662,7 @@
         "2026-12-19": 95,
         "2026-12-20": 69,
         "2026-12-21": 70,
-        "2026-12-22": 78
+        "2026-12-22": 79
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -686,7 +686,7 @@
         "2026-12-19": 315013,
         "2026-12-20": 220873,
         "2026-12-21": 225179,
-        "2026-12-22": 253426
+        "2026-12-22": 257067
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -809,7 +809,7 @@
             "2026-12-19": 33,
             "2026-12-20": 23,
             "2026-12-21": 23,
-            "2026-12-22": 26
+            "2026-12-22": 27
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -833,7 +833,7 @@
             "2026-12-19": 101846,
             "2026-12-20": 74655,
             "2026-12-21": 74417,
-            "2026-12-22": 87616
+            "2026-12-22": 91257
           },
           "cooldownUntil": "2026-12-19T22:29:00.020Z",
           "lastError": "lease failed",
@@ -9509,19 +9509,35 @@
     "eligibility-admission-cycle-2027-national-talent-hunt-orient-2026": {
       "seedId": "candidate:eligibility-admission-cycle-2027-national-talent-hunt-orient-2026",
       "programId": "eligibility-admission-cycle-2027-national-talent-hunt-orient-2026",
-      "status": "researching",
-      "verification": null,
-      "passedFields": [],
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fundedLevels",
+        "applicantStages",
+        "fields",
+        "eligibility.minDegree",
+        "eligibility.minMarks",
+        "eligibility.nationalities",
+        "eligibility.other",
+        "details",
+        "cycles[0].label",
+        "funding.type",
+        "funding.tuitionCovered"
+      ],
       "attempts": 2,
-      "notes": null,
-      "sources": [],
-      "sourceHashes": {},
-      "lastResearchedAt": null,
-      "turns": 2,
-      "fetches": 1,
+      "notes": "The National Talent Hunt Orientation Program (NTHP) at IBA Karachi is an orientation program for financially deserving students who have completed their HSSC-I examination with at least 80% marks. The program targets students from specific districts across Pakistan, providing them with orientation and preparation for the IBA admission process.",
+      "sources": [
+        "https://nthp.iba.edu.pk/eligibility-cycle2027.php"
+      ],
+      "sourceHashes": {
+        "https://nthp.iba.edu.pk/eligibility-cycle2027.php": "b7ad4ab777b9e01e90585f2eb6ebda049d7f305f87edd27a70e8fa9d7f4e551d"
+      },
+      "lastResearchedAt": "2026-12-21T22:17:57.979Z",
+      "turns": 5,
+      "fetches": 2,
       "searches": 0,
-      "inputTokens": 5026,
-      "outputTokens": 3416,
+      "inputTokens": 12328,
+      "outputTokens": 5414,
       "lastError": null,
       "updatedAt": "2026-12-21T22:17:57.979Z"
     },
@@ -9602,6 +9618,25 @@
       "searches": 0,
       "inputTokens": 6661,
       "outputTokens": 1974,
+      "lastError": null,
+      "updatedAt": "2026-12-21T22:17:57.979Z"
+    },
+    "idb-signs-an-mou-with-king-abdullah-university-of-science-te-2026": {
+      "seedId": "candidate:idb-signs-an-mou-with-king-abdullah-university-of-science-te-2026",
+      "programId": "idb-signs-an-mou-with-king-abdullah-university-of-science-te-2026",
+      "status": "researching",
+      "verification": null,
+      "passedFields": [],
+      "attempts": 1,
+      "notes": null,
+      "sources": [],
+      "sourceHashes": {},
+      "lastResearchedAt": null,
+      "turns": 0,
+      "fetches": 0,
+      "searches": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
       "lastError": null,
       "updatedAt": "2026-12-21T22:17:57.979Z"
     }
