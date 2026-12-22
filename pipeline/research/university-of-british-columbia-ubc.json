@@ -1,7 +1,7 @@
 {
   "programId": "university-of-british-columbia-ubc",
   "seedId": "ubc-international-scholars-program",
-  "researchedAt": "2026-12-21T22:17:57.979Z",
+  "researchedAt": "2026-12-22T22:18:02.993Z",
   "notes": "The International Scholars Program at the University of British Columbia (UBC) provides financial support for international undergraduate students. The program requires a specific application process separate from the general university admission, with deadlines for both the application and supporting documents.",
   "sources": [
     {
@@ -34,12 +34,17 @@
       },
       {
         "field": "cycles[0].dates.deadline",
-        "problem": "The deadline for the current cycle is not provided; the page mentions a past deadline of December 2."
+        "problem": "The deadline for the current cycle is not provided; the page mentions a past deadline of December 2 for the 2027 intake."
+      },
+      {
+        "field": "funding.type",
+        "problem": "The funding type is not specified as unknown; the page refers to it as an award/scholarship."
       }
     ],
     "fixes": {
       "cycles[0].status": "closed",
-      "cycles[0].dates.deadline": null
+      "cycles[0].dates.deadline": null,
+      "funding.type": "scholarship"
     },
     "passedFields": [
       "fundedLevels",
@@ -51,10 +56,11 @@
       "guide.tips",
       "details",
       "cycles[0].label",
-      "cycles[0].status"
+      "cycles[0].status",
+      "funding.type"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -62,7 +68,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 7674,
-    "outputTokens": 4325
+    "inputTokens": 7760,
+    "outputTokens": 2231
   }
 }
