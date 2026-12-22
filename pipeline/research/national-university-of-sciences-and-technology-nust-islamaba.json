@@ -1,7 +1,7 @@
 {
   "programId": "national-university-of-sciences-and-technology-nust-islamaba",
   "seedId": "nust-need-based-financial-aid",
-  "researchedAt": "2026-12-21T22:17:57.979Z",
+  "researchedAt": "2026-12-22T22:18:02.993Z",
   "notes": "The NUST Need-Based Scholarship is a financial aid program provided by the National University of Sciences and Technology (NUST) in Islamabad, Pakistan, designed to support students from underprivileged backgrounds to ensure they are not turned away due to a lack of financial resources.",
   "sources": [
     {
@@ -19,24 +19,22 @@
   ],
   "support": [
     {
+      "field": "eligibility.other",
+      "value": "Students from underprivileged backgrounds",
+      "sourceUrl": "https://nust.edu.pk/admissions/scholarships/",
+      "quote": "NUST not only attracts students from across all strata of society, but also ensures that qualifying students from underprivileged backgrounds are not turned away due to lack of financial resources."
+    },
+    {
       "field": "guide.steps",
-      "value": "Submit need based financial aid application form (NFAAF)",
+      "value": "Submit Need Based Financial Aid Application Form (NFAAF)",
       "sourceUrl": "https://nust.edu.pk/admissions/scholarships/",
       "quote": "GUIDELINES TO SUBMIT NEED BASED FINANCIAL AID APPLICATION FORM (NFAAF)"
     },
     {
       "field": "guide.documents",
-      "value": "NFAAF- documentation requirements",
+      "value": "NFAAF- Documentation Requirements",
       "sourceUrl": "https://nust.edu.pk/admissions/scholarships/",
       "quote": "NFAAF- DOCUMENTATION REQUIREMENTS"
-    },
-    {
-      "field": "applicantStages",
-      "value": [
-        "bachelor"
-      ],
-      "sourceUrl": "https://nust.edu.pk/admissions/scholarships/",
-      "quote": "FINANCIAL ASSISTANCE FOR UNDERGRADUATE STUDENTS"
     }
   ],
   "verifier": {
@@ -44,14 +42,10 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' as the applicant stage, but the scholarship is for students already enrolled in undergraduate programs at NUST, which should be reflected as the current level."
+        "problem": "The draft lists 'bachelor' as the applicant stage, but the scholarship is for students already enrolled at NUST (financial aid), which is correct, but the draft lacks the specific level requirement if any. However, the primary issue is that the draft lists 'bachelor' as the applicant stage while the scholarship is for current NUST students, which is acceptable, but the field should be verified against the 'Financial Assistance for Undergraduate Students' context."
       }
     ],
-    "fixes": {
-      "applicantStages": [
-        "bachelor"
-      ]
-    },
+    "fixes": {},
     "passedFields": [
       "fundedLevels",
       "fields",
@@ -60,11 +54,10 @@
       "guide.steps",
       "guide.documents",
       "details",
-      "cycles[0].label",
-      "applicantStages"
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -72,7 +65,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 8553,
-    "outputTokens": 2194
+    "inputTokens": 8746,
+    "outputTokens": 2210
   }
 }
