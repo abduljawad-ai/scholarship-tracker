@@ -1,8 +1,8 @@
 {
   "programId": "federal-commission-for-scholarships-for-foreign-students-fcs-2026",
-  "seedId": "candidate:federal-commission-for-scholarships-for-foreign-students-fcs-2026",
-  "researchedAt": "2026-12-15T22:17:59.911Z",
-  "notes": "The Federal Commission for Scholarships for Foreign Students (FCS) is an independent body responsible for selecting candidates for Swiss Government Excellence Scholarships. It operates under the State Secretariat for Education, Research and Innovation (SERI) and manages research and arts scholarships for international students.",
+  "seedId": "program:federal-commission-for-scholarships-for-foreign-students-fcs-2026",
+  "researchedAt": "2026-12-22T22:18:02.993Z",
+  "notes": "The Swiss Government Excellence Scholarships are administered by the Federal Commission for Scholarships for Foreign Students (FCS), an independent body within the Swiss Federal Administration. The FCS reviews applications for research and arts scholarships, operating under the Federal Act on Swiss Government Excellence Scholarships. It is assigned administratively to the Federal Department of Economic Affairs, Education and Research and its secretariat is run by SERI.",
   "sources": [
     {
       "url": "https://www.sbfi.admin.ch/en/federal-commission-for-scholarships-for-foreign-students",
@@ -11,49 +11,35 @@
       "class": "official-provider"
     }
   ],
-  "support": [
-    {
-      "field": "eligibility.other",
-      "value": "Candidates must be suitable for research or arts scholarships.",
-      "sourceUrl": "https://www.sbfi.admin.ch/en/federal-commission-for-scholarships-for-foreign-students",
-      "quote": "holarships for Foreign Students is responsible for selecting suitable candidates and awarding these scholarships."
-    }
-  ],
+  "support": [],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "applicantStages",
-        "problem": "The applicant stages are incorrectly listed as bachelor and master. The source indicates the scholarships are for 'young foreign researchers and arts students', which implies post-graduate levels (master/phd) rather than bachelor students."
+        "field": "cycles[0].label",
+        "problem": "The cycle label 2024-2025 is outdated; the source mentions 2027-2028."
       },
       {
-        "field": "eligibility.other",
-        "problem": "The provided quote does not support the claim that candidates must be suitable for research or arts scholarships; it only states the commission is responsible for selecting suitable candidates."
-      },
-      {
-        "field": "details",
-        "problem": "The details section contains information that is not fully supported by the provided text regarding the specific selection criteria for arts scholarships."
+        "field": "cycles[0].status",
+        "problem": "The status is marked as upcoming, but the cycle label is for a past period."
       }
     ],
-    "fixes": {
-      "eligibility.other": []
-    },
+    "fixes": {},
     "passedFields": [
-      "fundedLevels",
       "fields",
       "eligibility.nationalities",
-      "cycles[0].label"
+      "details"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:8",
-    "warning": "same-provider-key",
-    "independent": false
+    "warning": null,
+    "independent": true
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6980,
-    "outputTokens": 1709
+    "inputTokens": 6852,
+    "outputTokens": 2473
   }
 }
