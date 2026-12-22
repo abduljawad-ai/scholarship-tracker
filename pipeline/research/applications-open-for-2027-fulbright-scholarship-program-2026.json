@@ -1,8 +1,8 @@
 {
   "programId": "applications-open-for-2027-fulbright-scholarship-program-2026",
   "seedId": "program:applications-open-for-2027-fulbright-scholarship-program-2026",
-  "researchedAt": "2026-12-21T22:17:57.979Z",
-  "notes": "The 2027 Fulbright Student Program, administered by the United States Educational Foundation in Pakistan (USEFP), offers fully‑funded graduate scholarships for Pakistani students to study in the United States. The award covers tuition, living expenses, insurance and air travel, and is open to all fields of study with emphasis on science, technology, AI, trade, economics, natural resource management and non‑clinical public health. Applications are submitted through the USEFP portal by 1 April 2026.",
+  "researchedAt": "2026-12-22T22:18:02.993Z",
+  "notes": "The 2027 Fulbright Student Program, managed by the United States Educational Foundation in Pakistan (USEFP), provides fully-funded graduate study opportunities in the United States for Pakistani students. The program covers tuition, living expenses, insurance, and air travel, and is open to all fields of study except clinical medicine.",
   "sources": [
     {
       "url": "https://tribune.com.pk/story/2593609/applications-open-for-2027-fulbright-scholarship-program",
@@ -29,33 +29,39 @@
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].status",
-        "problem": "The deadline of 2026-04-01 has passed relative to today's date of 2026-12-22, so the status must be closed."
+        "field": "applicantStages",
+        "problem": "The draft lists 'bachelor' as the applicant stage for a program that funds master and phd degrees. For a master's degree, the applicant stage should be 'bachelor'. For a PhD, it should be 'master'. The draft does not correctly reflect the required applicant stages for the funded levels."
       }
     ],
-    "fixes": {},
+    "fixes": {
+      "applicantStages": [
+        "bachelor",
+        "master"
+      ]
+    },
     "passedFields": [
       "fundedLevels",
-      "applicantStages",
       "fields",
       "eligibility.nationalities",
+      "eligibility.other",
       "funding.type",
       "funding.otherBenefits",
       "details",
       "cycles[0].dates.deadline",
       "cycles[0].apply.url",
-      "cycles[0].label"
+      "cycles[0].label",
+      "applicantStages"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:1",
-    "warning": null,
-    "independent": true
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 7397,
-    "outputTokens": 3006
+    "inputTokens": 7546,
+    "outputTokens": 2106
   }
 }

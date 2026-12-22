@@ -681,7 +681,7 @@
         "2026-12-20": 69,
         "2026-12-21": 70,
         "2026-12-22": 87,
-        "2026-12-23": 59
+        "2026-12-23": 62
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -706,7 +706,7 @@
         "2026-12-20": 220873,
         "2026-12-21": 225179,
         "2026-12-22": 282463,
-        "2026-12-23": 197634
+        "2026-12-23": 207286
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -776,7 +776,7 @@
             "2026-12-20": 23,
             "2026-12-21": 23,
             "2026-12-22": 29,
-            "2026-12-23": 19
+            "2026-12-23": 21
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -801,7 +801,7 @@
             "2026-12-20": 75001,
             "2026-12-21": 76669,
             "2026-12-22": 90009,
-            "2026-12-23": 65246
+            "2026-12-23": 72729
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -832,7 +832,7 @@
             "2026-12-20": 23,
             "2026-12-21": 23,
             "2026-12-22": 29,
-            "2026-12-23": 19
+            "2026-12-23": 20
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -857,7 +857,7 @@
             "2026-12-20": 74655,
             "2026-12-21": 74417,
             "2026-12-22": 96445,
-            "2026-12-23": 64295
+            "2026-12-23": 66464
           },
           "cooldownUntil": "2026-12-19T22:29:00.020Z",
           "lastError": "lease failed",
@@ -9348,9 +9348,9 @@
       "updatedAt": "2026-12-21T22:17:57.979Z"
     },
     "federal-commission-for-scholarships-for-foreign-students-fcs-2026": {
-      "seedId": "candidate:federal-commission-for-scholarships-for-foreign-students-fcs-2026",
+      "seedId": "program:federal-commission-for-scholarships-for-foreign-students-fcs-2026",
       "programId": "federal-commission-for-scholarships-for-foreign-students-fcs-2026",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -9358,7 +9358,7 @@
         "eligibility.nationalities",
         "cycles[0].label"
       ],
-      "attempts": 1,
+      "attempts": 2,
       "notes": "The Federal Commission for Scholarships for Foreign Students (FCS) is an independent body responsible for selecting candidates for Swiss Government Excellence Scholarships. It operates under the State Secretariat for Education, Research and Innovation (SERI) and manages research and arts scholarships for international students.",
       "sources": [
         "https://www.sbfi.admin.ch/en/federal-commission-for-scholarships-for-foreign-students"
@@ -9373,7 +9373,7 @@
       "inputTokens": 6980,
       "outputTokens": 1709,
       "lastError": null,
-      "updatedAt": "2026-12-15T22:17:59.911Z"
+      "updatedAt": "2026-12-22T22:18:02.993Z"
     },
     "graduate-admission-schemes-ghulam-ishaq-khan-institute-of-en-2026": {
       "seedId": "candidate:graduate-admission-schemes-ghulam-ishaq-khan-institute-of-en-2026",
@@ -9660,34 +9660,35 @@
     "applications-open-for-2027-fulbright-scholarship-program-2026": {
       "seedId": "program:applications-open-for-2027-fulbright-scholarship-program-2026",
       "programId": "applications-open-for-2027-fulbright-scholarship-program-2026",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
-        "applicantStages",
         "fields",
         "eligibility.nationalities",
+        "eligibility.other",
         "funding.type",
         "funding.otherBenefits",
         "details",
         "cycles[0].dates.deadline",
         "cycles[0].apply.url",
-        "cycles[0].label"
+        "cycles[0].label",
+        "applicantStages"
       ],
       "attempts": 7,
-      "notes": "The 2027 Fulbright Student Program, administered by the United States Educational Foundation in Pakistan (USEFP), offers fully‑funded graduate scholarships for Pakistani students to study in the United States. The award covers tuition, living expenses, insurance and air travel, and is open to all fields of study with emphasis on science, technology, AI, trade, economics, natural resource management and non‑clinical public health. Applications are submitted through the USEFP portal by 1 April 2026.",
+      "notes": "The 2027 Fulbright Student Program, managed by the United States Educational Foundation in Pakistan (USEFP), provides fully-funded graduate study opportunities in the United States for Pakistani students. The program covers tuition, living expenses, insurance, and air travel, and is open to all fields of study except clinical medicine.",
       "sources": [
         "https://tribune.com.pk/story/2593609/applications-open-for-2027-fulbright-scholarship-program"
       ],
       "sourceHashes": {
-        "https://tribune.com.pk/story/2593609/applications-open-for-2027-fulbright-scholarship-program": "5a0d0129baf49c41cd61e8ceaa033fd1a0f2a0e82226ac5f573481bfde6d43e4"
+        "https://tribune.com.pk/story/2593609/applications-open-for-2027-fulbright-scholarship-program": "c64dc9a2dda5ddce86e970f6b9e2ea18cc9b642634e30c4f645e35b7f8146940"
       },
-      "lastResearchedAt": "2026-12-21T22:17:57.979Z",
-      "turns": 18,
-      "fetches": 6,
+      "lastResearchedAt": "2026-12-22T22:18:02.993Z",
+      "turns": 21,
+      "fetches": 7,
       "searches": 0,
-      "inputTokens": 44326,
-      "outputTokens": 17904,
+      "inputTokens": 51872,
+      "outputTokens": 20010,
       "lastError": null,
       "updatedAt": "2026-12-22T22:18:02.993Z"
     },
