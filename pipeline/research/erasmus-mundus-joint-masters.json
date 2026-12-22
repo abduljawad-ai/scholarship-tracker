@@ -1,8 +1,8 @@
 {
   "programId": "erasmus-mundus-joint-masters",
   "seedId": "erasmus",
-  "researchedAt": "2026-12-15T22:17:59.911Z",
-  "notes": "The Erasmus Mundus Joint Masters is a prestigious international master's program jointly designed and delivered by a consortium of higher education institutions. It is open to students from all over the world and involves study, research, and traineeships across at least three different countries. Applicants apply directly to the specific institution running their chosen programme via the official course catalogue.",
+  "researchedAt": "2026-12-22T22:18:02.993Z",
+  "notes": "The Erasmus Mundus Joint Masters is a prestigious international master's program delivered by a consortium of higher education institutions across Europe and beyond. It is open to students worldwide and offers full scholarships for top candidates. The program involves study, research, and traineeships across at least three different countries. Applicants must apply directly to the specific institution managing their chosen program via the official course catalogue.",
   "sources": [
     {
       "url": "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters",
@@ -39,45 +39,35 @@
         "Students apply directly to the institution running their chosen programme."
       ],
       "sourceUrl": "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters",
-      "quote": "Students apply directly to the institution running their chosen programme."
-    },
-    {
-      "field": "funding.otherBenefits",
-      "value": [
-        "travel",
-        "visa",
-        "living allowance"
-      ],
-      "sourceUrl": "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters",
-      "quote": "Full scholarships are available for the best students."
+      "quote": "Students apply directly to the institution running their chosen programme. You can search the course catalogue for details of the latest programmes on offer."
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "funding.otherBenefits",
-        "problem": "The draft lists no other benefits, but the source explicitly mentions travel, visa, and a living allowance."
+        "field": "applicantStages",
+        "problem": "The draft lists 'bachelor' as the applicant stage, but the program is open to students at various levels including those already in master's or doctoral programs, and the source does not restrict applicants to only bachelor students."
       }
     ],
     "fixes": {
-      "funding.otherBenefits": [
-        "travel",
-        "visa",
-        "living allowance"
+      "applicantStages": [
+        "bachelor",
+        "master",
+        "phd"
       ]
     },
     "passedFields": [
       "fundedLevels",
-      "applicantStages",
       "fields",
       "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
+      "funding.otherBenefits",
       "guide.steps",
       "details",
       "cycles[0].label",
-      "funding.otherBenefits"
+      "applicantStages"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:8",
@@ -88,7 +78,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 9201,
-    "outputTokens": 2327
+    "inputTokens": 9243,
+    "outputTokens": 2458
   }
 }
