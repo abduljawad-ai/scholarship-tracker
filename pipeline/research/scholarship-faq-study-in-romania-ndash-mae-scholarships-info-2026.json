@@ -1,7 +1,7 @@
 {
   "programId": "scholarship-faq-study-in-romania-ndash-mae-scholarships-info-2026",
   "seedId": "program:scholarship-faq-study-in-romania-ndash-mae-scholarships-info-2026",
-  "researchedAt": "2026-12-21T22:17:57.979Z",
+  "researchedAt": "2026-12-22T22:18:02.993Z",
   "notes": "The MAE Scholarships, offered by the Romanian Ministry of Foreign Affairs, provide opportunities for foreign citizens from non-EU countries to pursue academic studies in Romania. Applicants must meet specific academic performance criteria and submit a complete online application through the official portal during the designated application window.",
   "sources": [
     {
@@ -41,12 +41,12 @@
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].dates.opens",
-        "problem": "The field is null but the source provides a specific date."
+        "field": "cycles[0].status",
+        "problem": "The deadline 2026-03-31 has passed relative to today's date of 2026-12-23, so the status must be closed."
       },
       {
-        "field": "cycles[0].status",
-        "problem": "The deadline 2026-03-31 has passed relative to today's date 2026-12-22, so the status should be closed."
+        "field": "cycles[0].dates.opens",
+        "problem": "The field is null but the source provides the opening date 2026-02-16."
       }
     ],
     "fixes": {
@@ -71,7 +71,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 7433,
-    "outputTokens": 2453
+    "inputTokens": 7445,
+    "outputTokens": 2527
   }
 }
