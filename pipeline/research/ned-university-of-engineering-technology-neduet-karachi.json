@@ -1,7 +1,7 @@
 {
   "programId": "ned-university-of-engineering-technology-neduet-karachi",
   "seedId": "neduet-scholarships",
-  "researchedAt": "2026-12-14T22:18:03.313Z",
+  "researchedAt": "2026-12-22T22:18:02.993Z",
   "notes": "The NED University of Engineering & Technology provides a centralized directory for various scholarship opportunities, including those offered by the Higher Education Commission (HEC) of Pakistan. The university serves as a hub for students to access information regarding financial aid, including the Ma'Jee Scholarship Endowment Fund, and external opportunities such as state-funded scholarships for international study.",
   "sources": [
     {
@@ -30,7 +30,7 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicantStages field incorrectly lists the same levels as fundedLevels. Since this is a directory of scholarships for students already enrolled at the university, the applicantStages should reflect the current enrollment status (e.g., bachelor, master, phd) rather than implying they are applying for these degrees from a lower level."
+        "problem": "The applicantStages field incorrectly lists bachelor, master, and phd as the current stages for students applying for scholarships, whereas these are the levels being funded. For students already enrolled at the university, the stages should reflect their current enrollment status."
       }
     ],
     "fixes": {
@@ -51,7 +51,7 @@
       "applicantStages"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -59,7 +59,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 9020,
-    "outputTokens": 1798
+    "inputTokens": 9005,
+    "outputTokens": 1777
   }
 }
