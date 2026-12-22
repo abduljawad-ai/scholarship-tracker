@@ -681,7 +681,7 @@
         "2026-12-20": 69,
         "2026-12-21": 70,
         "2026-12-22": 87,
-        "2026-12-23": 82
+        "2026-12-23": 84
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -706,7 +706,7 @@
         "2026-12-20": 220873,
         "2026-12-21": 225179,
         "2026-12-22": 282463,
-        "2026-12-23": 264881
+        "2026-12-23": 270590
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -776,7 +776,7 @@
             "2026-12-20": 23,
             "2026-12-21": 23,
             "2026-12-22": 29,
-            "2026-12-23": 27
+            "2026-12-23": 28
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -801,7 +801,7 @@
             "2026-12-20": 75001,
             "2026-12-21": 76669,
             "2026-12-22": 90009,
-            "2026-12-23": 89048
+            "2026-12-23": 92470
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -832,7 +832,7 @@
             "2026-12-20": 23,
             "2026-12-21": 23,
             "2026-12-22": 29,
-            "2026-12-23": 27
+            "2026-12-23": 28
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -857,7 +857,7 @@
             "2026-12-20": 74655,
             "2026-12-21": 74417,
             "2026-12-22": 96445,
-            "2026-12-23": 85529
+            "2026-12-23": 87816
           },
           "cooldownUntil": "2026-12-19T22:29:00.020Z",
           "lastError": "lease failed",
@@ -9134,36 +9134,30 @@
     "study-scholarships-for-stem-disciplines-2026": {
       "seedId": "program:study-scholarships-for-stem-disciplines-2026",
       "programId": "study-scholarships-for-stem-disciplines-2026",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
-        "applicantStages",
         "fields",
-        "eligibility.minDegree",
-        "eligibility.nationalities",
-        "eligibility.other",
-        "funding.type",
+        "guide.tips",
+        "guide.timeline",
         "details",
-        "cycles[0].dates.studyStart",
-        "cycles[0].label",
-        "funding.monthlyStipend",
-        "funding.otherBenefits"
+        "cycles[0].label"
       ],
       "attempts": 6,
-      "notes": "The DAAD STEM Master's Scholarship provides funding for international students to pursue a full-time, on-campus Master's degree in STEM subjects at a state or state-recognised university in Germany. The program is intended for students who have completed a first degree (e.g., Bachelor's) and are not already in possession of a Master's degree. Funding is available for 10 to 24 months, depending on the standard period of study, for programs starting in the winter term 2027/2028.",
+      "notes": "The DAAD has currently suspended its application systems, including the portal for scholarship applications. While specific application deadlines are currently affected by this outage, the DAAD has indicated that deadlines originally set to expire by January 10 will be extended, with further details to be provided on their official website once systems are restored.",
       "sources": [
         "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database?detail=57742130"
       ],
       "sourceHashes": {
-        "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database?detail=57742130": "9b6f8911d658f4a51d43b8594c831a19a90eee078cb03b25232c84f9d22ad37a"
+        "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database?detail=57742130": "619694b86b225503ee40ffbe5dd85e5b8f0de27317db1677351dd1a56d0b8963"
       },
-      "lastResearchedAt": "2026-12-16T22:18:00.691Z",
-      "turns": 5,
-      "fetches": 2,
+      "lastResearchedAt": "2026-12-22T22:18:02.993Z",
+      "turns": 8,
+      "fetches": 3,
       "searches": 0,
-      "inputTokens": 12328,
-      "outputTokens": 5118,
+      "inputTokens": 19232,
+      "outputTokens": 6971,
       "lastError": null,
       "updatedAt": "2026-12-22T22:18:02.993Z"
     },
@@ -9686,7 +9680,7 @@
       "status": "blocked",
       "verification": null,
       "passedFields": [],
-      "attempts": 3,
+      "attempts": 4,
       "notes": null,
       "sources": [],
       "sourceHashes": {},
@@ -9697,7 +9691,7 @@
       "inputTokens": 0,
       "outputTokens": 0,
       "lastError": "no page read",
-      "updatedAt": "2026-12-20T22:17:59.968Z"
+      "updatedAt": "2026-12-22T22:18:02.993Z"
     },
     "g-t-group-funds-merit-scholarships-at-hu-2026": {
       "seedId": "program:g-t-group-funds-merit-scholarships-at-hu-2026",
@@ -9890,10 +9884,10 @@
     "idb-launches-joint-scholarship-programme-with-cambridge-univ-2026": {
       "seedId": "candidate:idb-launches-joint-scholarship-programme-with-cambridge-univ-2026",
       "programId": "idb-launches-joint-scholarship-programme-with-cambridge-univ-2026",
-      "status": "failed",
+      "status": "researching",
       "verification": "failed",
       "passedFields": [],
-      "attempts": 1,
+      "attempts": 2,
       "notes": "The Islamic Development Bank (IsDB) has established a joint scholarship programme with the University of Cambridge. The program is part of the IsDB's broader scholarship initiatives, which include various programs for member and non-member countries, though specific eligibility and application details for the Cambridge partnership are not detailed on the provided landing page.",
       "sources": [
         "https://www.isdb.org/news/idb-launches-joint-scholarship-programme-with-cambridge-university"
@@ -9907,8 +9901,8 @@
       "searches": 0,
       "inputTokens": 7313,
       "outputTokens": 1321,
-      "lastError": "discovered page has no scholarship evidence",
-      "updatedAt": "2026-12-21T22:17:57.979Z"
+      "lastError": null,
+      "updatedAt": "2026-12-22T22:18:02.993Z"
     },
     "gates-cambridge-scholarship": {
       "seedId": "program:gates-cambridge-scholarship",
