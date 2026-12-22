@@ -1,8 +1,8 @@
 {
   "programId": "king-abdullah-university-of-science-and-technology-kaust",
   "seedId": "kaust-fellowship-saudi-arabia",
-  "researchedAt": "2026-12-21T22:17:57.979Z",
-  "notes": "The KAUST Fellowship page excerpt provides only generic navigation text and no specific details about eligibility, funding, application dates, or process. Consequently, the draft contains minimal information, with most fields left empty or set to null due to lack of explicit data.",
+  "researchedAt": "2026-12-22T22:18:02.993Z",
+  "notes": "The KAUST Fellowship is a graduate research program at King Abdullah University of Science and Technology in Saudi Arabia, covering various scientific and engineering disciplines. The provided official page excerpt was a 404 error page, resulting in no specific eligibility, funding, or cycle details being available.",
   "sources": [
     {
       "url": "https://www.kaust.edu.sa/en/study/fellowship",
@@ -16,28 +16,39 @@
     "ok": false,
     "problems": [
       {
-        "field": "title",
-        "problem": "The provided source URL is a 404 error page and does not contain information about a 'KAUST Fellowship'."
+        "field": "applicantStages",
+        "problem": "The draft lists 'master' as an applicant stage for a program that funds master's degrees, which is redundant unless the program is specifically for current master's students. The provided excerpt does not specify applicant eligibility requirements."
+      },
+      {
+        "field": "eligibility.nationalities",
+        "problem": "The excerpt does not mention that the fellowship is open to Pakistani students."
+      },
+      {
+        "field": "funding.tuitionCovered",
+        "problem": "The excerpt does not provide information regarding tuition coverage."
       }
     ],
     "fixes": {
-      "title": null,
-      "provider": null,
-      "country": null
+      "eligibility.nationalities": [],
+      "funding.tuitionCovered": null
     },
     "passedFields": [
-      "cycles[0].label"
+      "fundedLevels",
+      "fields",
+      "details",
+      "cycles[0].label",
+      "funding.tuitionCovered"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:1",
-    "warning": null,
-    "independent": true
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6722,
-    "outputTokens": 1511
+    "inputTokens": 6965,
+    "outputTokens": 1331
   }
 }

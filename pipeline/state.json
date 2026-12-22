@@ -681,7 +681,7 @@
         "2026-12-20": 69,
         "2026-12-21": 70,
         "2026-12-22": 87,
-        "2026-12-23": 47
+        "2026-12-23": 50
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -706,7 +706,7 @@
         "2026-12-20": 220873,
         "2026-12-21": 225179,
         "2026-12-22": 282463,
-        "2026-12-23": 161877
+        "2026-12-23": 170173
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -776,7 +776,7 @@
             "2026-12-20": 23,
             "2026-12-21": 23,
             "2026-12-22": 29,
-            "2026-12-23": 16
+            "2026-12-23": 17
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -801,7 +801,7 @@
             "2026-12-20": 75001,
             "2026-12-21": 76669,
             "2026-12-22": 90009,
-            "2026-12-23": 56157
+            "2026-12-23": 59190
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -832,7 +832,7 @@
             "2026-12-20": 23,
             "2026-12-21": 23,
             "2026-12-22": 29,
-            "2026-12-23": 15
+            "2026-12-23": 16
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -857,7 +857,7 @@
             "2026-12-20": 74655,
             "2026-12-21": 74417,
             "2026-12-22": 96445,
-            "2026-12-23": 52514
+            "2026-12-23": 54818
           },
           "cooldownUntil": "2026-12-19T22:29:00.020Z",
           "lastError": "lease failed",
@@ -889,7 +889,7 @@
             "2026-12-20": 23,
             "2026-12-21": 24,
             "2026-12-22": 29,
-            "2026-12-23": 16
+            "2026-12-23": 17
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -914,7 +914,7 @@
             "2026-12-20": 71217,
             "2026-12-21": 74093,
             "2026-12-22": 96009,
-            "2026-12-23": 53206
+            "2026-12-23": 56165
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -6515,7 +6515,7 @@
     "higher-education-commission-hec-pakistan-usaid": {
       "seedId": "hec-pak-usaid-needs-based-scholarship",
       "programId": "higher-education-commission-hec-pakistan-usaid",
-      "status": "researching",
+      "status": "blocked",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -6539,12 +6539,12 @@
         "https://www.hec.gov.pk/english/scholarshipsgrants/USAID-NeedsBased/Pages/HowToApply.aspx": "3c7c2d4a43f3ceb6a3470d5df2009fe265ff92d4ddc571743e5853268bbcb22e"
       },
       "lastResearchedAt": "2026-12-02T21:13:36.405Z",
-      "turns": 11,
+      "turns": 12,
       "fetches": 6,
       "searches": 0,
-      "inputTokens": 18048,
-      "outputTokens": 5045,
-      "lastError": null,
+      "inputTokens": 18401,
+      "outputTokens": 5275,
+      "lastError": "no page read",
       "updatedAt": "2026-12-22T22:18:02.993Z"
     },
     "provision-of-higher-education-opportunities-for-the-students": {
@@ -7075,7 +7075,7 @@
     "nus-singapore-scholarships": {
       "seedId": "nus-singapore-scholarships",
       "programId": "nus-singapore-scholarships",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -7086,7 +7086,7 @@
         "eligibility.nationalities",
         "applicantStages"
       ],
-      "attempts": 36,
+      "attempts": 37,
       "notes": "The Science & Technology Undergraduate Scholarship is offered by the National University of Singapore (NUS) to international students and Singapore Permanent Residents. It provides financial support for undergraduate studies at the university.",
       "sources": [
         "https://nus.edu.sg/oam/scholarships"
@@ -7106,7 +7106,7 @@
       "inputTokens": 195535,
       "outputTokens": 50962,
       "lastError": null,
-      "updatedAt": "2026-12-21T22:17:57.979Z"
+      "updatedAt": "2026-12-22T22:18:02.993Z"
     },
     "unsw-international-scholarships": {
       "seedId": "unsw-international-scholarships",
@@ -7994,7 +7994,7 @@
     "international-cooperation-and-development-fund-taiwanicdf": {
       "seedId": "taiwan-icdf-higher-education-scholarship",
       "programId": "international-cooperation-and-development-fund-taiwanicdf",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fields",
@@ -8003,7 +8003,7 @@
         "details",
         "cycles[0].label"
       ],
-      "attempts": 36,
+      "attempts": 37,
       "notes": "The TaiwanICDF International Higher Education Scholarship Program is a government-funded initiative providing support for international students to pursue higher education in Taiwan. The program covers various academic themes including agriculture, public health, education, ICT, environment, and business.",
       "sources": [
         "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2"
@@ -8027,7 +8027,7 @@
       "inputTokens": 277263,
       "outputTokens": 69136,
       "lastError": null,
-      "updatedAt": "2026-12-21T22:17:57.979Z"
+      "updatedAt": "2026-12-22T22:18:02.993Z"
     },
     "ytb-islamic-development-bank-isdb-joint-scholarship-program-": {
       "seedId": "program:ytb-islamic-development-bank-isdb-joint-scholarship-program-",
@@ -8344,10 +8344,14 @@
       "status": "published",
       "verification": "partial",
       "passedFields": [
-        "cycles[0].label"
+        "fundedLevels",
+        "fields",
+        "details",
+        "cycles[0].label",
+        "funding.tuitionCovered"
       ],
-      "attempts": 31,
-      "notes": "The KAUST Fellowship page excerpt provides only generic navigation text and no specific details about eligibility, funding, application dates, or process. Consequently, the draft contains minimal information, with most fields left empty or set to null due to lack of explicit data.",
+      "attempts": 32,
+      "notes": "The KAUST Fellowship is a graduate research program at King Abdullah University of Science and Technology in Saudi Arabia, covering various scientific and engineering disciplines. The provided official page excerpt was a 404 error page, resulting in no specific eligibility, funding, or cycle details being available.",
       "sources": [
         "https://www.kaust.edu.sa/en/study/fellowship"
       ],
@@ -8358,14 +8362,14 @@
         "https://admissions.kaust.edu.sa/fees-funding": "a5d63c906a47c2e98f5f25be951d6753442b28c81674f38861a1be8311abd573",
         "https://admissions.kaust.edu.sa/how-to-apply/admission-timelines": "657ff534c06e0ea90ea52b4cc3ef3bf35e6e1cb5ed0241919bd8886f314ebed3"
       },
-      "lastResearchedAt": "2026-12-21T22:17:57.979Z",
-      "turns": 90,
-      "fetches": 32,
+      "lastResearchedAt": "2026-12-22T22:18:02.993Z",
+      "turns": 93,
+      "fetches": 33,
       "searches": 6,
-      "inputTokens": 198570,
-      "outputTokens": 43211,
+      "inputTokens": 205535,
+      "outputTokens": 44542,
       "lastError": null,
-      "updatedAt": "2026-12-21T22:17:57.979Z"
+      "updatedAt": "2026-12-22T22:18:02.993Z"
     },
     "oead-austrian-agency-for-education-and-internationalisation": {
       "seedId": "austrian-development-cooperation-scholarships",
