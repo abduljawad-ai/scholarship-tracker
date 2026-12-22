@@ -1,7 +1,7 @@
 {
   "programId": "ghulam-ishaq-khan-institute-of-engineering-sciences-and-tech",
   "seedId": "giki-undergraduate-scholarships",
-  "researchedAt": "2026-12-21T22:17:57.979Z",
+  "researchedAt": "2026-12-22T22:18:02.993Z",
   "notes": "The Ghulam Ishaq Khan Institute of Engineering Sciences and Technology (GIKI) offers a variety of undergraduate scholarships and financial assistance programs for the 2025-26 academic year. These include merit-based awards, need-based financial aid, and specific scholarships for female students and students from particular regions or backgrounds. Applications for most scholarships are processed after admission, though some merit-based awards are determined at the time of admission.",
   "sources": [
     {
@@ -25,10 +25,10 @@
       "quote": "A summary of scholarship opportunities available to GIK Institute undergraduate students."
     },
     {
-      "field": "funding.otherBenefits",
-      "value": "Full or partial Scholarships and Financial Assistance",
+      "field": "eligibility.other",
+      "value": "KP domiciled with annual family income less than Rs. 1,200,000",
       "sourceUrl": "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/",
-      "quote": "Following full or partial Scholarships and Financial Assistance are likely to be available for those to be admitted in the academic year 2025-26."
+      "quote": "KP domiciled with annual family income less than Rs. 1,200,000"
     }
   ],
   "verifier": {
@@ -36,7 +36,7 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicant stage for undergraduate scholarships is typically students who have completed intermediate, not intermediate itself."
+        "problem": "The draft lists 'intermediate' as the applicant stage, but the scholarship is for students already admitted to GIK Institute (undergraduate level). The applicant stage should be 'bachelor' for financial aid for enrolled students."
       },
       {
         "field": "eligibility.other",
@@ -44,16 +44,12 @@
       },
       {
         "field": "funding.otherBenefits",
-        "problem": "The list includes 'Partially Funded' which contradicts the specific scholarship entries in the source that are all listed as 'Fully Funded'."
-      },
-      {
-        "field": "cycles[0].label",
-        "problem": "The cycle 2025-26 is for a past academic year relative to the current date of 2026-12-22."
+        "problem": "The draft lists 'Partially Funded' in otherBenefits, but the source table only lists 'Fully Funded' for the specific scholarships mentioned."
       }
     ],
     "fixes": {
       "applicantStages": [
-        "intermediate"
+        "bachelor"
       ],
       "eligibility.other": [
         "KP domiciled with annual family income less than Rs. 1,200,000",
@@ -74,12 +70,13 @@
       "funding.type",
       "funding.currency",
       "cycles[0].apply.url",
+      "cycles[0].label",
       "applicantStages",
       "eligibility.other",
       "funding.otherBenefits"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -87,7 +84,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 10191,
-    "outputTokens": 2831
+    "inputTokens": 10177,
+    "outputTokens": 2814
   }
 }
