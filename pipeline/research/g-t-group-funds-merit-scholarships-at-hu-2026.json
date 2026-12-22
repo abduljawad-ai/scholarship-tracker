@@ -1,8 +1,8 @@
 {
   "programId": "g-t-group-funds-merit-scholarships-at-hu-2026",
   "seedId": "program:g-t-group-funds-merit-scholarships-at-hu-2026",
-  "researchedAt": "2026-12-21T22:17:57.979Z",
-  "notes": "The G&T Group Merit Scholarship at Habib University was established in 2021 through a Memorandum of Understanding between the G&T Group and Habib University to support high-achieving students. The scholarship is dedicated to students who demonstrate high academic performance and is part of the university's community-owned institutional model.",
+  "researchedAt": "2026-12-22T22:18:02.993Z",
+  "notes": "The G&T Group, in partnership with Habib University, created an endowed scholarship for high‑merit students, emphasizing support for brilliant and hardworking learners from diverse backgrounds. The initiative was announced during a MoU signing on July 16, 2021, and highlighted as a community‑building effort to strengthen higher education in Pakistan.",
   "sources": [
     {
       "url": "https://habib.edu.pk/HU-news/gt-group-dedicates-scholarship-for-high-merit-students/",
@@ -11,41 +11,33 @@
       "class": "edu"
     }
   ],
-  "support": [
-    {
-      "field": "eligibility.other",
-      "value": "Students who demonstrate high academic performance",
-      "sourceUrl": "https://habib.edu.pk/HU-news/gt-group-dedicates-scholarship-for-high-merit-students/",
-      "quote": "dedicated a scholarship for students who demonstrate high academic performance."
-    }
-  ],
+  "support": [],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "applicantStages",
-        "problem": "The scholarship is for students at Habib University (bachelor level), so the applicant stage should be 'bachelor' (for current students) or 'intermediate' (for incoming students). The draft currently lists 'intermediate' but the context implies it is for students already at the university or applying to it."
+        "field": "cycles[0].status",
+        "problem": "The cycle status is marked as upcoming, but the scholarship was announced in 2021 and there is no evidence of an active or upcoming cycle."
+      },
+      {
+        "field": "cycles[0].label",
+        "problem": "The label 2021 refers to the year of the MoU signing, not an active scholarship cycle."
       }
     ],
     "fixes": {},
     "passedFields": [
-      "fundedLevels",
-      "fields",
-      "eligibility.nationalities",
-      "eligibility.other",
-      "details",
-      "cycles[0].label"
+      "eligibility.nationalities"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
-    "warning": "same-provider-key",
-    "independent": false
+    "keyLabel": "gemini:1",
+    "warning": null,
+    "independent": true
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 7420,
-    "outputTokens": 1576
+    "inputTokens": 7696,
+    "outputTokens": 2495
   }
 }
