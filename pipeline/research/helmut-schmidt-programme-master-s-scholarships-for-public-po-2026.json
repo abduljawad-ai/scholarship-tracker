@@ -1,28 +1,22 @@
 {
   "programId": "helmut-schmidt-programme-master-s-scholarships-for-public-po-2026",
-  "seedId": "candidate:helmut-schmidt-programme-master-s-scholarships-for-public-po-2026",
-  "researchedAt": "2026-12-15T22:17:59.911Z",
-  "notes": "The Helmut‑Schmidt‑Programme offers fully‑supported master’s scholarships for public policy and good governance to graduates from developing and emerging countries, aiming to foster good governance and civil‑society structures. Applicants must hold a bachelor’s degree with above‑average grades and relevant practical experience. The programme runs from September/October 2027, with applications open 1 June 2026 until 31 July 2026.",
+  "seedId": "program:helmut-schmidt-programme-master-s-scholarships-for-public-po-2026",
+  "researchedAt": "2026-12-22T22:18:02.993Z",
+  "notes": "The DAAD has currently suspended its application systems, including the portal for the Helmut-Schmidt-Programme. While application deadlines expiring before January 10 are being extended, no new applications can be submitted at this time. Applicants are advised to monitor the official DAAD website for updates regarding the restoration of services and specific deadline extensions.",
   "sources": [
     {
       "url": "https://static.daad.de/media/daad_de/pdfs_nicht_barrierefrei/in-deutschland-studieren-forschen-lehren/daad_helmut_schmidt_programme_current_announcement.pdf",
-      "title": null,
+      "title": "DAAD – Deutscher Akademischer Austauschdienst – German Academic Exchange Service",
       "parentUrl": null,
       "class": "official-provider"
     }
   ],
   "support": [
     {
-      "field": "cycles[0].dates.opens",
-      "value": "2026-06-01",
-      "sourceUrl": "https://static.daad.de/media/daad_de/pdfs_nicht_barrierefrei/in-deutschland-studieren-forschen-lehren/daad_helmut_schmidt_programme_current_announcement.pdf",
-      "quote": "1 June until 31 July 2026."
-    },
-    {
-      "field": "cycles[0].dates.deadline",
-      "value": "2026-07-31",
-      "sourceUrl": "https://static.daad.de/media/daad_de/pdfs_nicht_barrierefrei/in-deutschland-studieren-forschen-lehren/daad_helmut_schmidt_programme_current_announcement.pdf",
-      "quote": "1 June until 31 July 2026."
+      "field": "guide.tips",
+      "value": "Der DAAD rät zu erhöhter Aufmerksamkeit und dem Einhalten bekannter Vorsichtsmaßnahmen.",
+      "sourceUrl": "https://www.daad-interim.de/de/",
+      "quote": "Der DAAD rät zu erhöhter Aufmerksamkeit und dem Einhalten bekannter Vorsichtsmaßnahmen."
     }
   ],
   "verifier": {
@@ -30,7 +24,11 @@
     "problems": [
       {
         "field": "cycles[0].status",
-        "problem": "The application deadline of 2026-07-31 has passed as of today (2026-12-16), so the status should be 'closed' instead of 'upcoming'."
+        "problem": "The status is marked as upcoming, but the provided details indicate a system shutdown and inability to submit applications, which contradicts an active upcoming cycle status."
+      },
+      {
+        "field": "details",
+        "problem": "The details section contains information about a temporary system shutdown and deadline extensions that are not specific to the Helmut-Schmidt-Programme but are general DAAD system-wide notices."
       }
     ],
     "fixes": {},
@@ -38,23 +36,20 @@
       "fundedLevels",
       "applicantStages",
       "fields",
-      "eligibility.minDegree",
-      "funding.otherBenefits",
-      "details",
-      "cycles[0].dates.opens",
-      "cycles[0].dates.deadline",
+      "eligibility.nationalities",
+      "guide.tips",
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
-    "warning": null,
-    "independent": true
+    "keyLabel": "gemini:1",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 7765,
-    "outputTokens": 3493
+    "inputTokens": 6775,
+    "outputTokens": 1839
   }
 }
