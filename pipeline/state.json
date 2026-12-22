@@ -681,7 +681,7 @@
         "2026-12-20": 69,
         "2026-12-21": 70,
         "2026-12-22": 87,
-        "2026-12-23": 73
+        "2026-12-23": 77
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -706,7 +706,7 @@
         "2026-12-20": 220873,
         "2026-12-21": 225179,
         "2026-12-22": 282463,
-        "2026-12-23": 237156
+        "2026-12-23": 249859
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -776,7 +776,7 @@
             "2026-12-20": 23,
             "2026-12-21": 23,
             "2026-12-22": 29,
-            "2026-12-23": 24
+            "2026-12-23": 25
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -801,7 +801,7 @@
             "2026-12-20": 75001,
             "2026-12-21": 76669,
             "2026-12-22": 90009,
-            "2026-12-23": 80497
+            "2026-12-23": 83713
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -832,7 +832,7 @@
             "2026-12-20": 23,
             "2026-12-21": 23,
             "2026-12-22": 29,
-            "2026-12-23": 24
+            "2026-12-23": 25
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -857,7 +857,7 @@
             "2026-12-20": 74655,
             "2026-12-21": 74417,
             "2026-12-22": 96445,
-            "2026-12-23": 76096
+            "2026-12-23": 79776
           },
           "cooldownUntil": "2026-12-19T22:29:00.020Z",
           "lastError": "lease failed",
@@ -889,7 +889,7 @@
             "2026-12-20": 23,
             "2026-12-21": 24,
             "2026-12-22": 29,
-            "2026-12-23": 25
+            "2026-12-23": 27
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -914,7 +914,7 @@
             "2026-12-20": 71217,
             "2026-12-21": 74093,
             "2026-12-22": 96009,
-            "2026-12-23": 80563
+            "2026-12-23": 86370
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -9134,7 +9134,7 @@
     "study-scholarships-for-stem-disciplines-2026": {
       "seedId": "program:study-scholarships-for-stem-disciplines-2026",
       "programId": "study-scholarships-for-stem-disciplines-2026",
-      "status": "blocked",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -9150,7 +9150,7 @@
         "funding.monthlyStipend",
         "funding.otherBenefits"
       ],
-      "attempts": 5,
+      "attempts": 6,
       "notes": "The DAAD STEM Master's Scholarship provides funding for international students to pursue a full-time, on-campus Master's degree in STEM subjects at a state or state-recognised university in Germany. The program is intended for students who have completed a first degree (e.g., Bachelor's) and are not already in possession of a Master's degree. Funding is available for 10 to 24 months, depending on the standard period of study, for programs starting in the winter term 2027/2028.",
       "sources": [
         "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database?detail=57742130"
@@ -9164,8 +9164,8 @@
       "searches": 0,
       "inputTokens": 12328,
       "outputTokens": 5118,
-      "lastError": "no page read",
-      "updatedAt": "2026-12-17T22:18:00.034Z"
+      "lastError": null,
+      "updatedAt": "2026-12-22T22:18:02.993Z"
     },
     "study-scholarships-master-studies-for-all-academic-disciplin-2026": {
       "seedId": "program:study-scholarships-master-studies-for-all-academic-disciplin-2026",
@@ -9370,31 +9370,30 @@
     "graduate-admission-schemes-ghulam-ishaq-khan-institute-of-en-2026": {
       "seedId": "program:graduate-admission-schemes-ghulam-ishaq-khan-institute-of-en-2026",
       "programId": "graduate-admission-schemes-ghulam-ishaq-khan-institute-of-en-2026",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
-        "fields",
         "eligibility.nationalities",
         "guide.steps",
-        "cycles[0].apply.url",
         "cycles[0].label",
-        "applicantStages"
+        "applicantStages",
+        "fields"
       ],
       "attempts": 2,
-      "notes": "The Ghulam Ishaq Khan Institute of Engineering Sciences and Technology provides information regarding graduate admissions and scholarship opportunities, though specific eligibility criteria, funding amounts, and application deadlines are not explicitly detailed on the provided page.",
+      "notes": "The Ghulam Ishaq Khan Institute of Engineering Sciences and Technology offers a Graduate Scholarship program for students pursuing advanced degrees in engineering and management sciences. The official documentation provides limited specific details regarding eligibility criteria, funding amounts, or application deadlines, indicating that further inquiry through the university's admissions portal is necessary.",
       "sources": [
         "https://giki.edu.pk/admissions/admissions-graduate/grad-aid-scholarships/"
       ],
       "sourceHashes": {
         "https://giki.edu.pk/admissions/admissions-graduate/grad-aid-scholarships/": "95cfa422aeb8ab3573799704e874776c6b9422f0d553ebce43c9a49b28750902"
       },
-      "lastResearchedAt": "2026-12-15T22:17:59.911Z",
-      "turns": 3,
-      "fetches": 1,
+      "lastResearchedAt": "2026-12-22T22:18:02.993Z",
+      "turns": 6,
+      "fetches": 2,
       "searches": 0,
-      "inputTokens": 6858,
-      "outputTokens": 1648,
+      "inputTokens": 14074,
+      "outputTokens": 3455,
       "lastError": null,
       "updatedAt": "2026-12-22T22:18:02.993Z"
     },
