@@ -141,7 +141,7 @@
         "2026-12-20": 21,
         "2026-12-21": 27,
         "2026-12-22": 16,
-        "2026-12-23": 8
+        "2026-12-23": 10
       },
       "tokensByDay": {
         "2026-12-01": 113911,
@@ -166,7 +166,7 @@
         "2026-12-20": 42195,
         "2026-12-21": 67887,
         "2026-12-22": 29988,
-        "2026-12-23": 7050
+        "2026-12-23": 8141
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -330,7 +330,7 @@
             "2026-12-20": 3,
             "2026-12-21": 4,
             "2026-12-22": 2,
-            "2026-12-23": 1
+            "2026-12-23": 2
           },
           "tokensByDay": {
             "2026-12-01": 6720,
@@ -355,7 +355,7 @@
             "2026-12-20": 5766,
             "2026-12-21": 9866,
             "2026-12-22": 970,
-            "2026-12-23": 3498
+            "2026-12-23": 4028
           },
           "cooldownUntil": "2026-12-01T18:09:19.759Z",
           "lastError": "lease failed",
@@ -389,7 +389,7 @@
             "2026-12-20": 3,
             "2026-12-21": 4,
             "2026-12-22": 2,
-            "2026-12-23": 1
+            "2026-12-23": 2
           },
           "tokensByDay": {
             "2026-12-01": 9462,
@@ -414,7 +414,7 @@
             "2026-12-20": 8530,
             "2026-12-21": 10719,
             "2026-12-22": 1001,
-            "2026-12-23": 543
+            "2026-12-23": 1104
           },
           "cooldownUntil": "2026-12-01T18:11:25.768Z",
           "lastError": "lease failed",
@@ -681,7 +681,7 @@
         "2026-12-20": 69,
         "2026-12-21": 70,
         "2026-12-22": 87,
-        "2026-12-23": 24
+        "2026-12-23": 28
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -706,7 +706,7 @@
         "2026-12-20": 220873,
         "2026-12-21": 225179,
         "2026-12-22": 282463,
-        "2026-12-23": 85535
+        "2026-12-23": 101260
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -776,7 +776,7 @@
             "2026-12-20": 23,
             "2026-12-21": 23,
             "2026-12-22": 29,
-            "2026-12-23": 8
+            "2026-12-23": 10
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -801,7 +801,7 @@
             "2026-12-20": 75001,
             "2026-12-21": 76669,
             "2026-12-22": 90009,
-            "2026-12-23": 28680
+            "2026-12-23": 37194
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -832,7 +832,7 @@
             "2026-12-20": 23,
             "2026-12-21": 23,
             "2026-12-22": 29,
-            "2026-12-23": 8
+            "2026-12-23": 9
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -857,7 +857,7 @@
             "2026-12-20": 74655,
             "2026-12-21": 74417,
             "2026-12-22": 96445,
-            "2026-12-23": 27081
+            "2026-12-23": 31233
           },
           "cooldownUntil": "2026-12-19T22:29:00.020Z",
           "lastError": "lease failed",
@@ -889,7 +889,7 @@
             "2026-12-20": 23,
             "2026-12-21": 24,
             "2026-12-22": 29,
-            "2026-12-23": 8
+            "2026-12-23": 9
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -914,7 +914,7 @@
             "2026-12-20": 71217,
             "2026-12-21": 74093,
             "2026-12-22": 96009,
-            "2026-12-23": 29774
+            "2026-12-23": 32833
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -6926,16 +6926,17 @@
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
-        "applicantStages",
         "eligibility.nationalities",
         "eligibility.other",
         "guide.steps",
         "guide.documents",
         "details",
         "cycles[0].dates.deadline",
-        "cycles[0].apply.url"
+        "cycles[0].apply.url",
+        "cycles[0].label",
+        "applicantStages"
       ],
-      "attempts": 36,
+      "attempts": 37,
       "notes": "The Commonwealth Shared Scholarships are managed by the Commonwealth Scholarship Commission in the UK (CSC UK) to support students from Commonwealth countries. The program requires applicants to use the official CSC website for all applications and documentation, warning against third-party sites. The application process involves a two-factor authentication system and requires specific reference numbers provided during registration.",
       "sources": [
         "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/",
@@ -6946,14 +6947,14 @@
         "https://cscuk.fcdo.gov.uk/apply/": "f4e25790ee3db4ddacd10fa18d99e4fe7c6e7b621de819ab33a8682e0e27a547",
         "https://cscuk.fcdo.gov.uk/scholarships-filter-search/": "ab45d0f9e27ddcd5e2f5a7702d60f7f64cc364605b72fd286cfdf1b8fa8b3d40"
       },
-      "lastResearchedAt": "2026-12-21T22:17:57.979Z",
-      "turns": 132,
-      "fetches": 65,
+      "lastResearchedAt": "2026-12-22T22:18:02.993Z",
+      "turns": 136,
+      "fetches": 67,
       "searches": 9,
-      "inputTokens": 298583,
-      "outputTokens": 85884,
+      "inputTokens": 307830,
+      "outputTokens": 88521,
       "lastError": null,
-      "updatedAt": "2026-12-21T22:17:57.979Z"
+      "updatedAt": "2026-12-22T22:18:02.993Z"
     },
     "knight-hennessy-scholars-stanford": {
       "seedId": "knight-hennessy-scholars-stanford",
@@ -7278,7 +7279,7 @@
     "ghulam-ishaq-khan-institute-of-engineering-sciences-and-tech": {
       "seedId": "giki-undergraduate-scholarships",
       "programId": "ghulam-ishaq-khan-institute-of-engineering-sciences-and-tech",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -7291,7 +7292,7 @@
         "eligibility.other",
         "funding.otherBenefits"
       ],
-      "attempts": 20,
+      "attempts": 21,
       "notes": "The Ghulam Ishaq Khan Institute of Engineering Sciences and Technology (GIKI) offers a variety of undergraduate scholarships and financial assistance programs for the 2025-26 academic year. These include merit-based awards, need-based financial aid, and specific scholarships for female students and students from particular regions or backgrounds. Applications for most scholarships are processed after admission, though some merit-based awards are determined at the time of admission.",
       "sources": [
         "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/",
@@ -7308,7 +7309,7 @@
       "inputTokens": 180454,
       "outputTokens": 51056,
       "lastError": null,
-      "updatedAt": "2026-12-21T22:17:57.979Z"
+      "updatedAt": "2026-12-22T22:18:02.993Z"
     },
     "national-university-of-computer-and-emerging-sciences-fast-n": {
       "seedId": "fast-nuces-financial-aid-study-loans",
