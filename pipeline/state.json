@@ -681,7 +681,7 @@
         "2026-12-20": 69,
         "2026-12-21": 70,
         "2026-12-22": 87,
-        "2026-12-23": 37
+        "2026-12-23": 38
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -706,7 +706,7 @@
         "2026-12-20": 220873,
         "2026-12-21": 225179,
         "2026-12-22": 282463,
-        "2026-12-23": 132630
+        "2026-12-23": 136566
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -776,7 +776,7 @@
             "2026-12-20": 23,
             "2026-12-21": 23,
             "2026-12-22": 29,
-            "2026-12-23": 12
+            "2026-12-23": 13
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -801,7 +801,7 @@
             "2026-12-20": 75001,
             "2026-12-21": 76669,
             "2026-12-22": 90009,
-            "2026-12-23": 43853
+            "2026-12-23": 47789
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -8166,14 +8166,16 @@
     "ministry-for-europe-and-foreign-affairs-campus-france": {
       "seedId": "france-excellence-eiffel-scholarship",
       "programId": "ministry-for-europe-and-foreign-affairs-campus-france",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
+        "eligibility.ageMax",
         "eligibility.nationalities",
         "eligibility.other",
         "cycles[0].dates.deadline",
-        "cycles[0].label"
+        "cycles[0].label",
+        "applicantStages"
       ],
       "attempts": 35,
       "notes": "The France Excellence Eiffel Scholarship Program is a prestigious initiative managed by the Ministry for Europe and Foreign Affairs through Campus France, designed to support international students pursuing Master's or PhD degrees in France. Applications must be submitted by French higher education institutions rather than directly by students.",
@@ -8182,15 +8184,15 @@
         "https://www.campusfrance.org/en"
       ],
       "sourceHashes": {
-        "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program": "8d20ecf967fcad7ab6c6ca22135252859e0204efc56e087c88a388b00447ea16",
+        "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program": "a3c2df9830c3eeb58cf6db04769f588dc99b35a894b11d7bb5d0baa87cec2e07",
         "https://www.campusfrance.org/en": "b323f51cc75cd25f83fec692e1d9d96f42f5ff36c821bae35cdbeb3182da55d6"
       },
-      "lastResearchedAt": "2026-12-21T22:17:57.979Z",
-      "turns": 129,
-      "fetches": 61,
+      "lastResearchedAt": "2026-12-22T22:18:02.993Z",
+      "turns": 133,
+      "fetches": 63,
       "searches": 10,
-      "inputTokens": 299836,
-      "outputTokens": 86825,
+      "inputTokens": 308574,
+      "outputTokens": 89208,
       "lastError": null,
       "updatedAt": "2026-12-22T22:18:02.993Z"
     },

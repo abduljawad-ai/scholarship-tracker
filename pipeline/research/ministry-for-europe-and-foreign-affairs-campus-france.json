@@ -1,7 +1,7 @@
 {
   "programId": "ministry-for-europe-and-foreign-affairs-campus-france",
   "seedId": "france-excellence-eiffel-scholarship",
-  "researchedAt": "2026-12-21T22:17:57.979Z",
+  "researchedAt": "2026-12-22T22:18:02.993Z",
   "notes": "The France Excellence Eiffel Scholarship Program is a prestigious initiative managed by the Ministry for Europe and Foreign Affairs through Campus France, designed to support international students pursuing Master's or PhD degrees in France. Applications must be submitted by French higher education institutions rather than directly by students.",
   "sources": [
     {
@@ -41,30 +41,31 @@
     "ok": false,
     "problems": [
       {
-        "field": "eligibility.ageMax",
-        "problem": "The draft lists 35 as the ageMax, but the program has different age limits for master's (29) and PhD (35) levels. A single integer does not accurately represent the eligibility criteria."
-      },
-      {
         "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the program is for students applying to enroll in master's or PhD programs. Applicants for master's are typically at the bachelor level, and applicants for PhD are typically at the master level."
+        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the program funds master and PhD levels. Applicants for master's programs are typically at the bachelor level, and applicants for PhD programs are at the master level. The draft incorrectly includes the funded levels as applicant stages."
       },
       {
         "field": "details",
-        "problem": "The details block repeats the age information which is better handled by the eligibility fields, and the draft's eligibility.ageMax field is currently insufficient to capture the dual-age requirement."
+        "problem": "The text states applicants up to 29 years old at master's level, which contradicts the eligibility.ageMax field set to 35."
       }
     ],
     "fixes": {
-      "eligibility.ageMax": null
+      "applicantStages": [
+        "bachelor",
+        "master"
+      ]
     },
     "passedFields": [
       "fundedLevels",
+      "eligibility.ageMax",
       "eligibility.nationalities",
       "eligibility.other",
       "cycles[0].dates.deadline",
-      "cycles[0].label"
+      "cycles[0].label",
+      "applicantStages"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -72,7 +73,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 8792,
-    "outputTokens": 2421
+    "inputTokens": 8738,
+    "outputTokens": 2383
   }
 }
