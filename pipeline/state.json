@@ -681,7 +681,7 @@
         "2026-12-20": 69,
         "2026-12-21": 70,
         "2026-12-22": 87,
-        "2026-12-23": 67
+        "2026-12-23": 68
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -706,7 +706,7 @@
         "2026-12-20": 220873,
         "2026-12-21": 225179,
         "2026-12-22": 282463,
-        "2026-12-23": 220239
+        "2026-12-23": 223357
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -776,7 +776,7 @@
             "2026-12-20": 23,
             "2026-12-21": 23,
             "2026-12-22": 29,
-            "2026-12-23": 22
+            "2026-12-23": 23
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -801,7 +801,7 @@
             "2026-12-20": 75001,
             "2026-12-21": 76669,
             "2026-12-22": 90009,
-            "2026-12-23": 74172
+            "2026-12-23": 77290
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -9203,33 +9203,26 @@
     "doctoral-programmes-in-germany-2026": {
       "seedId": "program:doctoral-programmes-in-germany-2026",
       "programId": "doctoral-programmes-in-germany-2026",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
-        "fields",
-        "eligibility.nationalities",
-        "eligibility.other",
-        "funding.type",
-        "funding.monthlyStipend",
-        "funding.currency",
-        "funding.otherBenefits",
         "cycles[0].label"
       ],
       "attempts": 6,
-      "notes": "The DAAD Doctoral Programme in Germany provides funding for doctoral research, including monthly stipends, insurance, and research allowances. Applicants must have obtained their most recent degree within the last six years and must not have resided in Germany for more than 15 months at the time of the application deadline.",
+      "notes": "The DAAD Doctoral Programme in Germany page currently only provides a status note (Stand 21.12.2026) and information about system shutdown, with no specific eligibility, funding, application steps, or dates listed.",
       "sources": [
         "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=57135739"
       ],
       "sourceHashes": {
-        "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=57135739": "0174c4b1deb3e77c7792dd7a20bb180b633aee554c72ac5f4412815345bbc433"
+        "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=57135739": "619694b86b225503ee40ffbe5dd85e5b8f0de27317db1677351dd1a56d0b8963"
       },
-      "lastResearchedAt": "2026-12-16T22:18:00.691Z",
-      "turns": 6,
-      "fetches": 2,
+      "lastResearchedAt": "2026-12-22T22:18:02.993Z",
+      "turns": 9,
+      "fetches": 3,
       "searches": 0,
-      "inputTokens": 15480,
-      "outputTokens": 6191,
+      "inputTokens": 21611,
+      "outputTokens": 8033,
       "lastError": null,
       "updatedAt": "2026-12-22T22:18:02.993Z"
     },

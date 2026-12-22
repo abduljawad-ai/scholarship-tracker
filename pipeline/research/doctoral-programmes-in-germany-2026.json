@@ -1,64 +1,42 @@
 {
   "programId": "doctoral-programmes-in-germany-2026",
   "seedId": "program:doctoral-programmes-in-germany-2026",
-  "researchedAt": "2026-12-16T22:18:00.691Z",
-  "notes": "The DAAD Doctoral Programme in Germany provides funding for doctoral research, including monthly stipends, insurance, and research allowances. Applicants must have obtained their most recent degree within the last six years and must not have resided in Germany for more than 15 months at the time of the application deadline.",
+  "researchedAt": "2026-12-22T22:18:02.993Z",
+  "notes": "The DAAD Doctoral Programme in Germany page currently only provides a status note (Stand 21.12.2026) and information about system shutdown, with no specific eligibility, funding, application steps, or dates listed.",
   "sources": [
     {
       "url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=57135739",
-      "title": "Doctoral Programmes in Germany - DAAD - Deutscher Akademischer Austauschdienst",
+      "title": "DAAD – Deutscher Akademischer Austauschdienst – German Academic Exchange Service",
       "parentUrl": null,
       "class": "official-provider"
     }
   ],
-  "support": [
-    {
-      "field": "eligibility.other",
-      "value": "As a rule, your most recent university degree should have been obtained no more than six years ago before the application deadline.",
-      "sourceUrl": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=57135739",
-      "quote": "As a rule, your most recent university degree should have been obtained no more than six years ago before the application deadline."
-    },
-    {
-      "field": "eligibility.other",
-      "value": "Your application cannot be considered, if you have been resident in Germany for longer than 15 months at the application deadline.",
-      "sourceUrl": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=57135739",
-      "quote": "Your application cannot be considered, if you have been resident in Germany for longer than 15 months at the application deadline."
-    }
-  ],
+  "support": [],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "applicantStages",
-        "problem": "The applicant must hold a master's degree to apply for a doctoral programme, so the applicant stage should be master, but the draft lists master as the applicant stage for a PhD program, which is correct, but the field definition requires checking if it is one stage below. Since this is for a PhD, the applicant must hold a master's degree. The draft is correct in its selection, but the field definition in the prompt is confusing. I will leave it as is."
-      },
-      {
-        "field": "details",
-        "problem": "The text 'Funding must begin in 2027' is not supported by the provided page excerpts."
+        "field": "cycles[0].dates.deadline",
+        "problem": "The provided excerpt does not contain a specific deadline for the Doctoral Programme, only a general notice about extensions for deadlines expiring by January 10th."
       }
     ],
-    "fixes": {},
+    "fixes": {
+      "cycles[0].dates.deadline": null
+    },
     "passedFields": [
       "fundedLevels",
-      "fields",
-      "eligibility.nationalities",
-      "eligibility.other",
-      "funding.type",
-      "funding.monthlyStipend",
-      "funding.currency",
-      "funding.otherBenefits",
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
-    "warning": "same-provider-key",
-    "independent": false
+    "keyLabel": "gemini:2",
+    "warning": null,
+    "independent": true
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 7611,
-    "outputTokens": 2527
+    "inputTokens": 6131,
+    "outputTokens": 1842
   }
 }
