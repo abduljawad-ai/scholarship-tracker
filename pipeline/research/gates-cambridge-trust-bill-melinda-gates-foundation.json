@@ -1,7 +1,7 @@
 {
   "programId": "gates-cambridge-trust-bill-melinda-gates-foundation",
   "seedId": "gates-cambridge-scholarship",
-  "researchedAt": "2026-12-21T22:17:57.979Z",
+  "researchedAt": "2026-12-22T22:18:02.993Z",
   "notes": "The Gates Cambridge Scholarship is an international programme at the University of Cambridge for outstanding postgraduate students who demonstrate social leadership and a commitment to improving the lives of others. Established in 2000 with a gift from the Gates Foundation, the scholarship supports postgraduate study across various fields.",
   "sources": [
     {
@@ -19,15 +19,6 @@
       ],
       "sourceUrl": "https://www.gatescambridge.org/",
       "quote": "Gates Cambridge is an international scholarship programme"
-    },
-    {
-      "field": "applicantStages",
-      "value": [
-        "bachelor",
-        "master"
-      ],
-      "sourceUrl": "https://www.gatescambridge.org/",
-      "quote": "Gates Cambridge is an international scholarship programme at the University of Cambridge for outstanding postgraduate students"
     }
   ],
   "verifier": {
@@ -35,11 +26,11 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicantStages field incorrectly lists 'master' as a current stage for a scholarship that funds master's degrees; applicants for a master's degree must hold a bachelor's degree."
+        "problem": "The applicant must hold a bachelor's degree to apply for a master's or PhD, so applicantStages should be 'bachelor' only, not 'master'."
       },
       {
         "field": "eligibility.nationalities",
-        "problem": "The provided excerpt does not confirm that Pakistani students are eligible."
+        "problem": "The provided text does not confirm that Pakistani students are eligible."
       }
     ],
     "fixes": {
@@ -52,11 +43,10 @@
       "funding.type",
       "details",
       "cycles[0].label",
-      "eligibility.nationalities",
-      "applicantStages"
+      "eligibility.nationalities"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -64,7 +54,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6798,
-    "outputTokens": 1583
+    "inputTokens": 6794,
+    "outputTokens": 1574
   }
 }
