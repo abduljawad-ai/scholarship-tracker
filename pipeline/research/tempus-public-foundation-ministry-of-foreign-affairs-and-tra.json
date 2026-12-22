@@ -1,8 +1,8 @@
 {
   "programId": "tempus-public-foundation-ministry-of-foreign-affairs-and-tra",
   "seedId": "stipendium-hungaricum-programme",
-  "researchedAt": "2026-12-21T22:17:57.979Z",
-  "notes": "The Stipendium Hungaricum Scholarship Programme is managed by the Tempus Public Foundation and the Ministry of Foreign Affairs and Trade of Hungary. It provides opportunities for international students to pursue higher education in Hungary. The application process is conducted entirely through an online system, and applicants are required to submit various documents, including a medical certificate. Scholarship holders are subject to specific academic requirements, such as a credit minimum and a mandatory Hungarian language course.",
+  "researchedAt": "2026-12-22T22:18:02.993Z",
+  "notes": "The Stipendium Hungaricum Scholarship Programme is a fully-funded opportunity for international students to pursue higher education in Hungary. The programme covers tuition fees and provides support for accommodation costs, with applications managed by the Tempus Public Foundation. Applicants must adhere to specific academic requirements, including a credit minimum for current holders and a mandatory Hungarian language course for those starting from the fall 2020 semester onwards.",
   "sources": [
     {
       "url": "https://stipendiumhungaricum.hu/apply/",
@@ -19,38 +19,45 @@
   ],
   "support": [
     {
-      "field": "cycles[0].apply.url",
-      "value": "https://stipendiumhungaricum.hu/apply/",
-      "sourceUrl": "https://stipendiumhungaricum.hu/apply/",
-      "quote": "All applications shall be submitted through the online application system of Tempus Public Foundation."
+      "field": "cycles[0].dates.deadline",
+      "value": "2027-02-01",
+      "sourceUrl": "https://stipendiumhungaricum.hu/",
+      "quote": "Application Deadline Extended to 1 February 2027!"
+    },
+    {
+      "field": "funding.type",
+      "value": "fully-funded",
+      "sourceUrl": "https://stipendiumhungaricum.hu/",
+      "quote": "As a Stipendium Hungaricum scholarship holder you will be able to focus on your academic advancement, as all your tuition fees will be covered, and your accommodation costs will be supported as well."
     },
     {
       "field": "eligibility.other",
-      "value": "Must obtain at least 18 credits on the average of the last two semesters where the student status was not interrupted.",
+      "value": "Compulsory Hungarian as a foreign language and culture course for students starting in or after fall 2020",
       "sourceUrl": "https://stipendiumhungaricum.hu/apply/",
-      "quote": "The institute may terminate the status of the scholarship holder by a unilateral declaration after consulting. Tempus Public Foundation […] if the student does not obtain at least 18 credits on the average of the last two semesters where the student status was not interrupted."
+      "quote": "Please also take into consideration that the Hungarian as a foreign language and culture course (offered free of charge by the Host Institution) is compulsory for all Stipendium Hungaricum scholarship holders who begin their studies in or after the fall semester of 2020."
     },
     {
       "field": "guide.documents",
-      "value": "Medical certificate",
+      "value": "Mandatory medical certificate",
       "sourceUrl": "https://stipendiumhungaricum.hu/apply/",
       "quote": "Click here to download the mandatory medical certificate form."
+    },
+    {
+      "field": "cycles[0].dates.deadline",
+      "value": "2027-02-01",
+      "sourceUrl": "https://stipendiumhungaricum.hu/",
+      "quote": "Application Deadline Extended to 1 February 2027!"
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "funding.tuitionCovered",
-        "problem": "The draft states tuition is not covered, but the source explicitly states all tuition fees will be covered."
-      },
-      {
         "field": "cycles[0].dates.deadline",
-        "problem": "The deadline is missing from the draft but provided in the source."
+        "problem": "The deadline is stated as 2027-02-01 in the draft, but the official application timeline page specifies 2027-01-15 for submitting applications to TPF and the Sending partner."
       }
     ],
     "fixes": {
-      "funding.tuitionCovered": true,
       "cycles[0].dates.deadline": "2027-01-15"
     },
     "passedFields": [
@@ -59,15 +66,15 @@
       "fields",
       "eligibility.nationalities",
       "eligibility.other",
+      "funding.type",
+      "funding.otherBenefits",
       "guide.documents",
       "details",
-      "cycles[0].apply.url",
       "cycles[0].label",
-      "funding.tuitionCovered",
       "cycles[0].dates.deadline"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:1",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -75,7 +82,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 10307,
-    "outputTokens": 2322
+    "inputTokens": 10494,
+    "outputTokens": 2816
   }
 }
