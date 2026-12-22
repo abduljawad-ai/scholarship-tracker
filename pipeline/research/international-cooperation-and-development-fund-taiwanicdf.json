@@ -1,8 +1,8 @@
 {
   "programId": "international-cooperation-and-development-fund-taiwanicdf",
   "seedId": "taiwan-icdf-higher-education-scholarship",
-  "researchedAt": "2026-12-21T22:17:57.979Z",
-  "notes": "The TaiwanICDF International Higher Education Scholarship Program is a government-funded initiative providing support for international students to pursue higher education in Taiwan. The program covers various academic themes including agriculture, public health, education, ICT, environment, and business.",
+  "researchedAt": "2026-12-22T22:18:02.993Z",
+  "notes": "The TaiwanICDF International Higher Education Scholarship Program is a scholarship initiative provided by the International Cooperation and Development Fund (TaiwanICDF) in Taiwan. It covers various academic themes including Agriculture, Public Health and Medicine, Education, Information and Communications Technology, Environment, and Small and Medium Enterprises. The program provides structured information on eligibility, application procedures, and regulations, though specific deadline dates were not available in the provided text.",
   "sources": [
     {
       "url": "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2",
@@ -13,16 +13,16 @@
   ],
   "support": [
     {
-      "field": "fields",
-      "value": "Agriculture",
+      "field": "guide.steps",
+      "value": "1. Eligibility, 2. Application Procedure, 3. Regulations, 4. Apply Now, 5. FAQ",
       "sourceUrl": "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2",
-      "quote": "Agriculture"
+      "quote": "1. Eligibility 2. Application Procedure 3. Regulations 4. Apply Now 5. FAQ"
     },
     {
-      "field": "guide.steps",
-      "value": "Eligibility",
+      "field": "fields",
+      "value": "Agriculture, Public Health and Medicine, Education, Information and Communications Technology, Environment, Small and Medium Enterprises",
       "sourceUrl": "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2",
-      "quote": "1. Eligibility"
+      "quote": "AgriculturePublic Health and MedicineEducationInformation and Communications TechnologyEnvironmentSmall and Medium Enterprises"
     }
   ],
   "verifier": {
@@ -30,18 +30,14 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists bachelor and master as applicant stages, but the provided source does not specify eligibility requirements for applicant stages."
-      },
-      {
-        "field": "fundedLevels",
-        "problem": "The draft lists bachelor, master, and phd, but the provided source does not confirm these specific levels are funded."
+        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, which are the same as the funded levels. The page does not specify applicant stages, and these should be removed or corrected to reflect the prerequisite degree levels."
       }
     ],
     "fixes": {
-      "applicantStages": [],
-      "fundedLevels": []
+      "applicantStages": []
     },
     "passedFields": [
+      "fundedLevels",
       "fields",
       "eligibility.nationalities",
       "guide.steps",
@@ -49,7 +45,7 @@
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:1",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -57,7 +53,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 7359,
-    "outputTokens": 1866
+    "inputTokens": 7484,
+    "outputTokens": 1993
   }
 }
