@@ -1,0 +1,69 @@
+{
+  "programId": "hec-announces-phd-scholarships-2027-under-the-u-s-pakistan-k-2026",
+  "seedId": "candidate:hec-announces-phd-scholarships-2027-under-the-u-s-pakistan-k-2026",
+  "researchedAt": "2026-12-23T22:17:57.106Z",
+  "notes": "The Higher Education Commission (HEC) of Pakistan announced PhD scholarships for 2027 under the U.S.-Pakistan Knowledge Corridor Program, targeting Pakistani/AJK nationals to study at top‑100 QS‑ranked U.S. universities. Applications are submitted via the HEC Scholarship Portal with deadlines of 30 October 2026 for the Spring/Summer 2027 intake and 30 March 2027 for the Fall 2027 intake.",
+  "sources": [
+    {
+      "url": "https://admission.uet.edu.pk/news/40",
+      "title": "HEC Announces PhD Scholarships 2027 under the U.S.-Pakistan Knowledge Corridor Program | UET Lahore Admissions",
+      "parentUrl": null,
+      "class": "edu"
+    }
+  ],
+  "support": [
+    {
+      "field": "guide.steps",
+      "value": "Apply online through the HEC Scholarship Portal",
+      "sourceUrl": "https://admission.uet.edu.pk/news/40",
+      "quote": "Eligible candidates may apply online through the HEC Scholarship Portal. Application deadlines are 30 October 2026 for Spring/Summer 2027 intake and 30 March 2027 for Fall 2027 intake."
+    },
+    {
+      "field": "cycles[0].dates.deadline",
+      "value": "2026-10-30",
+      "sourceUrl": "https://admission.uet.edu.pk/news/40",
+      "quote": "Eligible candidates may apply online through the HEC Scholarship Portal. Application deadlines are 30 October 2026 for Spring/Summer 2027 intake and 30 March 2027 for Fall 2027 intake."
+    },
+    {
+      "field": "cycles[1].dates.deadline",
+      "value": "2027-03-30",
+      "sourceUrl": "https://admission.uet.edu.pk/news/40",
+      "quote": "Eligible candidates may apply online through the HEC Scholarship Portal. Application deadlines are 30 October 2026 for Spring/Summer 2027 intake and 30 March 2027 for Fall 2027 intake."
+    }
+  ],
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "applicantStages",
+        "problem": "The applicant must hold a Master's degree to apply for a PhD, so the applicant stage should be 'master'. However, the draft lists 'master' as the applicant stage, which is correct, but the field 'fields' contains 'PhD' which is a level, not a field of study."
+      },
+      {
+        "field": "cycles[0].status",
+        "problem": "The deadline 2026-10-30 is in the past relative to today's date of 2026-12-24, so the status must be 'closed' instead of 'upcoming'."
+      }
+    ],
+    "fixes": {},
+    "passedFields": [
+      "fundedLevels",
+      "fields",
+      "eligibility.nationalities",
+      "guide.steps",
+      "cycles[0].dates.deadline",
+      "cycles[0].label",
+      "cycles[1].dates.deadline",
+      "cycles[1].label"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:8",
+    "warning": null,
+    "independent": true
+  },
+  "usage": {
+    "turns": 3,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 7479,
+    "outputTokens": 3250
+  }
+}

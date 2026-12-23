@@ -700,7 +700,7 @@
         "2026-12-21": 70,
         "2026-12-22": 87,
         "2026-12-23": 96,
-        "2026-12-24": 50
+        "2026-12-24": 51
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -726,7 +726,7 @@
         "2026-12-21": 225179,
         "2026-12-22": 282463,
         "2026-12-23": 306702,
-        "2026-12-24": 145336
+        "2026-12-24": 149254
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -914,7 +914,7 @@
             "2026-12-21": 24,
             "2026-12-22": 29,
             "2026-12-23": 32,
-            "2026-12-24": 23
+            "2026-12-24": 24
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -940,7 +940,7 @@
             "2026-12-21": 74093,
             "2026-12-22": 96009,
             "2026-12-23": 102122,
-            "2026-12-24": 65143
+            "2026-12-24": 69061
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -10413,19 +10413,32 @@
     "hec-announces-phd-scholarships-2027-under-the-u-s-pakistan-k-2026": {
       "seedId": "candidate:hec-announces-phd-scholarships-2027-under-the-u-s-pakistan-k-2026",
       "programId": "hec-announces-phd-scholarships-2027-under-the-u-s-pakistan-k-2026",
-      "status": "researching",
-      "verification": null,
-      "passedFields": [],
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fundedLevels",
+        "fields",
+        "eligibility.nationalities",
+        "guide.steps",
+        "cycles[0].dates.deadline",
+        "cycles[0].label",
+        "cycles[1].dates.deadline",
+        "cycles[1].label"
+      ],
       "attempts": 1,
-      "notes": null,
-      "sources": [],
-      "sourceHashes": {},
-      "lastResearchedAt": null,
-      "turns": 0,
-      "fetches": 0,
+      "notes": "The Higher Education Commission (HEC) of Pakistan announced PhD scholarships for 2027 under the U.S.-Pakistan Knowledge Corridor Program, targeting Pakistani/AJK nationals to study at top‑100 QS‑ranked U.S. universities. Applications are submitted via the HEC Scholarship Portal with deadlines of 30 October 2026 for the Spring/Summer 2027 intake and 30 March 2027 for the Fall 2027 intake.",
+      "sources": [
+        "https://admission.uet.edu.pk/news/40"
+      ],
+      "sourceHashes": {
+        "https://admission.uet.edu.pk/news/40": "2d499a819df0bd383f1d9b4353009011d651a54315fc43a9d63df6eb94fa1e70"
+      },
+      "lastResearchedAt": "2026-12-23T22:17:57.106Z",
+      "turns": 3,
+      "fetches": 1,
       "searches": 0,
-      "inputTokens": 0,
-      "outputTokens": 0,
+      "inputTokens": 7479,
+      "outputTokens": 3250,
       "lastError": null,
       "updatedAt": "2026-12-23T22:17:57.106Z"
     },
