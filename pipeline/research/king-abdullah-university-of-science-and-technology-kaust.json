@@ -1,7 +1,7 @@
 {
   "programId": "king-abdullah-university-of-science-and-technology-kaust",
   "seedId": "kaust-fellowship-saudi-arabia",
-  "researchedAt": "2026-12-22T22:18:02.993Z",
+  "researchedAt": "2026-12-23T22:17:57.106Z",
   "notes": "The KAUST Fellowship is a graduate research program at King Abdullah University of Science and Technology in Saudi Arabia, covering various scientific and engineering disciplines. The provided official page excerpt was a 404 error page, resulting in no specific eligibility, funding, or cycle details being available.",
   "sources": [
     {
@@ -17,38 +17,37 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'master' as an applicant stage for a program that funds master's degrees, which is redundant unless the program is specifically for current master's students. The provided excerpt does not specify applicant eligibility requirements."
+        "problem": "The page does not specify that applicants must be at the bachelor or master stage; it only lists the degree programs offered."
       },
       {
         "field": "eligibility.nationalities",
-        "problem": "The excerpt does not mention that the fellowship is open to Pakistani students."
+        "problem": "The provided page excerpt does not mention eligibility for Pakistani students."
       },
       {
-        "field": "funding.tuitionCovered",
-        "problem": "The excerpt does not provide information regarding tuition coverage."
+        "field": "funding",
+        "problem": "The provided page excerpt does not contain information regarding funding, tuition coverage, or stipends."
       }
     ],
     "fixes": {
-      "eligibility.nationalities": [],
-      "funding.tuitionCovered": null
+      "applicantStages": [],
+      "eligibility.nationalities": []
     },
     "passedFields": [
       "fundedLevels",
       "fields",
       "details",
-      "cycles[0].label",
-      "funding.tuitionCovered"
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key",
     "independent": false
   },
   "usage": {
-    "turns": 3,
+    "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6965,
-    "outputTokens": 1331
+    "inputTokens": 4462,
+    "outputTokens": 811
   }
 }
