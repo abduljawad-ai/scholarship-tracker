@@ -142,7 +142,7 @@
         "2026-12-21": 27,
         "2026-12-22": 16,
         "2026-12-23": 19,
-        "2026-12-24": 6
+        "2026-12-24": 7
       },
       "tokensByDay": {
         "2026-12-01": 113911,
@@ -168,7 +168,7 @@
         "2026-12-21": 67887,
         "2026-12-22": 29988,
         "2026-12-23": 37625,
-        "2026-12-24": 4888
+        "2026-12-24": 5350
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -575,7 +575,8 @@
             "2026-12-20": 2,
             "2026-12-21": 3,
             "2026-12-22": 2,
-            "2026-12-23": 2
+            "2026-12-23": 2,
+            "2026-12-24": 1
           },
           "tokensByDay": {
             "2026-12-01": 8700,
@@ -600,7 +601,8 @@
             "2026-12-20": 970,
             "2026-12-21": 9772,
             "2026-12-22": 6504,
-            "2026-12-23": 4029
+            "2026-12-23": 4029,
+            "2026-12-24": 462
           },
           "cooldownUntil": "2026-12-01T18:02:44.934Z",
           "lastError": "lease failed",
@@ -693,7 +695,7 @@
         "2026-12-21": 70,
         "2026-12-22": 87,
         "2026-12-23": 96,
-        "2026-12-24": 13
+        "2026-12-24": 15
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -719,7 +721,7 @@
         "2026-12-21": 225179,
         "2026-12-22": 282463,
         "2026-12-23": 306702,
-        "2026-12-24": 50245
+        "2026-12-24": 54319
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -907,7 +909,7 @@
             "2026-12-21": 24,
             "2026-12-22": 29,
             "2026-12-23": 32,
-            "2026-12-24": 5
+            "2026-12-24": 7
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -933,7 +935,7 @@
             "2026-12-21": 74093,
             "2026-12-22": 96009,
             "2026-12-23": 102122,
-            "2026-12-24": 16734
+            "2026-12-24": 20808
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -7777,7 +7779,7 @@
     "european-education-and-culture-executive-agency-eacea": {
       "seedId": "erasmus-mundus-catalogue",
       "programId": "european-education-and-culture-executive-agency-eacea",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -7789,7 +7791,7 @@
         "cycles[0].label",
         "funding.type"
       ],
-      "attempts": 37,
+      "attempts": 38,
       "notes": "The Erasmus Mundus Joint Masters (EMJM) is a prestigious international study programme managed by the European Education and Culture Executive Agency (EACEA) under the European Union. It provides opportunities for students to pursue master's level studies across multiple European countries. The official catalogue serves as the primary resource for identifying available programmes and application procedures.",
       "sources": [
         "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en"
@@ -7806,7 +7808,7 @@
       "inputTokens": 250067,
       "outputTokens": 61778,
       "lastError": null,
-      "updatedAt": "2026-12-22T22:18:02.993Z"
+      "updatedAt": "2026-12-23T22:17:57.106Z"
     },
     "swedish-institute-si-government-of-sweden": {
       "seedId": "swedish-institute-scholarships-global-professionals",
@@ -7848,18 +7850,13 @@
       "passedFields": [
         "fundedLevels",
         "applicantStages",
-        "fields",
         "eligibility.nationalities",
-        "eligibility.other",
-        "funding.type",
-        "funding.otherBenefits",
-        "guide.documents",
-        "details",
+        "cycles[0].apply.url",
         "cycles[0].label",
-        "cycles[0].dates.deadline"
+        "funding.tuitionCovered"
       ],
-      "attempts": 37,
-      "notes": "The Stipendium Hungaricum Scholarship Programme is a fully-funded opportunity for international students to pursue higher education in Hungary. The programme covers tuition fees and provides support for accommodation costs, with applications managed by the Tempus Public Foundation. Applicants must adhere to specific academic requirements, including a credit minimum for current holders and a mandatory Hungarian language course for those starting from the fall 2020 semester onwards.",
+      "attempts": 38,
+      "notes": "The Stipendium Hungaricum Scholarship Programme is a government-funded initiative managed by the Tempus Public Foundation in Hungary. The official website redirects applicants to the central application portal for further information.",
       "sources": [
         "https://stipendiumhungaricum.hu/apply/",
         "https://stipendiumhungaricum.hu/"
@@ -7870,16 +7867,16 @@
         "https://apply.stipendiumhungaricum.hu": "0faa0dfaf5a9bd83dfa59de74ae97308334cee452ba5828d6770a8c8bc4ba557",
         "https://apply.stipendiumhungaricum.hu/": "d5b42bb43e2b00f04fd4882d3e3c16a243603f04d1c0d8464e5e9231016505fe",
         "https://stipendiumhungaricum.hu/wp-content/uploads/2025/10/BA_MA_OTM_Call_for_Applications_2026_27.pdf": "1642e705b8dea778ed224b85597bfdce93ea7263b60a65136ebee474cc264a89",
-        "https://stipendiumhungaricum.hu/": "a7d9e1e9d5accde509d3376a531720874e1ba8a33f9bb2279ea4bc1b8039696f"
+        "https://stipendiumhungaricum.hu/": "dbfa4e2de963daf14d2d78e7c58d6361073774652c355b3ece0581a3cf0b772b"
       },
-      "lastResearchedAt": "2026-12-22T22:18:02.993Z",
-      "turns": 140,
-      "fetches": 75,
+      "lastResearchedAt": "2026-12-23T22:17:57.106Z",
+      "turns": 143,
+      "fetches": 76,
       "searches": 5,
-      "inputTokens": 346884,
-      "outputTokens": 102434,
+      "inputTokens": 350567,
+      "outputTokens": 103287,
       "lastError": null,
-      "updatedAt": "2026-12-22T22:18:02.993Z"
+      "updatedAt": "2026-12-23T22:17:57.106Z"
     },
     "the-rhodes-trust-university-of-oxford": {
       "seedId": "rhodes-scholarship-for-pakistan",
@@ -8569,7 +8566,7 @@
     "ministry-for-europe-and-foreign-affairs-campus-france": {
       "seedId": "france-excellence-eiffel-scholarship",
       "programId": "ministry-for-europe-and-foreign-affairs-campus-france",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -8580,7 +8577,7 @@
         "cycles[0].label",
         "applicantStages"
       ],
-      "attempts": 35,
+      "attempts": 36,
       "notes": "The France Excellence Eiffel Scholarship Program is a prestigious initiative managed by the Ministry for Europe and Foreign Affairs through Campus France, designed to support international students pursuing Master's or PhD degrees in France. Applications must be submitted by French higher education institutions rather than directly by students.",
       "sources": [
         "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
@@ -8597,7 +8594,7 @@
       "inputTokens": 308574,
       "outputTokens": 89208,
       "lastError": null,
-      "updatedAt": "2026-12-22T22:18:02.993Z"
+      "updatedAt": "2026-12-23T22:17:57.106Z"
     },
     "ned-university-of-engineering-technology-neduet-karachi": {
       "seedId": "neduet-scholarships",
