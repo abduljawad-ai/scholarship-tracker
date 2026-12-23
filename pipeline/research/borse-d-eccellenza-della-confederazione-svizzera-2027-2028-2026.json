@@ -1,0 +1,58 @@
+{
+  "programId": "borse-d-eccellenza-della-confederazione-svizzera-2027-2028-2026",
+  "seedId": "candidate:borse-d-eccellenza-della-confederazione-svizzera-2027-2028-2026",
+  "researchedAt": "2026-12-23T22:17:57.106Z",
+  "notes": "The Swiss Government Excellence Scholarships for 2027-2028 are state-funded awards managed by the Federal Commission for Scholarships for Foreign Students (CFBS) to promote international research cooperation between Switzerland and over 180 countries.",
+  "sources": [
+    {
+      "url": "https://www.sbfi.admin.ch/it/commissione-federale-delle-borse-per-studenti-stranieri-cfbs",
+      "title": "Commissione federale delle borse per studenti stranieri (CFBS)",
+      "parentUrl": null,
+      "class": "official-provider"
+    }
+  ],
+  "support": [
+    {
+      "field": "eligibility.other",
+      "value": "Open to students from over 180 countries",
+      "sourceUrl": "https://www.sbfi.admin.ch/it/commissione-federale-delle-borse-per-studenti-stranieri-cfbs",
+      "quote": "Si tratta di borse di studio statali che promuovono gli scambi internazionali e la cooperazione in materia di ricerca tra la Svizzera e oltre 180 Paesi."
+    }
+  ],
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "applicantStages",
+        "problem": "The draft lists 'bachelor' and 'master' as applicant stages for a scholarship that funds research (PhD) and arts, which is inconsistent with the standard eligibility for these scholarships which typically require a Master's degree for PhD research."
+      },
+      {
+        "field": "funding.type",
+        "problem": "The funding type is marked as unknown, but the text confirms these are 'borse di studio statali' (state scholarships)."
+      }
+    ],
+    "fixes": {
+      "funding.type": "scholarship"
+    },
+    "passedFields": [
+      "fundedLevels",
+      "fields",
+      "eligibility.nationalities",
+      "eligibility.other",
+      "details",
+      "cycles[0].label",
+      "funding.type"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:8",
+    "warning": "same-provider-key",
+    "independent": false
+  },
+  "usage": {
+    "turns": 2,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 4946,
+    "outputTokens": 963
+  }
+}
