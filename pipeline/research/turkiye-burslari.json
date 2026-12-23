@@ -1,8 +1,8 @@
 {
   "programId": "turkiye-burslari",
   "seedId": "turkiye",
-  "researchedAt": "2026-12-18T22:18:13.324Z",
-  "notes": "Türkiye Scholarships is a comprehensive, government-funded, merit-based program for international students to pursue associate, bachelor's, master's, PhD, and research degrees at prestigious universities in Türkiye. The program is highly competitive and covers various academic fields, offering financial support and university placement for students from all countries.",
+  "researchedAt": "2026-12-23T22:17:57.106Z",
+  "notes": "Direct read of the official page.",
   "sources": [
     {
       "url": "https://www.turkiyeburslari.gov.tr/announcements/turkiye-scholarships-2026-applications-121",
@@ -31,6 +31,12 @@
   ],
   "support": [
     {
+      "field": "cycles[0].label",
+      "value": "2026",
+      "sourceUrl": "https://www.turkiyeburslari.gov.tr/announcements/turkiye-scholarships-2026-applications-121",
+      "quote": "Türkiye Scholarships 2026 Applications"
+    },
+    {
       "field": "cycles[0].dates.opens",
       "value": "2026-01-10",
       "sourceUrl": "https://www.turkiyeburslari.gov.tr/announcements/turkiye-scholarships-2026-applications-121",
@@ -41,6 +47,53 @@
       "value": "2026-02-20",
       "sourceUrl": "https://www.turkiyeburslari.gov.tr/announcements/turkiye-scholarships-2026-applications-121",
       "quote": "Application Dates: 10 January – 20 February 2026"
+    },
+    {
+      "field": "fundedLevels",
+      "value": [
+        "bachelor",
+        "master",
+        "phd"
+      ],
+      "sourceUrl": "https://www.turkiyeburslari.gov.tr/announcements/turkiye-scholarships-2026-applications-121",
+      "quote": "Applications will be open to applicants wishing to pursue associate, bachelor’s, master’s, and doctoral degrees."
+    },
+    {
+      "field": "details",
+      "value": [
+        {
+          "type": "paragraph",
+          "heading": "Program Overview",
+          "text": "Türkiye Scholarships is a government-funded, competitive scholarship program, awarded to outstanding students and researchers to pursue full-time or short-term program at the top universities in Türkiye."
+        }
+      ],
+      "sourceUrl": "https://www.turkiyeburslari.gov.tr/announcements/turkiye-scholarships-2026-applications-121",
+      "quote": "Türkiye Scholarships is a government-funded, competitive scholarship program, awarded to outstanding students and researchers to pursue full-time or short-term program at the top universities in Türkiye."
+    },
+    {
+      "field": "funding.otherBenefits",
+      "value": [
+        "financial support",
+        "tuition fee",
+        "accommodation",
+        "health insurance",
+        "university placement",
+        "academic, social and cultural facilities"
+      ],
+      "sourceUrl": "https://www.turkiyeburslari.gov.tr/announcements/turkiye-scholarships-2026-applications-121",
+      "quote": "What makes Türkiye Scholarships unique is that it’s not only inclusive of financial support, tuition fee, accommodation and health insurance but also provides university placement and academic, social and cultural facilities to its awardees at all levels of higher education."
+    },
+    {
+      "field": "eligibility.other",
+      "value": [
+        "For associate and bachelor's degree programmes: Under 21 years of age.",
+        "For master’s programs: being under the age of 30",
+        "For PhD programs: being under the age of 35",
+        "Citizens of all countries",
+        "Graduates or those who will graduate at the end of the current academic year (before August)"
+      ],
+      "sourceUrl": "https://www.turkiyeburslari.gov.tr/scholarshipsprograms",
+      "quote": "For associate and bachelor's degree programmes: Under 21 years of age.\nFor master’s programs: being under the age of 30\nFor PhD programs: being under the age of 35\nFor Research Scholarship: being under the age of 50\nEligibility\nEligible Groups:\nCitizens of all countries\nGraduates or those who will graduate at the end of the current academic year (before August)"
     }
   ],
   "verifier": {
@@ -48,32 +101,39 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicantStages field incorrectly includes bachelor and master, which are the levels being funded, rather than the prerequisite levels (e.g., intermediate for bachelor, bachelor for master)."
+        "problem": "The applicantStages field is empty, but the scholarship requires applicants to be graduates or those who will graduate at the end of the current academic year."
+      },
+      {
+        "field": "eligibility.minMarks",
+        "problem": "The draft is missing the minimum academic achievement requirements (70% for associate/bachelor, 75% for graduate, 90% for health sciences) which are explicitly stated in the source."
+      },
+      {
+        "field": "eligibility.other",
+        "problem": "The eligibility list is missing the 'Ineligible Groups' information, specifically regarding Turkish citizens and individuals already enrolled in Turkish universities."
       }
     ],
-    "fixes": {},
+    "fixes": {
+      "eligibility.minMarks": "70%"
+    },
     "passedFields": [
       "fundedLevels",
-      "fields",
-      "eligibility.nationalities",
-      "eligibility.other",
-      "funding.type",
       "funding.otherBenefits",
       "details",
       "cycles[0].dates.opens",
       "cycles[0].dates.deadline",
-      "cycles[0].label"
+      "cycles[0].label",
+      "eligibility.minMarks"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:1",
-    "warning": "same-provider-key",
-    "independent": false
+    "warning": null,
+    "independent": true
   },
   "usage": {
-    "turns": 3,
+    "turns": 1,
     "fetches": 4,
     "searches": 0,
-    "inputTokens": 11612,
-    "outputTokens": 2379
+    "inputTokens": 4585,
+    "outputTokens": 231
   }
 }
