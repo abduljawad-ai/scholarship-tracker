@@ -1,8 +1,8 @@
 {
   "programId": "ytb-islamic-development-bank-isdb-joint-scholarship-program-",
   "seedId": "program:ytb-islamic-development-bank-isdb-joint-scholarship-program-",
-  "researchedAt": "2026-12-18T22:18:13.324Z",
-  "notes": "The YTB – Islamic Development Bank (ISDB) Joint Scholarship Program 2026 is a collaborative initiative between the Presidency for Turks Abroad and Related Communities (YTB) and the Islamic Development Bank (IsDB). It supports high-achieving students from IsDB member countries and Muslim communities in other nations to pursue education at prestigious Turkish universities, focusing on fields aligned with Sustainable Development Goals.",
+  "researchedAt": "2026-12-23T22:17:57.106Z",
+  "notes": "Direct read of the official page.",
   "sources": [
     {
       "url": "https://www.turkiyeburslari.gov.tr/announcements/ytb-islamic-development-bank-isdb-joint-scholarship-program-2026-applicaiton-period-122",
@@ -12,6 +12,12 @@
     }
   ],
   "support": [
+    {
+      "field": "cycles[0].label",
+      "value": "2026",
+      "sourceUrl": "https://www.turkiyeburslari.gov.tr/announcements/ytb-islamic-development-bank-isdb-joint-scholarship-program-2026-applicaiton-period-122",
+      "quote": "Türkiye Scholarships 2026 Applications"
+    },
     {
       "field": "cycles[0].dates.opens",
       "value": "2026-01-10",
@@ -23,30 +29,18 @@
       "value": "2026-02-20",
       "sourceUrl": "https://www.turkiyeburslari.gov.tr/announcements/ytb-islamic-development-bank-isdb-joint-scholarship-program-2026-applicaiton-period-122",
       "quote": "Application Dates: 10 January – 20 February 2026"
-    },
-    {
-      "field": "guide.steps",
-      "value": "Applications to the joint scholarship program are accepted only through the Türkiye Scholarships official website.",
-      "sourceUrl": "https://www.turkiyeburslari.gov.tr/announcements/ytb-islamic-development-bank-isdb-joint-scholarship-program-2026-applicaiton-period-122",
-      "quote": "Applications to the joint scholarship program are accepted only through the Türkiye Scholarships official website."
-    },
-    {
-      "field": "guide.timeline",
-      "value": "Application Dates: 10 January – 20 February 2026",
-      "sourceUrl": "https://www.turkiyeburslari.gov.tr/announcements/ytb-islamic-development-bank-isdb-joint-scholarship-program-2026-applicaiton-period-122",
-      "quote": "Application Dates: 10 January – 20 February 2026"
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "fundedLevels",
-        "problem": "The source document includes 'Associate' level, which is missing from the draft."
+        "field": "cycles[0].status",
+        "problem": "The status is null, but the deadline 2026-02-20 is in the past relative to today (2026-12-24), so it should be 'closed'."
       },
       {
-        "field": "applicantStages",
-        "problem": "The draft lists 'intermediate', 'bachelor', and 'master' as applicant stages, but the source does not specify these as the required current stages for applicants."
+        "field": "fundedLevels",
+        "problem": "The field is empty, but the source confirms the program offers scholarships at Associate, Bachelor, Master’s, and PhD levels."
       }
     ],
     "fixes": {
@@ -55,33 +49,25 @@
         "bachelor",
         "master",
         "phd"
-      ],
-      "applicantStages": null
+      ]
     },
     "passedFields": [
-      "fields",
-      "eligibility.nationalities",
-      "eligibility.other",
-      "funding.type",
       "funding.otherBenefits",
-      "guide.steps",
-      "guide.timeline",
-      "details",
       "cycles[0].dates.opens",
       "cycles[0].dates.deadline",
       "cycles[0].label",
       "fundedLevels"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
-    "warning": "same-provider-key",
-    "independent": false
+    "keyLabel": "gemini:2",
+    "warning": null,
+    "independent": true
   },
   "usage": {
-    "turns": 3,
+    "turns": 1,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 8466,
-    "outputTokens": 2689
+    "inputTokens": 2342,
+    "outputTokens": 188
   }
 }
