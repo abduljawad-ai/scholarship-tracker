@@ -1,8 +1,8 @@
 {
   "programId": "university-of-british-columbia-ubc",
   "seedId": "ubc-international-scholars-program",
-  "researchedAt": "2026-12-22T22:18:02.993Z",
-  "notes": "The International Scholars Program at the University of British Columbia (UBC) provides financial support for international undergraduate students. The program requires a specific application process separate from the general university admission, with deadlines for both the application and supporting documents.",
+  "researchedAt": "2026-12-23T22:17:57.106Z",
+  "notes": "Direct read of the official page.",
   "sources": [
     {
       "url": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/",
@@ -13,62 +13,86 @@
   ],
   "support": [
     {
-      "field": "guide.tips",
-      "value": "Applications started shortly before the deadline are less likely to be successful, so beginning early will help ensure you have enough time to complete each step carefully.",
+      "field": "details",
+      "value": [
+        {
+          "type": "paragraph",
+          "heading": "About the Program",
+          "text": "The UBC International Scholars Program is for international students who have demonstrated leadership qualities, exceptional contributions to their communities, have outstanding academic performance, and require meaningful financial support to attend UBC. By bringing together Scholars from diverse countries and cultures, the program fosters a vibrant and globally connected learning community."
+        }
+      ],
       "sourceUrl": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/",
-      "quote": "Applications started shortly before the deadline are less likely to be successful, so beginning early will help ensure you have enough time to complete each step carefully."
+      "quote": "The UBC International Scholars Program is for international students who have demonstrated leadership qualities, exceptional contributions to their communities, have outstanding academic performance, and require meaningful financial support to attend UBC. By bringing together Scholars from diverse countries and cultures, the program fosters a vibrant and globally connected learning community."
     },
     {
-      "field": "guide.documents",
-      "value": "The nominator and teacher recommendations need to be completed and submitted a few days before November 15 December 2 (deadline extended)",
+      "field": "eligibility.other",
+      "value": [
+        "You are an international student who will be studying in Canada on a Canadian study permit.",
+        "You are entering UBC directly from an accredited secondary school.",
+        "Applicants for 2027 Winter session must have graduated from high school no earlier than June 2026.",
+        "You are applying for your first undergraduate degree.",
+        "You can prove a significant level of financial need. It would be impossible for you to pursue a UBC degree without meaningful financial help. You will be required to submit official documents that demonstrate your financial need.",
+        "You meet UBC’s English Language Admission Standard. If you do not satisfy this requirement for direct entry, you may be eligible for Vantage College and the Vantage One Excellence Award."
+      ],
       "sourceUrl": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/",
-      "quote": "The nominator and teacher recommendations need to be completed and submitted a few days before November 15 December 2 (deadline extended)"
+      "quote": "You are an international student who will be studying in Canada on a Canadian study permit.\nYou are entering UBC directly from an accredited secondary school.\nApplicants for 2027 Winter session must have graduated from high school no earlier than June 2026.\nYou are applying for your first undergraduate degree.\nSignificant financial need\nYou can prove a significant level of financial need. It would be impossible for you to pursue a UBC degree without meaningful financial help. You will be required to submit official documents that demonstrate your financial need.\nYour family is not able to afford a significant level of your educational costs and does not have access to external funding.\nFinancial need may be different for each applicant. The financial need estimation is the amount that represents how much financial support you would require to live and study at UBC after all your resources have been accounted for. Review UBC’s merit and entrance-based award options first to determine which award program is right for you. Applicants may only be considered for either our merit-based or financial need-based award program.\nAdmission requirements\nYou meet UBC’s admission requirements, including general and degree-specific requirements.\nYou demonstrate superior academic achievement (achieve all As or equivalent standard).\nYou meet UBC’s English Language Admission Standard. If you do not satisfy this requirement for direct entry, you may be eligible for Vantage College and the Vantage One Excellence Award."
+    },
+    {
+      "field": "cycles[0].label",
+      "value": "2027",
+      "sourceUrl": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/",
+      "quote": "Applications for September 2027 are now closed."
+    },
+    {
+      "field": "cycles[0].status",
+      "value": "closed",
+      "sourceUrl": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/",
+      "quote": "Applications for September 2027 are now closed."
+    },
+    {
+      "field": "guide.tips",
+      "value": [
+        "Results are released on a rolling basis from February to April, with all decisions by early to mid-April."
+      ],
+      "sourceUrl": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/",
+      "quote": "Results will be released on a rolling basis throughout the months of February – April. By early- to mid-April, we will let you know if you have received an award. Be sure to check your email to find out."
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].status",
-        "problem": "The page states that applications for September 2027 are now closed."
-      },
-      {
-        "field": "cycles[0].dates.deadline",
-        "problem": "The deadline for the current cycle is not provided; the page mentions a past deadline of December 2 for the 2027 intake."
-      },
-      {
-        "field": "funding.type",
-        "problem": "The funding type is not specified as unknown; the page refers to it as an award/scholarship."
+        "field": "eligibility.other",
+        "problem": "The eligibility list is missing the requirement: 'You demonstrate superior academic achievement (achieve all As or equivalent standard).'"
       }
     ],
     "fixes": {
-      "cycles[0].status": "closed",
-      "cycles[0].dates.deadline": null,
-      "funding.type": "scholarship"
+      "eligibility.other": [
+        "You are an international student who will be studying in Canada on a Canadian study permit.",
+        "You are entering UBC directly from an accredited secondary school.",
+        "Applicants for 2027 Winter session must have graduated from high school no earlier than June 2026.",
+        "You are applying for your first undergraduate degree.",
+        "You can prove a significant level of financial need. It would be impossible for you to pursue a UBC degree without meaningful financial help. You will be required to submit official documents that demonstrate your financial need.",
+        "You meet UBC’s English Language Admission Standard. If you do not satisfy this requirement for direct entry, you may be eligible for Vantage College and the Vantage One Excellence Award.",
+        "You demonstrate superior academic achievement (achieve all As or equivalent standard)."
+      ]
     },
     "passedFields": [
-      "fundedLevels",
-      "applicantStages",
-      "fields",
-      "eligibility.nationalities",
-      "eligibility.other",
-      "guide.documents",
       "guide.tips",
       "details",
       "cycles[0].label",
-      "cycles[0].status",
-      "funding.type"
+      "eligibility.other"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
-    "warning": "same-provider-key",
-    "independent": false
+    "keyLabel": "gemini:8",
+    "warning": null,
+    "independent": true
   },
   "usage": {
-    "turns": 3,
+    "turns": 1,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 7760,
-    "outputTokens": 2231
+    "inputTokens": 3103,
+    "outputTokens": 259
   }
 }
