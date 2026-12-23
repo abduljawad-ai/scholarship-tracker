@@ -1,8 +1,8 @@
 {
   "programId": "schwarzman-college-tsinghua-university",
   "seedId": "schwarzman-scholars-program",
-  "researchedAt": "2026-12-22T22:18:02.993Z",
-  "notes": "The Schwarzman Scholars Program is a prestigious, fully funded one-year master's degree in global affairs at Tsinghua University in Beijing, China. It is designed to foster leadership development and provide an understanding of China's role in the 21st-century geopolitical landscape.",
+  "researchedAt": "2026-12-23T22:17:57.106Z",
+  "notes": "Direct read of the official page.",
   "sources": [
     {
       "url": "https://www.schwarzmanscholars.org/",
@@ -11,40 +11,63 @@
       "class": "official-provider"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "details",
+      "value": [
+        {
+          "type": "paragraph",
+          "heading": "Program Overview",
+          "text": "Schwarzman Scholars is a prestigious one-year, fully funded master’s program in global affairs at Tsinghua University, one of the world's top universities. Designed to build a global community of future leaders, this program offers an immersive learning experience dedicated to leadership development."
+        },
+        {
+          "type": "paragraph",
+          "heading": "Mission",
+          "text": "Schwarzman Scholars is the first scholarship created to respond to the geopolitical landscape of the 21st century. In any sector, the success of future leaders around the world depends upon an understanding of China’s role in global trends."
+        }
+      ],
+      "sourceUrl": "https://www.schwarzmanscholars.org/",
+      "quote": "Schwarzman Scholars is a prestigious one-year, fully funded master’s program in global affairs at Tsinghua University, one of the world's top universities. Designed to build a global community of future leaders, this program offers an immersive learning experience dedicated to leadership development.\nWhy Choose Schwarzman Scholars?\nShaping the Future of Global Affairs\nSchwarzman Scholars is the first scholarship created to respond to the geopolitical landscape of the 21st century. In any sector, the success of future leaders around the world depends upon an understanding of China’s role in global trends."
+    },
+    {
+      "field": "fundedLevels",
+      "value": [
+        "master"
+      ],
+      "sourceUrl": "https://www.schwarzmanscholars.org/",
+      "quote": "Schwarzman Scholars is a prestigious one-year, fully funded master’s program in global affairs at Tsinghua University, one of the world's top universities. Designed to build a global community of future leaders, this program offers an immersive learning experience dedicated to leadership development."
+    },
+    {
+      "field": "funding.type",
+      "value": "fully-funded",
+      "sourceUrl": "https://www.schwarzmanscholars.org/",
+      "quote": "Schwarzman Scholars is a prestigious one-year, fully funded master’s program in global affairs at Tsinghua University, one of the world's top universities. Designed to build a global community of future leaders, this program offers an immersive learning experience dedicated to leadership development."
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "applicantStages",
-        "problem": "The page does not specify the applicant's current academic stage (e.g., bachelor's degree holder). The draft assumes bachelor level without evidence."
-      },
-      {
-        "field": "cycles[0].status",
-        "problem": "The status cannot be determined as upcoming without a deadline or open date provided in the source."
+        "field": "cycles",
+        "problem": "The cycles array contains an empty object with null values, which is not useful for a tracker."
       }
     ],
-    "fixes": {
-      "applicantStages": []
-    },
+    "fixes": {},
     "passedFields": [
       "fundedLevels",
-      "fields",
-      "eligibility.nationalities",
       "funding.type",
-      "details",
-      "cycles[0].label"
+      "details"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
-    "warning": "same-provider-key",
-    "independent": false
+    "keyLabel": "gemini:8",
+    "warning": null,
+    "independent": true
   },
   "usage": {
-    "turns": 3,
+    "turns": 1,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6768,
-    "outputTokens": 1736
+    "inputTokens": 2141,
+    "outputTokens": 73
   }
 }
