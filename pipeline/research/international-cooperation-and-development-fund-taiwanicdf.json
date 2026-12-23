@@ -1,8 +1,8 @@
 {
   "programId": "international-cooperation-and-development-fund-taiwanicdf",
   "seedId": "taiwan-icdf-higher-education-scholarship",
-  "researchedAt": "2026-12-22T22:18:02.993Z",
-  "notes": "The TaiwanICDF International Higher Education Scholarship Program is a scholarship initiative provided by the International Cooperation and Development Fund (TaiwanICDF) in Taiwan. It covers various academic themes including Agriculture, Public Health and Medicine, Education, Information and Communications Technology, Environment, and Small and Medium Enterprises. The program provides structured information on eligibility, application procedures, and regulations, though specific deadline dates were not available in the provided text.",
+  "researchedAt": "2026-12-23T22:17:57.106Z",
+  "notes": "Direct read of the official page.",
   "sources": [
     {
       "url": "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2",
@@ -11,49 +11,33 @@
       "class": "official-provider"
     }
   ],
-  "support": [
-    {
-      "field": "guide.steps",
-      "value": "1. Eligibility, 2. Application Procedure, 3. Regulations, 4. Apply Now, 5. FAQ",
-      "sourceUrl": "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2",
-      "quote": "1. Eligibility 2. Application Procedure 3. Regulations 4. Apply Now 5. FAQ"
-    },
-    {
-      "field": "fields",
-      "value": "Agriculture, Public Health and Medicine, Education, Information and Communications Technology, Environment, Small and Medium Enterprises",
-      "sourceUrl": "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2",
-      "quote": "AgriculturePublic Health and MedicineEducationInformation and Communications TechnologyEnvironmentSmall and Medium Enterprises"
-    }
-  ],
+  "support": [],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, which are the same as the funded levels. The page does not specify applicant stages, and these should be removed or corrected to reflect the prerequisite degree levels."
+        "field": "cycles[0].status",
+        "problem": "The status is missing and cannot be determined from the provided excerpt."
+      },
+      {
+        "field": "cycles[0].apply.url",
+        "problem": "The application URL is missing."
       }
     ],
     "fixes": {
-      "applicantStages": []
+      "cycles[0].apply.url": null
     },
-    "passedFields": [
-      "fundedLevels",
-      "fields",
-      "eligibility.nationalities",
-      "guide.steps",
-      "details",
-      "cycles[0].label"
-    ],
+    "passedFields": [],
     "provider": "gemini",
     "keyLabel": "gemini:1",
-    "warning": "same-provider-key",
-    "independent": false
+    "warning": null,
+    "independent": true
   },
   "usage": {
-    "turns": 3,
+    "turns": 1,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 7484,
-    "outputTokens": 1993
+    "inputTokens": 1836,
+    "outputTokens": 120
   }
 }
