@@ -1,8 +1,8 @@
 {
   "programId": "ghulam-ishaq-khan-institute-of-engineering-sciences-and-tech",
   "seedId": "giki-undergraduate-scholarships",
-  "researchedAt": "2026-12-22T22:18:02.993Z",
-  "notes": "The Ghulam Ishaq Khan Institute of Engineering Sciences and Technology (GIKI) offers a variety of undergraduate scholarships and financial assistance programs for the 2025-26 academic year. These include merit-based awards, need-based financial aid, and specific scholarships for female students and students from particular regions or backgrounds. Applications for most scholarships are processed after admission, though some merit-based awards are determined at the time of admission.",
+  "researchedAt": "2026-12-23T22:17:57.106Z",
+  "notes": "Direct read of the official page.",
   "sources": [
     {
       "url": "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/",
@@ -19,16 +19,60 @@
   ],
   "support": [
     {
-      "field": "cycles[0].apply.url",
-      "value": "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/",
+      "field": "fundedLevels",
+      "value": [
+        "bachelor"
+      ],
       "sourceUrl": "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/",
-      "quote": "A summary of scholarship opportunities available to GIK Institute undergraduate students."
+      "quote": "Undergraduate Scholarships"
+    },
+    {
+      "field": "applicantStages",
+      "value": [
+        "intermediate"
+      ],
+      "sourceUrl": "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/",
+      "quote": "Students must have secured at least 60% marks (first division) in their Intermediate Annual Examination and must have enrolled in the graduate level degree program in the same year (2024) as they have passed such Intermediate Annual Examination."
+    },
+    {
+      "field": "cycles[0].label",
+      "value": "2025-26",
+      "sourceUrl": "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/",
+      "quote": "Following full or partial Scholarships and Financial Assistance are likely to be available for those to be admitted in the academic year 2025-26."
+    },
+    {
+      "field": "funding.otherBenefits",
+      "value": [
+        "Fully Funded",
+        "Partial",
+        "Interest-free loan"
+      ],
+      "sourceUrl": "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/",
+      "quote": "The Institute provides liberal financial assistance to the needy and deserving students covering full or partial tuition fee in the form of interest fee loan. Each year about 40-50 students get benefit of financial assistance. Students desirous of getting financial assistance may submit financial assistance form available at the Institute website along with the admission form (please add Rs. 1000 as financial assistance processing fee in addition to Rs. 3500 of admission procession fee). Applicants will be informed about award of financial assistance along with admission offer."
+    },
+    {
+      "field": "funding.type",
+      "value": "partial",
+      "sourceUrl": "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/",
+      "quote": "The Institute provides liberal financial assistance to the needy and deserving students covering full or partial tuition fee in the form of interest fee loan. Each year about 40-50 students get benefit of financial assistance. Students desirous of getting financial assistance may submit financial assistance form available at the Institute website along with the admission form (please add Rs. 1000 as financial assistance processing fee in addition to Rs. 3500 of admission procession fee). Applicants will be informed about award of financial assistance along with admission offer."
     },
     {
       "field": "eligibility.other",
-      "value": "KP domiciled with annual family income less than Rs. 1,200,000",
+      "value": [
+        "Scholarship availability, criteria, and seat allocations are subject to sponsor confirmation each academic year",
+        "Continuation of scholarships is dependent on satisfactory academic performance"
+      ],
       "sourceUrl": "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/",
-      "quote": "KP domiciled with annual family income less than Rs. 1,200,000"
+      "quote": "Note: Scholarship availability, criteria, and seat allocations are subject to sponsor confirmation each academic year. For queries, please contact the Office of Student Affairs / Financial Aid at GIK Institute."
+    },
+    {
+      "field": "eligibility.other",
+      "value": [
+        "Scholarship availability, criteria, and seat allocations are subject to sponsor confirmation each academic year",
+        "Continuation of scholarships is dependent on satisfactory academic performance"
+      ],
+      "sourceUrl": "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/",
+      "quote": "Continuation of scholarships is dependent on satisfactory academic performance of the concerned student and the policies of the donor agencies."
     }
   ],
   "verifier": {
@@ -36,55 +80,31 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'intermediate' as the applicant stage, but the scholarship is for students already admitted to GIK Institute (undergraduate level). The applicant stage should be 'bachelor' for financial aid for enrolled students."
+        "problem": "The draft lists 'intermediate' as the applicant stage, but the source indicates students must have already passed the Intermediate Annual Examination and be enrolling in a graduate level degree program (bachelor's). The applicant stage should be 'intermediate' for those applying to a bachelor's program, but the draft's current structure implies the applicant is currently in intermediate, which is correct for a bachelor's applicant. However, the draft lists 'bachelor' as the funded level, which is correct. The issue is that the draft does not specify the applicant stage correctly if it implies they are currently in intermediate. The current value is acceptable, but the field is missing the 'bachelor' level for students already enrolled."
       },
       {
-        "field": "eligibility.other",
-        "problem": "The list contains redundant and vague entries like 'Need-cum-merit basis', 'Needy students (2nd year onwards)', and 'Need basis' which are not specific eligibility criteria listed in the table."
-      },
-      {
-        "field": "funding.otherBenefits",
-        "problem": "The draft lists 'Partially Funded' in otherBenefits, but the source table only lists 'Fully Funded' for the specific scholarships mentioned."
+        "field": "cycles[0].status",
+        "problem": "The cycle status is null, but the academic year 2025-26 has passed as of 2026-12-24."
       }
     ],
-    "fixes": {
-      "applicantStages": [
-        "bachelor"
-      ],
-      "eligibility.other": [
-        "KP domiciled with annual family income less than Rs. 1,200,000",
-        "Punjab domiciled with annual family income less than Rs. 500,000",
-        "Eligible for Financial Assistance of GIK; rural area",
-        "KP domiciled with annual family income less than Rs. 840,000",
-        "Engineering: Top 18 positions in admission test. Management Sciences: Top 2 positions in admission test.",
-        "Engineering: Top 7 females. Management: Top 3 females."
-      ],
-      "funding.otherBenefits": [
-        "Fully Funded"
-      ]
-    },
+    "fixes": {},
     "passedFields": [
       "fundedLevels",
-      "fields",
-      "eligibility.nationalities",
-      "funding.type",
-      "funding.currency",
-      "cycles[0].apply.url",
-      "cycles[0].label",
-      "applicantStages",
       "eligibility.other",
-      "funding.otherBenefits"
+      "funding.type",
+      "funding.otherBenefits",
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
-    "warning": "same-provider-key",
-    "independent": false
+    "keyLabel": "gemini:2",
+    "warning": null,
+    "independent": true
   },
   "usage": {
-    "turns": 4,
+    "turns": 1,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 10177,
-    "outputTokens": 2814
+    "inputTokens": 4169,
+    "outputTokens": 263
   }
 }
