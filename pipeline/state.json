@@ -700,7 +700,7 @@
         "2026-12-21": 70,
         "2026-12-22": 87,
         "2026-12-23": 96,
-        "2026-12-24": 35
+        "2026-12-24": 38
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -726,7 +726,7 @@
         "2026-12-21": 225179,
         "2026-12-22": 282463,
         "2026-12-23": 306702,
-        "2026-12-24": 104136
+        "2026-12-24": 110058
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -797,7 +797,7 @@
             "2026-12-21": 23,
             "2026-12-22": 29,
             "2026-12-23": 32,
-            "2026-12-24": 5
+            "2026-12-24": 7
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -823,7 +823,7 @@
             "2026-12-21": 76669,
             "2026-12-22": 90009,
             "2026-12-23": 104477,
-            "2026-12-24": 18972
+            "2026-12-24": 22775
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -914,7 +914,7 @@
             "2026-12-21": 24,
             "2026-12-22": 29,
             "2026-12-23": 32,
-            "2026-12-24": 16
+            "2026-12-24": 17
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -940,7 +940,7 @@
             "2026-12-21": 74093,
             "2026-12-22": 96009,
             "2026-12-23": 102122,
-            "2026-12-24": 44786
+            "2026-12-24": 46905
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -8540,33 +8540,33 @@
     "ministry-for-europe-and-foreign-affairs-campus-france": {
       "seedId": "france-excellence-eiffel-scholarship",
       "programId": "ministry-for-europe-and-foreign-affairs-campus-france",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
-        "eligibility.ageMax",
-        "eligibility.nationalities",
         "eligibility.other",
+        "details",
         "cycles[0].dates.deadline",
+        "cycles[0].dates.resultsDate",
         "cycles[0].label",
         "applicantStages"
       ],
       "attempts": 36,
-      "notes": "The France Excellence Eiffel Scholarship Program is a prestigious initiative managed by the Ministry for Europe and Foreign Affairs through Campus France, designed to support international students pursuing Master's or PhD degrees in France. Applications must be submitted by French higher education institutions rather than directly by students.",
+      "notes": "Direct read of the official page.",
       "sources": [
         "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
         "https://www.campusfrance.org/en"
       ],
       "sourceHashes": {
-        "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program": "a3c2df9830c3eeb58cf6db04769f588dc99b35a894b11d7bb5d0baa87cec2e07",
-        "https://www.campusfrance.org/en": "b323f51cc75cd25f83fec692e1d9d96f42f5ff36c821bae35cdbeb3182da55d6"
+        "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program": "fe1ea1136956c37ef260eb788b258613a753c29d39d5124e740a4978217ac36e",
+        "https://www.campusfrance.org/en": "d482551a006f9f567bd5faaa1c01c8147a31097e05eab78e69d07d7df7d481e5"
       },
-      "lastResearchedAt": "2026-12-22T22:18:02.993Z",
-      "turns": 133,
-      "fetches": 63,
+      "lastResearchedAt": "2026-12-23T22:17:57.106Z",
+      "turns": 134,
+      "fetches": 65,
       "searches": 10,
-      "inputTokens": 308574,
-      "outputTokens": 89208,
+      "inputTokens": 312278,
+      "outputTokens": 89307,
       "lastError": null,
       "updatedAt": "2026-12-23T22:17:57.106Z"
     },
@@ -10247,10 +10247,10 @@
     "idb-launches-joint-scholarship-programme-with-cambridge-univ-2026": {
       "seedId": "candidate:idb-launches-joint-scholarship-programme-with-cambridge-univ-2026",
       "programId": "idb-launches-joint-scholarship-programme-with-cambridge-univ-2026",
-      "status": "failed",
+      "status": "researching",
       "verification": "failed",
       "passedFields": [],
-      "attempts": 2,
+      "attempts": 3,
       "notes": "The Islamic Development Bank (IsDB) has established a joint scholarship programme with the University of Cambridge. The program is part of the IsDB's broader scholarship initiatives, which include various programs for member and non-member countries, though specific eligibility and application details for the Cambridge partnership are not detailed on the provided landing page.",
       "sources": [
         "https://www.isdb.org/news/idb-launches-joint-scholarship-programme-with-cambridge-university"
@@ -10264,8 +10264,8 @@
       "searches": 0,
       "inputTokens": 14616,
       "outputTokens": 2493,
-      "lastError": "discovered page has no scholarship evidence",
-      "updatedAt": "2026-12-22T22:18:02.993Z"
+      "lastError": null,
+      "updatedAt": "2026-12-23T22:17:57.106Z"
     },
     "application-documentation-for-intake-2026-pakistan-australia-2026": {
       "seedId": "candidate:application-documentation-for-intake-2026-pakistan-australia-2026",

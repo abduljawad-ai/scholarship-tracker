@@ -1,8 +1,8 @@
 {
   "programId": "ministry-for-europe-and-foreign-affairs-campus-france",
   "seedId": "france-excellence-eiffel-scholarship",
-  "researchedAt": "2026-12-22T22:18:02.993Z",
-  "notes": "The France Excellence Eiffel Scholarship Program is a prestigious initiative managed by the Ministry for Europe and Foreign Affairs through Campus France, designed to support international students pursuing Master's or PhD degrees in France. Applications must be submitted by French higher education institutions rather than directly by students.",
+  "researchedAt": "2026-12-23T22:17:57.106Z",
+  "notes": "Direct read of the official page.",
   "sources": [
     {
       "url": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
@@ -19,22 +19,58 @@
   ],
   "support": [
     {
-      "field": "eligibility.ageMax",
-      "value": 35,
+      "field": "details",
+      "value": [
+        {
+          "type": "paragraph",
+          "heading": "Program Overview",
+          "text": "The Eiffel Excellence Scholarship Program was established by the French Ministry for Europe and Foreign Affairs to enable French higher education institutions to attract top foreign students to enroll in their masters and PhD programs."
+        }
+      ],
       "sourceUrl": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
-      "quote": "rages applicants from foreign countries up to 29 years old at master’s level, and applicants up to 35 years old at PhD level."
+      "quote": "The Eiffel Excellence Scholarship Program was established by the French Ministry for Europe and Foreign Affairs to enable French higher education institutions to attract top foreign students to enroll in their masters and PhD programs."
+    },
+    {
+      "field": "fundedLevels",
+      "value": [
+        "master",
+        "phd"
+      ],
+      "sourceUrl": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
+      "quote": "The Eiffel Excellence Scholarship Program was established by the French Ministry for Europe and Foreign Affairs to enable French higher education institutions to attract top foreign students to enroll in their masters and PhD programs."
     },
     {
       "field": "eligibility.other",
-      "value": "Only applications submitted by French higher education institutions are accepted.",
+      "value": [
+        "applicants up to 29 years old at master’s level, and applicants up to 35 years old at PhD level",
+        "Only applications submitted by French higher education institutions are accepted."
+      ],
       "sourceUrl": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
-      "quote": "Only applications submitted by French higher education institutions are accepted."
+      "quote": "It gives opportunity to the future foreign decision-makers of the private and public sectors, in priority areas of study, and encourages applicants from foreign countries up to 29 years old at master’s level, and applicants up to 35 years old at PhD level.\n2027 Campaign Timeline\nOpening of the call for applications: October 2026\nDeadline for the reception of applications by Campus France: January 6, 2027 included.\nPublication of results: from the 12th of April, 2027\n.\nRegulations\nEiffel Programme rules – 2027 Session\nOnly applications submitted by French higher education institutions are accepted."
     },
     {
       "field": "cycles[0].dates.deadline",
       "value": "2027-01-06",
       "sourceUrl": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
       "quote": "Deadline for the reception of applications by Campus France: January 6, 2027 included."
+    },
+    {
+      "field": "cycles[0].dates.resultsDate",
+      "value": "2027-04-12",
+      "sourceUrl": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
+      "quote": "Publication of results: from the 12th of April, 2027"
+    },
+    {
+      "field": "cycles[0].label",
+      "value": "2027",
+      "sourceUrl": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
+      "quote": "Call for application 2027 is open."
+    },
+    {
+      "field": "cycles[0].status",
+      "value": "open",
+      "sourceUrl": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
+      "quote": "Call for application 2027 is open."
     }
   ],
   "verifier": {
@@ -42,11 +78,7 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the program funds master and PhD levels. Applicants for master's programs are typically at the bachelor level, and applicants for PhD programs are at the master level. The draft incorrectly includes the funded levels as applicant stages."
-      },
-      {
-        "field": "details",
-        "problem": "The text states applicants up to 29 years old at master's level, which contradicts the eligibility.ageMax field set to 35."
+        "problem": "The draft leaves applicantStages empty, but the program requires applicants to be students applying through French higher education institutions for master's or PhD programs."
       }
     ],
     "fixes": {
@@ -57,23 +89,23 @@
     },
     "passedFields": [
       "fundedLevels",
-      "eligibility.ageMax",
-      "eligibility.nationalities",
       "eligibility.other",
+      "details",
       "cycles[0].dates.deadline",
+      "cycles[0].dates.resultsDate",
       "cycles[0].label",
       "applicantStages"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:2",
-    "warning": "same-provider-key",
-    "independent": false
+    "warning": null,
+    "independent": true
   },
   "usage": {
-    "turns": 4,
+    "turns": 1,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 8738,
-    "outputTokens": 2383
+    "inputTokens": 3704,
+    "outputTokens": 99
   }
 }
