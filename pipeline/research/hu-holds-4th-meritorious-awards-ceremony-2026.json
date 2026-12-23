@@ -1,8 +1,8 @@
 {
   "programId": "hu-holds-4th-meritorious-awards-ceremony-2026",
-  "seedId": "candidate:hu-holds-4th-meritorious-awards-ceremony-2026",
-  "researchedAt": "2026-12-21T22:17:57.979Z",
-  "notes": "The Habib University Meritorious Awards ceremony is an annual event designed to recognize academic excellence and foster connections between the university and high school communities in Karachi. The program identifies noteworthy students from selected schools who demonstrate dedication, a passion for learning, and respect for their surroundings, though it does not function as a traditional scholarship application process with a public deadline.",
+  "seedId": "program:hu-holds-4th-meritorious-awards-ceremony-2026",
+  "researchedAt": "2026-12-23T22:17:57.106Z",
+  "notes": "The 4th Annual Meritorious Awards ceremony was held by Habib University in February 2017 to recognize outstanding high‑school students in Karachi and to strengthen university‑school ties. No financial award details, application process, or deadlines are provided on the page.",
   "sources": [
     {
       "url": "https://habib.edu.pk/HU-news/habib-universitys-4th-annual-meritorious-awards-ceremony-remember/",
@@ -11,46 +11,35 @@
       "class": "edu"
     }
   ],
-  "support": [
-    {
-      "field": "eligibility.other",
-      "value": "Students hailing from various schools in Karachi",
-      "sourceUrl": "https://habib.edu.pk/HU-news/habib-universitys-4th-annual-meritorious-awards-ceremony-remember/",
-      "quote": "Recognizing the good qualities and remarkable academic achievements of students hailing from various schools in Karachi, Habib University held its 4th Annual Meritorious Awards on February 3, 2017."
-    },
-    {
-      "field": "eligibility.other",
-      "value": "Selected schools who represent a dedication to excellence, a passion for learning, and a deep respect for their surroundings",
-      "sourceUrl": "https://habib.edu.pk/HU-news/habib-universitys-4th-annual-meritorious-awards-ceremony-remember/",
-      "quote": "The ceremony continued its tradition of rewarding talent and skills by identifying noteworthy students from selected schools who represent a dedication to excellence, a passion for learning, and a deep respect for their surroundings."
-    }
-  ],
+  "support": [],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].status",
-        "problem": "The provided source describes a past event from 2017 and does not indicate an active or upcoming scholarship cycle."
+        "field": "title",
+        "problem": "The title implies this is a scholarship, but the source describes an awards ceremony for high school students, not a financial aid scholarship program."
+      },
+      {
+        "field": "cycles",
+        "problem": "The source describes a one-time event in 2017, not an ongoing scholarship cycle."
       }
     ],
     "fixes": {},
     "passedFields": [
       "eligibility.nationalities",
-      "eligibility.other",
-      "funding.otherBenefits",
       "details",
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
-    "warning": "same-provider-key",
-    "independent": false
+    "keyLabel": "gemini:8",
+    "warning": null,
+    "independent": true
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 7128,
-    "outputTokens": 1803
+    "inputTokens": 7037,
+    "outputTokens": 2284
   }
 }
