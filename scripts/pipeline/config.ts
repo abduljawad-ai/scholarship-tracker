@@ -98,6 +98,16 @@ function readEngine(value: string | undefined): PipelineEngine {
   throw new ConfigError(`PIPELINE_ENGINE must be loop or single-pass, not "${value}"`)
 }
 
+function readScrapers(value: string | undefined): boolean {
+  // Direct scrapers replace the extraction model for known official sites.
+  // On by default; set PIPELINE_SCRAPERS=off to roll back to the model path.
+  if (value === undefined || value.trim() === "") return true
+  const normalized = value.trim().toLowerCase()
+  if (["off", "false", "0", "no"].includes(normalized)) return false
+  if (["on", "true", "1", "yes"].includes(normalized)) return true
+  throw new ConfigError(`PIPELINE_SCRAPERS must be on or off, not "${value}"`)
+}
+
 function readPositiveInt(
   env: Record<string, string | undefined>,
   name: string,
@@ -268,6 +278,7 @@ export function loadConfig(
     promptsDir: resolve("pipeline/prompts"),
     profile,
     engine: readEngine(env.PIPELINE_ENGINE),
+    scrapers: readScrapers(env.PIPELINE_SCRAPERS),
     singlePass: {
       maxCandidates: 8,
       maxFetches: 4,

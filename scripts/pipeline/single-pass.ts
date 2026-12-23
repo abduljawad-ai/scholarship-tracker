@@ -10,6 +10,8 @@ import { gateDraft } from "./gate"
 import { toJsonSchema } from "./json-schema"
 import { packPages } from "./pack"
 import { fetchCandidates, officialCandidates, type FetchPage } from "./prefetch"
+import { hostAllowed } from "./provenance"
+import { scraperFor } from "./scrapers/registry"
 import { loadPrompt, renderPrompt } from "./prompts"
 import { ProvidersExhaustedError } from "./router"
 import { buildDateShortlist } from "./scan"
@@ -184,10 +186,15 @@ export async function runSinglePass(deps: SinglePassDeps): Promise<SinglePassOut
     return fail("blocked", "no official candidate page")
   }
 
-  // 2. Route. One cheap call only when there is a real choice to make.
+  // 2. Route. One cheap call only when there is a real choice to make. A
+  //    known official site with a scraper skips the route call: the scraper
+  //    reads the registry pages itself, and the route runs only if the
+  //    scraper cannot read the page and the model path takes over.
   const maxFetches = config.singlePass.maxFetches
-  let chosen = candidates.slice(0, maxFetches)
-  if (candidates.length > 1) {
+  const scraper = config.scrapers ? scraperFor(seed) : null
+  const runRoute = async (): Promise<string[]> => {
+    const picked = candidates.slice(0, maxFetches)
+    if (candidates.length <= 1) return picked
     const routeRequest = buildRouteRequest(seed, candidates, maxFetches, config)
     if (spend()) {
       const outcome = await askOnce(askDeps, routeRequest, 256)
@@ -196,16 +203,16 @@ export async function runSinglePass(deps: SinglePassDeps): Promise<SinglePassOut
         try {
           const parsed = RouteSchema.parse(parseObject(outcome.response.text))
           const allowed = new Map(candidates.map((url) => [normalizeUrl(url), url]))
-          const picked: string[] = []
+          const selected: string[] = []
           for (const raw of parsed.urls) {
             const url = allowed.get(normalizeUrl(raw))
-            if (url && !picked.includes(url)) picked.push(url)
-            if (picked.length >= maxFetches) break
+            if (url && !selected.includes(url)) selected.push(url)
+            if (selected.length >= maxFetches) break
           }
-          if (picked.length === 0) {
+          if (selected.length === 0) {
             result.warnings.push("route reply named no candidate; read the registry order")
           } else {
-            chosen = picked
+            return selected
           }
         } catch (err) {
           result.warnings.push(
@@ -224,7 +231,9 @@ export async function runSinglePass(deps: SinglePassDeps): Promise<SinglePassOut
     } else {
       result.warnings.push("route skipped: provider-call ceiling reached")
     }
+    return picked
   }
+  const chosen = scraper ? candidates.slice(0, maxFetches) : await runRoute()
 
   // 3. Prefetch. At most four pages; a failed fetch is a warning.
   const prefetched = await fetchCandidates(chosen, fetchPage, seed.officialUrl, maxFetches)
@@ -236,75 +245,164 @@ export async function runSinglePass(deps: SinglePassDeps): Promise<SinglePassOut
   }
   const pageMap = new Map(pages.map((page) => [page.finalUrl, page]))
 
-  // 4. Pack. Deadline window first, then apply, eligibility and money.
-  const pack = packPages(
-    pages.map((page) => ({ url: page.finalUrl, text: page.text })),
-    { totalChars: config.singlePass.packChars, pageChars: config.singlePass.pageChars },
-  )
-  result.pack = { chars: pack.text.length, pages: pack.pages.length, deadlineFirst: pack.deadlineFirst }
-  // The pack keeps windows around keywords. The shortlist reads the whole page
-  // so a date the windows miss still reaches the model, verbatim.
-  const shortlist = buildDateShortlist(
-    pages.map((page) => ({ url: page.finalUrl, text: page.text })),
-  )
-
-  // 5. Extract. One call, one schema, and at most one retry while leaving a
-  //    call for verification.
-  const maxExtractAttempts = Math.min(2, Math.max(1, maxCalls - 1 - result.calls))
+  const today = todayInPakistan(new Date())
   let draft: ProgramDraft | null = null
-  for (let attempt = 0; attempt < maxExtractAttempts; attempt += 1) {
-    if (!spend()) break
-    const extractRequest: AiRequest = {
-      task: "extract",
-      ...buildFinalizeRequest({
-        seed,
-        existingTitle: deps.existing?.title ?? null,
-        notes: result.notes || "Single pass: read the official pages below.",
-        evidence: pack.text,
-        shortlist,
-        budget: { turns: 3, fetches: maxFetches, searches: 0 },
-        spent: { turns: 0, fetches: result.fetches, searches: 0 },
-        budgetNote: "single pass — no more pages will be read",
-        promptsDir: config.promptsDir,
-      }),
-      responseSchema: TURN_RESPONSE_SCHEMA,
-      temperature: 0,
-      maxOutputTokens: 4_096,
-    }
+  let usedScraper = false
+  let pack: ReturnType<typeof packPages> | null = null
+  let shortlist: ReturnType<typeof buildDateShortlist> | null = null
 
-    const outcome = await askOnce(askDeps, extractRequest, 4_096)
-    if (!outcome.ok) {
-      if (outcome.kind === "capacity") {
-        result.calls -= 1
-        return fail("budget", "no-capacity")
+  // 3b. Direct scraper. A known official site is read without the extraction
+  //     model. Extra section pages go through the same robots-checked,
+  //     provenance-tracked fetch, capped at a small fixed number.
+  if (scraper) {
+    let extraFetches = 0
+    const maxExtraFetches = 8
+    const scraperFetch = async (url: string, from: string): Promise<Observation> => {
+      if (!hostAllowed(url, seed.officialHosts)) {
+        throw new Error(`off-host fetch refused: ${url}`)
       }
-      result.warnings.push(
-        `extract failed: ${outcome.error instanceof Error ? outcome.error.message : String(outcome.error)}`,
+      const key = normalizeUrl(url)
+      const cached = pages.find(
+        (page) => normalizeUrl(page.finalUrl) === key || normalizeUrl(page.url) === key,
       )
-      continue
+      if (cached) return cached
+      if (extraFetches >= maxExtraFetches) {
+        throw new Error("scraper extra-fetch limit reached")
+      }
+      extraFetches += 1
+      const page = await fetchPage(url, from)
+      result.fetches += 1
+      const finalKey = normalizeUrl(page.finalUrl)
+      const known = pages.some((existing) => normalizeUrl(existing.finalUrl) === finalKey)
+      if (!known) {
+        pages.push(page)
+        pageMap.set(page.finalUrl, page)
+      }
+      return page
     }
-    recordUsage(outcome.response)
-    result.provider = outcome.response.providerId
-    result.keyLabel = outcome.response.keyLabel ?? null
 
     try {
-      const parsed = parseAgentTurn(outcome.response.text)
-      result.notes = parsed.notes
-      const gated = gateDraft(parsed.draft ?? null, parsed.support ?? [], pageMap)
-      result.quoteDrops += gated.dropped
-      result.support = gated.support
-      draft = gated.draft
-      // The model can emit `title: null`; a missing title is not a reason to crash.
-      if (!draft || (draft.title ?? "").trim() === "" || draft.cycles.length === 0) {
-        draft = null
-        result.warnings.push("extract reply had no usable draft")
-        continue
+      const scraped = await scraper.scrape({
+        seed,
+        pages,
+        today,
+        existing: deps.existing,
+        warnings: result.warnings,
+        fetch: scraperFetch,
+      })
+      if (scraped) {
+        const gated = gateDraft(scraped.draft, scraped.support, pageMap)
+        result.quoteDrops += gated.dropped
+        if (
+          gated.draft &&
+          (gated.draft.title ?? "").trim() !== "" &&
+          gated.draft.cycles.length > 0
+        ) {
+          draft = gated.draft
+          result.support = gated.support
+          result.notes = "Direct read of the official page."
+          usedScraper = true
+        } else {
+          result.warnings.push(`scraper ${scraper.id} produced no usable draft`)
+        }
       }
-      break
     } catch (err) {
       result.warnings.push(
-        `extract reply unparsed: ${err instanceof Error ? err.message : String(err)}`,
+        `scraper ${scraper.id} failed: ${err instanceof Error ? err.message : String(err)}`,
       )
+    }
+
+    // Fallback to the model path: route the already-fetched candidates so the
+    // pack keeps the pages the route chose.
+    if (!usedScraper && candidates.length > 1) {
+      const routed = await runRoute()
+      const picked = new Set(routed.map((url) => normalizeUrl(url)))
+      const kept = pages.filter(
+        (page) => picked.has(normalizeUrl(page.finalUrl)) || picked.has(normalizeUrl(page.url)),
+      )
+      if (kept.length > 0) {
+        pages.length = 0
+        pages.push(...kept)
+        pageMap.clear()
+        for (const page of pages) pageMap.set(page.finalUrl, page)
+      }
+    }
+  }
+
+  if (!draft) {
+    // 4. Pack. Deadline window first, then apply, eligibility and money.
+    pack = packPages(
+      pages.map((page) => ({ url: page.finalUrl, text: page.text })),
+      { totalChars: config.singlePass.packChars, pageChars: config.singlePass.pageChars },
+    )
+    result.pack = {
+      chars: pack.text.length,
+      pages: pack.pages.length,
+      deadlineFirst: pack.deadlineFirst,
+    }
+    // The pack keeps windows around keywords. The shortlist reads the whole
+    // page so a date the windows miss still reaches the model, verbatim.
+    shortlist = buildDateShortlist(
+      pages.map((page) => ({ url: page.finalUrl, text: page.text })),
+    )
+
+    // 5. Extract. One call, one schema, and at most one retry while leaving a
+    //    call for verification.
+    const maxExtractAttempts = Math.min(2, Math.max(1, maxCalls - 1 - result.calls))
+    for (let attempt = 0; attempt < maxExtractAttempts; attempt += 1) {
+      if (!spend()) break
+      const extractRequest: AiRequest = {
+        task: "extract",
+        ...buildFinalizeRequest({
+          seed,
+          existingTitle: deps.existing?.title ?? null,
+          notes: result.notes || "Single pass: read the official pages below.",
+          evidence: pack.text,
+          shortlist,
+          budget: { turns: 3, fetches: maxFetches, searches: 0 },
+          spent: { turns: 0, fetches: result.fetches, searches: 0 },
+          budgetNote: "single pass — no more pages will be read",
+          promptsDir: config.promptsDir,
+        }),
+        responseSchema: TURN_RESPONSE_SCHEMA,
+        temperature: 0,
+        maxOutputTokens: 4_096,
+      }
+
+      const outcome = await askOnce(askDeps, extractRequest, 4_096)
+      if (!outcome.ok) {
+        if (outcome.kind === "capacity") {
+          result.calls -= 1
+          return fail("budget", "no-capacity")
+        }
+        result.warnings.push(
+          `extract failed: ${outcome.error instanceof Error ? outcome.error.message : String(outcome.error)}`,
+        )
+        continue
+      }
+      recordUsage(outcome.response)
+      result.provider = outcome.response.providerId
+      result.keyLabel = outcome.response.keyLabel ?? null
+
+      try {
+        const parsed = parseAgentTurn(outcome.response.text)
+        result.notes = parsed.notes
+        const gated = gateDraft(parsed.draft ?? null, parsed.support ?? [], pageMap)
+        result.quoteDrops += gated.dropped
+        result.support = gated.support
+        draft = gated.draft
+        // The model can emit `title: null`; a missing title is not a reason to crash.
+        if (!draft || (draft.title ?? "").trim() === "" || draft.cycles.length === 0) {
+          draft = null
+          result.warnings.push("extract reply had no usable draft")
+          continue
+        }
+        break
+      } catch (err) {
+        result.warnings.push(
+          `extract reply unparsed: ${err instanceof Error ? err.message : String(err)}`,
+        )
+      }
     }
   }
 
@@ -327,7 +425,6 @@ export async function runSinglePass(deps: SinglePassDeps): Promise<SinglePassOut
 
   // 6. Verify. The same pack and the extractor's draft; the verifier may
   //    reject fields, and its fixes already pass the normalized quote gate.
-  const today = todayInPakistan(new Date())
   let verification: VerifyResult
   try {
     verification = await verifyProgram({
@@ -336,7 +433,7 @@ export async function runSinglePass(deps: SinglePassDeps): Promise<SinglePassOut
       support: result.support,
       sources: result.sources,
       excerpts: pages,
-      researchProvider: result.provider ?? "gemini",
+      researchProvider: result.provider ?? null,
       promptsDir: config.promptsDir,
       today,
     })
@@ -356,8 +453,16 @@ export async function runSinglePass(deps: SinglePassDeps): Promise<SinglePassOut
   if (verification.turns > 0) result.turns += verification.turns
 
   // 7. One repair call for the rejected fields only. A repaired value enters
-  //    the draft only when its quote survives the same normalized gate.
-  if (!verification.ok && verification.problems.length > 0 && result.calls < maxCalls) {
+  //    the draft only when its quote survives the same normalized gate. A
+  //    scraper draft is not repaired: the scraper has no model to ask again.
+  if (
+    !usedScraper &&
+    !verification.ok &&
+    verification.problems.length > 0 &&
+    result.calls < maxCalls &&
+    pack &&
+    shortlist
+  ) {
     const rejected = new Set(verification.problems.map((problem) => problem.field))
     const problems = verification.problems
       .map((problem) => `- ${problem.field}: ${problem.problem}`)

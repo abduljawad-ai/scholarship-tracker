@@ -1,4 +1,4 @@
-import { cpSync, mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { describe, expect, test, vi } from 'vitest'
@@ -402,6 +402,107 @@ describe('runPipeline', () => {
     expect(result.summary.published).toHaveLength(1)
     expect(result.summary.failed).toEqual([])
     expect(result.report.sessions[0]!.verification).toBe('partial')
+  })
+
+  test('a zero-pass verification never wipes an existing verified program', async () => {
+    const base = deps({ dryRun: false })
+    base.config.engine = 'single-pass'
+    const sydney = {
+      programId: 'university-of-sydney',
+      title: 'University of Sydney Scholarships',
+      provider: 'University of Sydney',
+      providerType: 'university',
+      country: 'Australia',
+      officialUrl: 'https://www.sydney.edu.au/scholarships/',
+      fundedLevels: ['bachelor', 'master'],
+      applicantStages: ['intermediate'],
+      fields: ['All coursework degrees'],
+      eligibility: {
+        nationalities: ['PK'],
+        ageMax: null,
+        minDegree: null,
+        minMarks: null,
+        englishTest: null,
+        experienceYears: null,
+        other: ['Must be an international student'],
+      },
+      funding: {
+        type: 'partial',
+        tuitionCovered: false,
+        monthlyStipend: null,
+        currency: 'AUD',
+        otherBenefits: ['$60,000 payable for one year'],
+      },
+      guide: { steps: [], documents: [], tips: [], timeline: [] },
+      cycles: [
+        {
+          cycleId: '2027',
+          label: 'Semester 1, 2027',
+          dates: { opens: null, deadline: '2026-11-16', resultsDate: null, studyStart: null },
+          status: 'closed',
+          apply: { url: null, portalName: null, fee: null },
+        },
+      ],
+      sources: [
+        {
+          url: 'https://www.sydney.edu.au/scholarships/',
+          title: null,
+          lastVerified: '2026-12-01',
+        },
+      ],
+      verification: 'verified',
+      grades: [],
+      firstSeen: '2026-12-01T00:00:00.000Z',
+      lastUpdated: '2026-12-01T00:00:00.000Z',
+    }
+    const programPath = path.join(base.config.dataDir, 'university-of-sydney.json')
+    writeFileSync(programPath, JSON.stringify(sydney))
+    const fixture = readFileSync(
+      new URL('../fixtures/scrapers/sydney/scholarships.txt', import.meta.url),
+      'utf8',
+    )
+    const complete = vi.fn(async (request: AiRequest): Promise<AiResponse> => {
+      expect(request.task).toBe('verify')
+      return {
+        text: JSON.stringify({
+          ok: false,
+          problems: [{ field: 'cycles[0].label', problem: 'no source fact' }],
+          fixes: {},
+        }),
+        providerId: 'gemini',
+        model: 'test',
+        keyLabel: 'gemini:1',
+        usage: { inputTokens: 5, outputTokens: 2 },
+      }
+    })
+
+    await runPipeline({
+      ...base,
+      seeds: [
+        seed({
+          seedId: 'usyd-international-scholarships',
+          programId: 'university-of-sydney',
+          title: sydney.title,
+          provider: sydney.provider,
+          country: sydney.country,
+          officialUrl: sydney.officialUrl,
+          officialHosts: ['sydney.edu.au'],
+          pageUrls: [sydney.officialUrl],
+        }),
+      ],
+      complete,
+      fetchPage: async (url: string) => ({ ...PAGE, url, finalUrl: url, text: fixture }),
+    } as never)
+
+    const stored = JSON.parse(readFileSync(programPath, 'utf8'))
+    expect(stored.verification).toBe('verified')
+    expect(stored.fundedLevels).toEqual(['bachelor', 'master'])
+    expect(stored.applicantStages).toEqual(['intermediate'])
+    expect(stored.fields).toEqual(['All coursework degrees'])
+    expect(stored.funding.type).toBe('partial')
+    expect(stored.funding.currency).toBe('AUD')
+    expect(stored.eligibility.other).toEqual(['Must be an international student'])
+    expect(stored.cycles[0].dates.deadline).toBe('2026-11-16')
   })
 
   test('does not publish an unverified draft with no title identity', async () => {

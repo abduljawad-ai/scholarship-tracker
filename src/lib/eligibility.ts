@@ -89,6 +89,11 @@ export function evaluateEligibility(
     "worldwide",
     "international",
     "all-nationalities",
+    "all countries",
+    "every country",
+    "any country",
+    "all nationalities",
+    "any nationality",
   ])
   const nationalityOk =
     nationalities.length === 0 ||

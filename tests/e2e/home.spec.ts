@@ -112,8 +112,12 @@ test('a home card names Open, Upcoming or Closed, never Active', async ({ page }
 })
 
 test('an upcoming card shows its opening date, not days left', async ({ page }) => {
-  await page.goto('/?cycle=upcoming')
-  const pill = page.locator('[data-countdown][data-countdown-state="upcoming"]').first()
+  // The upcoming group is larger than one page and most providers list no
+  // opening date, so target a programme whose official page does list one.
+  await page.goto('/?cycle=upcoming&q=Swedish')
+  const card = page.getByTestId('card-swedish-institute-si-government-of-sweden')
+  await expect(card).toBeVisible()
+  const pill = card.locator('[data-countdown][data-countdown-state="upcoming"]')
   await expect(pill).toBeVisible()
   await expect(pill).toContainText(/^Opens \d/)
   await expect(pill).not.toContainText(/days left/)

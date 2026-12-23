@@ -737,7 +737,10 @@ export async function runPipeline(options: OrchestratorOptions): Promise<Orchest
       }
       // Set when a no-passed-fields draft is published to the unverified tier.
       let unverified = false
-      if (verification.passedFields.length === 0) {
+      // An existing record never falls through to the unverified tier on a
+      // zero-pass draft: publishDraft keeps the stored facts when no field
+      // passed. Only a brand-new program is shown, badged, as unverified.
+      if (verification.passedFields.length === 0 && existing === null) {
         // Fail-closed for verified facts, but a draft the verifier actually ran
         // against a real source is still worth showing — as an unverified
         // listing, clearly badged, never as confirmed fact. A verifier crash
@@ -790,7 +793,10 @@ export async function runPipeline(options: OrchestratorOptions): Promise<Orchest
         config,
         today,
         now,
-        verification: unverified || seed.verification === "unverified" ? "unverified" : undefined,
+        verification:
+          unverified || (seed.verification === "unverified" && verification.passedFields.length > 0)
+            ? "unverified"
+            : undefined,
       })
       const discoveryProblem = seed.discovered ? discoveredProgramProblem(program, now) : null
       if (discoveryProblem !== null) {

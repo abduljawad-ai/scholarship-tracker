@@ -202,6 +202,16 @@ test('the research engine defaults to single-pass and accepts the loop rollback'
   expect(() => loadConfig({ PIPELINE_ENGINE: 'turbo' }, '/srv/app')).toThrow(ConfigError)
 })
 
+test('scrapers are on by default and PIPELINE_SCRAPERS=off disables them', () => {
+  expect(loadConfig({}, '/srv/app').scrapers).toBe(true)
+  expect(loadConfig({ PIPELINE_SCRAPERS: '' }, '/srv/app').scrapers).toBe(true)
+  expect(loadConfig({ PIPELINE_SCRAPERS: 'on' }, '/srv/app').scrapers).toBe(true)
+  expect(loadConfig({ PIPELINE_SCRAPERS: 'off' }, '/srv/app').scrapers).toBe(false)
+  expect(loadConfig({ PIPELINE_SCRAPERS: 'false' }, '/srv/app').scrapers).toBe(false)
+  expect(loadConfig({ PIPELINE_SCRAPERS: '0' }, '/srv/app').scrapers).toBe(false)
+  expect(() => loadConfig({ PIPELINE_SCRAPERS: 'turbo' }, '/srv/app')).toThrow(ConfigError)
+})
+
 test('the single-pass limits keep the four-page, 8k pack defaults', () => {
   expect(loadConfig({}, '/srv/app').singlePass).toEqual({
     maxCandidates: 8,

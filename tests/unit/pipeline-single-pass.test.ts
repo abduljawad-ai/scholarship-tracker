@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { describe, expect, test, vi } from 'vitest'
 import { loadConfig } from '../../scripts/pipeline/config'
 import { RateLimitScheduler } from '../../scripts/pipeline/scheduler'
@@ -83,9 +84,14 @@ function page(url: string, text = PAGE_TEXT): Observation {
   return { url, finalUrl: url, status: 200, title: null, text, truncated: false, hash: 'h' }
 }
 
-function config() {
+function config(env: Record<string, string | undefined> = {}) {
   const loaded = loadConfig(
-    { GEMINI_API_KEY_1: 'g1', GEMINI_API_KEY_2: 'g2', PIPELINE_ENGINE: 'single-pass' },
+    {
+      GEMINI_API_KEY_1: 'g1',
+      GEMINI_API_KEY_2: 'g2',
+      PIPELINE_ENGINE: 'single-pass',
+      ...env,
+    },
     '/srv/app',
   )
   loaded.promptsDir = new URL('../../pipeline/prompts', import.meta.url).pathname
@@ -390,5 +396,78 @@ describe('runSinglePass', () => {
     // A TypeError would be swallowed by the extract retry and surface as an
     // "unparsed" warning. A guarded null is a normal empty draft.
     expect(outcome.result.warnings.join(' ')).not.toContain('unparsed')
+  })
+
+  test('reads a known site with the scraper and calls only the verifier', async () => {
+    const fixture = readFileSync(
+      new URL('../fixtures/scrapers/chevening/pakistan.txt', import.meta.url),
+      'utf8',
+    )
+    const { complete, prompts } = scripted({})
+    const outcome = await runSinglePass({
+      ...deps(),
+      complete,
+      fetchPage: async (url: string) => page(url, fixture),
+    } as never)
+
+    expect(outcome.result.status).toBe('finished')
+    // One candidate, so no route call; the scraper replaces extract and repair.
+    expect(outcome.result.calls).toBe(1)
+    expect(outcome.result.turns).toBe(1)
+    expect(prompts.map((request) => request.task)).toEqual(['verify'])
+    expect(outcome.result.provider).toBeNull()
+    expect(outcome.result.notes).toMatch(/Direct read/)
+    expect(outcome.result.draft?.cycles[0]!.status).toBe('closed')
+    expect(outcome.result.draft?.cycles[0]!.label).toBe('2027-2028')
+    expect(outcome.result.draft?.cycles[0]!.apply.url).toBeNull()
+    expect(outcome.verification?.independent).toBe(true)
+    expect(outcome.verification?.warning).toBeNull()
+    expect(
+      outcome.result.support.some((fact) => fact.field === 'cycles[0].status'),
+    ).toBe(true)
+  })
+
+  test('does not repair a rejected field on a scraper draft', async () => {
+    const fixture = readFileSync(
+      new URL('../fixtures/scrapers/chevening/pakistan.txt', import.meta.url),
+      'utf8',
+    )
+    const verdict = {
+      ok: false,
+      problems: [{ field: 'cycles[0].status', problem: 'the page says closed' }],
+      fixes: {},
+    }
+    const { complete, prompts } = scripted({ verify: verdict })
+    const outcome = await runSinglePass({
+      ...deps(),
+      complete,
+      fetchPage: async (url: string) => page(url, fixture),
+    } as never)
+
+    expect(outcome.result.status).toBe('finished')
+    expect(outcome.result.calls).toBe(1)
+    expect(prompts.map((request) => request.task)).toEqual(['verify'])
+    expect(prompts.some((request) => request.user.includes('repair turn'))).toBe(false)
+    expect(outcome.result.draft?.cycles[0]!.status).toBe('closed')
+  })
+
+  test('PIPELINE_SCRAPERS=off sends a known site to the extraction model', async () => {
+    const fixture = readFileSync(
+      new URL('../fixtures/scrapers/chevening/pakistan.txt', import.meta.url),
+      'utf8',
+    )
+    const { complete, prompts } = scripted({})
+    const outcome = await runSinglePass({
+      ...deps({ config: config({ PIPELINE_SCRAPERS: 'off' }) }),
+      complete,
+      fetchPage: async (url: string) => page(url, fixture),
+    } as never)
+
+    expect(outcome.result.status).toBe('finished')
+    expect(outcome.result.calls).toBe(2)
+    expect(prompts.map((request) => request.task)).toEqual(['extract', 'verify'])
+    expect(outcome.result.provider).toBe('gemini')
+    expect(outcome.result.notes).toBe('read the page')
+    expect(outcome.result.draft?.title).toBe('Chevening Scholarship')
   })
 })

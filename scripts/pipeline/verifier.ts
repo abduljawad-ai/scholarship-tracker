@@ -604,7 +604,8 @@ export interface VerifyDeps {
   support: SupportFact[]
   sources: SourceNote[]
   excerpts: Observation[]
-  researchProvider: ProviderId
+  /** Null when a direct scraper produced the draft, so no AI research ran. */
+  researchProvider: ProviderId | null
   promptsDir: string
   today: string
   repair?: (problems: VerifyProblem[]) => Promise<ProgramDraft | null>
@@ -628,7 +629,7 @@ export async function verifyProgram(deps: VerifyDeps): Promise<VerifyResult> {
       problems: [],
       fixes: {},
       passedFields: [],
-      provider: deps.researchProvider,
+      provider: deps.researchProvider ?? "gemini",
       keyLabel: null,
       warning: "no excerpts",
       independent: false,
@@ -651,7 +652,7 @@ export async function verifyProgram(deps: VerifyDeps): Promise<VerifyResult> {
       // No verifier means no field is verified: fail closed, never publish on
       // the strength of the research model alone.
       passedFields: [],
-      provider: deps.researchProvider,
+      provider: deps.researchProvider ?? "gemini",
       keyLabel: null,
       independent: false,
       turns: 0,
@@ -665,7 +666,9 @@ export async function verifyProgram(deps: VerifyDeps): Promise<VerifyResult> {
   }
   const provider = response.providerId
   const warning =
-    provider === deps.researchProvider ? "same-provider-key" : null
+    deps.researchProvider !== null && provider === deps.researchProvider
+      ? "same-provider-key"
+      : null
 
   let answer
   try {
@@ -700,7 +703,7 @@ export async function verifyProgram(deps: VerifyDeps): Promise<VerifyResult> {
     provider,
     keyLabel: response.keyLabel ?? null,
     warning,
-    independent: provider !== deps.researchProvider,
+    independent: deps.researchProvider === null || provider !== deps.researchProvider,
     turns: 1,
   }
 }

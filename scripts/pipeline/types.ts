@@ -284,6 +284,8 @@ export interface PipelineConfig {
   profile: PipelineProfile
   /** Research engine: the tool loop (default) or the single-pass prefetch. */
   engine: PipelineEngine
+  /** Per-site scrapers run before any extraction model. PIPELINE_SCRAPERS=off disables. */
+  scrapers: boolean
   /** Limits for the single-pass engine; unused by the loop. */
   singlePass: {
     maxCandidates: number
