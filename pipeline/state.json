@@ -689,7 +689,7 @@
         "2026-12-21": 70,
         "2026-12-22": 87,
         "2026-12-23": 96,
-        "2026-12-24": 6
+        "2026-12-24": 7
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -715,7 +715,7 @@
         "2026-12-21": 225179,
         "2026-12-22": 282463,
         "2026-12-23": 306702,
-        "2026-12-24": 25038
+        "2026-12-24": 28639
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -844,7 +844,7 @@
             "2026-12-21": 23,
             "2026-12-22": 29,
             "2026-12-23": 32,
-            "2026-12-24": 2
+            "2026-12-24": 3
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -870,7 +870,7 @@
             "2026-12-21": 74417,
             "2026-12-22": 96445,
             "2026-12-23": 100103,
-            "2026-12-24": 10938
+            "2026-12-24": 14539
           },
           "cooldownUntil": "2026-12-19T22:29:00.020Z",
           "lastError": "lease failed",
@@ -7053,13 +7053,13 @@
     "higher-education-commission-hec-pakistan-pm-youth-programme": {
       "seedId": "hec-pmnls-laptop-scheme",
       "programId": "higher-education-commission-hec-pakistan-pm-youth-programme",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "eligibility.nationalities",
         "cycles[0].label"
       ],
-      "attempts": 11,
+      "attempts": 12,
       "notes": "The Prime Minister's National Laptop Scheme (PMNLS) is a government initiative in Pakistan aimed at providing laptops to eligible Pakistani students, but the provided excerpts contain no specific details on dates, eligibility criteria, or application procedures.",
       "sources": [
         "https://www.hec.gov.pk/english/services/students/pmnls/Pages/default.aspx",
@@ -7076,7 +7076,7 @@
       "inputTokens": 58103,
       "outputTokens": 16847,
       "lastError": null,
-      "updatedAt": "2026-12-22T22:18:02.993Z"
+      "updatedAt": "2026-12-23T22:17:57.106Z"
     },
     "pakistan-bait-ul-mal-pbm-government-of-pakistan": {
       "seedId": "pbm-individual-financial-assistance-education",
@@ -9186,18 +9186,17 @@
       "passedFields": [
         "fundedLevels",
         "applicantStages",
-        "fields",
-        "eligibility.nationalities",
         "eligibility.other",
         "funding.type",
         "funding.otherBenefits",
-        "details",
+        "guide.steps",
+        "cycles[0].dates.opens",
         "cycles[0].dates.deadline",
         "cycles[0].apply.url",
         "cycles[0].label"
       ],
-      "attempts": 32,
-      "notes": "The LUMS National Outreach Programme (NOP) is a scholarship initiative established in 2001 to provide financial assistance for undergraduate studies at the Lahore University of Management Sciences. It targets academically exceptional students across Pakistan who have completed their Matriculation or FA/FSc, aiming to promote cultural diversity and inclusion by extending access to world-class education.",
+      "attempts": 33,
+      "notes": "Direct read of the official page.",
       "sources": [
         "https://nop.lums.edu.pk/",
         "https://lums.edu.pk/financial-aid"
@@ -9209,14 +9208,14 @@
         "https://nopscs.lums.edu.pk/application/index.php": "5ba3afbea68cea7a527684ce798af12f2dbc860813397561674053b7d79b3f6c",
         "https://lums.edu.pk/financial-aid": "ca4c835cf95504624981400796dc1ba2018e255bd35789b5447ae166e0db0734"
       },
-      "lastResearchedAt": "2026-12-22T22:18:02.993Z",
-      "turns": 118,
-      "fetches": 64,
+      "lastResearchedAt": "2026-12-23T22:17:57.106Z",
+      "turns": 119,
+      "fetches": 66,
       "searches": 4,
-      "inputTokens": 242989,
-      "outputTokens": 54231,
+      "inputTokens": 246568,
+      "outputTokens": 54253,
       "lastError": null,
-      "updatedAt": "2026-12-22T22:18:02.993Z"
+      "updatedAt": "2026-12-23T22:17:57.106Z"
     },
     "usefp-global-ugrad-pakistan": {
       "seedId": "usefp-global-ugrad-pakistan",
