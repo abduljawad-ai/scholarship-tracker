@@ -1,8 +1,8 @@
 {
   "programId": "gates-cambridge-trust-bill-melinda-gates-foundation",
   "seedId": "gates-cambridge-scholarship",
-  "researchedAt": "2026-12-22T22:18:02.993Z",
-  "notes": "The Gates Cambridge Scholarship is an international programme at the University of Cambridge for outstanding postgraduate students who demonstrate social leadership and a commitment to improving the lives of others. Established in 2000 with a gift from the Gates Foundation, the scholarship supports postgraduate study across various fields.",
+  "researchedAt": "2026-12-23T22:17:57.106Z",
+  "notes": "Direct read of the official page.",
   "sources": [
     {
       "url": "https://www.gatescambridge.org/",
@@ -13,48 +13,48 @@
   ],
   "support": [
     {
-      "field": "eligibility.nationalities",
+      "field": "details",
       "value": [
-        "PK"
+        {
+          "type": "paragraph",
+          "heading": "About the Scholarship",
+          "text": "Gates Cambridge is an international scholarship programme at the University of Cambridge for outstanding postgraduate students who share a potential for social leadership and a desire to improve the lives of others. At its heart are our values of Community, Learning, Internationality, Compassion and Change."
+        }
       ],
       "sourceUrl": "https://www.gatescambridge.org/",
-      "quote": "Gates Cambridge is an international scholarship programme"
+      "quote": "Gates Cambridge is an international scholarship programme at the University of Cambridge for outstanding postgraduate students who share a potential for social leadership and a desire to improve the lives of others. At its heart are our values of Community, Learning, Internationality, Compassion and Change."
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "applicantStages",
-        "problem": "The applicant must hold a bachelor's degree to apply for a master's or PhD, so applicantStages should be 'bachelor' only, not 'master'."
+        "field": "fundedLevels",
+        "problem": "The field is empty but the scholarship is for postgraduate students."
       },
       {
-        "field": "eligibility.nationalities",
-        "problem": "The provided text does not confirm that Pakistani students are eligible."
+        "field": "applicantStages",
+        "problem": "The field is empty but the scholarship is for postgraduate students."
+      },
+      {
+        "field": "cycles[0]",
+        "problem": "The cycle information is empty."
       }
     ],
-    "fixes": {
-      "eligibility.nationalities": []
-    },
+    "fixes": {},
     "passedFields": [
-      "fundedLevels",
-      "fields",
-      "eligibility.other",
-      "funding.type",
-      "details",
-      "cycles[0].label",
-      "eligibility.nationalities"
+      "details"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
-    "warning": "same-provider-key",
-    "independent": false
+    "keyLabel": "gemini:8",
+    "warning": null,
+    "independent": true
   },
   "usage": {
-    "turns": 3,
+    "turns": 1,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6794,
-    "outputTokens": 1574
+    "inputTokens": 2010,
+    "outputTokens": 170
   }
 }
