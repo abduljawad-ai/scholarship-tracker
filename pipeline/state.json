@@ -142,7 +142,7 @@
         "2026-12-21": 27,
         "2026-12-22": 16,
         "2026-12-23": 19,
-        "2026-12-24": 7
+        "2026-12-24": 9
       },
       "tokensByDay": {
         "2026-12-01": 113911,
@@ -168,7 +168,7 @@
         "2026-12-21": 67887,
         "2026-12-22": 29988,
         "2026-12-23": 37625,
-        "2026-12-24": 5350
+        "2026-12-24": 13713
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -200,7 +200,7 @@
             "2026-12-21": 3,
             "2026-12-22": 2,
             "2026-12-23": 2,
-            "2026-12-24": 1
+            "2026-12-24": 2
           },
           "tokensByDay": {
             "2026-12-01": 8376,
@@ -225,7 +225,8 @@
             "2026-12-20": 4567,
             "2026-12-21": 8734,
             "2026-12-22": 5031,
-            "2026-12-23": 4207
+            "2026-12-23": 4207,
+            "2026-12-24": 4226
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -634,7 +635,8 @@
             "2026-12-20": 2,
             "2026-12-21": 3,
             "2026-12-22": 2,
-            "2026-12-23": 2
+            "2026-12-23": 2,
+            "2026-12-24": 1
           },
           "tokensByDay": {
             "2026-12-01": 52119,
@@ -659,7 +661,8 @@
             "2026-12-20": 4972,
             "2026-12-21": 9085,
             "2026-12-22": 5142,
-            "2026-12-23": 3845
+            "2026-12-23": 3845,
+            "2026-12-24": 4137
           },
           "cooldownUntil": "2026-12-01T18:02:37.848Z",
           "lastError": "lease failed",
@@ -695,7 +698,7 @@
         "2026-12-21": 70,
         "2026-12-22": 87,
         "2026-12-23": 96,
-        "2026-12-24": 32
+        "2026-12-24": 33
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -721,7 +724,7 @@
         "2026-12-21": 225179,
         "2026-12-22": 282463,
         "2026-12-23": 306702,
-        "2026-12-24": 96289
+        "2026-12-24": 98765
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -850,7 +853,7 @@
             "2026-12-21": 23,
             "2026-12-22": 29,
             "2026-12-23": 32,
-            "2026-12-24": 13
+            "2026-12-24": 14
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -876,7 +879,7 @@
             "2026-12-21": 74417,
             "2026-12-22": 96445,
             "2026-12-23": 100103,
-            "2026-12-24": 37902
+            "2026-12-24": 40378
           },
           "cooldownUntil": "2026-12-19T22:29:00.020Z",
           "lastError": "lease failed",
@@ -9820,7 +9823,7 @@
     "helmut-schmidt-programme-master-s-scholarships-for-public-po-2026": {
       "seedId": "program:helmut-schmidt-programme-master-s-scholarships-for-public-po-2026",
       "programId": "helmut-schmidt-programme-master-s-scholarships-for-public-po-2026",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -9830,7 +9833,7 @@
         "guide.tips",
         "cycles[0].label"
       ],
-      "attempts": 5,
+      "attempts": 6,
       "notes": "The DAAD has currently suspended its application systems, including the portal for the Helmut-Schmidt-Programme. While application deadlines expiring before January 10 are being extended, no new applications can be submitted at this time. Applicants are advised to monitor the official DAAD website for updates regarding the restoration of services and specific deadline extensions.",
       "sources": [
         "https://static.daad.de/media/daad_de/pdfs_nicht_barrierefrei/in-deutschland-studieren-forschen-lehren/daad_helmut_schmidt_programme_current_announcement.pdf"
@@ -9845,7 +9848,7 @@
       "inputTokens": 14540,
       "outputTokens": 5332,
       "lastError": null,
-      "updatedAt": "2026-12-22T22:18:02.993Z"
+      "updatedAt": "2026-12-23T22:17:57.106Z"
     },
     "chevening": {
       "seedId": "program:chevening",
@@ -10055,25 +10058,26 @@
     "g-t-group-funds-merit-scholarships-at-hu-2026": {
       "seedId": "program:g-t-group-funds-merit-scholarships-at-hu-2026",
       "programId": "g-t-group-funds-merit-scholarships-at-hu-2026",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
-        "eligibility.nationalities"
+        "details",
+        "cycles[0].label"
       ],
       "attempts": 4,
-      "notes": "The G&T Group, in partnership with Habib University, created an endowed scholarship for high‑merit students, emphasizing support for brilliant and hardworking learners from diverse backgrounds. The initiative was announced during a MoU signing on July 16, 2021, and highlighted as a community‑building effort to strengthen higher education in Pakistan.",
+      "notes": "G&T Group, represented by the Diwan and Bilwani families, partnered with Habib University in July 2021 to create an endowed scholarship for high‑merit students, aiming to support brilliant and hardworking learners from diverse backgrounds in obtaining a world‑class education.",
       "sources": [
         "https://habib.edu.pk/HU-news/gt-group-dedicates-scholarship-for-high-merit-students/"
       ],
       "sourceHashes": {
-        "https://habib.edu.pk/HU-news/gt-group-dedicates-scholarship-for-high-merit-students/": "be238e7aca2b663cb65806857e369537103c236f5821aec0a48f683b13b96d43"
+        "https://habib.edu.pk/HU-news/gt-group-dedicates-scholarship-for-high-merit-students/": "a24093a74f2e1b2e36da3cbd726c98d9fd3260ebf35b2daf6e4fac89f008bd95"
       },
-      "lastResearchedAt": "2026-12-22T22:18:02.993Z",
-      "turns": 9,
-      "fetches": 3,
+      "lastResearchedAt": "2026-12-23T22:17:57.106Z",
+      "turns": 12,
+      "fetches": 4,
       "searches": 0,
-      "inputTokens": 22346,
-      "outputTokens": 5635,
+      "inputTokens": 30155,
+      "outputTokens": 8665,
       "lastError": null,
       "updatedAt": "2026-12-23T22:17:57.106Z"
     },

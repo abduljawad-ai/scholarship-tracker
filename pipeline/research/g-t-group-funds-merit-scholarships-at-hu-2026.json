@@ -1,8 +1,8 @@
 {
   "programId": "g-t-group-funds-merit-scholarships-at-hu-2026",
   "seedId": "program:g-t-group-funds-merit-scholarships-at-hu-2026",
-  "researchedAt": "2026-12-22T22:18:02.993Z",
-  "notes": "The G&T Group, in partnership with Habib University, created an endowed scholarship for high‑merit students, emphasizing support for brilliant and hardworking learners from diverse backgrounds. The initiative was announced during a MoU signing on July 16, 2021, and highlighted as a community‑building effort to strengthen higher education in Pakistan.",
+  "researchedAt": "2026-12-23T22:17:57.106Z",
+  "notes": "G&T Group, represented by the Diwan and Bilwani families, partnered with Habib University in July 2021 to create an endowed scholarship for high‑merit students, aiming to support brilliant and hardworking learners from diverse backgrounds in obtaining a world‑class education.",
   "sources": [
     {
       "url": "https://habib.edu.pk/HU-news/gt-group-dedicates-scholarship-for-high-merit-students/",
@@ -17,16 +17,17 @@
     "problems": [
       {
         "field": "cycles[0].status",
-        "problem": "The cycle status is marked as upcoming, but the scholarship was announced in 2021 and there is no evidence of an active or upcoming cycle."
+        "problem": "The cycle status is marked as upcoming, but the year 2021 is in the past."
       },
       {
-        "field": "cycles[0].label",
-        "problem": "The label 2021 refers to the year of the MoU signing, not an active scholarship cycle."
+        "field": "details[0].text",
+        "problem": "The text is truncated at the end ('how com')."
       }
     ],
     "fixes": {},
     "passedFields": [
-      "eligibility.nationalities"
+      "details",
+      "cycles[0].label"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:1",
@@ -37,7 +38,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 7696,
-    "outputTokens": 2495
+    "inputTokens": 7809,
+    "outputTokens": 3030
   }
 }
