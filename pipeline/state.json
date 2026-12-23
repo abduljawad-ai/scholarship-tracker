@@ -142,7 +142,7 @@
         "2026-12-21": 27,
         "2026-12-22": 16,
         "2026-12-23": 19,
-        "2026-12-24": 16
+        "2026-12-24": 17
       },
       "tokensByDay": {
         "2026-12-01": 113911,
@@ -168,7 +168,7 @@
         "2026-12-21": 67887,
         "2026-12-22": 29988,
         "2026-12-23": 37625,
-        "2026-12-24": 44008
+        "2026-12-24": 48506
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -200,7 +200,7 @@
             "2026-12-21": 3,
             "2026-12-22": 2,
             "2026-12-23": 2,
-            "2026-12-24": 2
+            "2026-12-24": 3
           },
           "tokensByDay": {
             "2026-12-01": 8376,
@@ -226,7 +226,7 @@
             "2026-12-21": 8734,
             "2026-12-22": 5031,
             "2026-12-23": 4207,
-            "2026-12-24": 4226
+            "2026-12-24": 8724
           },
           "cooldownUntil": null,
           "lastError": "lease failed",
@@ -700,7 +700,7 @@
         "2026-12-21": 70,
         "2026-12-22": 87,
         "2026-12-23": 96,
-        "2026-12-24": 43
+        "2026-12-24": 46
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -726,7 +726,7 @@
         "2026-12-21": 225179,
         "2026-12-22": 282463,
         "2026-12-23": 306702,
-        "2026-12-24": 124435
+        "2026-12-24": 132192
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -797,7 +797,7 @@
             "2026-12-21": 23,
             "2026-12-22": 29,
             "2026-12-23": 32,
-            "2026-12-24": 9
+            "2026-12-24": 11
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -823,7 +823,7 @@
             "2026-12-21": 76669,
             "2026-12-22": 90009,
             "2026-12-23": 104477,
-            "2026-12-24": 27327
+            "2026-12-24": 32829
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -914,7 +914,7 @@
             "2026-12-21": 24,
             "2026-12-22": 29,
             "2026-12-23": 32,
-            "2026-12-24": 20
+            "2026-12-24": 21
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -940,7 +940,7 @@
             "2026-12-21": 74093,
             "2026-12-22": 96009,
             "2026-12-23": 102122,
-            "2026-12-24": 56730
+            "2026-12-24": 58985
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -10240,11 +10240,11 @@
     "idb-launches-joint-scholarship-programme-with-cambridge-univ-2026": {
       "seedId": "candidate:idb-launches-joint-scholarship-programme-with-cambridge-univ-2026",
       "programId": "idb-launches-joint-scholarship-programme-with-cambridge-univ-2026",
-      "status": "researching",
+      "status": "failed",
       "verification": "failed",
       "passedFields": [],
       "attempts": 3,
-      "notes": "The Islamic Development Bank (IsDB) has established a joint scholarship programme with the University of Cambridge. The program is part of the IsDB's broader scholarship initiatives, which include various programs for member and non-member countries, though specific eligibility and application details for the Cambridge partnership are not detailed on the provided landing page.",
+      "notes": "The Islamic Development Bank announced a joint scholarship programme with Cambridge University, but the page provides no details on eligibility, funding, application process, or dates.",
       "sources": [
         "https://www.isdb.org/news/idb-launches-joint-scholarship-programme-with-cambridge-university"
       ],
@@ -10252,22 +10252,22 @@
         "https://www.isdb.org/news/idb-launches-joint-scholarship-programme-with-cambridge-university": "91f362b9aaef5889ab99a80caa96cdf64387f22dbc8b2a6566a3277ef2ba064d"
       },
       "lastResearchedAt": null,
-      "turns": 6,
-      "fetches": 2,
+      "turns": 10,
+      "fetches": 3,
       "searches": 0,
-      "inputTokens": 14616,
-      "outputTokens": 2493,
-      "lastError": null,
+      "inputTokens": 24415,
+      "outputTokens": 5432,
+      "lastError": "discovered page has no scholarship evidence",
       "updatedAt": "2026-12-23T22:17:57.106Z"
     },
     "application-documentation-for-intake-2026-pakistan-australia-2026": {
       "seedId": "candidate:application-documentation-for-intake-2026-pakistan-australia-2026",
       "programId": "application-documentation-for-intake-2026-pakistan-australia-2026",
-      "status": "researching",
+      "status": "failed",
       "verification": "failed",
       "passedFields": [],
       "attempts": 2,
-      "notes": "The Australia Awards for Pakistan provide documentation for the 2026 intake, outlining the necessary forms and requirements for applicants. The program is managed by Palladium on behalf of the Australian Government.",
+      "notes": "The page provides a list of required documents, acknowledges traditional custodians, and notes that Palladium manages the Australia Awards for South Asia & Mongolia. No dates, eligibility specifics, or funding details are given, so most fields are left empty or null.",
       "sources": [
         "https://australiaawardspakistan.org/application-documentation-for-intake-2026/"
       ],
@@ -10275,12 +10275,12 @@
         "https://australiaawardspakistan.org/application-documentation-for-intake-2026/": "bc4d1b78d4a6efd235dc525c4df516040f37ff479f469a192e18d262b84ee7fc"
       },
       "lastResearchedAt": null,
-      "turns": 3,
-      "fetches": 1,
+      "turns": 5,
+      "fetches": 2,
       "searches": 0,
-      "inputTokens": 6487,
-      "outputTokens": 1485,
-      "lastError": null,
+      "inputTokens": 10997,
+      "outputTokens": 4072,
+      "lastError": "discovered page has no scholarship evidence",
       "updatedAt": "2026-12-23T22:17:57.106Z"
     },
     "about-romania-government-scholarships-2025-study-in-romania-2026": {
@@ -10379,6 +10379,59 @@
     "skills-of-tomorrow-program-2026-2026": {
       "seedId": "candidate:skills-of-tomorrow-program-2026-2026",
       "programId": "skills-of-tomorrow-program-2026-2026",
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "applicantStages",
+        "fields",
+        "eligibility.ageMax",
+        "eligibility.minDegree",
+        "eligibility.nationalities",
+        "funding.type",
+        "funding.otherBenefits",
+        "details",
+        "cycles[0].label",
+        "cycles[0].status"
+      ],
+      "attempts": 1,
+      "notes": "The Skills of Tomorrow Program 2026 by NAVTTC offers free professional training in AI, Power BI, ecommerce, freelancing, and graphic design, includes NVQF certification and job placement support, targets Pakistani youth aged 18-35 with at least Matric qualification, and provides fully funded training lasting 3-6 months.",
+      "sources": [
+        "https://navttc.gov.pk/student/"
+      ],
+      "sourceHashes": {
+        "https://navttc.gov.pk/student/": "7fdc285a7978ceb101f3eacde788cd7dc0ef7080d195aa1850ed1fdc4f8a63d1"
+      },
+      "lastResearchedAt": "2026-12-23T22:17:57.106Z",
+      "turns": 2,
+      "fetches": 1,
+      "searches": 0,
+      "inputTokens": 4716,
+      "outputTokens": 2136,
+      "lastError": null,
+      "updatedAt": "2026-12-23T22:17:57.106Z"
+    },
+    "hec-announces-phd-scholarships-2027-under-the-u-s-pakistan-k-2026": {
+      "seedId": "candidate:hec-announces-phd-scholarships-2027-under-the-u-s-pakistan-k-2026",
+      "programId": "hec-announces-phd-scholarships-2027-under-the-u-s-pakistan-k-2026",
+      "status": "researching",
+      "verification": null,
+      "passedFields": [],
+      "attempts": 1,
+      "notes": null,
+      "sources": [],
+      "sourceHashes": {},
+      "lastResearchedAt": null,
+      "turns": 0,
+      "fetches": 0,
+      "searches": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "lastError": null,
+      "updatedAt": "2026-12-23T22:17:57.106Z"
+    },
+    "hec-paris-scholarships-2026": {
+      "seedId": "candidate:hec-paris-scholarships-2026",
+      "programId": "hec-paris-scholarships-2026",
       "status": "researching",
       "verification": null,
       "passedFields": [],
