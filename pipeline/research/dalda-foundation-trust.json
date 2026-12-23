@@ -1,8 +1,8 @@
 {
   "programId": "dalda-foundation-trust",
   "seedId": "dalda-foundation-scholarships",
-  "researchedAt": "2026-12-22T22:18:02.993Z",
-  "notes": "The Dalda Foundation Trust provides educational support, though the provided official page content focuses on HR professional development and industry trends rather than specific scholarship application details or eligibility criteria for students.",
+  "researchedAt": "2026-12-23T22:17:57.106Z",
+  "notes": "Direct read of the official page.",
   "sources": [
     {
       "url": "https://daldafoundation.pk/",
@@ -11,37 +11,53 @@
       "class": "official-provider"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "cycles[0].label",
+      "value": "Annual",
+      "sourceUrl": "https://daldafoundation.pk/",
+      "quote": "Our scholarship system was built with the utmost consideration. Ease and practicality for our applicants are a top priority at DFT. We post an announcement of scholarships on the requisite social media platforms, and webinars are conducted to increase scholarship awareness. It is an annual process beginning from 15th July to 30th October."
+    },
+    {
+      "field": "eligibility.other",
+      "value": [
+        "Students faced with economic challenges"
+      ],
+      "sourceUrl": "https://daldafoundation.pk/",
+      "quote": "DFT endeavors to forge strategic alliances aimed at fostering enhanced support for students faced with economic challenges in their educational pursuits. We firmly believe that these students are an invaluable asset to Pakistan, harboring immense potential to assume a pivotal role in steering our country towards prosperity."
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "title",
-        "problem": "The provided source does not contain information about a scholarship program or the Dalda Foundation Trust."
+        "field": "cycles[0].status",
+        "problem": "The status is null but the deadline (October 30th) has passed relative to today (December 24th, 2026)."
       },
       {
-        "field": "provider",
-        "problem": "The provided source does not contain information about the Dalda Foundation Trust."
+        "field": "cycles[0].dates.opens",
+        "problem": "The opening date is missing."
+      },
+      {
+        "field": "cycles[0].dates.deadline",
+        "problem": "The deadline date is missing."
       }
     ],
-    "fixes": {
-      "title": null,
-      "provider": null
-    },
+    "fixes": {},
     "passedFields": [
-      "eligibility.nationalities",
+      "eligibility.other",
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
-    "warning": "same-provider-key",
-    "independent": false
+    "keyLabel": "gemini:8",
+    "warning": null,
+    "independent": true
   },
   "usage": {
-    "turns": 3,
+    "turns": 1,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6317,
-    "outputTokens": 1023
+    "inputTokens": 1893,
+    "outputTokens": 206
   }
 }
