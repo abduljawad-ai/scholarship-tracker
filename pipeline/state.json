@@ -695,7 +695,7 @@
         "2026-12-21": 70,
         "2026-12-22": 87,
         "2026-12-23": 96,
-        "2026-12-24": 18
+        "2026-12-24": 20
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -721,7 +721,7 @@
         "2026-12-21": 225179,
         "2026-12-22": 282463,
         "2026-12-23": 306702,
-        "2026-12-24": 60491
+        "2026-12-24": 62918
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -850,7 +850,7 @@
             "2026-12-21": 23,
             "2026-12-22": 29,
             "2026-12-23": 32,
-            "2026-12-24": 3
+            "2026-12-24": 5
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -876,13 +876,13 @@
             "2026-12-21": 74417,
             "2026-12-22": 96445,
             "2026-12-23": 100103,
-            "2026-12-24": 14539
+            "2026-12-24": 16966
           },
           "cooldownUntil": "2026-12-19T22:29:00.020Z",
           "lastError": "lease failed",
           "fingerprint": "63c436fd852eb9ba",
           "disabledAt": null,
-          "lastFailureKind": "quota"
+          "lastFailureKind": "network"
         },
         "gemini:8": {
           "callsByDay": {
@@ -8011,20 +8011,14 @@
     "national-university-of-sciences-and-technology-nust-islamaba": {
       "seedId": "nust-need-based-financial-aid",
       "programId": "national-university-of-sciences-and-technology-nust-islamaba",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
-        "fundedLevels",
-        "fields",
-        "eligibility.nationalities",
         "eligibility.other",
-        "guide.steps",
-        "guide.documents",
-        "details",
-        "cycles[0].label"
+        "funding.otherBenefits"
       ],
       "attempts": 17,
-      "notes": "The NUST Need-Based Scholarship is a financial aid program provided by the National University of Sciences and Technology (NUST) in Islamabad, Pakistan, designed to support students from underprivileged backgrounds to ensure they are not turned away due to a lack of financial resources.",
+      "notes": "Direct read of the official page.",
       "sources": [
         "https://nust.edu.pk/admissions/scholarships/",
         "https://nust.edu.pk/"
@@ -8032,14 +8026,14 @@
       "sourceHashes": {
         "https://nust.edu.pk/admissions/scholarships/": "528ae0625777a28a8e62111979199399c90f7628376936ed6f9f6451f2247b72",
         "https://nust.edu.pk/admissions/scholarships/punjab-educational-endowment-fund-peef-scholarships/": "737d35c20e78fde21fcb081b018f72c07be2a26b933631a6579a095eb8df9a8a",
-        "https://nust.edu.pk/": "a5c46e8bbb442b4e05d2eba731c9ee6629b88772a7af1bb187f7b5842758128d"
+        "https://nust.edu.pk/": "838005153abee1b24f2ec6f7a3000088047c33862dc223081577090a56adea44"
       },
-      "lastResearchedAt": "2026-12-22T22:18:02.993Z",
-      "turns": 66,
-      "fetches": 29,
+      "lastResearchedAt": "2026-12-23T22:17:57.106Z",
+      "turns": 67,
+      "fetches": 31,
       "searches": 4,
-      "inputTokens": 155106,
-      "outputTokens": 36593,
+      "inputTokens": 157460,
+      "outputTokens": 36666,
       "lastError": null,
       "updatedAt": "2026-12-23T22:17:57.106Z"
     },
@@ -8383,7 +8377,7 @@
     "international-cooperation-and-development-fund-taiwanicdf": {
       "seedId": "taiwan-icdf-higher-education-scholarship",
       "programId": "international-cooperation-and-development-fund-taiwanicdf",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -8393,7 +8387,7 @@
         "details",
         "cycles[0].label"
       ],
-      "attempts": 37,
+      "attempts": 38,
       "notes": "The TaiwanICDF International Higher Education Scholarship Program is a scholarship initiative provided by the International Cooperation and Development Fund (TaiwanICDF) in Taiwan. It covers various academic themes including Agriculture, Public Health and Medicine, Education, Information and Communications Technology, Environment, and Small and Medium Enterprises. The program provides structured information on eligibility, application procedures, and regulations, though specific deadline dates were not available in the provided text.",
       "sources": [
         "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2"
@@ -8417,7 +8411,7 @@
       "inputTokens": 284747,
       "outputTokens": 71129,
       "lastError": null,
-      "updatedAt": "2026-12-22T22:18:02.993Z"
+      "updatedAt": "2026-12-23T22:17:57.106Z"
     },
     "ytb-islamic-development-bank-isdb-joint-scholarship-program-": {
       "seedId": "program:ytb-islamic-development-bank-isdb-joint-scholarship-program-",
@@ -8725,7 +8719,7 @@
     "king-abdullah-university-of-science-and-technology-kaust": {
       "seedId": "kaust-fellowship-saudi-arabia",
       "programId": "king-abdullah-university-of-science-and-technology-kaust",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -8734,7 +8728,7 @@
         "cycles[0].label",
         "funding.tuitionCovered"
       ],
-      "attempts": 32,
+      "attempts": 33,
       "notes": "The KAUST Fellowship is a graduate research program at King Abdullah University of Science and Technology in Saudi Arabia, covering various scientific and engineering disciplines. The provided official page excerpt was a 404 error page, resulting in no specific eligibility, funding, or cycle details being available.",
       "sources": [
         "https://www.kaust.edu.sa/en/study/fellowship"
@@ -8753,7 +8747,7 @@
       "inputTokens": 205535,
       "outputTokens": 44542,
       "lastError": null,
-      "updatedAt": "2026-12-22T22:18:02.993Z"
+      "updatedAt": "2026-12-23T22:17:57.106Z"
     },
     "oead-austrian-agency-for-education-and-internationalisation": {
       "seedId": "austrian-development-cooperation-scholarships",

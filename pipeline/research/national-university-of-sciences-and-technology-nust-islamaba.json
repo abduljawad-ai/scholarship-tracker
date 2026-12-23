@@ -1,8 +1,8 @@
 {
   "programId": "national-university-of-sciences-and-technology-nust-islamaba",
   "seedId": "nust-need-based-financial-aid",
-  "researchedAt": "2026-12-22T22:18:02.993Z",
-  "notes": "The NUST Need-Based Scholarship is a financial aid program provided by the National University of Sciences and Technology (NUST) in Islamabad, Pakistan, designed to support students from underprivileged backgrounds to ensure they are not turned away due to a lack of financial resources.",
+  "researchedAt": "2026-12-23T22:17:57.106Z",
+  "notes": "Direct read of the official page.",
   "sources": [
     {
       "url": "https://nust.edu.pk/admissions/scholarships/",
@@ -19,53 +19,47 @@
   ],
   "support": [
     {
+      "field": "funding.otherBenefits",
+      "value": [
+        "Need-based scholarships",
+        "Merit-based scholarships"
+      ],
+      "sourceUrl": "https://nust.edu.pk/admissions/scholarships/",
+      "quote": "NUST not only attracts students from across all strata of society, but also ensures that qualifying students from underprivileged backgrounds are not turned away due to lack of financial resources. NUST’s need-based scholarship programme is one of the most robust and effective in the country. In addition, students excelling in their respective degree programmes also get merit-based scholarships."
+    },
+    {
       "field": "eligibility.other",
-      "value": "Students from underprivileged backgrounds",
+      "value": [
+        "Students from underprivileged backgrounds",
+        "Students excelling in their degree programmes"
+      ],
       "sourceUrl": "https://nust.edu.pk/admissions/scholarships/",
-      "quote": "NUST not only attracts students from across all strata of society, but also ensures that qualifying students from underprivileged backgrounds are not turned away due to lack of financial resources."
-    },
-    {
-      "field": "guide.steps",
-      "value": "Submit Need Based Financial Aid Application Form (NFAAF)",
-      "sourceUrl": "https://nust.edu.pk/admissions/scholarships/",
-      "quote": "GUIDELINES TO SUBMIT NEED BASED FINANCIAL AID APPLICATION FORM (NFAAF)"
-    },
-    {
-      "field": "guide.documents",
-      "value": "NFAAF- Documentation Requirements",
-      "sourceUrl": "https://nust.edu.pk/admissions/scholarships/",
-      "quote": "NFAAF- DOCUMENTATION REQUIREMENTS"
+      "quote": "NUST not only attracts students from across all strata of society, but also ensures that qualifying students from underprivileged backgrounds are not turned away due to lack of financial resources. NUST’s need-based scholarship programme is one of the most robust and effective in the country. In addition, students excelling in their respective degree programmes also get merit-based scholarships."
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' as the applicant stage, but the scholarship is for students already enrolled at NUST (financial aid), which is correct, but the draft lacks the specific level requirement if any. However, the primary issue is that the draft lists 'bachelor' as the applicant stage while the scholarship is for current NUST students, which is acceptable, but the field should be verified against the 'Financial Assistance for Undergraduate Students' context."
+        "field": "cycles",
+        "problem": "The cycles array contains an empty object with null values, which is not a valid cycle representation."
       }
     ],
     "fixes": {},
     "passedFields": [
-      "fundedLevels",
-      "fields",
-      "eligibility.nationalities",
       "eligibility.other",
-      "guide.steps",
-      "guide.documents",
-      "details",
-      "cycles[0].label"
+      "funding.otherBenefits"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
-    "warning": "same-provider-key",
-    "independent": false
+    "keyLabel": "gemini:1",
+    "warning": null,
+    "independent": true
   },
   "usage": {
-    "turns": 4,
+    "turns": 1,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 8746,
-    "outputTokens": 2210
+    "inputTokens": 2354,
+    "outputTokens": 73
   }
 }
