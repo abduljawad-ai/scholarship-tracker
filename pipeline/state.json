@@ -695,7 +695,7 @@
         "2026-12-21": 70,
         "2026-12-22": 87,
         "2026-12-23": 96,
-        "2026-12-24": 30
+        "2026-12-24": 32
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -721,7 +721,7 @@
         "2026-12-21": 225179,
         "2026-12-22": 282463,
         "2026-12-23": 306702,
-        "2026-12-24": 90992
+        "2026-12-24": 96289
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -850,7 +850,7 @@
             "2026-12-21": 23,
             "2026-12-22": 29,
             "2026-12-23": 32,
-            "2026-12-24": 11
+            "2026-12-24": 13
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -876,7 +876,7 @@
             "2026-12-21": 74417,
             "2026-12-22": 96445,
             "2026-12-23": 100103,
-            "2026-12-24": 32605
+            "2026-12-24": 37902
           },
           "cooldownUntil": "2026-12-19T22:29:00.020Z",
           "lastError": "lease failed",
@@ -10055,12 +10055,12 @@
     "g-t-group-funds-merit-scholarships-at-hu-2026": {
       "seedId": "program:g-t-group-funds-merit-scholarships-at-hu-2026",
       "programId": "g-t-group-funds-merit-scholarships-at-hu-2026",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "eligibility.nationalities"
       ],
-      "attempts": 3,
+      "attempts": 4,
       "notes": "The G&T Group, in partnership with Habib University, created an endowed scholarship for high‑merit students, emphasizing support for brilliant and hardworking learners from diverse backgrounds. The initiative was announced during a MoU signing on July 16, 2021, and highlighted as a community‑building effort to strengthen higher education in Pakistan.",
       "sources": [
         "https://habib.edu.pk/HU-news/gt-group-dedicates-scholarship-for-high-merit-students/"
@@ -10075,7 +10075,7 @@
       "inputTokens": 22346,
       "outputTokens": 5635,
       "lastError": null,
-      "updatedAt": "2026-12-22T22:18:02.993Z"
+      "updatedAt": "2026-12-23T22:17:57.106Z"
     },
     "hu-holds-4th-meritorious-awards-ceremony-2026": {
       "seedId": "candidate:hu-holds-4th-meritorious-awards-ceremony-2026",
@@ -10314,6 +10314,37 @@
       "searches": 0,
       "inputTokens": 10404,
       "outputTokens": 2822,
+      "lastError": null,
+      "updatedAt": "2026-12-23T22:17:57.106Z"
+    },
+    "gates-cambridge-scholarship": {
+      "seedId": "program:gates-cambridge-scholarship",
+      "programId": "gates-cambridge-scholarship",
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fundedLevels",
+        "fields",
+        "eligibility.nationalities",
+        "eligibility.other",
+        "funding.type",
+        "details",
+        "cycles[0].label"
+      ],
+      "attempts": 1,
+      "notes": "The Gates Cambridge Scholarship is a prestigious, fully-funded program for international students to pursue postgraduate degrees at the University of Cambridge. It focuses on academic excellence, leadership potential, and a commitment to improving the lives of others.",
+      "sources": [
+        "https://www.gatescambridge.org/programme/the-scholarship/"
+      ],
+      "sourceHashes": {
+        "https://www.gatescambridge.org/programme/the-scholarship/": "ceac254e16dcf2f854748c002fc28756a80291069365e38b83356968675ef9ec"
+      },
+      "lastResearchedAt": "2026-12-23T22:17:57.106Z",
+      "turns": 2,
+      "fetches": 1,
+      "searches": 0,
+      "inputTokens": 4235,
+      "outputTokens": 1062,
       "lastError": null,
       "updatedAt": "2026-12-23T22:17:57.106Z"
     }
