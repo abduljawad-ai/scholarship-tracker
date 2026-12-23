@@ -1,8 +1,8 @@
 {
   "programId": "european-education-and-culture-executive-agency-eacea",
   "seedId": "erasmus-mundus-catalogue",
-  "researchedAt": "2026-12-22T22:18:02.993Z",
-  "notes": "The Erasmus Mundus Joint Masters (EMJM) is a prestigious international study programme managed by the European Education and Culture Executive Agency (EACEA) under the European Union. It provides opportunities for students to pursue master's level studies across multiple European countries. The official catalogue serves as the primary resource for identifying available programmes and application procedures.",
+  "researchedAt": "2026-12-23T22:17:57.106Z",
+  "notes": "Direct read of the official page.",
   "sources": [
     {
       "url": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
@@ -13,49 +13,38 @@
   ],
   "support": [
     {
-      "field": "cycles[0].apply.url",
-      "value": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
+      "field": "fundedLevels",
+      "value": [
+        "master"
+      ],
       "sourceUrl": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
-      "quote": "Erasmus Mundus Catalogue"
-    },
-    {
-      "field": "funding.type",
-      "value": "fully-funded",
-      "sourceUrl": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
-      "quote": "Scholarships"
+      "quote": "Erasmus Mundus Joint Master programmes are delivered by multiple higher education institutions across various countries. They are renowned for their academic excellence and strong integration. Master's level students from all over the world can apply. Additionally, scholarships are available for outstanding students."
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "funding.type",
-        "problem": "The funding type is known as a scholarship/grant, but is marked as unknown."
+        "field": "cycles[0].dates.deadline",
+        "problem": "The deadline is not specified as a single date, but the text indicates a range of October to January."
       }
     ],
     "fixes": {
-      "funding.type": "scholarship"
+      "cycles[0].dates.deadline": null
     },
     "passedFields": [
-      "fundedLevels",
-      "applicantStages",
-      "fields",
-      "eligibility.nationalities",
-      "details",
-      "cycles[0].apply.url",
-      "cycles[0].label",
-      "funding.type"
+      "fundedLevels"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:8",
-    "warning": "same-provider-key",
-    "independent": false
+    "warning": null,
+    "independent": true
   },
   "usage": {
-    "turns": 3,
+    "turns": 1,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6894,
-    "outputTokens": 1545
+    "inputTokens": 1691,
+    "outputTokens": 87
   }
 }
