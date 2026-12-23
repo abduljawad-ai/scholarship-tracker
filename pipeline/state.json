@@ -695,7 +695,7 @@
         "2026-12-21": 70,
         "2026-12-22": 87,
         "2026-12-23": 96,
-        "2026-12-24": 26
+        "2026-12-24": 29
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -721,7 +721,7 @@
         "2026-12-21": 225179,
         "2026-12-22": 282463,
         "2026-12-23": 306702,
-        "2026-12-24": 78289
+        "2026-12-24": 88334
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -850,7 +850,7 @@
             "2026-12-21": 23,
             "2026-12-22": 29,
             "2026-12-23": 32,
-            "2026-12-24": 8
+            "2026-12-24": 10
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -876,7 +876,7 @@
             "2026-12-21": 74417,
             "2026-12-22": 96445,
             "2026-12-23": 100103,
-            "2026-12-24": 23702
+            "2026-12-24": 29947
           },
           "cooldownUntil": "2026-12-19T22:29:00.020Z",
           "lastError": "lease failed",
@@ -909,7 +909,7 @@
             "2026-12-21": 24,
             "2026-12-22": 29,
             "2026-12-23": 32,
-            "2026-12-24": 13
+            "2026-12-24": 14
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -935,7 +935,7 @@
             "2026-12-21": 74093,
             "2026-12-22": 96009,
             "2026-12-23": 102122,
-            "2026-12-24": 35615
+            "2026-12-24": 39415
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -9556,13 +9556,13 @@
     "doctoral-programmes-in-germany-2026": {
       "seedId": "program:doctoral-programmes-in-germany-2026",
       "programId": "doctoral-programmes-in-germany-2026",
-      "status": "published",
+      "status": "blocked",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
         "cycles[0].label"
       ],
-      "attempts": 6,
+      "attempts": 7,
       "notes": "The DAAD Doctoral Programme in Germany page currently only provides a status note (Stand 21.12.2026) and information about system shutdown, with no specific eligibility, funding, application steps, or dates listed.",
       "sources": [
         "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=57135739"
@@ -9576,8 +9576,8 @@
       "searches": 0,
       "inputTokens": 21611,
       "outputTokens": 8033,
-      "lastError": null,
-      "updatedAt": "2026-12-22T22:18:02.993Z"
+      "lastError": "no page read",
+      "updatedAt": "2026-12-23T22:17:57.106Z"
     },
     "unsw-scholarships-for-international-students-commencing-term-2026": {
       "seedId": "program:unsw-scholarships-for-international-students-commencing-term-2026",
@@ -10010,28 +10010,28 @@
         "eligibility.other",
         "funding.type",
         "funding.otherBenefits",
+        "guide.steps",
         "details",
         "cycles[0].dates.deadline",
-        "cycles[0].apply.url",
         "cycles[0].label",
-        "applicantStages"
+        "cycles[0].apply.url"
       ],
-      "attempts": 7,
-      "notes": "The 2027 Fulbright Student Program, managed by the United States Educational Foundation in Pakistan (USEFP), provides fully-funded graduate study opportunities in the United States for Pakistani students. The program covers tuition, living expenses, insurance, and air travel, and is open to all fields of study except clinical medicine.",
+      "attempts": 8,
+      "notes": "The 2027 Fulbright Student Program, managed by the United States Educational Foundation in Pakistan (USEFP), provides funding for graduate studies in the United States for Pakistani students. The program is jointly funded by the US and Pakistani governments and covers tuition, living expenses, insurance, and air travel. It is open to all fields of study, with a preference for science, technology, AI, trade, economics, and natural resource management, while excluding clinical medicine.",
       "sources": [
         "https://tribune.com.pk/story/2593609/applications-open-for-2027-fulbright-scholarship-program"
       ],
       "sourceHashes": {
-        "https://tribune.com.pk/story/2593609/applications-open-for-2027-fulbright-scholarship-program": "c64dc9a2dda5ddce86e970f6b9e2ea18cc9b642634e30c4f645e35b7f8146940"
+        "https://tribune.com.pk/story/2593609/applications-open-for-2027-fulbright-scholarship-program": "ca45367f0dc17d12c13605e07318bc4ea444ffdc1dac89d880924fdc3552e3d6"
       },
-      "lastResearchedAt": "2026-12-22T22:18:02.993Z",
-      "turns": 21,
-      "fetches": 7,
+      "lastResearchedAt": "2026-12-23T22:17:57.106Z",
+      "turns": 24,
+      "fetches": 8,
       "searches": 0,
-      "inputTokens": 51872,
-      "outputTokens": 20010,
+      "inputTokens": 59654,
+      "outputTokens": 22273,
       "lastError": null,
-      "updatedAt": "2026-12-22T22:18:02.993Z"
+      "updatedAt": "2026-12-23T22:17:57.106Z"
     },
     "sindh-school-education-scholarship-ssesp-by-sef-2027-2026": {
       "seedId": "candidate:sindh-school-education-scholarship-ssesp-by-sef-2027-2026",
@@ -10287,9 +10287,9 @@
       "updatedAt": "2026-12-22T22:18:02.993Z"
     },
     "about-romania-government-scholarships-2025-study-in-romania-2026": {
-      "seedId": "candidate:about-romania-government-scholarships-2025-study-in-romania-2026",
+      "seedId": "program:about-romania-government-scholarships-2025-study-in-romania-2026",
       "programId": "about-romania-government-scholarships-2025-study-in-romania-2026",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -10305,7 +10305,7 @@
         "cycles[0].apply.url",
         "cycles[0].label"
       ],
-      "attempts": 1,
+      "attempts": 2,
       "notes": "The Romania Government Scholarship 2026 is a state-funded program for international students to pursue bachelor's, master's, or doctoral degrees in Romania, excluding fields related to medicine, dental medicine, and pharmacy. Applicants must meet academic performance standards and submit their applications through the official online platform within the specified 2026 window.",
       "sources": [
         "https://scholarships.studyinromania.gov.ro/scholarship-about"
@@ -10320,7 +10320,7 @@
       "inputTokens": 7971,
       "outputTokens": 2597,
       "lastError": null,
-      "updatedAt": "2026-12-22T22:18:02.993Z"
+      "updatedAt": "2026-12-23T22:17:57.106Z"
     }
   },
   "lastSuccessfulRun": "2026-11-29T15:19:40.113Z"
