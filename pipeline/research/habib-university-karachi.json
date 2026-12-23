@@ -1,8 +1,8 @@
 {
   "programId": "habib-university-karachi",
   "seedId": "habib-university-scholarships-aid",
-  "researchedAt": "2026-12-16T22:18:00.691Z",
-  "notes": "Habib University offers undergraduate scholarships and financial aid for students admitted to its various BS and BA programs. Financial support is provided through scholarships, grants, and facilitation for student loans, with specific programs like HU TOPS and HU EOP available for students from local examination boards. Scholarships are awarded at the time of admission, and students may also qualify for semester-based academic achievement scholarships during their studies.",
+  "researchedAt": "2026-12-23T22:17:57.106Z",
+  "notes": "Direct read of the official page.",
   "sources": [
     {
       "url": "https://habib.edu.pk/admissions/student-finance/",
@@ -19,20 +19,70 @@
   ],
   "support": [
     {
+      "field": "fundedLevels",
+      "value": [
+        "bachelor"
+      ],
+      "sourceUrl": "https://habib.edu.pk/admissions/student-finance/",
+      "quote": "Choosing Habib University for your undergraduate degree program is a worthwhile investment for your future. Talented and hard-working students with a passion to learn can easily afford to study at Habib University and benefit from its unmatched scholarship and financial aid program."
+    },
+    {
+      "field": "funding.type",
+      "value": "partial",
+      "sourceUrl": "https://habib.edu.pk/admissions/student-finance/",
+      "quote": "Based on the candidate’s admission score, they may receive one of our renewable scholarships in recognition of their strong academic achievements. Entrance scholarships are granted between 20% & 100%, depending on your merit score."
+    },
+    {
+      "field": "funding.tuitionCovered",
+      "value": true,
+      "sourceUrl": "https://habib.edu.pk/admissions/student-finance/",
+      "quote": "These are 100% scholarships available, on tuition & laboratory and/or studio fees, for exceptionally well-rounded and highly meritorious students. At Habib University, being a distinguished YOHSIN scholar is the highest honor for incoming students."
+    },
+    {
+      "field": "funding.otherBenefits",
+      "value": [
+        "Financial aid grants",
+        "Facilitation to acquire student loans",
+        "High Academic Achievement Scholarship",
+        "High Academic Leap Scholarship"
+      ],
+      "sourceUrl": "https://habib.edu.pk/admissions/student-finance/",
+      "quote": "Habib University’s financial Aid program offers generous grants and facilitation to acquire student loans. The Financial Aid Program Which aims to ensure equal opportunities for all. In addition to applying for scholarships, students may simultaneously apply for financial aid. The amount of financial aid awarded depends on the needs of the students. Habib University offers a personalized financial aid plan to each admitted student as per their specific needs and the overall circumstances. This Financial Aid Program is available for the International Examination Boards, for the students from the Boards of Intermediate Education (BIE), Federal Board (FB) and Aga Khan University Examination Board (AKU-EB) the financial support is provided by our HU TOPS and HU EOP Programs."
+    },
+    {
+      "field": "funding.otherBenefits",
+      "value": [
+        "Financial aid grants",
+        "Facilitation to acquire student loans",
+        "High Academic Achievement Scholarship",
+        "High Academic Leap Scholarship"
+      ],
+      "sourceUrl": "https://habib.edu.pk/admissions/student-finance/",
+      "quote": "These Scholarships, if eligible, are only awarded at the time of Admission and cannot be awarded after an applicant has accepted admission. However, during the course of studies, students may become eligible for semester-based scholarships based on academic performance, specifically, the High Academic Achievement Scholarship and the High Academic Leap Scholarship. Each of these scholarships is equivalent upto 10% of the tuition fee for the applicable semester, where applicable."
+    },
+    {
+      "field": "eligibility.other",
+      "value": [
+        "Scholarships are awarded at the time of admission",
+        "Scholarships are renewed each semester up to four years"
+      ],
+      "sourceUrl": "https://habib.edu.pk/admissions/student-finance/",
+      "quote": "These Scholarships, if eligible, are only awarded at the time of Admission and cannot be awarded after an applicant has accepted admission. However, during the course of studies, students may become eligible for semester-based scholarships based on academic performance, specifically, the High Academic Achievement Scholarship and the High Academic Leap Scholarship. Each of these scholarships is equivalent upto 10% of the tuition fee for the applicable semester, where applicable."
+    },
+    {
+      "field": "eligibility.other",
+      "value": [
+        "Scholarships are awarded at the time of admission",
+        "Scholarships are renewed each semester up to four years"
+      ],
+      "sourceUrl": "https://habib.edu.pk/admissions/student-finance/",
+      "quote": "All undergraduate scholarships for Pakistani students are automatically renewed each semester up to a total of four years of study, however in order to maintain or continue receiving the Scholarship students must make sure that the provided the conditions listed below are met:"
+    },
+    {
       "field": "guide.steps",
-      "value": "Candidates who wish to apply for a Scholarship can access the scholarship application by logging into their e-application.",
-      "sourceUrl": "https://habib.edu.pk/admissions/student-finance/",
-      "quote": "Candidates who wish to apply for a Scholarship can access the scholarship application by logging into their e-application."
-    },
-    {
-      "field": "guide.tips",
-      "value": "While scholarship opportunities in Round 2 are limited, financial support remains available.",
-      "sourceUrl": "https://habib.edu.pk/admissions/student-finance/",
-      "quote": "While scholarship opportunities in Round 2 are limited, financial support remains available."
-    },
-    {
-      "field": "cycles[0].apply.url",
-      "value": "https://habib.edu.pk/admissions/student-finance/",
+      "value": [
+        "Log in to your e-application to access the scholarship application"
+      ],
       "sourceUrl": "https://habib.edu.pk/admissions/student-finance/",
       "quote": "Candidates who wish to apply for a Scholarship can access the scholarship application by logging into their e-application."
     }
@@ -41,39 +91,32 @@
     "ok": false,
     "problems": [
       {
-        "field": "applicantStages",
-        "problem": "The applicantStages field is set to 'intermediate', but the scholarship is for students applying for admission to a bachelor's program. The applicant stage should be the level the student is currently in (e.g., intermediate) to apply for a bachelor's degree."
+        "field": "cycles[0].label",
+        "problem": "The cycle label is missing."
+      },
+      {
+        "field": "cycles[0].status",
+        "problem": "The cycle status is missing."
       }
     ],
-    "fixes": {
-      "applicantStages": [
-        "intermediate"
-      ]
-    },
+    "fixes": {},
     "passedFields": [
       "fundedLevels",
-      "fields",
-      "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
       "funding.otherBenefits",
-      "guide.steps",
-      "guide.tips",
-      "details",
-      "cycles[0].apply.url",
-      "cycles[0].label",
-      "applicantStages"
+      "guide.steps"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
-    "warning": "same-provider-key",
-    "independent": false
+    "keyLabel": "gemini:2",
+    "warning": null,
+    "independent": true
   },
   "usage": {
-    "turns": 4,
+    "turns": 1,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 8769,
-    "outputTokens": 2452
+    "inputTokens": 3595,
+    "outputTokens": 116
   }
 }

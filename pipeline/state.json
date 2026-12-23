@@ -689,7 +689,7 @@
         "2026-12-21": 70,
         "2026-12-22": 87,
         "2026-12-23": 96,
-        "2026-12-24": 4
+        "2026-12-24": 5
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -715,7 +715,7 @@
         "2026-12-21": 225179,
         "2026-12-22": 282463,
         "2026-12-23": 306702,
-        "2026-12-24": 19228
+        "2026-12-24": 22939
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -786,7 +786,7 @@
             "2026-12-21": 23,
             "2026-12-22": 29,
             "2026-12-23": 32,
-            "2026-12-24": 1
+            "2026-12-24": 2
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -812,7 +812,7 @@
             "2026-12-21": 76669,
             "2026-12-22": 90009,
             "2026-12-23": 104477,
-            "2026-12-24": 4493
+            "2026-12-24": 8204
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -6815,38 +6815,31 @@
     "habib-university-karachi": {
       "seedId": "habib-university-scholarships-aid",
       "programId": "habib-university-karachi",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
-        "fields",
-        "eligibility.nationalities",
         "eligibility.other",
         "funding.type",
         "funding.otherBenefits",
-        "guide.steps",
-        "guide.tips",
-        "details",
-        "cycles[0].apply.url",
-        "cycles[0].label",
-        "applicantStages"
+        "guide.steps"
       ],
       "attempts": 10,
-      "notes": "Habib University offers undergraduate scholarships and financial aid for students admitted to its various BS and BA programs. Financial support is provided through scholarships, grants, and facilitation for student loans, with specific programs like HU TOPS and HU EOP available for students from local examination boards. Scholarships are awarded at the time of admission, and students may also qualify for semester-based academic achievement scholarships during their studies.",
+      "notes": "Direct read of the official page.",
       "sources": [
         "https://habib.edu.pk/admissions/student-finance/",
         "https://habib.edu.pk/"
       ],
       "sourceHashes": {
         "https://habib.edu.pk/admissions/student-finance/": "f89ea579aedb4104052d4cc5075b5ac9f3f9a6460bfd7724a0c9926b99c9d6ba",
-        "https://habib.edu.pk/": "73faa0254415d40ad02c95233829f0a3a1c10ffbdc6df475ae1b6c159a5d63ce"
+        "https://habib.edu.pk/": "f55951985e8832eb997f4475877c0fe66dc87a9bddb608851fac0e4a8e0823fa"
       },
-      "lastResearchedAt": "2026-12-16T22:18:00.691Z",
-      "turns": 26,
-      "fetches": 13,
+      "lastResearchedAt": "2026-12-23T22:17:57.106Z",
+      "turns": 27,
+      "fetches": 15,
       "searches": 0,
-      "inputTokens": 56698,
-      "outputTokens": 16250,
+      "inputTokens": 60293,
+      "outputTokens": 16366,
       "lastError": null,
       "updatedAt": "2026-12-23T22:17:57.106Z"
     },
@@ -9085,7 +9078,7 @@
     "hec-interim-placement-fresh-phds": {
       "seedId": "hec-interim-placement-fresh-phds",
       "programId": "hec-interim-placement-fresh-phds",
-      "status": "blocked",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fields",
@@ -9101,7 +9094,7 @@
         "cycles[0].label",
         "cycles[0].status"
       ],
-      "attempts": 5,
+      "attempts": 6,
       "notes": "The IPFP is a post-doctoral placement program by the HEC for fresh PhD graduates to gain academic experience. It provides a monthly stipend of PKR 150,000 for one year. It is not a traditional scholarship but a professional placement program. I have read the official HEC page.",
       "sources": [
         "https://www.hec.gov.pk/english/scholarshipsgrants/IPFP/Pages/default.aspx"
@@ -9115,13 +9108,13 @@
       "searches": 0,
       "inputTokens": 9795,
       "outputTokens": 3778,
-      "lastError": "no page read",
-      "updatedAt": "2026-12-18T22:18:13.324Z"
+      "lastError": null,
+      "updatedAt": "2026-12-23T22:17:57.106Z"
     },
     "hec-gwadar-undergraduate-scholarships": {
       "seedId": "hec-gwadar-undergraduate-scholarships",
       "programId": "hec-gwadar-undergraduate-scholarships",
-      "status": "blocked",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -9133,7 +9126,7 @@
         "cycles[0].label",
         "cycles[0].apply.url"
       ],
-      "attempts": 5,
+      "attempts": 6,
       "notes": "I have read the official HEC page for the Gwadar scholarship. It covers undergraduate studies for students from Gwadar. The program is currently closed for new applications, and no specific deadline is provided on the page.",
       "sources": [
         "https://www.hec.gov.pk/english/scholarshipsgrants/GUSP/Pages/default.aspx"
@@ -9147,8 +9140,8 @@
       "searches": 0,
       "inputTokens": 8185,
       "outputTokens": 3130,
-      "lastError": "no page read",
-      "updatedAt": "2026-12-18T22:18:13.324Z"
+      "lastError": null,
+      "updatedAt": "2026-12-23T22:17:57.106Z"
     },
     "hec-allama-iqbal-afghan-scholarships": {
       "seedId": "hec-allama-iqbal-afghan-scholarships",
