@@ -59,10 +59,10 @@ URL.
 3. Extracts a structured draft from official pages.
 4. Verifies the draft with a second model.
 5. Writes the program JSON, the research record, and the resume state.
-6. Commits each finished scholarship with a `[CF-Pages-Skip]` prefix. Pages
-   cannot read commit messages, so the prefix no longer gates a deploy; it is
-   kept as a marker in the history. Each data commit is published by Pages when
-   it lands.
+6. Commits each finished scholarship using its normal message. Data commits
+   must not carry `[CF-Pages-Skip]`, `[CI Skip]`, or `[Skip CI]`: Pages reads
+   commit messages and would skip the build, freezing the site. Each batch
+   push is published by Pages when it lands.
 
 A run that publishes at least one program writes `run-status.json` with a fresh
 timestamp and commits it, so the freshness banner moves forward. Every data

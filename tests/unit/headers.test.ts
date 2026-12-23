@@ -26,5 +26,5 @@ test('the runbook documents both cron slots', () => {
   const runbook = readFileSync(new URL('../../docs/runbook.md', import.meta.url), 'utf8')
   expect(runbook).toContain('17 22 * * *')
   expect(runbook).toContain('0 2 * * *')
-  expect(runbook).toContain('[CF-Pages-Skip]')
+  expect(runbook).toMatch(/Pages skips the build.*`\[CF-Pages-Skip\]`/s)
 })

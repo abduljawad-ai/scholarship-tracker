@@ -141,7 +141,7 @@ describe('createCommitQueue', () => {
     expect(calls).toHaveLength(0)
   })
 
-  test('every data commit starts with the Cloudflare Pages skip prefix', async () => {
+  test('data commits carry no Cloudflare Pages skip directive', async () => {
     const { calls, runner } = recordingRunner()
     const queue = createCommitQueue({
       cwd: '/repo',
@@ -167,8 +167,9 @@ describe('createCommitQueue', () => {
       .map((call) => call[2] ?? '')
     expect(messages).toHaveLength(2)
     for (const message of messages) {
-      expect(message.startsWith('[CF-Pages-Skip] ')).toBe(true)
+      expect(message).not.toMatch(/\[(CI[ -]?Skip|Skip[ -]?CI|CF-Pages-Skip)\]/i)
     }
+    expect(messages[0]).toContain('data(a): refresh A')
     expect(messages[1]).toContain('data: record run r1')
   })
 

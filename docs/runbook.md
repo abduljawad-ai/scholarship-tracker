@@ -110,9 +110,10 @@ the expected contract. Worker setup and deployment steps are in `worker/README.m
   integration, so `CLOUDFLARE_API_TOKEN` is gone from this repo by design. Do not
   add it back; if a workflow starts requiring a deploy token, the Git integration
   has been switched off instead.
-- `[CF-Pages-Skip]` is still written as the prefix of pipeline commit subjects.
-  It no longer suppresses a deploy (Pages cannot read commit messages) and is kept
-  only as a marker in the history.
+- Data commits carry no skip directive. Pages skips the build when a commit
+  message contains `[CF-Pages-Skip]`, `[CI Skip]`, or `[Skip CI]`, so the
+  pipeline must never add one; every push to `main` publishes. Adding the
+  prefix back silently freezes the live site until the next code push.
 
 The old `DEPLOY_HOOK_URL` Worker secret is no longer used.
 
@@ -624,8 +625,8 @@ demo banner stays. Never set `mode: "live"` by hand.
 | --- | --- |
 | Build fails with “Invalid program file” | The message names the JSON file; fix it against `src/lib/schema.ts`. |
 | Sitemap or canonical URLs use the wrong domain | Update `site` in `astro.config.mjs`, the `Sitemap:` line in `public/robots.txt`, and `ORIGIN` in `tests/unit/canonical.test.ts`. Use `https://scholarships-pk.pages.dev`, never a version or hash URL. |
-| A push did not reach the site | Check the Pages project's deployment list. If nothing was built, `deployments_enabled` / `production_deployments_enabled` are off — that is the setting that silently freezes the site. |
-| The site is older than `main` | Same check: a Pages build that never ran, or the latest build failed. Read its log in the dashboard. |
+| A push did not reach the site | Check the Pages project's deployment list. If nothing was built, `deployments_enabled` / `production_deployments_enabled` are off, or the commit subject carried a skip directive (`[CF-Pages-Skip]`, `[CI Skip]`, `[Skip CI]`) — that is the setting that silently freezes the site. |
+| The site is older than `main` | Same check: a Pages build that never ran, a commit subject with a skip directive, or the latest build failed. Read its log in the dashboard. |
 | “This project is disconnected from your Git account” | The Git integration for `scholarships-pk` is broken. Reconnect the repository in the Pages dashboard; until then the site does not publish. |
 | The site health check fails on the canonical link | The build published a different origin. Re-check the three files in **Production origin**. |
 | “Report an issue” points at `OWNER/REPO` | Update `PUBLIC_REPO_URL` in `src/lib/constants.ts`. |
