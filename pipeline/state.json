@@ -689,7 +689,7 @@
         "2026-12-21": 70,
         "2026-12-22": 87,
         "2026-12-23": 96,
-        "2026-12-24": 3
+        "2026-12-24": 4
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -715,7 +715,7 @@
         "2026-12-21": 225179,
         "2026-12-22": 282463,
         "2026-12-23": 306702,
-        "2026-12-24": 15431
+        "2026-12-24": 19228
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -902,7 +902,8 @@
             "2026-12-20": 23,
             "2026-12-21": 24,
             "2026-12-22": 29,
-            "2026-12-23": 32
+            "2026-12-23": 32,
+            "2026-12-24": 1
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -927,7 +928,8 @@
             "2026-12-20": 71217,
             "2026-12-21": 74093,
             "2026-12-22": 96009,
-            "2026-12-23": 102122
+            "2026-12-23": 102122,
+            "2026-12-24": 3797
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -6813,7 +6815,7 @@
     "habib-university-karachi": {
       "seedId": "habib-university-scholarships-aid",
       "programId": "habib-university-karachi",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -6829,7 +6831,7 @@
         "cycles[0].label",
         "applicantStages"
       ],
-      "attempts": 9,
+      "attempts": 10,
       "notes": "Habib University offers undergraduate scholarships and financial aid for students admitted to its various BS and BA programs. Financial support is provided through scholarships, grants, and facilitation for student loans, with specific programs like HU TOPS and HU EOP available for students from local examination boards. Scholarships are awarded at the time of admission, and students may also qualify for semester-based academic achievement scholarships during their studies.",
       "sources": [
         "https://habib.edu.pk/admissions/student-finance/",
@@ -6846,7 +6848,7 @@
       "inputTokens": 56698,
       "outputTokens": 16250,
       "lastError": null,
-      "updatedAt": "2026-12-16T22:18:00.691Z"
+      "updatedAt": "2026-12-23T22:17:57.106Z"
     },
     "higher-education-commission-hec-pakistan-bisp": {
       "seedId": "hec-ehsaas-undergraduate-scholarships",
@@ -8912,39 +8914,38 @@
     "iba-karachi-nthp": {
       "seedId": "iba-karachi-nthp",
       "programId": "iba-karachi-nthp",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
         "applicantStages",
-        "fields",
-        "eligibility.minDegree",
         "eligibility.minMarks",
-        "eligibility.nationalities",
         "eligibility.other",
-        "funding.type",
         "funding.otherBenefits",
-        "details",
         "cycles[0].dates.opens",
-        "cycles[0].dates.deadline",
         "cycles[0].dates.resultsDate",
         "cycles[0].apply.url",
-        "cycles[0].label"
+        "cycles[0].label",
+        "cycles[1].dates.opens",
+        "cycles[1].dates.deadline",
+        "cycles[1].apply.url",
+        "cycles[1].label",
+        "cycles[0].dates.deadline"
       ],
       "attempts": 21,
-      "notes": "The National Talent Hunt Program (NTHP) at IBA Karachi is a funded orientation and aptitude test preparation program designed to assist academically capable and financially deserving students from Pakistan in preparing for the IBA undergraduate admission process.",
+      "notes": "Direct read of the official page.",
       "sources": [
         "https://nthp.iba.edu.pk/"
       ],
       "sourceHashes": {
         "https://nthp.iba.edu.pk/": "7a4e2a22fef3f2ba029c78acfb459acd114ded71d56ed736815eb2081e995aa1"
       },
-      "lastResearchedAt": "2026-12-22T22:18:02.993Z",
-      "turns": 60,
-      "fetches": 20,
+      "lastResearchedAt": "2026-12-23T22:17:57.106Z",
+      "turns": 61,
+      "fetches": 21,
       "searches": 0,
-      "inputTokens": 154219,
-      "outputTokens": 50725,
+      "inputTokens": 157770,
+      "outputTokens": 50971,
       "lastError": null,
       "updatedAt": "2026-12-23T22:17:57.106Z"
     },
