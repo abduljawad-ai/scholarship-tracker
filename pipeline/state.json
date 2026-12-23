@@ -142,7 +142,7 @@
         "2026-12-21": 27,
         "2026-12-22": 16,
         "2026-12-23": 19,
-        "2026-12-24": 17
+        "2026-12-24": 18
       },
       "tokensByDay": {
         "2026-12-01": 113911,
@@ -168,7 +168,7 @@
         "2026-12-21": 67887,
         "2026-12-22": 29988,
         "2026-12-23": 37625,
-        "2026-12-24": 48506
+        "2026-12-24": 53049
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -262,7 +262,7 @@
             "2026-12-21": 4,
             "2026-12-22": 2,
             "2026-12-23": 2,
-            "2026-12-24": 2
+            "2026-12-24": 3
           },
           "tokensByDay": {
             "2026-12-01": 10260,
@@ -288,7 +288,7 @@
             "2026-12-21": 8708,
             "2026-12-22": 2622,
             "2026-12-23": 4803,
-            "2026-12-24": 3950
+            "2026-12-24": 8493
           },
           "cooldownUntil": "2026-12-01T18:01:04.926Z",
           "lastError": "lease failed",
@@ -700,7 +700,7 @@
         "2026-12-21": 70,
         "2026-12-22": 87,
         "2026-12-23": 96,
-        "2026-12-24": 46
+        "2026-12-24": 50
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -726,7 +726,7 @@
         "2026-12-21": 225179,
         "2026-12-22": 282463,
         "2026-12-23": 306702,
-        "2026-12-24": 132192
+        "2026-12-24": 145336
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -797,7 +797,7 @@
             "2026-12-21": 23,
             "2026-12-22": 29,
             "2026-12-23": 32,
-            "2026-12-24": 11
+            "2026-12-24": 13
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -823,7 +823,7 @@
             "2026-12-21": 76669,
             "2026-12-22": 90009,
             "2026-12-23": 104477,
-            "2026-12-24": 32829
+            "2026-12-24": 39815
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -914,7 +914,7 @@
             "2026-12-21": 24,
             "2026-12-22": 29,
             "2026-12-23": 32,
-            "2026-12-24": 21
+            "2026-12-24": 23
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -940,7 +940,7 @@
             "2026-12-21": 74093,
             "2026-12-22": 96009,
             "2026-12-23": 102122,
-            "2026-12-24": 58985
+            "2026-12-24": 65143
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -10432,19 +10432,32 @@
     "hec-paris-scholarships-2026": {
       "seedId": "candidate:hec-paris-scholarships-2026",
       "programId": "hec-paris-scholarships-2026",
-      "status": "researching",
-      "verification": null,
-      "passedFields": [],
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fundedLevels",
+        "fields",
+        "eligibility.ageMax",
+        "eligibility.nationalities",
+        "eligibility.other",
+        "guide.tips",
+        "details",
+        "funding.type"
+      ],
       "attempts": 1,
-      "notes": null,
-      "sources": [],
-      "sourceHashes": {},
-      "lastResearchedAt": null,
-      "turns": 0,
-      "fetches": 0,
+      "notes": "HEC Paris offers various scholarship opportunities for its programs, including specific fellowships with age and nationality restrictions. The application process is managed through their online platform, with multiple rounds of deadlines throughout the year.",
+      "sources": [
+        "https://www.hec.edu/en/hec-paris-scholarships"
+      ],
+      "sourceHashes": {
+        "https://www.hec.edu/en/hec-paris-scholarships": "55439334f10410cf349134197fe833d9a49c21bfd91b3e15a24bfdab77efca7e"
+      },
+      "lastResearchedAt": "2026-12-23T22:17:57.106Z",
+      "turns": 3,
+      "fetches": 1,
       "searches": 0,
-      "inputTokens": 0,
-      "outputTokens": 0,
+      "inputTokens": 8406,
+      "outputTokens": 2470,
       "lastError": null,
       "updatedAt": "2026-12-23T22:17:57.106Z"
     }

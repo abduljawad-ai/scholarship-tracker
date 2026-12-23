@@ -1,0 +1,73 @@
+{
+  "programId": "hec-paris-scholarships-2026",
+  "seedId": "candidate:hec-paris-scholarships-2026",
+  "researchedAt": "2026-12-23T22:17:57.106Z",
+  "notes": "HEC Paris offers various scholarship opportunities for its programs, including specific fellowships with age and nationality restrictions. The application process is managed through their online platform, with multiple rounds of deadlines throughout the year.",
+  "sources": [
+    {
+      "url": "https://www.hec.edu/en/hec-paris-scholarships",
+      "title": "HEC Paris Scholarships | HEC Paris",
+      "parentUrl": null,
+      "class": "edu"
+    }
+  ],
+  "support": [
+    {
+      "field": "eligibility.other",
+      "value": "Non-French nationals aged 29 or younger at the time of selection (i.e. born after March 31, 1997). Dual nationals holding French citizenship are not eligible.",
+      "sourceUrl": "https://www.hec.edu/en/hec-paris-scholarships",
+      "quote": "Non-French nationals aged 29 or younger at the time of selection (i.e. born after March 31, 1997). Dual nationals holding French citizenship are not eligible."
+    },
+    {
+      "field": "guide.tips",
+      "value": "All scholarship forms completed after the deadline will not be considered.",
+      "sourceUrl": "https://www.hec.edu/en/hec-paris-scholarships",
+      "quote": "All scholarship forms completed after the deadline will not be considered."
+    }
+  ],
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "applicantStages",
+        "problem": "The draft lists 'bachelor' as the applicant stage for a master's scholarship, but the source text for the Eiffel Scholarship (the only one with specific eligibility criteria listed) implies candidates are applying to master's programs, and the draft does not specify which scholarship it is for, leading to potential confusion."
+      },
+      {
+        "field": "funding.type",
+        "problem": "The draft lists funding type as 'unknown', but the source text provides specific details for multiple scholarships (e.g., Eiffel Excellence Scholarship provides a monthly allowance)."
+      },
+      {
+        "field": "cycles[0].status",
+        "problem": "The status is 'upcoming', but the deadline for Round 2 of the Need-based/Equal Opportunity scholarships (December 21, 2026) has passed as of today (2026-12-24)."
+      },
+      {
+        "field": "cycles[0].label",
+        "problem": "The label '2026-2027' is ambiguous given the multiple deadlines mentioned in the text."
+      }
+    ],
+    "fixes": {
+      "funding.type": null
+    },
+    "passedFields": [
+      "fundedLevels",
+      "fields",
+      "eligibility.ageMax",
+      "eligibility.nationalities",
+      "eligibility.other",
+      "guide.tips",
+      "details",
+      "funding.type"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:2",
+    "warning": "same-provider-key",
+    "independent": false
+  },
+  "usage": {
+    "turns": 3,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 8406,
+    "outputTokens": 2470
+  }
+}
