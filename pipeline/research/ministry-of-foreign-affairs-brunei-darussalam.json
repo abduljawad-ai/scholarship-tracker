@@ -1,74 +1,30 @@
 {
   "programId": "ministry-of-foreign-affairs-brunei-darussalam",
   "seedId": "brunei-darussalam-government-scholarship",
-  "researchedAt": "2026-12-08T22:17:55.486Z",
-  "notes": "The Government of Brunei Darussalam Scholarship (BDGS) is an international scholarship program for undergraduate, diploma, and postgraduate master's studies at designated Bruneian institutions. It is intended for international students who have not previously studied in Brunei.",
+  "researchedAt": "2026-12-24T22:18:11.071Z",
+  "notes": "The Government of Brunei Darussalam Scholarship (BDGS) is a government-funded program managed by the Ministry of Foreign Affairs. The official page provides minimal information, and no specific eligibility, funding, or cycle details were available in the provided excerpt.",
   "sources": [
     {
       "url": "https://www.mfa.gov.bn/pages/online-bdgs.aspx",
-      "title": null,
+      "title": "MFA",
       "parentUrl": null,
       "class": "gov"
     }
   ],
-  "support": [
-    {
-      "field": "cycles[0].dates.deadline",
-      "value": "2026-02-15",
-      "sourceUrl": "https://www.mfa.gov.bn/pages/online-bdgs.aspx",
-      "quote": "The closing date for application of the Scholarship is 15 February 2026."
-    },
-    {
-      "field": "guide.documents",
-      "value": "Identification Cards",
-      "sourceUrl": "https://www.mfa.gov.bn/pages/online-bdgs.aspx",
-      "quote": "- Identification Cards"
-    },
-    {
-      "field": "eligibility.ageMax",
-      "value": 35,
-      "sourceUrl": "https://www.mfa.gov.bn/pages/online-bdgs.aspx",
-      "quote": "Not exceed the age of 25, for Undergraduate and Diploma programmes, and the age of 35, for Postgraduate Master's Degree programmes, on the first day of July on the year when the course/programme starts."
-    },
-    {
-      "field": "guide.timeline",
-      "value": "2026-02-15",
-      "sourceUrl": "https://www.mfa.gov.bn/pages/online-bdgs.aspx",
-      "quote": "The closing date for application of the Scholarship is 15 February 2026."
-    }
-  ],
+  "support": [],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "eligibility.ageMax",
-        "problem": "The draft lists a single ageMax of 35, but the source specifies different age limits based on the program level (25 for Undergraduate/Diploma, 35 for Master's)."
-      },
-      {
-        "field": "details",
-        "problem": "The list of participating institutions is missing Universiti Brunei Darussalam (UBD), which is explicitly mentioned in the source."
-      },
-      {
-        "field": "cycles[0].dates.opens",
-        "problem": "The draft leaves the opening date as null, but the source states the application opens on 15 December 2025."
+        "field": "cycles[0].dates.deadline",
+        "problem": "The provided page excerpt is empty and does not contain any information to support the scholarship details or deadline."
       }
     ],
     "fixes": {
-      "eligibility.ageMax": null,
-      "cycles[0].dates.opens": "2025-12-15"
+      "cycles[0].dates.deadline": null
     },
     "passedFields": [
-      "fundedLevels",
-      "applicantStages",
-      "fields",
-      "eligibility.englishTest",
-      "eligibility.nationalities",
-      "eligibility.other",
-      "guide.documents",
-      "guide.timeline",
-      "cycles[0].dates.deadline",
-      "cycles[0].label",
-      "cycles[0].dates.opens"
+      "cycles[0].label"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:8",
@@ -76,10 +32,10 @@
     "independent": false
   },
   "usage": {
-    "turns": 3,
+    "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 7099,
-    "outputTokens": 2622
+    "inputTokens": 3177,
+    "outputTokens": 663
   }
 }
