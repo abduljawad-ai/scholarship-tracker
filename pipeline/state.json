@@ -713,7 +713,7 @@
         "2026-12-22": 87,
         "2026-12-23": 96,
         "2026-12-24": 51,
-        "2026-12-25": 51
+        "2026-12-25": 55
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -740,7 +740,7 @@
         "2026-12-22": 282463,
         "2026-12-23": 306702,
         "2026-12-24": 149254,
-        "2026-12-25": 148889
+        "2026-12-25": 161705
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -812,7 +812,7 @@
             "2026-12-22": 29,
             "2026-12-23": 32,
             "2026-12-24": 13,
-            "2026-12-25": 17
+            "2026-12-25": 18
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -839,7 +839,7 @@
             "2026-12-22": 90009,
             "2026-12-23": 104477,
             "2026-12-24": 39815,
-            "2026-12-25": 43142
+            "2026-12-25": 46895
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -872,7 +872,7 @@
             "2026-12-22": 29,
             "2026-12-23": 32,
             "2026-12-24": 14,
-            "2026-12-25": 17
+            "2026-12-25": 19
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -899,7 +899,7 @@
             "2026-12-22": 96445,
             "2026-12-23": 100103,
             "2026-12-24": 40378,
-            "2026-12-25": 57953
+            "2026-12-25": 64980
           },
           "cooldownUntil": "2026-12-19T22:29:00.020Z",
           "lastError": "lease failed",
@@ -933,7 +933,7 @@
             "2026-12-22": 29,
             "2026-12-23": 32,
             "2026-12-24": 24,
-            "2026-12-25": 17
+            "2026-12-25": 18
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -960,7 +960,7 @@
             "2026-12-22": 96009,
             "2026-12-23": 102122,
             "2026-12-24": 69061,
-            "2026-12-25": 47794
+            "2026-12-25": 49830
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -9649,14 +9649,14 @@
     "sindh-hec-grants": {
       "seedId": "program:sindh-hec-grants",
       "programId": "sindh-hec-grants",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
         "eligibility.nationalities",
         "cycles[0].label"
       ],
-      "attempts": 3,
+      "attempts": 4,
       "notes": "The Sindh Higher Education Commission offers a Post-Doctoral Fellowship Programme. The official page provides minimal information regarding specific eligibility criteria, funding details, or application deadlines, serving primarily as a landing page for the commission.",
       "sources": [
         "https://sindhhec.gov.pk/post-doctoral-fellowship/"
@@ -9671,7 +9671,7 @@
       "inputTokens": 16616,
       "outputTokens": 4486,
       "lastError": null,
-      "updatedAt": "2026-12-16T22:18:00.691Z"
+      "updatedAt": "2026-12-24T22:18:11.071Z"
     },
     "australia-offers-fully-funded-master-s-scholarships-for-paki-2026": {
       "seedId": "candidate:australia-offers-fully-funded-master-s-scholarships-for-paki-2026",
@@ -9984,7 +9984,7 @@
     "phdfellowship-2026": {
       "seedId": "program:phdfellowship-2026",
       "programId": "phdfellowship-2026",
-      "status": "blocked",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -9997,7 +9997,7 @@
         "cycles[0].label",
         "applicantStages"
       ],
-      "attempts": 4,
+      "attempts": 5,
       "notes": "The PhD Fellowship at FAST-NU provides tuition exemption for a three-year period. Recipients are required to teach one undergraduate course per semester after the first year and must adhere to specific research publication and thesis submission timelines. Applicants must be full-time students and cannot hold other employment.",
       "sources": [
         "https://nu.edu.pk/Admissions/PhdFellowship"
@@ -10011,8 +10011,8 @@
       "searches": 0,
       "inputTokens": 13457,
       "outputTokens": 4116,
-      "lastError": "no page read",
-      "updatedAt": "2026-12-21T22:17:57.979Z"
+      "lastError": null,
+      "updatedAt": "2026-12-24T22:18:11.071Z"
     },
     "commonwealth-masters-scholarships-2026": {
       "seedId": "candidate:commonwealth-masters-scholarships-2026",
@@ -10286,26 +10286,32 @@
     "g-t-group-funds-merit-scholarships-at-hu-2026": {
       "seedId": "program:g-t-group-funds-merit-scholarships-at-hu-2026",
       "programId": "g-t-group-funds-merit-scholarships-at-hu-2026",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
+        "fundedLevels",
+        "fields",
+        "eligibility.nationalities",
+        "eligibility.other",
         "details",
-        "cycles[0].label"
+        "cycles[0].apply.url",
+        "cycles[0].label",
+        "funding.type"
       ],
       "attempts": 5,
-      "notes": "G&T Group, represented by the Diwan and Bilwani families, partnered with Habib University in July 2021 to create an endowed scholarship for high‑merit students, aiming to support brilliant and hardworking learners from diverse backgrounds in obtaining a world‑class education.",
+      "notes": "The G&T Group Merit Scholarship at Habib University is an endowed scholarship established in 2021 to support high-merit students. It reflects a partnership between the G&T Group and Habib University, aimed at fostering community-owned higher education in Pakistan by providing financial assistance to brilliant and hardworking students from diverse backgrounds.",
       "sources": [
         "https://habib.edu.pk/HU-news/gt-group-dedicates-scholarship-for-high-merit-students/"
       ],
       "sourceHashes": {
         "https://habib.edu.pk/HU-news/gt-group-dedicates-scholarship-for-high-merit-students/": "a24093a74f2e1b2e36da3cbd726c98d9fd3260ebf35b2daf6e4fac89f008bd95"
       },
-      "lastResearchedAt": "2026-12-23T22:17:57.106Z",
-      "turns": 12,
-      "fetches": 4,
+      "lastResearchedAt": "2026-12-24T22:18:11.071Z",
+      "turns": 15,
+      "fetches": 5,
       "searches": 0,
-      "inputTokens": 30155,
-      "outputTokens": 8665,
+      "inputTokens": 37720,
+      "outputTokens": 10512,
       "lastError": null,
       "updatedAt": "2026-12-24T22:18:11.071Z"
     },
