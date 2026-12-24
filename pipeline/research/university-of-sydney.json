@@ -1,8 +1,8 @@
 {
   "programId": "university-of-sydney",
   "seedId": "usyd-international-scholarships",
-  "researchedAt": "2026-12-16T22:18:00.691Z",
-  "notes": "The Vice-Chancellor's International Scholarships Scheme is offered by the University of Sydney to support international students. The program provides financial assistance, though specific eligibility criteria, funding amounts, and application deadlines are not detailed on the provided landing page, which directs users to a filtered search tool for specific requirements.",
+  "researchedAt": "2026-12-24T22:18:11.071Z",
+  "notes": "Direct read of the official page.",
   "sources": [
     {
       "url": "https://www.sydney.edu.au/scholarships/",
@@ -11,46 +11,27 @@
       "class": "edu"
     }
   ],
-  "support": [
-    {
-      "field": "cycles[0].apply.url",
-      "value": "https://www.sydney.edu.au/scholarships/search.html",
-      "sourceUrl": "https://www.sydney.edu.au/scholarships/",
-      "quote": "https://www.sydney.edu.au/scholarships/search.html"
-    }
-  ],
+  "support": [],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "eligibility.nationalities",
-        "problem": "The provided source does not confirm that this scholarship is available to Pakistani students."
-      },
-      {
-        "field": "title",
-        "problem": "The provided source does not mention a 'Vice-Chancellor's International Scholarships Scheme'."
+        "field": "cycles",
+        "problem": "The draft contains an empty cycle object with null values that provides no information."
       }
     ],
-    "fixes": {
-      "eligibility.nationalities": [],
-      "title": "University of Sydney Scholarships"
-    },
-    "passedFields": [
-      "details",
-      "cycles[0].apply.url",
-      "cycles[0].label",
-      "title"
-    ],
+    "fixes": {},
+    "passedFields": [],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
-    "warning": "same-provider-key",
-    "independent": false
+    "keyLabel": "gemini:8",
+    "warning": null,
+    "independent": true
   },
   "usage": {
-    "turns": 3,
+    "turns": 1,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 7079,
-    "outputTokens": 1565
+    "inputTokens": 1556,
+    "outputTokens": 69
   }
 }
