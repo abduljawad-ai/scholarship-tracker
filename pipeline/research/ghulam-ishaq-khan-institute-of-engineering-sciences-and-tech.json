@@ -1,7 +1,7 @@
 {
   "programId": "ghulam-ishaq-khan-institute-of-engineering-sciences-and-tech",
   "seedId": "giki-undergraduate-scholarships",
-  "researchedAt": "2026-12-23T22:17:57.106Z",
+  "researchedAt": "2026-12-24T22:18:11.071Z",
   "notes": "Direct read of the official page.",
   "sources": [
     {
@@ -80,20 +80,26 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'intermediate' as the applicant stage, but the source indicates students must have already passed the Intermediate Annual Examination and be enrolling in a graduate level degree program (bachelor's). The applicant stage should be 'intermediate' for those applying to a bachelor's program, but the draft's current structure implies the applicant is currently in intermediate, which is correct for a bachelor's applicant. However, the draft lists 'bachelor' as the funded level, which is correct. The issue is that the draft does not specify the applicant stage correctly if it implies they are currently in intermediate. The current value is acceptable, but the field is missing the 'bachelor' level for students already enrolled."
+        "problem": "The applicant stage 'intermediate' is incorrect because the scholarship is for students already admitted to the undergraduate program, not for those currently in intermediate."
       },
       {
-        "field": "cycles[0].status",
-        "problem": "The cycle status is null, but the academic year 2025-26 has passed as of 2026-12-24."
+        "field": "funding.type",
+        "problem": "The funding type is both full and partial, not just partial."
       }
     ],
-    "fixes": {},
+    "fixes": {
+      "applicantStages": [
+        "bachelor"
+      ],
+      "funding.type": "full and partial"
+    },
     "passedFields": [
       "fundedLevels",
       "eligibility.other",
-      "funding.type",
       "funding.otherBenefits",
-      "cycles[0].label"
+      "cycles[0].label",
+      "applicantStages",
+      "funding.type"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:2",
@@ -105,6 +111,6 @@
     "fetches": 2,
     "searches": 0,
     "inputTokens": 4169,
-    "outputTokens": 263
+    "outputTokens": 140
   }
 }
