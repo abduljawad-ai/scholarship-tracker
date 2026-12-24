@@ -713,7 +713,7 @@
         "2026-12-22": 87,
         "2026-12-23": 96,
         "2026-12-24": 51,
-        "2026-12-25": 47
+        "2026-12-25": 48
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -740,7 +740,7 @@
         "2026-12-22": 282463,
         "2026-12-23": 306702,
         "2026-12-24": 149254,
-        "2026-12-25": 136437
+        "2026-12-25": 140021
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -812,7 +812,7 @@
             "2026-12-22": 29,
             "2026-12-23": 32,
             "2026-12-24": 13,
-            "2026-12-25": 15
+            "2026-12-25": 16
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -839,7 +839,7 @@
             "2026-12-22": 90009,
             "2026-12-23": 104477,
             "2026-12-24": 39815,
-            "2026-12-25": 37487
+            "2026-12-25": 41071
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -10196,31 +10196,36 @@
     "dean-s-fellowship-program-habib-university-2026": {
       "seedId": "program:dean-s-fellowship-program-habib-university-2026",
       "programId": "dean-s-fellowship-program-habib-university-2026",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
+        "fundedLevels",
         "fields",
         "eligibility.ageMax",
         "eligibility.minDegree",
         "eligibility.nationalities",
+        "eligibility.other",
+        "funding.otherBenefits",
+        "details",
+        "cycles[0].apply.url",
         "cycles[0].label",
         "applicantStages",
-        "funding.tuitionCovered"
+        "cycles[0].status"
       ],
       "attempts": 2,
-      "notes": "The Dean’s Fellowship Program at Habib University is a three-year pre‑doctoral fellowship for recent master’s graduates (or those completing by Aug 1 2025) who aim to pursue a PhD or terminal degree. It offers research, mentoring and teaching opportunities, prefers candidates 28 years or younger, and is open to Pakistani and international applicants.",
+      "notes": "The Dean’s Fellowship Program at Habib University is a three-year pre-doctoral fellowship designed to prepare emerging scholars for competitive PhD or terminal degree programs through research, mentoring, and teaching opportunities.",
       "sources": [
         "https://habib.edu.pk/deans-fellowship-program/"
       ],
       "sourceHashes": {
         "https://habib.edu.pk/deans-fellowship-program/": "ce3f676fa07b030e169b4e0f77f502345374685e7c1ff94865c456c37fe0c08b"
       },
-      "lastResearchedAt": "2026-12-16T22:18:00.691Z",
-      "turns": 3,
-      "fetches": 1,
+      "lastResearchedAt": "2026-12-24T22:18:11.071Z",
+      "turns": 6,
+      "fetches": 2,
       "searches": 0,
-      "inputTokens": 7100,
-      "outputTokens": 2819,
+      "inputTokens": 13802,
+      "outputTokens": 4960,
       "lastError": null,
       "updatedAt": "2026-12-24T22:18:11.071Z"
     },
@@ -10281,13 +10286,13 @@
     "g-t-group-funds-merit-scholarships-at-hu-2026": {
       "seedId": "program:g-t-group-funds-merit-scholarships-at-hu-2026",
       "programId": "g-t-group-funds-merit-scholarships-at-hu-2026",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "details",
         "cycles[0].label"
       ],
-      "attempts": 4,
+      "attempts": 5,
       "notes": "G&T Group, represented by the Diwan and Bilwani families, partnered with Habib University in July 2021 to create an endowed scholarship for high‑merit students, aiming to support brilliant and hardworking learners from diverse backgrounds in obtaining a world‑class education.",
       "sources": [
         "https://habib.edu.pk/HU-news/gt-group-dedicates-scholarship-for-high-merit-students/"
@@ -10302,7 +10307,7 @@
       "inputTokens": 30155,
       "outputTokens": 8665,
       "lastError": null,
-      "updatedAt": "2026-12-23T22:17:57.106Z"
+      "updatedAt": "2026-12-24T22:18:11.071Z"
     },
     "hu-holds-4th-meritorious-awards-ceremony-2026": {
       "seedId": "program:hu-holds-4th-meritorious-awards-ceremony-2026",
@@ -10672,6 +10677,25 @@
       "outputTokens": 2470,
       "lastError": null,
       "updatedAt": "2026-12-23T22:17:57.106Z"
+    },
+    "gates-cambridge-scholarship": {
+      "seedId": "program:gates-cambridge-scholarship",
+      "programId": "gates-cambridge-scholarship",
+      "status": "researching",
+      "verification": null,
+      "passedFields": [],
+      "attempts": 1,
+      "notes": null,
+      "sources": [],
+      "sourceHashes": {},
+      "lastResearchedAt": null,
+      "turns": 0,
+      "fetches": 0,
+      "searches": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "lastError": null,
+      "updatedAt": "2026-12-24T22:18:11.071Z"
     }
   },
   "lastSuccessfulRun": "2026-11-29T15:19:40.113Z"

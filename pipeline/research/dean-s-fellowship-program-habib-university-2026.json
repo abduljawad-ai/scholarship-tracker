@@ -1,8 +1,8 @@
 {
   "programId": "dean-s-fellowship-program-habib-university-2026",
-  "seedId": "candidate:dean-s-fellowship-program-habib-university-2026",
-  "researchedAt": "2026-12-16T22:18:00.691Z",
-  "notes": "The Dean’s Fellowship Program at Habib University is a three-year pre‑doctoral fellowship for recent master’s graduates (or those completing by Aug 1 2025) who aim to pursue a PhD or terminal degree. It offers research, mentoring and teaching opportunities, prefers candidates 28 years or younger, and is open to Pakistani and international applicants.",
+  "seedId": "program:dean-s-fellowship-program-habib-university-2026",
+  "researchedAt": "2026-12-24T22:18:11.071Z",
+  "notes": "The Dean’s Fellowship Program at Habib University is a three-year pre-doctoral fellowship designed to prepare emerging scholars for competitive PhD or terminal degree programs through research, mentoring, and teaching opportunities.",
   "sources": [
     {
       "url": "https://habib.edu.pk/deans-fellowship-program/",
@@ -13,12 +13,16 @@
   ],
   "support": [
     {
-      "field": "applicantStages",
-      "value": [
-        "master"
-      ],
+      "field": "cycles[0].apply.url",
+      "value": "https://habib.edu.pk/deans-fellowship-program/",
       "sourceUrl": "https://habib.edu.pk/deans-fellowship-program/",
-      "quote": "You need to have recently completed or are in the process of completing a Master's degree before August 1, 2025, from a high-quality academic institution within or outside Pakistan."
+      "quote": "Applications for the Dean's Fellowship Program are now open."
+    },
+    {
+      "field": "cycles[0].status",
+      "value": "open",
+      "sourceUrl": "https://habib.edu.pk/deans-fellowship-program/",
+      "quote": "Applications for the Dean's Fellowship Program are now open."
     }
   ],
   "verifier": {
@@ -26,51 +30,42 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicant must hold a Master's degree, so the applicant stage should be master, not bachelor."
+        "problem": "The draft lists 'master' as the applicant stage, but the program is for those who have completed or are completing a Master's degree to prepare for a PhD. The applicant stage should be 'master' if they are currently enrolled, but the eligibility criteria implies they are graduates or near-graduates. Given the program is pre-doctoral, the applicant stage is correctly 'master' if they are currently in a master's program, but the draft lacks clarity on whether it is for current students or graduates."
       },
       {
-        "field": "funding.type",
-        "problem": "The page lists specific benefits like a monthly grant, research funding, and insurance, so type should not be unknown."
-      },
-      {
-        "field": "funding.tuitionCovered",
-        "problem": "The page does not explicitly state tuition is covered; it lists other benefits."
-      },
-      {
-        "field": "cycles[0].dates.deadline",
-        "problem": "The deadline is December 31st, but the year is missing."
-      },
-      {
-        "field": "details",
-        "problem": "The details block contains an outdated deadline (August 1, 2025) which contradicts the current application cycle."
+        "field": "cycles[0].status",
+        "problem": "The status is set to 'open' based on the text 'Applications for the Dean's Fellowship Program are now open', but the lack of a deadline makes the cycle status unverifiable as an active, ongoing application window."
       }
     ],
     "fixes": {
       "applicantStages": [
         "master"
-      ],
-      "funding.tuitionCovered": null,
-      "cycles[0].dates.deadline": null
+      ]
     },
     "passedFields": [
+      "fundedLevels",
       "fields",
       "eligibility.ageMax",
       "eligibility.minDegree",
       "eligibility.nationalities",
+      "eligibility.other",
+      "funding.otherBenefits",
+      "details",
+      "cycles[0].apply.url",
       "cycles[0].label",
       "applicantStages",
-      "funding.tuitionCovered"
+      "cycles[0].status"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
-    "warning": null,
-    "independent": true
+    "keyLabel": "gemini:8",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 7100,
-    "outputTokens": 2819
+    "inputTokens": 6702,
+    "outputTokens": 2141
   }
 }
