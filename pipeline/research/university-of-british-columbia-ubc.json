@@ -1,7 +1,7 @@
 {
   "programId": "university-of-british-columbia-ubc",
   "seedId": "ubc-international-scholars-program",
-  "researchedAt": "2026-12-23T22:17:57.106Z",
+  "researchedAt": "2026-12-24T22:18:11.071Z",
   "notes": "Direct read of the official page.",
   "sources": [
     {
@@ -62,29 +62,28 @@
     "ok": false,
     "problems": [
       {
-        "field": "eligibility.other",
-        "problem": "The eligibility list is missing the requirement: 'You demonstrate superior academic achievement (achieve all As or equivalent standard).'"
+        "field": "fundedLevels",
+        "problem": "The field is empty but the program is for undergraduate degrees."
+      },
+      {
+        "field": "applicantStages",
+        "problem": "The field is empty but the program is for students entering from secondary school."
       }
     ],
     "fixes": {
-      "eligibility.other": [
-        "You are an international student who will be studying in Canada on a Canadian study permit.",
-        "You are entering UBC directly from an accredited secondary school.",
-        "Applicants for 2027 Winter session must have graduated from high school no earlier than June 2026.",
-        "You are applying for your first undergraduate degree.",
-        "You can prove a significant level of financial need. It would be impossible for you to pursue a UBC degree without meaningful financial help. You will be required to submit official documents that demonstrate your financial need.",
-        "You meet UBC’s English Language Admission Standard. If you do not satisfy this requirement for direct entry, you may be eligible for Vantage College and the Vantage One Excellence Award.",
-        "You demonstrate superior academic achievement (achieve all As or equivalent standard)."
+      "fundedLevels": [
+        "bachelor"
       ]
     },
     "passedFields": [
+      "eligibility.other",
       "guide.tips",
       "details",
       "cycles[0].label",
-      "eligibility.other"
+      "fundedLevels"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:1",
     "warning": null,
     "independent": true
   },
@@ -93,6 +92,6 @@
     "fetches": 1,
     "searches": 0,
     "inputTokens": 3103,
-    "outputTokens": 259
+    "outputTokens": 128
   }
 }
