@@ -1,8 +1,8 @@
 {
   "programId": "sindh-hec-grants",
   "seedId": "program:sindh-hec-grants",
-  "researchedAt": "2026-12-16T22:18:00.691Z",
-  "notes": "The Sindh Higher Education Commission offers a Post-Doctoral Fellowship Programme. The official page provides minimal information regarding specific eligibility criteria, funding details, or application deadlines, serving primarily as a landing page for the commission.",
+  "researchedAt": "2026-12-24T22:18:11.071Z",
+  "notes": "The Post-Doctoral Fellowship Programme by Sindh Higher Education Commission is a government‑run post‑doctoral award in Pakistan. The official page provides no specific details on eligibility, funding, application dates or required documents, so the draft leaves those fields empty or unknown.",
   "sources": [
     {
       "url": "https://sindhhec.gov.pk/post-doctoral-fellowship/",
@@ -16,36 +16,26 @@
     "ok": false,
     "problems": [
       {
-        "field": "applicantStages",
-        "problem": "The applicant must be an early-career faculty member, not a PhD student."
+        "field": "cycles[0].status",
+        "problem": "The cycle label 2024-2025 is in the past and the status is marked as upcoming, which is contradictory."
       },
       {
-        "field": "funding.type",
-        "problem": "The page indicates financial support of up to Rs. 2.9 million, so the type is known."
-      },
-      {
-        "field": "funding.currency",
-        "problem": "The page specifies the currency as PKR (Rs.)."
+        "field": "cycles[0].label",
+        "problem": "The provided label 2024-2025 is not supported by the source text, which refers to Phase-II and Phase-III."
       }
     ],
-    "fixes": {
-      "applicantStages": []
-    },
-    "passedFields": [
-      "fundedLevels",
-      "eligibility.nationalities",
-      "cycles[0].label"
-    ],
+    "fixes": {},
+    "passedFields": [],
     "provider": "gemini",
     "keyLabel": "gemini:2",
-    "warning": "same-provider-key",
-    "independent": false
+    "warning": null,
+    "independent": true
   },
   "usage": {
-    "turns": 3,
+    "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 5968,
-    "outputTokens": 2068
+    "inputTokens": 3708,
+    "outputTokens": 1704
   }
 }

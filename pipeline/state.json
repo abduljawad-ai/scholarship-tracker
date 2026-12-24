@@ -143,7 +143,7 @@
         "2026-12-22": 16,
         "2026-12-23": 19,
         "2026-12-24": 18,
-        "2026-12-25": 5
+        "2026-12-25": 6
       },
       "tokensByDay": {
         "2026-12-01": 113911,
@@ -170,7 +170,7 @@
         "2026-12-22": 29988,
         "2026-12-23": 37625,
         "2026-12-24": 53049,
-        "2026-12-25": 8444
+        "2026-12-25": 12106
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -591,7 +591,8 @@
             "2026-12-21": 3,
             "2026-12-22": 2,
             "2026-12-23": 2,
-            "2026-12-24": 2
+            "2026-12-24": 2,
+            "2026-12-25": 1
           },
           "tokensByDay": {
             "2026-12-01": 8700,
@@ -617,7 +618,8 @@
             "2026-12-21": 9772,
             "2026-12-22": 6504,
             "2026-12-23": 4029,
-            "2026-12-24": 4213
+            "2026-12-24": 4213,
+            "2026-12-25": 3662
           },
           "cooldownUntil": "2026-12-01T18:02:44.934Z",
           "lastError": "lease failed",
@@ -713,7 +715,7 @@
         "2026-12-22": 87,
         "2026-12-23": 96,
         "2026-12-24": 51,
-        "2026-12-25": 56
+        "2026-12-25": 57
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -740,7 +742,7 @@
         "2026-12-22": 282463,
         "2026-12-23": 306702,
         "2026-12-24": 149254,
-        "2026-12-25": 163680
+        "2026-12-25": 165430
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -812,7 +814,7 @@
             "2026-12-22": 29,
             "2026-12-23": 32,
             "2026-12-24": 13,
-            "2026-12-25": 18
+            "2026-12-25": 19
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -839,7 +841,7 @@
             "2026-12-22": 90009,
             "2026-12-23": 104477,
             "2026-12-24": 39815,
-            "2026-12-25": 46895
+            "2026-12-25": 48645
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -9649,27 +9651,23 @@
     "sindh-hec-grants": {
       "seedId": "program:sindh-hec-grants",
       "programId": "sindh-hec-grants",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
-      "passedFields": [
-        "fundedLevels",
-        "eligibility.nationalities",
-        "cycles[0].label"
-      ],
+      "passedFields": [],
       "attempts": 4,
-      "notes": "The Sindh Higher Education Commission offers a Post-Doctoral Fellowship Programme. The official page provides minimal information regarding specific eligibility criteria, funding details, or application deadlines, serving primarily as a landing page for the commission.",
+      "notes": "The Post-Doctoral Fellowship Programme by Sindh Higher Education Commission is a government‑run post‑doctoral award in Pakistan. The official page provides no specific details on eligibility, funding, application dates or required documents, so the draft leaves those fields empty or unknown.",
       "sources": [
         "https://sindhhec.gov.pk/post-doctoral-fellowship/"
       ],
       "sourceHashes": {
         "https://sindhhec.gov.pk/post-doctoral-fellowship/": "555d6865305f7c29731b5a172b8cb4ba0b2f5073a9792eb52f7e9add86d29d28"
       },
-      "lastResearchedAt": "2026-12-16T22:18:00.691Z",
-      "turns": 8,
-      "fetches": 3,
+      "lastResearchedAt": "2026-12-24T22:18:11.071Z",
+      "turns": 10,
+      "fetches": 4,
       "searches": 0,
-      "inputTokens": 16616,
-      "outputTokens": 4486,
+      "inputTokens": 20324,
+      "outputTokens": 6190,
       "lastError": null,
       "updatedAt": "2026-12-24T22:18:11.071Z"
     },
@@ -10270,7 +10268,7 @@
       "status": "blocked",
       "verification": null,
       "passedFields": [],
-      "attempts": 4,
+      "attempts": 5,
       "notes": null,
       "sources": [],
       "sourceHashes": {},
@@ -10281,7 +10279,7 @@
       "inputTokens": 0,
       "outputTokens": 0,
       "lastError": "no page read",
-      "updatedAt": "2026-12-22T22:18:02.993Z"
+      "updatedAt": "2026-12-24T22:18:11.071Z"
     },
     "g-t-group-funds-merit-scholarships-at-hu-2026": {
       "seedId": "program:g-t-group-funds-merit-scholarships-at-hu-2026",
@@ -10479,10 +10477,10 @@
     "idb-launches-joint-scholarship-programme-with-cambridge-univ-2026": {
       "seedId": "candidate:idb-launches-joint-scholarship-programme-with-cambridge-univ-2026",
       "programId": "idb-launches-joint-scholarship-programme-with-cambridge-univ-2026",
-      "status": "failed",
+      "status": "researching",
       "verification": "failed",
       "passedFields": [],
-      "attempts": 3,
+      "attempts": 4,
       "notes": "The Islamic Development Bank announced a joint scholarship programme with Cambridge University, but the page provides no details on eligibility, funding, application process, or dates.",
       "sources": [
         "https://www.isdb.org/news/idb-launches-joint-scholarship-programme-with-cambridge-university"
@@ -10496,16 +10494,16 @@
       "searches": 0,
       "inputTokens": 24415,
       "outputTokens": 5432,
-      "lastError": "discovered page has no scholarship evidence",
-      "updatedAt": "2026-12-23T22:17:57.106Z"
+      "lastError": null,
+      "updatedAt": "2026-12-24T22:18:11.071Z"
     },
     "application-documentation-for-intake-2026-pakistan-australia-2026": {
       "seedId": "candidate:application-documentation-for-intake-2026-pakistan-australia-2026",
       "programId": "application-documentation-for-intake-2026-pakistan-australia-2026",
-      "status": "failed",
+      "status": "researching",
       "verification": "failed",
       "passedFields": [],
-      "attempts": 2,
+      "attempts": 3,
       "notes": "The page provides a list of required documents, acknowledges traditional custodians, and notes that Palladium manages the Australia Awards for South Asia & Mongolia. No dates, eligibility specifics, or funding details are given, so most fields are left empty or null.",
       "sources": [
         "https://australiaawardspakistan.org/application-documentation-for-intake-2026/"
@@ -10519,8 +10517,8 @@
       "searches": 0,
       "inputTokens": 10997,
       "outputTokens": 4072,
-      "lastError": "discovered page has no scholarship evidence",
-      "updatedAt": "2026-12-23T22:17:57.106Z"
+      "lastError": null,
+      "updatedAt": "2026-12-24T22:18:11.071Z"
     },
     "about-romania-government-scholarships-2025-study-in-romania-2026": {
       "seedId": "program:about-romania-government-scholarships-2025-study-in-romania-2026",
