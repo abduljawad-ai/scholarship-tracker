@@ -143,7 +143,7 @@
         "2026-12-22": 16,
         "2026-12-23": 19,
         "2026-12-24": 18,
-        "2026-12-25": 4
+        "2026-12-25": 5
       },
       "tokensByDay": {
         "2026-12-01": 113911,
@@ -170,7 +170,7 @@
         "2026-12-22": 29988,
         "2026-12-23": 37625,
         "2026-12-24": 53049,
-        "2026-12-25": 5129
+        "2026-12-25": 8444
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -529,7 +529,8 @@
             "2026-12-21": 3,
             "2026-12-22": 2,
             "2026-12-23": 2,
-            "2026-12-24": 2
+            "2026-12-24": 2,
+            "2026-12-25": 1
           },
           "tokensByDay": {
             "2026-12-01": 9154,
@@ -555,7 +556,8 @@
             "2026-12-21": 5368,
             "2026-12-22": 4986,
             "2026-12-23": 1045,
-            "2026-12-24": 4346
+            "2026-12-24": 4346,
+            "2026-12-25": 3315
           },
           "cooldownUntil": "2026-12-01T18:02:01.890Z",
           "lastError": "lease failed",
@@ -711,7 +713,7 @@
         "2026-12-22": 87,
         "2026-12-23": 96,
         "2026-12-24": 51,
-        "2026-12-25": 32
+        "2026-12-25": 33
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -738,7 +740,7 @@
         "2026-12-22": 282463,
         "2026-12-23": 306702,
         "2026-12-24": 149254,
-        "2026-12-25": 98171
+        "2026-12-25": 100224
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -931,7 +933,7 @@
             "2026-12-22": 29,
             "2026-12-23": 32,
             "2026-12-24": 24,
-            "2026-12-25": 11
+            "2026-12-25": 12
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -958,7 +960,7 @@
             "2026-12-22": 96009,
             "2026-12-23": 102122,
             "2026-12-24": 69061,
-            "2026-12-25": 33605
+            "2026-12-25": 35658
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -7749,7 +7751,7 @@
     "nus-singapore-scholarships": {
       "seedId": "nus-singapore-scholarships",
       "programId": "nus-singapore-scholarships",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -7758,7 +7760,7 @@
         "eligibility.other",
         "cycles[0].label"
       ],
-      "attempts": 38,
+      "attempts": 39,
       "notes": "The Science & Technology Undergraduate Scholarship is offered by the National University of Singapore (NUS) to international students and Singapore Permanent Residents. It provides financial support for undergraduate studies at the university.",
       "sources": [
         "https://nus.edu.sg/oam/scholarships"
@@ -7778,7 +7780,7 @@
       "inputTokens": 206110,
       "outputTokens": 53160,
       "lastError": null,
-      "updatedAt": "2026-12-23T22:17:57.106Z"
+      "updatedAt": "2026-12-24T22:18:11.071Z"
     },
     "unsw-international-scholarships": {
       "seedId": "unsw-international-scholarships",
@@ -8505,7 +8507,7 @@
     "university-of-british-columbia-ubc": {
       "seedId": "ubc-international-scholars-program",
       "programId": "university-of-british-columbia-ubc",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "guide.tips",
@@ -8513,7 +8515,7 @@
         "cycles[0].label",
         "eligibility.other"
       ],
-      "attempts": 38,
+      "attempts": 39,
       "notes": "Direct read of the official page.",
       "sources": [
         "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/"
@@ -8529,7 +8531,7 @@
       "inputTokens": 239573,
       "outputTokens": 70736,
       "lastError": null,
-      "updatedAt": "2026-12-23T22:17:57.106Z"
+      "updatedAt": "2026-12-24T22:18:11.071Z"
     },
     "hec-law-graduates-scholarship-program": {
       "seedId": "hec-law-graduates-scholarship-program",
@@ -8948,16 +8950,13 @@
     "king-abdullah-university-of-science-and-technology-kaust": {
       "seedId": "kaust-fellowship-saudi-arabia",
       "programId": "king-abdullah-university-of-science-and-technology-kaust",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
-        "fundedLevels",
-        "fields",
-        "details",
         "cycles[0].label"
       ],
       "attempts": 34,
-      "notes": "The KAUST Fellowship is a graduate research program at King Abdullah University of Science and Technology in Saudi Arabia, covering various scientific and engineering disciplines. The provided official page excerpt was a 404 error page, resulting in no specific eligibility, funding, or cycle details being available.",
+      "notes": "The KAUST Fellowship page excerpt provides only navigation headings and no specific details about eligibility, funding, application dates, or process, so most fields are left empty or unknown.",
       "sources": [
         "https://www.kaust.edu.sa/en/study/fellowship"
       ],
@@ -8968,12 +8967,12 @@
         "https://admissions.kaust.edu.sa/fees-funding": "a5d63c906a47c2e98f5f25be951d6753442b28c81674f38861a1be8311abd573",
         "https://admissions.kaust.edu.sa/how-to-apply/admission-timelines": "657ff534c06e0ea90ea52b4cc3ef3bf35e6e1cb5ed0241919bd8886f314ebed3"
       },
-      "lastResearchedAt": "2026-12-23T22:17:57.106Z",
-      "turns": 95,
-      "fetches": 34,
+      "lastResearchedAt": "2026-12-24T22:18:11.071Z",
+      "turns": 97,
+      "fetches": 35,
       "searches": 6,
-      "inputTokens": 209997,
-      "outputTokens": 45353,
+      "inputTokens": 214284,
+      "outputTokens": 46434,
       "lastError": null,
       "updatedAt": "2026-12-24T22:18:11.071Z"
     },
