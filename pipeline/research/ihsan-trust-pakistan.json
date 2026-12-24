@@ -1,8 +1,8 @@
 {
   "programId": "ihsan-trust-pakistan",
   "seedId": "ihsan-trust-student-financial-assistance",
-  "researchedAt": "2026-12-16T22:18:00.691Z",
-  "notes": "Ihsan Trust provides interest-free educational loans (Qarz-e-Hasna) to needy and deserving students enrolled in universities and professional bodies across Pakistan to assist with their educational expenses.",
+  "researchedAt": "2026-12-24T22:18:11.071Z",
+  "notes": "Direct read of the official page.",
   "sources": [
     {
       "url": "https://ihsantrust.org/",
@@ -14,7 +14,18 @@
   "support": [
     {
       "field": "eligibility.other",
-      "value": "Needy and deserving students of universities and professional bodies of Pakistan",
+      "value": [
+        "Needy and deserving students",
+        "Students enrolled in universities and professional bodies of Pakistan"
+      ],
+      "sourceUrl": "https://ihsantrust.org/",
+      "quote": "Assisting the needy and deserving students of universities and professional bodies of Pakistan through interest free educational loan."
+    },
+    {
+      "field": "funding.otherBenefits",
+      "value": [
+        "Interest-free educational loan"
+      ],
       "sourceUrl": "https://ihsantrust.org/",
       "quote": "Assisting the needy and deserving students of universities and professional bodies of Pakistan through interest free educational loan."
     }
@@ -23,31 +34,34 @@
     "ok": false,
     "problems": [
       {
-        "field": "applicantStages",
-        "problem": "The applicantStages field incorrectly lists the funded levels (bachelor, master, phd) instead of the stages of students who are eligible to apply (e.g., students currently enrolled in these programs)."
+        "field": "cycles[0].status",
+        "problem": "The status is null, but the program is active and ongoing."
+      },
+      {
+        "field": "funding.type",
+        "problem": "The funding type is unknown, but the excerpt explicitly identifies it as an interest-free educational loan."
       }
     ],
-    "fixes": {},
+    "fixes": {
+      "cycles[0].status": "open",
+      "funding.type": "loan"
+    },
     "passedFields": [
-      "fundedLevels",
-      "fields",
-      "eligibility.nationalities",
       "eligibility.other",
-      "funding.type",
-      "funding.currency",
-      "details",
-      "cycles[0].label"
+      "funding.otherBenefits",
+      "cycles[0].status",
+      "funding.type"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:2",
-    "warning": "same-provider-key",
-    "independent": false
+    "warning": null,
+    "independent": true
   },
   "usage": {
-    "turns": 3,
+    "turns": 1,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6772,
-    "outputTokens": 1457
+    "inputTokens": 1706,
+    "outputTokens": 129
   }
 }
