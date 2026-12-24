@@ -1,8 +1,8 @@
 {
   "programId": "aga-khan-development-network-akdn",
   "seedId": "akf-international-scholarship-programme",
-  "researchedAt": "2026-12-16T22:18:00.691Z",
-  "notes": "The Aga Khan Foundation International Scholarship Programme (AKF ISP) supports postgraduate study for Pakistani students, offering awards for master’s and PhD programmes. Applicants must hold a bachelor’s degree, demonstrate academic excellence, financial need and leadership potential. The 2026‑2027 cycle is closed and the next cycle will open in early 2027.",
+  "researchedAt": "2026-12-24T22:18:11.071Z",
+  "notes": "Direct read of the official page.",
   "sources": [
     {
       "url": "https://the.akdn/en/what-we-do/developing-human-capacity/education/international-scholarships",
@@ -13,16 +13,67 @@
   ],
   "support": [
     {
+      "field": "details",
+      "value": [
+        {
+          "type": "paragraph",
+          "heading": "Overview",
+          "text": "The Aga Khan Foundation’s International Scholarship Programme (AKF ISP) is an opportunity for outstanding scholars from selected countries*, who have no other means of financing their studies, to pursue postgraduate education. Established in 1969 by Prince Karim Aga Khan IV, the AKF ISP has supported more than 1,500 students to date."
+        }
+      ],
+      "sourceUrl": "https://the.akdn/en/what-we-do/developing-human-capacity/education/international-scholarships",
+      "quote": "The Aga Khan Foundation’s International Scholarship Programme (AKF ISP) is an opportunity for outstanding scholars from selected countries*, who have no other means of financing their studies, to pursue postgraduate education. Established in 1969 by Prince Karim Aga Khan IV, the AKF ISP has supported more than 1,500 students to date."
+    },
+    {
+      "field": "eligibility.other",
+      "value": [
+        "have excellent academic records;",
+        "hold a Bachelor’s degree or equivalent training/professional experience;",
+        "demonstrate genuine financial need**;",
+        "demonstrate a thoughtful, reliable, multi-source funding plan that covers all years of study**;",
+        "be admitted to a reputable postgraduate institution***;",
+        "be starting the first year of the programme****; and",
+        "have strong leadership potential, professional experience, extracurricular and/or entrepreneurial achievements, and volunteer contributions.",
+        "Note: preference is given to young professionals under 30 years of age."
+      ],
+      "sourceUrl": "https://the.akdn/en/what-we-do/developing-human-capacity/education/international-scholarships",
+      "quote": "have excellent academic records;\nhold a Bachelor’s degree or equivalent training/professional experience;\ndemonstrate genuine financial need**;\ndemonstrate a thoughtful, reliable, multi-source funding plan that covers all years of study**;\nbe admitted to a reputable postgraduate institution***;\nbe starting the first year of the programme****; and\nhave strong leadership potential, professional experience, extracurricular and/or entrepreneurial achievements, and volunteer contributions.\nNote: preference is given to young professionals under 30 years of age."
+    },
+    {
+      "field": "eligibility.minDegree",
+      "value": "bachelor",
+      "sourceUrl": "https://the.akdn/en/what-we-do/developing-human-capacity/education/international-scholarships",
+      "quote": "hold a Bachelor’s degree or equivalent training/professional experience;"
+    },
+    {
+      "field": "fundedLevels",
+      "value": [
+        "master",
+        "phd"
+      ],
+      "sourceUrl": "https://the.akdn/en/what-we-do/developing-human-capacity/education/international-scholarships",
+      "quote": "*** AKF ISP gives priority to Master’s programmes but will also consider applications for PhD studies. Local/regional universities and distance learning programmes are acceptable for ISP funding, only if the quality of the course is maintained. Applications for part-time programmes and short-term courses are not considered."
+    },
+    {
       "field": "funding.type",
       "value": "partial",
       "sourceUrl": "https://the.akdn/en/what-we-do/developing-human-capacity/education/international-scholarships",
-      "quote": "Awards are provided according to need, but please consider the AKF ISP a resource of last resort and secure multiple sources of funding to reduce the amount you request."
+      "quote": "AKF ISP awards are structured as half grant and half loan – where you need to repay 50 percent of the award amount.* Scholarships for Master’s studies are granted for the entire duration of the degree course. For PhD students, scholarships are awarded for the first two years, after which you are expected to find funding from alternative sources."
     },
     {
-      "field": "funding.tuitionCovered",
-      "value": true,
+      "field": "funding.otherBenefits",
+      "value": [
+        "AKF ISP awards are structured as half grant and half loan – where you need to repay 50 percent of the award amount.* Scholarships for Master’s studies are granted for the entire duration of the degree course. For PhD students, scholarships are awarded for the first two years, after which you are expected to find funding from alternative sources.",
+        "The award covers tuition expenses and student living expenses. It does not cover, for example, the cost of international travel, clothing, furniture, or living expenses for family members."
+      ],
       "sourceUrl": "https://the.akdn/en/what-we-do/developing-human-capacity/education/international-scholarships",
-      "quote": "demonstrate a thoughtful, reliable, multi-source funding plan that covers all years of study**;"
+      "quote": "AKF ISP awards are structured as half grant and half loan – where you need to repay 50 percent of the award amount.* Scholarships for Master’s studies are granted for the entire duration of the degree course. For PhD students, scholarships are awarded for the first two years, after which you are expected to find funding from alternative sources.\nThe award covers tuition expenses and student living expenses. It does not cover, for example, the cost of international travel, clothing, furniture, or living expenses for family members."
+    },
+    {
+      "field": "cycles[0].label",
+      "value": "2026-2027",
+      "sourceUrl": "https://the.akdn/en/what-we-do/developing-human-capacity/education/international-scholarships",
+      "quote": "Award recipients are selected through a global, annual, and competitive application process. The AKF ISP offers a limited number of new awards in each cycle. The 2026-2027 application cycle is now closed. The next cycle will open in early 2027."
     }
   ],
   "verifier": {
@@ -30,30 +81,23 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicant must hold a Bachelor's degree to apply for a Master's or PhD, so the applicant stage should be 'bachelor' for Master's and 'master' for PhD, or simply reflect the requirement to hold a degree."
-      },
-      {
-        "field": "funding.type",
-        "problem": "The page states the award is structured as half grant and half loan, not unknown."
-      },
-      {
-        "field": "funding.tuitionCovered",
-        "problem": "The page states the award covers tuition expenses."
+        "problem": "The applicant must hold a Bachelor's degree to apply for a Master's, or have equivalent training. The applicant stage should be 'bachelor' for master's applicants."
       }
     ],
     "fixes": {
-      "funding.type": "loan-grant",
-      "funding.tuitionCovered": true
+      "applicantStages": [
+        "bachelor"
+      ]
     },
     "passedFields": [
       "fundedLevels",
       "eligibility.minDegree",
-      "eligibility.nationalities",
       "eligibility.other",
+      "funding.type",
+      "funding.otherBenefits",
       "details",
       "cycles[0].label",
-      "funding.type",
-      "funding.tuitionCovered"
+      "applicantStages"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:1",
@@ -61,10 +105,10 @@
     "independent": true
   },
   "usage": {
-    "turns": 3,
+    "turns": 1,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 7331,
-    "outputTokens": 3371
+    "inputTokens": 3540,
+    "outputTokens": 102
   }
 }

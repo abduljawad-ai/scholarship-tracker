@@ -709,7 +709,7 @@
         "2026-12-22": 87,
         "2026-12-23": 96,
         "2026-12-24": 51,
-        "2026-12-25": 22
+        "2026-12-25": 23
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -736,7 +736,7 @@
         "2026-12-22": 282463,
         "2026-12-23": 306702,
         "2026-12-24": 149254,
-        "2026-12-25": 73863
+        "2026-12-25": 77505
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -868,7 +868,7 @@
             "2026-12-22": 29,
             "2026-12-23": 32,
             "2026-12-24": 14,
-            "2026-12-25": 7
+            "2026-12-25": 8
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -895,7 +895,7 @@
             "2026-12-22": 96445,
             "2026-12-23": 100103,
             "2026-12-24": 40378,
-            "2026-12-25": 27228
+            "2026-12-25": 30870
           },
           "cooldownUntil": "2026-12-19T22:29:00.020Z",
           "lastError": "lease failed",
@@ -8206,32 +8206,32 @@
     "aga-khan-development-network-akdn": {
       "seedId": "akf-international-scholarship-programme",
       "programId": "aga-khan-development-network-akdn",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
         "eligibility.minDegree",
-        "eligibility.nationalities",
         "eligibility.other",
+        "funding.type",
+        "funding.otherBenefits",
         "details",
         "cycles[0].label",
-        "funding.type",
-        "funding.tuitionCovered"
+        "applicantStages"
       ],
       "attempts": 7,
-      "notes": "The Aga Khan Foundation International Scholarship Programme (AKF ISP) supports postgraduate study for Pakistani students, offering awards for master’s and PhD programmes. Applicants must hold a bachelor’s degree, demonstrate academic excellence, financial need and leadership potential. The 2026‑2027 cycle is closed and the next cycle will open in early 2027.",
+      "notes": "Direct read of the official page.",
       "sources": [
         "https://the.akdn/en/what-we-do/developing-human-capacity/education/international-scholarships"
       ],
       "sourceHashes": {
         "https://the.akdn/en/what-we-do/developing-human-capacity/education/international-scholarships": "b3cfb0009023853a7e2496950cb6597227a7323be9686feca3dc332b52fa81a0"
       },
-      "lastResearchedAt": "2026-12-16T22:18:00.691Z",
-      "turns": 12,
-      "fetches": 5,
+      "lastResearchedAt": "2026-12-24T22:18:11.071Z",
+      "turns": 13,
+      "fetches": 6,
       "searches": 0,
-      "inputTokens": 27088,
-      "outputTokens": 11797,
+      "inputTokens": 30628,
+      "outputTokens": 11899,
       "lastError": null,
       "updatedAt": "2026-12-24T22:18:11.071Z"
     },
