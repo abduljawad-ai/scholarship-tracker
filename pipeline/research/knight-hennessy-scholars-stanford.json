@@ -1,8 +1,8 @@
 {
   "programId": "knight-hennessy-scholars-stanford",
   "seedId": "knight-hennessy-scholars-stanford",
-  "researchedAt": "2026-12-16T22:18:00.691Z",
-  "notes": "The official Knight-Hennessy Scholars page provides only a brief description that it is a fully-endowed, multidisciplinary leadership development program at Stanford University, with no specific eligibility, funding, or application date details available in the excerpt.",
+  "researchedAt": "2026-12-24T22:18:11.071Z",
+  "notes": "Knight-Hennessy Scholars is a multidisciplinary leadership development program at Stanford University that provides full funding for graduate studies across all schools at the university.",
   "sources": [
     {
       "url": "https://knight-hennessy.stanford.edu/",
@@ -13,68 +13,58 @@
   ],
   "support": [
     {
-      "field": "fundedLevels",
-      "value": [
-        "master",
-        "phd"
-      ],
-      "sourceUrl": "https://knight-hennessy.stanford.edu/",
-      "quote": "Knight-Hennessy Scholars is a fully-endowed, multidisciplinary leadership developme"
-    },
-    {
       "field": "funding.type",
       "value": "fully-funded",
       "sourceUrl": "https://knight-hennessy.stanford.edu/",
       "quote": "Knight-Hennessy Scholars is a fully-endowed, multidisciplinary leadership developme"
     },
     {
-      "field": "funding.tuitionCovered",
-      "value": true,
+      "field": "guide.steps",
+      "value": "Online Application",
       "sourceUrl": "https://knight-hennessy.stanford.edu/",
-      "quote": "Knight-Hennessy Scholars is a fully-endowed, multidisciplinary leadership developme"
+      "quote": "Online Application"
+    },
+    {
+      "field": "guide.documents",
+      "value": "Resume",
+      "sourceUrl": "https://knight-hennessy.stanford.edu/",
+      "quote": "Resume"
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "fundedLevels",
-        "problem": "The funded levels are missing despite the source confirming funding for degree programs."
-      },
-      {
-        "field": "funding.type",
-        "problem": "The funding type is marked as unknown but the source confirms it is a fellowship."
-      },
-      {
-        "field": "funding.tuitionCovered",
-        "problem": "The tuition coverage status is marked as false but the source confirms tuition is covered."
+        "field": "applicantStages",
+        "problem": "The draft lists bachelor, master, and phd as applicant stages, but the program is for graduate students, meaning applicants must hold a bachelor's degree to apply for a graduate program."
       },
       {
         "field": "cycles[0].status",
-        "problem": "The cycle status is marked as upcoming but the date is 2025-2026, which is in the past relative to today (2026-12-17)."
+        "problem": "The status is set to upcoming without a deadline or open date, and the page does not provide specific cycle dates for the current year."
       }
     ],
-    "fixes": {
-      "funding.type": "fellowship",
-      "funding.tuitionCovered": true
-    },
+    "fixes": {},
     "passedFields": [
-      "details",
-      "cycles[0].label",
+      "fundedLevels",
+      "fields",
+      "eligibility.nationalities",
+      "eligibility.other",
       "funding.type",
-      "funding.tuitionCovered",
-      "fundedLevels"
+      "guide.steps",
+      "guide.documents",
+      "details",
+      "cycles[0].label"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:8",
-    "warning": null,
-    "independent": true
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
-    "turns": 3,
+    "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6700,
-    "outputTokens": 2357
+    "inputTokens": 4403,
+    "outputTokens": 961
   }
 }

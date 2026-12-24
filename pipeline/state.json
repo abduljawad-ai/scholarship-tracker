@@ -709,7 +709,7 @@
         "2026-12-22": 87,
         "2026-12-23": 96,
         "2026-12-24": 51,
-        "2026-12-25": 21
+        "2026-12-25": 22
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -736,7 +736,7 @@
         "2026-12-22": 282463,
         "2026-12-23": 306702,
         "2026-12-24": 149254,
-        "2026-12-25": 71712
+        "2026-12-25": 73863
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -929,7 +929,7 @@
             "2026-12-22": 29,
             "2026-12-23": 32,
             "2026-12-24": 24,
-            "2026-12-25": 7
+            "2026-12-25": 8
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -956,7 +956,7 @@
             "2026-12-22": 96009,
             "2026-12-23": 102122,
             "2026-12-24": 69061,
-            "2026-12-25": 25701
+            "2026-12-25": 27852
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -7621,17 +7621,21 @@
     "knight-hennessy-scholars-stanford": {
       "seedId": "knight-hennessy-scholars-stanford",
       "programId": "knight-hennessy-scholars-stanford",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
-        "details",
-        "cycles[0].label",
+        "fundedLevels",
+        "fields",
+        "eligibility.nationalities",
+        "eligibility.other",
         "funding.type",
-        "funding.tuitionCovered",
-        "fundedLevels"
+        "guide.steps",
+        "guide.documents",
+        "details",
+        "cycles[0].label"
       ],
       "attempts": 10,
-      "notes": "The official Knight-Hennessy Scholars page provides only a brief description that it is a fully-endowed, multidisciplinary leadership development program at Stanford University, with no specific eligibility, funding, or application date details available in the excerpt.",
+      "notes": "Knight-Hennessy Scholars is a multidisciplinary leadership development program at Stanford University that provides full funding for graduate studies across all schools at the university.",
       "sources": [
         "https://knight-hennessy.stanford.edu/"
       ],
@@ -7639,12 +7643,12 @@
         "https://knight-hennessy.stanford.edu/": "dc67fa9368c51ce9c52ba0e40a431d3a8893b86b38330e920b6e285cf004b268",
         "https://knight-hennessy.stanford.edu/admission/preparing-your-applications/application-deadlines": "9e7d5329d7f9efb6acf4849083b9d59093bc626dff50e6c96c16c3513e96ac75"
       },
-      "lastResearchedAt": "2026-12-16T22:18:00.691Z",
-      "turns": 58,
-      "fetches": 6,
+      "lastResearchedAt": "2026-12-24T22:18:11.071Z",
+      "turns": 60,
+      "fetches": 7,
       "searches": 4,
-      "inputTokens": 99482,
-      "outputTokens": 19757,
+      "inputTokens": 103885,
+      "outputTokens": 20718,
       "lastError": null,
       "updatedAt": "2026-12-24T22:18:11.071Z"
     },
@@ -8202,7 +8206,7 @@
     "aga-khan-development-network-akdn": {
       "seedId": "akf-international-scholarship-programme",
       "programId": "aga-khan-development-network-akdn",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -8214,7 +8218,7 @@
         "funding.type",
         "funding.tuitionCovered"
       ],
-      "attempts": 6,
+      "attempts": 7,
       "notes": "The Aga Khan Foundation International Scholarship Programme (AKF ISP) supports postgraduate study for Pakistani students, offering awards for master’s and PhD programmes. Applicants must hold a bachelor’s degree, demonstrate academic excellence, financial need and leadership potential. The 2026‑2027 cycle is closed and the next cycle will open in early 2027.",
       "sources": [
         "https://the.akdn/en/what-we-do/developing-human-capacity/education/international-scholarships"
@@ -8229,7 +8233,7 @@
       "inputTokens": 27088,
       "outputTokens": 11797,
       "lastError": null,
-      "updatedAt": "2026-12-16T22:18:00.691Z"
+      "updatedAt": "2026-12-24T22:18:11.071Z"
     },
     "state-secretariat-for-education-research-and-innovation-seri": {
       "seedId": "swiss-government-excellence-scholarships",
