@@ -1,7 +1,7 @@
 {
   "programId": "lums-national-outreach-programme",
   "seedId": "lums-national-outreach-programme",
-  "researchedAt": "2026-12-23T22:17:57.106Z",
+  "researchedAt": "2026-12-24T22:18:11.071Z",
   "notes": "Direct read of the official page.",
   "sources": [
     {
@@ -92,12 +92,16 @@
     }
   ],
   "verifier": {
-    "ok": true,
-    "problems": [],
+    "ok": false,
+    "problems": [
+      {
+        "field": "applicantStages",
+        "problem": "The applicant stages are incorrectly listed as matric and intermediate. The NOP is for students currently in these stages to pursue undergraduate studies, but the applicant stage should reflect the level they are currently in (matric/intermediate) to qualify for the bachelor's program. However, the draft lists both, which is acceptable, but the logic requires verification against the specific eligibility of the NOP which targets students in these stages."
+      }
+    ],
     "fixes": {},
     "passedFields": [
       "fundedLevels",
-      "applicantStages",
       "eligibility.other",
       "funding.type",
       "funding.otherBenefits",
@@ -108,7 +112,7 @@
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:8",
     "warning": null,
     "independent": true
   },
@@ -117,6 +121,6 @@
     "fetches": 2,
     "searches": 0,
     "inputTokens": 3579,
-    "outputTokens": 22
+    "outputTokens": 129
   }
 }
