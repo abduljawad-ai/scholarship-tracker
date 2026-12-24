@@ -713,7 +713,7 @@
         "2026-12-22": 87,
         "2026-12-23": 96,
         "2026-12-24": 51,
-        "2026-12-25": 42
+        "2026-12-25": 44
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -740,7 +740,7 @@
         "2026-12-22": 282463,
         "2026-12-23": 306702,
         "2026-12-24": 149254,
-        "2026-12-25": 123237
+        "2026-12-25": 128858
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -812,7 +812,7 @@
             "2026-12-22": 29,
             "2026-12-23": 32,
             "2026-12-24": 13,
-            "2026-12-25": 14
+            "2026-12-25": 15
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -839,7 +839,7 @@
             "2026-12-22": 90009,
             "2026-12-23": 104477,
             "2026-12-24": 39815,
-            "2026-12-25": 35248
+            "2026-12-25": 37487
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -933,7 +933,7 @@
             "2026-12-22": 29,
             "2026-12-23": 32,
             "2026-12-24": 24,
-            "2026-12-25": 14
+            "2026-12-25": 15
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -960,7 +960,7 @@
             "2026-12-22": 96009,
             "2026-12-23": 102122,
             "2026-12-24": 69061,
-            "2026-12-25": 39361
+            "2026-12-25": 42743
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -7288,7 +7288,7 @@
     "higher-education-commission-hec-pakistan-campus-france": {
       "seedId": "hec-pak-france-peridot-research-program",
       "programId": "higher-education-commission-hec-pakistan-campus-france",
-      "status": "researching",
+      "status": "blocked",
       "verification": "partial",
       "passedFields": [
         "fields",
@@ -7311,7 +7311,7 @@
       "searches": 6,
       "inputTokens": 28612,
       "outputTokens": 6844,
-      "lastError": null,
+      "lastError": "no page read",
       "updatedAt": "2026-12-24T22:18:11.071Z"
     },
     "higher-education-commission-hec-pakistan-pm-youth-programme": {
@@ -10085,31 +10085,25 @@
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
-        "fields",
-        "eligibility.nationalities",
-        "eligibility.other",
-        "funding.type",
-        "funding.otherBenefits",
-        "guide.steps",
-        "details",
-        "cycles[0].label"
+        "guide.tips",
+        "eligibility.nationalities"
       ],
-      "attempts": 2,
-      "notes": "The Chevening SIDS Scholarship is a specialized opportunity for individuals from Commonwealth Small Island Developing States to pursue a one-year master's degree in the UK, focusing on national development priorities such as climate change, economic growth, and human rights.",
+      "attempts": 3,
+      "notes": "Direct read of the official page.",
       "sources": [
         "https://www.chevening.org/sids-chevening-scholarship/"
       ],
       "sourceHashes": {
         "https://www.chevening.org/sids-chevening-scholarship/": "7a575383ccb25e4e7eb5336abd123241e5189e1695a79f6df9856cdf9fa297f5"
       },
-      "lastResearchedAt": "2026-12-17T22:18:00.034Z",
-      "turns": 3,
-      "fetches": 1,
+      "lastResearchedAt": "2026-12-24T22:18:11.071Z",
+      "turns": 4,
+      "fetches": 2,
       "searches": 0,
-      "inputTokens": 7022,
-      "outputTokens": 2003,
+      "inputTokens": 9130,
+      "outputTokens": 2134,
       "lastError": null,
-      "updatedAt": "2026-12-17T22:18:00.034Z"
+      "updatedAt": "2026-12-24T22:18:11.071Z"
     },
     "apply-for-romania-government-scholarships-study-in-romania-2026": {
       "seedId": "candidate:apply-for-romania-government-scholarships-study-in-romania-2026",
@@ -10167,9 +10161,9 @@
       "updatedAt": "2026-12-23T22:17:57.106Z"
     },
     "funding-knight-hennessy-scholars-at-stanford-university-2026": {
-      "seedId": "candidate:funding-knight-hennessy-scholars-at-stanford-university-2026",
+      "seedId": "program:funding-knight-hennessy-scholars-at-stanford-university-2026",
       "programId": "funding-knight-hennessy-scholars-at-stanford-university-2026",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -10181,7 +10175,7 @@
         "cycles[0].label",
         "applicantStages"
       ],
-      "attempts": 1,
+      "attempts": 2,
       "notes": "The Knight-Hennessy Scholars program at Stanford University provides financial support for graduate students across various disciplines. The program is open to international applicants and covers the cost of attendance for scholars.",
       "sources": [
         "https://knight-hennessy.stanford.edu/program-overview/funding"
@@ -10196,12 +10190,12 @@
       "inputTokens": 6628,
       "outputTokens": 1411,
       "lastError": null,
-      "updatedAt": "2026-12-16T22:18:00.691Z"
+      "updatedAt": "2026-12-24T22:18:11.071Z"
     },
     "dean-s-fellowship-program-habib-university-2026": {
-      "seedId": "candidate:dean-s-fellowship-program-habib-university-2026",
+      "seedId": "program:dean-s-fellowship-program-habib-university-2026",
       "programId": "dean-s-fellowship-program-habib-university-2026",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fields",
@@ -10212,7 +10206,7 @@
         "applicantStages",
         "funding.tuitionCovered"
       ],
-      "attempts": 1,
+      "attempts": 2,
       "notes": "The Dean’s Fellowship Program at Habib University is a three-year pre‑doctoral fellowship for recent master’s graduates (or those completing by Aug 1 2025) who aim to pursue a PhD or terminal degree. It offers research, mentoring and teaching opportunities, prefers candidates 28 years or younger, and is open to Pakistani and international applicants.",
       "sources": [
         "https://habib.edu.pk/deans-fellowship-program/"
@@ -10227,7 +10221,7 @@
       "inputTokens": 7100,
       "outputTokens": 2819,
       "lastError": null,
-      "updatedAt": "2026-12-16T22:18:00.691Z"
+      "updatedAt": "2026-12-24T22:18:11.071Z"
     },
     "applications-open-for-2027-fulbright-scholarship-program-2026": {
       "seedId": "program:applications-open-for-2027-fulbright-scholarship-program-2026",

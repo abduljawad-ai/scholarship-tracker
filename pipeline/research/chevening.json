@@ -1,8 +1,8 @@
 {
   "programId": "chevening",
   "seedId": "program:chevening",
-  "researchedAt": "2026-12-17T22:18:00.034Z",
-  "notes": "The Chevening SIDS Scholarship is a specialized opportunity for individuals from Commonwealth Small Island Developing States to pursue a one-year master's degree in the UK, focusing on national development priorities such as climate change, economic growth, and human rights.",
+  "researchedAt": "2026-12-24T22:18:11.071Z",
+  "notes": "Direct read of the official page.",
   "sources": [
     {
       "url": "https://www.chevening.org/sids-chevening-scholarship/",
@@ -13,46 +13,54 @@
   ],
   "support": [
     {
-      "field": "guide.steps",
-      "value": "To be considered for the Chevening SIDS Scholarship, apply for a Chevening Scholarship through the standard application process.",
+      "field": "fundedLevels",
+      "value": [
+        "master"
+      ],
       "sourceUrl": "https://www.chevening.org/sids-chevening-scholarship/",
-      "quote": "To be considered for the Chevening SIDS Scholarship, apply for a Chevening Scholarship through the standard application process."
+      "quote": "The Chevening SIDS Scholarship is an opportunity for outstanding individuals from Small Island Developing States (SIDS) to pursue a one-year master’s degree in the UK. As part of the prestigious Chevening Scholarship programme, SIDS applicants can apply for all the standard benefits, with the additional opportunity to be considered for the Chevening SIDS Scholarship."
+    },
+    {
+      "field": "guide.tips",
+      "value": [
+        "Explore our resources to support you"
+      ],
+      "sourceUrl": "https://www.chevening.org/sids-chevening-scholarship/",
+      "quote": "Explore our resources to support you"
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "applicantStages",
-        "problem": "The applicant must hold a bachelor's degree to pursue a master's degree; therefore, the applicant stage should be 'bachelor' only if they are currently completing it, but the draft lists it as the stage. However, the draft correctly identifies the funded level as master. The issue is that the applicant stage is usually the degree held, not the degree being applied for."
+        "field": "eligibility.nationalities",
+        "problem": "The scholarship is restricted to applicants from Small Island Developing States (SIDS), which excludes Pakistani students."
       },
       {
-        "field": "cycles[0].status",
-        "problem": "The status is set to 'upcoming' but no deadline or opening date is provided, making it impossible to verify the status."
+        "field": "cycles",
+        "problem": "The draft contains an empty cycle object with null values that should be removed or populated if data exists."
       }
     ],
-    "fixes": {},
+    "fixes": {
+      "eligibility.nationalities": [
+        "SIDS"
+      ]
+    },
     "passedFields": [
       "fundedLevels",
-      "fields",
-      "eligibility.nationalities",
-      "eligibility.other",
-      "funding.type",
-      "funding.otherBenefits",
-      "guide.steps",
-      "details",
-      "cycles[0].label"
+      "guide.tips",
+      "eligibility.nationalities"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
-    "warning": "same-provider-key",
-    "independent": false
+    "keyLabel": "gemini:2",
+    "warning": null,
+    "independent": true
   },
   "usage": {
-    "turns": 3,
+    "turns": 1,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 7022,
-    "outputTokens": 2003
+    "inputTokens": 2108,
+    "outputTokens": 131
   }
 }
