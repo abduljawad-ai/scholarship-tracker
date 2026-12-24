@@ -1,8 +1,8 @@
 {
   "programId": "dutch-ministry-of-education-culture-and-science-nuffic",
   "seedId": "netherlands-nl-scholarship",
-  "researchedAt": "2026-12-16T22:18:00.691Z",
-  "notes": "The NL Scholarship is funded by the Dutch Ministry of Education, Culture and Science and Dutch universities, offering €5,000 in the first year for non‑EEA students enrolling in full‑time bachelor or master programmes. It is a partial award, not covering full tuition, and applicants must not hold a Dutch degree.",
+  "researchedAt": "2026-12-24T22:18:11.071Z",
+  "notes": "Direct read of the official page.",
   "sources": [
     {
       "url": "https://www.studyinnl.org/finances/nl-scholarship",
@@ -13,38 +13,36 @@
   ],
   "support": [
     {
-      "field": "funding.type",
-      "value": "partial",
-      "sourceUrl": "https://www.studyinnl.org/finances/nl-scholarship",
-      "quote": "Please note that this is not a full-tuition scholarship."
-    },
-    {
-      "field": "funding.tuitionCovered",
-      "value": false,
-      "sourceUrl": "https://www.studyinnl.org/finances/nl-scholarship",
-      "quote": "Please note that this is not a full-tuition scholarship."
-    },
-    {
-      "field": "funding.currency",
-      "value": "EUR",
-      "sourceUrl": "https://www.studyinnl.org/finances/nl-scholarship",
-      "quote": "The scholarship amounts to € 5,000."
-    },
-    {
-      "field": "funding.otherBenefits",
+      "field": "details",
       "value": [
-        "€5,000 in the first year of studies"
+        {
+          "type": "paragraph",
+          "heading": "About the Scholarship",
+          "text": "The NL Scholarship is meant for international students from outside the European Economic Area (EEA) who want to do their bachelor’s or master’s in the Netherlands. Are you ready for the chance of a lifetime? Apply for the NL Scholarship!"
+        }
       ],
       "sourceUrl": "https://www.studyinnl.org/finances/nl-scholarship",
-      "quote": "The scholarship amounts to € 5,000. You will receive this in the first year of your studies."
+      "quote": "The NL Scholarship is meant for international students from outside the European Economic Area (EEA) who want to do their bachelor’s or master’s in the Netherlands. Are you ready for the chance of a lifetime? Apply for the NL Scholarship!"
+    },
+    {
+      "field": "fundedLevels",
+      "value": [
+        "bachelor",
+        "master"
+      ],
+      "sourceUrl": "https://www.studyinnl.org/finances/nl-scholarship",
+      "quote": "The NL Scholarship is meant for international students from outside the European Economic Area (EEA) who want to do their bachelor’s or master’s in the Netherlands. Are you ready for the chance of a lifetime? Apply for the NL Scholarship!"
     },
     {
       "field": "eligibility.other",
       "value": [
+        "Your nationality is non-EEA.",
+        "You are applying for a full-time bachelor’s or master’s programme at one of the participating Dutch higher education institutions.",
+        "You meet the specific requirements of the institution of your choice. You can find these on the website of the institution.",
         "You do not have a degree from an education institution in the Netherlands."
       ],
       "sourceUrl": "https://www.studyinnl.org/finances/nl-scholarship",
-      "quote": "You do not have a degree from an education institution in the Netherlands."
+      "quote": "Your nationality is non-EEA.\nYou are applying for a full-time bachelor’s or master’s programme at one of the participating Dutch higher education institutions.\nYou meet the specific requirements of the institution of your choice. You can find these on the website of the institution.\nYou do not have a degree from an education institution in the Netherlands."
     },
     {
       "field": "eligibility.nationalities",
@@ -53,30 +51,53 @@
       ],
       "sourceUrl": "https://www.studyinnl.org/finances/nl-scholarship",
       "quote": "Your nationality is non-EEA."
+    },
+    {
+      "field": "funding.type",
+      "value": "partial",
+      "sourceUrl": "https://www.studyinnl.org/finances/nl-scholarship",
+      "quote": "The scholarship amounts to € 5,000. You will receive this in the first year of your studies. Please note that this is not a full-tuition scholarship."
+    },
+    {
+      "field": "funding.currency",
+      "value": "EUR",
+      "sourceUrl": "https://www.studyinnl.org/finances/nl-scholarship",
+      "quote": "The scholarship amounts to € 5,000. You will receive this in the first year of your studies. Please note that this is not a full-tuition scholarship."
+    },
+    {
+      "field": "funding.otherBenefits",
+      "value": [
+        "€ 5,000 in the first year of studies (not a full-tuition scholarship)"
+      ],
+      "sourceUrl": "https://www.studyinnl.org/finances/nl-scholarship",
+      "quote": "The scholarship amounts to € 5,000. You will receive this in the first year of your studies. Please note that this is not a full-tuition scholarship."
+    },
+    {
+      "field": "cycles[0].label",
+      "value": "2027-2028",
+      "sourceUrl": "https://www.studyinnl.org/finances/nl-scholarship",
+      "quote": "The application period for the 2027-2028 academic year is currently open."
+    },
+    {
+      "field": "cycles[0].status",
+      "value": "open",
+      "sourceUrl": "https://www.studyinnl.org/finances/nl-scholarship",
+      "quote": "The application period for the 2027-2028 academic year is currently open."
     }
   ],
   "verifier": {
-    "ok": false,
-    "problems": [
-      {
-        "field": "eligibility.nationalities",
-        "problem": "The draft leaves the nationalities field empty, but the page specifies that the scholarship is for international students from outside the European Economic Area (EEA)."
-      }
-    ],
-    "fixes": {
-      "eligibility.nationalities": [
-        "non-EEA"
-      ]
-    },
+    "ok": true,
+    "problems": [],
+    "fixes": {},
     "passedFields": [
       "fundedLevels",
+      "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
       "funding.currency",
       "funding.otherBenefits",
       "details",
-      "cycles[0].label",
-      "eligibility.nationalities"
+      "cycles[0].label"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:1",
@@ -84,10 +105,10 @@
     "independent": true
   },
   "usage": {
-    "turns": 3,
+    "turns": 1,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 7257,
-    "outputTokens": 3851
+    "inputTokens": 2900,
+    "outputTokens": 22
   }
 }

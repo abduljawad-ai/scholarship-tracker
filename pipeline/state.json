@@ -711,7 +711,7 @@
         "2026-12-22": 87,
         "2026-12-23": 96,
         "2026-12-24": 51,
-        "2026-12-25": 31
+        "2026-12-25": 32
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -738,7 +738,7 @@
         "2026-12-22": 282463,
         "2026-12-23": 306702,
         "2026-12-24": 149254,
-        "2026-12-25": 95249
+        "2026-12-25": 98171
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -870,7 +870,7 @@
             "2026-12-22": 29,
             "2026-12-23": 32,
             "2026-12-24": 14,
-            "2026-12-25": 10
+            "2026-12-25": 11
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -897,7 +897,7 @@
             "2026-12-22": 96445,
             "2026-12-23": 100103,
             "2026-12-24": 40378,
-            "2026-12-25": 35976
+            "2026-12-25": 38898
           },
           "cooldownUntil": "2026-12-19T22:29:00.020Z",
           "lastError": "lease failed",
@@ -8375,33 +8375,33 @@
       "seedId": "netherlands-nl-scholarship",
       "programId": "dutch-ministry-of-education-culture-and-science-nuffic",
       "status": "published",
-      "verification": "partial",
+      "verification": "passed",
       "passedFields": [
         "fundedLevels",
+        "eligibility.nationalities",
         "eligibility.other",
         "funding.type",
         "funding.currency",
         "funding.otherBenefits",
         "details",
-        "cycles[0].label",
-        "eligibility.nationalities"
+        "cycles[0].label"
       ],
-      "attempts": 8,
-      "notes": "The NL Scholarship is funded by the Dutch Ministry of Education, Culture and Science and Dutch universities, offering €5,000 in the first year for non‑EEA students enrolling in full‑time bachelor or master programmes. It is a partial award, not covering full tuition, and applicants must not hold a Dutch degree.",
+      "attempts": 9,
+      "notes": "Direct read of the official page.",
       "sources": [
         "https://www.studyinnl.org/finances/nl-scholarship"
       ],
       "sourceHashes": {
         "https://www.studyinnl.org/finances/nl-scholarship": "05536478e8c1f32706c1e380bf17e94f901c10478a01315ff0c016eec7e8bebd"
       },
-      "lastResearchedAt": "2026-12-16T22:18:00.691Z",
-      "turns": 12,
-      "fetches": 5,
+      "lastResearchedAt": "2026-12-24T22:18:11.071Z",
+      "turns": 13,
+      "fetches": 6,
       "searches": 0,
-      "inputTokens": 26696,
-      "outputTokens": 10725,
+      "inputTokens": 29596,
+      "outputTokens": 10747,
       "lastError": null,
-      "updatedAt": "2026-12-16T22:18:00.691Z"
+      "updatedAt": "2026-12-24T22:18:11.071Z"
     },
     "research-grants-council-rgc-of-hong-kong": {
       "seedId": "hong-kong-phd-fellowship-scheme",
@@ -8948,7 +8948,7 @@
     "king-abdullah-university-of-science-and-technology-kaust": {
       "seedId": "kaust-fellowship-saudi-arabia",
       "programId": "king-abdullah-university-of-science-and-technology-kaust",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -8956,7 +8956,7 @@
         "details",
         "cycles[0].label"
       ],
-      "attempts": 33,
+      "attempts": 34,
       "notes": "The KAUST Fellowship is a graduate research program at King Abdullah University of Science and Technology in Saudi Arabia, covering various scientific and engineering disciplines. The provided official page excerpt was a 404 error page, resulting in no specific eligibility, funding, or cycle details being available.",
       "sources": [
         "https://www.kaust.edu.sa/en/study/fellowship"
@@ -8975,7 +8975,7 @@
       "inputTokens": 209997,
       "outputTokens": 45353,
       "lastError": null,
-      "updatedAt": "2026-12-23T22:17:57.106Z"
+      "updatedAt": "2026-12-24T22:18:11.071Z"
     },
     "oead-austrian-agency-for-education-and-internationalisation": {
       "seedId": "austrian-development-cooperation-scholarships",
