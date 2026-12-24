@@ -713,7 +713,7 @@
         "2026-12-22": 87,
         "2026-12-23": 96,
         "2026-12-24": 51,
-        "2026-12-25": 37
+        "2026-12-25": 38
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -740,7 +740,7 @@
         "2026-12-22": 282463,
         "2026-12-23": 306702,
         "2026-12-24": 149254,
-        "2026-12-25": 108888
+        "2026-12-25": 110891
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -812,7 +812,7 @@
             "2026-12-22": 29,
             "2026-12-23": 32,
             "2026-12-24": 13,
-            "2026-12-25": 12
+            "2026-12-25": 13
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -839,7 +839,7 @@
             "2026-12-22": 90009,
             "2026-12-23": 104477,
             "2026-12-24": 39815,
-            "2026-12-25": 29476
+            "2026-12-25": 31479
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -7786,15 +7786,12 @@
       "status": "published",
       "verification": "partial",
       "passedFields": [
-        "fundedLevels",
-        "eligibility.nationalities",
-        "guide.steps",
-        "details",
-        "cycles[0].apply.url",
-        "cycles[0].label"
+        "cycles[0].label",
+        "cycles[0].status",
+        "cycles[0].dates.opens"
       ],
-      "attempts": 10,
-      "notes": "The International Student Award is a scholarship program offered by the University of New South Wales (UNSW Sydney) in Australia. The official website provides general information regarding scholarship applications, including guidance on how to apply and access to the university's broader research and study resources.",
+      "attempts": 11,
+      "notes": "Direct read of the official page.",
       "sources": [
         "https://www.scholarships.unsw.edu.au/"
       ],
@@ -7804,14 +7801,14 @@
         "https://www.scholarships.unsw.edu.au/": "98dd73f6d1b203dfae6190403d23fc5a047dd7aae50ed90de90d6227d62a0b03",
         "https://www.scholarships.unsw.edu.au/international-student-award#apply": "666c4edcc198b67943b32bd21892a8d29d428de2a3349be1d0e5307e5f475322"
       },
-      "lastResearchedAt": "2026-12-16T22:18:00.691Z",
-      "turns": 30,
-      "fetches": 11,
+      "lastResearchedAt": "2026-12-24T22:18:11.071Z",
+      "turns": 31,
+      "fetches": 12,
       "searches": 10,
-      "inputTokens": 74883,
-      "outputTokens": 12457,
+      "inputTokens": 76607,
+      "outputTokens": 12736,
       "lastError": null,
-      "updatedAt": "2026-12-16T22:18:00.691Z"
+      "updatedAt": "2026-12-24T22:18:11.071Z"
     },
     "sukkur-iba-university": {
       "seedId": "sukkur-iba-nthp",
@@ -10235,7 +10232,7 @@
     "applications-open-for-2027-fulbright-scholarship-program-2026": {
       "seedId": "program:applications-open-for-2027-fulbright-scholarship-program-2026",
       "programId": "applications-open-for-2027-fulbright-scholarship-program-2026",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -10250,7 +10247,7 @@
         "cycles[0].label",
         "cycles[0].apply.url"
       ],
-      "attempts": 8,
+      "attempts": 9,
       "notes": "The 2027 Fulbright Student Program, managed by the United States Educational Foundation in Pakistan (USEFP), provides funding for graduate studies in the United States for Pakistani students. The program is jointly funded by the US and Pakistani governments and covers tuition, living expenses, insurance, and air travel. It is open to all fields of study, with a preference for science, technology, AI, trade, economics, and natural resource management, while excluding clinical medicine.",
       "sources": [
         "https://tribune.com.pk/story/2593609/applications-open-for-2027-fulbright-scholarship-program"
@@ -10265,7 +10262,7 @@
       "inputTokens": 59654,
       "outputTokens": 22273,
       "lastError": null,
-      "updatedAt": "2026-12-23T22:17:57.106Z"
+      "updatedAt": "2026-12-24T22:18:11.071Z"
     },
     "sindh-school-education-scholarship-ssesp-by-sef-2027-2026": {
       "seedId": "candidate:sindh-school-education-scholarship-ssesp-by-sef-2027-2026",
@@ -10522,7 +10519,7 @@
     "about-romania-government-scholarships-2025-study-in-romania-2026": {
       "seedId": "program:about-romania-government-scholarships-2025-study-in-romania-2026",
       "programId": "about-romania-government-scholarships-2025-study-in-romania-2026",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "eligibility.minMarks",
@@ -10533,7 +10530,7 @@
         "cycles[0].dates.deadline",
         "cycles[0].dates.resultsDate"
       ],
-      "attempts": 2,
+      "attempts": 3,
       "notes": "Direct read of the official page.",
       "sources": [
         "https://scholarships.studyinromania.gov.ro/scholarship-about"
@@ -10548,7 +10545,7 @@
       "inputTokens": 10404,
       "outputTokens": 2822,
       "lastError": null,
-      "updatedAt": "2026-12-23T22:17:57.106Z"
+      "updatedAt": "2026-12-24T22:18:11.071Z"
     },
     "borse-d-eccellenza-della-confederazione-svizzera-2027-2028-2026": {
       "seedId": "candidate:borse-d-eccellenza-della-confederazione-svizzera-2027-2028-2026",

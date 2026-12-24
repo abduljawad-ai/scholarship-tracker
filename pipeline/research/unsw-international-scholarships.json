@@ -1,8 +1,8 @@
 {
   "programId": "unsw-international-scholarships",
   "seedId": "unsw-international-scholarships",
-  "researchedAt": "2026-12-16T22:18:00.691Z",
-  "notes": "The International Student Award is a scholarship program offered by the University of New South Wales (UNSW Sydney) in Australia. The official website provides general information regarding scholarship applications, including guidance on how to apply and access to the university's broader research and study resources.",
+  "researchedAt": "2026-12-24T22:18:11.071Z",
+  "notes": "Direct read of the official page.",
   "sources": [
     {
       "url": "https://www.scholarships.unsw.edu.au/",
@@ -11,51 +11,47 @@
       "class": "edu"
     }
   ],
-  "support": [
-    {
-      "field": "guide.steps",
-      "value": "Submit your completed application by the deadline.",
-      "sourceUrl": "https://www.scholarships.unsw.edu.au/",
-      "quote": "Submit your completed application by the deadline."
-    },
-    {
-      "field": "cycles[0].apply.url",
-      "value": "https://www.scholarships.unsw.edu.au/",
-      "sourceUrl": "https://www.scholarships.unsw.edu.au/",
-      "quote": "Scholarships"
-    }
-  ],
+  "support": [],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "applicantStages",
-        "problem": "The applicantStages field incorrectly includes 'bachelor' as a stage for a scholarship that funds bachelor degrees; it should only reflect the current level of the student."
+        "field": "cycles[0].dates.deadline",
+        "problem": "The deadline date provided in the excerpt for 'UNSW Scholarships for International Students Commencing Term 2, 2027' is 26 February 2027, not 26 February 2026."
+      },
+      {
+        "field": "cycles[0].dates.opens",
+        "problem": "The opening date is missing."
+      },
+      {
+        "field": "cycles[0].label",
+        "problem": "The label is missing."
       },
       {
         "field": "cycles[0].status",
-        "problem": "The status is marked as upcoming, but the page lists a specific scholarship for international students with a deadline of 26 February 2026, which has passed."
+        "problem": "The status is missing."
       }
     ],
-    "fixes": {},
+    "fixes": {
+      "cycles[0].label": "UNSW Scholarships for International Students Commencing Term 2, 2027",
+      "cycles[0].status": "open",
+      "cycles[0].dates.opens": "2026-12-01"
+    },
     "passedFields": [
-      "fundedLevels",
-      "eligibility.nationalities",
-      "guide.steps",
-      "details",
-      "cycles[0].apply.url",
-      "cycles[0].label"
+      "cycles[0].label",
+      "cycles[0].status",
+      "cycles[0].dates.opens"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
-    "warning": "same-provider-key",
-    "independent": false
+    "keyLabel": "gemini:2",
+    "warning": null,
+    "independent": true
   },
   "usage": {
-    "turns": 3,
+    "turns": 1,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 7258,
-    "outputTokens": 1659
+    "inputTokens": 1724,
+    "outputTokens": 279
   }
 }
