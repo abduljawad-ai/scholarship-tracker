@@ -709,7 +709,7 @@
         "2026-12-22": 87,
         "2026-12-23": 96,
         "2026-12-24": 51,
-        "2026-12-25": 18
+        "2026-12-25": 19
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -736,7 +736,7 @@
         "2026-12-22": 282463,
         "2026-12-23": 306702,
         "2026-12-24": 149254,
-        "2026-12-25": 60863
+        "2026-12-25": 66345
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -929,7 +929,7 @@
             "2026-12-22": 29,
             "2026-12-23": 32,
             "2026-12-24": 24,
-            "2026-12-25": 6
+            "2026-12-25": 7
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -956,7 +956,7 @@
             "2026-12-22": 96009,
             "2026-12-23": 102122,
             "2026-12-24": 69061,
-            "2026-12-25": 20219
+            "2026-12-25": 25701
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -8062,14 +8062,20 @@
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
+        "fields",
+        "eligibility.nationalities",
+        "eligibility.other",
         "funding.type",
-        "guide.documents",
-        "cycles[0].label",
+        "funding.monthlyStipend",
+        "funding.currency",
+        "funding.otherBenefits",
+        "details",
         "cycles[0].dates.opens",
-        "cycles[0].dates.deadline"
+        "cycles[0].dates.resultsDate",
+        "cycles[0].label"
       ],
-      "attempts": 6,
-      "notes": "The SI Scholarship for Global Professionals is a fully funded master’s level award offered by the Swedish Institute, targeting ambitious professionals to drive sustainable growth in their home countries. Applications open 8 Feb 2027 and close 24 Feb 2027, with results announced 22 Apr 2027. Required documents include a CV, proof of work/leadership, and two reference letters, all using SI templates.",
+      "attempts": 7,
+      "notes": "Direct read of the official page.",
       "sources": [
         "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
         "https://si.se/en/apply/scholarships/"
@@ -8078,14 +8084,14 @@
         "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/": "fd25fa5df7a336d6a5990c5c6f4e4bcd390dd7aa8633334b8128fce38a23c969",
         "https://si.se/en/apply/scholarships/": "f6aeba70dee13ee93286c42ed05188bda26266249109db414d864940a026f8c8"
       },
-      "lastResearchedAt": "2026-12-16T22:18:00.691Z",
-      "turns": 18,
-      "fetches": 10,
+      "lastResearchedAt": "2026-12-24T22:18:11.071Z",
+      "turns": 19,
+      "fetches": 12,
       "searches": 0,
-      "inputTokens": 43907,
-      "outputTokens": 17926,
+      "inputTokens": 49203,
+      "outputTokens": 18112,
       "lastError": null,
-      "updatedAt": "2026-12-16T22:18:00.691Z"
+      "updatedAt": "2026-12-24T22:18:11.071Z"
     },
     "tempus-public-foundation-ministry-of-foreign-affairs-and-tra": {
       "seedId": "stipendium-hungaricum-programme",
