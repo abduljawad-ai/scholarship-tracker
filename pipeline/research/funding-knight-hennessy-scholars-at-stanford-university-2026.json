@@ -1,8 +1,8 @@
 {
   "programId": "funding-knight-hennessy-scholars-at-stanford-university-2026",
-  "seedId": "candidate:funding-knight-hennessy-scholars-at-stanford-university-2026",
-  "researchedAt": "2026-12-16T22:18:00.691Z",
-  "notes": "The Knight-Hennessy Scholars program at Stanford University provides financial support for graduate students across various disciplines. The program is open to international applicants and covers the cost of attendance for scholars.",
+  "seedId": "program:funding-knight-hennessy-scholars-at-stanford-university-2026",
+  "researchedAt": "2026-12-24T22:18:11.071Z",
+  "notes": "The Knight-Hennessy Scholars program at Stanford University provides funding for graduate students across various disciplines. The program is open to international applicants and covers the cost of attendance, though specific details regarding eligibility criteria and application deadlines are not explicitly provided in the current page excerpts.",
   "sources": [
     {
       "url": "https://knight-hennessy.stanford.edu/program-overview/funding",
@@ -13,10 +13,40 @@
   ],
   "support": [
     {
-      "field": "funding.type",
-      "value": "fully-funded",
+      "field": "funding.otherBenefits",
+      "value": "Financial Support for Cost of Attendance",
       "sourceUrl": "https://knight-hennessy.stanford.edu/program-overview/funding",
-      "quote": "Knight-Hennessy scholars receive funding"
+      "quote": "Financial Support for Cost of Attendance"
+    },
+    {
+      "field": "guide.documents",
+      "value": "Resume",
+      "sourceUrl": "https://knight-hennessy.stanford.edu/program-overview/funding",
+      "quote": "Resume"
+    },
+    {
+      "field": "guide.documents",
+      "value": "Transcripts & Test Scores",
+      "sourceUrl": "https://knight-hennessy.stanford.edu/program-overview/funding",
+      "quote": "Transcripts & Test Scores"
+    },
+    {
+      "field": "guide.documents",
+      "value": "Recommendation Letters",
+      "sourceUrl": "https://knight-hennessy.stanford.edu/program-overview/funding",
+      "quote": "Recommendation Letters"
+    },
+    {
+      "field": "guide.documents",
+      "value": "Short Answers & Essay",
+      "sourceUrl": "https://knight-hennessy.stanford.edu/program-overview/funding",
+      "quote": "Short Answers & Essay"
+    },
+    {
+      "field": "guide.documents",
+      "value": "Video Statement",
+      "sourceUrl": "https://knight-hennessy.stanford.edu/program-overview/funding",
+      "quote": "Video Statement"
     }
   ],
   "verifier": {
@@ -24,18 +54,17 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' as an applicant stage, but the program is for graduate studies at Stanford, implying applicants must hold a bachelor's degree to apply."
+        "problem": "The draft lists 'bachelor', 'master', and 'phd' as applicant stages, but the program is for graduate study at Stanford, implying applicants must hold a bachelor's degree to apply for master's or PhD programs. Including 'master' and 'phd' as applicant stages is incorrect for a graduate scholarship."
       },
       {
-        "field": "funding.monthlyStipend",
-        "problem": "The source confirms a stipend is provided, but the draft sets this to null."
+        "field": "cycles[0].status",
+        "problem": "The status is set to 'upcoming' but no deadline or opening date is provided, making it impossible to verify the status."
       }
     ],
     "fixes": {
       "applicantStages": [
         "bachelor"
-      ],
-      "funding.monthlyStipend": null
+      ]
     },
     "passedFields": [
       "fundedLevels",
@@ -43,6 +72,7 @@
       "eligibility.nationalities",
       "funding.type",
       "funding.otherBenefits",
+      "guide.documents",
       "details",
       "cycles[0].label",
       "applicantStages"
@@ -53,10 +83,10 @@
     "independent": false
   },
   "usage": {
-    "turns": 3,
+    "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6628,
-    "outputTokens": 1411
+    "inputTokens": 4540,
+    "outputTokens": 1162
   }
 }
