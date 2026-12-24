@@ -1,7 +1,7 @@
 {
   "programId": "habib-university-karachi",
   "seedId": "habib-university-scholarships-aid",
-  "researchedAt": "2026-12-23T22:17:57.106Z",
+  "researchedAt": "2026-12-24T22:18:11.071Z",
   "notes": "Direct read of the official page.",
   "sources": [
     {
@@ -91,12 +91,8 @@
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].label",
-        "problem": "The cycle label is missing."
-      },
-      {
         "field": "cycles[0].status",
-        "problem": "The cycle status is missing."
+        "problem": "The status is null but the university is currently accepting applications for the 2027 intake."
       }
     ],
     "fixes": {},
@@ -108,7 +104,7 @@
       "guide.steps"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:8",
     "warning": null,
     "independent": true
   },
@@ -116,7 +112,7 @@
     "turns": 1,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 3595,
-    "outputTokens": 116
+    "inputTokens": 3722,
+    "outputTokens": 84
   }
 }
