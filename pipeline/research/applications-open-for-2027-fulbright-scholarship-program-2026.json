@@ -1,8 +1,8 @@
 {
   "programId": "applications-open-for-2027-fulbright-scholarship-program-2026",
   "seedId": "program:applications-open-for-2027-fulbright-scholarship-program-2026",
-  "researchedAt": "2026-12-23T22:17:57.106Z",
-  "notes": "The 2027 Fulbright Student Program, managed by the United States Educational Foundation in Pakistan (USEFP), provides funding for graduate studies in the United States for Pakistani students. The program is jointly funded by the US and Pakistani governments and covers tuition, living expenses, insurance, and air travel. It is open to all fields of study, with a preference for science, technology, AI, trade, economics, and natural resource management, while excluding clinical medicine.",
+  "researchedAt": "2026-12-24T22:18:11.071Z",
+  "notes": "The 2027 Fulbright Student Program, managed by the United States Educational Foundation in Pakistan (USEFP), provides funding for graduate studies in the United States for Pakistani students. The program covers tuition, living expenses, insurance, and air travel, and is open to all fields of study except clinical medicine.",
   "sources": [
     {
       "url": "https://tribune.com.pk/story/2593609/applications-open-for-2027-fulbright-scholarship-program",
@@ -20,18 +20,6 @@
     },
     {
       "field": "cycles[0].apply.url",
-      "value": "http://www.usefp.org",
-      "sourceUrl": "https://tribune.com.pk/story/2593609/applications-open-for-2027-fulbright-scholarship-program",
-      "quote": "The application portal is open at www.usefp.org."
-    },
-    {
-      "field": "guide.steps",
-      "value": "Candidates must apply at USEFP website",
-      "sourceUrl": "https://tribune.com.pk/story/2593609/applications-open-for-2027-fulbright-scholarship-program",
-      "quote": "Candidates must apply at USEFP website by April 1, 2026"
-    },
-    {
-      "field": "cycles[0].apply.url",
       "value": "https://www.usefp.org",
       "sourceUrl": "https://tribune.com.pk/story/2593609/applications-open-for-2027-fulbright-scholarship-program",
       "quote": "The application portal is open at www.usefp.org."
@@ -41,32 +29,26 @@
     "ok": false,
     "problems": [
       {
-        "field": "applicantStages",
-        "problem": "The applicant stage for a graduate program (master/phd) should be bachelor, but the draft lists bachelor as the only stage. While correct for master, it is incomplete for phd applicants who must hold a master's degree."
-      },
-      {
-        "field": "cycles[0].apply.url",
-        "problem": "The URL must use https."
+        "field": "cycles[0].status",
+        "problem": "The deadline of 2026-04-01 has passed as of today (2026-12-25), so the status must be closed."
       }
     ],
-    "fixes": {
-      "cycles[0].apply.url": "https://www.usefp.org"
-    },
+    "fixes": {},
     "passedFields": [
       "fundedLevels",
+      "applicantStages",
       "fields",
       "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
       "funding.otherBenefits",
-      "guide.steps",
       "details",
       "cycles[0].dates.deadline",
-      "cycles[0].label",
-      "cycles[0].apply.url"
+      "cycles[0].apply.url",
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -74,7 +56,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 7782,
-    "outputTokens": 2263
+    "inputTokens": 7464,
+    "outputTokens": 2078
   }
 }
