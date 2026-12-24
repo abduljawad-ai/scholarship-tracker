@@ -143,7 +143,7 @@
         "2026-12-22": 16,
         "2026-12-23": 19,
         "2026-12-24": 18,
-        "2026-12-25": 6
+        "2026-12-25": 7
       },
       "tokensByDay": {
         "2026-12-01": 113911,
@@ -170,7 +170,7 @@
         "2026-12-22": 29988,
         "2026-12-23": 37625,
         "2026-12-24": 53049,
-        "2026-12-25": 12106
+        "2026-12-25": 17664
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -652,7 +652,8 @@
             "2026-12-21": 3,
             "2026-12-22": 2,
             "2026-12-23": 2,
-            "2026-12-24": 2
+            "2026-12-24": 2,
+            "2026-12-25": 1
           },
           "tokensByDay": {
             "2026-12-01": 52119,
@@ -678,7 +679,8 @@
             "2026-12-21": 9085,
             "2026-12-22": 5142,
             "2026-12-23": 3845,
-            "2026-12-24": 8979
+            "2026-12-24": 8979,
+            "2026-12-25": 5558
           },
           "cooldownUntil": "2026-12-01T18:02:37.848Z",
           "lastError": "lease failed",
@@ -715,7 +717,7 @@
         "2026-12-22": 87,
         "2026-12-23": 96,
         "2026-12-24": 51,
-        "2026-12-25": 57
+        "2026-12-25": 64
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -742,7 +744,7 @@
         "2026-12-22": 282463,
         "2026-12-23": 306702,
         "2026-12-24": 149254,
-        "2026-12-25": 165430
+        "2026-12-25": 182378
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -874,7 +876,7 @@
             "2026-12-22": 29,
             "2026-12-23": 32,
             "2026-12-24": 14,
-            "2026-12-25": 20
+            "2026-12-25": 25
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -901,7 +903,7 @@
             "2026-12-22": 96445,
             "2026-12-23": 100103,
             "2026-12-24": 40378,
-            "2026-12-25": 66955
+            "2026-12-25": 81609
           },
           "cooldownUntil": "2026-12-19T22:29:00.020Z",
           "lastError": "lease failed",
@@ -935,7 +937,7 @@
             "2026-12-22": 29,
             "2026-12-23": 32,
             "2026-12-24": 24,
-            "2026-12-25": 18
+            "2026-12-25": 20
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -962,12 +964,12 @@
             "2026-12-22": 96009,
             "2026-12-23": 102122,
             "2026-12-24": 69061,
-            "2026-12-25": 49830
+            "2026-12-25": 52124
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
           "fingerprint": "705c0dfddf89c450",
-          "lastFailureKind": "request"
+          "lastFailureKind": "network"
         }
       }
     }
@@ -10477,11 +10479,11 @@
     "idb-launches-joint-scholarship-programme-with-cambridge-univ-2026": {
       "seedId": "candidate:idb-launches-joint-scholarship-programme-with-cambridge-univ-2026",
       "programId": "idb-launches-joint-scholarship-programme-with-cambridge-univ-2026",
-      "status": "researching",
+      "status": "failed",
       "verification": "failed",
       "passedFields": [],
       "attempts": 4,
-      "notes": "The Islamic Development Bank announced a joint scholarship programme with Cambridge University, but the page provides no details on eligibility, funding, application process, or dates.",
+      "notes": "The Islamic Development Bank (IsDB) has established a joint scholarship programme with the University of Cambridge. The program is part of the IsDB's broader scholarship initiatives, which include various programs for member and non-member countries, though specific eligibility and application details for the Cambridge partnership are not detailed on the provided landing page.",
       "sources": [
         "https://www.isdb.org/news/idb-launches-joint-scholarship-programme-with-cambridge-university"
       ],
@@ -10489,12 +10491,12 @@
         "https://www.isdb.org/news/idb-launches-joint-scholarship-programme-with-cambridge-university": "91f362b9aaef5889ab99a80caa96cdf64387f22dbc8b2a6566a3277ef2ba064d"
       },
       "lastResearchedAt": null,
-      "turns": 10,
-      "fetches": 3,
+      "turns": 13,
+      "fetches": 4,
       "searches": 0,
-      "inputTokens": 24415,
-      "outputTokens": 5432,
-      "lastError": null,
+      "inputTokens": 31774,
+      "outputTokens": 6625,
+      "lastError": "discovered page has no scholarship evidence",
       "updatedAt": "2026-12-24T22:18:11.071Z"
     },
     "application-documentation-for-intake-2026-pakistan-australia-2026": {
@@ -10621,32 +10623,35 @@
     "hec-announces-phd-scholarships-2027-under-the-u-s-pakistan-k-2026": {
       "seedId": "program:hec-announces-phd-scholarships-2027-under-the-u-s-pakistan-k-2026",
       "programId": "hec-announces-phd-scholarships-2027-under-the-u-s-pakistan-k-2026",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
         "fields",
         "eligibility.nationalities",
+        "eligibility.other",
         "guide.steps",
+        "details",
         "cycles[0].dates.deadline",
         "cycles[0].label",
         "cycles[1].dates.deadline",
-        "cycles[1].label"
+        "cycles[1].label",
+        "applicantStages"
       ],
       "attempts": 2,
-      "notes": "The Higher Education Commission (HEC) of Pakistan announced PhD scholarships for 2027 under the U.S.-Pakistan Knowledge Corridor Program, targeting Pakistani/AJK nationals to study at top‑100 QS‑ranked U.S. universities. Applications are submitted via the HEC Scholarship Portal with deadlines of 30 October 2026 for the Spring/Summer 2027 intake and 30 March 2027 for the Fall 2027 intake.",
+      "notes": "The Higher Education Commission (HEC) of Pakistan has announced the 2027 PhD scholarships under the U.S.-Pakistan Knowledge Corridor Program, targeting admission to the top 100 QS World-Ranked U.S. universities for eligible Pakistani and AJK nationals.",
       "sources": [
         "https://admission.uet.edu.pk/news/40"
       ],
       "sourceHashes": {
-        "https://admission.uet.edu.pk/news/40": "2d499a819df0bd383f1d9b4353009011d651a54315fc43a9d63df6eb94fa1e70"
+        "https://admission.uet.edu.pk/news/40": "55ebd230d7986c639cd466eb564ae5fc53b7d3032de304e8b480635aaecf9026"
       },
-      "lastResearchedAt": "2026-12-23T22:17:57.106Z",
-      "turns": 3,
-      "fetches": 1,
+      "lastResearchedAt": "2026-12-24T22:18:11.071Z",
+      "turns": 6,
+      "fetches": 2,
       "searches": 0,
-      "inputTokens": 7479,
-      "outputTokens": 3250,
+      "inputTokens": 15062,
+      "outputTokens": 5543,
       "lastError": null,
       "updatedAt": "2026-12-24T22:18:11.071Z"
     },
@@ -10711,6 +10716,29 @@
       "inputTokens": 4235,
       "outputTokens": 1010,
       "lastError": null,
+      "updatedAt": "2026-12-24T22:18:11.071Z"
+    },
+    "interest-free-loan-facility-2026": {
+      "seedId": "candidate:interest-free-loan-facility-2026",
+      "programId": "interest-free-loan-facility-2026",
+      "status": "failed",
+      "verification": "failed",
+      "passedFields": [],
+      "attempts": 1,
+      "notes": "Ihsan Trust, a non-profit Waqf registered in 2010, offers interest-free loans for higher‑education students in Pakistan based on need and merit. Loans are disbursed directly to the university, with no processing fees, and repayment starts the month after disbursement. Applicants must be Pakistani citizens and apply through their university’s financial‑aid office.",
+      "sources": [
+        "https://ihsantrust.org/how-we-work/"
+      ],
+      "sourceHashes": {
+        "https://ihsantrust.org/how-we-work/": "d608ea9b1a1ba1fd544dd37ffff3d2924c3b5694784eebab3245d9375bbe6b8e"
+      },
+      "lastResearchedAt": null,
+      "turns": 2,
+      "fetches": 1,
+      "searches": 0,
+      "inputTokens": 4518,
+      "outputTokens": 3273,
+      "lastError": "discovered page has no scholarship evidence",
       "updatedAt": "2026-12-24T22:18:11.071Z"
     }
   },

@@ -1,8 +1,8 @@
 {
   "programId": "hec-announces-phd-scholarships-2027-under-the-u-s-pakistan-k-2026",
-  "seedId": "candidate:hec-announces-phd-scholarships-2027-under-the-u-s-pakistan-k-2026",
-  "researchedAt": "2026-12-23T22:17:57.106Z",
-  "notes": "The Higher Education Commission (HEC) of Pakistan announced PhD scholarships for 2027 under the U.S.-Pakistan Knowledge Corridor Program, targeting Pakistani/AJK nationals to study at top‑100 QS‑ranked U.S. universities. Applications are submitted via the HEC Scholarship Portal with deadlines of 30 October 2026 for the Spring/Summer 2027 intake and 30 March 2027 for the Fall 2027 intake.",
+  "seedId": "program:hec-announces-phd-scholarships-2027-under-the-u-s-pakistan-k-2026",
+  "researchedAt": "2026-12-24T22:18:11.071Z",
+  "notes": "The Higher Education Commission (HEC) of Pakistan has announced the 2027 PhD scholarships under the U.S.-Pakistan Knowledge Corridor Program, targeting admission to the top 100 QS World-Ranked U.S. universities for eligible Pakistani and AJK nationals.",
   "sources": [
     {
       "url": "https://admission.uet.edu.pk/news/40",
@@ -13,22 +13,22 @@
   ],
   "support": [
     {
-      "field": "guide.steps",
-      "value": "Apply online through the HEC Scholarship Portal",
-      "sourceUrl": "https://admission.uet.edu.pk/news/40",
-      "quote": "Eligible candidates may apply online through the HEC Scholarship Portal. Application deadlines are 30 October 2026 for Spring/Summer 2027 intake and 30 March 2027 for Fall 2027 intake."
-    },
-    {
       "field": "cycles[0].dates.deadline",
       "value": "2026-10-30",
       "sourceUrl": "https://admission.uet.edu.pk/news/40",
-      "quote": "Eligible candidates may apply online through the HEC Scholarship Portal. Application deadlines are 30 October 2026 for Spring/Summer 2027 intake and 30 March 2027 for Fall 2027 intake."
+      "quote": "Application deadlines are 30 October 2026 for Spring/Summer 2027 intake and 30 March 2027 for Fall 2027 intake."
     },
     {
       "field": "cycles[1].dates.deadline",
       "value": "2027-03-30",
       "sourceUrl": "https://admission.uet.edu.pk/news/40",
-      "quote": "Eligible candidates may apply online through the HEC Scholarship Portal. Application deadlines are 30 October 2026 for Spring/Summer 2027 intake and 30 March 2027 for Fall 2027 intake."
+      "quote": "Application deadlines are 30 October 2026 for Spring/Summer 2027 intake and 30 March 2027 for Fall 2027 intake."
+    },
+    {
+      "field": "guide.steps",
+      "value": "Eligible candidates may apply online through the HEC Scholarship Portal.",
+      "sourceUrl": "https://admission.uet.edu.pk/news/40",
+      "quote": "Eligible candidates may apply online through the HEC Scholarship Portal."
     }
   ],
   "verifier": {
@@ -36,34 +36,41 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicant must hold a Master's degree to apply for a PhD, so the applicant stage should be 'master'. However, the draft lists 'master' as the applicant stage, which is correct, but the field 'fields' contains 'PhD' which is a level, not a field of study."
+        "problem": "The applicant stage for a PhD scholarship is typically a master's degree holder, not a master's student. The draft incorrectly lists 'master' as the applicant stage."
       },
       {
         "field": "cycles[0].status",
-        "problem": "The deadline 2026-10-30 is in the past relative to today's date of 2026-12-24, so the status must be 'closed' instead of 'upcoming'."
+        "problem": "The deadline for the Spring/Summer 2027 cycle (2026-10-30) has passed as of today (2026-12-25), so the status should be 'closed' instead of 'upcoming'."
       }
     ],
-    "fixes": {},
+    "fixes": {
+      "applicantStages": [
+        "master"
+      ]
+    },
     "passedFields": [
       "fundedLevels",
       "fields",
       "eligibility.nationalities",
+      "eligibility.other",
       "guide.steps",
+      "details",
       "cycles[0].dates.deadline",
       "cycles[0].label",
       "cycles[1].dates.deadline",
-      "cycles[1].label"
+      "cycles[1].label",
+      "applicantStages"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:8",
-    "warning": null,
-    "independent": true
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 7479,
-    "outputTokens": 3250
+    "inputTokens": 7583,
+    "outputTokens": 2293
   }
 }
