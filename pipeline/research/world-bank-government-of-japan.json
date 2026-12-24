@@ -1,8 +1,8 @@
 {
   "programId": "world-bank-government-of-japan",
   "seedId": "world-bank-jjwbgsp-scholarship",
-  "researchedAt": "2026-12-16T22:18:00.691Z",
-  "notes": "The Joint Japan/World Bank Graduate Scholarship Program (JJ/WBGSP) provides funding for graduate-level studies. The program is currently structured around specific application windows for different applicant groups, including Japanese nationals and other developing country nationals. The program has previously supported PhD cohorts, though specific current eligibility criteria and deadlines are managed through distinct application guidelines for each window.",
+  "researchedAt": "2026-12-24T22:18:11.071Z",
+  "notes": "Direct read of the official page.",
   "sources": [
     {
       "url": "https://www.worldbank.org/en/programs/scholarships",
@@ -13,51 +13,47 @@
   ],
   "support": [
     {
-      "field": "guide.tips",
-      "value": "I strongly encourage women to apply for this scholarship to create a lasting impact on future generations.",
+      "field": "details",
+      "value": [
+        {
+          "type": "paragraph",
+          "heading": "About JJ/WBGSP",
+          "text": "Joint Japan/World Bank Graduate Scholarship Program (JJ/WBGSP): Since 1987, JJ/WBGSP has enabled more than 7,000 mid-career professionals from 160 developing countries and Japan to complete graduate degrees in development-related fields. On an annual basis, the Government of Japan solely funds the JJ/WBGSP."
+        }
+      ],
       "sourceUrl": "https://www.worldbank.org/en/programs/scholarships",
-      "quote": "I strongly encourage women to apply for this scholarship to create a lasting impact on future generations."
+      "quote": "Joint Japan/World Bank Graduate Scholarship Program (JJ/WBGSP): Since 1987, JJ/WBGSP has enabled more than 7,000 mid-career professionals from 160 developing countries and Japan to complete graduate degrees in development-related fields. On an annual basis, the Government of Japan solely funds the JJ/WBGSP."
     },
     {
-      "field": "cycles[0].dates.deadline",
-      "value": "2026-04-17",
+      "field": "cycles[0].label",
+      "value": "2027",
       "sourceUrl": "https://www.worldbank.org/en/programs/scholarships",
-      "quote": "⇨ The 2026 application window for Japanese nationals closed on Friday 17 April 2026."
+      "quote": "Dates of the 2027 application windows for developing country nationals have been announced. The updated list of JJ/WBGSP eligible countries is available."
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' as the applicant stage for a master's degree, but the program requires mid-career professionals who already hold a bachelor's degree, making the applicant stage 'bachelor' (already holding) or 'master' (if applying for PhD). The current mapping is ambiguous or incorrect based on the 'mid-career' requirement."
-      },
-      {
-        "field": "funding.type",
-        "problem": "The funding type is marked as 'unknown', but the text states the Government of Japan solely funds the program."
+        "field": "cycles[0].status",
+        "problem": "The status is null, but the page indicates the 2027 application windows have been announced, implying the cycle is open or upcoming."
       }
     ],
     "fixes": {},
     "passedFields": [
-      "fundedLevels",
-      "fields",
-      "eligibility.nationalities",
-      "eligibility.other",
-      "guide.tips",
       "details",
-      "cycles[0].dates.deadline",
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
-    "warning": "same-provider-key",
-    "independent": false
+    "keyLabel": "gemini:1",
+    "warning": null,
+    "independent": true
   },
   "usage": {
-    "turns": 3,
+    "turns": 1,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 7211,
-    "outputTokens": 1769
+    "inputTokens": 2325,
+    "outputTokens": 93
   }
 }
