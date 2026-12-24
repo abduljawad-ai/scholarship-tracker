@@ -143,7 +143,7 @@
         "2026-12-22": 16,
         "2026-12-23": 19,
         "2026-12-24": 18,
-        "2026-12-25": 3
+        "2026-12-25": 4
       },
       "tokensByDay": {
         "2026-12-01": 113911,
@@ -170,7 +170,7 @@
         "2026-12-22": 29988,
         "2026-12-23": 37625,
         "2026-12-24": 53049,
-        "2026-12-25": 4629
+        "2026-12-25": 5129
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -467,7 +467,8 @@
             "2026-12-21": 3,
             "2026-12-22": 2,
             "2026-12-23": 3,
-            "2026-12-24": 2
+            "2026-12-24": 2,
+            "2026-12-25": 1
           },
           "tokensByDay": {
             "2026-12-01": 9120,
@@ -493,7 +494,8 @@
             "2026-12-21": 5635,
             "2026-12-22": 3732,
             "2026-12-23": 5992,
-            "2026-12-24": 5058
+            "2026-12-24": 5058,
+            "2026-12-25": 500
           },
           "cooldownUntil": "2026-12-01T18:03:08.814Z",
           "lastError": "lease failed",
@@ -709,7 +711,7 @@
         "2026-12-22": 87,
         "2026-12-23": 96,
         "2026-12-24": 51,
-        "2026-12-25": 26
+        "2026-12-25": 28
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -736,7 +738,7 @@
         "2026-12-22": 282463,
         "2026-12-23": 306702,
         "2026-12-24": 149254,
-        "2026-12-25": 85450
+        "2026-12-25": 89499
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -808,7 +810,7 @@
             "2026-12-22": 29,
             "2026-12-23": 32,
             "2026-12-24": 13,
-            "2026-12-25": 8
+            "2026-12-25": 9
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -835,7 +837,7 @@
             "2026-12-22": 90009,
             "2026-12-23": 104477,
             "2026-12-24": 39815,
-            "2026-12-25": 20997
+            "2026-12-25": 23758
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -929,7 +931,7 @@
             "2026-12-22": 29,
             "2026-12-23": 32,
             "2026-12-24": 24,
-            "2026-12-25": 9
+            "2026-12-25": 10
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -956,7 +958,7 @@
             "2026-12-22": 96009,
             "2026-12-23": 102122,
             "2026-12-24": 69061,
-            "2026-12-25": 31165
+            "2026-12-25": 32453
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -7313,14 +7315,20 @@
     "higher-education-commission-hec-pakistan-pm-youth-programme": {
       "seedId": "hec-pmnls-laptop-scheme",
       "programId": "higher-education-commission-hec-pakistan-pm-youth-programme",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
+        "fundedLevels",
+        "applicantStages",
+        "fields",
         "eligibility.nationalities",
+        "eligibility.other",
+        "funding.type",
+        "funding.otherBenefits",
         "cycles[0].label"
       ],
       "attempts": 13,
-      "notes": "The Prime Minister's National Laptop Scheme (PMNLS) is a government initiative in Pakistan managed by the Higher Education Commission (HEC) and the Prime Minister's Youth Programme. The provided official pages do not contain specific eligibility criteria, application deadlines, or procedural details.",
+      "notes": "The Prime Minister's National Laptop Scheme (PMNLS) is a government initiative in Pakistan managed by the Higher Education Commission (HEC) and the Prime Minister's Youth Programme, aimed at providing laptops to students in higher education institutions.",
       "sources": [
         "https://www.hec.gov.pk/english/services/students/pmnls/Pages/default.aspx",
         "https://pmyp.gov.pk/"
@@ -7329,12 +7337,12 @@
         "https://www.hec.gov.pk/english/services/students/pmnls/Pages/default.aspx": "a0a34c3d0539aaecc3a78563a8f749061c02e35b331a69f89a92527c323c2876",
         "https://pmyp.gov.pk/": "cae58c5b7c2ee807a181c0ff591f60d72b6977e62c1686429d986e112278b1ac"
       },
-      "lastResearchedAt": "2026-12-23T22:17:57.106Z",
-      "turns": 42,
-      "fetches": 12,
+      "lastResearchedAt": "2026-12-24T22:18:11.071Z",
+      "turns": 45,
+      "fetches": 13,
       "searches": 1,
-      "inputTokens": 61633,
-      "outputTokens": 17614,
+      "inputTokens": 65308,
+      "outputTokens": 18488,
       "lastError": null,
       "updatedAt": "2026-12-24T22:18:11.071Z"
     },
@@ -8302,7 +8310,7 @@
     "ministry-of-foreign-affairs-brunei-darussalam": {
       "seedId": "brunei-darussalam-government-scholarship",
       "programId": "ministry-of-foreign-affairs-brunei-darussalam",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -8317,7 +8325,7 @@
         "cycles[0].label",
         "cycles[0].dates.opens"
       ],
-      "attempts": 5,
+      "attempts": 6,
       "notes": "The Government of Brunei Darussalam Scholarship (BDGS) is an international scholarship program for undergraduate, diploma, and postgraduate master's studies at designated Bruneian institutions. It is intended for international students who have not previously studied in Brunei.",
       "sources": [
         "https://www.mfa.gov.bn/pages/online-bdgs.aspx"
@@ -8332,7 +8340,7 @@
       "inputTokens": 22362,
       "outputTokens": 7854,
       "lastError": null,
-      "updatedAt": "2026-12-08T22:17:55.486Z"
+      "updatedAt": "2026-12-24T22:18:11.071Z"
     },
     "eth-zurich-switzerland": {
       "seedId": "eth-zurich-excellence-scholarship-esop",
@@ -8628,10 +8636,10 @@
     "international-cooperation-and-development-fund-taiwanicdf": {
       "seedId": "taiwan-icdf-higher-education-scholarship",
       "programId": "international-cooperation-and-development-fund-taiwanicdf",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [],
-      "attempts": 38,
+      "attempts": 39,
       "notes": "Direct read of the official page.",
       "sources": [
         "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2"
@@ -8655,7 +8663,7 @@
       "inputTokens": 286583,
       "outputTokens": 71249,
       "lastError": null,
-      "updatedAt": "2026-12-23T22:17:57.106Z"
+      "updatedAt": "2026-12-24T22:18:11.071Z"
     },
     "ytb-islamic-development-bank-isdb-joint-scholarship-program-": {
       "seedId": "program:ytb-islamic-development-bank-isdb-joint-scholarship-program-",
