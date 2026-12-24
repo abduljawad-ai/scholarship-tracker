@@ -709,7 +709,7 @@
         "2026-12-22": 87,
         "2026-12-23": 96,
         "2026-12-24": 51,
-        "2026-12-25": 24
+        "2026-12-25": 25
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -736,7 +736,7 @@
         "2026-12-22": 282463,
         "2026-12-23": 306702,
         "2026-12-24": 149254,
-        "2026-12-25": 79719
+        "2026-12-25": 83032
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -929,7 +929,7 @@
             "2026-12-22": 29,
             "2026-12-23": 32,
             "2026-12-24": 24,
-            "2026-12-25": 8
+            "2026-12-25": 9
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -956,7 +956,7 @@
             "2026-12-22": 96009,
             "2026-12-23": 102122,
             "2026-12-24": 69061,
-            "2026-12-25": 27852
+            "2026-12-25": 31165
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -8241,18 +8241,19 @@
       "status": "published",
       "verification": "partial",
       "passedFields": [
-        "fundedLevels",
-        "applicantStages",
+        "eligibility.ageMax",
         "eligibility.minDegree",
-        "eligibility.nationalities",
+        "eligibility.other",
         "funding.type",
         "funding.monthlyStipend",
         "funding.currency",
+        "funding.otherBenefits",
+        "details",
         "cycles[0].dates.opens",
         "cycles[0].label"
       ],
-      "attempts": 6,
-      "notes": "The Swiss Government Excellence Scholarships, administered by SERI, target talented early‑career researchers who have completed a Master’s degree and wish to conduct research at Swiss universities or ETH institutions. Open to applicants from 183 countries, the programme offers research and art scholarships with a monthly stipend of CHF 2450 and covers various disciplines. Applications open on 20 August 2026; no deadline is listed.",
+      "attempts": 7,
+      "notes": "Direct read of the official page.",
       "sources": [
         "https://www.sbfi.admin.ch/en/swiss-government-excellence-scholarships"
       ],
@@ -8260,14 +8261,14 @@
         "https://www.sbfi.admin.ch/en/swiss-government-excellence-scholarships": "ca42fb79b1b5f10296ddcc228174cf6ccca8585260d41d849a84349074140c03",
         "https://www.sbfi.admin.ch/en/swiss-government-excellence-scholarships/apply": "ca42fb79b1b5f10296ddcc228174cf6ccca8585260d41d849a84349074140c03"
       },
-      "lastResearchedAt": "2026-12-16T22:18:00.691Z",
-      "turns": 18,
-      "fetches": 5,
+      "lastResearchedAt": "2026-12-24T22:18:11.071Z",
+      "turns": 19,
+      "fetches": 6,
       "searches": 1,
-      "inputTokens": 42079,
-      "outputTokens": 14502,
+      "inputTokens": 45310,
+      "outputTokens": 14584,
       "lastError": null,
-      "updatedAt": "2026-12-16T22:18:00.691Z"
+      "updatedAt": "2026-12-24T22:18:11.071Z"
     },
     "national-university-of-sciences-and-technology-nust-islamaba": {
       "seedId": "nust-need-based-financial-aid",
