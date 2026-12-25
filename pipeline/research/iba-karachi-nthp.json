@@ -1,7 +1,7 @@
 {
   "programId": "iba-karachi-nthp",
   "seedId": "iba-karachi-nthp",
-  "researchedAt": "2026-12-24T22:18:11.071Z",
+  "researchedAt": "2026-12-25T22:17:59.861Z",
   "notes": "Direct read of the official page.",
   "sources": [
     {
@@ -129,16 +129,16 @@
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].dates.resultsDate",
-        "problem": "The results date 2027-02-01 is inconsistent with the deadline 2027-12-15 for the same cycle."
+        "field": "cycles[0].dates.deadline",
+        "problem": "The deadline 2027-12-15 is inconsistent with the provided excerpt which states the form is open until 15 December 2027, but the context of the cycle label 2027 and the results date of 2027-02-01 implies a deadline in early 2027."
       },
       {
         "field": "cycles[1].dates.deadline",
-        "problem": "The deadline 2027-02-01 is in the past relative to the current date 2026-12-25, but the status is not set to closed."
+        "problem": "The deadline 2027-02-01 is inconsistent with the cycle label 2028."
       }
     ],
     "fixes": {
-      "cycles[0].dates.resultsDate": null
+      "cycles[1].dates.deadline": "2027-12-15"
     },
     "passedFields": [
       "fundedLevels",
@@ -147,15 +147,16 @@
       "eligibility.other",
       "funding.otherBenefits",
       "cycles[0].dates.opens",
-      "cycles[0].dates.deadline",
+      "cycles[0].dates.resultsDate",
       "cycles[0].apply.url",
       "cycles[0].label",
       "cycles[1].dates.opens",
       "cycles[1].apply.url",
-      "cycles[1].label"
+      "cycles[1].label",
+      "cycles[1].dates.deadline"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:1",
     "warning": null,
     "independent": true
   },
@@ -164,6 +165,6 @@
     "fetches": 1,
     "searches": 0,
     "inputTokens": 3551,
-    "outputTokens": 186
+    "outputTokens": 226
   }
 }
