@@ -1,46 +1,55 @@
 {
   "programId": "australian-government-department-of-foreign-affairs-and-trad",
   "seedId": "australia-awards-pakistan-intake",
-  "researchedAt": "2026-12-24T22:18:11.071Z",
-  "notes": "The official website for the Australia Awards Scholarships in Pakistan is currently inaccessible due to a verification screen, preventing the extraction of specific program details, eligibility criteria, or application deadlines. Consequently, all fields are set to null or empty, and the cycle is marked as upcoming.",
+  "researchedAt": "2026-12-25T22:17:59.861Z",
+  "notes": "Direct read of the official page.",
   "sources": [
     {
       "url": "https://australiaawardspakistan.org/",
-      "title": "One moment, please...",
+      "title": "Home - Pakistan - Australia Awards - South Asia & Mongolia",
       "parentUrl": null,
       "class": "official-provider"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "details",
+      "value": [
+        {
+          "type": "paragraph",
+          "heading": "Program Status",
+          "text": "Applications for Australia Awards Scholarships will reopen in early 2027"
+        }
+      ],
+      "sourceUrl": "https://australiaawardspakistan.org/",
+      "quote": "Applications for Australia Awards Scholarships will reopen in early 2027"
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
         "field": "provider",
-        "problem": "The provided source page is a verification challenge page and does not contain information to verify the provider."
-      },
-      {
-        "field": "cycles",
-        "problem": "The provided source page is a verification challenge page and does not contain information to verify the cycles."
+        "problem": "The provider is listed as DFAT, but the page states it is managed by Palladium on behalf of the Australian Government."
       }
     ],
     "fixes": {
-      "provider": null
+      "provider": "Palladium"
     },
     "passedFields": [
-      "eligibility.nationalities",
-      "cycles[0].label"
+      "details",
+      "provider"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
-    "warning": "same-provider-key",
-    "independent": false
+    "keyLabel": "gemini:2",
+    "warning": null,
+    "independent": true
   },
   "usage": {
-    "turns": 2,
+    "turns": 1,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 3161,
-    "outputTokens": 563
+    "inputTokens": 1780,
+    "outputTokens": 81
   }
 }
