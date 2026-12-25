@@ -1,7 +1,7 @@
 {
   "programId": "commonwealth-shared-scholarships",
   "seedId": "commonwealth-shared-scholarships-uk",
-  "researchedAt": "2026-12-24T22:18:11.071Z",
+  "researchedAt": "2026-12-25T22:17:59.861Z",
   "notes": "Direct read of the official page.",
   "sources": [
     {
@@ -162,18 +162,12 @@
     }
   ],
   "verifier": {
-    "ok": false,
-    "problems": [
-      {
-        "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' as the applicant stage, but the scholarship is for Master's study. The applicant must hold a bachelor's degree to apply, meaning they are a graduate, not a bachelor student."
-      }
-    ],
-    "fixes": {
-      "applicantStages": []
-    },
+    "ok": true,
+    "problems": [],
+    "fixes": {},
     "passedFields": [
       "fundedLevels",
+      "applicantStages",
       "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
@@ -196,6 +190,6 @@
     "fetches": 2,
     "searches": 0,
     "inputTokens": 6928,
-    "outputTokens": 102
+    "outputTokens": 22
   }
 }
