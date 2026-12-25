@@ -1,8 +1,8 @@
 {
   "programId": "applications-open-for-2027-fulbright-scholarship-program-2026",
   "seedId": "program:applications-open-for-2027-fulbright-scholarship-program-2026",
-  "researchedAt": "2026-12-24T22:18:11.071Z",
-  "notes": "The 2027 Fulbright Student Program, managed by the United States Educational Foundation in Pakistan (USEFP), provides funding for graduate studies in the United States for Pakistani students. The program covers tuition, living expenses, insurance, and air travel, and is open to all fields of study except clinical medicine.",
+  "researchedAt": "2026-12-25T22:17:59.861Z",
+  "notes": "The 2027 Fulbright Student Program, managed by the United States Educational Foundation in Pakistan (USEFP), provides funding for graduate studies in the United States for Pakistani students. The program is jointly funded by the US and Pakistani governments and covers tuition, living expenses, insurance, and air travel, with a focus on various fields excluding clinical medicine.",
   "sources": [
     {
       "url": "https://tribune.com.pk/story/2593609/applications-open-for-2027-fulbright-scholarship-program",
@@ -20,6 +20,12 @@
     },
     {
       "field": "cycles[0].apply.url",
+      "value": "http://www.usefp.org",
+      "sourceUrl": "https://tribune.com.pk/story/2593609/applications-open-for-2027-fulbright-scholarship-program",
+      "quote": "The application portal is open at www.usefp.org."
+    },
+    {
+      "field": "cycles[0].apply.url",
       "value": "https://www.usefp.org",
       "sourceUrl": "https://tribune.com.pk/story/2593609/applications-open-for-2027-fulbright-scholarship-program",
       "quote": "The application portal is open at www.usefp.org."
@@ -30,10 +36,16 @@
     "problems": [
       {
         "field": "cycles[0].status",
-        "problem": "The deadline of 2026-04-01 has passed as of today (2026-12-25), so the status must be closed."
+        "problem": "The deadline of 2026-04-01 has passed as of today (2026-12-26), so the status must be closed."
+      },
+      {
+        "field": "cycles[0].apply.url",
+        "problem": "The URL must use https."
       }
     ],
-    "fixes": {},
+    "fixes": {
+      "cycles[0].apply.url": "https://www.usefp.org"
+    },
     "passedFields": [
       "fundedLevels",
       "applicantStages",
@@ -44,11 +56,11 @@
       "funding.otherBenefits",
       "details",
       "cycles[0].dates.deadline",
-      "cycles[0].apply.url",
-      "cycles[0].label"
+      "cycles[0].label",
+      "cycles[0].apply.url"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:1",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -56,7 +68,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 7464,
-    "outputTokens": 2078
+    "inputTokens": 7489,
+    "outputTokens": 2172
   }
 }
