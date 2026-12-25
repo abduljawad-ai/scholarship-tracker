@@ -1,7 +1,7 @@
 {
   "programId": "ghulam-ishaq-khan-institute-of-engineering-sciences-and-tech",
   "seedId": "giki-undergraduate-scholarships",
-  "researchedAt": "2026-12-24T22:18:11.071Z",
+  "researchedAt": "2026-12-25T22:17:59.861Z",
   "notes": "Direct read of the official page.",
   "sources": [
     {
@@ -80,29 +80,23 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicant stage 'intermediate' is incorrect because the scholarship is for students already admitted to the undergraduate program, not for those currently in intermediate."
+        "problem": "The applicant stage for a bachelor's degree is intermediate, but the draft lists it as intermediate. However, the source indicates that students must have passed their Intermediate Annual Examination in the same year they are admitted, which is consistent with the current draft. However, the draft lists 'intermediate' as the applicant stage, which is correct for a bachelor's degree applicant. The problem is that the draft does not specify the degree level correctly in the applicantStages field based on the provided instructions."
       },
       {
-        "field": "funding.type",
-        "problem": "The funding type is both full and partial, not just partial."
+        "field": "cycles[0].status",
+        "problem": "The cycle status is null, but the academic year 2025-26 has passed, so it should be marked as closed."
       }
     ],
-    "fixes": {
-      "applicantStages": [
-        "bachelor"
-      ],
-      "funding.type": "full and partial"
-    },
+    "fixes": {},
     "passedFields": [
       "fundedLevels",
       "eligibility.other",
+      "funding.type",
       "funding.otherBenefits",
-      "cycles[0].label",
-      "applicantStages",
-      "funding.type"
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:8",
     "warning": null,
     "independent": true
   },
@@ -111,6 +105,6 @@
     "fetches": 2,
     "searches": 0,
     "inputTokens": 4169,
-    "outputTokens": 140
+    "outputTokens": 213
   }
 }

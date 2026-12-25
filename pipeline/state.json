@@ -144,7 +144,7 @@
         "2026-12-23": 19,
         "2026-12-24": 18,
         "2026-12-25": 7,
-        "2026-12-26": 2
+        "2026-12-26": 3
       },
       "tokensByDay": {
         "2026-12-01": 113911,
@@ -172,7 +172,7 @@
         "2026-12-23": 37625,
         "2026-12-24": 53049,
         "2026-12-25": 17664,
-        "2026-12-26": 3499
+        "2026-12-26": 4000
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -411,7 +411,8 @@
             "2026-12-22": 2,
             "2026-12-23": 3,
             "2026-12-24": 2,
-            "2026-12-25": 1
+            "2026-12-25": 1,
+            "2026-12-26": 1
           },
           "tokensByDay": {
             "2026-12-01": 9462,
@@ -438,7 +439,8 @@
             "2026-12-22": 1001,
             "2026-12-23": 6143,
             "2026-12-24": 8366,
-            "2026-12-25": 527
+            "2026-12-25": 527,
+            "2026-12-26": 501
           },
           "cooldownUntil": "2026-12-01T18:11:25.768Z",
           "lastError": "lease failed",
@@ -724,7 +726,7 @@
         "2026-12-23": 96,
         "2026-12-24": 51,
         "2026-12-25": 67,
-        "2026-12-26": 9
+        "2026-12-26": 10
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -752,7 +754,7 @@
         "2026-12-23": 306702,
         "2026-12-24": 149254,
         "2026-12-25": 186126,
-        "2026-12-26": 31407
+        "2026-12-26": 35789
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -950,7 +952,7 @@
             "2026-12-23": 32,
             "2026-12-24": 24,
             "2026-12-25": 21,
-            "2026-12-26": 3
+            "2026-12-26": 4
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -978,7 +980,7 @@
             "2026-12-23": 102122,
             "2026-12-24": 69061,
             "2026-12-25": 53302,
-            "2026-12-26": 11616
+            "2026-12-26": 15998
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -8079,15 +8081,14 @@
     "ghulam-ishaq-khan-institute-of-engineering-sciences-and-tech": {
       "seedId": "giki-undergraduate-scholarships",
       "programId": "ghulam-ishaq-khan-institute-of-engineering-sciences-and-tech",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
         "eligibility.other",
+        "funding.type",
         "funding.otherBenefits",
-        "cycles[0].label",
-        "applicantStages",
-        "funding.type"
+        "cycles[0].label"
       ],
       "attempts": 24,
       "notes": "Direct read of the official page.",
@@ -8097,14 +8098,14 @@
       ],
       "sourceHashes": {
         "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/": "25dd9cfef3312d0b797d1eb1f9284c885110d84aa114eeb2a60ce2d5a4db10de",
-        "https://giki.edu.pk/": "6ba06247a8e664a597a0082ab2984428e78f1204ace06e76544dcbf218b0a283"
+        "https://giki.edu.pk/": "cf1116c6989711304ba940de7c2191e98d72cbcf40777607a58512803edb10f4"
       },
-      "lastResearchedAt": "2026-12-24T22:18:11.071Z",
-      "turns": 78,
-      "fetches": 42,
+      "lastResearchedAt": "2026-12-25T22:17:59.861Z",
+      "turns": 79,
+      "fetches": 44,
       "searches": 0,
-      "inputTokens": 198969,
-      "outputTokens": 54273,
+      "inputTokens": 203138,
+      "outputTokens": 54486,
       "lastError": null,
       "updatedAt": "2026-12-25T22:17:59.861Z"
     },
@@ -8236,7 +8237,7 @@
     "tempus-public-foundation-ministry-of-foreign-affairs-and-tra": {
       "seedId": "stipendium-hungaricum-programme",
       "programId": "tempus-public-foundation-ministry-of-foreign-affairs-and-tra",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -8245,7 +8246,7 @@
         "cycles[0].label",
         "funding.tuitionCovered"
       ],
-      "attempts": 39,
+      "attempts": 40,
       "notes": "The Stipendium Hungaricum Scholarship Programme is a government-funded initiative managed by the Tempus Public Foundation in Hungary. The official website redirects applicants to the central application portal for further information.",
       "sources": [
         "https://stipendiumhungaricum.hu/apply/",
@@ -8266,7 +8267,7 @@
       "inputTokens": 354250,
       "outputTokens": 104217,
       "lastError": null,
-      "updatedAt": "2026-12-24T22:18:11.071Z"
+      "updatedAt": "2026-12-25T22:17:59.861Z"
     },
     "the-rhodes-trust-university-of-oxford": {
       "seedId": "rhodes-scholarship-for-pakistan",
