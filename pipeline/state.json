@@ -728,7 +728,7 @@
         "2026-12-23": 96,
         "2026-12-24": 51,
         "2026-12-25": 67,
-        "2026-12-26": 28
+        "2026-12-26": 31
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -756,7 +756,7 @@
         "2026-12-23": 306702,
         "2026-12-24": 149254,
         "2026-12-25": 186126,
-        "2026-12-26": 81408
+        "2026-12-26": 90505
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -829,7 +829,7 @@
             "2026-12-23": 32,
             "2026-12-24": 13,
             "2026-12-25": 21,
-            "2026-12-26": 9
+            "2026-12-26": 10
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -857,7 +857,7 @@
             "2026-12-23": 104477,
             "2026-12-24": 39815,
             "2026-12-25": 51215,
-            "2026-12-26": 21531
+            "2026-12-26": 25109
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -891,7 +891,7 @@
             "2026-12-23": 32,
             "2026-12-24": 14,
             "2026-12-25": 25,
-            "2026-12-26": 9
+            "2026-12-26": 10
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -919,7 +919,7 @@
             "2026-12-23": 100103,
             "2026-12-24": 40378,
             "2026-12-25": 81609,
-            "2026-12-26": 25862
+            "2026-12-26": 29440
           },
           "cooldownUntil": "2026-12-19T22:29:00.020Z",
           "lastError": "lease failed",
@@ -954,7 +954,7 @@
             "2026-12-23": 32,
             "2026-12-24": 24,
             "2026-12-25": 21,
-            "2026-12-26": 10
+            "2026-12-26": 11
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -982,7 +982,7 @@
             "2026-12-23": 102122,
             "2026-12-24": 69061,
             "2026-12-25": 53302,
-            "2026-12-26": 34015
+            "2026-12-26": 35956
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -9310,7 +9310,7 @@
     "hec-overseas-scholarships-ms-phd": {
       "seedId": "hec-overseas-scholarships-ms-phd",
       "programId": "hec-overseas-scholarships-ms-phd",
-      "status": "researching",
+      "status": "blocked",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -9335,7 +9335,7 @@
       "searches": 0,
       "inputTokens": 8333,
       "outputTokens": 3518,
-      "lastError": null,
+      "lastError": "no page read",
       "updatedAt": "2026-12-25T22:17:59.861Z"
     },
     "hec-us-pakistan-knowledge-corridor": {
@@ -10153,9 +10153,9 @@
       "updatedAt": "2026-12-24T22:18:11.071Z"
     },
     "commonwealth-masters-scholarships-2026": {
-      "seedId": "candidate:commonwealth-masters-scholarships-2026",
+      "seedId": "program:commonwealth-masters-scholarships-2026",
       "programId": "commonwealth-masters-scholarships-2026",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -10169,7 +10169,7 @@
         "cycles[0].label",
         "cycles[0].dates.deadline"
       ],
-      "attempts": 1,
+      "attempts": 2,
       "notes": "The Commonwealth Masters Scholarships, funded by the UK Foreign, Commonwealth & Development Office (FCDO), provide full financial support for postgraduate taught study at the University of St Andrews for students from eligible Commonwealth countries. The program aims to support individuals who could not otherwise afford to study in the UK, covering tuition, travel, and living expenses. The application process requires submission through both the CSC's online portal and the university's own application system.",
       "sources": [
         "https://www.st-andrews.ac.uk/study/scholarships/scholarships-catalogue/postgraduate-scholarships/commonwealth-masters-scholarships/"
@@ -10184,7 +10184,7 @@
       "inputTokens": 7628,
       "outputTokens": 2375,
       "lastError": null,
-      "updatedAt": "2026-12-15T22:17:59.911Z"
+      "updatedAt": "2026-12-25T22:17:59.861Z"
     },
     "helmut-schmidt-programme-master-s-scholarships-for-public-po-2026": {
       "seedId": "program:helmut-schmidt-programme-master-s-scholarships-for-public-po-2026",
@@ -10428,30 +10428,30 @@
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
+        "applicantStages",
         "fields",
         "eligibility.nationalities",
         "eligibility.other",
         "details",
         "cycles[0].apply.url",
-        "cycles[0].label",
-        "funding.type"
+        "cycles[0].label"
       ],
-      "attempts": 5,
-      "notes": "The G&T Group Merit Scholarship at Habib University is an endowed scholarship established in 2021 to support high-merit students. It reflects a partnership between the G&T Group and Habib University, aimed at fostering community-owned higher education in Pakistan by providing financial assistance to brilliant and hardworking students from diverse backgrounds.",
+      "attempts": 6,
+      "notes": "The G&T Group Merit Scholarship at Habib University was established in 2021 to support high-merit students from diverse backgrounds. The scholarship is a result of a partnership between the G&T group of companies and Habib University to promote community-owned higher education in Pakistan.",
       "sources": [
         "https://habib.edu.pk/HU-news/gt-group-dedicates-scholarship-for-high-merit-students/"
       ],
       "sourceHashes": {
         "https://habib.edu.pk/HU-news/gt-group-dedicates-scholarship-for-high-merit-students/": "a24093a74f2e1b2e36da3cbd726c98d9fd3260ebf35b2daf6e4fac89f008bd95"
       },
-      "lastResearchedAt": "2026-12-24T22:18:11.071Z",
-      "turns": 15,
-      "fetches": 5,
+      "lastResearchedAt": "2026-12-25T22:17:59.861Z",
+      "turns": 18,
+      "fetches": 6,
       "searches": 0,
-      "inputTokens": 37720,
-      "outputTokens": 10512,
+      "inputTokens": 45197,
+      "outputTokens": 12132,
       "lastError": null,
-      "updatedAt": "2026-12-24T22:18:11.071Z"
+      "updatedAt": "2026-12-25T22:17:59.861Z"
     },
     "hu-holds-4th-meritorious-awards-ceremony-2026": {
       "seedId": "program:hu-holds-4th-meritorious-awards-ceremony-2026",
