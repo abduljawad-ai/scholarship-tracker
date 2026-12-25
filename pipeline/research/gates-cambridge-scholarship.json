@@ -1,7 +1,7 @@
 {
   "programId": "gates-cambridge-scholarship",
   "seedId": "program:gates-cambridge-scholarship",
-  "researchedAt": "2026-12-24T22:18:11.071Z",
+  "researchedAt": "2026-12-25T22:17:59.861Z",
   "notes": "The Gates Cambridge Scholarship is a prestigious, fully-funded program for international students to pursue postgraduate degrees at the University of Cambridge. It focuses on academic excellence, leadership potential, and a commitment to improving the lives of others.",
   "sources": [
     {
@@ -37,21 +37,26 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the scholarship is for postgraduate study. Applicants must hold a bachelor's degree to apply for a master's or PhD, so the applicant stage should be 'bachelor' for master's applicants and 'master' for PhD applicants. The current list is inconsistent with the requirement to hold a degree."
+        "problem": "The applicant must hold a bachelor's degree to apply for a master's or PhD, so the applicant stage should be 'bachelor' for master's and 'master' for PhD. The current draft lists 'bachelor' and 'master' as applicant stages, which is correct, but the logic requires verification against the specific degree requirements."
+      },
+      {
+        "field": "eligibility.nationalities",
+        "problem": "The source text states 'countries outside the UK', which does not explicitly confirm Pakistan (PK) is eligible, though it is implied. However, without explicit confirmation of Pakistan, this field is unsupported."
       }
     ],
-    "fixes": {},
+    "fixes": {
+      "eligibility.nationalities": null
+    },
     "passedFields": [
       "fundedLevels",
       "fields",
-      "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
       "details",
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -60,6 +65,6 @@
     "fetches": 1,
     "searches": 0,
     "inputTokens": 4235,
-    "outputTokens": 1010
+    "outputTokens": 1058
   }
 }
