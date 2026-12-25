@@ -1,7 +1,7 @@
 {
   "programId": "about-romania-government-scholarships-2025-study-in-romania-2026",
   "seedId": "program:about-romania-government-scholarships-2025-study-in-romania-2026",
-  "researchedAt": "2026-12-24T22:18:11.071Z",
+  "researchedAt": "2026-12-25T22:17:59.861Z",
   "notes": "Direct read of the official page.",
   "sources": [
     {
@@ -51,54 +51,34 @@
     "ok": false,
     "problems": [
       {
-        "field": "fundedLevels",
-        "problem": "The funded levels are missing despite the source mentioning Bachelor, Master, and PhD programs."
-      },
-      {
-        "field": "applicantStages",
-        "problem": "The applicant stages are missing."
-      },
-      {
         "field": "cycles[0].dates.opens",
-        "problem": "The opening date is missing."
+        "problem": "The opening date is missing from the cycle."
       },
       {
         "field": "cycles[0].dates.deadline",
-        "problem": "The deadline date is missing."
+        "problem": "The deadline date is missing from the cycle."
       },
       {
         "field": "cycles[0].dates.resultsDate",
-        "problem": "The results date is missing."
-      },
-      {
-        "field": "cycles[0].apply.url",
-        "problem": "The application URL is missing."
+        "problem": "The results date is missing from the cycle."
       }
     ],
     "fixes": {
-      "fundedLevels": [
-        "bachelor",
-        "master",
-        "phd"
-      ],
       "cycles[0].dates.opens": "2026-02-16",
       "cycles[0].dates.deadline": "2026-03-31",
-      "cycles[0].dates.resultsDate": "2026-07-15",
-      "cycles[0].apply.url": "https://scholarships.studyinromania.gov.ro/"
+      "cycles[0].dates.resultsDate": "2026-07-15"
     },
     "passedFields": [
       "eligibility.minMarks",
       "eligibility.nationalities",
       "eligibility.other",
       "details",
-      "fundedLevels",
       "cycles[0].dates.opens",
       "cycles[0].dates.deadline",
-      "cycles[0].dates.resultsDate",
-      "cycles[0].apply.url"
+      "cycles[0].dates.resultsDate"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:2",
     "warning": null,
     "independent": true
   },
@@ -107,6 +87,6 @@
     "fetches": 1,
     "searches": 0,
     "inputTokens": 2433,
-    "outputTokens": 371
+    "outputTokens": 205
   }
 }
