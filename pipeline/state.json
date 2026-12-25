@@ -728,7 +728,7 @@
         "2026-12-23": 96,
         "2026-12-24": 51,
         "2026-12-25": 67,
-        "2026-12-26": 36
+        "2026-12-26": 38
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -756,7 +756,7 @@
         "2026-12-23": 306702,
         "2026-12-24": 149254,
         "2026-12-25": 186126,
-        "2026-12-26": 105958
+        "2026-12-26": 112196
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -829,7 +829,7 @@
             "2026-12-23": 32,
             "2026-12-24": 13,
             "2026-12-25": 21,
-            "2026-12-26": 11
+            "2026-12-26": 12
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -857,7 +857,7 @@
             "2026-12-23": 104477,
             "2026-12-24": 39815,
             "2026-12-25": 51215,
-            "2026-12-26": 28814
+            "2026-12-26": 32514
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -891,7 +891,7 @@
             "2026-12-23": 32,
             "2026-12-24": 14,
             "2026-12-25": 25,
-            "2026-12-26": 12
+            "2026-12-26": 13
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -919,7 +919,7 @@
             "2026-12-23": 100103,
             "2026-12-24": 40378,
             "2026-12-25": 81609,
-            "2026-12-26": 35366
+            "2026-12-26": 37904
           },
           "cooldownUntil": "2026-12-19T22:29:00.020Z",
           "lastError": "lease failed",
@@ -10827,25 +10827,36 @@
     "interest-free-loan-facility-2026": {
       "seedId": "candidate:interest-free-loan-facility-2026",
       "programId": "interest-free-loan-facility-2026",
-      "status": "failed",
-      "verification": "failed",
-      "passedFields": [],
-      "attempts": 1,
-      "notes": "Ihsan Trust, a non-profit Waqf registered in 2010, offers interest-free loans for higher‑education students in Pakistan based on need and merit. Loans are disbursed directly to the university, with no processing fees, and repayment starts the month after disbursement. Applicants must be Pakistani citizens and apply through their university’s financial‑aid office.",
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fundedLevels",
+        "fields",
+        "eligibility.nationalities",
+        "eligibility.other",
+        "funding.type",
+        "funding.otherBenefits",
+        "guide.steps",
+        "guide.tips",
+        "details",
+        "cycles[0].label"
+      ],
+      "attempts": 2,
+      "notes": "Ihsan Trust provides interest-free loans for higher education to needy and deserving students in Pakistan. The program operates on a need-cum-merit basis, with funds disbursed directly to the university. Students are required to repay a token amount while studying, and there are no application fees.",
       "sources": [
         "https://ihsantrust.org/how-we-work/"
       ],
       "sourceHashes": {
         "https://ihsantrust.org/how-we-work/": "d608ea9b1a1ba1fd544dd37ffff3d2924c3b5694784eebab3245d9375bbe6b8e"
       },
-      "lastResearchedAt": null,
-      "turns": 2,
-      "fetches": 1,
+      "lastResearchedAt": "2026-12-25T22:17:59.861Z",
+      "turns": 4,
+      "fetches": 2,
       "searches": 0,
-      "inputTokens": 4518,
-      "outputTokens": 3273,
-      "lastError": "discovered page has no scholarship evidence",
-      "updatedAt": "2026-12-24T22:18:11.071Z"
+      "inputTokens": 9423,
+      "outputTokens": 4606,
+      "lastError": null,
+      "updatedAt": "2026-12-25T22:17:59.861Z"
     },
     "gates-cambridge-scholarship": {
       "seedId": "program:gates-cambridge-scholarship",

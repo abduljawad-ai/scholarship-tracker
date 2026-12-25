@@ -1,0 +1,76 @@
+{
+  "programId": "interest-free-loan-facility-2026",
+  "seedId": "candidate:interest-free-loan-facility-2026",
+  "researchedAt": "2026-12-25T22:17:59.861Z",
+  "notes": "Ihsan Trust provides interest-free loans for higher education to needy and deserving students in Pakistan. The program operates on a need-cum-merit basis, with funds disbursed directly to the university. Students are required to repay a token amount while studying, and there are no application fees.",
+  "sources": [
+    {
+      "url": "https://ihsantrust.org/how-we-work/",
+      "title": "How we work – Ihsan Trust",
+      "parentUrl": null,
+      "class": "official-provider"
+    }
+  ],
+  "support": [
+    {
+      "field": "eligibility.nationalities",
+      "value": [
+        "PK"
+      ],
+      "sourceUrl": "https://ihsantrust.org/how-we-work/",
+      "quote": "Only Citizens of Pakistan (male & female) could avail the Ihsan Trust’s Interest-Free Loan facility."
+    },
+    {
+      "field": "guide.steps",
+      "value": [
+        "Coordinate with the financial aid department or student financial aid office of your respective university.",
+        "Follow the directions provided by the university focal person to initiate the application process.",
+        "Undergo a stringent interview process conducted by Ihsan Trust and university partners."
+      ],
+      "sourceUrl": "https://ihsantrust.org/how-we-work/",
+      "quote": "The student should coordinate with the financial aid department/student financial aid office of his/her respective university, where he/she would be directed by the focal person from the university on how to initiate the process to avail of this facility."
+    },
+    {
+      "field": "guide.tips",
+      "value": [
+        "The need must be genuine and merit must be up to the mark for the case to be approved.",
+        "There is no processing fee, hidden or any other charges for applying."
+      ],
+      "sourceUrl": "https://ihsantrust.org/how-we-work/",
+      "quote": "No, there is no any processing fee, hidden or any other charges for applying Ihsan Trust’s Interest-Free Loan facility."
+    }
+  ],
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "applicantStages",
+        "problem": "The draft lists bachelor, master, and phd as applicant stages, but the program is for students already enrolled in a university or professional body. The applicant stages should reflect the current enrollment status, not the degree levels being funded."
+      }
+    ],
+    "fixes": {},
+    "passedFields": [
+      "fundedLevels",
+      "fields",
+      "eligibility.nationalities",
+      "eligibility.other",
+      "funding.type",
+      "funding.otherBenefits",
+      "guide.steps",
+      "guide.tips",
+      "details",
+      "cycles[0].label"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:1",
+    "warning": "same-provider-key",
+    "independent": false
+  },
+  "usage": {
+    "turns": 2,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 4905,
+    "outputTokens": 1333
+  }
+}
