@@ -1,7 +1,7 @@
 {
   "programId": "ministry-for-europe-and-foreign-affairs-campus-france",
   "seedId": "france-excellence-eiffel-scholarship",
-  "researchedAt": "2026-12-24T22:18:11.071Z",
+  "researchedAt": "2026-12-25T22:17:59.861Z",
   "notes": "Direct read of the official page.",
   "sources": [
     {
@@ -77,13 +77,14 @@
     "ok": false,
     "problems": [
       {
-        "field": "eligibility.nationalities",
-        "problem": "The draft does not list any nationalities, but the source page explicitly lists Pakistan as an eligible country."
+        "field": "applicantStages",
+        "problem": "The field is empty, but the program requires applicants to be students or prospective students at the master's or PhD level."
       }
     ],
     "fixes": {
-      "eligibility.nationalities": [
-        "Pakistan"
+      "applicantStages": [
+        "bachelor",
+        "master"
       ]
     },
     "passedFields": [
@@ -93,10 +94,10 @@
       "cycles[0].dates.deadline",
       "cycles[0].dates.resultsDate",
       "cycles[0].label",
-      "eligibility.nationalities"
+      "applicantStages"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:8",
     "warning": null,
     "independent": true
   },
@@ -104,7 +105,7 @@
     "turns": 1,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 3730,
-    "outputTokens": 90
+    "inputTokens": 3727,
+    "outputTokens": 95
   }
 }
