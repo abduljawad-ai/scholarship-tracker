@@ -1,12 +1,12 @@
 {
   "programId": "nus-singapore-scholarships",
   "seedId": "nus-singapore-scholarships",
-  "researchedAt": "2026-12-24T22:18:11.071Z",
-  "notes": "The Science & Technology Undergraduate Scholarship is offered by the National University of Singapore (NUS) for students pursuing undergraduate studies. As no specific page content was retrieved, all fields are set to null or empty, and the cycle is marked as upcoming.",
+  "researchedAt": "2026-12-25T22:17:59.861Z",
+  "notes": "The Science & Technology Undergraduate Scholarship is offered by the National University of Singapore (NUS) to international students and Singapore Permanent Residents. It provides financial support for undergraduate studies at the university.",
   "sources": [
     {
       "url": "https://nus.edu.sg/oam/scholarships",
-      "title": null,
+      "title": "Scholarships",
       "parentUrl": null,
       "class": "edu"
     }
@@ -17,24 +17,25 @@
     "problems": [
       {
         "field": "eligibility.nationalities",
-        "problem": "The provided source does not confirm that Pakistani students are eligible for this scholarship."
+        "problem": "The provided excerpt does not confirm that Pakistani students are eligible for this scholarship."
       },
       {
-        "field": "applicantStages",
-        "problem": "The provided source does not confirm the applicant stage requirements."
+        "field": "details",
+        "problem": "The excerpt lists the scholarship under 'Singapore Permanent Residents' and 'International Students' but does not explicitly confirm the eligibility of Pakistani students or the specific details mentioned."
       }
     ],
     "fixes": {
-      "eligibility.nationalities": null,
-      "applicantStages": []
+      "eligibility.nationalities": null
     },
     "passedFields": [
       "fundedLevels",
+      "applicantStages",
       "fields",
+      "eligibility.other",
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:1",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -42,7 +43,7 @@
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 3143,
-    "outputTokens": 665
+    "inputTokens": 4031,
+    "outputTokens": 753
   }
 }
