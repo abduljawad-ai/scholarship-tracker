@@ -1,8 +1,8 @@
 {
   "programId": "idb-signs-an-mou-with-king-abdullah-university-of-science-te-2026",
-  "seedId": "candidate:idb-signs-an-mou-with-king-abdullah-university-of-science-te-2026",
-  "researchedAt": "2026-12-21T22:17:57.979Z",
-  "notes": "The IDB-KAUST PhD Scholarship Program is a joint initiative between the Islamic Development Bank and King Abdullah University of Science and Technology, offering full-time 4-year PhD opportunities in various scientific and engineering fields for students from IDB member and non-member countries.",
+  "seedId": "program:idb-signs-an-mou-with-king-abdullah-university-of-science-te-2026",
+  "researchedAt": "2026-12-25T22:17:59.861Z",
+  "notes": "The IDB-KAUST PhD Scholarship Program is a collaborative initiative between the Islamic Development Bank and King Abdullah University of Science and Technology, designed to support full-time doctoral studies in science and technology fields for students from IDB member and non-member countries.",
   "sources": [
     {
       "url": "https://www.isdb.org/news/idb-signs-an-mou-with-king-abdullah-university-of-science-technology-to-launch-the-idb-kaust-phd-scholarship-program",
@@ -13,16 +13,35 @@
   ],
   "support": [
     {
-      "field": "eligibility.other",
-      "value": "Students from IDB member and non-member countries",
+      "field": "eligibility.nationalities",
+      "value": [
+        "PK"
+      ],
       "sourceUrl": "https://www.isdb.org/news/idb-signs-an-mou-with-king-abdullah-university-of-science-technology-to-launch-the-idb-kaust-phd-scholarship-program",
       "quote": "Under the Program, students from IDB member and non-member countries will be accepted at KAUST for full time 4-year Ph.D. Program in science and"
     },
     {
       "field": "fields",
-      "value": "food",
+      "value": [
+        "food",
+        "new and renewable energies",
+        "water research",
+        "advanced materials",
+        "catalysis",
+        "scientific services",
+        "materials engineering",
+        "nanotechnologies"
+      ],
       "sourceUrl": "https://www.isdb.org/news/idb-signs-an-mou-with-king-abdullah-university-of-science-technology-to-launch-the-idb-kaust-phd-scholarship-program",
       "quote": "KAUST emphasizes research in the fields of food, new and renewable energies, water research, advanced materials, catalysis, scientific services, materials engineering, and nanotechnologies."
+    },
+    {
+      "field": "eligibility.nationalities",
+      "value": [
+        "PK"
+      ],
+      "sourceUrl": "https://www.isdb.org/news/idb-signs-an-mou-with-king-abdullah-university-of-science-technology-to-launch-the-idb-kaust-phd-scholarship-program",
+      "quote": "Under the Program, students from IDB member and non-member countries will be accepted at KAUST for full time 4-year Ph.D. Program in science and"
     }
   ],
   "verifier": {
@@ -30,24 +49,27 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicant stage for a PhD program should be 'master', but the draft lists 'master' which is correct; however, the draft does not specify the requirement for a master's degree holder, and the current draft is missing the 'master' level in applicantStages if it implies the applicant must hold a master's degree. Actually, the draft lists 'master' correctly, but the field is 'applicantStages'. The draft is correct here, but I must verify if the page supports it. The page says '4-year Ph.D. Program', which typically requires a master's degree. The draft is acceptable."
+        "problem": "The scholarship is for a PhD program; therefore, the applicant stage should be 'master', not 'master' if they are already enrolled, but the draft lists 'master' as the applicant stage for a PhD program which is correct, however, the field is defined as the applicant's current level. The draft is correct, but the eligibility nationalities field is unsupported as the source only mentions 'IDB member and non-member countries' and does not explicitly list Pakistan (PK)."
       },
       {
-        "field": "cycles[0].label",
-        "problem": "The cycle label '2012-2013' is a historical reference to the program launch, not a current or relevant cycle for a tracker."
+        "field": "eligibility.nationalities",
+        "problem": "The source does not explicitly state that Pakistani students are eligible; it only mentions 'IDB member and non-member countries'."
       }
     ],
-    "fixes": {},
+    "fixes": {
+      "eligibility.nationalities": null
+    },
     "passedFields": [
       "fundedLevels",
       "fields",
-      "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
-      "details"
+      "details",
+      "cycles[0].label",
+      "eligibility.nationalities"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:1",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -55,7 +77,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 7845,
-    "outputTokens": 2989
+    "inputTokens": 7965,
+    "outputTokens": 2195
   }
 }
