@@ -739,7 +739,7 @@
         "2026-12-24": 51,
         "2026-12-25": 67,
         "2026-12-26": 38,
-        "2026-12-27": 27
+        "2026-12-27": 30
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -768,7 +768,7 @@
         "2026-12-24": 149254,
         "2026-12-25": 186126,
         "2026-12-26": 112196,
-        "2026-12-27": 76932
+        "2026-12-27": 85682
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -906,7 +906,7 @@
             "2026-12-24": 14,
             "2026-12-25": 25,
             "2026-12-26": 13,
-            "2026-12-27": 8
+            "2026-12-27": 10
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -935,7 +935,7 @@
             "2026-12-24": 40378,
             "2026-12-25": 81609,
             "2026-12-26": 37904,
-            "2026-12-27": 19795
+            "2026-12-27": 25784
           },
           "cooldownUntil": "2026-12-19T22:29:00.020Z",
           "lastError": "lease failed",
@@ -971,7 +971,7 @@
             "2026-12-24": 24,
             "2026-12-25": 21,
             "2026-12-26": 13,
-            "2026-12-27": 9
+            "2026-12-27": 10
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -1000,7 +1000,7 @@
             "2026-12-24": 69061,
             "2026-12-25": 53302,
             "2026-12-26": 41778,
-            "2026-12-27": 31648
+            "2026-12-27": 34409
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -10153,7 +10153,7 @@
     "commonwealth-masters-scholarships-2026": {
       "seedId": "program:commonwealth-masters-scholarships-2026",
       "programId": "commonwealth-masters-scholarships-2026",
-      "status": "blocked",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -10167,7 +10167,7 @@
         "cycles[0].label",
         "cycles[0].dates.deadline"
       ],
-      "attempts": 2,
+      "attempts": 3,
       "notes": "The Commonwealth Masters Scholarships, funded by the UK Foreign, Commonwealth & Development Office (FCDO), provide full financial support for postgraduate taught study at the University of St Andrews for students from eligible Commonwealth countries. The program aims to support individuals who could not otherwise afford to study in the UK, covering tuition, travel, and living expenses. The application process requires submission through both the CSC's online portal and the university's own application system.",
       "sources": [
         "https://www.st-andrews.ac.uk/study/scholarships/scholarships-catalogue/postgraduate-scholarships/commonwealth-masters-scholarships/"
@@ -10181,8 +10181,8 @@
       "searches": 0,
       "inputTokens": 7628,
       "outputTokens": 2375,
-      "lastError": "no page read",
-      "updatedAt": "2026-12-25T22:17:59.861Z"
+      "lastError": null,
+      "updatedAt": "2026-12-26T22:18:15.239Z"
     },
     "helmut-schmidt-programme-master-s-scholarships-for-public-po-2026": {
       "seedId": "program:helmut-schmidt-programme-master-s-scholarships-for-public-po-2026",
@@ -10368,11 +10368,10 @@
     "applications-open-for-2027-fulbright-scholarship-program-2026": {
       "seedId": "program:applications-open-for-2027-fulbright-scholarship-program-2026",
       "programId": "applications-open-for-2027-fulbright-scholarship-program-2026",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
-        "applicantStages",
         "fields",
         "eligibility.nationalities",
         "eligibility.other",
@@ -10381,22 +10380,23 @@
         "details",
         "cycles[0].dates.deadline",
         "cycles[0].label",
+        "applicantStages",
         "cycles[0].apply.url"
       ],
       "attempts": 11,
-      "notes": "The 2027 Fulbright Student Program, managed by the United States Educational Foundation in Pakistan (USEFP), provides funding for graduate studies in the United States for Pakistani students. The program is jointly funded by the US and Pakistani governments and covers tuition, living expenses, insurance, and air travel, with a focus on various fields excluding clinical medicine.",
+      "notes": "The 2027 Fulbright Student Program, managed by the United States Educational Foundation in Pakistan (USEFP), provides funding for graduate studies in the United States for Pakistani students. The program is jointly funded by the US and Pakistani governments and covers tuition, living expenses, insurance, and air travel. Applications are open for all fields of study, with a specific focus on science, technology, AI, trade, economics, and natural resource management, while excluding clinical medicine.",
       "sources": [
         "https://tribune.com.pk/story/2593609/applications-open-for-2027-fulbright-scholarship-program"
       ],
       "sourceHashes": {
-        "https://tribune.com.pk/story/2593609/applications-open-for-2027-fulbright-scholarship-program": "5f3f3184a3c59994da7364b7eca9ae7918217d87894e6398708cbf3bfd377b2a"
+        "https://tribune.com.pk/story/2593609/applications-open-for-2027-fulbright-scholarship-program": "879b5db54141311316bcd2fda02cad2e30d243cd3986cee2a3d2ff2b7c915c6c"
       },
-      "lastResearchedAt": "2026-12-25T22:17:59.861Z",
-      "turns": 30,
-      "fetches": 10,
+      "lastResearchedAt": "2026-12-26T22:18:15.239Z",
+      "turns": 33,
+      "fetches": 11,
       "searches": 0,
-      "inputTokens": 74607,
-      "outputTokens": 26523,
+      "inputTokens": 82158,
+      "outputTokens": 28663,
       "lastError": null,
       "updatedAt": "2026-12-26T22:18:15.239Z"
     },
