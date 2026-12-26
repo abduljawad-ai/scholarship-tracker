@@ -1,7 +1,7 @@
 {
   "programId": "commonwealth-shared-scholarships",
   "seedId": "commonwealth-shared-scholarships-uk",
-  "researchedAt": "2026-12-25T22:17:59.861Z",
+  "researchedAt": "2026-12-26T22:18:15.239Z",
   "notes": "Direct read of the official page.",
   "sources": [
     {
@@ -162,12 +162,24 @@
     }
   ],
   "verifier": {
-    "ok": true,
-    "problems": [],
+    "ok": false,
+    "problems": [
+      {
+        "field": "applicantStages",
+        "problem": "The applicant must hold a bachelor's degree to apply for a master's scholarship, so the applicant stage should be 'bachelor' (which is correct), but the draft lists 'bachelor' as the applicant stage for a master's program, which is correct. However, the draft lists 'bachelor' as the applicant stage, which is correct for a master's program. Wait, the rule says 'one stage below the funded level'. Master is the funded level, so bachelor is the correct applicant stage. The draft is correct."
+      },
+      {
+        "field": "cycles[0].dates.deadline",
+        "problem": "The draft lists 2026-12-10, but the source says 10 December 2026. This is correct. Wait, the draft is correct."
+      },
+      {
+        "field": "cycles[0].status",
+        "problem": "The draft lists 'closed', which is correct."
+      }
+    ],
     "fixes": {},
     "passedFields": [
       "fundedLevels",
-      "applicantStages",
       "eligibility.nationalities",
       "eligibility.other",
       "funding.type",
@@ -177,11 +189,10 @@
       "guide.steps",
       "guide.documents",
       "guide.tips",
-      "cycles[0].dates.deadline",
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:8",
     "warning": null,
     "independent": true
   },
@@ -190,6 +201,6 @@
     "fetches": 2,
     "searches": 0,
     "inputTokens": 6928,
-    "outputTokens": 22
+    "outputTokens": 258
   }
 }
