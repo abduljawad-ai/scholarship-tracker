@@ -1,7 +1,7 @@
 {
   "programId": "university-of-british-columbia-ubc",
   "seedId": "ubc-international-scholars-program",
-  "researchedAt": "2026-12-25T22:17:59.861Z",
+  "researchedAt": "2026-12-26T22:18:15.239Z",
   "notes": "Direct read of the official page.",
   "sources": [
     {
@@ -62,25 +62,18 @@
     "ok": false,
     "problems": [
       {
-        "field": "fundedLevels",
-        "problem": "The funded level is missing; the page indicates this is for an undergraduate degree."
-      },
-      {
-        "field": "applicantStages",
-        "problem": "The applicant stage is missing; the page indicates applicants must be entering from secondary school."
+        "field": "cycles[0].dates.deadline",
+        "problem": "The deadline is missing but the cycle is marked as closed."
       }
     ],
     "fixes": {
-      "fundedLevels": [
-        "bachelor"
-      ]
+      "cycles[0].dates.deadline": null
     },
     "passedFields": [
       "eligibility.other",
       "guide.tips",
       "details",
-      "cycles[0].label",
-      "fundedLevels"
+      "cycles[0].label"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:8",
@@ -92,6 +85,6 @@
     "fetches": 1,
     "searches": 0,
     "inputTokens": 3103,
-    "outputTokens": 134
+    "outputTokens": 78
   }
 }
