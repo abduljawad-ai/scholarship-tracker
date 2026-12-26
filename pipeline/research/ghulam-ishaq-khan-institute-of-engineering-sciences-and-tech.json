@@ -1,7 +1,7 @@
 {
   "programId": "ghulam-ishaq-khan-institute-of-engineering-sciences-and-tech",
   "seedId": "giki-undergraduate-scholarships",
-  "researchedAt": "2026-12-25T22:17:59.861Z",
+  "researchedAt": "2026-12-26T22:18:15.239Z",
   "notes": "Direct read of the official page.",
   "sources": [
     {
@@ -80,20 +80,21 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicant stage for a bachelor's degree is intermediate, but the draft lists it as intermediate. However, the source indicates that students must have passed their Intermediate Annual Examination in the same year they are admitted, which is consistent with the current draft. However, the draft lists 'intermediate' as the applicant stage, which is correct for a bachelor's degree applicant. The problem is that the draft does not specify the degree level correctly in the applicantStages field based on the provided instructions."
-      },
-      {
-        "field": "cycles[0].status",
-        "problem": "The cycle status is null, but the academic year 2025-26 has passed, so it should be marked as closed."
+        "problem": "The applicantStages field is incorrectly set to 'intermediate'. The page excerpt states that students must have secured at least 60% marks in their Intermediate Annual Examination and must have enrolled in the graduate level degree program in the same year. Therefore, the applicant stage should be 'bachelor' (as they are already enrolled in the undergraduate program)."
       }
     ],
-    "fixes": {},
+    "fixes": {
+      "applicantStages": [
+        "bachelor"
+      ]
+    },
     "passedFields": [
       "fundedLevels",
       "eligibility.other",
       "funding.type",
       "funding.otherBenefits",
-      "cycles[0].label"
+      "cycles[0].label",
+      "applicantStages"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:8",
@@ -105,6 +106,6 @@
     "fetches": 2,
     "searches": 0,
     "inputTokens": 4169,
-    "outputTokens": 213
+    "outputTokens": 134
   }
 }
