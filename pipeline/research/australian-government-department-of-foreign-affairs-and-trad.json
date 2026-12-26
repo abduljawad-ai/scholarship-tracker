@@ -1,55 +1,40 @@
 {
   "programId": "australian-government-department-of-foreign-affairs-and-trad",
   "seedId": "australia-awards-pakistan-intake",
-  "researchedAt": "2026-12-25T22:17:59.861Z",
-  "notes": "Direct read of the official page.",
+  "researchedAt": "2026-12-26T22:18:15.239Z",
+  "notes": "The official website for the Australia Awards Scholarships in Pakistan is currently inaccessible due to a verification screen, preventing the extraction of specific program details, eligibility criteria, or application deadlines. Consequently, all fields are set to null or empty, and the cycle is marked as upcoming.",
   "sources": [
     {
       "url": "https://australiaawardspakistan.org/",
-      "title": "Home - Pakistan - Australia Awards - South Asia & Mongolia",
+      "title": "One moment, please...",
       "parentUrl": null,
       "class": "official-provider"
     }
   ],
-  "support": [
-    {
-      "field": "details",
-      "value": [
-        {
-          "type": "paragraph",
-          "heading": "Program Status",
-          "text": "Applications for Australia Awards Scholarships will reopen in early 2027"
-        }
-      ],
-      "sourceUrl": "https://australiaawardspakistan.org/",
-      "quote": "Applications for Australia Awards Scholarships will reopen in early 2027"
-    }
-  ],
+  "support": [],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "provider",
-        "problem": "The provider is listed as DFAT, but the page states it is managed by Palladium on behalf of the Australian Government."
+        "field": "cycles[0].status",
+        "problem": "The provided source is a verification page and does not contain information to confirm the status of the scholarship cycle."
       }
     ],
-    "fixes": {
-      "provider": "Palladium"
-    },
+    "fixes": {},
     "passedFields": [
-      "details",
-      "provider"
+      "eligibility.nationalities",
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
-    "warning": null,
-    "independent": true
+    "keyLabel": "gemini:1",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
-    "turns": 1,
+    "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 1780,
-    "outputTokens": 81
+    "inputTokens": 3161,
+    "outputTokens": 527
   }
 }
