@@ -1,8 +1,8 @@
 {
   "programId": "professional-education-foundation-pef-pakistan",
   "seedId": "pef-financial-assistance",
-  "researchedAt": "2026-12-18T22:18:13.324Z",
-  "notes": "The Professional Education Foundation (PEF) provides scholarships for students in Pakistan based on financial need and academic performance. Eligibility is determined by a monthly family income threshold of PKR 75,000, with selection criteria involving HSc marks and household income assessment.",
+  "researchedAt": "2026-12-26T22:18:15.239Z",
+  "notes": "Direct read of the official page.",
   "sources": [
     {
       "url": "https://thepef.com/",
@@ -13,34 +13,110 @@
   ],
   "support": [
     {
-      "field": "eligibility.other",
-      "value": "Total monthly family income must be PKR 75,000 or less",
+      "field": "applicantStages",
+      "value": [
+        "intermediate"
+      ],
       "sourceUrl": "https://thepef.com/",
-      "quote": "Your total monthly family income must be PKR 75,000 or less."
+      "quote": "Academic requirement. You must have at least 65% in HSc (Intermediate)."
+    },
+    {
+      "field": "eligibility.minMarks",
+      "value": "65%",
+      "sourceUrl": "https://thepef.com/",
+      "quote": "Academic requirement. You must have at least 65% in HSc (Intermediate)."
     },
     {
       "field": "eligibility.other",
-      "value": "Orphan applicants receive one additional point",
+      "value": [
+        "Total monthly family income must be PKR 75,000 or less"
+      ],
       "sourceUrl": "https://thepef.com/",
-      "quote": "Orphan applicants receive one additional point."
+      "quote": "Family income requirement. Your total monthly family income must be PKR 75,000 or less. A family income of exactly PKR 75,000 per month meets this requirement."
     },
     {
-      "field": "guide.tips",
-      "value": "HSc marks and financial need carry equal weight.",
+      "field": "funding.type",
+      "value": "tuition",
       "sourceUrl": "https://thepef.com/",
-      "quote": "HSc marks and financial need carry equal weight."
+      "quote": "Upon selection, donor funds are disbursed directly to the institution. The student receives a tuition credit, not cash."
+    },
+    {
+      "field": "funding.tuitionCovered",
+      "value": true,
+      "sourceUrl": "https://thepef.com/",
+      "quote": "Upon selection, donor funds are disbursed directly to the institution. The student receives a tuition credit, not cash."
+    },
+    {
+      "field": "guide.steps",
+      "value": [
+        "Institutional Admission",
+        "Financial Verification",
+        "Committee Review",
+        "Direct Allocation",
+        "Progress Monitoring"
+      ],
+      "sourceUrl": "https://thepef.com/",
+      "quote": "Institutional Admission"
+    },
+    {
+      "field": "guide.steps",
+      "value": [
+        "Institutional Admission",
+        "Financial Verification",
+        "Committee Review",
+        "Direct Allocation",
+        "Progress Monitoring"
+      ],
+      "sourceUrl": "https://thepef.com/",
+      "quote": "Financial Verification"
+    },
+    {
+      "field": "guide.steps",
+      "value": [
+        "Institutional Admission",
+        "Financial Verification",
+        "Committee Review",
+        "Direct Allocation",
+        "Progress Monitoring"
+      ],
+      "sourceUrl": "https://thepef.com/",
+      "quote": "Committee Review"
+    },
+    {
+      "field": "guide.steps",
+      "value": [
+        "Institutional Admission",
+        "Financial Verification",
+        "Committee Review",
+        "Direct Allocation",
+        "Progress Monitoring"
+      ],
+      "sourceUrl": "https://thepef.com/",
+      "quote": "Direct Allocation"
+    },
+    {
+      "field": "guide.steps",
+      "value": [
+        "Institutional Admission",
+        "Financial Verification",
+        "Committee Review",
+        "Direct Allocation",
+        "Progress Monitoring"
+      ],
+      "sourceUrl": "https://thepef.com/",
+      "quote": "Progress Monitoring"
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "eligibility.minMarks",
-        "problem": "The draft is missing the minimum marks requirement of 65% in HSc (Intermediate) mentioned in the source."
+        "field": "applicantStages",
+        "problem": "The applicant must have completed intermediate to apply for professional degrees, so the applicant stage should be intermediate, but the draft does not specify the funded level (e.g., bachelor)."
       },
       {
-        "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' as the applicant stage, but the source indicates the scholarship is for students entering or in professional education, and the academic requirement is based on HSc (Intermediate) marks, implying the applicant stage should be 'intermediate'."
+        "field": "cycles[0]",
+        "problem": "The cycle information is empty, but the page indicates an ongoing program with active scholarship processes."
       }
     ],
     "fixes": {
@@ -49,25 +125,22 @@
       ]
     },
     "passedFields": [
-      "fundedLevels",
-      "fields",
-      "eligibility.nationalities",
+      "eligibility.minMarks",
       "eligibility.other",
-      "guide.tips",
-      "details",
-      "cycles[0].label",
+      "funding.type",
+      "guide.steps",
       "applicantStages"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
-    "warning": "same-provider-key",
-    "independent": false
+    "keyLabel": "gemini:2",
+    "warning": null,
+    "independent": true
   },
   "usage": {
-    "turns": 3,
+    "turns": 1,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6672,
-    "outputTokens": 1957
+    "inputTokens": 2724,
+    "outputTokens": 162
   }
 }
