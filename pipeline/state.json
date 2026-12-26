@@ -735,7 +735,7 @@
         "2026-12-24": 51,
         "2026-12-25": 67,
         "2026-12-26": 38,
-        "2026-12-27": 7
+        "2026-12-27": 8
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -764,7 +764,7 @@
         "2026-12-24": 149254,
         "2026-12-25": 186126,
         "2026-12-26": 112196,
-        "2026-12-27": 19641
+        "2026-12-27": 23449
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -901,7 +901,8 @@
             "2026-12-23": 32,
             "2026-12-24": 14,
             "2026-12-25": 25,
-            "2026-12-26": 13
+            "2026-12-26": 13,
+            "2026-12-27": 1
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -929,7 +930,8 @@
             "2026-12-23": 100103,
             "2026-12-24": 40378,
             "2026-12-25": 81609,
-            "2026-12-26": 37904
+            "2026-12-26": 37904,
+            "2026-12-27": 3808
           },
           "cooldownUntil": "2026-12-19T22:29:00.020Z",
           "lastError": "lease failed",
@@ -9238,7 +9240,7 @@
     "iba-karachi-nthp": {
       "seedId": "iba-karachi-nthp",
       "programId": "iba-karachi-nthp",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -9247,13 +9249,13 @@
         "eligibility.other",
         "funding.otherBenefits",
         "cycles[0].dates.opens",
-        "cycles[0].dates.resultsDate",
         "cycles[0].apply.url",
         "cycles[0].label",
         "cycles[1].dates.opens",
+        "cycles[1].dates.deadline",
         "cycles[1].apply.url",
         "cycles[1].label",
-        "cycles[1].dates.deadline"
+        "cycles[0].dates.deadline"
       ],
       "attempts": 24,
       "notes": "Direct read of the official page.",
@@ -9263,12 +9265,12 @@
       "sourceHashes": {
         "https://nthp.iba.edu.pk/": "7a4e2a22fef3f2ba029c78acfb459acd114ded71d56ed736815eb2081e995aa1"
       },
-      "lastResearchedAt": "2026-12-25T22:17:59.861Z",
-      "turns": 63,
-      "fetches": 23,
+      "lastResearchedAt": "2026-12-26T22:18:15.239Z",
+      "turns": 64,
+      "fetches": 24,
       "searches": 0,
-      "inputTokens": 164872,
-      "outputTokens": 51383,
+      "inputTokens": 168423,
+      "outputTokens": 51640,
       "lastError": null,
       "updatedAt": "2026-12-26T22:18:15.239Z"
     },
@@ -9511,7 +9513,7 @@
     "lums-national-outreach-programme": {
       "seedId": "lums-national-outreach-programme",
       "programId": "lums-national-outreach-programme",
-      "status": "published",
+      "status": "researching",
       "verification": "passed",
       "passedFields": [
         "fundedLevels",
@@ -9525,7 +9527,7 @@
         "cycles[0].apply.url",
         "cycles[0].label"
       ],
-      "attempts": 35,
+      "attempts": 36,
       "notes": "Direct read of the official page.",
       "sources": [
         "https://nop.lums.edu.pk/",
@@ -9545,7 +9547,7 @@
       "inputTokens": 253726,
       "outputTokens": 54404,
       "lastError": null,
-      "updatedAt": "2026-12-25T22:17:59.861Z"
+      "updatedAt": "2026-12-26T22:18:15.239Z"
     },
     "usefp-global-ugrad-pakistan": {
       "seedId": "usefp-global-ugrad-pakistan",

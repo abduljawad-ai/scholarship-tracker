@@ -1,7 +1,7 @@
 {
   "programId": "iba-karachi-nthp",
   "seedId": "iba-karachi-nthp",
-  "researchedAt": "2026-12-25T22:17:59.861Z",
+  "researchedAt": "2026-12-26T22:18:15.239Z",
   "notes": "Direct read of the official page.",
   "sources": [
     {
@@ -130,15 +130,16 @@
     "problems": [
       {
         "field": "cycles[0].dates.deadline",
-        "problem": "The deadline 2027-12-15 is inconsistent with the provided excerpt which states the form is open until 15 December 2027, but the context of the cycle label 2027 and the results date of 2027-02-01 implies a deadline in early 2027."
+        "problem": "The deadline 2027-12-15 is inconsistent with the provided excerpt which states the form is open until 15 December 2027, but the context of the cycle 2027 implies a standard academic year cycle, and the excerpt for cycle 2028 shows a deadline of 2027-02-01, suggesting the 2027 cycle deadline is likely 2027-02-01."
       },
       {
-        "field": "cycles[1].dates.deadline",
-        "problem": "The deadline 2027-02-01 is inconsistent with the cycle label 2028."
+        "field": "cycles[0].dates.resultsDate",
+        "problem": "The results date 2027-02-01 is identical to the deadline for cycle 2028, which is logically impossible for a results notification date."
       }
     ],
     "fixes": {
-      "cycles[1].dates.deadline": "2027-12-15"
+      "cycles[0].dates.deadline": "2027-02-01",
+      "cycles[0].dates.resultsDate": null
     },
     "passedFields": [
       "fundedLevels",
@@ -147,13 +148,13 @@
       "eligibility.other",
       "funding.otherBenefits",
       "cycles[0].dates.opens",
-      "cycles[0].dates.resultsDate",
       "cycles[0].apply.url",
       "cycles[0].label",
       "cycles[1].dates.opens",
+      "cycles[1].dates.deadline",
       "cycles[1].apply.url",
       "cycles[1].label",
-      "cycles[1].dates.deadline"
+      "cycles[0].dates.deadline"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:1",
@@ -165,6 +166,6 @@
     "fetches": 1,
     "searches": 0,
     "inputTokens": 3551,
-    "outputTokens": 226
+    "outputTokens": 257
   }
 }
