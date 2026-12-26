@@ -1,8 +1,8 @@
 {
   "programId": "hec-announces-phd-scholarships-2027-under-the-u-s-pakistan-k-2026",
   "seedId": "program:hec-announces-phd-scholarships-2027-under-the-u-s-pakistan-k-2026",
-  "researchedAt": "2026-12-24T22:18:11.071Z",
-  "notes": "The Higher Education Commission (HEC) of Pakistan has announced the 2027 PhD scholarships under the U.S.-Pakistan Knowledge Corridor Program, targeting admission to the top 100 QS World-Ranked U.S. universities for eligible Pakistani and AJK nationals.",
+  "researchedAt": "2026-12-26T22:18:15.239Z",
+  "notes": "The HEC U.S.-Pakistan Knowledge Corridor Program offers PhD scholarships for Pakistani nationals to study at top 100 QS World-Ranked U.S. universities. The program has two application deadlines for 2027 intakes.",
   "sources": [
     {
       "url": "https://admission.uet.edu.pk/news/40",
@@ -35,19 +35,15 @@
     "ok": false,
     "problems": [
       {
-        "field": "applicantStages",
-        "problem": "The applicant stage for a PhD scholarship is typically a master's degree holder, not a master's student. The draft incorrectly lists 'master' as the applicant stage."
+        "field": "cycles[0].status",
+        "problem": "The deadline 2026-10-30 has passed as of today (2026-12-27), so the status must be closed."
       },
       {
-        "field": "cycles[0].status",
-        "problem": "The deadline for the Spring/Summer 2027 cycle (2026-10-30) has passed as of today (2026-12-25), so the status should be 'closed' instead of 'upcoming'."
+        "field": "applicantStages",
+        "problem": "The scholarship is for PhD studies, so the applicant stage should be master, not master (which is already correct, but verify if it should be bachelor if the program allows direct entry; however, based on the PhD level, master is the standard prerequisite)."
       }
     ],
-    "fixes": {
-      "applicantStages": [
-        "master"
-      ]
-    },
+    "fixes": {},
     "passedFields": [
       "fundedLevels",
       "fields",
@@ -58,8 +54,7 @@
       "cycles[0].dates.deadline",
       "cycles[0].label",
       "cycles[1].dates.deadline",
-      "cycles[1].label",
-      "applicantStages"
+      "cycles[1].label"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:8",
@@ -70,7 +65,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 7583,
-    "outputTokens": 2293
+    "inputTokens": 7578,
+    "outputTokens": 2192
   }
 }
