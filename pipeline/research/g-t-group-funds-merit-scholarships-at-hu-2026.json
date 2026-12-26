@@ -1,8 +1,8 @@
 {
   "programId": "g-t-group-funds-merit-scholarships-at-hu-2026",
   "seedId": "program:g-t-group-funds-merit-scholarships-at-hu-2026",
-  "researchedAt": "2026-12-25T22:17:59.861Z",
-  "notes": "The G&T Group Merit Scholarship at Habib University was established in 2021 to support high-merit students from diverse backgrounds. The scholarship is a result of a partnership between the G&T group of companies and Habib University to promote community-owned higher education in Pakistan.",
+  "researchedAt": "2026-12-26T22:18:15.239Z",
+  "notes": "G&T Group, in partnership with Habib University, has established a merit‑based scholarship for high‑performing students, announced on August 9, 2021 following a MoU signing on July 16, 2021. The scholarship aims to support brilliant and hardworking students to obtain a world‑class education.",
   "sources": [
     {
       "url": "https://habib.edu.pk/HU-news/gt-group-dedicates-scholarship-for-high-merit-students/",
@@ -11,49 +11,34 @@
       "class": "edu"
     }
   ],
-  "support": [
-    {
-      "field": "eligibility.other",
-      "value": "Students who demonstrate high academic performance",
-      "sourceUrl": "https://habib.edu.pk/HU-news/gt-group-dedicates-scholarship-for-high-merit-students/",
-      "quote": "dedicated a scholarship for students who demonstrate high academic performance."
-    },
-    {
-      "field": "cycles[0].apply.url",
-      "value": "https://habib.edu.pk/",
-      "sourceUrl": "https://habib.edu.pk/HU-news/gt-group-dedicates-scholarship-for-high-merit-students/",
-      "quote": "Apply for Admissions"
-    }
-  ],
+  "support": [],
   "verifier": {
     "ok": false,
     "problems": [
       {
         "field": "cycles[0].status",
-        "problem": "The scholarship is an endowed fund established in 2021; there is no evidence of an active or upcoming cycle, and the status should be set to unknown or closed."
+        "problem": "The cycle status is marked as upcoming, but the scholarship was announced in 2021 and there is no evidence of an active or upcoming cycle."
+      },
+      {
+        "field": "cycles[0].label",
+        "problem": "The cycle label 2021 refers to the year of the MoU signing, not an active scholarship cycle."
       }
     ],
     "fixes": {},
     "passedFields": [
-      "fundedLevels",
-      "applicantStages",
-      "fields",
       "eligibility.nationalities",
-      "eligibility.other",
-      "details",
-      "cycles[0].apply.url",
-      "cycles[0].label"
+      "details"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
-    "warning": "same-provider-key",
-    "independent": false
+    "keyLabel": "gemini:2",
+    "warning": null,
+    "independent": true
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 7477,
-    "outputTokens": 1620
+    "inputTokens": 7868,
+    "outputTokens": 2234
   }
 }
