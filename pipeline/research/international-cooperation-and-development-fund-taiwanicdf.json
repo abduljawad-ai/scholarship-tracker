@@ -1,7 +1,7 @@
 {
   "programId": "international-cooperation-and-development-fund-taiwanicdf",
   "seedId": "taiwan-icdf-higher-education-scholarship",
-  "researchedAt": "2026-12-25T22:17:59.861Z",
+  "researchedAt": "2026-12-26T22:18:15.239Z",
   "notes": "Direct read of the official page.",
   "sources": [
     {
@@ -16,16 +16,14 @@
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].apply.url",
-        "problem": "The apply URL is missing from the draft but is a required field for a scholarship tracker."
+        "field": "cycles",
+        "problem": "The draft contains an empty cycle object with null values, but the provided source page does not contain specific deadline or application information to populate these fields."
       }
     ],
-    "fixes": {
-      "cycles[0].apply.url": null
-    },
+    "fixes": {},
     "passedFields": [],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:2",
     "warning": null,
     "independent": true
   },
@@ -34,6 +32,6 @@
     "fetches": 1,
     "searches": 0,
     "inputTokens": 1836,
-    "outputTokens": 84
+    "outputTokens": 83
   }
 }
