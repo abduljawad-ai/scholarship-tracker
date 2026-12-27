@@ -1,7 +1,7 @@
 {
   "programId": "schwarzman-college-tsinghua-university",
   "seedId": "schwarzman-scholars-program",
-  "researchedAt": "2026-12-26T22:18:15.239Z",
+  "researchedAt": "2026-12-27T22:17:57.268Z",
   "notes": "Direct read of the official page.",
   "sources": [
     {
@@ -48,8 +48,8 @@
     "ok": false,
     "problems": [
       {
-        "field": "cycles",
-        "problem": "The cycles array contains an empty object with null values, which is not useful for a tracker."
+        "field": "cycles[0]",
+        "problem": "The cycle object is empty and contains no information about the application process or deadlines, which are essential for a scholarship tracker."
       }
     ],
     "fixes": {},
@@ -59,7 +59,7 @@
       "details"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:2",
     "warning": null,
     "independent": true
   },
@@ -68,6 +68,6 @@
     "fetches": 1,
     "searches": 0,
     "inputTokens": 2141,
-    "outputTokens": 73
+    "outputTokens": 80
   }
 }
