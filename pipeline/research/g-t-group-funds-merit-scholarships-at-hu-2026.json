@@ -1,8 +1,8 @@
 {
   "programId": "g-t-group-funds-merit-scholarships-at-hu-2026",
   "seedId": "program:g-t-group-funds-merit-scholarships-at-hu-2026",
-  "researchedAt": "2026-12-26T22:18:15.239Z",
-  "notes": "G&T Group, in partnership with Habib University, has established a merit‑based scholarship for high‑performing students, announced on August 9, 2021 following a MoU signing on July 16, 2021. The scholarship aims to support brilliant and hardworking students to obtain a world‑class education.",
+  "researchedAt": "2026-12-27T22:17:57.268Z",
+  "notes": "The G&T Group Merit Scholarship at Habib University is an endowed scholarship established in 2021 by the Diwan and Bilwani families to support high-achieving students at Habib University. The scholarship is designed to assist students who demonstrate high academic performance and is part of the university's community-owned institutional model.",
   "sources": [
     {
       "url": "https://habib.edu.pk/HU-news/gt-group-dedicates-scholarship-for-high-merit-students/",
@@ -11,34 +11,44 @@
       "class": "edu"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "eligibility.other",
+      "value": "Students who demonstrate high academic performance",
+      "sourceUrl": "https://habib.edu.pk/HU-news/gt-group-dedicates-scholarship-for-high-merit-students/",
+      "quote": "Greatly inspired by Habib University’s unflinching belief in providing education to students from diverse backgrounds, the Diwan and Bilwani families, who operate G&T group of companies, dedicated a scholarship for students who demonstrate high academic performance."
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].status",
-        "problem": "The cycle status is marked as upcoming, but the scholarship was announced in 2021 and there is no evidence of an active or upcoming cycle."
+        "field": "applicantStages",
+        "problem": "The scholarship is for students obtaining a world-class education at Habib University (bachelor level), so the applicant stage should be intermediate, but the draft does not specify if this is for current students or prospective ones. Given the context of admissions, intermediate is correct, but the field should be verified against the requirement of being a student at the university."
       },
       {
-        "field": "cycles[0].label",
-        "problem": "The cycle label 2021 refers to the year of the MoU signing, not an active scholarship cycle."
+        "field": "cycles[0].status",
+        "problem": "The scholarship was established in 2021 and there is no information provided about current open cycles or application deadlines."
       }
     ],
     "fixes": {},
     "passedFields": [
+      "fundedLevels",
       "eligibility.nationalities",
-      "details"
+      "eligibility.other",
+      "details",
+      "cycles[0].label"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:2",
-    "warning": null,
-    "independent": true
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 7868,
-    "outputTokens": 2234
+    "inputTokens": 7442,
+    "outputTokens": 1645
   }
 }
