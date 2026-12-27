@@ -750,7 +750,7 @@
         "2026-12-25": 67,
         "2026-12-26": 38,
         "2026-12-27": 46,
-        "2026-12-28": 3
+        "2026-12-28": 5
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -780,7 +780,7 @@
         "2026-12-25": 186126,
         "2026-12-26": 112196,
         "2026-12-27": 129119,
-        "2026-12-28": 8378
+        "2026-12-28": 14740
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -855,7 +855,7 @@
             "2026-12-25": 21,
             "2026-12-26": 12,
             "2026-12-27": 16,
-            "2026-12-28": 1
+            "2026-12-28": 2
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -885,7 +885,7 @@
             "2026-12-25": 51215,
             "2026-12-26": 32514,
             "2026-12-27": 41451,
-            "2026-12-28": 2116
+            "2026-12-28": 4786
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -987,7 +987,8 @@
             "2026-12-24": 24,
             "2026-12-25": 21,
             "2026-12-26": 13,
-            "2026-12-27": 15
+            "2026-12-27": 15,
+            "2026-12-28": 1
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -1016,7 +1017,8 @@
             "2026-12-24": 69061,
             "2026-12-25": 53302,
             "2026-12-26": 41778,
-            "2026-12-27": 49884
+            "2026-12-27": 49884,
+            "2026-12-28": 3692
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -7484,7 +7486,7 @@
     "higher-education-commission-hec-pakistan-pm-youth-programme": {
       "seedId": "hec-pmnls-laptop-scheme",
       "programId": "higher-education-commission-hec-pakistan-pm-youth-programme",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -7496,7 +7498,7 @@
         "funding.otherBenefits",
         "cycles[0].label"
       ],
-      "attempts": 15,
+      "attempts": 16,
       "notes": "The Prime Minister's National Laptop Scheme (PMNLS) is a government initiative in Pakistan managed by the Higher Education Commission (HEC) and the Prime Minister's Youth Programme, aimed at providing laptops to students in higher education institutions.",
       "sources": [
         "https://www.hec.gov.pk/english/services/students/pmnls/Pages/default.aspx",
@@ -7513,7 +7515,7 @@
       "inputTokens": 72658,
       "outputTokens": 20240,
       "lastError": null,
-      "updatedAt": "2026-12-26T22:18:15.239Z"
+      "updatedAt": "2026-12-27T22:17:57.268Z"
     },
     "pakistan-bait-ul-mal-pbm-government-of-pakistan": {
       "seedId": "pbm-individual-financial-assistance-education",
@@ -7621,32 +7623,34 @@
     "lahore-university-of-management-sciences-lums": {
       "seedId": "lums-financial-aid-program",
       "programId": "lahore-university-of-management-sciences-lums",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
         "fields",
         "eligibility.nationalities",
+        "eligibility.other",
         "details",
         "cycles[0].apply.url",
-        "cycles[0].label"
+        "cycles[0].label",
+        "funding.type"
       ],
       "attempts": 23,
-      "notes": "The Lahore University of Management Sciences (LUMS) provides financial aid and scholarship opportunities for students, including the National Outreach Programme. The official website serves as the primary portal for information regarding these financial support mechanisms for both undergraduate and graduate programmes.",
+      "notes": "The Lahore University of Management Sciences (LUMS) provides financial aid and scholarship opportunities for students, including the National Outreach Programme. The official website serves as the primary portal for information regarding admissions and financial support, though specific application deadlines and detailed eligibility criteria are not explicitly listed in the provided excerpts.",
       "sources": [
         "https://lums.edu.pk/financial-aid",
         "https://lums.edu.pk/"
       ],
       "sourceHashes": {
         "https://lums.edu.pk/financial-aid": "ca4c835cf95504624981400796dc1ba2018e255bd35789b5447ae166e0db0734",
-        "https://lums.edu.pk/": "3341846d6bd8b114bb39cf62a837b269db907ea324601cbb537f6b8fce6d67fc"
+        "https://lums.edu.pk/": "62f3f68b9dd44c6adc25cc711adbbe10964148c68383a1cf1644673bcbe417f5"
       },
-      "lastResearchedAt": "2026-12-26T22:18:15.239Z",
-      "turns": 76,
-      "fetches": 40,
+      "lastResearchedAt": "2026-12-27T22:17:57.268Z",
+      "turns": 79,
+      "fetches": 42,
       "searches": 0,
-      "inputTokens": 164355,
-      "outputTokens": 32382,
+      "inputTokens": 170173,
+      "outputTokens": 33362,
       "lastError": null,
       "updatedAt": "2026-12-27T22:17:57.268Z"
     },
