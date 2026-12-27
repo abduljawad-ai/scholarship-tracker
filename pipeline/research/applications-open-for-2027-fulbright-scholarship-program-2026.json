@@ -1,8 +1,8 @@
 {
   "programId": "applications-open-for-2027-fulbright-scholarship-program-2026",
   "seedId": "program:applications-open-for-2027-fulbright-scholarship-program-2026",
-  "researchedAt": "2026-12-26T22:18:15.239Z",
-  "notes": "The 2027 Fulbright Student Program, managed by the United States Educational Foundation in Pakistan (USEFP), provides funding for graduate studies in the United States for Pakistani students. The program is jointly funded by the US and Pakistani governments and covers tuition, living expenses, insurance, and air travel. Applications are open for all fields of study, with a specific focus on science, technology, AI, trade, economics, and natural resource management, while excluding clinical medicine.",
+  "researchedAt": "2026-12-27T22:17:57.268Z",
+  "notes": "The 2027 Fulbright Student Program, managed by the United States Educational Foundation in Pakistan (USEFP), provides funding for graduate studies in the United States for Pakistani students. The program covers tuition, living expenses, insurance, and air travel, and is open to all fields of study except clinical medicine.",
   "sources": [
     {
       "url": "https://tribune.com.pk/story/2593609/applications-open-for-2027-fulbright-scholarship-program",
@@ -25,10 +25,10 @@
       "quote": "The application portal is open at www.usefp.org."
     },
     {
-      "field": "cycles[0].apply.url",
-      "value": "https://www.usefp.org",
+      "field": "guide.steps",
+      "value": "Candidates must apply at USEFP website by April 1, 2026",
       "sourceUrl": "https://tribune.com.pk/story/2593609/applications-open-for-2027-fulbright-scholarship-program",
-      "quote": "The application portal is open at www.usefp.org."
+      "quote": "Candidates must apply at USEFP website by April 1, 2026"
     }
   ],
   "verifier": {
@@ -36,19 +36,14 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' as the applicant stage for a program that funds master and PhD degrees. The applicant stage should be the level the student currently holds or is completing, which for master/PhD applicants is 'bachelor' (for master) or 'master' (for PhD)."
-      },
-      {
-        "field": "cycles[0].apply.url",
-        "problem": "The URL must use the https protocol."
+        "problem": "The applicantStages field is incorrectly set to 'bachelor' for a program that funds master and PhD degrees. The applicant must hold a bachelor's degree to apply for a master's, or a master's for a PhD."
       }
     ],
     "fixes": {
       "applicantStages": [
         "bachelor",
         "master"
-      ],
-      "cycles[0].apply.url": "https://www.usefp.org"
+      ]
     },
     "passedFields": [
       "fundedLevels",
@@ -57,11 +52,12 @@
       "eligibility.other",
       "funding.type",
       "funding.otherBenefits",
+      "guide.steps",
       "details",
       "cycles[0].dates.deadline",
+      "cycles[0].apply.url",
       "cycles[0].label",
-      "applicantStages",
-      "cycles[0].apply.url"
+      "applicantStages"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:1",
@@ -72,7 +68,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 7551,
-    "outputTokens": 2140
+    "inputTokens": 7773,
+    "outputTokens": 2255
   }
 }
