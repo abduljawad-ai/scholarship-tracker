@@ -1,7 +1,7 @@
 {
   "programId": "international-cooperation-and-development-fund-taiwanicdf",
   "seedId": "taiwan-icdf-higher-education-scholarship",
-  "researchedAt": "2026-12-26T22:18:15.239Z",
+  "researchedAt": "2026-12-27T22:17:57.268Z",
   "notes": "Direct read of the official page.",
   "sources": [
     {
@@ -16,14 +16,14 @@
     "ok": false,
     "problems": [
       {
-        "field": "cycles",
-        "problem": "The draft contains an empty cycle object with null values, but the provided source page does not contain specific deadline or application information to populate these fields."
+        "field": "cycles[0]",
+        "problem": "The cycle information is empty and lacks data from the provided source."
       }
     ],
     "fixes": {},
     "passedFields": [],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:1",
     "warning": null,
     "independent": true
   },
@@ -32,6 +32,6 @@
     "fetches": 1,
     "searches": 0,
     "inputTokens": 1836,
-    "outputTokens": 83
+    "outputTokens": 69
   }
 }
