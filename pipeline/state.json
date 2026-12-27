@@ -754,7 +754,7 @@
         "2026-12-25": 67,
         "2026-12-26": 38,
         "2026-12-27": 46,
-        "2026-12-28": 28
+        "2026-12-28": 31
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -784,7 +784,7 @@
         "2026-12-25": 186126,
         "2026-12-26": 112196,
         "2026-12-27": 129119,
-        "2026-12-28": 82290
+        "2026-12-28": 91064
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -859,7 +859,7 @@
             "2026-12-25": 21,
             "2026-12-26": 12,
             "2026-12-27": 16,
-            "2026-12-28": 9
+            "2026-12-28": 10
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -889,7 +889,7 @@
             "2026-12-25": 51215,
             "2026-12-26": 32514,
             "2026-12-27": 41451,
-            "2026-12-28": 22086
+            "2026-12-28": 25260
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -925,7 +925,7 @@
             "2026-12-25": 25,
             "2026-12-26": 13,
             "2026-12-27": 15,
-            "2026-12-28": 9
+            "2026-12-28": 11
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -955,7 +955,7 @@
             "2026-12-25": 81609,
             "2026-12-26": 37904,
             "2026-12-27": 37784,
-            "2026-12-28": 26826
+            "2026-12-28": 32426
           },
           "cooldownUntil": "2026-12-19T22:29:00.020Z",
           "lastError": "lease failed",
@@ -10774,7 +10774,7 @@
     "hec-announces-phd-scholarships-2027-under-the-u-s-pakistan-k-2026": {
       "seedId": "program:hec-announces-phd-scholarships-2027-under-the-u-s-pakistan-k-2026",
       "programId": "hec-announces-phd-scholarships-2027-under-the-u-s-pakistan-k-2026",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -10788,7 +10788,7 @@
         "cycles[1].dates.deadline",
         "cycles[1].label"
       ],
-      "attempts": 4,
+      "attempts": 5,
       "notes": "The HEC U.S.-Pakistan Knowledge Corridor Program offers PhD scholarships for Pakistani nationals to study at top 100 QS World-Ranked U.S. universities. The program has two application deadlines for 2027 intakes.",
       "sources": [
         "https://admission.uet.edu.pk/news/40"
@@ -10803,7 +10803,7 @@
       "inputTokens": 22640,
       "outputTokens": 7735,
       "lastError": null,
-      "updatedAt": "2026-12-26T22:18:15.239Z"
+      "updatedAt": "2026-12-27T22:17:57.268Z"
     },
     "hec-paris-scholarships-2026": {
       "seedId": "candidate:hec-paris-scholarships-2026",
@@ -10874,19 +10874,31 @@
     "gates-cambridge-scholarship": {
       "seedId": "program:gates-cambridge-scholarship",
       "programId": "gates-cambridge-scholarship",
-      "status": "researching",
-      "verification": null,
-      "passedFields": [],
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fundedLevels",
+        "fields",
+        "eligibility.nationalities",
+        "eligibility.other",
+        "funding.type",
+        "details",
+        "cycles[0].label"
+      ],
       "attempts": 1,
-      "notes": null,
-      "sources": [],
-      "sourceHashes": {},
-      "lastResearchedAt": null,
-      "turns": 0,
-      "fetches": 0,
+      "notes": "The Gates Cambridge Scholarship is a prestigious, fully-funded program for international students to pursue postgraduate degrees at the University of Cambridge. It focuses on academic excellence, leadership potential, and a commitment to improving the lives of others.",
+      "sources": [
+        "https://www.gatescambridge.org/programme/the-scholarship/"
+      ],
+      "sourceHashes": {
+        "https://www.gatescambridge.org/programme/the-scholarship/": "ceac254e16dcf2f854748c002fc28756a80291069365e38b83356968675ef9ec"
+      },
+      "lastResearchedAt": "2026-12-27T22:17:57.268Z",
+      "turns": 2,
+      "fetches": 1,
       "searches": 0,
-      "inputTokens": 0,
-      "outputTokens": 0,
+      "inputTokens": 4235,
+      "outputTokens": 1059,
       "lastError": null,
       "updatedAt": "2026-12-27T22:17:57.268Z"
     }
