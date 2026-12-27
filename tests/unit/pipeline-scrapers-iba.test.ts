@@ -46,10 +46,41 @@ describe('ibaScraper', () => {
     expect(draft.applicantStages).toEqual(['intermediate'])
     expect(draft.eligibility.minMarks).toBe('80%')
     expect(draft.cycles.map((c) => c.label)).toEqual(['2027', '2028'])
-    expect(draft.cycles[0]!.dates.opens).toBe('2026-10-07')
-    expect(draft.cycles[0]!.dates.deadline).toBe('2027-12-15')
-    expect(draft.cycles[1]!.dates.deadline).toBe('2027-02-01')
-    expect(draft.cycles[0]!.apply.url).toBe('https://talenthunt.iba.edu.pk/')
+    // The FAQ alone carries a typo on the cycle 2027 deadline. With the
+    // application-process pages in the read set, the official key dates win.
+    const faq = page(url, fixture('karachi-nthp'))
+    const fall2027 = page(
+      'https://nthp.iba.edu.pk/application-process-fall2027.php',
+      fixture('karachi-application-process-fall2027'),
+    )
+    const fall2028 = page(
+      'https://nthp.iba.edu.pk/application-process-fall2028.php',
+      fixture('karachi-application-process-fall2028'),
+    )
+    const withProcess = {
+      seed: context(url, fixture('karachi-nthp'), 'iba-karachi-nthp').seed,
+      pages: [faq, fall2027, fall2028],
+      today: '2026-12-26',
+      existing: null,
+      warnings: [],
+      fetch: async () => { throw new Error('no fetch') },
+    }
+    const corrected = await ibaScraper.scrape(withProcess)
+    expect(corrected).not.toBeNull()
+    const cycle2027 = corrected!.draft.cycles[0]!
+    const cycle2028 = corrected!.draft.cycles[1]!
+    expect(cycle2027.dates.opens).toBe('2026-10-07')
+    expect(cycle2027.dates.deadline).toBe('2026-12-15')
+    expect(cycle2027.dates.resultsDate).toBe('2027-02-01')
+    expect(cycle2027.apply.url).toBe('https://talenthunt.iba.edu.pk/')
+    expect(cycle2028.dates.opens).toBe('2026-10-07')
+    expect(cycle2028.dates.deadline).toBe('2027-02-01')
+    expect(cycle2028.dates.resultsDate).toBeNull()
+    const deadlineQuote = corrected!.support.find(
+      (fact) => fact.field === 'cycles[0].dates.deadline',
+    )
+    expect(deadlineQuote?.sourceUrl).toContain('application-process-fall2027')
+    expect(deadlineQuote?.quote).toContain('15th December 2026')
   })
 
   test('reads the IBA Karachi financial assistance page', async () => {

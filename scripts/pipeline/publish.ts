@@ -4,6 +4,8 @@
 import { mkdirSync, renameSync, writeFileSync } from "node:fs"
 import path from "node:path"
 import { statusForCycle } from "../../src/lib/cycle-status"
+import { cleanCycles, cleanGuideList } from "./clean"
+import { coerceDetailBlocks } from "../../src/lib/details"
 import {
   MIDDLE_GRADES,
   PRIMARY_GRADES,
@@ -12,7 +14,6 @@ import {
   type StudyLevel,
 } from "../../src/lib/constants"
 import {
-  DetailBlockSchema,
   parseProgram,
   type Cycle,
   type DetailBlock,
@@ -162,20 +163,17 @@ export function mergeExtraction(
     guide:
       extraction.guide !== null
         ? {
-            steps: [...extraction.guide.steps],
-            documents: [...extraction.guide.documents],
-            tips: [...extraction.guide.tips],
-            timeline: [...extraction.guide.timeline],
+            steps: cleanGuideList("steps", extraction.guide.steps),
+            documents: cleanGuideList("documents", extraction.guide.documents),
+            tips: cleanGuideList("tips", extraction.guide.tips),
+            timeline: cleanGuideList("timeline", extraction.guide.timeline),
           }
         : program.guide,
     details: extraction.details ?? program.details,
     sources: refreshProgramSources(program.sources, source.pageUrls, options.today),
     // A refresh may not mention every stored cycle. Re-derive the statuses of
     // the cycles it did not touch too, so a passed deadline closes them.
-    cycles: cycles.map((cycle) => ({
-      ...cycle,
-      status: statusForCycle(cycle, options.today),
-    })),
+    cycles: cleanCycles(cycles, options.today),
     lastUpdated: options.now.toISOString(),
   }
 }
@@ -255,7 +253,7 @@ export function createProgramFromExtraction(input: NewProgramInput): Program {
     },
     funding: {
       type: "unknown",
-      tuitionCovered: false,
+      tuitionCovered: null,
       monthlyStipend: null,
       currency: null,
       otherBenefits: [],
@@ -540,14 +538,9 @@ export function normalizeTextList(value: unknown): string[] {
     .filter((entry) => entry.length > 0)
 }
 
-/** Keep only detail blocks that match the published shape; drop the rest. */
+/** Normalise any detail block into the published shape; drop forbidden/malformed blocks. */
 export function normalizeDetails(value: unknown): DetailBlock[] | undefined {
-  if (!Array.isArray(value)) return undefined
-  const kept: DetailBlock[] = []
-  for (const block of value) {
-    const parsed = DetailBlockSchema.safeParse(block)
-    if (parsed.success) kept.push(parsed.data)
-  }
+  const kept = coerceDetailBlocks(value)
   return kept.length > 0 ? kept : undefined
 }
 
@@ -672,7 +665,7 @@ export function publishDraft(input: PublishDraftInput): Program {
     },
     funding: {
       type: "unknown",
-      tuitionCovered: false,
+      tuitionCovered: null,
       monthlyStipend: null,
       currency: null,
       otherBenefits: [],
@@ -687,9 +680,12 @@ export function publishDraft(input: PublishDraftInput): Program {
     lastUpdated: now.toISOString(),
   }
 
-  const mergedCycles = existing
-    ? mergeCycles(existing.cycles, cycles, today, rejectedApplyUrls)
-    : dedupeCycles(cycles)
+  const mergedCycles = cleanCycles(
+    existing
+      ? mergeCycles(existing.cycles, cycles, today, rejectedApplyUrls)
+      : dedupeCycles(cycles),
+    today,
+  )
 
   // Only the fields the verifier passed may replace published values. A
   // flagged field keeps the existing value (or stays empty), never the draft.
@@ -730,7 +726,9 @@ export function publishDraft(input: PublishDraftInput): Program {
 
   const guide = { ...base.guide }
   for (const key of ["steps", "documents", "tips", "timeline"] as const) {
-    if (keep(`guide.${key}`)) guide[key] = normalizeTextList(draft.guide[key])
+    if (keep(`guide.${key}`)) {
+      guide[key] = cleanGuideList(key, normalizeTextList(draft.guide[key]))
+    }
   }
 
   return {

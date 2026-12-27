@@ -1,6 +1,6 @@
 ---
-// One page-level provenance list, exactly as the v2 detail page shows it.
-// There is no trust score and no per-fact URL: this list is the proof.
+// One page-level provenance list. There is no trust score and no per-fact
+// URL: this list is the proof a reader can open and check.
 import Icon from './Icon.astro'
 import { formatDate } from '../../lib/format'
 import type { ProgramSource } from '../../lib/schema'
@@ -32,18 +32,18 @@ function pathOf(url: string): string | null {
 }
 ---
 
-<details class="hy-card p-4 sm:p-5" data-testid="sources-panel">
-  <summary class="min-h-[44px] flex items-center justify-between gap-4 cursor-pointer font-headline text-headline-md text-[color:var(--ink)] list-none">
-    <span class="inline-flex items-center gap-2 min-w-0">
-      <Icon name="link" class="text-[color:var(--c-open)]" size={20} />
+<details class="dz-source" data-testid="sources-panel">
+  <summary class="dz-source__summary">
+    <span class="dz-source__title">
+      <Icon name="link" size={18} />
       <span>Where this comes from ({sources.length})</span>
     </span>
-    <span class:list={['font-mono text-[10px] uppercase tracking-wider shrink-0', verified ? 'text-[color:var(--ink-60)]' : 'text-[color:var(--c-shut)]']}>
+    <span class:list={['dz-source__tag', !verified && 'dz-source__tag--unverified']}>
       {verified ? 'Official sources' : 'Unverified reports'}
     </span>
   </summary>
 
-  <ul class="mt-4 pt-4 border-t border-[color:var(--ink-18)] flex flex-col gap-2">
+  <ul class="dz-source__list">
     {sources.map((source) => {
       const host = hostOf(source.url)
       // A missing title must not print the host twice. Name the page by its
@@ -57,10 +57,10 @@ function pathOf(url: string): string | null {
             rel="noopener noreferrer"
             target="_blank"
             data-source-link
-            class="min-h-[44px] px-3 py-2 -mx-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 font-mono text-[12px] hover:bg-[color:var(--paper)]"
+            class="dz-source__link"
           >
-            <span class="text-[color:var(--ink)] min-w-0 break-words">{title}</span>
-            <span class="text-[color:var(--ink-60)] tabular-nums">
+            <span class="dz-source__link-title">{title}</span>
+            <span class="dz-source__link-meta">
               {detail !== null ? `${detail} · ` : ''}
               {source.lastVerified !== '' ? `Checked ${formatDate(source.lastVerified)}` : ''}
             </span>
@@ -71,7 +71,7 @@ function pathOf(url: string): string | null {
   </ul>
 
   {checkedAt !== null && (
-    <p class="mt-3 font-body text-body-sm text-[color:var(--ink-60)]">
+    <p class="dz-source__note">
       Last checked {formatDate(checkedAt)}. Confirm anything important on the official page before
       you apply.
     </p>

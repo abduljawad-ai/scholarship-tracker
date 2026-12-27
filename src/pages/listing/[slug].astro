@@ -7,6 +7,7 @@ import { applyReason, applySummary, canApply } from '../../lib/apply'
 import { APP_NAME, PUBLIC_REPO_URL } from '../../lib/constants'
 import { loadPrograms } from '../../lib/data'
 import { normalizeDetailBlocks } from '../../lib/details'
+import { pakistanExcluded } from '../../lib/eligibility'
 import { formatDate, fundingLabel, studyLevelLabel } from '../../lib/format'
 import { getProviderLogo } from '../../lib/provider-logos'
 import type { Cycle, Program } from '../../lib/schema'
@@ -16,7 +17,6 @@ import {
   deadlineView,
   eligibilityRows,
   fundingAnswer,
-  lastUpdatedLabel,
   primaryCycle,
   providerInitials,
   providerTypeLabel,
@@ -38,23 +38,27 @@ export function getStaticPaths() {
 const { program } = Astro.props
 const now = new Date()
 const verified = program.verification === 'verified'
+const excluded = pakistanExcluded(program)
 const primary = primaryCycle(program)
 const primaryState = cycleState(primary)
 const primaryDeadline = deadlineView(program, primary, now)
 const funding = fundingAnswer(program)
 const primaryApply = applySummary(primary)
-const showApplyLink = verified && canApply(primary)
+const showApplyLink = verified && !excluded && canApply(primary)
 const applyAnswer =
   primaryState === 'closed'
     ? 'Closed'
-    : !verified
-      ? 'Check official page'
-      : primaryApply.answer
-const applyReasonText = !verified
-  ? 'This listing is not from a verified source. Check the provider site before applying or paying anything.'
-  : applyReason(primary)
+    : excluded
+      ? 'Not open to Pakistani students'
+      : !verified
+        ? 'Check official page'
+        : primaryApply.answer
+const applyReasonText = excluded
+  ? "This scholarship's nationality list does not include Pakistan."
+  : !verified
+    ? 'This listing is not from a verified source. Check the provider site before applying or paying anything.'
+    : applyReason(primary)
 const checked = checkedIso(program)
-const updated = lastUpdatedLabel(program)
 const flag = flagCode(program.country)
 const initials = providerInitials(program.provider)
 const logo = getProviderLogo(program.provider)
@@ -69,8 +73,16 @@ const hasDetails = normalizeDetailBlocks(program.details).length > 0
 const showFunding = program.funding.type !== 'unknown' || program.funding.otherBenefits.length > 0
 const showEligibility = eligibility.length > 0 || otherRequirements.length > 0
 const showDocuments = documentation.length > 0
+const fundingDetailed =
+  program.funding.type !== 'unknown' &&
+  (program.funding.tuitionCovered !== null ||
+    program.funding.monthlyStipend !== null ||
+    program.funding.otherBenefits.length > 0)
 const showHowToApply =
-  steps.length > 0 || tips.length > 0 || timeline.length > 0 || (verified && canApply(primary))
+  steps.length > 0 ||
+  tips.length > 0 ||
+  timeline.length > 0 ||
+  (verified && !excluded && canApply(primary))
 const showSources = program.sources.length > 0
 
 const shareHref = (cycle: Cycle): string => {
@@ -88,16 +100,10 @@ function hostOf(url: string): string {
   }
 }
 
-const statusBadgeClass = {
-  open: 'status-badge status-badge--verified',
-  upcoming: 'status-badge status-badge--provisional',
-  closed: 'status-badge status-badge--closed',
-} as const
-
-const statusText = {
-  open: 'text-[color:var(--c-open)]',
-  upcoming: 'text-[color:var(--c-soon-text)]',
-  closed: 'text-[color:var(--c-shut)]',
+const statusNoteClass = {
+  open: 'dz-fact__open',
+  upcoming: 'dz-fact__soon',
+  closed: 'dz-fact__shut',
 } as const
 
 function statusLabel(cycle: Cycle): string {
@@ -107,15 +113,9 @@ function statusLabel(cycle: Cycle): string {
   return 'Closed'
 }
 
-function statusIcon(cycle: Cycle): 'check-circle' | 'clock' | 'archive' {
-  const state = cycleState(cycle)
-  if (state === 'open') return 'check-circle'
-  if (state === 'upcoming') return 'clock'
-  return 'archive'
-}
-
 function cycleStatusWindow(cycle: Cycle): string {
   const state = cycleState(cycle)
+  if (excluded) return 'Not open to Pakistani students'
   if (state === 'closed') return 'This cycle has ended'
   if (state === 'upcoming') {
     return cycle.dates.opens === null
@@ -130,6 +130,12 @@ function cycleStatusWindow(cycle: Cycle): string {
 function cycleApplyFor(cycle: Cycle): { answer: string; note: string } {
   const summary = applySummary(cycle)
   if (cycleState(cycle) === 'closed') return summary
+  if (excluded) {
+    return {
+      answer: 'Not open to Pakistani students',
+      note: "The scholarship's nationality list does not include Pakistan",
+    }
+  }
   if (!verified) {
     return {
       answer: 'Check official page',
@@ -173,7 +179,20 @@ function cycleRows(cycle: Cycle): Array<{ label: string; value: string; iso?: st
 
 const primaryApplyFor = cycleApplyFor(primary)
 
-// v3 colours the countdown pill by urgency: orange within 30 days, neutral
+const stickyTone =
+  excluded || primaryState === 'closed' ? 'shut' : primaryState === 'upcoming' ? 'soon' : 'open'
+const stickyPill =
+  excluded
+    ? 'Not eligible'
+    : primaryState === 'closed'
+      ? 'Closed'
+      : primaryState === 'upcoming'
+        ? 'Upcoming'
+        : !primaryDeadline.muted && primaryDeadline.note
+          ? primaryDeadline.note
+          : 'Open'
+
+// Colour the countdown pill by urgency: amber within 30 days, neutral
 // otherwise. Upcoming cycles stay neutral because nothing is open yet.
 const primaryDaysLeft = /^(\d+)\s+days? left/.exec(primaryDeadline.note)
 const primaryCountdownTone =
@@ -182,13 +201,6 @@ const primaryCountdownTone =
     : primaryDaysLeft !== null && Number(primaryDaysLeft[1]) <= 30
       ? 'urgent'
       : 'verified'
-// Static strings so the Tailwind content scan emits every tone rule.
-const primaryCountdownClass =
-  primaryCountdownTone === 'provisional'
-    ? 'deadline-pill--provisional'
-    : primaryCountdownTone === 'urgent'
-      ? 'deadline-pill--urgent'
-      : 'deadline-pill--verified'
 ---
 
 <BaseLayout
@@ -197,623 +209,782 @@ const primaryCountdownClass =
   canonicalPath={`/listing/${program.programId}/`}
   bodyClass="listing-page"
 >
-  <div class="hy-shell py-6 sm:py-8 flex flex-col gap-5">
-    <div class="detail-topbar">
-      <a href="/" class="detail-back">
-        <Icon name="chevron-left" size={16} />
-        <span class="detail-back__long">Back to all scholarships</span>
-        <span class="detail-back__short">Back to scholarships</span>
-      </a>
-      <span class="detail-topbar__note">
-        <span class="detail-topbar__cycle">Cycle {primary.label}</span>
-        <span aria-hidden="true">·</span>
-        {verified ? (
-          <>
-            <span class="detail-topbar__long">Last verified {formatDate(checked)}</span>
-            <span class="detail-topbar__short">Verified {formatDate(checked)}</span>
-          </>
-        ) : (
-          <span>Not yet checked</span>
-        )}
-      </span>
-    </div>
-
-    {!verified && (
-      <div
-        role="alert"
-        class="hy-card p-4 sm:p-5 flex items-start gap-3.5 border-[color:var(--c-shut)]"
-      >
-        <Icon name="alert" class="text-[color:var(--c-shut)] shrink-0 mt-0.5" size={22} />
-        <div class="flex flex-col gap-1">
-          <p class="hy-h3">Unverified listing</p>
-          <p class="hy-prose">
-            This listing is not from a verified source. Details may be inaccurate or the link may be
-            spam. Confirm with the school before applying or paying anything.
-          </p>
-        </div>
-      </div>
-    )}
-
-    <!-- Answer-first summary -->
-    <section aria-labelledby="scholarship-title" class="detail-hero">
-      <div class="detail-hero__inner">
-        <div class="detail-hero__top">
-          <div class="detail-hero__identity">
-            <div
-              class:list={['detail-logo', logo?.tone === 'dark' && 'detail-logo--dark']}
-              aria-hidden="true"
-            >
-              {logo ? (
-                <img
-                  data-listing-logo
-                  src={logo.file}
-                  alt=""
-                  width="144"
-                  height="144"
-                  loading="lazy"
-                  decoding="async"
-                />
-              ) : (
-                <span class="detail-logo__initials">{initials}</span>
-              )}
-            </div>
-
-            <div class="detail-hero__info">
-              <div class="detail-badges">
-                <span class={statusBadgeClass[primaryState]}>
-                  <span class="status-badge__dot" aria-hidden="true"></span>
-                  <span data-summary-status-text>{statusLabel(primary)}</span>
-                </span>
-                {!primaryDeadline.muted && (
-                  <span
-                    class:list={['deadline-pill', primaryCountdownClass]}
-                    data-summary-countdown
-                  >
-                    <span>{primaryDeadline.note}</span>
-                  </span>
-                )}
-                {verified ? (
-                  <span
-                    class="detail-verified-pill"
-                    title="Verified official source"
-                    aria-label="Verified official source"
-                  >
-                    <Icon name="verified-seal" size={14} />
-                    <span>Verified official source</span>
-                  </span>
-                ) : (
-                  <span class="status-badge status-badge--unverified">
-                    <Icon name="unverified-seal" size={12} />
-                    <span>Unverified</span>
-                  </span>
-                )}
-              </div>
-
-              <h1 id="scholarship-title" class="detail-title">{program.title}</h1>
-
-              <div class="detail-meta">
-                <span class="detail-provider">{program.provider}</span>
-                <span aria-hidden="true" class="detail-sep">·</span>
-                <span class="detail-place">
-                  {flag ? (
-                    <img
-                      class="detail-flag"
-                      src={`/flags/${flag}.svg`}
-                      alt=""
-                      width="16"
-                      height="12"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  ) : (
-                    <Icon name="globe" size={13} />
-                  )}
-                  <span>{program.country}</span>
-                </span>
-              </div>
-            </div>
-          </div>
-
-          <div class="detail-actions">
-            <button
-              type="button"
-              data-save-id={program.programId}
-              data-save-cycle={primary.cycleId}
-              data-save-label={program.title}
-              data-save-short="Save"
-              data-primary-action={!showApplyLink ? 'true' : undefined}
-              aria-pressed="false"
-              class="detail-save"
-            >
-              <Icon name="bookmark" size={16} />
-              <span data-save-text>Save</span>
-            </button>
-            <a
-              href={shareHref(primary)}
-              rel="noopener noreferrer"
-              class="detail-share"
-              aria-label={`Share ${program.title}`}
-              title="Share on WhatsApp"
-            >
-              <Icon name="share" size={16} />
+  <div class="dz">
+    <!-- Dark hero band with provider identity and the answer-first title -->
+    <section aria-labelledby="scholarship-title" class="dz-hero">
+      <div class="dz-shell">
+        <div class="dz-hero__top">
+          <div class="dz-hero__lead">
+            <a href="/" class="dz-back">
+              <Icon name="chevron-left" size={16} />
+              <span>Back to all scholarships</span>
             </a>
-          </div>
-        </div>
-
-        <!-- Five at-a-glance answers -->
-        <dl class="detail-facts">
-          <div class="detail-fact">
-            <dt>Cycle &amp; Deadline</dt>
-            <dd>
-              <span data-summary-deadline>
-                {primaryDeadline.iso ? (
-                  <time datetime={primaryDeadline.iso}>{primaryDeadline.label}</time>
-                ) : (
-                  primaryDeadline.label
-                )}
-              </span>
-              <small
-                class:list={[
-                  primaryDeadline.muted ? 'text-[color:var(--ink-60)]' : statusText[primaryDeadline.state],
-                ]}
-                data-summary-deadline-note
+            <div class="dz-identity">
+              <div
+                class:list={['dz-logo', logo?.tone === 'dark' && 'dz-logo--dark']}
+                aria-hidden="true"
               >
-                {statusLabel(primary)} · {primaryDeadline.note}
-              </small>
-            </dd>
-          </div>
-          <div class="detail-fact">
-            <dt>Funding</dt>
-            <dd>
-              {funding.answer}
-              <small>{funding.note}</small>
-            </dd>
-          </div>
-          <div class="detail-fact">
-            <dt>Study Level</dt>
-            <dd>
-              {program.fundedLevels.length > 0
-                ? program.fundedLevels.map((level) => studyLevelLabel(level)).join(', ')
-                : 'Not listed'}
-              <small>Study levels the provider accepts</small>
-            </dd>
-          </div>
-          <div class="detail-fact">
-            <dt>Country</dt>
-            <dd>
-              <span class="detail-fact__country">
-                {flag ? (
+                {logo ? (
                   <img
-                    class="detail-flag"
-                    src={`/flags/${flag}.svg`}
+                    data-listing-logo
+                    src={logo.file}
                     alt=""
-                    width="16"
-                    height="12"
+                    width="144"
+                    height="144"
                     loading="lazy"
                     decoding="async"
                   />
                 ) : (
-                  <Icon name="globe" size={13} />
+                  <span class="dz-logo__initials">{initials}</span>
                 )}
-                <span>{program.country}</span>
-              </span>
-              <small>{typeLabel}</small>
-            </dd>
-          </div>
-          <div class="detail-fact detail-fact--wide">
-            <dt>Trust &amp; Sources</dt>
-            <dd>
-              <span class:list={[verified ? 'text-[color:var(--c-open)]' : undefined]}>
-                {verified
-                  ? `Verified · ${program.sources.length} ${program.sources.length === 1 ? 'Source' : 'Sources'}`
-                  : 'Unverified'}
-              </span>
-              <small>{verified ? `Checked ${formatDate(checked)}` : 'Not checked'}</small>
-            </dd>
-          </div>
-        </dl>
-      </div>
-    </section>
-    <!-- Cycles -->
-    {program.cycles.length > 1 && (
-      <nav aria-label="Select cycle" class="cycle-nav">
-        {program.cycles.map((cycle) => {
-          const active = cycle.cycleId === primary.cycleId
-          return (
-            <a
-              href={`#cycle-${cycle.cycleId}`}
-              aria-current={active ? 'true' : undefined}
-            >
-              {cycle.label} · {statusLabel(cycle)}
-            </a>
-          )
-        })}
-      </nav>
-    )}
-
-    <div class="detail-grid">
-      <div class="detail-stack">
-        {program.cycles.map((cycle) => {
-          const state = cycleState(cycle)
-          const rows = cycleRows(cycle)
-          const cycleApplyAllowed = verified && canApply(cycle)
-          const dateNote =
-            !verified
-              ? 'Unverified records suppress reported dates and countdowns. Confirm directly on the provider site.'
-              : rows.length === 1
-                ? 'No other dates are listed for this cycle.'
-                : null
-          const fundingDetailed =
-            program.funding.type !== 'unknown' &&
-            (program.funding.tuitionCovered ||
-              program.funding.monthlyStipend !== null ||
-              program.funding.otherBenefits.length > 0)
-
-          return (
-            <section
-              id={`cycle-${cycle.cycleId}`}
-              aria-labelledby={`cycle-${cycle.cycleId}-heading`}
-              data-cycle-panel
-              data-cycle-id={cycle.cycleId}
-              class="detail-cycle"
-            >
-              <div class="detail-card detail-cycle__head">
-                <div class="flex flex-wrap items-center justify-between gap-3">
-                  <h2
-                    id={`cycle-${cycle.cycleId}-heading`}
-                    class="detail-card__title detail-card__title--lg"
-                  >
-                    Cycle {cycle.label}
-                  </h2>
-                  <span class={statusBadgeClass[state]}>
-                    <span class="status-badge__dot" aria-hidden="true"></span>
-                    {statusLabel(cycle)}
-                  </span>
+              </div>
+              <div class="dz-provider">
+                <div class="dz-provider__meta">
+                  {program.country} · {typeLabel}
                 </div>
-                <nav aria-label="Section navigation" class="section-jumps">
-                  <a href={`#cycle-${cycle.cycleId}-dates`}>Key dates</a>
-                  {showFunding && <a href={`#cycle-${cycle.cycleId}-funding`}>Funding</a>}
-                  {showEligibility && <a href={`#cycle-${cycle.cycleId}-eligibility`}>Eligibility</a>}
-                  {showDocuments && <a href={`#cycle-${cycle.cycleId}-documents`}>Documents</a>}
-                  {showHowToApply && (
-                    <a href={`#cycle-${cycle.cycleId}-how-to-apply`}>How to apply</a>
-                  )}
-                  {hasDetails && (
-                    <a href={`#cycle-${cycle.cycleId}-more-official`}>Official notes</a>
-                  )}
-                </nav>
+                <div class="dz-provider__name">{program.provider}</div>
               </div>
-
-              <!-- 01 Key dates -->
-              <section
-                id={`cycle-${cycle.cycleId}-dates`}
-                class="detail-card"
-                aria-labelledby={`cycle-${cycle.cycleId}-dates-label`}
-              >
-                <div class="section-head">
-                  <h3 id={`cycle-${cycle.cycleId}-dates-label`}>Key dates</h3>
-                                  </div>
-                <dl class="date-list">
-                  {rows.map((row) => (
-                    <div>
-                      <dt>{row.label}</dt>
-                      <dd
-                        class:list={[
-                          row.strong && 'font-bold',
-                          row.iso === undefined && 'text-[color:var(--ink-60)]',
-                        ]}
-                      >
-                        {row.iso ? <time datetime={row.iso}>{row.value}</time> : row.value}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-                {dateNote && <p class="font-body text-body-sm text-[color:var(--ink-60)]">{dateNote}</p>}
-              </section>
-
-              <!-- 02 Funding -->
-              {showFunding && (
-                <section id={`cycle-${cycle.cycleId}-funding`} class="detail-card">
-                  <div class="section-head">
-                    <h3>Funding</h3>
-                                      </div>
-                  {program.funding.type === 'unknown' ? (
-                    <p class="font-body text-body-md text-[color:var(--ink)]">
-                      Not confirmed — check the official page for what is covered.
-                    </p>
-                  ) : fundingDetailed ? (
-                    <dl class="field-grid">
-                      <div class="info-cell">
-                        <dt>Coverage</dt>
-                        <dd>{fundingLabel(program.funding.type)}</dd>
-                      </div>
-                      <div class="info-cell">
-                        <dt>Tuition</dt>
-                        <dd>
-                          {program.funding.tuitionCovered ? 'Tuition covered' : 'Tuition not covered'}
-                        </dd>
-                      </div>
-                      <div class="info-cell">
-                        <dt>
-                          {program.funding.monthlyStipend !== null ? 'Monthly stipend' : 'Other support'}
-                        </dt>
-                        <dd>
-                          {program.funding.monthlyStipend !== null && program.funding.currency !== null
-                            ? `${new Intl.NumberFormat('en-GB', { style: 'currency', currency: program.funding.currency, maximumFractionDigits: 0 }).format(program.funding.monthlyStipend)} a month`
-                            : program.funding.otherBenefits[0] ?? 'Check the official page'}
-                        </dd>
-                      </div>
-                    </dl>
-                  ) : (
-                    <p class="font-body text-body-md text-[color:var(--ink)]">
-                      {fundingLabel(program.funding.type)}
-                    </p>
-                  )}
-                  {program.funding.otherBenefits.length > 0 && (
-                    <ul class="list-disc pl-5 font-body text-body-sm text-[color:var(--ink-60)] flex flex-col gap-1">
-                      {program.funding.otherBenefits.map((benefit) => (
-                        <li>{benefit}</li>
-                      ))}
-                    </ul>
-                  )}
-                  <p class="font-body text-body-sm text-[color:var(--ink-60)]">
-                    These facts are copied from the provider's page. They are not checked the way the
-                    deadline is. Always confirm before you apply.
-                  </p>
-                </section>
-              )}
-
-              <!-- 03 Eligibility -->
-              {showEligibility && (
-                <section id={`cycle-${cycle.cycleId}-eligibility`} class="detail-card">
-                  <div class="section-head">
-                    <h3>Eligibility</h3>
-                                      </div>
-                  {eligibility.length > 0 && (
-                    <dl class="field-grid">
-                      {eligibility.map((row) => (
-                        <div class="info-cell">
-                          <dt>{row.label}</dt>
-                          <dd>{row.value}</dd>
-                        </div>
-                      ))}
-                    </dl>
-                  )}
-                  {otherRequirements.length > 0 && (
-                    <div class="flex flex-col gap-2">
-                      <h4 class="font-mono text-[11px] uppercase tracking-wider text-[color:var(--ink-60)]">
-                        Other requirements
-                      </h4>
-                      <ul class="requirement-list">
-                        {otherRequirements.map((rule) => (
-                          <li>
-                            <Icon name="check" size={14} />
-                            <span>{rule}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-                  <p class="font-body text-body-sm text-[color:var(--ink-60)]">
-                    Eligibility is decided by the provider. Check your level, nationality, age, marks
-                    and English test against the requirements above.
-                  </p>
-                </section>
-              )}
-
-              <!-- 04 Documents -->
-              {showDocuments && (
-                <section id={`cycle-${cycle.cycleId}-documents`} class="detail-card">
-                  <div class="section-head">
-                    <h3>Documents</h3>
-                    <span class="section-head__note" data-docs-progress>
-                      0 of {documentation.length} ready
-                    </span>
-                  </div>
-                  <div class="doc-grid">
-                    {documentation.map((document, index) => {
-                      const docId = `${program.programId}-${cycle.cycleId}-doc-${index}`
-                      return (
-                        <label class="doc-option" for={docId}>
-                          <input
-                            id={docId}
-                            type="checkbox"
-                            data-doc-checkbox
-                            data-doc-key={`${program.programId}:${cycle.cycleId}:${index}`}
-                            data-doc-program={program.programId}
-                            data-doc-cycle={cycle.cycleId}
-                            data-doc-count={documentation.length}
-                          />
-                          <span>{document}</span>
-                        </label>
-                      )
-                    })}
-                  </div>
-                </section>
-              )}
-
-              <!-- 05 How to apply -->
-              {showHowToApply && (
-                <section id={`cycle-${cycle.cycleId}-how-to-apply`} class="detail-card">
-                  <div class="section-head">
-                    <h3>How to apply</h3>
-                    {cycle.apply.portalName && (
-                      <span class="section-head__note">
-                        {cycle.apply.portalName}
-                        {cycle.apply.fee ? ` · ${cycle.apply.fee}` : ''}
-                      </span>
-                    )}
-                  </div>
-                  {cycleStatusWindow(cycle) && (
-                    <p class="font-body text-body-sm text-[color:var(--ink-60)]">
-                      {cycleStatusWindow(cycle)}.
-                    </p>
-                  )}
-                  {steps.length > 0 && (
-                    <ol class="list-decimal pl-5 flex flex-col gap-2 font-body text-body-md text-[color:var(--ink)]">
-                      {steps.map((step) => (
-                        <li>{step}</li>
-                      ))}
-                    </ol>
-                  )}
-                  {timeline.length > 0 && (
-                    <div class="flex flex-col gap-1.5">
-                      <h4 class="font-mono text-[11px] uppercase tracking-wider text-[color:var(--ink-60)]">
-                        What happens next
-                      </h4>
-                      <ul class="list-disc pl-5 font-body text-body-sm text-[color:var(--ink-60)] flex flex-col gap-1">
-                        {timeline.map((item) => (
-                          <li>{item}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-                  {steps.length === 0 && cycleApplyAllowed && (
-                    <p class="font-body text-body-md text-[color:var(--ink)]">
-                      The provider lists an application page but no step-by-step guide.{' '}
-                      <a
-                        href={cycle.apply.url ?? '#'}
-                        rel="noopener noreferrer"
-                        class="font-body font-bold text-[color:var(--c-open)] underline underline-offset-4"
-                      >
-                        Open the official application page
-                      </a>
-                      .
-                    </p>
-                  )}
-                  {tips.length > 0 && (
-                    <div class="tip-box">
-                      <h4>Tips from official guidance</h4>
-                      <ul class="list-disc pl-5 font-body text-body-sm text-[color:var(--ink-60)] flex flex-col gap-1">
-                        {tips.map((tip) => (
-                          <li>{tip}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-                </section>
-              )}
-
-              {hasDetails && (
-                <section id={`cycle-${cycle.cycleId}-more-official`} class="detail-card">
-                  <DetailBlocks blocks={program.details} />
-                </section>
-              )}
-
-              <div class="share-row">
-                <a
-                  href={shareHref(cycle)}
-                  data-share-link
-                  data-share-title={program.title}
-                  rel="noopener noreferrer"
-                >
-                  <Icon name="share" size={16} />
-                  <span>Share on WhatsApp</span>
-                </a>
-                <a href={reportHref} rel="noopener noreferrer" class="is-report">
-                  <Icon name="flag" size={16} />
-                  <span>Report a problem</span>
-                </a>
-              </div>
-            </section>
-          )
-        })}
-
-        <!-- Before you apply -->
-        <section aria-labelledby="before-apply-heading" class="detail-card">
-          <div class="section-head">
-            <h2 id="before-apply-heading">Before you apply</h2>
-            <span class="section-head__note">
-              {verified ? `Checked ${formatDate(checked)} · ` : ''}
-              {program.sources.length} {program.sources.length === 1 ? 'source' : 'sources'}
-            </span>
+            </div>
           </div>
+        </div>
 
-          <dl class="field-grid">
-            <div class="info-cell">
-              <dt>Status</dt>
-              <dd class:list={['font-bold', statusText[primaryState]]}>
-                {statusLabel(primary)} (Cycle {primary.label})
-              </dd>
-            </div>
-            <div class="info-cell">
-              <dt>Deadline</dt>
-              <dd class="tabular-nums font-bold">
-                {primaryDeadline.iso ? (
-                  <time datetime={primaryDeadline.iso}>{primaryDeadline.label}</time>
-                ) : (
-                  primaryDeadline.label
-                )}
-                {primaryDeadline.iso && ` (${primaryDeadline.note})`}
-              </dd>
-            </div>
-            <div class="info-cell">
-              <dt>Official source</dt>
-              <dd>
-                <a
-                  href={program.officialUrl}
-                  rel="noopener noreferrer"
-                  class="min-h-[44px] inline-flex items-center font-body font-bold text-[color:var(--c-open)] underline underline-offset-4"
-                >
-                  {verified ? 'Official portal' : 'Reported page'}
-                </a>
-              </dd>
-            </div>
-          </dl>
-        </section>
-      </div>
-
-      <!-- Apply rail -->
-      <aside aria-labelledby="apply-title" class="detail-aside">
-        <div class="apply-card">
-          <div class="flex flex-col gap-1">
-            <div class="flex items-start justify-between gap-3">
-              <span class="apply-card__label">Official application</span>
-              <span class="apply-card__state" data-summary-apply>{applyAnswer}</span>
-            </div>
-            <h2 id="apply-title" class="apply-card__title">
-              {showApplyLink ? `Apply directly via ${program.provider}` : 'Check before you apply'}
-            </h2>
-            <p class="apply-card__note" data-summary-apply-note>{primaryApplyFor.note}</p>
-          </div>
-
-          {showApplyLink && (
-            <a
-              href={primary.apply.url ?? '#'}
-              rel="noopener noreferrer"
-              data-primary-action
-              class="apply-card__primary"
+        <div class="dz-hero__badges">
+          <span class:list={['dz-status', `dz-status--${primaryState}`]}>
+            <span class="dz-status__dot" aria-hidden="true"></span>
+            <span data-summary-status-text>{statusLabel(primary)}</span>
+          </span>
+          {!primaryDeadline.muted && (
+            <span
+              class:list={['dz-pill', `dz-pill--${primaryCountdownTone}`]}
+              data-summary-countdown
             >
-              <span>Apply for {primary.label} on official portal</span>
-              <Icon name="external" size={16} />
-            </a>
+              <span>{primaryDeadline.note}</span>
+            </span>
           )}
-
-          {!showApplyLink && applyReasonText && applyReasonText !== primaryApplyFor.note && (
-            <p class="apply-card__reason">{applyReasonText}</p>
-          )}
-
-          <p class="apply-card__meta">
-            {hostOf(program.officialUrl)} · {verified ? `Verified ${formatDate(checked)}` : 'Not verified'}
-          </p>
-
-          {!showApplyLink && (
-            <a href={program.officialUrl} rel="noopener noreferrer" class="apply-card__secondary">
-              <span>Open the official page</span>
-              <Icon name="external" size={16} />
-            </a>
+          {verified ? (
+            <span
+              class="dz-pill dz-pill--verified"
+              title="Verified official source"
+              aria-label="Verified official source"
+            >
+              <Icon name="verified-seal" size={14} />
+              <span>Verified official source</span>
+            </span>
+          ) : (
+            <span class="dz-status dz-status--unverified">
+              <Icon name="unverified-seal" size={12} />
+              <span>Unverified</span>
+            </span>
           )}
         </div>
 
-        {showSources && (
-          <SourcePanel sources={program.sources} checkedAt={checked} verified={verified} />
-        )}
+        <h1 id="scholarship-title" class="dz-title">{program.title}</h1>
 
-        <a href={reportHref} rel="noopener noreferrer" class="aside-report">
-          <Icon name="flag" size={14} />
-          <span>Report an outdated deadline or link</span>
+        <div class="dz-hero__meta">
+          <span class="dz-hero__meta-item">
+            {flag ? (
+              <img
+                class="dz-flag"
+                src={`/flags/${flag}.svg`}
+                alt=""
+                width="16"
+                height="12"
+                loading="lazy"
+                decoding="async"
+              />
+            ) : (
+              <Icon name="globe" size={13} />
+            )}
+            <span>{program.country}</span>
+          </span>
+          <span class="dz-hero__meta-item">
+            <Icon name="calendar-clock" size={13} />
+            <span>Cycle {primary.label}</span>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Overlapping at-a-glance facts strip -->
+    <div class="dz-shell dz-content">
+      <dl class="dz-facts">
+        <div class="dz-fact">
+          <dt>
+            <span class="dz-fact__icon" aria-hidden="true">
+              <Icon name="calendar" size={18} />
+            </span>
+            <span>Cycle &amp; Deadline</span>
+          </dt>
+          <dd>
+            <span data-summary-deadline>
+              {primaryDeadline.iso ? (
+                <time datetime={primaryDeadline.iso}>{primaryDeadline.label}</time>
+              ) : (
+                primaryDeadline.label
+              )}
+            </span>
+            <small
+              class:list={[
+                !primaryDeadline.muted && statusNoteClass[primaryDeadline.state],
+              ]}
+              data-summary-deadline-note
+            >
+              {statusLabel(primary)} · {primaryDeadline.note}
+            </small>
+          </dd>
+        </div>
+        <div class="dz-fact">
+          <dt>
+            <span class="dz-fact__icon" aria-hidden="true">
+              <Icon name="cash" size={18} />
+            </span>
+            <span>Funding</span>
+          </dt>
+          <dd>
+            {funding.answer}
+            <small>{funding.note}</small>
+          </dd>
+        </div>
+        <div class="dz-fact">
+          <dt>
+            <span class="dz-fact__icon" aria-hidden="true">
+              <Icon name="graduation" size={18} />
+            </span>
+            <span>Study Level</span>
+          </dt>
+          <dd>
+            {program.fundedLevels.length > 0
+              ? program.fundedLevels.map((level) => studyLevelLabel(level)).join(', ')
+              : 'Not listed'}
+            <small>Study levels the provider accepts</small>
+          </dd>
+        </div>
+        <div class="dz-fact">
+          <dt>
+            <span class="dz-fact__icon" aria-hidden="true">
+              <Icon name="globe" size={18} />
+            </span>
+            <span>Country</span>
+          </dt>
+          <dd>
+            <span class="dz-fact__country">
+              {flag ? (
+                <img
+                  class="dz-flag"
+                  src={`/flags/${flag}.svg`}
+                  alt=""
+                  width="16"
+                  height="12"
+                  loading="lazy"
+                  decoding="async"
+                />
+              ) : (
+                <Icon name="globe" size={13} />
+              )}
+              <span>{program.country}</span>
+            </span>
+            <small>{typeLabel}</small>
+          </dd>
+        </div>
+        <div class="dz-fact">
+          <dt>
+            <span class="dz-fact__icon" aria-hidden="true">
+              <Icon name="shield-check" size={18} />
+            </span>
+            <span>Trust &amp; Sources</span>
+          </dt>
+          <dd>
+            <span class:list={[verified ? 'dz-fact__open' : 'dz-fact__shut']}>
+              {verified
+                ? `Verified · ${program.sources.length} ${program.sources.length === 1 ? 'Source' : 'Sources'}`
+                : 'Unverified'}
+            </span>
+            <small>{verified ? `Checked ${formatDate(checked)}` : 'Not checked'}</small>
+          </dd>
+        </div>
+      </dl>
+
+      {program.cycles.length > 1 && (
+        <nav aria-label="Select cycle" class="dz-cycle-nav">
+          {program.cycles.map((cycle) => {
+            const active = cycle.cycleId === primary.cycleId
+            return (
+              <a
+                href={`#cycle-${cycle.cycleId}`}
+                class="dz-cycle-nav__link"
+                aria-current={active ? 'true' : undefined}
+              >
+                {cycle.label} · {statusLabel(cycle)}
+              </a>
+            )
+          })}
+        </nav>
+      )}
+
+      <div class="dz-layout">
+        <div class="dz-main">
+          {!verified && (
+            <div role="alert" class="dz-alert">
+              <Icon name="alert" class="dz-alert__icon" size={22} />
+              <div>
+                <p class="dz-alert__title">Unverified listing</p>
+                <p class="dz-alert__body">
+                  This listing is not from a verified source. Details may be inaccurate or the link
+                  may be spam. Confirm with the school before applying or paying anything.
+                </p>
+              </div>
+            </div>
+          )}
+
+          {excluded && (
+            <div role="alert" data-nationality-exclusion class="dz-alert">
+              <Icon name="alert" class="dz-alert__icon" size={22} />
+              <div>
+                <p class="dz-alert__title">Not open to Pakistani students</p>
+                <p class="dz-alert__body">
+                  This scholarship lists {program.eligibility.nationalities.length} eligible{' '}
+                  {program.eligibility.nationalities.length === 1
+                    ? 'nationality'
+                    : 'nationalities'}{' '}
+                  and Pakistan is not one of them. You can read the guide, but check the official
+                  page before spending time or money on an application.
+                </p>
+              </div>
+            </div>
+          )}
+
+          <!-- Cycles: every cycle stays on the page, readable without JavaScript -->
+          {program.cycles.map((cycle) => {
+            const state = cycleState(cycle)
+            const rows = cycleRows(cycle)
+            const dateNote = excluded
+              ? 'Not open to Pakistani students. The date is shown for reference only.'
+              : !verified
+                ? 'Unverified records suppress reported dates and countdowns. Confirm directly on the provider site.'
+                : rows.length === 1
+                  ? 'No other dates are listed for this cycle.'
+                  : null
+
+            return (
+              <section
+                id={`cycle-${cycle.cycleId}`}
+                aria-labelledby={`cycle-${cycle.cycleId}-heading`}
+                data-cycle-panel
+                data-cycle-id={cycle.cycleId}
+                class="dz-cycle"
+              >
+                <div class="dz-card dz-cycle__head">
+                  <div class="dz-cycle__top">
+                    <div>
+                      <span class="dz-cycle__eyebrow">Cycle record</span>
+                      <h2
+                        id={`cycle-${cycle.cycleId}-heading`}
+                        class="dossier-section-title"
+                      >
+                        Cycle {cycle.label}
+                      </h2>
+                    </div>
+                    <span class:list={['dz-status', `dz-status--${state}`]}>
+                      <span class="dz-status__dot" aria-hidden="true"></span>
+                      {statusLabel(cycle)}
+                    </span>
+                  </div>
+                  <nav aria-label="Section navigation" class="dz-jumps">
+                    <a href={`#cycle-${cycle.cycleId}-dates`} class="dz-jump">
+                      Key dates
+                    </a>
+                    {showFunding && (
+                      <a href="#funding" class="dz-jump">
+                        Funding
+                      </a>
+                    )}
+                    {showEligibility && (
+                      <a href="#eligibility" class="dz-jump">
+                        Eligibility
+                      </a>
+                    )}
+                    {showDocuments && (
+                      <a href="#documents" class="dz-jump">
+                        Documents
+                      </a>
+                    )}
+                    {showHowToApply && (
+                      <a href="#how-to-apply" class="dz-jump">
+                        How to apply
+                      </a>
+                    )}
+                    {hasDetails && (
+                      <a href="#more-official" class="dz-jump">
+                        Official notes
+                      </a>
+                    )}
+                  </nav>
+                </div>
+
+                <!-- Key dates -->
+                <section
+                  id={`cycle-${cycle.cycleId}-dates`}
+                  class="dz-card"
+                  aria-labelledby={`cycle-${cycle.cycleId}-dates-label`}
+                >
+                  <div class="dz-section__head">
+                    <Icon name="calendar" size={22} class="dz-section__icon" />
+                    <h3
+                      id={`cycle-${cycle.cycleId}-dates-label`}
+                      class="dossier-section-title"
+                    >
+                      Key dates
+                    </h3>
+                  </div>
+                  <dl class="dz-date-list">
+                    {rows.map((row) => (
+                      <div>
+                        <dt>{row.label}</dt>
+                        <dd
+                          class:list={[
+                            row.strong && 'font-bold',
+                            row.iso === undefined && 'dz-date-list__muted',
+                          ]}
+                        >
+                          {row.iso ? <time datetime={row.iso}>{row.value}</time> : row.value}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                  {dateNote && <p class="dz-muted">{dateNote}</p>}
+                </section>
+
+                <div class="dz-share-row">
+                  <a
+                    href={shareHref(cycle)}
+                    data-share-link
+                    data-share-title={program.title}
+                    rel="noopener noreferrer"
+                  >
+                    <Icon name="share" size={16} />
+                    <span>Share on WhatsApp</span>
+                  </a>
+                  <a href={reportHref} rel="noopener noreferrer" class="is-report">
+                    <Icon name="flag" size={16} />
+                    <span>Report a problem</span>
+                  </a>
+                </div>
+              </section>
+            )
+          })}
+
+          <!-- Program-level sections appear once, not once per cycle. -->
+          {showFunding && (
+            <section id="funding" class="dz-card">
+              <div class="dz-section__head">
+                <Icon name="cash" size={22} class="dz-section__icon" />
+                <h3 class="dossier-section-title">Funding</h3>
+              </div>
+              {program.funding.type === 'unknown' ? (
+                <p class="dz-prose">
+                  Not confirmed — check the official page for what is covered.
+                </p>
+              ) : fundingDetailed ? (
+                <dl class="dz-kv dz-kv--columns">
+                  <div>
+                    <dt>Coverage</dt>
+                    <dd>{fundingLabel(program.funding.type)}</dd>
+                  </div>
+                  <div>
+                    <dt>Tuition</dt>
+                    <dd>
+                      {program.funding.tuitionCovered === true
+                        ? 'Tuition covered'
+                        : program.funding.tuitionCovered === false
+                          ? 'Tuition not covered'
+                          : 'Not confirmed'}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>
+                      {program.funding.monthlyStipend !== null ? 'Monthly stipend' : 'Other support'}
+                    </dt>
+                    <dd>
+                      {program.funding.monthlyStipend !== null && program.funding.currency !== null
+                        ? `${new Intl.NumberFormat('en-GB', { style: 'currency', currency: program.funding.currency, maximumFractionDigits: 0 }).format(program.funding.monthlyStipend)} a month`
+                        : program.funding.otherBenefits[0] ?? 'Not confirmed'}
+                    </dd>
+                  </div>
+                </dl>
+              ) : (
+                <p class="dz-prose">{fundingLabel(program.funding.type)}</p>
+              )}
+              {program.funding.otherBenefits.length > 0 && (
+                <ul class="dz-list">
+                  {program.funding.otherBenefits.map((benefit) => (
+                    <li>{benefit}</li>
+                  ))}
+                </ul>
+              )}
+              <p class="dz-muted">
+                These facts are copied from the provider's page. They are not checked the way the
+                deadline is. Always confirm before you apply.
+              </p>
+            </section>
+          )}
+
+          {showEligibility && (
+            <section id="eligibility" class="dz-card">
+              <div class="dz-section__head">
+                <Icon name="user-check" size={22} class="dz-section__icon" />
+                <h3 class="dossier-section-title">Eligibility</h3>
+              </div>
+              {eligibility.length > 0 && (
+                <dl class="dz-kv dz-kv--columns">
+                  {eligibility.map((row) => (
+                    <div>
+                      <dt>{row.label}</dt>
+                      <dd>{row.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+              {otherRequirements.length > 0 && (
+                <div class="dz-subgroup">
+                  <h4 class="dz-subhead">Other requirements</h4>
+                  <ul class="requirement-list">
+                    {otherRequirements.map((rule) => (
+                      <li>
+                        <Icon name="check" size={14} />
+                        <span>{rule}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              <p class="dz-muted">
+                Eligibility is decided by the provider. Check your level, nationality, age, marks
+                and English test against the requirements above.
+              </p>
+            </section>
+          )}
+
+          {showDocuments && (
+            <section id="documents" data-doc-section class="dz-card">
+              <div class="dz-section__head">
+                <Icon name="document" size={22} class="dz-section__icon" />
+                <h3 class="dossier-section-title">Documents</h3>
+                <span class="dz-section__note" data-docs-progress>
+                  0 of {documentation.length} ready
+                </span>
+              </div>
+              <div class="doc-grid">
+                {documentation.map((document, index) => {
+                  const docId = `${program.programId}-${primary.cycleId}-doc-${index}`
+                  return (
+                    <label class="doc-option" for={docId}>
+                      <input
+                        id={docId}
+                        type="checkbox"
+                        data-doc-checkbox
+                        data-doc-key={`${program.programId}:${primary.cycleId}:${index}`}
+                        data-doc-program={program.programId}
+                        data-doc-cycle={primary.cycleId}
+                        data-doc-count={documentation.length}
+                      />
+                      <span>{document}</span>
+                    </label>
+                  )
+                })}
+              </div>
+            </section>
+          )}
+
+          {showHowToApply && (
+            <section id="how-to-apply" class="dz-card">
+              <div class="dz-section__head">
+                <Icon name="route" size={22} class="dz-section__icon" />
+                <h3 class="dossier-section-title">How to apply</h3>
+                {primary.apply.portalName && (
+                  <span class="dz-section__note">
+                    {primary.apply.portalName}
+                    {primary.apply.fee ? ` · ${primary.apply.fee}` : ''}
+                  </span>
+                )}
+              </div>
+              {cycleStatusWindow(primary) && (
+                <p class="dz-muted">{cycleStatusWindow(primary)}.</p>
+              )}
+              {steps.length > 0 && (
+                <ol class="dz-steps">
+                  {steps.map((step) => (
+                    <li>{step}</li>
+                  ))}
+                </ol>
+              )}
+              {timeline.length > 0 && (
+                <div class="dz-subgroup">
+                  <h4 class="dz-subhead">What happens next</h4>
+                  <ul class="dz-timeline">
+                    {timeline.map((item) => (
+                      <li>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {steps.length === 0 && showApplyLink && (
+                <p class="dz-prose">
+                  The provider lists an application page but no step-by-step guide.{' '}
+                  <a
+                    href={primary.apply.url ?? '#'}
+                    rel="noopener noreferrer"
+                    class="dz-inline-link"
+                  >
+                    Open the official application page
+                  </a>
+                  .
+                </p>
+              )}
+              {tips.length > 0 && (
+                <div class="dz-tips">
+                  <h4 class="dz-subhead">Tips from official guidance</h4>
+                  <ul class="dz-list">
+                    {tips.map((tip) => (
+                      <li>{tip}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </section>
+          )}
+
+          {hasDetails && (
+            <section id="more-official" class="dz-card">
+              <div class="dz-section__head">
+                <Icon name="document" size={22} class="dz-section__icon" />
+                <h3 class="dossier-section-title">More from the official page</h3>
+              </div>
+              <DetailBlocks blocks={program.details} />
+            </section>
+          )}
+
+          <!-- Before you apply -->
+          <section id="before-apply" aria-labelledby="before-apply-heading" class="dz-card">
+            <div class="dz-section__head">
+              <Icon name="shield-check" size={22} class="dz-section__icon" />
+              <h2 id="before-apply-heading" class="dossier-section-title">
+                Before you apply
+              </h2>
+              <span class="dz-section__note">
+                {verified ? `Checked ${formatDate(checked)} · ` : ''}
+                {program.sources.length} {program.sources.length === 1 ? 'source' : 'sources'}
+              </span>
+            </div>
+
+            <dl class="dz-kv dz-kv--columns">
+              <div>
+                <dt>Status</dt>
+                <dd>
+                  <span class:list={['font-bold', statusNoteClass[primaryState]]}>
+                    {statusLabel(primary)} (Cycle {primary.label})
+                  </span>
+                </dd>
+              </div>
+              <div>
+                <dt>Deadline</dt>
+                <dd class="font-bold tabular-nums">
+                  {primaryDeadline.iso ? (
+                    <time datetime={primaryDeadline.iso}>{primaryDeadline.label}</time>
+                  ) : (
+                    primaryDeadline.label
+                  )}
+                  {primaryDeadline.iso && ` (${primaryDeadline.note})`}
+                </dd>
+              </div>
+              <div>
+                <dt>Official source</dt>
+                <dd>
+                  <a href={program.officialUrl} rel="noopener noreferrer">
+                    {verified ? 'Official portal' : 'Reported page'}
+                  </a>
+                </dd>
+              </div>
+            </dl>
+          </section>
+        </div>
+
+        <!-- Sticky action rail -->
+        <aside aria-labelledby="apply-title" class="dz-aside">
+          <div class="dz-apply">
+            <div class="dz-apply__top">
+              <span class="dz-apply__label">Official application</span>
+              <span class="dz-apply__state" data-summary-apply>{applyAnswer}</span>
+            </div>
+            <h2 id="apply-title" class="dz-apply__title">
+              {showApplyLink ? `Apply directly via ${program.provider}` : 'Check before you apply'}
+            </h2>
+            <p class="dz-apply__note" data-summary-apply-note>{primaryApplyFor.note}</p>
+
+            {showApplyLink && (
+              <a
+                href={primary.apply.url ?? '#'}
+                rel="noopener noreferrer"
+                data-primary-action
+                class="dz-btn dz-btn--primary dz-btn--block"
+              >
+                <span>Apply for {primary.label} on official portal</span>
+                <Icon name="external" size={16} />
+              </a>
+            )}
+
+            {!showApplyLink && applyReasonText && applyReasonText !== primaryApplyFor.note && (
+              <p class="dz-apply__reason">{applyReasonText}</p>
+            )}
+
+            <p class="dz-apply__meta">
+              {hostOf(program.officialUrl)} ·{' '}
+              {verified ? `Verified ${formatDate(checked)}` : 'Not verified'}
+            </p>
+
+            {!showApplyLink && (
+              <a
+                href={program.officialUrl}
+                rel="noopener noreferrer"
+                class="dz-btn dz-btn--secondary dz-btn--block"
+              >
+                <span>Open the official page</span>
+                <Icon name="external" size={16} />
+              </a>
+            )}
+
+            <div class="dz-apply__actions">
+              <button
+                type="button"
+                data-save-id={program.programId}
+                data-save-cycle={primary.cycleId}
+                data-save-label={program.title}
+                data-save-short="Save"
+                aria-pressed="false"
+                class="dz-btn dz-btn--secondary"
+              >
+                <Icon name="bookmark" size={16} />
+                <span data-save-text>Save</span>
+              </button>
+              <a
+                href={shareHref(primary)}
+                rel="noopener noreferrer"
+                class="dz-btn dz-btn--secondary"
+                aria-label={`Share ${program.title}`}
+                title="Share on WhatsApp"
+              >
+                <Icon name="share" size={16} />
+                <span>Share</span>
+              </a>
+            </div>
+          </div>
+
+          {showSources && (
+            <SourcePanel sources={program.sources} checkedAt={checked} verified={verified} />
+          )}
+
+          <nav aria-label="On this page" class="dz-toc">
+            <p class="dz-toc__title">On this page</p>
+            <ul class="dz-toc__list">
+              <li>
+                <a href={`#cycle-${primary.cycleId}-dates`} class="dz-toc__link">
+                  Key dates
+                </a>
+              </li>
+              {showFunding && (
+                <li>
+                  <a href="#funding" class="dz-toc__link">
+                    Funding
+                  </a>
+                </li>
+              )}
+              {showEligibility && (
+                <li>
+                  <a href="#eligibility" class="dz-toc__link">
+                    Eligibility
+                  </a>
+                </li>
+              )}
+              {showDocuments && (
+                <li>
+                  <a href="#documents" class="dz-toc__link">
+                    Documents
+                  </a>
+                </li>
+              )}
+              {showHowToApply && (
+                <li>
+                  <a href="#how-to-apply" class="dz-toc__link">
+                    How to apply
+                  </a>
+                </li>
+              )}
+              {hasDetails && (
+                <li>
+                  <a href="#more-official" class="dz-toc__link">
+                    Official notes
+                  </a>
+                </li>
+              )}
+              <li>
+                <a href="#before-apply" class="dz-toc__link">
+                  Before you apply
+                </a>
+              </li>
+            </ul>
+          </nav>
+
+          <a href={reportHref} rel="noopener noreferrer" class="dz-aside-report">
+            <Icon name="flag" size={14} />
+            <span>Report an outdated deadline or link</span>
+          </a>
+        </aside>
+      </div>
+    </div>
+
+    <!-- Mobile sticky action bar (shown below the desktop breakpoint) -->
+    <div class="dz-sticky" role="region" aria-label="Quick actions">
+      <div class="dz-sticky__inner">
+        <span class:list={['dz-sticky__pill', `dz-sticky__pill--${stickyTone}`]}>
+          {stickyPill}
+        </span>
+        {showApplyLink ? (
+          <a
+            href={primary.apply.url ?? '#'}
+            rel="noopener noreferrer"
+            class="dz-sticky__cta"
+          >
+            <span>Apply on Portal</span>
+            <Icon name="external" size={16} />
+          </a>
+        ) : (
+          <a href={program.officialUrl} rel="noopener noreferrer" class="dz-sticky__cta">
+            <span>Open Official Page</span>
+            <Icon name="external" size={16} />
+          </a>
+        )}
+        <button
+          type="button"
+          data-save-id={program.programId}
+          data-save-cycle={primary.cycleId}
+          data-save-label={program.title}
+          data-save-short="Save"
+          aria-pressed="false"
+          aria-label="Save scholarship"
+          class="dz-sticky__icon-btn"
+        >
+          <Icon name="bookmark" size={18} />
+          <span class="sr-only" data-save-text>Save</span>
+        </button>
+        <a
+          href={shareHref(primary)}
+          rel="noopener noreferrer"
+          aria-label={`Share ${program.title}`}
+          title="Share on WhatsApp"
+          class="dz-sticky__icon-btn"
+        >
+          <Icon name="share" size={18} />
         </a>
-      </aside>
+      </div>
     </div>
   </div>
 

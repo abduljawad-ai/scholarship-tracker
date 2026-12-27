@@ -1,5 +1,7 @@
 import { z } from "zod"
-import { DetailBlockSchema, type DetailBlock } from "../../../src/lib/schema"
+import type { DetailBlock } from "../../../src/lib/schema"
+import { coerceDetailBlocks } from "../../../src/lib/details"
+import { renderReferenceText } from "../../../src/lib/render-reference"
 import { toJsonSchema } from "../json-schema"
 import { loadPrompt, renderPrompt } from "../prompts"
 import type {
@@ -24,12 +26,7 @@ const DetailsSchema = z
   .unknown()
   .optional()
   .transform((value): DetailBlock[] | undefined => {
-    if (!Array.isArray(value)) return undefined
-    const kept: DetailBlock[] = []
-    for (const block of value) {
-      const parsed = DetailBlockSchema.safeParse(block)
-      if (parsed.success) kept.push(parsed.data)
-    }
+    const kept = coerceDetailBlocks(value)
     return kept.length > 0 ? kept : undefined
   })
 
@@ -241,6 +238,7 @@ export function buildResearchRequest(input: ResearchRequestInput): {
           ? " — LAST TURN: reply with action finish and the best draft you can from the pages already read"
           : ""
       }`,
+      renderReference: renderReferenceText(),
     }),
   }
 }
@@ -287,6 +285,7 @@ export function buildFinalizeRequest(input: FinalizeRequestInput): {
       budget:
         input.budgetNote ??
         `turns ${input.spent.turns}/${input.budget.turns}, fetches ${input.spent.fetches}/${input.budget.fetches}, searches ${input.spent.searches}/${input.budget.searches}`,
+      renderReference: renderReferenceText(),
     }),
   }
 }

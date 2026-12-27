@@ -114,13 +114,15 @@ function initDocuments(): void {
     const key = checkbox.dataset.docKey
     if (!key) continue
     checkbox.checked = docs[key] === true
+    const section =
+      checkbox.closest('[data-doc-section]') ?? checkbox.closest('section')
     checkbox.addEventListener('change', () => {
       if (checkbox.checked) docs[key] = true
       else delete docs[key]
       writeDocs(docs)
-      progressFor(checkbox.closest('[data-cycle-id]'))
+      progressFor(section)
     })
-    progressFor(checkbox.closest('[data-cycle-id]'))
+    progressFor(section)
   }
 }
 

@@ -27,6 +27,14 @@ test('a listing with no application link shows no Apply button', async ({ page }
   await expect(page.getByText(/No application link listed/i).first()).toBeVisible()
 })
 
+test('a nationality-excluded listing warns and shows no Apply button', async ({ page }) => {
+  await page.goto('/listing/swedish-institute-si-government-of-sweden/')
+  await expect(page.locator('[data-nationality-exclusion]')).toBeVisible()
+  await expect(page.locator('[data-summary-apply]')).toHaveText('Not open to Pakistani students')
+  await expect(page.getByRole('link', { name: /^Apply/i })).toHaveCount(0)
+  await expect(page.locator('[data-countdown]')).toHaveCount(0)
+})
+
 test('a closed cycle shows no Apply button', async ({ page }) => {
   await page.goto('/listing/chevening-pakistan/')
   await expect(page.getByRole('link', { name: /^Apply/i })).toHaveCount(0)
@@ -53,7 +61,7 @@ test('a missing deadline says Not listed, never a guessed date', async ({ page }
 })
 
 test('an upcoming cycle never claims applications are open now', async ({ page }) => {
-  await page.goto('/listing/dalda-foundation-trust/')
+  await page.goto('/listing/ministry-of-foreign-affairs-mae-romania/')
   await expect(page.locator('[data-summary-status-text]')).toHaveText('Upcoming')
   await expect(page.locator('[data-summary-apply]')).toHaveText('Not open yet')
   // The application page is still one click away, but the label says what it is.
@@ -190,7 +198,7 @@ test('eligibility omits missing facts instead of printing Not listed rows', asyn
 
 test('eligibility names the country, not the stored ISO code', async ({ page }) => {
   await page.goto('/listing/daad-epos/')
-  await expect(page.locator('#cycle-2027-eligibility').getByText('Open to Pakistan')).toBeVisible()
+  await expect(page.locator('#eligibility').getByText('Open to Pakistan')).toBeVisible()
 })
 
 test('a cycle with no dates shows one honest deadline cell, not four empty ones', async ({
@@ -209,7 +217,7 @@ test('other requirements render as separate rows, never a run-on paragraph', asy
 }) => {
   const requirements = seed('daad-epos').eligibility.other
   await page.goto('/listing/daad-epos/')
-  const rows = page.locator('#cycle-2027-eligibility .requirement-list > li')
+  const rows = page.locator('#eligibility .requirement-list > li')
   await expect(rows).toHaveCount(requirements.length)
   for (const [index, requirement] of requirements.entries()) {
     await expect(rows.nth(index)).toHaveText(requirement)

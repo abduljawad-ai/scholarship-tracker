@@ -4,7 +4,8 @@
 // evidence: an implausible date or a non-HTTPS apply URL is dropped, never
 // guessed.
 import { z } from "zod"
-import { DetailBlockSchema } from "../../src/lib/schema"
+import { coerceDetailBlocks } from "../../src/lib/details"
+import { renderReferenceText } from "../../src/lib/render-reference"
 import { isPlausibleDate, isPlausibleDeadline } from "./dates"
 import { loadPrompt, renderPrompt } from "./prompts"
 import type {
@@ -55,7 +56,13 @@ const ExtractionSchema = z
     pageKind: z.enum(["program", "index", "unknown"]),
     cycles: z.array(ExtractedCycleSchema),
     guide: GuideSchema.nullable(),
-    details: z.array(DetailBlockSchema).optional(),
+    details: z
+      .unknown()
+      .optional()
+      .transform((value) => {
+        const kept = coerceDetailBlocks(value)
+        return kept.length > 0 ? kept : undefined
+      }),
   })
   .strict()
 
@@ -92,7 +99,11 @@ function buildImageExtractRequest(
   return {
     task: "extract-image",
     system: EXTRACT_IMAGE_SYSTEM,
-    user: renderPrompt(template, { provider: source.provider, sourceUrl: snapshot.finalUrl }),
+    user: renderPrompt(template, {
+      provider: source.provider,
+      sourceUrl: snapshot.finalUrl,
+      renderReference: renderReferenceText(),
+    }),
     temperature: 0,
     maxOutputTokens: 4096,
     image: imageOf(snapshot),
@@ -197,6 +208,8 @@ function renderExtraction(extraction: Extraction, url: string): string {
     } else if (block.type === "table") {
       lines.push(block.columns.join(" | "))
       for (const row of block.rows) lines.push(row.join(" | "))
+    } else if (block.type === "levels") {
+      for (const item of block.items) lines.push(`${item.label}: ${item.level}`)
     }
   }
 

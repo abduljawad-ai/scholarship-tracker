@@ -27,6 +27,16 @@ export function stagesForCurrentLevel(current: StudyLevel): StudyLevel[] {
   return NEXT_LEVEL[current]
 }
 
+/**
+ * A program whose published nationality list is closed and does not include
+ * Pakistan. An empty list is not an exclusion; it is unknown.
+ */
+export function pakistanExcluded(program: Program): boolean {
+  const nationalities = program.eligibility.nationalities
+  if (nationalities.length === 0) return false
+  return !nationalities.some(nationalityAllowsPakistan)
+}
+
 export interface EligibilityInput {
   currentLevel: StudyLevel
   nationality: "PK"
@@ -45,6 +55,34 @@ export interface EligibilityResult {
  */
 const CITIZENSHIP_RULE = /\b(?:citizen|citizens|national|nationals|resident|residents)\s+of\b/i
 const OPEN_WORDING = /\b(?:pakistan|international|worldwide|global|any country|all countries)\b/i
+
+/**
+ * Values that mean a nationality list is not a closed list. A list carrying
+ * one of these never excludes Pakistan, even when PK is not spelled out.
+ */
+const GLOBAL_NATIONALITY_VALUES = new Set([
+  "any",
+  "all",
+  "global",
+  "worldwide",
+  "international",
+  "all-nationalities",
+  "all countries",
+  "every country",
+  "any country",
+  "all nationalities",
+  "any nationality",
+  // Broad groups that include Pakistan: not a closed country list.
+  "non-eu",
+  "non-eea",
+])
+
+function nationalityAllowsPakistan(value: string): boolean {
+  const trimmed = value.trim().toLowerCase()
+  if (trimmed === "") return false
+  if (GLOBAL_NATIONALITY_VALUES.has(trimmed)) return true
+  return /\b(?:pk|pak|pakistan|pakistani)\b/i.test(trimmed)
+}
 
 function otherRestrictionExcludesPakistan(other: string[]): boolean {
   for (const rule of other) {
@@ -82,23 +120,7 @@ export function evaluateEligibility(
   }
 
   const nationalities = program.eligibility.nationalities
-  const globalNationalities = new Set([
-    "any",
-    "all",
-    "global",
-    "worldwide",
-    "international",
-    "all-nationalities",
-    "all countries",
-    "every country",
-    "any country",
-    "all nationalities",
-    "any nationality",
-  ])
-  const nationalityOk =
-    nationalities.length === 0 ||
-    nationalities.includes("PK") ||
-    nationalities.some((value) => globalNationalities.has(value.trim().toLowerCase()))
+  const nationalityOk = !pakistanExcluded(program)
   if (!nationalityOk) {
     eligible = false
     reasons.push("Not open to your nationality")

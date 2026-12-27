@@ -484,7 +484,7 @@ test('extractScholarship runs multi-chunk compaction loop when text is oversized
   expect(extraction.cycles[0]!.apply.url).toBe('https://www.chevening.org/scholarships/apply/')
 })
 
-test('an unknown or malformed detail block is dropped, not fatal', () => {
+test('unknown detail blocks are coerced and malformed ones dropped, not fatal', () => {
   const raw = {
     ...validExtraction(),
     details: [
@@ -496,6 +496,7 @@ test('an unknown or malformed detail block is dropped, not fatal', () => {
   }
   const parsed = parseExtraction(JSON.stringify(raw))
   expect(parsed.details).toEqual([
+    { type: 'key-values', heading: 'Details', rows: [['Events', 'a']] },
     { type: 'bullets', items: ['One', 'Two'] },
     { type: 'key-values', rows: [['Stipend', 'EUR 1,000']] },
   ])

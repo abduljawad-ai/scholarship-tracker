@@ -2,7 +2,7 @@ import type { FundingType } from "./constants"
 import { STUDY_LEVELS, type StudyLevel } from "./constants"
 import type { Program, Lead } from "./schema"
 import { isActive, latestClosedCycle, nextCycle } from "./selectors"
-import { evaluateEligibility } from "./eligibility"
+import { evaluateEligibility, pakistanExcluded } from "./eligibility"
 
 /** A cycle state a reader can filter on. "unknown" is a lead, never a program. */
 export type IndexCycleStatus = "open" | "upcoming" | "closed" | "unknown"
@@ -87,6 +87,8 @@ export interface ProgramIndexEntry {
    * Upcoming apart, so the card never collapses them into "Active".
    */
   cycleStatus: IndexCycleStatus
+  /** True when the nationality list excludes Pakistan. */
+  pakistanExcluded: boolean
   /** Lead source URL, set only for kind === "lead". */
   sourceUrl?: string
 }
@@ -211,6 +213,7 @@ export function toIndexEntry(program: Program): ProgramIndexEntry {
     kind: "program",
     verification: program.verification,
     cycleStatus,
+    pakistanExcluded: pakistanExcluded(program),
   }
 }
 
@@ -242,6 +245,7 @@ export function toIndexEntryFromLead(lead: Lead): ProgramIndexEntry {
     kind: "lead",
     verification: "unverified",
     cycleStatus: "unknown",
+    pakistanExcluded: false,
     sourceUrl: lead.sourceUrl,
   }
 }

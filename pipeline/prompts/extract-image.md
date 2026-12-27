@@ -64,6 +64,16 @@ an ordered array of blocks, each exactly one of these shapes:
   for numbered steps.
 - `{"type":"key-values","heading":"...","rows":[["Key","Value"]]}`
 - `{"type":"table","heading":"...","columns":["A","B"],"rows":[["x","y"]]}`
+- `{"type":"levels","heading":"...","items":[{"label":"...","level":"needed"}]}`
 
-Copy the text you read. A block with any other key is thrown away. Omit
-`details` if there are none.
+Copy the text you read. Do not add `sourceUrl` or `quote` inside a block.
+Natural field names described by the render reference are accepted; never
+guess a value. Omit `details` if there are none.
+
+## Render reference
+
+Use these roles and patterns for the shape and hierarchy of any details block.
+
+```json
+{{renderReference}}
+```

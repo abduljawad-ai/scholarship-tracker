@@ -14,6 +14,7 @@ import {
   normalizeTextList,
 } from "./publish"
 import { loadPrompt, renderPrompt } from "./prompts"
+import { renderReferenceText } from "../../src/lib/render-reference"
 import type { Observation, ProgramDraft, SourceNote, SupportFact } from "./agent/types"
 import { toJsonSchema } from "./json-schema"
 import { packText } from "./pack"
@@ -79,6 +80,7 @@ export function structuredFields(draft: ProgramDraft): string[] {
   if (listLength(draft.eligibility.nationalities) > 0) fields.push("eligibility.nationalities")
   if (listLength(draft.eligibility.other) > 0) fields.push("eligibility.other")
   if (draft.funding.type !== "unknown") fields.push("funding.type")
+  if (draft.funding.tuitionCovered !== null) fields.push("funding.tuitionCovered")
   if (draft.funding.monthlyStipend !== null) fields.push("funding.monthlyStipend")
   if (draft.funding.currency !== null) fields.push("funding.currency")
   if (listLength(draft.funding.otherBenefits) > 0) fields.push("funding.otherBenefits")
@@ -117,6 +119,7 @@ export function buildVerifyRequest(input: VerifyRequestInput): AiRequest {
     system: VERIFY_SYSTEM,
     user: renderPrompt(template, {
       today: input.today,
+      renderReference: renderReferenceText(),
       draft: JSON.stringify(draftBody, null, 2),
       support: JSON.stringify(input.support, null, 2),
       sources: input.sources.map((note) => `- ${note.url} (${note.class})`).join("\n"),
@@ -273,8 +276,7 @@ export function coerceFix(path: string, value: unknown): CoercedFix {
     return type === null ? { ok: true, value: "unknown" } : { ok: true, value: normalizeFundingType(type) }
   }
   if (path === "funding.tuitionCovered") {
-    // The schema has no "unknown" boolean; cleared means not confirmed, false.
-    if (value === null) return { ok: true, value: false }
+    if (value === null) return { ok: true, value: null }
     const flag = normalizeBoolean(value)
     return flag === null ? DROP : { ok: true, value: flag }
   }
@@ -493,8 +495,8 @@ interface FixEvidence {
 /**
  * A verifier fix may only enter the draft when the page supports it. Clearing
  * a claim (null, an empty list, "unknown") is always allowed: it removes a
- * fact rather than adding one. Booleans are derived ("tuition covered") and
- * page text cannot evidence them, so they keep the existing coercion.
+ * fact rather than adding one. Cycle fields are checked against the support
+ * facts for that exact field so a value copied from another cycle cannot pass.
  */
 function fixSupported(path: string, raw: unknown, evidence: FixEvidence): boolean {
   const coerced = coerceFix(path, raw)
@@ -509,7 +511,14 @@ function fixSupported(path: string, raw: unknown, evidence: FixEvidence): boolea
     if (path !== "fundedLevels" && path !== "applicantStages") return true
     return value.every((entry) => listEntryAppearsIn(entry, path, evidence.text))
   }
-  if (typeof value === "boolean") return true
+  if (typeof value === "boolean") {
+    // Tuition coverage is derived, but a boolean fix still needs a tuition
+    // sentence behind it; otherwise a guess could become a published claim.
+    if (path === "funding.tuitionCovered") {
+      return /\btuition\b|\bfees?\b/i.test(evidence.text)
+    }
+    return true
+  }
 
   if (typeof value === "number") return numberAppearsIn(value, evidence.text)
   if (typeof value !== "string") return false
@@ -530,15 +539,35 @@ export interface FixGateResult {
 export function supportedVerifierFixes(
   fixes: Record<string, unknown>,
   excerpts: Observation[],
+  support?: SupportFact[],
 ): FixGateResult {
   const evidence: FixEvidence = {
     text: excerpts.map((excerpt) => excerpt.text).join("\n"),
     pages: excerpts,
   }
+  // Quote(s) recorded for each draft field. A cycle date fix is checked
+  // against its own cycle's support, not every page the session read.
+  const supportByField = new Map<string, string>()
+  for (const fact of support ?? []) {
+    const existing = supportByField.get(fact.field)
+    supportByField.set(fact.field, existing ? `${existing}\n${fact.quote}` : fact.quote)
+  }
   const kept: Record<string, unknown> = {}
   const rejected: string[] = []
   for (const [path, raw] of Object.entries(fixes)) {
-    if (fixSupported(path, raw, evidence)) kept[path] = raw
+    const scopedField =
+      support !== undefined &&
+      (/^cycles\[\d+\]\./.test(path) || path === "funding.tuitionCovered")
+    const quote = scopedField ? supportByField.get(path) : undefined
+    // A scoped field with no support quote has no evidence for this exact
+    // cycle/field. Clearing a value still passes; adding a value does not.
+    const fieldEvidence: FixEvidence =
+      scopedField && quote === undefined
+        ? { text: "", pages: [] }
+        : quote !== undefined
+          ? { ...evidence, text: quote }
+          : evidence
+    if (fixSupported(path, raw, fieldEvidence)) kept[path] = raw
     else rejected.push(path)
   }
   return { fixes: kept, rejected }
@@ -687,7 +716,7 @@ export async function verifyProgram(deps: VerifyDeps): Promise<VerifyResult> {
     }
   }
 
-  const gated = supportedVerifierFixes(answer.fixes, deps.excerpts)
+  const gated = supportedVerifierFixes(answer.fixes, deps.excerpts, deps.support)
   draft = applyVerifierFixes(draft, gated.fixes)
 
   if (!answer.ok && answer.problems.length > 0 && deps.repair) {

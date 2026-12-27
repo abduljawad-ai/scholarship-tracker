@@ -76,7 +76,8 @@ export default {
         'page-margin': '24px',
       },
       fontFamily: {
-        display: ['"Lato"', 'sans-serif'],
+        display: ['"Newsreader"', 'Georgia', 'serif'],
+        serif: ['"Newsreader"', 'Georgia', 'serif'],
         headline: ['"Lato"', 'sans-serif'],
         title: ['"Lato"', 'sans-serif'],
         body: ['"Lato"', 'sans-serif'],

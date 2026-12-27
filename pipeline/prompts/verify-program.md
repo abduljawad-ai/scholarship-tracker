@@ -48,10 +48,14 @@ Field meaning to check:
   already enrolled in a level is the exception: it uses that same level.
 - Fix types: dates are "YYYY-MM-DD"; ageMax, experienceYears and monthlyStipend
   are numbers, and a range ("8-18 years") is not a number — use null instead;
-  tuitionCovered is true or false; apply URLs are https.
+  tuitionCovered is true or false, or null when the page does not state whether
+  tuition is covered; apply URLs are https.
 - details is page content copied into blocks. Flag "details" when a block states
   a fact the excerpts do not support or contradicts them. Do not send a fix for
-  it: a flagged details field is dropped as a whole.
+  it: a flagged details field is dropped as a whole. Detail blocks must not
+  carry per-fact `sourceUrl` or `quote` keys; proof is kept at the page level.
+  Natural field names and level words are allowed, but a level/status word must
+  match the page's wording (for example needed, less needed, optional).
 - Levels must be one of: grade-1 to grade-8 individually, matric, intermediate,
   bachelor, master, phd. School grades are separate levels: a Grade 3 award is
   grade-3 for both the funded level and the applicant's current stage. Expand
@@ -60,3 +64,9 @@ Field meaning to check:
   / "high school" is matric; Class 11-12 / "higher secondary" is intermediate.
   Never send "8th grade", "primary" or "secondary" as a level — map them to the
   exact level named above.
+
+## Render reference
+
+```json
+{{renderReference}}
+```

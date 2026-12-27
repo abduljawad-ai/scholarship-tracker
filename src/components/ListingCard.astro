@@ -27,13 +27,23 @@ const isUnverified = badge.unverified
 const badgeLabel = badge.label
 const badgeTone = badge.tone
 const badgeIcon = badge.icon
+// Static strings so the Tailwind content scan emits every status tone rule.
+const badgeToneClass =
+  badgeTone === 'verified'
+    ? 'status-badge--verified'
+    : badgeTone === 'provisional'
+      ? 'status-badge--provisional'
+      : badgeTone === 'closed'
+        ? 'status-badge--closed'
+        : 'status-badge--unverified'
 
 // Only a verified listing's dates are facts. A reported date stays "Not
 // listed" rather than becoming a countdown the reader might plan around.
 const datesConfirmed = entry.verification === 'verified'
+const excluded = entry.pakistanExcluded
 const hasDeadline = datesConfirmed && entry.nextDeadline !== null
-const isOpen = datesConfirmed && entry.cycleStatus === 'open'
-const isUpcoming = datesConfirmed && entry.cycleStatus === 'upcoming'
+const isOpen = datesConfirmed && entry.cycleStatus === 'open' && !excluded
+const isUpcoming = datesConfirmed && entry.cycleStatus === 'upcoming' && !excluded
 
 const days = isOpen && hasDeadline ? daysUntil(entry.nextDeadline!, new Date()) : null
 const countdown =
@@ -118,7 +128,7 @@ const proofLine = isLead
       <div class="lp-card__identity">
         <div class="lp-card__top">
           <span
-            class={`status-badge status-badge--${badgeTone}`}
+            class={`status-badge ${badgeToneClass}`}
             data-cycle-badge
             data-verification={isUnverified ? 'unverified' : undefined}
           >
@@ -126,7 +136,7 @@ const proofLine = isLead
             {badgeLabel}
           </span>
 
-          {!archived && !isLead && !isUnverified && ((isUpcoming && entry.opens !== null) || days !== null) && (
+          {!archived && !isLead && !isUnverified && !excluded && ((isUpcoming && entry.opens !== null) || days !== null) && (
             <span
               class={`deadline-pill ${countdownClass}`}
               data-countdown
@@ -204,6 +214,13 @@ const proofLine = isLead
             with the school before applying or paying anything.
           </p>
         </details>
+      )}
+
+      {excluded && !isLead && (
+        <p class="lp-card__excluded" data-nationality-exclusion>
+          <Icon name="alert" size={12} />
+          Not open to Pakistani students
+        </p>
       )}
 
       <span class="chip chip--eligible lp-card__eligible" data-eligible-pill hidden>

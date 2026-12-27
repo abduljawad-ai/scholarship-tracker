@@ -144,3 +144,14 @@ Rules:
 - A date or apply URL with no support entry is dropped; the verifier also
   checks the other facts against the support entries.
 - Finish only when the official page has been read or the budget is spent.
+
+## Render reference
+
+The `details` blocks follow the shared render reference. Natural field names
+and status words (for example needed, less needed, optional) are accepted and
+rendered by the same roles; never add `sourceUrl` or `quote` inside a detail
+block and never invent a missing value.
+
+```json
+{{renderReference}}
+```

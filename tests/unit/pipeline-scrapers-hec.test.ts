@@ -67,9 +67,9 @@ function context(seed: ResearchSeed, fixtureName: string, extraFetches: Record<s
     warnings: [],
     fetch: async (url: string) => {
       fetched.push(url)
-      const slug = url.match(/scholarshipsgrants\/([^/]+)\/Pages\/([^/]+)\.aspx/i)
+      const slug = url.match(/scholarshipsgrants\/(.+)\/Pages\/([^/]+)\.aspx/i)
       if (!slug) throw new Error(`unexpected url ${url}`)
-      const name = extraFetches[url] ?? `hec-live-${slug[1]}-${slug[2]}`
+      const name = extraFetches[url] ?? `hec-live-${slug[1]!.split('/').pop()}-${slug[2]}`
       if (!existsSync(new URL(`../fixtures/scrapers/hec/${name}.txt`, import.meta.url))) {
         throw new Error(`no fixture for ${url}`)
       }
@@ -162,6 +162,49 @@ describe('hecScraper', () => {
     expect(draft.eligibility.other.join(' ')).toMatch(/Pakistani\/AJK National/i)
     expect(draft.cycles[0]!.label).toBe('Spring/Fall 2019')
     expect(draft.guide.steps.join(' ')).toMatch(/eportal\.hec\.gov\.pk/)
+  })
+
+  test('reads CGSP deadline, portals, tuition and required documents', async () => {
+    const seed = seedFor(
+      'hec-chinese-government-scholarship-bilateral',
+      'Chinese Government Scholarship Program 2027-28',
+      'Higher Education Commission (HEC) Pakistan / China Scholarship Council, China',
+      'lao/CGSP',
+    )
+    const base = `${BASE}/lao/CGSP/Pages`
+    const extra = {
+      [`${base}/Program-Offered.aspx`]: 'cgsp-program-offered',
+      [`${base}/Eligibility-Criteria.aspx`]: 'cgsp-eligibility',
+      [`${base}/Financial-Coverage.aspx`]: 'cgsp-financial',
+      [`${base}/How-to-Apply.aspx`]: 'cgsp-how-to-apply',
+      [`${base}/Required-Documents.aspx`]: 'cgsp-required-documents',
+    }
+    const ctx = context(seed, 'cgsp-default', extra)
+    const result = await hecScraper.scrape(ctx)
+    expect(result).not.toBeNull()
+    const { draft, support } = result!
+    expect(draft.fundedLevels).toEqual(['bachelor', 'master', 'phd'])
+    expect(draft.applicantStages).toEqual(['intermediate', 'bachelor', 'master'])
+    expect(draft.funding.tuitionCovered).toBe(true)
+    expect(draft.funding.type).toBe('fully-funded')
+    expect(draft.cycles[0]!.dates.deadline).toBe('2027-01-05')
+    expect(draft.cycles[0]!.apply.url).toBe('https://scholarship.hec.gov.pk')
+    expect(draft.guide.steps.join(' ')).toMatch(/Both HEC and CSC applications are mandatory/i)
+    expect(draft.guide.documents.join(' ')).toMatch(/Notarized educational documents/i)
+    expect(
+      support.some(
+        (fact) =>
+          fact.field === 'cycles[0].dates.deadline' &&
+          /05 JANUARY 2027/.test(fact.quote),
+      ),
+    ).toBe(true)
+    expect(
+      support.some(
+        (fact) =>
+          fact.field === 'cycles[0].apply.url' &&
+          fact.sourceUrl.includes('How-to-Apply.aspx'),
+      ),
+    ).toBe(true)
   })
 
   test('returns null on a page with no HEC section layout', async () => {

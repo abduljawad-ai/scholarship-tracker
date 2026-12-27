@@ -81,10 +81,25 @@ ordered array of blocks. Each block has a `type`:
   Add `"ordered":true` for numbered steps, such as how to apply.
 - `{"type":"key-values","heading":"...","rows":[["Key","Value"]]}` — pairs.
 - `{"type":"table","heading":"...","columns":["A","B"],"rows":[["x","y"]]}` — a table.
+- `{"type":"levels","heading":"...","items":[{"label":"...","level":"needed"}]}`
+  — a checklist or priority list. Use the `levels` values from the render
+  reference below when the page marks something as needed, required, optional
+  or less needed.
 
-Rules: copy `text`/`items`/`rows` values from the page (do not invent). A block
-that does not match one of these shapes is thrown away. Omit `details` entirely
+Rules: copy `text`/`items`/`rows` values from the page (do not invent). Do not
+add `sourceUrl` or `quote` inside a detail block; proof stays in `evidence`.
+Natural field names and other block shapes described by the render reference
+are accepted, but never guess a value to fill a gap. Omit `details` entirely
 if the page has no extra facts.
+
+## Render reference
+
+Use these roles and patterns for the shape and hierarchy of any details block.
+The site renders these same roles; status words map to tones (never colour alone).
+
+```json
+{{renderReference}}
+```
 
 ## Page
 

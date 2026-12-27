@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest'
 import { applyText, cardBadge } from '../../src/lib/verification'
 import { toIndexEntry } from '../../src/lib/filters'
+import { deadlineView, fundingDetail } from '../../src/lib/v2'
 import { loadPrograms } from '../../src/lib/data'
 
 const entries = loadPrograms().map(toIndexEntry)
@@ -49,4 +50,25 @@ test('a lead is never marked open, upcoming or closed', () => {
 test('apply text frames the risk only when unverified', () => {
   expect(applyText('2027 intake', true)).toMatch(/at your own risk/i)
   expect(applyText('2027 intake', false)).not.toMatch(/at your own risk/i)
+})
+
+
+test('an excluded scholarship suppresses its countdown and says why', () => {
+  const sweden = loadPrograms().find(
+    (program) => program.programId === 'swedish-institute-si-government-of-sweden',
+  )!
+  const cycle = sweden.cycles[0]!
+  const view = deadlineView(sweden, cycle, new Date('2026-12-26T00:00:00Z'))
+  expect(view.excluded).toBe(true)
+  expect(view.muted).toBe(true)
+  expect(view.note).toBe('Not open to Pakistani students')
+})
+
+test('unknown tuition never reads as tuition not covered', () => {
+  const program = loadPrograms().find(
+    (item) => item.funding.tuitionCovered === null,
+  )!
+  expect(program.funding.tuitionCovered).toBeNull()
+  const detail = fundingDetail(program)
+  expect(detail).not.toMatch(/not covered/i)
 })

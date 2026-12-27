@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest'
-import { isRenderable, normalizeDetailBlocks } from '../../src/lib/details'
+import { coerceDetailBlocks, isRenderable, normalizeDetailBlocks } from '../../src/lib/details'
+import { DetailBlockSchema } from '../../src/lib/schema'
 
 test('known types render, unknown skipped', () => {
   expect(isRenderable({ type: 'heading', heading: 'x' })).toBe(true)
@@ -92,4 +93,107 @@ test('table rows are normalised to the column count', () => {
   ).toEqual([
     { type: 'table', columns: ['Year', 'Places'], rows: [['2027', ''], ['2028', '14']] },
   ])
+})
+
+test('natural field names classify into the same views', () => {
+  expect(
+    normalizeDetailBlocks([
+      { id: 'note', title: 'Stipend note', description: 'Paid in two instalments.' },
+      { heading: 'Steps', steps: ['Create an account', 'Upload documents'] },
+      { type: 'facts', title: 'At a glance', facts: [{ label: 'Seats', value: 12 }] },
+    ]),
+  ).toEqual([
+    { type: 'paragraph', heading: 'Stipend note', text: 'Paid in two instalments.' },
+    {
+      type: 'bullets',
+      heading: 'Steps',
+      items: ['Create an account', 'Upload documents'],
+      ordered: true,
+    },
+    { type: 'key-values', heading: 'At a glance', rows: [['Seats', '12']] },
+  ])
+})
+
+test('object-row tables derive their columns when omitted', () => {
+  expect(
+    normalizeDetailBlocks([
+      {
+        heading: 'Quotas',
+        rows: [
+          { province: 'Sindh', seats: 3 },
+          { province: 'Punjab', seats: 5 },
+        ],
+      },
+    ]),
+  ).toEqual([
+    {
+      type: 'table',
+      heading: 'Quotas',
+      columns: ['Province', 'Seats'],
+      rows: [
+        ['Sindh', '3'],
+        ['Punjab', '5'],
+      ],
+    },
+  ])
+})
+
+test('a status or priority list becomes a levels block', () => {
+  expect(
+    normalizeDetailBlocks([
+      {
+        type: 'bullets',
+        heading: 'Documents',
+        items: [
+          { label: 'CNIC', status: 'needed' },
+          { label: 'Police certificate', status: 'less needed' },
+          { label: 'Passport photos', status: 'not required' },
+        ],
+      },
+      {
+        heading: 'Checks',
+        items: [{ name: 'Age limit confirmed', priority: 'not confirmed' }],
+      },
+    ]),
+  ).toEqual([
+    {
+      type: 'levels',
+      heading: 'Documents',
+      items: [
+        { label: 'CNIC', level: 'needed', tone: 'open' },
+        { label: 'Police certificate', level: 'less-needed', tone: 'soon' },
+        { label: 'Passport photos', level: 'not-needed', tone: 'shut' },
+      ],
+    },
+    {
+      type: 'levels',
+      heading: 'Checks',
+      items: [{ label: 'Age limit confirmed', level: 'not-confirmed', tone: 'soon' }],
+    },
+  ])
+})
+
+test('coercion drops per-fact source proof and keeps strict shapes', () => {
+  const blocks = coerceDetailBlocks([
+    { type: 'paragraph', text: 'Drop me', sourceUrl: 'https://example.com' },
+    { type: 'paragraph', text: 'Drop me too', quote: 'A quote' },
+    { type: 'paragraph', text: 'Keep me' },
+    { type: 'bullets', items: ['One', 'Two'], ordered: false },
+    {
+      type: 'levels',
+      heading: 'Documents',
+      items: [{ label: 'CNIC', level: 'needed', tone: 'open' }],
+    },
+  ])
+
+  expect(blocks).toEqual([
+    { type: 'paragraph', text: 'Keep me' },
+    { type: 'bullets', items: ['One', 'Two'] },
+    {
+      type: 'levels',
+      heading: 'Documents',
+      items: [{ label: 'CNIC', level: 'needed', tone: 'open' }],
+    },
+  ])
+  expect(blocks.every((block) => DetailBlockSchema.safeParse(block).success)).toBe(true)
 })

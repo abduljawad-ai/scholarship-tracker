@@ -2,7 +2,8 @@
 // quote must appear on the page the fact cites (normalized for typography), and
 // a structured value with no surviving fact is cleared. The loop, the verifier
 // and the single-pass engine all call this module.
-import { hasClosing, hasOpening, hasRange, hasResult, hasStart } from "./scan"
+import { cleanGuideList, sanitizeCycleDates } from "./clean"
+import { hasClosing, hasDate, hasOpening, hasRange, hasResult, hasStart } from "./scan"
 import { quoteAppearsIn } from "./text"
 import type { Observation, ProgramDraft, SupportFact } from "./agent/types"
 
@@ -23,7 +24,13 @@ export function dateQuoteFitsField(field: DateField, quote: string): boolean {
   const closing = hasClosing(quote)
   const opening = hasOpening(quote)
   const range = hasRange(quote)
-  if (field === "deadline") return closing || range || !opening
+  if (field === "deadline") {
+    // A key-date table row such as "Pre-Application Form Open 15 December
+    // 2026" names a single date for the form, not an opening sentence.
+    const singleFormOpen =
+      /\bpre[- ]application form (?:is )?open\b/i.test(quote) && hasDate(quote)
+    return closing || range || singleFormOpen || !opening
+  }
   if (field === "opens") return opening || range || !closing
   if (!closing && !opening) return true
   return field === "resultsDate" ? hasResult(quote) : hasStart(quote)
@@ -65,6 +72,11 @@ export function stripUnsupported(draft: ProgramDraft, support: SupportFact[]): P
       const quotes = quotesByField.get(path) ?? []
       if (!quotes.some((quote) => dateQuoteFitsField(field, quote))) dates[field] = null
     }
+    const ordered = sanitizeCycleDates(dates)
+    dates.opens = ordered.opens
+    dates.deadline = ordered.deadline
+    dates.resultsDate = ordered.resultsDate
+    dates.studyStart = ordered.studyStart
     const apply = { ...cycle.apply }
     if (apply.url !== null && !supported.has(`cycles[${index}].apply.url`)) {
       apply.url = null
@@ -79,6 +91,7 @@ export function stripUnsupported(draft: ProgramDraft, support: SupportFact[]): P
   const guide = { ...draft.guide }
   for (const key of ["steps", "documents", "tips", "timeline"] as const) {
     if (guide[key].length > 0 && !supported.has(`guide.${key}`)) guide[key] = []
+    else if (guide[key].length > 0) guide[key] = cleanGuideList(key, guide[key])
   }
   return { ...draft, cycles, guide }
 }

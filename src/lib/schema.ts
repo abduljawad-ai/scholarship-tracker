@@ -23,6 +23,7 @@ export const DETAIL_BLOCK_TYPES = [
   "bullets",
   "key-values",
   "table",
+  "levels",
 ] as const
 export type DetailBlockType = (typeof DETAIL_BLOCK_TYPES)[number]
 
@@ -39,6 +40,23 @@ export const DetailBlockSchema = z.discriminatedUnion("type", [
     .strict(),
   z
     .object({ type: z.literal("table"), heading: z.string().optional(), columns: z.array(z.string().min(1)).min(1), rows: z.array(z.array(z.string())) })
+    .strict(),
+  z
+    .object({
+      type: z.literal("levels"),
+      heading: z.string().optional(),
+      items: z
+        .array(
+          z
+            .object({
+              label: z.string().min(1),
+              level: z.string().min(1),
+              tone: z.enum(["open", "soon", "shut"]).optional(),
+            })
+            .strict(),
+        )
+        .min(1),
+    })
     .strict(),
 ])
 
@@ -107,7 +125,7 @@ export const ProgramSchema = z
     funding: z
       .object({
         type: z.enum(FUNDING_TYPES),
-        tuitionCovered: z.boolean(),
+        tuitionCovered: z.boolean().nullable(),
         monthlyStipend: z.number().nullable(),
         currency: z.string().nullable(),
         otherBenefits: z.array(z.string()),

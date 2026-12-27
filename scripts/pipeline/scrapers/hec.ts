@@ -36,6 +36,13 @@ const SUBPAGES: Record<string, string[]> = {
   ],
   "us-pakcorridor": ["Eligibility-Criteria", "How-to-Apply", "Documents"],
   ossp: [],
+  cgsp: [
+    "Program-Offered",
+    "Eligibility-Criteria",
+    "Financial-Coverage",
+    "How-to-Apply",
+    "Required-Documents",
+  ],
 }
 
 const LEVEL_ORDER = ["matric", "intermediate", "bachelor", "master", "phd"] as const
@@ -327,16 +334,31 @@ function eligibilityOther(eligibilityLines: ContentLine[], page: Observation): {
 } {
   const values: string[] = []
   let quote: QuoteHit | null = null
-  for (const line of eligibilityLines) {
-    const clean = line.clean
+  for (let i = 0; i < eligibilityLines.length; i += 1) {
+    const line = eligibilityLines[i]!
+    let clean = line.clean
+    let raw = line.raw
+    // A link at the end of a sentence is a separate CMS line. Keep the
+    // sentence whole instead of publishing a dangling "by visiting".
+    const next = eligibilityLines[i + 1]
+    if (
+      /(?:\(|by visiting)$/i.test(clean) &&
+      next &&
+      /^(?:https?:\/\/|www\.|[a-z0-9-]+\.[a-z]{2,}\/?\S*$)/i.test(next.clean)
+    ) {
+      clean = `${clean} ${next.clean}`
+      raw = `${line.raw}\n${next.raw}`
+      i += 1
+    }
     if (clean.length < 8 || clean.length > 400) continue
     if (clean.endsWith(":")) continue
     if (!/\s/.test(clean)) continue
+    if (/^[A-Z0-9 /&().-]+$/.test(clean) && !/\d{4}/.test(clean)) continue
     const value = stripListPrefix(clean)
     if (value.length < 8) continue
     if (values.some((existing) => existing.toLowerCase() === value.toLowerCase())) continue
     values.push(value)
-    if (!quote) quote = { page, raw: line.raw }
+    if (!quote) quote = { page, raw }
     if (values.length >= 14) break
   }
   return { values, quote }
@@ -361,11 +383,21 @@ function findUrlIn(page: ParsedPage | null): { url: string; raw: string } | null
 
 function findDeadline(pages: ParsedPage[]): { iso: string; quote: QuoteHit } | null {
   for (const page of pages) {
-    for (const line of page.lines) {
+    for (let i = 0; i < page.lines.length; i += 1) {
+      const line = page.lines[i]!
       if (!/\b(?:deadline|closing date|last date|closes?|closing)\b/i.test(line.clean)) continue
-      const iso = parseDateIn(line.clean)
-      if (!iso) continue
-      return { iso, quote: { page: page.page, raw: line.raw } }
+      const sameLine = parseDateIn(line.clean)
+      if (sameLine) {
+        return { iso: sameLine, quote: { page: page.page, raw: line.raw } }
+      }
+      // A CMS page may put the label and its date in separate blocks. Keep the
+      // quote verbatim as the two adjacent lines.
+      for (let j = i + 1; j < Math.min(i + 3, page.lines.length); j += 1) {
+        const next = page.lines[j]!
+        const iso = parseDateIn(next.clean)
+        if (!iso) continue
+        return { iso, quote: { page: page.page, raw: `${line.raw}\n${next.raw}` } }
+      }
     }
   }
   return null
@@ -392,6 +424,23 @@ function findLabel(pages: ParsedPage[]): { label: string; quote: QuoteHit } | nu
       }
     }
   }
+  // Program headings often sit above "Page Content". Read the page head too
+  // for an academic-year range when the body does not repeat it.
+  for (const page of pages) {
+    for (const hit of linesOf(page.page.text)) {
+      const clean = cleanLine(hit.line)
+      if (clean.length === 0) continue
+      const academicYear = clean.match(
+        /\b(?:scholarship|program|programme)\b[^\n]{0,80}?\b((?:19|20)\d{2}\s*[-–/]\s*(?:(?:19|20)\d{2}|\d{2}))\b/i,
+      )
+      if (academicYear && academicYear[1]) {
+        return {
+          label: academicYear[1].replace(/\s+/g, ""),
+          quote: { page: page.page, raw: hit.line },
+        }
+      }
+    }
+  }
   return null
 }
 
@@ -411,42 +460,132 @@ function buildGuide(
 
   const howTo = pageByName(pages, ["how-to-apply"])
   if (howTo) {
-    for (const line of howTo.lines) {
+    const lines = howTo.lines
+    for (let i = 0; i < lines.length; i += 1) {
+      const line = lines[i]!
       const clean = line.clean
-      if (clean.length < 8 || clean.length > 400) continue
       if (statusLine && clean === statusLine) continue
       if (/^Please note\b|^Note:?/i.test(clean)) {
         if (tips.length < 8) tips.push({ value: clean, raw: line.raw, page: howTo.page })
         continue
       }
-      if (clean.endsWith(":")) continue
+      if (clean.endsWith(":")) {
+        const label = clean.slice(0, -1).trim()
+        // A form label picks up its URL or its short answer on the next line.
+        let urlAt = -1
+        let url = ""
+        for (let j = i + 1; j < Math.min(i + 5, lines.length); j += 1) {
+          const candidate = lines[j]!.clean.match(/^https?:\/\/[^\s]+$/i)
+          if (candidate) {
+            urlAt = j
+            url = candidate[0]
+            break
+          }
+        }
+        if (urlAt >= 0) {
+          if (steps.length < 18) {
+            steps.push({
+              value: `${label}: ${url}`,
+              raw: `${line.raw}\n${lines[urlAt]!.raw}`,
+              page: howTo.page,
+            })
+          }
+          i = urlAt
+          continue
+        }
+        const next = lines[i + 1]
+        if (next && next.clean.length >= 4 && !next.clean.endsWith(":")) {
+          if (steps.length < 18) {
+            steps.push({
+              value: `${label}: ${stripListPrefix(next.clean)}`,
+              raw: `${line.raw}\n${next.raw}`,
+              page: howTo.page,
+            })
+          }
+          i += 1
+          continue
+        }
+        continue
+      }
+      if (/^Please use Firefox/i.test(clean)) {
+        if (tips.length < 8) tips.push({ value: clean, raw: line.raw, page: howTo.page })
+        continue
+      }
+      if (/^(?:select|visit|by visiting)$/i.test(clean) && lines[i + 1]) {
+        const next = lines[i + 1]!
+        if (next.clean.length >= 4 && next.clean.length <= 200) {
+          if (steps.length < 18) {
+            steps.push({
+              value: `${stripListPrefix(clean)} ${next.clean.replace(/^[“"]/, "")}`,
+              raw: `${line.raw}\n${next.raw}`,
+              page: howTo.page,
+            })
+          }
+          i += 1
+          continue
+        }
+      }
+      if (/\b(?:select|visit)$/i.test(clean) && lines[i + 1]) {
+        const next = lines[i + 1]!
+        if (next.clean.length >= 4 && next.clean.length <= 200) {
+          if (steps.length < 18) {
+            steps.push({
+              value: `${stripListPrefix(clean)} ${next.clean.replace(/^[“"]/, "")}`,
+              raw: `${line.raw}\n${next.raw}`,
+              page: howTo.page,
+            })
+          }
+          i += 1
+          continue
+        }
+      }
+      if (clean.length < 8 || clean.length > 400) continue
       if (/^https?:\/\//i.test(clean) && !/\s/.test(clean)) continue
-      if (steps.length < 12) {
+      if (/^www\./i.test(clean)) continue
+      if (steps.length < 18) {
         steps.push({ value: stripListPrefix(clean), raw: line.raw, page: howTo.page })
       }
     }
   }
 
-  const supporting = pageByName(pages, ["supporting-documents"])
+  const supporting = pageByName(pages, ["supporting-documents", "required-documents"])
   if (supporting) {
-    for (const line of supporting.lines) {
+    for (let i = 0; i < supporting.lines.length; i += 1) {
+      const line = supporting.lines[i]!
       const clean = line.clean
       if (clean.length < 4 || clean.length > 400) continue
-      if (/^(?:Sr\.?no|Supporting Documents)$/i.test(clean)) continue
+      if (/^(?:Sr\.?no|Supporting Documents|Required Documents)$/i.test(clean)) continue
+      if (/^Shortlisted\/nominated candidates\b/i.test(clean)) continue
+      if (/^(?:Important Instructions|Additional Details|Disclaimer)$/i.test(clean)) break
       if (/^\d+$/.test(clean)) continue
       if (/^Important Note:?/i.test(clean)) {
         if (tips.length < 8) tips.push({ value: clean, raw: line.raw, page: supporting.page })
         continue
       }
       if (/^After submission\b/i.test(clean)) {
-        if (steps.length < 12) {
+        if (steps.length < 18) {
           steps.push({ value: clean, raw: line.raw, page: supporting.page })
         }
         continue
       }
-      if (clean.endsWith(":")) continue
+      if (/\bMinimum \d+ words?\b/i.test(clean)) continue
+      if (/^(?:Ensure that|Upload clear|Submission of false|Apply well before|Deadline for|Both applications|Only applications)/i.test(clean)) {
+        continue
+      }
+      if (/^Study Plan or Research Proposal/i.test(clean)) {
+        if (documents.length < 14) {
+          documents.push({ value: clean.replace(/:$/, ""), raw: line.raw, page: supporting.page })
+        }
+        continue
+      }
+      if (clean.endsWith(":")) {
+        if (documents.length < 14) {
+          documents.push({ value: clean.replace(/:$/, ""), raw: line.raw, page: supporting.page })
+        }
+        continue
+      }
       if (documents.length < 14) {
-        documents.push({ value: clean, raw: line.raw, page: supporting.page })
+        documents.push({ value: stripListPrefix(clean), raw: line.raw, page: supporting.page })
       }
     }
   }
@@ -467,9 +606,9 @@ function buildGuide(
 
 async function buildHec(mainPage: Observation, ctx: ScrapeContext): Promise<ScrapeResult | null> {
   const mainUrl = mainPage.finalUrl || mainPage.url
-  const match = /\/scholarshipsgrants\/([^/]+)\/Pages\/default\.aspx/i.exec(mainUrl)
+  const match = /\/scholarshipsgrants\/(.+?)\/Pages\/default\.aspx/i.exec(mainUrl)
   if (!match) return null
-  const slug = match[1]!
+  const slug = match[1]!.split("/").filter(Boolean).pop()!.toLowerCase()
 
   const mainParsed = parsePage(mainPage)
   if (!mainParsed) return null
@@ -477,7 +616,7 @@ async function buildHec(mainPage: Observation, ctx: ScrapeContext): Promise<Scra
   const observations: Observation[] = [mainPage]
   const pages: ParsedPage[] = [mainParsed]
 
-  const names = SUBPAGES[slug.toLowerCase()] ?? []
+  const names = SUBPAGES[slug] ?? []
   const baseUrl = mainUrl.replace(/default\.aspx.*$/i, "")
   for (const name of names) {
     const url = `${baseUrl}${name}.aspx`
@@ -567,7 +706,9 @@ async function buildHec(mainPage: Observation, ctx: ScrapeContext): Promise<Scra
 
   // Funding: the covers/financial-support pages carry the benefit list.
   const fundingPages = pages.filter((page) =>
-    page.name === "financial-support" || page.name === "scholarships-covers",
+    page.name === "financial-support" ||
+    page.name === "scholarships-covers" ||
+    page.name === "financial-coverage",
   )
   const stipend = stipendHits(pages)
   const distinct = new Map<string, StipendHit>()
@@ -585,30 +726,40 @@ async function buildHec(mainPage: Observation, ctx: ScrapeContext): Promise<Scra
   }
 
   const benefitItems: GuideItem[] = []
+  const addBenefit = (value: string, raw: string, page: Observation): void => {
+    if (value.length < 6 || value.length > 300) return
+    if (/^(?:Sr\.?no|Scholar Payment|Description|Rates)$/i.test(value)) return
+    if (/^What does the scholarship cover\?/i.test(value)) return
+    if (/covers? funds? for the following expenses/i.test(value)) return
+    if (nameOf(page) === "financial-support" && slug === "iphdfp5000f") {
+      if (
+        !/(?:stipend|tuition fee|book allowance|thesis|laptop|support to university)/i.test(
+          value,
+        )
+      ) {
+        return
+      }
+    }
+    if (benefitItems.some((item) => item.value.toLowerCase() === value.toLowerCase())) return
+    benefitItems.push({ value, raw, page })
+  }
   for (const page of fundingPages) {
-    for (const line of page.lines) {
+    for (let i = 0; i < page.lines.length; i += 1) {
+      const line = page.lines[i]!
       const clean = line.clean
       if (/^Important note:?/i.test(clean)) break
-      if (clean.length < 6 || clean.length > 260) continue
-      if (clean.endsWith(":")) continue
-      if (/^(?:Sr\.?no|Scholar Payment|Description|Rates)$/i.test(clean)) continue
-      if (/^What does the scholarship cover\?/i.test(clean)) continue
-      if (/covers? funds? for the following expenses/i.test(clean)) continue
-      if (page.name === "financial-support" && slug.toLowerCase() === "iphdfp5000f") {
-        if (
-          !/(?:stipend|tuition fee|book allowance|thesis|laptop|support to university)/i.test(
-            clean,
-          )
-        ) {
-          continue
+      if (clean.length < 4 || clean.length > 260) continue
+      if (clean.endsWith(":")) {
+        const label = clean.slice(0, -1).trim()
+        const next = page.lines[i + 1]
+        if (next && next.clean.length >= 4 && !next.clean.endsWith(":")) {
+          addBenefit(`${label}: ${next.clean}`, `${line.raw}\n${next.raw}`, page.page)
+          i += 1
         }
-      }
-      if (
-        benefitItems.some((item) => item.value.toLowerCase() === clean.toLowerCase())
-      ) {
+        if (benefitItems.length >= 10) break
         continue
       }
-      benefitItems.push({ value: clean, raw: line.raw, page: page.page })
+      addBenefit(clean, line.raw, page.page)
       if (benefitItems.length >= 10) break
     }
     if (benefitItems.length >= 10) break
@@ -632,7 +783,8 @@ async function buildHec(mainPage: Observation, ctx: ScrapeContext): Promise<Scra
       !/\b(?:no\/nominal|nominal\/special|no\/nominal\/special)\b/i.test(line.clean),
   )
   const stipendHit = fundingLines.find(({ line }) => /\bstipend\b/i.test(line.clean))
-  const tuitionCovered = tuitionHit ? true : fundingPages.length > 0 ? false : null
+  // Absence of a tuition line is not evidence that tuition is not covered.
+  const tuitionCovered = tuitionHit ? true : null
   const stipendPresent =
     monthlyStipend !== null ||
     fundingLines.some(({ line }) => /\bstipend\b/i.test(line.clean))
@@ -693,8 +845,12 @@ async function buildHec(mainPage: Observation, ctx: ScrapeContext): Promise<Scra
   }
 
   // Apply URL: only a real https link, and only while the cycle is open.
+  // A page that gives a future deadline without an "open" sentence is open by
+  // its dates; a page that never mentions dates or status is not assumed open.
+  const openByDeadline =
+    status === null && deadline !== null && deadline.iso >= ctx.today
   let applyUrl: string | null = null
-  if (status === "open") {
+  if (status === "open" || openByDeadline) {
     const howTo = pageByName(pages, ["how-to-apply"])
     const found = findUrlIn(howTo) ?? findUrlIn(mainParsed)
     if (found) {
@@ -771,7 +927,7 @@ export const hecScraper: Scraper = {
       const url = page.finalUrl || page.url
       return (
         /(?:^|\.)hec\.gov\.pk$/i.test(hostOf(url)) &&
-        /\/scholarshipsgrants\/[^/]+\/Pages\/default\.aspx/i.test(url)
+        /\/scholarshipsgrants\/.+\/Pages\/default\.aspx/i.test(url)
       )
     })
     if (!main) return null

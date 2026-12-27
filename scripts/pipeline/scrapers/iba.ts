@@ -211,6 +211,124 @@ function buildKarachiNthp(page: Observation, ctx: ScrapeContext): ScrapeResult |
   return { draft, support: evidence.list() }
 }
 
+
+interface LocatedDate {
+  date: string
+  quote: string
+}
+
+/** Find a label line and the first dated line after it, keeping both verbatim. */
+function dateAfterLabel(lines: ContentLine[], labelRe: RegExp): LocatedDate | null {
+  for (let i = 0; i < lines.length; i += 1) {
+    if (!labelRe.test(lines[i]!.clean)) continue
+    for (let j = i + 1; j < Math.min(i + 4, lines.length); j += 1) {
+      const date = parseDateIn(lines[j]!.clean)
+      if (date) {
+        return { date, quote: `${lines[i]!.raw}\n${lines[j]!.raw}` }
+      }
+    }
+  }
+  return null
+}
+
+/**
+ * The application-process pages carry the actual key dates. The FAQ answer
+ * for cycle 2027 has a typo ("15 December 2027") and the cycle 2028 FAQ omits
+ * its deadline, so those pages take precedence when they are in the read set.
+ */
+function buildKarachiProcess(ctx: ScrapeContext): ScrapeResult | null {
+  const faqPage = ctx.pages.find((page) => {
+    const host = hostOf(page.finalUrl || page.url)
+    const path = pathOf(page.finalUrl || page.url)
+    return (
+      host.endsWith("iba.edu.pk") &&
+      !path.includes("financialassistance") &&
+      /National Talent Hunt Orientation Program - IBA Karachi/i.test(page.text)
+    )
+  })
+  const page2027 = ctx.pages.find((page) =>
+    pathOf(page.finalUrl || page.url).includes("application-process-fall2027"),
+  )
+  const page2028 = ctx.pages.find((page) =>
+    pathOf(page.finalUrl || page.url).includes("application-process-fall2028"),
+  )
+  if (!page2027 && !page2028) return null
+
+  const base = faqPage ? buildKarachiNthp(faqPage, ctx) : null
+  if (!base) return null
+
+  const cycles = base.draft.cycles.map((cycle) => ({
+    ...cycle,
+    status: null,
+    dates: { ...cycle.dates },
+    apply: { ...cycle.apply },
+  }))
+  const cycleFor = (label: string) => cycles.find((cycle) => cycle.label === label)
+
+  const extra = new Evidence(ctx.pages)
+  const overridden = new Set<string>()
+
+  const override = (
+    label: string,
+    field: "opens" | "deadline" | "resultsDate" | "studyStart",
+    located: LocatedDate | null,
+    page: Observation | null,
+  ): void => {
+    const cycle = cycleFor(label)
+    if (!cycle) return
+    const index = cycles.indexOf(cycle)
+    const path = `cycles[${index}].dates.${field}`
+    if (!located || !page) return
+    cycle.dates[field] = located.date
+    overridden.add(path)
+    extra.add(page, path, located.date, located.quote)
+  }
+
+  if (page2027) {
+    const lines = contentLines(page2027)
+    override(
+      "2027",
+      "deadline",
+      dateAfterLabel(lines, /One-page Pre-Application Form Open/i),
+      page2027,
+    )
+    override(
+      "2027",
+      "resultsDate",
+      dateAfterLabel(lines, /Selected Students will be notified via email/i),
+      page2027,
+    )
+    override(
+      "2027",
+      "studyStart",
+      dateAfterLabel(lines, /Commencement of the Online Classes/i),
+      page2027,
+    )
+  }
+  if (page2028) {
+    const lines = contentLines(page2028)
+    override(
+      "2028",
+      "deadline",
+      dateAfterLabel(lines, /Stage 1:? One-page Pre-Application Form Deadline/i),
+      page2028,
+    )
+    // The cycle 2028 FAQ answer covers Stage 2 dates, not one result date.
+    const cycle2028 = cycleFor("2028")
+    if (cycle2028) {
+      const index = cycles.indexOf(cycle2028)
+      cycle2028.dates.resultsDate = null
+      overridden.add(`cycles[${index}].dates.resultsDate`)
+    }
+  }
+
+  const baseSupport = base.support.filter((fact) => !overridden.has(fact.field))
+  return {
+    draft: { ...base.draft, cycles },
+    support: [...baseSupport, ...extra.list()],
+  }
+}
+
 function buildKarachiFinancial(page: Observation, ctx: ScrapeContext): ScrapeResult | null {
   const lines = contentLines(page)
   const programs = findLine(lines, /four principal programs/i)
@@ -273,6 +391,10 @@ export const ibaScraper: Scraper = {
     "iba-karachi-financial-assistance",
   ],
   async scrape(ctx) {
+    // Application-process pages take precedence over the FAQ when present.
+    const process = buildKarachiProcess(ctx)
+    if (process) return process
+
     for (const page of ctx.pages) {
       const host = hostOf(page.finalUrl || page.url)
       const path = pathOf(page.finalUrl || page.url)

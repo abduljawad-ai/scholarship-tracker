@@ -1,102 +1,117 @@
 ---
-// Renders the optional "More from the official page" blocks. Only the five
-// known block shapes are drawn; anything else was already filtered out.
+// Renders the optional "More from the official page" blocks.
+//
+// Every block is classified by src/lib/details.ts against the shared
+// render-reference.json patterns. Known types, natural field names and future
+// block shapes all render with the same roles, so no bespoke component is
+// needed for a new kind of fact.
 import { normalizeDetailBlocks } from '../../lib/details'
+import { roleClass } from '../../lib/render-reference'
 
 interface Props {
   blocks: unknown
 }
 
 const views = normalizeDetailBlocks(Astro.props.blocks)
+const bodyClass = roleClass('body')
+const mutedClass = roleClass('muted')
+const labelClass = roleClass('label')
+const listClass = roleClass('list')
+const kvClass = roleClass('keyValues')
+const tableClass = roleClass('table')
+const statusClass = roleClass('status')
+const subheadingClass = roleClass('subheading')
+
+function levelText(level: string): string {
+  const words = level.replace(/[_-]+/g, ' ').trim()
+  return words.length === 0 ? level : words.charAt(0).toUpperCase() + words.slice(1)
+}
 ---
 
 {views.length > 0 && (
-  <section class="flex flex-col gap-3">
-    <h3 class="font-headline text-headline-md text-[color:var(--ink)]">More from the official page</h3>
-    <div class="flex flex-col gap-3">
-      {views.map((block) => {
-        if (block.type === 'heading') {
-          return <h4 class="font-headline text-headline-md text-[color:var(--ink)]">{block.heading}</h4>
-        }
-        if (block.type === 'paragraph') {
-          return (
-            <div class="flex flex-col gap-1">
-              {block.heading && (
-                <h4 class="font-headline text-headline-md text-[color:var(--ink)]">{block.heading}</h4>
-              )}
-              <p class="font-body text-body-md text-[color:var(--ink-60)] text-pretty">{block.text}</p>
-            </div>
-          )
-        }
-        if (block.type === 'bullets') {
-          const ListTag = block.ordered ? 'ol' : 'ul'
-          return (
-            <div class="flex flex-col gap-1">
-              {block.heading && (
-                <h4 class="font-headline text-headline-md text-[color:var(--ink)]">{block.heading}</h4>
-              )}
-              <ListTag
-                class:list={[
-                  'font-body text-body-md text-[color:var(--ink-60)] flex flex-col gap-1 pl-5',
-                  block.ordered ? 'list-decimal' : 'list-disc',
-                ]}
-              >
-                {block.items.map((item) => (
-                  <li>{item}</li>
-                ))}
-              </ListTag>
-            </div>
-          )
-        }
-        if (block.type === 'key-values') {
-          return (
-            <div class="flex flex-col gap-1">
-              {block.heading && (
-                <h4 class="font-headline text-headline-md text-[color:var(--ink)]">{block.heading}</h4>
-              )}
-              <dl class="border border-[color:var(--ink-18)] divide-y divide-[color:var(--ink-18)]">
-                {block.rows.map(([label, value]) => (
-                  <div class="px-4 py-2.5 flex flex-wrap items-baseline justify-between gap-2">
-                    <dt class="font-label text-label-sm text-[color:var(--ink-60)]">{label}</dt>
-                    <dd class="font-body text-body-sm text-[color:var(--ink)] text-right break-words">{value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          )
-        }
+  <div class="rd-blocks">
+    {views.map((block) => {
+      if (block.type === 'heading') {
+        return <h3 class:list={[subheadingClass, 'rd-block-title']}>{block.heading}</h3>
+      }
+      if (block.type === 'paragraph') {
         return (
-          <div class="flex flex-col gap-1 min-w-0">
-            {block.heading && (
-              <h4 class="font-headline text-headline-md text-[color:var(--ink)]">{block.heading}</h4>
-            )}
-            <div class="overflow-x-auto max-w-full">
-              <table class="w-full border border-[color:var(--ink-18)] text-body-sm">
-                <thead class="bg-[color:var(--paper)]">
-                  <tr>
-                    {block.columns.map((column) => (
-                      <th scope="col" class="px-3 py-2 text-left font-label text-label-sm text-[color:var(--ink)]">
-                        {column}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-[color:var(--ink-18)]">
-                  {block.rows.map((row) => (
-                    <tr>
-                      {row.map((cell) => (
-                        <td class="px-3 py-2 align-top font-body text-body-sm text-[color:var(--ink-60)]">
-                          {cell}
-                        </td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+          <div class="rd-block">
+            {block.heading && <h3 class:list={[subheadingClass, 'rd-block-title']}>{block.heading}</h3>}
+            <p class={bodyClass}>{block.text}</p>
           </div>
         )
-      })}
-    </div>
-  </section>
+      }
+      if (block.type === 'bullets') {
+        const ListTag = block.ordered ? 'ol' : 'ul'
+        return (
+          <div class="rd-block">
+            {block.heading && <h3 class:list={[subheadingClass, 'rd-block-title']}>{block.heading}</h3>}
+            <ListTag class:list={[listClass, block.ordered ? 'rd-list--ordered' : 'rd-list--bullets']}>
+              {block.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ListTag>
+          </div>
+        )
+      }
+      if (block.type === 'key-values') {
+        return (
+          <div class="rd-block">
+            {block.heading && <h3 class:list={[subheadingClass, 'rd-block-title']}>{block.heading}</h3>}
+            <dl class:list={[kvClass, 'rd-kv--rows']}>
+              {block.rows.map(([label, value]) => (
+                <div class="rd-kv__row">
+                  <dt class={labelClass}>{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        )
+      }
+      if (block.type === 'levels') {
+        return (
+          <div class="rd-block">
+            {block.heading && <h3 class:list={[subheadingClass, 'rd-block-title']}>{block.heading}</h3>}
+            <ul class="rd-levels">
+              {block.items.map((item) => (
+                <li class:list={['rd-level', `rd-level--${item.tone}`]}>
+                  <span class="rd-level__label">{item.label}</span>
+                  <span class:list={[statusClass, `rd-status--${item.tone}`]}>
+                    {levelText(item.level)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+      return (
+        <div class="rd-block">
+          {block.heading && <h3 class:list={[subheadingClass, 'rd-block-title']}>{block.heading}</h3>}
+          <div class="rd-table-wrap">
+            <table class:list={[tableClass, 'rd-table']}>
+              <thead>
+                <tr>
+                  {block.columns.map((column) => (
+                    <th scope="col">{column}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {block.rows.map((row) => (
+                  <tr>
+                    {row.map((cell) => (
+                      <td>{cell}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )
+    })}
+  </div>
 )}

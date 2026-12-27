@@ -149,3 +149,14 @@ Rules:
 - `cycles` needs at least one entry. If the cycle is unknown, use status
   "upcoming" with null dates. Never guess a deadline.
 - Return JSON only. No markdown fences, no commentary.
+
+## Render reference
+
+The `details` blocks follow the shared render reference. Natural field names
+and status words (for example needed, less needed, optional) are accepted and
+rendered by the same roles; never add `sourceUrl` or `quote` inside a detail
+block and never invent a missing value.
+
+```json
+{{renderReference}}
+```

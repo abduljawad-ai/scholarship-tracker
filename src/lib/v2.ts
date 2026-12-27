@@ -6,6 +6,7 @@
 // the server-rendered cards through their data attributes.
 import { type FundingType, type ProviderType, type StudyLevel } from './constants'
 import { countryFlagCode } from './country'
+import { pakistanExcluded } from './eligibility'
 import { buildEligibilityRows, fieldLabel, nationalityLabel } from './detail'
 import {
   formatDate,
@@ -125,9 +126,15 @@ export function fundingDetail(program: Program): string {
     program.funding.monthlyStipend !== null && program.funding.currency !== null
       ? `${formatMoney(program.funding.monthlyStipend, program.funding.currency)} a month`
       : null
+  const tuition =
+    program.funding.tuitionCovered === true
+      ? 'Tuition covered'
+      : program.funding.tuitionCovered === false
+        ? 'Tuition not covered'
+        : null
   const parts = [
     stipend,
-    program.funding.tuitionCovered ? 'Tuition covered' : null,
+    tuition,
     ...program.funding.otherBenefits.slice(0, 1),
   ].filter((part): part is string => part !== null && part !== '')
   return parts.join(' · ') || 'Check the official page for what is covered'
@@ -142,6 +149,8 @@ export interface DeadlineView {
   state: CardCycleState
   /** True when the date is unknown and must not read as a countdown. */
   muted: boolean
+  /** True when the program's and cycle's date must not become a countdown. */
+  excluded: boolean
 }
 
 /**
@@ -150,6 +159,7 @@ export interface DeadlineView {
  */
 export function deadlineView(program: Program, cycle: Cycle, now: Date): DeadlineView {
   const state = cycleState(cycle)
+  const excluded = pakistanExcluded(program)
   if (state === 'closed') {
     const closedIso =
       program.verification === 'verified' ? cycle.dates.deadline : null
@@ -159,6 +169,7 @@ export function deadlineView(program: Program, cycle: Cycle, now: Date): Deadlin
       note: 'This cycle has ended.',
       state,
       muted: true,
+      excluded,
     }
   }
 
@@ -167,12 +178,25 @@ export function deadlineView(program: Program, cycle: Cycle, now: Date): Deadlin
     return {
       iso: null,
       label: 'Not listed',
-      note:
-        state === 'upcoming'
+      note: excluded
+        ? 'Not open to Pakistani students'
+        : state === 'upcoming'
           ? 'Applications are not open yet'
           : 'Check the official page for the deadline',
       state,
       muted: true,
+      excluded,
+    }
+  }
+
+  if (excluded) {
+    return {
+      iso,
+      label: formatDate(iso),
+      note: 'Not open to Pakistani students',
+      state,
+      muted: true,
+      excluded,
     }
   }
 
@@ -184,6 +208,7 @@ export function deadlineView(program: Program, cycle: Cycle, now: Date): Deadlin
       note: days <= 0 ? 'Opens today' : `${days} ${days === 1 ? 'day' : 'days'} to opening`,
       state,
       muted: false,
+      excluded: false,
     }
   }
 
@@ -193,6 +218,7 @@ export function deadlineView(program: Program, cycle: Cycle, now: Date): Deadlin
     note: days < 0 ? 'Past the deadline' : days === 0 ? 'Due today' : `${days} ${days === 1 ? 'day' : 'days'} left`,
     state,
     muted: false,
+    excluded: false,
   }
 }
 

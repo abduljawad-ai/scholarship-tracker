@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { evaluateEligibility, stagesForCurrentLevel } from '../../src/lib/eligibility'
+import { evaluateEligibility, pakistanExcluded, stagesForCurrentLevel } from '../../src/lib/eligibility'
 import { loadPrograms } from '../../src/lib/data'
 
 const programs = loadPrograms()
@@ -86,4 +86,33 @@ test('a restriction that excludes Pakistan blocks eligibility when nationalities
   const cycle = { ...sids.cycles[0]!, status: 'upcoming' as const }
   const r = evaluateEligibility(sids, cycle, { currentLevel: 'bachelor', nationality: 'PK' })
   expect(r.likelyEligible).toBe(false)
+})
+
+test('a closed nationality list that omits Pakistan is flagged', () => {
+  const sweden = programs.find(p => p.programId === 'swedish-institute-si-government-of-sweden')!
+  expect(pakistanExcluded(sweden)).toBe(true)
+  expect(pakistanExcluded(chevening)).toBe(false)
+})
+
+test('an empty nationality list is unknown, not an exclusion', () => {
+  const noList = { ...chevening, eligibility: { ...chevening.eligibility, nationalities: [] } }
+  expect(pakistanExcluded(noList)).toBe(false)
+})
+
+test('global wording in the nationality list never excludes Pakistan', () => {
+  const global = {
+    ...chevening,
+    eligibility: { ...chevening.eligibility, nationalities: ['All nationalities'] },
+  }
+  expect(pakistanExcluded(global)).toBe(false)
+})
+
+test('broad non-EU and non-EEA groups include Pakistan', () => {
+  for (const group of ['non-EU', 'non-EEA']) {
+    const program = {
+      ...chevening,
+      eligibility: { ...chevening.eligibility, nationalities: [group] },
+    }
+    expect(pakistanExcluded(program)).toBe(false)
+  }
 })

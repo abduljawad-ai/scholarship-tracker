@@ -217,6 +217,76 @@ describe('supportedVerifierFixes', () => {
     })
   })
 
+  test('scopes a cycle fix to that cycle support quote, not another cycle', () => {
+    const evidence = [
+      page(
+        'Cycle 2027: form open from 7 October 2026 to 15 December 2026. ' +
+          'Cycle 2028: form open from 7 October 2026 to 1 February 2027.',
+      ),
+    ]
+    const support: SupportFact[] = [
+      {
+        field: 'cycles[0].dates.deadline',
+        value: '2026-12-15',
+        sourceUrl: PAGE_URL,
+        quote: 'Cycle 2027: form open from 7 October 2026 to 15 December 2026.',
+      },
+      {
+        field: 'cycles[1].dates.deadline',
+        value: '2027-02-01',
+        sourceUrl: PAGE_URL,
+        quote: 'Cycle 2028: form open from 7 October 2026 to 1 February 2027.',
+      },
+    ]
+
+    const wrong = supportedVerifierFixes(
+      { 'cycles[1].dates.deadline': '2026-12-15' },
+      evidence,
+      support,
+    )
+    expect(wrong.fixes).toEqual({})
+    expect(wrong.rejected).toEqual(['cycles[1].dates.deadline'])
+
+    const right = supportedVerifierFixes(
+      { 'cycles[1].dates.deadline': '2027-02-01' },
+      evidence,
+      support,
+    )
+    expect(right.fixes).toEqual({ 'cycles[1].dates.deadline': '2027-02-01' })
+  })
+
+  test('rejects a new cycle value when that field has no support quote', () => {
+    const result = supportedVerifierFixes(
+      { 'cycles[1].dates.deadline': '2027-02-01' },
+      [page('Applications close on 1 February 2027.')],
+      SUPPORT,
+    )
+    expect(result.rejected).toEqual(['cycles[1].dates.deadline'])
+  })
+
+  test('tuition fixes need a tuition sentence and can clear to unknown', () => {
+    const evidence = [page('The scholarship pays a monthly stipend.')]
+    expect(
+      supportedVerifierFixes({ 'funding.tuitionCovered': true }, evidence).rejected,
+    ).toEqual(['funding.tuitionCovered'])
+
+    const withTuition = [page('Tuition fees are fully covered by the university.')]
+    const support: SupportFact[] = [
+      {
+        field: 'funding.tuitionCovered',
+        value: 'true',
+        sourceUrl: PAGE_URL,
+        quote: 'Tuition fees are fully covered by the university.',
+      },
+    ]
+    expect(
+      supportedVerifierFixes({ 'funding.tuitionCovered': true }, withTuition, support).fixes,
+    ).toEqual({ 'funding.tuitionCovered': true })
+    expect(
+      supportedVerifierFixes({ 'funding.tuitionCovered': null }, withTuition, support).fixes,
+    ).toEqual({ 'funding.tuitionCovered': null })
+  })
+
   test('checks each eligibility level against the words on the page', () => {
     const evidence = [page('Open to students of Class VI to Class VIII.')]
 
@@ -281,6 +351,12 @@ describe('coerceFix', () => {
       ok: true,
       value: 'fully-funded',
     })
+  })
+
+  test('tuition can be cleared to unknown instead of coerced to false', () => {
+    expect(coerceFix('funding.tuitionCovered', null)).toEqual({ ok: true, value: null })
+    expect(coerceFix('funding.tuitionCovered', false)).toEqual({ ok: true, value: false })
+    expect(coerceFix('funding.tuitionCovered', true)).toEqual({ ok: true, value: true })
   })
 
   test('a dropped fix is not counted as a passed field', () => {

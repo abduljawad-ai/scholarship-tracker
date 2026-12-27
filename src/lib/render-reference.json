@@ -1,0 +1,158 @@
+{
+  "id": "scholarship-render-reference",
+  "version": 1,
+  "description": "Shared visual and data-role reference for published scholarship facts. Use these roles for hierarchy and these patterns for flexible details blocks. Never invent a value and never add per-fact source URLs or quotes.",
+  "roles": {
+    "heroTitle": {
+      "tag": "h1",
+      "class": "dossier-title",
+      "use": "The scholarship title, once per page."
+    },
+    "sectionHeading": {
+      "tag": "h2",
+      "class": "dossier-section-title",
+      "use": "A major reading section such as Funding, Eligibility, Documents or How to apply."
+    },
+    "subheading": {
+      "tag": "h3",
+      "class": "rd-subheading",
+      "use": "A block's own heading inside a section."
+    },
+    "body": {
+      "tag": "p",
+      "class": "rd-body",
+      "use": "Ordinary prose facts copied from the official page."
+    },
+    "muted": {
+      "tag": "p",
+      "class": "rd-muted",
+      "use": "Small supporting notes, caveats and metadata."
+    },
+    "label": {
+      "tag": "dt",
+      "class": "rd-label",
+      "use": "A short bold or uppercase label next to a value."
+    },
+    "strong": {
+      "tag": "strong",
+      "class": "rd-strong",
+      "use": "An emphasised answer or value."
+    },
+    "list": {
+      "tag": "ul|ol",
+      "class": "rd-list",
+      "use": "Bullets, or numbered steps when ordered is true."
+    },
+    "keyValues": {
+      "tag": "dl",
+      "class": "rd-kv",
+      "use": "Label and value rows, including arbitrary named fields."
+    },
+    "table": {
+      "tag": "table",
+      "class": "rd-table",
+      "use": "Rows and columns. Object rows are allowed; columns may be derived from keys."
+    },
+    "status": {
+      "tag": "span",
+      "class": "rd-status",
+      "use": "A priority or status word with its tone. Always shows words, never colour alone."
+    },
+    "empty": {
+      "tag": "span",
+      "class": "rd-empty",
+      "text": "Not listed",
+      "use": "Only when a requested value is genuinely absent."
+    },
+    "link": {
+      "tag": "a",
+      "class": "rd-link",
+      "use": "Official page links only, never a per-fact source URL copied from a block."
+    }
+  },
+  "hierarchy": {
+    "essential": {
+      "roles": ["heroTitle", "sectionHeading", "strong"],
+      "use": "What a student must decide with: title, deadline, funding, eligibility and the Apply action."
+    },
+    "needed": {
+      "roles": ["body", "list", "keyValues", "table", "status"],
+      "use": "The facts that explain the decision."
+    },
+    "supporting": {
+      "roles": ["label", "muted"],
+      "use": "Labels, dates, caveats and supporting notes."
+    },
+    "lessNeeded": {
+      "roles": ["muted", "empty"],
+      "use": "Extra official notes and sources, kept available without crowding the main answer."
+    }
+  },
+  "levels": {
+    "needed": {
+      "label": "Needed",
+      "tone": "open",
+      "keywords": ["needed", "required", "must", "mandatory", "essential", "required document"]
+    },
+    "less-needed": {
+      "label": "Less needed",
+      "tone": "soon",
+      "keywords": ["less needed", "optional", "recommended", "nice to have", "if available", "helpful"]
+    },
+    "not-needed": {
+      "label": "Not needed",
+      "tone": "shut",
+      "keywords": ["not needed", "not required", "not applicable", "n/a", "none required", "no"]
+    },
+    "confirmed": {
+      "label": "Confirmed",
+      "tone": "open",
+      "keywords": ["confirmed", "verified", "yes"]
+    },
+    "not-confirmed": {
+      "label": "Not confirmed",
+      "tone": "soon",
+      "keywords": ["not confirmed", "unknown", "unconfirmed", "to be confirmed"]
+    }
+  },
+  "blockPatterns": [
+    {
+      "id": "heading",
+      "when": "A plain string or an object with only a heading/title/label/name (or type heading).",
+      "render": "subheading"
+    },
+    {
+      "id": "paragraph",
+      "when": "A string, or an object with text/body/content/description plus an optional heading/title.",
+      "render": "optional subheading, then body"
+    },
+    {
+      "id": "bullets",
+      "when": "An array of strings, or an object with items/bullets/list/points/steps as strings. Steps are numbered; ordered: true numbers any list.",
+      "render": "optional subheading, then list"
+    },
+    {
+      "id": "levels",
+      "when": "An object whose items are objects with a label/name/title and a status/level/priority/need/requiredness value.",
+      "render": "optional subheading, then status rows using levels"
+    },
+    {
+      "id": "key-values",
+      "when": "An object with rows/facts/entries/attributes as key-value pairs, or an object with plain scalar fields.",
+      "render": "optional subheading, then keyValues rows"
+    },
+    {
+      "id": "table",
+      "when": "An object with columns/headers and rows (arrays or objects), or rows as objects with keys.",
+      "render": "optional subheading, then table; derive columns from object keys when omitted"
+    },
+    {
+      "id": "fallback",
+      "when": "Any other JSON object, block or unknown type.",
+      "render": "optional subheading, then keyValues from humanised scalar fields; skip empty values, nested objects, sourceUrl and quote"
+    }
+  ],
+  "fallbackOrder": ["heading", "paragraph", "bullets", "levels", "table", "key-values"],
+  "emptyText": "Not listed",
+  "missingAmountText": "Not confirmed"
+}

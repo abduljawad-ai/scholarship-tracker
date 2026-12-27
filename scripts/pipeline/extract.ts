@@ -2,7 +2,8 @@
 // the page does not support. This is the first trust gate; verification is the
 // second.
 import { z } from "zod"
-import { DetailBlockSchema } from "../../src/lib/schema"
+import { coerceDetailBlocks } from "../../src/lib/details"
+import { renderReferenceText } from "../../src/lib/render-reference"
 import { loadPrompt, renderPrompt } from "./prompts"
 import { normalizeUrl, quoteAppearsIn } from "./text"
 import type { DetailBlock } from "../../src/lib/schema"
@@ -66,20 +67,15 @@ const GuideSchema = z
   })
   .strict()
 
-// The body is decorative: a block the schema does not know (or a malformed
-// block) is dropped on its own. It must never reject the extraction and take
-// the fixed facts (cycles, evidence, apply) down with it.
+// The body is decorative: a block the reference cannot understand (or a
+// block carrying per-fact proof) is dropped on its own. It must never reject
+// the extraction and take the fixed facts (cycles, evidence, apply) down with it.
 const DetailsSchema = z
   .unknown()
   .optional()
   .transform((value): DetailBlock[] | undefined => {
-    if (!Array.isArray(value)) return undefined
-    const kept: DetailBlock[] = []
-    for (const block of value) {
-      const parsed = DetailBlockSchema.safeParse(block)
-      if (parsed.success) kept.push(parsed.data)
-    }
-    return kept
+    const kept = coerceDetailBlocks(value)
+    return kept.length > 0 ? kept : undefined
   })
 
 export const ExtractionSchema = z
@@ -154,6 +150,7 @@ export function buildCompactionRequest(
       provider: source.provider,
       sourceUrl: source.pageUrls[0] || "",
       pageText: chunkText,
+      renderReference: renderReferenceText(),
     })
     return {
       task: "extract",
@@ -355,6 +352,7 @@ export function buildExtractRequest(
     provider: source.provider,
     sourceUrl: snapshot.finalUrl,
     pageText: snapshot.text.slice(0, PAGE_LIMITS[task]),
+    renderReference: renderReferenceText(),
   })
 
   return { task, system: EXTRACT_SYSTEM, user, temperature: 0, maxOutputTokens: 4096 }
