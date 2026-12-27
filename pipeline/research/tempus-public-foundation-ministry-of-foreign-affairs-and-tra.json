@@ -1,7 +1,7 @@
 {
   "programId": "tempus-public-foundation-ministry-of-foreign-affairs-and-tra",
   "seedId": "stipendium-hungaricum-programme",
-  "researchedAt": "2026-12-26T22:18:15.239Z",
+  "researchedAt": "2026-12-27T22:17:57.268Z",
   "notes": "The Stipendium Hungaricum Scholarship Programme is a government-funded initiative managed by the Tempus Public Foundation in Hungary. The official website redirects applicants to the central application portal for further information.",
   "sources": [
     {
@@ -30,11 +30,11 @@
     "problems": [
       {
         "field": "funding.tuitionCovered",
-        "problem": "The draft states tuition is not covered, but the scholarship is a full scholarship program which typically covers tuition."
+        "problem": "The draft states tuition is not covered, but the scholarship is a full-tuition waiver program."
       },
       {
         "field": "applicantStages",
-        "problem": "The applicantStages field incorrectly includes the levels being funded (bachelor, master) instead of the prerequisite levels."
+        "problem": "The applicantStages field incorrectly includes bachelor and master, which are the levels being funded, not the current stage of the applicant."
       }
     ],
     "fixes": {
@@ -48,7 +48,7 @@
       "funding.tuitionCovered"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -57,6 +57,6 @@
     "fetches": 1,
     "searches": 0,
     "inputTokens": 3683,
-    "outputTokens": 890
+    "outputTokens": 915
   }
 }
