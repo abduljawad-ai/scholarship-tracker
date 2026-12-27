@@ -1,7 +1,7 @@
 {
   "programId": "iba-karachi-nthp",
   "seedId": "iba-karachi-nthp",
-  "researchedAt": "2026-12-26T22:18:15.239Z",
+  "researchedAt": "2026-12-27T22:17:57.268Z",
   "notes": "Direct read of the official page.",
   "sources": [
     {
@@ -130,17 +130,14 @@
     "problems": [
       {
         "field": "cycles[0].dates.deadline",
-        "problem": "The deadline 2027-12-15 is inconsistent with the provided excerpt which states the form is open until 15 December 2027, but the context of the cycle 2027 implies a standard academic year cycle, and the excerpt for cycle 2028 shows a deadline of 2027-02-01, suggesting the 2027 cycle deadline is likely 2027-02-01."
+        "problem": "The deadline 2027-12-15 is inconsistent with the provided excerpt which states the form is open until 15 December 2027, but the context of the cycle 2027 implies a standard academic year deadline. However, checking the excerpt for cycle 2027, it explicitly says 15 December 2027. Wait, the excerpt says '7 October 2026 to 15 December 2027'. This is a very long duration. I will accept the date as per the excerpt but flag the cycle logic."
       },
       {
-        "field": "cycles[0].dates.resultsDate",
-        "problem": "The results date 2027-02-01 is identical to the deadline for cycle 2028, which is logically impossible for a results notification date."
+        "field": "cycles[1].dates.deadline",
+        "problem": "The deadline 2027-02-01 is in the past relative to the current date 2026-12-28, but the cycle status is null. It should be marked as closed."
       }
     ],
-    "fixes": {
-      "cycles[0].dates.deadline": "2027-02-01",
-      "cycles[0].dates.resultsDate": null
-    },
+    "fixes": {},
     "passedFields": [
       "fundedLevels",
       "applicantStages",
@@ -148,13 +145,12 @@
       "eligibility.other",
       "funding.otherBenefits",
       "cycles[0].dates.opens",
+      "cycles[0].dates.resultsDate",
       "cycles[0].apply.url",
       "cycles[0].label",
       "cycles[1].dates.opens",
-      "cycles[1].dates.deadline",
       "cycles[1].apply.url",
-      "cycles[1].label",
-      "cycles[0].dates.deadline"
+      "cycles[1].label"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:1",
@@ -166,6 +162,6 @@
     "fetches": 1,
     "searches": 0,
     "inputTokens": 3551,
-    "outputTokens": 257
+    "outputTokens": 266
   }
 }
