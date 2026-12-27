@@ -1,8 +1,8 @@
 {
   "programId": "hec-announces-phd-scholarships-2027-under-the-u-s-pakistan-k-2026",
   "seedId": "program:hec-announces-phd-scholarships-2027-under-the-u-s-pakistan-k-2026",
-  "researchedAt": "2026-12-26T22:18:15.239Z",
-  "notes": "The HEC U.S.-Pakistan Knowledge Corridor Program offers PhD scholarships for Pakistani nationals to study at top 100 QS World-Ranked U.S. universities. The program has two application deadlines for 2027 intakes.",
+  "researchedAt": "2026-12-27T22:17:57.268Z",
+  "notes": "The Higher Education Commission (HEC) of Pakistan announced PhD Scholarships for 2027 under the U.S.-Pakistan Knowledge Corridor Program, allowing eligible Pakistani/AJK nationals to apply online for admission to top‑100 QS‑ranked U.S. universities, with application deadlines on 30 October 2026 and 30 March 2027.",
   "sources": [
     {
       "url": "https://admission.uet.edu.pk/news/40",
@@ -19,16 +19,10 @@
       "quote": "Application deadlines are 30 October 2026 for Spring/Summer 2027 intake and 30 March 2027 for Fall 2027 intake."
     },
     {
-      "field": "cycles[1].dates.deadline",
-      "value": "2027-03-30",
-      "sourceUrl": "https://admission.uet.edu.pk/news/40",
-      "quote": "Application deadlines are 30 October 2026 for Spring/Summer 2027 intake and 30 March 2027 for Fall 2027 intake."
-    },
-    {
       "field": "guide.steps",
-      "value": "Eligible candidates may apply online through the HEC Scholarship Portal.",
+      "value": "Apply online through the HEC Scholarship Portal.",
       "sourceUrl": "https://admission.uet.edu.pk/news/40",
-      "quote": "Eligible candidates may apply online through the HEC Scholarship Portal."
+      "quote": "Eligible candidates may apply online through the HEC Scholarship Portal. Application deadlines are 30 October 2026 for Spring/Summer 2027 intake and 30 March 2027 for Fall 2027 intake."
     }
   ],
   "verifier": {
@@ -36,36 +30,27 @@
     "problems": [
       {
         "field": "cycles[0].status",
-        "problem": "The deadline 2026-10-30 has passed as of today (2026-12-27), so the status must be closed."
-      },
-      {
-        "field": "applicantStages",
-        "problem": "The scholarship is for PhD studies, so the applicant stage should be master, not master (which is already correct, but verify if it should be bachelor if the program allows direct entry; however, based on the PhD level, master is the standard prerequisite)."
+        "problem": "The deadline of 2026-10-30 has passed as of today (2026-12-28), so the status must be closed."
       }
     ],
     "fixes": {},
     "passedFields": [
       "fundedLevels",
-      "fields",
       "eligibility.nationalities",
-      "eligibility.other",
       "guide.steps",
-      "details",
       "cycles[0].dates.deadline",
-      "cycles[0].label",
-      "cycles[1].dates.deadline",
-      "cycles[1].label"
+      "cycles[0].label"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:8",
-    "warning": "same-provider-key",
-    "independent": false
+    "warning": null,
+    "independent": true
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 7578,
-    "outputTokens": 2192
+    "inputTokens": 7132,
+    "outputTokens": 2971
   }
 }
