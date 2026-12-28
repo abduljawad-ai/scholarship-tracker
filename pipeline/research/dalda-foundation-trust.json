@@ -1,7 +1,7 @@
 {
   "programId": "dalda-foundation-trust",
   "seedId": "dalda-foundation-scholarships",
-  "researchedAt": "2026-12-27T22:17:57.268Z",
+  "researchedAt": "2026-12-28T22:18:00.318Z",
   "notes": "Direct read of the official page.",
   "sources": [
     {
@@ -32,7 +32,7 @@
     "problems": [
       {
         "field": "cycles[0].status",
-        "problem": "The status is null, but the deadline (October 30th) has passed relative to today's date (2026-12-28)."
+        "problem": "The status is null but the deadline (October 30th) has passed for the current year (2026-12-29), so it should be marked as closed."
       },
       {
         "field": "cycles[0].dates.opens",
@@ -58,6 +58,6 @@
     "fetches": 1,
     "searches": 0,
     "inputTokens": 1893,
-    "outputTokens": 223
+    "outputTokens": 228
   }
 }
