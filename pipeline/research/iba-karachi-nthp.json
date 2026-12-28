@@ -1,7 +1,7 @@
 {
   "programId": "iba-karachi-nthp",
   "seedId": "iba-karachi-nthp",
-  "researchedAt": "2026-12-27T22:17:57.268Z",
+  "researchedAt": "2026-12-28T22:18:00.318Z",
   "notes": "Direct read of the official page.",
   "sources": [
     {
@@ -129,15 +129,17 @@
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].dates.deadline",
-        "problem": "The deadline 2027-12-15 is inconsistent with the provided excerpt which states the form is open until 15 December 2027, but the context of the cycle 2027 implies a standard academic year deadline. However, checking the excerpt for cycle 2027, it explicitly says 15 December 2027. Wait, the excerpt says '7 October 2026 to 15 December 2027'. This is a very long duration. I will accept the date as per the excerpt but flag the cycle logic."
+        "field": "cycles[0].dates.resultsDate",
+        "problem": "The results date 2027-02-01 is in the past relative to the cycle deadline of 2027-12-15, and the source excerpt for the 2027 cycle results date is not clearly linked to the 2027-12-15 deadline."
       },
       {
         "field": "cycles[1].dates.deadline",
-        "problem": "The deadline 2027-02-01 is in the past relative to the current date 2026-12-28, but the cycle status is null. It should be marked as closed."
+        "problem": "The deadline 2027-02-01 is in the past relative to today (2026-12-29) but the status is null instead of closed."
       }
     ],
-    "fixes": {},
+    "fixes": {
+      "cycles[0].dates.resultsDate": null
+    },
     "passedFields": [
       "fundedLevels",
       "applicantStages",
@@ -145,7 +147,7 @@
       "eligibility.other",
       "funding.otherBenefits",
       "cycles[0].dates.opens",
-      "cycles[0].dates.resultsDate",
+      "cycles[0].dates.deadline",
       "cycles[0].apply.url",
       "cycles[0].label",
       "cycles[1].dates.opens",
@@ -162,6 +164,6 @@
     "fetches": 1,
     "searches": 0,
     "inputTokens": 3551,
-    "outputTokens": 266
+    "outputTokens": 217
   }
 }
