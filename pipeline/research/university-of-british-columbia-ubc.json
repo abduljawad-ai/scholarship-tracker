@@ -1,7 +1,7 @@
 {
   "programId": "university-of-british-columbia-ubc",
   "seedId": "ubc-international-scholars-program",
-  "researchedAt": "2026-12-27T22:17:57.268Z",
+  "researchedAt": "2026-12-28T22:18:00.318Z",
   "notes": "Direct read of the official page.",
   "sources": [
     {
@@ -68,6 +68,18 @@
       {
         "field": "applicantStages",
         "problem": "The field is empty but the program is for students entering from secondary school."
+      },
+      {
+        "field": "fields",
+        "problem": "The field is empty but the program is for undergraduate degrees."
+      },
+      {
+        "field": "eligibility.nationalities",
+        "problem": "The field is empty but the program is for international students."
+      },
+      {
+        "field": "eligibility.minDegree",
+        "problem": "The field is null but the program requires secondary school graduation."
       }
     ],
     "fixes": {
@@ -92,6 +104,6 @@
     "fetches": 1,
     "searches": 0,
     "inputTokens": 3103,
-    "outputTokens": 128
+    "outputTokens": 244
   }
 }
