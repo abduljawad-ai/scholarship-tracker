@@ -1,8 +1,8 @@
 {
   "programId": "hec-announces-phd-scholarships-2027-under-the-u-s-pakistan-k-2026",
   "seedId": "program:hec-announces-phd-scholarships-2027-under-the-u-s-pakistan-k-2026",
-  "researchedAt": "2026-12-27T22:17:57.268Z",
-  "notes": "The Higher Education Commission (HEC) of Pakistan announced PhD Scholarships for 2027 under the U.S.-Pakistan Knowledge Corridor Program, allowing eligible Pakistani/AJK nationals to apply online for admission to top‑100 QS‑ranked U.S. universities, with application deadlines on 30 October 2026 and 30 March 2027.",
+  "researchedAt": "2026-12-28T22:18:00.318Z",
+  "notes": "The HEC PhD Scholarships 2027 under the U.S.-Pakistan Knowledge Corridor Program provides funding for Pakistani/AJK nationals to pursue PhD studies at top 100 QS World-Ranked U.S. universities. Applications are submitted via the HEC Scholarship Portal with specific deadlines for Spring/Summer and Fall 2027 intakes.",
   "sources": [
     {
       "url": "https://admission.uet.edu.pk/news/40",
@@ -19,38 +19,61 @@
       "quote": "Application deadlines are 30 October 2026 for Spring/Summer 2027 intake and 30 March 2027 for Fall 2027 intake."
     },
     {
-      "field": "guide.steps",
-      "value": "Apply online through the HEC Scholarship Portal.",
+      "field": "cycles[1].dates.deadline",
+      "value": "2027-03-30",
       "sourceUrl": "https://admission.uet.edu.pk/news/40",
-      "quote": "Eligible candidates may apply online through the HEC Scholarship Portal. Application deadlines are 30 October 2026 for Spring/Summer 2027 intake and 30 March 2027 for Fall 2027 intake."
+      "quote": "Application deadlines are 30 October 2026 for Spring/Summer 2027 intake and 30 March 2027 for Fall 2027 intake."
+    },
+    {
+      "field": "guide.steps",
+      "value": "Eligible candidates may apply online through the HEC Scholarship Portal.",
+      "sourceUrl": "https://admission.uet.edu.pk/news/40",
+      "quote": "Eligible candidates may apply online through the HEC Scholarship Portal."
+    },
+    {
+      "field": "eligibility.other",
+      "value": "Eligible Pakistani/AJK nationals",
+      "sourceUrl": "https://admission.uet.edu.pk/news/40",
+      "quote": "Eligible Pakistani/AJK nationals are invited to apply online through the HEC Scholarship Portal before the respective application deadlines."
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
+        "field": "applicantStages",
+        "problem": "The draft lists 'master' as the applicant stage for a PhD scholarship, but the page does not specify the required degree level for applicants, and it is common for PhD programs to accept bachelor's degree holders as well."
+      },
+      {
         "field": "cycles[0].status",
-        "problem": "The deadline of 2026-10-30 has passed as of today (2026-12-28), so the status must be closed."
+        "problem": "The deadline 2026-10-30 is in the past relative to today's date (2026-12-29), so the status should be 'closed' instead of 'upcoming'."
       }
     ],
-    "fixes": {},
+    "fixes": {
+      "applicantStages": []
+    },
     "passedFields": [
       "fundedLevels",
+      "fields",
       "eligibility.nationalities",
+      "eligibility.other",
       "guide.steps",
+      "details",
       "cycles[0].dates.deadline",
-      "cycles[0].label"
+      "cycles[0].label",
+      "cycles[1].dates.deadline",
+      "cycles[1].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
-    "warning": null,
-    "independent": true
+    "keyLabel": "gemini:1",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 7132,
-    "outputTokens": 2971
+    "inputTokens": 7695,
+    "outputTokens": 2406
   }
 }
