@@ -763,7 +763,7 @@
         "2026-12-26": 38,
         "2026-12-27": 46,
         "2026-12-28": 35,
-        "2026-12-29": 5
+        "2026-12-29": 6
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -794,7 +794,7 @@
         "2026-12-26": 112196,
         "2026-12-27": 129119,
         "2026-12-28": 102376,
-        "2026-12-29": 15825
+        "2026-12-29": 22775
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -870,7 +870,7 @@
             "2026-12-26": 12,
             "2026-12-27": 16,
             "2026-12-28": 12,
-            "2026-12-29": 2
+            "2026-12-29": 3
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -901,7 +901,7 @@
             "2026-12-26": 32514,
             "2026-12-27": 41451,
             "2026-12-28": 30976,
-            "2026-12-29": 4764
+            "2026-12-29": 11714
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -7742,9 +7742,10 @@
       "seedId": "commonwealth-shared-scholarships-uk",
       "programId": "commonwealth-shared-scholarships",
       "status": "published",
-      "verification": "partial",
+      "verification": "passed",
       "passedFields": [
         "fundedLevels",
+        "applicantStages",
         "eligibility.nationalities",
         "eligibility.other",
         "funding.type",
@@ -7757,7 +7758,7 @@
         "cycles[0].dates.deadline",
         "cycles[0].label"
       ],
-      "attempts": 42,
+      "attempts": 43,
       "notes": "Direct read of the official page.",
       "sources": [
         "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/",
@@ -7768,14 +7769,14 @@
         "https://cscuk.fcdo.gov.uk/apply/": "f4e25790ee3db4ddacd10fa18d99e4fe7c6e7b621de819ab33a8682e0e27a547",
         "https://cscuk.fcdo.gov.uk/scholarships-filter-search/": "ab45d0f9e27ddcd5e2f5a7702d60f7f64cc364605b72fd286cfdf1b8fa8b3d40"
       },
-      "lastResearchedAt": "2026-12-27T22:17:57.268Z",
-      "turns": 141,
-      "fetches": 77,
+      "lastResearchedAt": "2026-12-28T22:18:00.318Z",
+      "turns": 142,
+      "fetches": 79,
       "searches": 9,
-      "inputTokens": 342470,
-      "outputTokens": 89169,
+      "inputTokens": 349398,
+      "outputTokens": 89191,
       "lastError": null,
-      "updatedAt": "2026-12-27T22:17:57.268Z"
+      "updatedAt": "2026-12-28T22:18:00.318Z"
     },
     "knight-hennessy-scholars-stanford": {
       "seedId": "knight-hennessy-scholars-stanford",
@@ -8094,7 +8095,7 @@
     "ghulam-ishaq-khan-institute-of-engineering-sciences-and-tech": {
       "seedId": "giki-undergraduate-scholarships",
       "programId": "ghulam-ishaq-khan-institute-of-engineering-sciences-and-tech",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -8104,7 +8105,7 @@
         "cycles[0].label",
         "applicantStages"
       ],
-      "attempts": 26,
+      "attempts": 27,
       "notes": "Direct read of the official page.",
       "sources": [
         "https://giki.edu.pk/admissions/admissions-undergraduates/scholarships-fa/",
@@ -8121,7 +8122,7 @@
       "inputTokens": 211476,
       "outputTokens": 54735,
       "lastError": null,
-      "updatedAt": "2026-12-27T22:17:57.268Z"
+      "updatedAt": "2026-12-28T22:18:00.318Z"
     },
     "national-university-of-computer-and-emerging-sciences-fast-n": {
       "seedId": "fast-nuces-financial-aid-study-loans",
