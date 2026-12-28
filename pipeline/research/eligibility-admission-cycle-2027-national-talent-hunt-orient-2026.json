@@ -1,8 +1,8 @@
 {
   "programId": "eligibility-admission-cycle-2027-national-talent-hunt-orient-2026",
-  "seedId": "candidate:eligibility-admission-cycle-2027-national-talent-hunt-orient-2026",
-  "researchedAt": "2026-12-21T22:17:57.979Z",
-  "notes": "The National Talent Hunt Orientation Program (NTHP) at IBA Karachi is an orientation program for financially deserving students who have completed their HSSC-I examination with at least 80% marks. The program targets students from specific districts across Pakistan, providing them with orientation and preparation for the IBA admission process.",
+  "seedId": "program:eligibility-admission-cycle-2027-national-talent-hunt-orient-2026",
+  "researchedAt": "2026-12-28T22:18:00.318Z",
+  "notes": "The IBA National Talent Hunt Program (NTHP) Orientation is a financial aid initiative for deserving students in Pakistan, specifically targeting those who have achieved 80% or above in their HSSC-I examinations. The program is offered in collaboration with various partners, including OGDC, and is designed to support students from specific districts across Punjab, Khyber Pakhtunkhwa, Balochistan, and Sindh.",
   "sources": [
     {
       "url": "https://nthp.iba.edu.pk/eligibility-cycle2027.php",
@@ -13,16 +13,10 @@
   ],
   "support": [
     {
-      "field": "eligibility.minMarks",
-      "value": "80%",
+      "field": "eligibility.other",
+      "value": "80% or above marks in HSSC-I examination from any Board of Secondary & Intermediate Education of Pakistan in the year 2026.",
       "sourceUrl": "https://nthp.iba.edu.pk/eligibility-cycle2027.php",
       "quote": "80% or above marks in HSSC-I examination from any Board of Secondary & Intermediate Education of Pakistan in the year 2026."
-    },
-    {
-      "field": "eligibility.other",
-      "value": "Financially deserving",
-      "sourceUrl": "https://nthp.iba.edu.pk/eligibility-cycle2027.php",
-      "quote": "Financially deserving students eligible:"
     }
   ],
   "verifier": {
@@ -30,16 +24,16 @@
     "problems": [
       {
         "field": "funding.type",
-        "problem": "The page indicates this is a scholarship/financial aid program, but the type is set to unknown."
+        "problem": "The page indicates this is a scholarship/financial aid program, not unknown."
       },
       {
         "field": "funding.tuitionCovered",
-        "problem": "The page mentions financial aid and the program is a talent hunt/scholarship, implying tuition coverage, but it is set to false."
+        "problem": "The program is a talent hunt/financial aid program; tuition coverage status should be verified or set to null if not explicitly stated."
       }
     ],
     "fixes": {
       "funding.type": "scholarship",
-      "funding.tuitionCovered": true
+      "funding.tuitionCovered": null
     },
     "passedFields": [
       "fundedLevels",
@@ -55,15 +49,15 @@
       "funding.tuitionCovered"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key",
     "independent": false
   },
   "usage": {
-    "turns": 3,
+    "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 7302,
-    "outputTokens": 1998
+    "inputTokens": 4563,
+    "outputTokens": 1016
   }
 }
