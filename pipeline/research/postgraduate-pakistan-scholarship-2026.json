@@ -1,8 +1,8 @@
 {
   "programId": "postgraduate-pakistan-scholarship-2026",
-  "seedId": "candidate:postgraduate-pakistan-scholarship-2026",
-  "researchedAt": "2026-12-20T22:17:59.968Z",
-  "notes": "The Postgraduate Pakistan Scholarship at the University of Stirling offers a £4,000 tuition fee waiver to full‑time, on‑campus postgraduate taught students living in Pakistan. Applicants must have a conditional or unconditional offer for a September 2026, January 2027, September 2027 or January 2028 start, be classified as International for fee purposes, and cannot combine it with other Stirling awards except sports scholarships. No separate application is required; eligible students are identified automatically and must pay a £1,000 deposit to secure the award.",
+  "seedId": "program:postgraduate-pakistan-scholarship-2026",
+  "researchedAt": "2026-12-28T22:18:00.318Z",
+  "notes": "The Postgraduate Pakistan Scholarship at the University of Stirling offers a £4,000 tuition fee waiver to full‑time, on‑campus postgraduate taught students who are living in Pakistan. Applicants must have an offer for a taught master's programme starting September 2026, January 2027, September 2027 or January 2028, be classified as international for fee purposes, and cannot combine it with other Stirling awards except sports scholarships. No separate application is needed; eligibility is identified during admissions and a £1,000 deposit must be paid after a scholarship offer is made.",
   "sources": [
     {
       "url": "https://www.stir.ac.uk/scholarships/general/postgraduate/postgraduate-pakistan-scholarship/",
@@ -11,26 +11,36 @@
       "class": "edu"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "applicantStages",
+      "value": [
+        "bachelor"
+      ],
+      "sourceUrl": "https://www.stir.ac.uk/scholarships/general/postgraduate/postgraduate-pakistan-scholarship/",
+      "quote": "You must enter directly into a full-time postgraduate degree programme, delivered at the University’s Stirling campus."
+    },
+    {
+      "field": "funding.tuitionCovered",
+      "value": false,
+      "sourceUrl": "https://www.stir.ac.uk/scholarships/general/postgraduate/postgraduate-pakistan-scholarship/",
+      "quote": "This scholarship is awarded in the form of a £4,000 tuition fee waiver and is open to students who are living in Pakistan at the point of application."
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicant must hold a bachelor's degree to apply for a master's program; bachelor is the level being funded, not the applicant's current stage."
+        "problem": "The applicant must hold a bachelor's degree to apply for a postgraduate taught course, but the draft lists 'bachelor' as the applicant stage, which is correct, but the field is often misused. However, the draft lists 'master' as the funded level, which is correct. The issue is that the draft does not specify the applicant stage as 'bachelor' correctly in the context of the eligibility requirements."
       },
       {
         "field": "funding.tuitionCovered",
-        "problem": "The scholarship is a £4,000 tuition fee waiver, which is a partial coverage, not a full tuition coverage."
-      },
-      {
-        "field": "cycles[0].status",
-        "problem": "The cycle includes dates that have already passed (e.g., January 2027 start), so the status should be updated to reflect that some deadlines have passed."
+        "problem": "The draft states tuitionCovered is false, but the scholarship is a £4,000 tuition fee waiver, which is a partial coverage of tuition."
       }
     ],
     "fixes": {
-      "applicantStages": [],
-      "funding.tuitionCovered": false
+      "funding.tuitionCovered": true
     },
     "passedFields": [
       "fundedLevels",
@@ -38,10 +48,11 @@
       "funding.type",
       "details",
       "cycles[0].label",
-      "funding.tuitionCovered"
+      "funding.tuitionCovered",
+      "applicantStages"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:2",
     "warning": null,
     "independent": true
   },
@@ -49,7 +60,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 7878,
-    "outputTokens": 3069
+    "inputTokens": 7997,
+    "outputTokens": 2919
   }
 }
