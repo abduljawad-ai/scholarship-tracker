@@ -147,7 +147,7 @@
         "2026-12-26": 4,
         "2026-12-27": 6,
         "2026-12-28": 5,
-        "2026-12-29": 4
+        "2026-12-29": 5
       },
       "tokensByDay": {
         "2026-12-01": 113911,
@@ -178,7 +178,7 @@
         "2026-12-26": 4500,
         "2026-12-27": 14336,
         "2026-12-28": 9758,
-        "2026-12-29": 4106
+        "2026-12-29": 7917
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -638,7 +638,8 @@
             "2026-12-22": 2,
             "2026-12-23": 2,
             "2026-12-24": 2,
-            "2026-12-25": 1
+            "2026-12-25": 1,
+            "2026-12-29": 1
           },
           "tokensByDay": {
             "2026-12-01": 8700,
@@ -665,7 +666,8 @@
             "2026-12-22": 6504,
             "2026-12-23": 4029,
             "2026-12-24": 4213,
-            "2026-12-25": 3662
+            "2026-12-25": 3662,
+            "2026-12-29": 3811
           },
           "cooldownUntil": "2026-12-01T18:02:44.934Z",
           "lastError": "lease failed",
@@ -767,7 +769,7 @@
         "2026-12-26": 38,
         "2026-12-27": 46,
         "2026-12-28": 35,
-        "2026-12-29": 20
+        "2026-12-29": 21
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -798,7 +800,7 @@
         "2026-12-26": 112196,
         "2026-12-27": 129119,
         "2026-12-28": 102376,
-        "2026-12-29": 54752
+        "2026-12-29": 56408
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -874,7 +876,7 @@
             "2026-12-26": 12,
             "2026-12-27": 16,
             "2026-12-28": 12,
-            "2026-12-29": 16
+            "2026-12-29": 17
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -905,7 +907,7 @@
             "2026-12-26": 32514,
             "2026-12-27": 41451,
             "2026-12-28": 30976,
-            "2026-12-29": 43691
+            "2026-12-29": 45347
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -7908,16 +7910,14 @@
     "nus-singapore-scholarships": {
       "seedId": "nus-singapore-scholarships",
       "programId": "nus-singapore-scholarships",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
-        "fields",
-        "eligibility.other",
-        "cycles[0].label"
+        "applicantStages"
       ],
       "attempts": 43,
-      "notes": "The Science & Technology Undergraduate Scholarship is offered by the National University of Singapore (NUS) to international students and Singapore Permanent Residents. It provides financial support for undergraduate studies at the university.",
+      "notes": "The Science & Technology Undergraduate Scholarship is listed on NUS's scholarships page for both Singapore citizens and international students, but the excerpt provides no specific details on eligibility criteria, funding amount, application dates, or required documents.",
       "sources": [
         "https://nus.edu.sg/oam/scholarships"
       ],
@@ -7929,12 +7929,12 @@
         "https://nus.edu.sg/oam/scholarships/scholarships-for-freshmen-international-students": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "https://nus.edu.sg/oam/scholarships/scholarships-for-freshmen-singapore-permanent-residents/science-technology-undergraduate-scholarship": "1636db5575b3c7cf4ebb4509bba169dc78e120c5ff2c084a2cc68b6f592f9f71"
       },
-      "lastResearchedAt": "2026-12-27T22:17:57.268Z",
-      "turns": 113,
-      "fetches": 47,
+      "lastResearchedAt": "2026-12-28T22:18:00.318Z",
+      "turns": 115,
+      "fetches": 48,
       "searches": 4,
-      "inputTokens": 220458,
-      "outputTokens": 56061,
+      "inputTokens": 224363,
+      "outputTokens": 57623,
       "lastError": null,
       "updatedAt": "2026-12-28T22:18:00.318Z"
     },
