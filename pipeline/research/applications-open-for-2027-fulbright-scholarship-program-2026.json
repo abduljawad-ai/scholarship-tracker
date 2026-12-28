@@ -1,7 +1,7 @@
 {
   "programId": "applications-open-for-2027-fulbright-scholarship-program-2026",
   "seedId": "program:applications-open-for-2027-fulbright-scholarship-program-2026",
-  "researchedAt": "2026-12-27T22:17:57.268Z",
+  "researchedAt": "2026-12-28T22:18:00.318Z",
   "notes": "The 2027 Fulbright Student Program, managed by the United States Educational Foundation in Pakistan (USEFP), provides funding for graduate studies in the United States for Pakistani students. The program covers tuition, living expenses, insurance, and air travel, and is open to all fields of study except clinical medicine.",
   "sources": [
     {
@@ -25,10 +25,10 @@
       "quote": "The application portal is open at www.usefp.org."
     },
     {
-      "field": "guide.steps",
-      "value": "Candidates must apply at USEFP website by April 1, 2026",
+      "field": "cycles[0].apply.url",
+      "value": "https://www.usefp.org",
       "sourceUrl": "https://tribune.com.pk/story/2593609/applications-open-for-2027-fulbright-scholarship-program",
-      "quote": "Candidates must apply at USEFP website by April 1, 2026"
+      "quote": "The application portal is open at www.usefp.org."
     }
   ],
   "verifier": {
@@ -36,14 +36,19 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicantStages field is incorrectly set to 'bachelor' for a program that funds master and PhD degrees. The applicant must hold a bachelor's degree to apply for a master's, or a master's for a PhD."
+        "problem": "The applicant stage for a master's degree should be 'bachelor', but for a PhD it should be 'master'. The current draft only lists 'bachelor'."
+      },
+      {
+        "field": "cycles[0].apply.url",
+        "problem": "The URL must use https."
       }
     ],
     "fixes": {
       "applicantStages": [
         "bachelor",
         "master"
-      ]
+      ],
+      "cycles[0].apply.url": "https://www.usefp.org"
     },
     "passedFields": [
       "fundedLevels",
@@ -52,15 +57,14 @@
       "eligibility.other",
       "funding.type",
       "funding.otherBenefits",
-      "guide.steps",
       "details",
       "cycles[0].dates.deadline",
-      "cycles[0].apply.url",
       "cycles[0].label",
-      "applicantStages"
+      "applicantStages",
+      "cycles[0].apply.url"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -68,7 +72,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 7773,
-    "outputTokens": 2255
+    "inputTokens": 7469,
+    "outputTokens": 2053
   }
 }
