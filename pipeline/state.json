@@ -147,7 +147,7 @@
         "2026-12-26": 4,
         "2026-12-27": 6,
         "2026-12-28": 5,
-        "2026-12-29": 3
+        "2026-12-29": 4
       },
       "tokensByDay": {
         "2026-12-01": 113911,
@@ -178,7 +178,7 @@
         "2026-12-26": 4500,
         "2026-12-27": 14336,
         "2026-12-28": 9758,
-        "2026-12-29": 3599
+        "2026-12-29": 4106
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -573,7 +573,8 @@
             "2026-12-23": 2,
             "2026-12-24": 2,
             "2026-12-25": 1,
-            "2026-12-27": 1
+            "2026-12-27": 1,
+            "2026-12-29": 1
           },
           "tokensByDay": {
             "2026-12-01": 9154,
@@ -601,7 +602,8 @@
             "2026-12-23": 1045,
             "2026-12-24": 4346,
             "2026-12-25": 3315,
-            "2026-12-27": 4022
+            "2026-12-27": 4022,
+            "2026-12-29": 507
           },
           "cooldownUntil": "2026-12-01T18:02:01.890Z",
           "lastError": "lease failed",
@@ -765,7 +767,7 @@
         "2026-12-26": 38,
         "2026-12-27": 46,
         "2026-12-28": 35,
-        "2026-12-29": 12
+        "2026-12-29": 14
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -796,7 +798,7 @@
         "2026-12-26": 112196,
         "2026-12-27": 129119,
         "2026-12-28": 102376,
-        "2026-12-29": 36871
+        "2026-12-29": 40920
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -872,7 +874,7 @@
             "2026-12-26": 12,
             "2026-12-27": 16,
             "2026-12-28": 12,
-            "2026-12-29": 9
+            "2026-12-29": 11
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -903,7 +905,7 @@
             "2026-12-26": 32514,
             "2026-12-27": 41451,
             "2026-12-28": 30976,
-            "2026-12-29": 25810
+            "2026-12-29": 29859
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -7481,13 +7483,16 @@
     "higher-education-commission-hec-pakistan-pm-youth-programme": {
       "seedId": "hec-pmnls-laptop-scheme",
       "programId": "higher-education-commission-hec-pakistan-pm-youth-programme",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
+        "applicantStages",
         "fields",
         "eligibility.nationalities",
+        "eligibility.other",
         "funding.type",
+        "funding.otherBenefits",
         "cycles[0].label"
       ],
       "attempts": 17,
@@ -7500,12 +7505,12 @@
         "https://www.hec.gov.pk/english/services/students/pmnls/Pages/default.aspx": "a0a34c3d0539aaecc3a78563a8f749061c02e35b331a69f89a92527c323c2876",
         "https://pmyp.gov.pk/": "cae58c5b7c2ee807a181c0ff591f60d72b6977e62c1686429d986e112278b1ac"
       },
-      "lastResearchedAt": "2026-12-27T22:17:57.268Z",
-      "turns": 54,
-      "fetches": 16,
+      "lastResearchedAt": "2026-12-28T22:18:00.318Z",
+      "turns": 57,
+      "fetches": 17,
       "searches": 1,
-      "inputTokens": 76333,
-      "outputTokens": 21245,
+      "inputTokens": 80008,
+      "outputTokens": 22126,
       "lastError": null,
       "updatedAt": "2026-12-28T22:18:00.318Z"
     },
@@ -8767,10 +8772,10 @@
     "international-cooperation-and-development-fund-taiwanicdf": {
       "seedId": "taiwan-icdf-higher-education-scholarship",
       "programId": "international-cooperation-and-development-fund-taiwanicdf",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [],
-      "attempts": 42,
+      "attempts": 43,
       "notes": "Direct read of the official page.",
       "sources": [
         "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2"
@@ -8794,7 +8799,7 @@
       "inputTokens": 293927,
       "outputTokens": 71559,
       "lastError": null,
-      "updatedAt": "2026-12-27T22:17:57.268Z"
+      "updatedAt": "2026-12-28T22:18:00.318Z"
     },
     "ytb-islamic-development-bank-isdb-joint-scholarship-program-": {
       "seedId": "program:ytb-islamic-development-bank-isdb-joint-scholarship-program-",
