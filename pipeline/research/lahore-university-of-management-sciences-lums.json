@@ -1,7 +1,7 @@
 {
   "programId": "lahore-university-of-management-sciences-lums",
   "seedId": "lums-financial-aid-program",
-  "researchedAt": "2026-12-27T22:17:57.268Z",
+  "researchedAt": "2026-12-28T22:18:00.318Z",
   "notes": "The Lahore University of Management Sciences (LUMS) provides financial aid and scholarship opportunities for students, including the National Outreach Programme. The official website serves as the primary portal for information regarding admissions and financial support, though specific application deadlines and detailed eligibility criteria are not explicitly listed in the provided excerpts.",
   "sources": [
     {
@@ -30,16 +30,14 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicantStages field incorrectly lists bachelor and master as current stages for a financial aid program that supports students already admitted to those programs; the current stages should reflect the student's status at the time of application."
+        "problem": "The applicantStages field incorrectly includes bachelor and master, which are the same as the fundedLevels. Financial aid for students already enrolled in a level should be specified, but the current draft lists them as applicant stages for entry."
       },
       {
-        "field": "funding.type",
-        "problem": "The funding type is unknown, but the page mentions financial aid and scholarships, which should be categorized if possible or set to null if not explicitly defined as a specific type."
+        "field": "cycles[0].status",
+        "problem": "The status is set to upcoming, but there is no evidence of an active or upcoming application cycle on the provided pages."
       }
     ],
-    "fixes": {
-      "funding.type": null
-    },
+    "fixes": {},
     "passedFields": [
       "fundedLevels",
       "fields",
@@ -47,8 +45,7 @@
       "eligibility.other",
       "details",
       "cycles[0].apply.url",
-      "cycles[0].label",
-      "funding.type"
+      "cycles[0].label"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:2",
@@ -59,7 +56,7 @@
     "turns": 3,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 5818,
-    "outputTokens": 980
+    "inputTokens": 5804,
+    "outputTokens": 965
   }
 }
