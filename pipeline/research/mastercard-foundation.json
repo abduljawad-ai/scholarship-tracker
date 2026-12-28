@@ -1,8 +1,8 @@
 {
   "programId": "mastercard-foundation",
   "seedId": "mastercard-foundation-scholars-program",
-  "researchedAt": "2026-12-21T22:17:57.979Z",
-  "notes": "The Mastercard Foundation Scholars Program provides comprehensive financial, academic, and psychosocial support to students from underrepresented backgrounds. The program is implemented through a network of partner universities and NGOs, which manage their own application processes, deadlines, and eligibility criteria. The foundation does not provide direct financial support to individuals outside of these specific partner-managed programs.",
+  "researchedAt": "2026-12-28T22:18:00.318Z",
+  "notes": "Direct read of the official page.",
   "sources": [
     {
       "url": "https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/",
@@ -13,49 +13,100 @@
   ],
   "support": [
     {
-      "field": "guide.steps",
-      "value": "Check the Program website of the partner institution(s) of your choice for the specific deadline.",
+      "field": "details",
+      "value": [
+        {
+          "type": "paragraph",
+          "heading": "Program Overview",
+          "text": "The Mastercard Foundation Scholars Program is a global initiative designed to develop the next generation of transformative leaders by enabling highly talented, service-oriented young people to pursue higher education and cultivate their leadership potential."
+        }
+      ],
       "sourceUrl": "https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/",
-      "quote": "Please check the Program website of the partner institution(s) of your choice for the specific deadline."
+      "quote": "The Mastercard Foundation Scholars Program is a global initiative designed to develop the next generation of transformative leaders by enabling highly talented, service-oriented young people to pursue higher education and cultivate their leadership potential."
+    },
+    {
+      "field": "fundedLevels",
+      "value": [
+        "bachelor",
+        "master"
+      ],
+      "sourceUrl": "https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/",
+      "quote": "Yes and no. The Mastercard Foundation Scholars Program provides scholarships at the secondary, undergraduate, and master’s levels. However, scholarships are not currently available to PhD candidates."
+    },
+    {
+      "field": "eligibility.other",
+      "value": [
+        "Our partner institutions are primarily in Africa, but we also have partners in North and Central America, Europe, and the Middle East."
+      ],
+      "sourceUrl": "https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/",
+      "quote": "Our partner institutions are primarily in Africa, but we also have partners in North and Central America, Europe, and the Middle East."
+    },
+    {
+      "field": "eligibility.other",
+      "value": [
+        "The Mastercard Foundation Scholars Program is implemented through our partner universities and NGOs that serve young people from underrepresented backgrounds. The application process and decision-making are managed by each partner university in the Mastercard Foundation Scholars Program."
+      ],
+      "sourceUrl": "https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/",
+      "quote": "The Mastercard Foundation Scholars Program is implemented through our partner universities and NGOs that serve young people from underrepresented backgrounds. The application process and decision-making are managed by each partner university in the Mastercard Foundation Scholars Program."
+    },
+    {
+      "field": "funding.otherBenefits",
+      "value": [
+        "tuition fees",
+        "accommodation",
+        "books and other academic materials",
+        "mentoring",
+        "counselling",
+        "leadership development",
+        "a return air ticket to a Scholar’s country of origin, if necessary"
+      ],
+      "sourceUrl": "https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/",
+      "quote": "The Mastercard Foundation Scholars Program provides financial, psychosocial, and academic support to Mastercard Foundation Scholars. Financial support includes, but is not limited to, tuition fees, accommodation, books and other academic materials, mentoring, counselling, leadership development, and a return air ticket to a Mastercard Foundation Scholar’s country of origin, if necessary."
+    },
+    {
+      "field": "guide.steps",
+      "value": [
+        "Apply through one of the partner universities; the application process and decision-making are managed by the partners."
+      ],
+      "sourceUrl": "https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/",
+      "quote": "The Mastercard Foundation Scholars Program is managed through our partner universities and non-governmental organizations. The application process and decision-making are managed by our partners. If you are interested in becoming a Mastercard Foundation Scholar, please apply through one of the partner universities."
     },
     {
       "field": "guide.tips",
-      "value": "The application process and decision-making are managed by each partner university in the Mastercard Foundation Scholars Program.",
+      "value": [
+        "Each partner sets its own deadline; check the partner institution's website for the specific deadline."
+      ],
       "sourceUrl": "https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/",
-      "quote": "The application process and decision-making are managed by each partner university in the Mastercard Foundation Scholars Program."
+      "quote": "Each partner in the Mastercard Foundation Scholars Program sets their own deadline. Please check the Program website of the partner institution(s) of your choice for the specific deadline."
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "applicantStages",
-        "problem": "The applicantStages field incorrectly includes 'bachelor' as a stage for a program that funds bachelor degrees; it should only reflect the stage prior to the funded level."
+        "field": "cycles",
+        "problem": "The cycles array contains an empty object with null values, which is not useful for a tracker. Since no specific application cycle is provided, the cycles array should be empty."
       }
     ],
     "fixes": {},
     "passedFields": [
       "fundedLevels",
-      "fields",
-      "eligibility.nationalities",
       "eligibility.other",
-      "funding.type",
       "funding.otherBenefits",
       "guide.steps",
       "guide.tips",
-      "details",
-      "cycles[0].label"
+      "details"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
-    "warning": "same-provider-key",
-    "independent": false
+    "keyLabel": "gemini:2",
+    "warning": null,
+    "independent": true
   },
   "usage": {
-    "turns": 3,
+    "turns": 1,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 7735,
-    "outputTokens": 2124
+    "inputTokens": 3183,
+    "outputTokens": 88
   }
 }
