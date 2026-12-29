@@ -1,8 +1,8 @@
 {
   "programId": "applications-open-for-2027-fulbright-scholarship-program-2026",
   "seedId": "program:applications-open-for-2027-fulbright-scholarship-program-2026",
-  "researchedAt": "2026-12-28T22:18:00.318Z",
-  "notes": "The 2027 Fulbright Student Program, managed by the United States Educational Foundation in Pakistan (USEFP), provides funding for graduate studies in the United States for Pakistani students. The program covers tuition, living expenses, insurance, and air travel, and is open to all fields of study except clinical medicine.",
+  "researchedAt": "2026-12-29T22:17:58.973Z",
+  "notes": "The 2027 Fulbright Student Program, managed by the United States Educational Foundation in Pakistan (USEFP), provides funding for graduate studies in the United States for Pakistani students. The program covers tuition, living expenses, insurance, and air travel, with a focus on merit-based selection across all fields of study, excluding clinical medicine.",
   "sources": [
     {
       "url": "https://tribune.com.pk/story/2593609/applications-open-for-2027-fulbright-scholarship-program",
@@ -23,12 +23,6 @@
       "value": "http://www.usefp.org",
       "sourceUrl": "https://tribune.com.pk/story/2593609/applications-open-for-2027-fulbright-scholarship-program",
       "quote": "The application portal is open at www.usefp.org."
-    },
-    {
-      "field": "cycles[0].apply.url",
-      "value": "https://www.usefp.org",
-      "sourceUrl": "https://tribune.com.pk/story/2593609/applications-open-for-2027-fulbright-scholarship-program",
-      "quote": "The application portal is open at www.usefp.org."
     }
   ],
   "verifier": {
@@ -36,11 +30,11 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicant stage for a master's degree should be 'bachelor', but for a PhD it should be 'master'. The current draft only lists 'bachelor'."
+        "problem": "The draft lists 'bachelor' as the applicant stage for a program funding master and PhD degrees. According to the instructions, the applicant stage should be one level below the funded level (e.g., bachelor for master, master for PhD)."
       },
       {
         "field": "cycles[0].apply.url",
-        "problem": "The URL must use https."
+        "problem": "The URL must use https protocol."
       }
     ],
     "fixes": {
@@ -64,15 +58,15 @@
       "cycles[0].apply.url"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key",
     "independent": false
   },
   "usage": {
-    "turns": 3,
+    "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 7469,
-    "outputTokens": 2053
+    "inputTokens": 4692,
+    "outputTokens": 1170
   }
 }
