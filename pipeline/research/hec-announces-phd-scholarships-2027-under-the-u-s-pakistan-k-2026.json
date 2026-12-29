@@ -1,8 +1,8 @@
 {
   "programId": "hec-announces-phd-scholarships-2027-under-the-u-s-pakistan-k-2026",
   "seedId": "program:hec-announces-phd-scholarships-2027-under-the-u-s-pakistan-k-2026",
-  "researchedAt": "2026-12-28T22:18:00.318Z",
-  "notes": "The HEC PhD Scholarships 2027 under the U.S.-Pakistan Knowledge Corridor Program provides funding for Pakistani/AJK nationals to pursue PhD studies at top 100 QS World-Ranked U.S. universities. Applications are submitted via the HEC Scholarship Portal with specific deadlines for Spring/Summer and Fall 2027 intakes.",
+  "researchedAt": "2026-12-29T22:17:58.973Z",
+  "notes": "The Higher Education Commission (HEC) of Pakistan has announced the 2027 PhD scholarships under the U.S.-Pakistan Knowledge Corridor Program, targeting admission to the top 100 QS World-Ranked U.S. universities for eligible Pakistani and AJK nationals.",
   "sources": [
     {
       "url": "https://admission.uet.edu.pk/news/40",
@@ -29,29 +29,21 @@
       "value": "Eligible candidates may apply online through the HEC Scholarship Portal.",
       "sourceUrl": "https://admission.uet.edu.pk/news/40",
       "quote": "Eligible candidates may apply online through the HEC Scholarship Portal."
-    },
-    {
-      "field": "eligibility.other",
-      "value": "Eligible Pakistani/AJK nationals",
-      "sourceUrl": "https://admission.uet.edu.pk/news/40",
-      "quote": "Eligible Pakistani/AJK nationals are invited to apply online through the HEC Scholarship Portal before the respective application deadlines."
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "applicantStages",
-        "problem": "The draft lists 'master' as the applicant stage for a PhD scholarship, but the page does not specify the required degree level for applicants, and it is common for PhD programs to accept bachelor's degree holders as well."
+        "field": "cycles[0].status",
+        "problem": "The deadline 2026-10-30 has passed as of today (2026-12-30), so the status should be closed."
       },
       {
-        "field": "cycles[0].status",
-        "problem": "The deadline 2026-10-30 is in the past relative to today's date (2026-12-29), so the status should be 'closed' instead of 'upcoming'."
+        "field": "applicantStages",
+        "problem": "The scholarship is for PhD studies, which typically requires a Master's degree. The draft lists 'master' as the applicant stage, but the page does not explicitly state the current academic level of the applicant, only that they must be Pakistani/AJK nationals."
       }
     ],
-    "fixes": {
-      "applicantStages": []
-    },
+    "fixes": {},
     "passedFields": [
       "fundedLevels",
       "fields",
@@ -65,7 +57,7 @@
       "cycles[1].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -73,7 +65,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 7695,
-    "outputTokens": 2406
+    "inputTokens": 7593,
+    "outputTokens": 2274
   }
 }
