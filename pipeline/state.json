@@ -792,7 +792,7 @@
         "2026-12-27": 46,
         "2026-12-28": 35,
         "2026-12-29": 44,
-        "2026-12-30": 31
+        "2026-12-30": 32
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -824,7 +824,7 @@
         "2026-12-27": 129119,
         "2026-12-28": 102376,
         "2026-12-29": 121808,
-        "2026-12-30": 89919
+        "2026-12-30": 91774
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -901,7 +901,7 @@
             "2026-12-27": 16,
             "2026-12-28": 12,
             "2026-12-29": 25,
-            "2026-12-30": 10
+            "2026-12-30": 11
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -933,7 +933,7 @@
             "2026-12-27": 41451,
             "2026-12-28": 30976,
             "2026-12-29": 69099,
-            "2026-12-30": 28612
+            "2026-12-30": 30467
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -10795,7 +10795,7 @@
     "hec-announces-phd-scholarships-2027-under-the-u-s-pakistan-k-2026": {
       "seedId": "program:hec-announces-phd-scholarships-2027-under-the-u-s-pakistan-k-2026",
       "programId": "hec-announces-phd-scholarships-2027-under-the-u-s-pakistan-k-2026",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -10809,7 +10809,7 @@
         "cycles[1].dates.deadline",
         "cycles[1].label"
       ],
-      "attempts": 6,
+      "attempts": 7,
       "notes": "The HEC PhD Scholarships 2027 under the U.S.-Pakistan Knowledge Corridor Program provides funding for Pakistani/AJK nationals to pursue PhD studies at top 100 QS World-Ranked U.S. universities. Applications are submitted via the HEC Scholarship Portal with specific deadlines for Spring/Summer and Fall 2027 intakes.",
       "sources": [
         "https://admission.uet.edu.pk/news/40"
@@ -10824,7 +10824,7 @@
       "inputTokens": 37467,
       "outputTokens": 13112,
       "lastError": null,
-      "updatedAt": "2026-12-28T22:18:00.318Z"
+      "updatedAt": "2026-12-29T22:17:58.973Z"
     },
     "hec-paris-scholarships-2026": {
       "seedId": "candidate:hec-paris-scholarships-2026",
@@ -10895,19 +10895,28 @@
     "gates-cambridge-scholarship": {
       "seedId": "program:gates-cambridge-scholarship",
       "programId": "gates-cambridge-scholarship",
-      "status": "researching",
-      "verification": null,
-      "passedFields": [],
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fundedLevels",
+        "funding.type",
+        "details",
+        "cycles[0].label"
+      ],
       "attempts": 1,
-      "notes": null,
-      "sources": [],
-      "sourceHashes": {},
-      "lastResearchedAt": null,
-      "turns": 0,
-      "fetches": 0,
+      "notes": "The Gates Cambridge Scholarship, offered by the Gates Cambridge Trust in the United Kingdom, provides around 70 fully funded postgraduate scholarships each year to outstanding international applicants for any subject at Cambridge. Selection is based on intellectual ability, course choice rationale, commitment to improving lives, and leadership potential.",
+      "sources": [
+        "https://www.gatescambridge.org/programme/the-scholarship/"
+      ],
+      "sourceHashes": {
+        "https://www.gatescambridge.org/programme/the-scholarship/": "ceac254e16dcf2f854748c002fc28756a80291069365e38b83356968675ef9ec"
+      },
+      "lastResearchedAt": "2026-12-29T22:17:58.973Z",
+      "turns": 2,
+      "fetches": 1,
       "searches": 0,
-      "inputTokens": 0,
-      "outputTokens": 0,
+      "inputTokens": 3977,
+      "outputTokens": 1774,
       "lastError": null,
       "updatedAt": "2026-12-29T22:17:58.973Z"
     }
