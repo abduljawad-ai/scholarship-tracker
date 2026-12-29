@@ -1,7 +1,7 @@
 {
   "programId": "iba-karachi-nthp",
   "seedId": "iba-karachi-nthp",
-  "researchedAt": "2026-12-28T22:18:00.318Z",
+  "researchedAt": "2026-12-29T22:17:58.973Z",
   "notes": "Direct read of the official page.",
   "sources": [
     {
@@ -130,15 +130,16 @@
     "problems": [
       {
         "field": "cycles[0].dates.resultsDate",
-        "problem": "The results date 2027-02-01 is in the past relative to the cycle deadline of 2027-12-15, and the source excerpt for the 2027 cycle results date is not clearly linked to the 2027-12-15 deadline."
+        "problem": "The results date 2027-02-01 is for the 2027 cycle, but the deadline for that cycle is 2027-12-15, making the results date impossible."
       },
       {
         "field": "cycles[1].dates.deadline",
-        "problem": "The deadline 2027-02-01 is in the past relative to today (2026-12-29) but the status is null instead of closed."
+        "problem": "The deadline 2027-02-01 is for the 2028 cycle, but the cycle label is 2028, making the date inconsistent."
       }
     ],
     "fixes": {
-      "cycles[0].dates.resultsDate": null
+      "cycles[0].dates.resultsDate": null,
+      "cycles[1].dates.deadline": null
     },
     "passedFields": [
       "fundedLevels",
@@ -164,6 +165,6 @@
     "fetches": 1,
     "searches": 0,
     "inputTokens": 3551,
-    "outputTokens": 217
+    "outputTokens": 196
   }
 }
