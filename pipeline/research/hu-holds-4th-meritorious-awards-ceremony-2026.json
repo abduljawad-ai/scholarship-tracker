@@ -1,8 +1,8 @@
 {
   "programId": "hu-holds-4th-meritorious-awards-ceremony-2026",
   "seedId": "program:hu-holds-4th-meritorious-awards-ceremony-2026",
-  "researchedAt": "2026-12-23T22:17:57.106Z",
-  "notes": "The 4th Annual Meritorious Awards ceremony was held by Habib University in February 2017 to recognize outstanding high‑school students in Karachi and to strengthen university‑school ties. No financial award details, application process, or deadlines are provided on the page.",
+  "researchedAt": "2026-12-29T22:17:58.973Z",
+  "notes": "The Habib University Meritorious Awards are an initiative designed to foster connections between the university and high school communities in Karachi. The program recognizes high-achieving students from selected schools who demonstrate academic excellence, a passion for learning, and respect for their environment. The awards ceremony serves as a platform to introduce students to the educational opportunities available at the university.",
   "sources": [
     {
       "url": "https://habib.edu.pk/HU-news/habib-universitys-4th-annual-meritorious-awards-ceremony-remember/",
@@ -11,35 +11,54 @@
       "class": "edu"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "eligibility.other",
+      "value": "Students hailing from various schools in Karachi",
+      "sourceUrl": "https://habib.edu.pk/HU-news/habib-universitys-4th-annual-meritorious-awards-ceremony-remember/",
+      "quote": "Recognizing the good qualities and remarkable academic achievements of students hailing from various schools in Karachi, Habib University held its 4th Annual Meritorious Awards on February 3, 2017."
+    },
+    {
+      "field": "eligibility.other",
+      "value": "Students from selected schools who represent a dedication to excellence, a passion for learning, and a deep respect for their surroundings",
+      "sourceUrl": "https://habib.edu.pk/HU-news/habib-universitys-4th-annual-meritorious-awards-ceremony-remember/",
+      "quote": "The ceremony continued its tradition of rewarding talent and skills by identifying noteworthy students from selected schools who represent a dedication to excellence, a passion for learning, and a deep respect for their surroundings."
+    },
+    {
+      "field": "cycles[0].status",
+      "value": "closed",
+      "sourceUrl": "https://habib.edu.pk/HU-news/habib-universitys-4th-annual-meritorious-awards-ceremony-remember/",
+      "quote": "Recognizing the good qualities and remarkable academic achievements of students hailing from various schools in Karachi, Habib University held its 4th Annual Meritorious Awards on February 3, 2017."
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "title",
-        "problem": "The title implies this is a scholarship, but the source describes an awards ceremony for high school students, not a financial aid scholarship program."
-      },
-      {
-        "field": "cycles",
-        "problem": "The source describes a one-time event in 2017, not an ongoing scholarship cycle."
+        "field": "cycles[0].status",
+        "problem": "The source indicates this is an annual event that occurred in 2017; there is no evidence it is an ongoing, upcoming scholarship program with a current application cycle."
       }
     ],
     "fixes": {},
     "passedFields": [
+      "fields",
       "eligibility.nationalities",
+      "eligibility.other",
+      "funding.otherBenefits",
       "details",
-      "cycles[0].label"
+      "cycles[0].label",
+      "cycles[0].status"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:8",
-    "warning": null,
-    "independent": true
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 7037,
-    "outputTokens": 2284
+    "inputTokens": 7182,
+    "outputTokens": 1730
   }
 }

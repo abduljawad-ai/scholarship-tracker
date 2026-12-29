@@ -792,7 +792,7 @@
         "2026-12-27": 46,
         "2026-12-28": 35,
         "2026-12-29": 44,
-        "2026-12-30": 37
+        "2026-12-30": 38
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -824,7 +824,7 @@
         "2026-12-27": 129119,
         "2026-12-28": 102376,
         "2026-12-29": 121808,
-        "2026-12-30": 107101
+        "2026-12-30": 110553
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -1042,7 +1042,7 @@
             "2026-12-27": 15,
             "2026-12-28": 11,
             "2026-12-29": 13,
-            "2026-12-30": 16
+            "2026-12-30": 17
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -1074,7 +1074,7 @@
             "2026-12-27": 49884,
             "2026-12-28": 35281,
             "2026-12-29": 36788,
-            "2026-12-30": 39341
+            "2026-12-30": 42793
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -10495,27 +10495,31 @@
     "hu-holds-4th-meritorious-awards-ceremony-2026": {
       "seedId": "program:hu-holds-4th-meritorious-awards-ceremony-2026",
       "programId": "hu-holds-4th-meritorious-awards-ceremony-2026",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
+        "fields",
         "eligibility.nationalities",
+        "eligibility.other",
+        "funding.otherBenefits",
         "details",
-        "cycles[0].label"
+        "cycles[0].label",
+        "cycles[0].status"
       ],
       "attempts": 4,
-      "notes": "The 4th Annual Meritorious Awards ceremony was held by Habib University in February 2017 to recognize outstanding high‑school students in Karachi and to strengthen university‑school ties. No financial award details, application process, or deadlines are provided on the page.",
+      "notes": "The Habib University Meritorious Awards are an initiative designed to foster connections between the university and high school communities in Karachi. The program recognizes high-achieving students from selected schools who demonstrate academic excellence, a passion for learning, and respect for their environment. The awards ceremony serves as a platform to introduce students to the educational opportunities available at the university.",
       "sources": [
         "https://habib.edu.pk/HU-news/habib-universitys-4th-annual-meritorious-awards-ceremony-remember/"
       ],
       "sourceHashes": {
-        "https://habib.edu.pk/HU-news/habib-universitys-4th-annual-meritorious-awards-ceremony-remember/": "58bfec3b991da5a786a97c27c9de10bcde8e9a16739b4c3c4b42b4f093e83197"
+        "https://habib.edu.pk/HU-news/habib-universitys-4th-annual-meritorious-awards-ceremony-remember/": "94d5faa6090831a183ef735c1b6fc5b4add424927738eadb108f3da3a77b2d4a"
       },
-      "lastResearchedAt": "2026-12-23T22:17:57.106Z",
-      "turns": 9,
-      "fetches": 3,
+      "lastResearchedAt": "2026-12-29T22:17:58.973Z",
+      "turns": 12,
+      "fetches": 4,
       "searches": 0,
-      "inputTokens": 20924,
-      "outputTokens": 7137,
+      "inputTokens": 28106,
+      "outputTokens": 8867,
       "lastError": null,
       "updatedAt": "2026-12-29T22:17:58.973Z"
     },
