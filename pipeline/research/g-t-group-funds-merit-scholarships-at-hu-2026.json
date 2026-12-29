@@ -1,8 +1,8 @@
 {
   "programId": "g-t-group-funds-merit-scholarships-at-hu-2026",
   "seedId": "program:g-t-group-funds-merit-scholarships-at-hu-2026",
-  "researchedAt": "2026-12-28T22:18:00.318Z",
-  "notes": "The G&T Group Merit Scholarship at Habib University was established through a July 16, 2021 MoU to support brilliant, hardworking students with high academic performance, reflecting the university's commitment to diverse, merit‑based education.",
+  "researchedAt": "2026-12-29T22:17:58.973Z",
+  "notes": "The G&T Group Merit Scholarship at Habib University is an endowed scholarship established by the Diwan and Bilwani families to support high-merit students at Habib University in Pakistan. The scholarship aims to provide access to world-class education for students from diverse backgrounds, emphasizing academic performance as a key criterion for selection.",
   "sources": [
     {
       "url": "https://habib.edu.pk/HU-news/gt-group-dedicates-scholarship-for-high-merit-students/",
@@ -11,30 +11,54 @@
       "class": "edu"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "eligibility.other",
+      "value": "High academic performance",
+      "sourceUrl": "https://habib.edu.pk/HU-news/gt-group-dedicates-scholarship-for-high-merit-students/",
+      "quote": "Greatly inspired by Habib University’s unflinching belief in providing education to students from diverse backgrounds, the Diwan and Bilwani families, who operate G&T group of companies, dedicated a scholarship for students who demonstrate high academic performance."
+    },
+    {
+      "field": "funding.type",
+      "value": "partial",
+      "sourceUrl": "https://habib.edu.pk/HU-news/gt-group-dedicates-scholarship-for-high-merit-students/",
+      "quote": "You have stepped up and create this endowed scholarship."
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].status",
-        "problem": "The cycle is labeled 2021 and the date is 2026-12-29, so the status cannot be upcoming."
+        "field": "applicantStages",
+        "problem": "The applicant stage for a bachelor scholarship is typically the level prior to the degree, which is intermediate. However, if this is financial aid for current students, it should be bachelor. The draft lists intermediate, but the source does not specify the applicant's current stage, only that it is for students."
+      },
+      {
+        "field": "funding.type",
+        "problem": "The source mentions an endowed scholarship, which implies financial aid or full/partial funding, but the draft lists it as unknown."
       }
     ],
-    "fixes": {},
+    "fixes": {
+      "funding.type": "scholarship"
+    },
     "passedFields": [
+      "fundedLevels",
+      "fields",
+      "eligibility.nationalities",
+      "eligibility.other",
       "details",
-      "cycles[0].label"
+      "cycles[0].label",
+      "funding.type"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:8",
-    "warning": null,
-    "independent": true
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 7900,
-    "outputTokens": 2349
+    "inputTokens": 7459,
+    "outputTokens": 1702
   }
 }
