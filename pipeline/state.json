@@ -784,7 +784,7 @@
         "2026-12-27": 46,
         "2026-12-28": 35,
         "2026-12-29": 44,
-        "2026-12-30": 19
+        "2026-12-30": 21
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -816,7 +816,7 @@
         "2026-12-27": 129119,
         "2026-12-28": 102376,
         "2026-12-29": 121808,
-        "2026-12-30": 57683
+        "2026-12-30": 62543
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -893,7 +893,7 @@
             "2026-12-27": 16,
             "2026-12-28": 12,
             "2026-12-29": 25,
-            "2026-12-30": 6
+            "2026-12-30": 7
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -925,7 +925,7 @@
             "2026-12-27": 41451,
             "2026-12-28": 30976,
             "2026-12-29": 69099,
-            "2026-12-30": 16096
+            "2026-12-30": 19139
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -1034,7 +1034,7 @@
             "2026-12-27": 15,
             "2026-12-28": 11,
             "2026-12-29": 13,
-            "2026-12-30": 6
+            "2026-12-30": 7
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -1066,7 +1066,7 @@
             "2026-12-27": 49884,
             "2026-12-28": 35281,
             "2026-12-29": 36788,
-            "2026-12-30": 14136
+            "2026-12-30": 15953
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -7932,14 +7932,16 @@
     "nus-singapore-scholarships": {
       "seedId": "nus-singapore-scholarships",
       "programId": "nus-singapore-scholarships",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
-        "applicantStages"
+        "fields",
+        "eligibility.other",
+        "cycles[0].label"
       ],
       "attempts": 44,
-      "notes": "The Science & Technology Undergraduate Scholarship is listed on NUS's scholarships page for both Singapore citizens and international students, but the excerpt provides no specific details on eligibility criteria, funding amount, application dates, or required documents.",
+      "notes": "The Science & Technology Undergraduate Scholarship is offered by the National University of Singapore (NUS) to international students and Singapore Permanent Residents. It provides financial support for undergraduate studies at the university.",
       "sources": [
         "https://nus.edu.sg/oam/scholarships"
       ],
@@ -7951,12 +7953,12 @@
         "https://nus.edu.sg/oam/scholarships/scholarships-for-freshmen-international-students": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "https://nus.edu.sg/oam/scholarships/scholarships-for-freshmen-singapore-permanent-residents/science-technology-undergraduate-scholarship": "1636db5575b3c7cf4ebb4509bba169dc78e120c5ff2c084a2cc68b6f592f9f71"
       },
-      "lastResearchedAt": "2026-12-28T22:18:00.318Z",
-      "turns": 115,
-      "fetches": 48,
+      "lastResearchedAt": "2026-12-29T22:17:58.973Z",
+      "turns": 117,
+      "fetches": 49,
       "searches": 4,
-      "inputTokens": 224363,
-      "outputTokens": 57623,
+      "inputTokens": 228394,
+      "outputTokens": 58452,
       "lastError": null,
       "updatedAt": "2026-12-29T22:17:58.973Z"
     },
@@ -10403,7 +10405,7 @@
     "applications-open-for-2027-fulbright-scholarship-program-2026": {
       "seedId": "program:applications-open-for-2027-fulbright-scholarship-program-2026",
       "programId": "applications-open-for-2027-fulbright-scholarship-program-2026",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -10418,7 +10420,7 @@
         "applicantStages",
         "cycles[0].apply.url"
       ],
-      "attempts": 13,
+      "attempts": 14,
       "notes": "The 2027 Fulbright Student Program, managed by the United States Educational Foundation in Pakistan (USEFP), provides funding for graduate studies in the United States for Pakistani students. The program covers tuition, living expenses, insurance, and air travel, and is open to all fields of study except clinical medicine.",
       "sources": [
         "https://tribune.com.pk/story/2593609/applications-open-for-2027-fulbright-scholarship-program"
@@ -10433,7 +10435,7 @@
       "inputTokens": 97400,
       "outputTokens": 32971,
       "lastError": null,
-      "updatedAt": "2026-12-28T22:18:00.318Z"
+      "updatedAt": "2026-12-29T22:17:58.973Z"
     },
     "sindh-school-education-scholarship-ssesp-by-sef-2027-2026": {
       "seedId": "candidate:sindh-school-education-scholarship-ssesp-by-sef-2027-2026",
@@ -10687,7 +10689,7 @@
     "about-romania-government-scholarships-2025-study-in-romania-2026": {
       "seedId": "program:about-romania-government-scholarships-2025-study-in-romania-2026",
       "programId": "about-romania-government-scholarships-2025-study-in-romania-2026",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "eligibility.minMarks",
@@ -10698,7 +10700,7 @@
         "cycles[0].dates.deadline",
         "cycles[0].dates.resultsDate"
       ],
-      "attempts": 7,
+      "attempts": 8,
       "notes": "Direct read of the official page.",
       "sources": [
         "https://scholarships.studyinromania.gov.ro/scholarship-about"
@@ -10713,7 +10715,7 @@
       "inputTokens": 22569,
       "outputTokens": 4160,
       "lastError": null,
-      "updatedAt": "2026-12-28T22:18:00.318Z"
+      "updatedAt": "2026-12-29T22:17:58.973Z"
     },
     "borse-d-eccellenza-della-confederazione-svizzera-2027-2028-2026": {
       "seedId": "candidate:borse-d-eccellenza-della-confederazione-svizzera-2027-2028-2026",
