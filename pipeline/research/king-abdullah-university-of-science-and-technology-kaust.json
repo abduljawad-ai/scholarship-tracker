@@ -1,7 +1,7 @@
 {
   "programId": "king-abdullah-university-of-science-and-technology-kaust",
   "seedId": "kaust-fellowship-saudi-arabia",
-  "researchedAt": "2026-12-28T22:18:00.318Z",
+  "researchedAt": "2026-12-29T22:17:58.973Z",
   "notes": "The KAUST Fellowship is a graduate research program at King Abdullah University of Science and Technology in Saudi Arabia, covering various scientific and engineering disciplines. The provided official page excerpt was a 404 error page, resulting in no specific eligibility, funding, or cycle details being available.",
   "sources": [
     {
@@ -17,26 +17,28 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the page does not specify eligibility requirements for applicants, nor does it confirm that KAUST fellowships are open to current bachelor or master students specifically."
+        "problem": "The draft lists 'bachelor' and 'master' as applicant stages for a graduate university, but the page does not specify eligibility for Pakistani students or applicant stages."
       },
       {
         "field": "eligibility.nationalities",
-        "problem": "The page does not state that the fellowship is restricted to or specifically for Pakistani students."
+        "problem": "The page does not mention eligibility for Pakistani students."
       },
       {
-        "field": "funding",
-        "problem": "The page does not provide information regarding funding, tuition coverage, or stipends."
+        "field": "funding.tuitionCovered",
+        "problem": "The page does not state that tuition is covered."
       }
     ],
     "fixes": {
       "applicantStages": [],
-      "eligibility.nationalities": []
+      "eligibility.nationalities": [],
+      "funding.tuitionCovered": null
     },
     "passedFields": [
       "fundedLevels",
       "fields",
       "details",
-      "cycles[0].label"
+      "cycles[0].label",
+      "funding.tuitionCovered"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:2",
@@ -48,6 +50,6 @@
     "fetches": 1,
     "searches": 0,
     "inputTokens": 4462,
-    "outputTokens": 834
+    "outputTokens": 775
   }
 }
