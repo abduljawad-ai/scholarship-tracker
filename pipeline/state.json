@@ -148,7 +148,7 @@
         "2026-12-27": 6,
         "2026-12-28": 5,
         "2026-12-29": 10,
-        "2026-12-30": 4
+        "2026-12-30": 7
       },
       "tokensByDay": {
         "2026-12-01": 113911,
@@ -180,7 +180,7 @@
         "2026-12-27": 14336,
         "2026-12-28": 9758,
         "2026-12-29": 29858,
-        "2026-12-30": 3930
+        "2026-12-30": 14273
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -520,7 +520,8 @@
             "2026-12-26": 1,
             "2026-12-27": 1,
             "2026-12-28": 1,
-            "2026-12-29": 1
+            "2026-12-29": 1,
+            "2026-12-30": 1
           },
           "tokensByDay": {
             "2026-12-01": 9120,
@@ -551,7 +552,8 @@
             "2026-12-26": 500,
             "2026-12-27": 4825,
             "2026-12-28": 4398,
-            "2026-12-29": 501
+            "2026-12-29": 501,
+            "2026-12-30": 3263
           },
           "cooldownUntil": "2026-12-01T18:03:08.814Z",
           "lastError": "lease failed",
@@ -588,7 +590,8 @@
             "2026-12-24": 2,
             "2026-12-25": 1,
             "2026-12-27": 1,
-            "2026-12-29": 1
+            "2026-12-29": 1,
+            "2026-12-30": 1
           },
           "tokensByDay": {
             "2026-12-01": 9154,
@@ -617,7 +620,8 @@
             "2026-12-24": 4346,
             "2026-12-25": 3315,
             "2026-12-27": 4022,
-            "2026-12-29": 507
+            "2026-12-29": 507,
+            "2026-12-30": 3184
           },
           "cooldownUntil": "2026-12-01T18:02:01.890Z",
           "lastError": "lease failed",
@@ -653,7 +657,8 @@
             "2026-12-23": 2,
             "2026-12-24": 2,
             "2026-12-25": 1,
-            "2026-12-29": 1
+            "2026-12-29": 1,
+            "2026-12-30": 1
           },
           "tokensByDay": {
             "2026-12-01": 8700,
@@ -681,7 +686,8 @@
             "2026-12-23": 4029,
             "2026-12-24": 4213,
             "2026-12-25": 3662,
-            "2026-12-29": 3811
+            "2026-12-29": 3811,
+            "2026-12-30": 3896
           },
           "cooldownUntil": "2026-12-01T18:02:44.934Z",
           "lastError": "lease failed",
@@ -786,7 +792,7 @@
         "2026-12-27": 46,
         "2026-12-28": 35,
         "2026-12-29": 44,
-        "2026-12-30": 28
+        "2026-12-30": 30
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -818,7 +824,7 @@
         "2026-12-27": 129119,
         "2026-12-28": 102376,
         "2026-12-29": 121808,
-        "2026-12-30": 83534
+        "2026-12-30": 88749
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -1036,7 +1042,7 @@
             "2026-12-27": 15,
             "2026-12-28": 11,
             "2026-12-29": 13,
-            "2026-12-30": 10
+            "2026-12-30": 12
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -1068,7 +1074,7 @@
             "2026-12-27": 49884,
             "2026-12-28": 35281,
             "2026-12-29": 36788,
-            "2026-12-30": 23781
+            "2026-12-30": 28996
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -10040,10 +10046,14 @@
     "five-05-state-funded-scholarships-2026": {
       "seedId": "program:five-05-state-funded-scholarships-2026",
       "programId": "five-05-state-funded-scholarships-2026",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
+        "fundedLevels",
+        "applicantStages",
+        "fields",
         "eligibility.nationalities",
+        "eligibility.other",
         "funding.type",
         "details",
         "cycles[0].dates.deadline",
@@ -10051,19 +10061,19 @@
         "cycles[0].apply.url"
       ],
       "attempts": 2,
-      "notes": "The Ministry of Science, Higher Education and Innovation of the Kyrgyz Republic offers five fully funded scholarships for the 2026–2027 academic year to Pakistani students for higher education in Kyrgyzstan. Applications are submitted via http://student.edu.gov.kg/ and must be received by July 31, 2026.",
+      "notes": "The Ministry of Science, Higher Education and Innovation of the Kyrgyz Republic is offering five fully funded scholarships for Pakistani students for the 2026-2027 academic year. Applications are to be submitted directly through the official Kyrgyz government portal.",
       "sources": [
         "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/5%20state%20funded%20scholarship.pdf"
       ],
       "sourceHashes": {
         "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/5%20state%20funded%20scholarship.pdf": "e2b4237de27704a90e9ec91eddd076364eb7aefb1020f7d0a7c6a55f473e8b34"
       },
-      "lastResearchedAt": "2026-12-14T16:16:08.549Z",
-      "turns": 3,
-      "fetches": 1,
+      "lastResearchedAt": "2026-12-29T22:17:58.973Z",
+      "turns": 6,
+      "fetches": 2,
       "searches": 0,
-      "inputTokens": 6269,
-      "outputTokens": 2645,
+      "inputTokens": 12786,
+      "outputTokens": 4624,
       "lastError": null,
       "updatedAt": "2026-12-29T22:17:58.973Z"
     },
@@ -10888,6 +10898,25 @@
       "outputTokens": 4606,
       "lastError": null,
       "updatedAt": "2026-12-25T22:17:59.861Z"
+    },
+    "gates-cambridge-scholarship": {
+      "seedId": "program:gates-cambridge-scholarship",
+      "programId": "gates-cambridge-scholarship",
+      "status": "researching",
+      "verification": null,
+      "passedFields": [],
+      "attempts": 1,
+      "notes": null,
+      "sources": [],
+      "sourceHashes": {},
+      "lastResearchedAt": null,
+      "turns": 0,
+      "fetches": 0,
+      "searches": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "lastError": null,
+      "updatedAt": "2026-12-29T22:17:58.973Z"
     }
   },
   "lastSuccessfulRun": "2026-11-29T15:19:40.113Z"

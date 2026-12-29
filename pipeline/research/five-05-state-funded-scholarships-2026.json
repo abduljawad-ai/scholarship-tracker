@@ -1,8 +1,8 @@
 {
   "programId": "five-05-state-funded-scholarships-2026",
-  "seedId": "candidate:five-05-state-funded-scholarships-2026",
-  "researchedAt": "2026-12-14T16:16:08.549Z",
-  "notes": "The Ministry of Science, Higher Education and Innovation of the Kyrgyz Republic offers five fully funded scholarships for the 2026–2027 academic year to Pakistani students for higher education in Kyrgyzstan. Applications are submitted via http://student.edu.gov.kg/ and must be received by July 31, 2026.",
+  "seedId": "program:five-05-state-funded-scholarships-2026",
+  "researchedAt": "2026-12-29T22:17:58.973Z",
+  "notes": "The Ministry of Science, Higher Education and Innovation of the Kyrgyz Republic is offering five fully funded scholarships for Pakistani students for the 2026-2027 academic year. Applications are to be submitted directly through the official Kyrgyz government portal.",
   "sources": [
     {
       "url": "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/5%20state%20funded%20scholarship.pdf",
@@ -22,28 +22,36 @@
       "field": "cycles[0].apply.url",
       "value": "http://student.edu.gov.kg/",
       "sourceUrl": "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/5%20state%20funded%20scholarship.pdf",
-      "quote": "Interested candidates may apply directly through the following website:\nhttp://student.edu.gov.kg/"
+      "quote": "Interested candidates may apply directly through the following website: http://student.edu.gov.kg/"
     },
     {
       "field": "cycles[0].apply.url",
-      "value": "https://student.edu.gov.kg/",
+      "value": "http://student.edu.gov.kg/",
       "sourceUrl": "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/5%20state%20funded%20scholarship.pdf",
-      "quote": "Interested candidates may apply directly through the following website:\nhttp://student.edu.gov.kg/"
+      "quote": "Interested candidates may apply directly through the following website: http://student.edu.gov.kg/"
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
+        "field": "cycles[0].status",
+        "problem": "The deadline of 2026-07-31 has passed as of today (2026-12-30), so the status must be closed."
+      },
+      {
         "field": "cycles[0].apply.url",
-        "problem": "The URL must use https instead of http."
+        "problem": "The URL must use the https protocol."
       }
     ],
     "fixes": {
       "cycles[0].apply.url": "https://student.edu.gov.kg/"
     },
     "passedFields": [
+      "fundedLevels",
+      "applicantStages",
+      "fields",
       "eligibility.nationalities",
+      "eligibility.other",
       "funding.type",
       "details",
       "cycles[0].dates.deadline",
@@ -51,15 +59,15 @@
       "cycles[0].apply.url"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
-    "warning": null,
-    "independent": true
+    "keyLabel": "gemini:8",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6269,
-    "outputTokens": 2645
+    "inputTokens": 6517,
+    "outputTokens": 1979
   }
 }
