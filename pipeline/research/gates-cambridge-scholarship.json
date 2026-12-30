@@ -1,8 +1,8 @@
 {
   "programId": "gates-cambridge-scholarship",
   "seedId": "program:gates-cambridge-scholarship",
-  "researchedAt": "2026-12-29T22:17:58.973Z",
-  "notes": "The Gates Cambridge Scholarship, offered by the Gates Cambridge Trust in the United Kingdom, provides around 70 fully funded postgraduate scholarships each year to outstanding international applicants for any subject at Cambridge. Selection is based on intellectual ability, course choice rationale, commitment to improving lives, and leadership potential.",
+  "researchedAt": "2026-12-30T22:18:21.760Z",
+  "notes": "The Gates Cambridge Scholarship is a prestigious, fully-funded program for international students (excluding UK citizens) to pursue postgraduate degrees at the University of Cambridge. The program focuses on selecting future leaders with outstanding intellectual ability and a commitment to improving the lives of others.",
   "sources": [
     {
       "url": "https://www.gatescambridge.org/programme/the-scholarship/",
@@ -11,36 +11,50 @@
       "class": "official-provider"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "eligibility.nationalities",
+      "value": [
+        "PK"
+      ],
+      "sourceUrl": "https://www.gatescambridge.org/programme/the-scholarship/",
+      "quote": "Each year Gates Cambridge offers around 70 full-cost scholarships to outstanding applicants from countries outside the UK"
+    },
+    {
+      "field": "funding.type",
+      "value": "fully-funded",
+      "sourceUrl": "https://www.gatescambridge.org/programme/the-scholarship/",
+      "quote": "Each year Gates Cambridge offers around 70 full-cost scholarships"
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicant stages are incorrect; applicants must hold a bachelor's degree to apply for a master's or PhD, so the stage should be bachelor."
-      },
-      {
-        "field": "cycles",
-        "problem": "The cycle label 2024-2025 is outdated and the status is incorrect given the current date."
+        "problem": "The applicantStages field includes 'master', but the scholarship is for postgraduate degrees (master/phd). Applicants for a master's degree must hold a bachelor's degree, and applicants for a PhD must hold a master's degree (or equivalent). 'master' is not a valid applicant stage for a PhD scholarship."
       }
     ],
     "fixes": {},
     "passedFields": [
       "fundedLevels",
+      "fields",
+      "eligibility.nationalities",
+      "eligibility.other",
       "funding.type",
       "details",
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
-    "warning": null,
-    "independent": true
+    "keyLabel": "gemini:1",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 3977,
-    "outputTokens": 1774
+    "inputTokens": 4091,
+    "outputTokens": 948
   }
 }
