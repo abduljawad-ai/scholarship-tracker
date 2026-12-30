@@ -1,8 +1,8 @@
 {
   "programId": "borse-d-eccellenza-della-confederazione-svizzera-2027-2028-2026",
-  "seedId": "candidate:borse-d-eccellenza-della-confederazione-svizzera-2027-2028-2026",
-  "researchedAt": "2026-12-23T22:17:57.106Z",
-  "notes": "The Swiss Government Excellence Scholarships for 2027-2028 are state-funded awards managed by the Federal Commission for Scholarships for Foreign Students (CFBS) to promote international research cooperation between Switzerland and over 180 countries.",
+  "seedId": "program:borse-d-eccellenza-della-confederazione-svizzera-2027-2028-2026",
+  "researchedAt": "2026-12-30T22:18:21.760Z",
+  "notes": "The Swiss Government Excellence Scholarships for 2027-2028 are state-funded awards managed by the Federal Commission for Scholarships for Foreign Students (CFBS) to promote international research cooperation. The program is open to students from over 180 countries, with selection conducted by the CFBS under the State Secretariat for Education, Research and Innovation (SERI).",
   "sources": [
     {
       "url": "https://www.sbfi.admin.ch/it/commissione-federale-delle-borse-per-studenti-stranieri-cfbs",
@@ -13,8 +13,10 @@
   ],
   "support": [
     {
-      "field": "eligibility.other",
-      "value": "Open to students from over 180 countries",
+      "field": "eligibility.nationalities",
+      "value": [
+        "all"
+      ],
       "sourceUrl": "https://www.sbfi.admin.ch/it/commissione-federale-delle-borse-per-studenti-stranieri-cfbs",
       "quote": "Si tratta di borse di studio statali che promuovono gli scambi internazionali e la cooperazione in materia di ricerca tra la Svizzera e oltre 180 Paesi."
     }
@@ -23,28 +25,26 @@
     "ok": false,
     "problems": [
       {
-        "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' and 'master' as applicant stages for a scholarship that funds research (PhD) and arts, which is inconsistent with the standard eligibility for these scholarships which typically require a Master's degree for PhD research."
+        "field": "eligibility.nationalities",
+        "problem": "The draft claims 'all' nationalities are eligible, but the source only states it is open to 'over 180 countries', which does not equate to 'all'."
       },
       {
-        "field": "funding.type",
-        "problem": "The funding type is marked as unknown, but the text confirms these are 'borse di studio statali' (state scholarships)."
+        "field": "applicantStages",
+        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the source does not specify the current academic stage of the applicants."
       }
     ],
     "fixes": {
-      "funding.type": "scholarship"
+      "eligibility.nationalities": null
     },
     "passedFields": [
       "fundedLevels",
       "fields",
-      "eligibility.nationalities",
       "eligibility.other",
       "details",
-      "cycles[0].label",
-      "funding.type"
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -52,7 +52,7 @@
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 4946,
-    "outputTokens": 963
+    "inputTokens": 4977,
+    "outputTokens": 964
   }
 }
