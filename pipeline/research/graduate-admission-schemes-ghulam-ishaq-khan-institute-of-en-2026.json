@@ -1,8 +1,8 @@
 {
   "programId": "graduate-admission-schemes-ghulam-ishaq-khan-institute-of-en-2026",
   "seedId": "program:graduate-admission-schemes-ghulam-ishaq-khan-institute-of-en-2026",
-  "researchedAt": "2026-12-22T22:18:02.993Z",
-  "notes": "The Ghulam Ishaq Khan Institute of Engineering Sciences and Technology offers a Graduate Scholarship program for students pursuing advanced degrees in engineering and management sciences. The official documentation provides limited specific details regarding eligibility criteria, funding amounts, or application deadlines, indicating that further inquiry through the university's admissions portal is necessary.",
+  "researchedAt": "2026-12-30T22:18:21.760Z",
+  "notes": "The official GIKI graduate scholarship page provides only navigation headings such as department names and generic links, without any specific eligibility criteria, funding details, application dates, or application process information.",
   "sources": [
     {
       "url": "https://giki.edu.pk/admissions/admissions-graduate/grad-aid-scholarships/",
@@ -13,75 +13,53 @@
   ],
   "support": [
     {
-      "field": "guide.steps",
-      "value": "Apply for Admission",
-      "sourceUrl": "https://giki.edu.pk/admissions/admissions-graduate/grad-aid-scholarships/",
-      "quote": "Apply for Admission"
-    },
-    {
-      "field": "fields",
+      "field": "fields[0]",
       "value": "Mechanical Engineering",
       "sourceUrl": "https://giki.edu.pk/admissions/admissions-graduate/grad-aid-scholarships/",
       "quote": "Mechanical Engineering"
     },
     {
-      "field": "fields",
-      "value": "Mechanical Engineering",
-      "sourceUrl": "https://giki.edu.pk/admissions/admissions-graduate/grad-aid-scholarships/",
-      "quote": "Mechanical Engineering"
-    },
-    {
-      "field": "fields",
+      "field": "fields[1]",
       "value": "Material Science & Chemical Engineering",
       "sourceUrl": "https://giki.edu.pk/admissions/admissions-graduate/grad-aid-scholarships/",
       "quote": "Material Science & Chemical Engineering"
     },
     {
-      "field": "fields",
+      "field": "fields[2]",
       "value": "Department of Civil Engineering",
       "sourceUrl": "https://giki.edu.pk/admissions/admissions-graduate/grad-aid-scholarships/",
       "quote": "Department of Civil Engineering"
+    },
+    {
+      "field": "fields[3]",
+      "value": "School of Management Sciences",
+      "sourceUrl": "https://giki.edu.pk/admissions/admissions-graduate/grad-aid-scholarships/",
+      "quote": "School of Management Sciences"
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "applicantStages",
-        "problem": "The applicantStages field incorrectly lists 'master' as a stage for a scholarship that funds master's degrees; it should only list the prerequisite stage (bachelor)."
-      },
-      {
-        "field": "fields",
-        "problem": "The fields list includes 'Management Sciences' which is not explicitly listed as a department under the Graduate Scholarship context in the provided excerpt."
-      },
-      {
-        "field": "details",
-        "problem": "The details block includes 'School of Management Sciences' which is not supported as a graduate department in the provided excerpt."
+        "field": "cycles[0].status",
+        "problem": "The cycle 2024-2025 is in the past relative to today's date (2026-12-31), so it cannot be marked as upcoming."
       }
     ],
-    "fixes": {
-      "applicantStages": [
-        "bachelor"
-      ]
-    },
+    "fixes": {},
     "passedFields": [
-      "fundedLevels",
-      "eligibility.nationalities",
-      "guide.steps",
-      "cycles[0].label",
-      "applicantStages",
-      "fields"
+      "fields",
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
-    "warning": "same-provider-key",
-    "independent": false
+    "keyLabel": "gemini:1",
+    "warning": null,
+    "independent": true
   },
   "usage": {
-    "turns": 3,
+    "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 7216,
-    "outputTokens": 1807
+    "inputTokens": 4375,
+    "outputTokens": 2224
   }
 }
