@@ -149,7 +149,7 @@
         "2026-12-28": 5,
         "2026-12-29": 10,
         "2026-12-30": 7,
-        "2026-12-31": 4
+        "2026-12-31": 5
       },
       "tokensByDay": {
         "2026-12-01": 113911,
@@ -182,7 +182,7 @@
         "2026-12-28": 9758,
         "2026-12-29": 29858,
         "2026-12-30": 14273,
-        "2026-12-31": 4204
+        "2026-12-31": 4729
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -531,7 +531,8 @@
             "2026-12-27": 1,
             "2026-12-28": 1,
             "2026-12-29": 1,
-            "2026-12-30": 1
+            "2026-12-30": 1,
+            "2026-12-31": 1
           },
           "tokensByDay": {
             "2026-12-01": 9120,
@@ -563,7 +564,8 @@
             "2026-12-27": 4825,
             "2026-12-28": 4398,
             "2026-12-29": 501,
-            "2026-12-30": 3263
+            "2026-12-30": 3263,
+            "2026-12-31": 525
           },
           "cooldownUntil": "2026-12-01T18:03:08.814Z",
           "lastError": "lease failed",
@@ -803,7 +805,7 @@
         "2026-12-28": 35,
         "2026-12-29": 44,
         "2026-12-30": 41,
-        "2026-12-31": 19
+        "2026-12-31": 21
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -836,7 +838,7 @@
         "2026-12-28": 102376,
         "2026-12-29": 121808,
         "2026-12-30": 115320,
-        "2026-12-31": 61917
+        "2026-12-31": 65675
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -914,7 +916,7 @@
             "2026-12-28": 12,
             "2026-12-29": 25,
             "2026-12-30": 14,
-            "2026-12-31": 6
+            "2026-12-31": 7
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -947,7 +949,7 @@
             "2026-12-28": 30976,
             "2026-12-29": 69099,
             "2026-12-30": 39689,
-            "2026-12-31": 16642
+            "2026-12-31": 19238
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -1059,7 +1061,7 @@
             "2026-12-28": 11,
             "2026-12-29": 13,
             "2026-12-30": 18,
-            "2026-12-31": 6
+            "2026-12-31": 7
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -1092,7 +1094,7 @@
             "2026-12-28": 35281,
             "2026-12-29": 36788,
             "2026-12-30": 44490,
-            "2026-12-31": 22800
+            "2026-12-31": 23962
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -7206,13 +7208,14 @@
     "higher-education-commission-hec-pakistan-pm-youth-programme": {
       "seedId": "hec-pmnls-laptop-scheme",
       "programId": "higher-education-commission-hec-pakistan-pm-youth-programme",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
+        "eligibility.nationalities",
         "cycles[0].label"
       ],
       "attempts": 19,
-      "notes": "No candidate date sentences were found on the pages read, so no application dates or deadlines could be extracted. All other details are not explicitly stated in the provided excerpts, so fields are left empty or null where information is unavailable.",
+      "notes": "The Prime Minister's National Laptop Scheme (PMNLS) is a government initiative in Pakistan managed by the Higher Education Commission (HEC) and the Prime Minister's Youth Programme. The provided official pages do not contain specific eligibility criteria, application deadlines, or procedural details.",
       "sources": [
         "https://www.hec.gov.pk/english/services/students/pmnls/Pages/default.aspx",
         "https://pmyp.gov.pk/"
@@ -7221,12 +7224,12 @@
         "https://www.hec.gov.pk/english/services/students/pmnls/Pages/default.aspx": "a0a34c3d0539aaecc3a78563a8f749061c02e35b331a69f89a92527c323c2876",
         "https://pmyp.gov.pk/": "cae58c5b7c2ee807a181c0ff591f60d72b6977e62c1686429d986e112278b1ac"
       },
-      "lastResearchedAt": "2026-12-29T22:17:58.973Z",
-      "turns": 61,
-      "fetches": 18,
+      "lastResearchedAt": "2026-12-30T22:18:21.760Z",
+      "turns": 64,
+      "fetches": 19,
       "searches": 1,
-      "inputTokens": 85556,
-      "outputTokens": 24694,
+      "inputTokens": 89086,
+      "outputTokens": 25447,
       "lastError": null,
       "updatedAt": "2026-12-30T22:18:21.760Z"
     },
