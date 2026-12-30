@@ -1,7 +1,7 @@
 {
   "programId": "about-romania-government-scholarships-2025-study-in-romania-2026",
   "seedId": "program:about-romania-government-scholarships-2025-study-in-romania-2026",
-  "researchedAt": "2026-12-29T22:17:58.973Z",
+  "researchedAt": "2026-12-30T22:18:21.760Z",
   "notes": "Direct read of the official page.",
   "sources": [
     {
@@ -52,15 +52,19 @@
     "problems": [
       {
         "field": "cycles[0].dates.opens",
-        "problem": "The draft leaves the opening date null, but the source provides it as 2026-02-16."
+        "problem": "The draft leaves the opening date null, but the source specifies 16 February 2026."
       },
       {
         "field": "cycles[0].dates.deadline",
-        "problem": "The draft leaves the deadline null, but the source provides it as 2026-03-31."
+        "problem": "The draft leaves the deadline null, but the source specifies 31 March 2026."
       },
       {
         "field": "cycles[0].dates.resultsDate",
-        "problem": "The draft leaves the results date null, but the source provides it as 2026-07-15."
+        "problem": "The draft leaves the results date null, but the source specifies 15 July 2026."
+      },
+      {
+        "field": "cycles[0].status",
+        "problem": "The cycle deadline has passed (2026-03-31), so the status should be closed."
       }
     ],
     "fixes": {
@@ -78,7 +82,7 @@
       "cycles[0].dates.resultsDate"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:1",
     "warning": null,
     "independent": true
   },
@@ -87,6 +91,6 @@
     "fetches": 1,
     "searches": 0,
     "inputTokens": 2433,
-    "outputTokens": 254
+    "outputTokens": 302
   }
 }
