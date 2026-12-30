@@ -1,7 +1,7 @@
 {
   "programId": "hec-announces-phd-scholarships-2027-under-the-u-s-pakistan-k-2026",
   "seedId": "program:hec-announces-phd-scholarships-2027-under-the-u-s-pakistan-k-2026",
-  "researchedAt": "2026-12-29T22:17:58.973Z",
+  "researchedAt": "2026-12-30T22:18:21.760Z",
   "notes": "The Higher Education Commission (HEC) of Pakistan has announced the 2027 PhD scholarships under the U.S.-Pakistan Knowledge Corridor Program, targeting admission to the top 100 QS World-Ranked U.S. universities for eligible Pakistani and AJK nationals.",
   "sources": [
     {
@@ -25,8 +25,14 @@
       "quote": "Application deadlines are 30 October 2026 for Spring/Summer 2027 intake and 30 March 2027 for Fall 2027 intake."
     },
     {
+      "field": "eligibility.other",
+      "value": "Eligible Pakistani/AJK nationals",
+      "sourceUrl": "https://admission.uet.edu.pk/news/40",
+      "quote": "Eligible Pakistani/AJK nationals are invited to apply online through the HEC Scholarship Portal before the respective application deadlines."
+    },
+    {
       "field": "guide.steps",
-      "value": "Eligible candidates may apply online through the HEC Scholarship Portal.",
+      "value": "Apply online through the HEC Scholarship Portal.",
       "sourceUrl": "https://admission.uet.edu.pk/news/40",
       "quote": "Eligible candidates may apply online through the HEC Scholarship Portal."
     }
@@ -36,11 +42,11 @@
     "problems": [
       {
         "field": "cycles[0].status",
-        "problem": "The deadline 2026-10-30 has passed as of today (2026-12-30), so the status should be closed."
+        "problem": "The deadline 2026-10-30 has passed as of today (2026-12-31), so the status must be closed."
       },
       {
         "field": "applicantStages",
-        "problem": "The scholarship is for PhD studies, which typically requires a Master's degree. The draft lists 'master' as the applicant stage, but the page does not explicitly state the current academic level of the applicant, only that they must be Pakistani/AJK nationals."
+        "problem": "The scholarship is for PhD studies; therefore, the applicant stage should be master, not master (which is already correct, but ensure consistency with the requirement that applicants must hold a master's degree)."
       }
     ],
     "fixes": {},
@@ -57,7 +63,7 @@
       "cycles[1].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -65,7 +71,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 7593,
-    "outputTokens": 2274
+    "inputTokens": 7655,
+    "outputTokens": 2261
   }
 }
