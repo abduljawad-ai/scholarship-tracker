@@ -1,8 +1,8 @@
 {
   "programId": "skills-of-tomorrow-program-2026-2026",
-  "seedId": "candidate:skills-of-tomorrow-program-2026-2026",
-  "researchedAt": "2026-12-23T22:17:57.106Z",
-  "notes": "The Skills of Tomorrow Program 2026 by NAVTTC offers free professional training in AI, Power BI, ecommerce, freelancing, and graphic design, includes NVQF certification and job placement support, targets Pakistani youth aged 18-35 with at least Matric qualification, and provides fully funded training lasting 3-6 months.",
+  "seedId": "program:skills-of-tomorrow-program-2026-2026",
+  "researchedAt": "2026-12-30T22:18:21.760Z",
+  "notes": "The Skills of Tomorrow Program 2026, offered by NAVTTC in Pakistan, provides free vocational training in AI, Power BI, e‑commerce, freelancing, graphic design and related fields for Pakistani youth aged 18‑35 with at least Matric qualification, includes NVQF certification and job placement support, and is fully funded with tuition covered.",
   "sources": [
     {
       "url": "https://navttc.gov.pk/student/",
@@ -17,11 +17,11 @@
     "problems": [
       {
         "field": "cycles[0].status",
-        "problem": "The program is listed as 'Open for applications' on the source page, so the status should be 'open' instead of 'upcoming'."
+        "problem": "The page explicitly states the program is 'Open for applications', so the status should be 'open' instead of 'upcoming'."
       },
       {
-        "field": "cycles[0].apply.url",
-        "problem": "The apply URL is missing despite the source page providing an 'Apply Now' button and 'NSIS Portal' link."
+        "field": "details",
+        "problem": "The text claims 'guaranteed job placement support', but the source text says 'Job placement support' without the word 'guaranteed'."
       }
     ],
     "fixes": {
@@ -35,12 +35,11 @@
       "eligibility.nationalities",
       "funding.type",
       "funding.otherBenefits",
-      "details",
       "cycles[0].label",
       "cycles[0].status"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:1",
     "warning": null,
     "independent": true
   },
@@ -48,7 +47,7 @@
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 4716,
-    "outputTokens": 2136
+    "inputTokens": 4599,
+    "outputTokens": 1468
   }
 }
