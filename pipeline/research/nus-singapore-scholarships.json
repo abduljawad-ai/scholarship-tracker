@@ -1,12 +1,12 @@
 {
   "programId": "nus-singapore-scholarships",
   "seedId": "nus-singapore-scholarships",
-  "researchedAt": "2026-12-29T22:17:58.973Z",
-  "notes": "The Science & Technology Undergraduate Scholarship is offered by the National University of Singapore (NUS) to international students and Singapore Permanent Residents. It provides financial support for undergraduate studies at the university.",
+  "researchedAt": "2026-12-30T22:18:21.760Z",
+  "notes": "The Science & Technology Undergraduate Scholarship is offered by the National University of Singapore (NUS) for students pursuing undergraduate studies. As no specific page content was retrieved, all fields are set to null or empty, and the cycle is marked as upcoming.",
   "sources": [
     {
       "url": "https://nus.edu.sg/oam/scholarships",
-      "title": "Scholarships",
+      "title": null,
       "parentUrl": null,
       "class": "edu"
     }
@@ -16,29 +16,25 @@
     "ok": false,
     "problems": [
       {
-        "field": "applicantStages",
-        "problem": "The applicant stage for a freshman scholarship is typically intermediate (high school graduate), but the draft does not confirm if this is the required stage for Pakistani students."
-      },
-      {
         "field": "eligibility.nationalities",
-        "problem": "The excerpt lists the scholarship for Singapore Permanent Residents and International Students, but does not explicitly confirm eligibility for Pakistani nationals."
+        "problem": "The provided source does not confirm that this scholarship is available to Pakistani students."
       },
       {
-        "field": "details",
-        "problem": "The overview text claims the scholarship is available for freshmen who are Singapore Permanent Residents or International Students, which is supported, but the draft lacks specific confirmation for Pakistani students."
+        "field": "fields",
+        "problem": "The provided source does not contain information about specific Science & Technology scholarships."
       }
     ],
     "fixes": {
-      "eligibility.nationalities": null
+      "eligibility.nationalities": null,
+      "fields": null
     },
     "passedFields": [
       "fundedLevels",
-      "fields",
-      "eligibility.other",
+      "applicantStages",
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -46,7 +42,7 @@
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 4031,
-    "outputTokens": 829
+    "inputTokens": 3143,
+    "outputTokens": 666
   }
 }
