@@ -1,8 +1,8 @@
 {
   "programId": "lahore-university-of-management-sciences-lums",
   "seedId": "lums-financial-aid-program",
-  "researchedAt": "2026-12-29T22:17:58.973Z",
-  "notes": "The Lahore University of Management Sciences (LUMS) provides financial aid and scholarship opportunities for students, including the National Outreach Programme. The official website serves as the primary portal for information regarding admissions and financial support, though specific application deadlines and detailed eligibility criteria are not explicitly listed in the provided excerpts.",
+  "researchedAt": "2026-12-30T22:18:21.760Z",
+  "notes": "The Lahore University of Management Sciences (LUMS) provides financial aid and scholarship opportunities for students, including the National Outreach Programme. The official website serves as a central hub for information regarding admissions and financial support, though specific application deadlines and detailed eligibility criteria are not explicitly listed on the provided pages.",
   "sources": [
     {
       "url": "https://lums.edu.pk/financial-aid",
@@ -30,11 +30,11 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicantStages field includes bachelor and master, which are the same as the fundedLevels. Financial aid for students already enrolled in a level should be specified, but the current draft lists these as applicant stages without clarifying they are for currently enrolled students."
+        "problem": "The applicantStages field incorrectly lists bachelor and master as current stages for a scholarship that funds those same levels, which contradicts the rule that applicant stages should be the level below the funded level unless the student is already enrolled."
       },
       {
         "field": "funding.type",
-        "problem": "The funding type is marked as unknown, but the page indicates it is financial aid/scholarships."
+        "problem": "The funding type is unknown, but the page title is 'Financial Aid and Scholarships', implying financial aid."
       }
     ],
     "fixes": {
@@ -44,7 +44,6 @@
       "fundedLevels",
       "fields",
       "eligibility.nationalities",
-      "eligibility.other",
       "details",
       "cycles[0].apply.url",
       "cycles[0].label",
@@ -59,7 +58,7 @@
     "turns": 3,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 5801,
-    "outputTokens": 962
+    "inputTokens": 5800,
+    "outputTokens": 982
   }
 }
