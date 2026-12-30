@@ -1,8 +1,8 @@
 {
   "programId": "federal-commission-for-scholarships-for-foreign-students-fcs-2026",
   "seedId": "program:federal-commission-for-scholarships-for-foreign-students-fcs-2026",
-  "researchedAt": "2026-12-22T22:18:02.993Z",
-  "notes": "The Swiss Government Excellence Scholarships are administered by the Federal Commission for Scholarships for Foreign Students (FCS), an independent body within the Swiss Federal Administration. The FCS reviews applications for research and arts scholarships, operating under the Federal Act on Swiss Government Excellence Scholarships. It is assigned administratively to the Federal Department of Economic Affairs, Education and Research and its secretariat is run by SERI.",
+  "researchedAt": "2026-12-30T22:18:21.760Z",
+  "notes": "Direct read of the official page.",
   "sources": [
     {
       "url": "https://www.sbfi.admin.ch/en/federal-commission-for-scholarships-for-foreign-students",
@@ -11,35 +11,49 @@
       "class": "official-provider"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "details",
+      "value": [
+        {
+          "type": "paragraph",
+          "heading": "Overview",
+          "text": "Each year the Swiss Confederation awards Government Excellence Scholarships to encourage international exchange and research cooperation between Switzerland and over 180 other countries. Recipients are selected by the awarding body, the Federal Commission for Scholarships for Foreign Students (FCS aka ESKAS)."
+        }
+      ],
+      "sourceUrl": "https://www.sbfi.admin.ch/en/federal-commission-for-scholarships-for-foreign-students",
+      "quote": "Each year the Swiss Confederation awards Government Excellence Scholarships to encourage international exchange and research cooperation between Switzerland and over 180 other countries. Recipients are selected by the awarding body, the Federal Commission for Scholarships for Foreign Students (FCS aka ESKAS)."
+    },
+    {
+      "field": "cycles[0].label",
+      "value": "2027 – 2028",
+      "sourceUrl": "https://www.sbfi.admin.ch/en/federal-commission-for-scholarships-for-foreign-students",
+      "quote": "Swiss Government Excellence Scholarships 2027 – 2028"
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].label",
-        "problem": "The cycle label 2024-2025 is outdated; the source mentions 2027-2028."
-      },
-      {
         "field": "cycles[0].status",
-        "problem": "The status is marked as upcoming, but the cycle label is for a past period."
+        "problem": "The status is null, but the page indicates the 2027-2028 cycle is active/open for information."
       }
     ],
     "fixes": {},
     "passedFields": [
-      "fields",
-      "eligibility.nationalities",
-      "details"
+      "details",
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:1",
     "warning": null,
     "independent": true
   },
   "usage": {
-    "turns": 3,
+    "turns": 1,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6852,
-    "outputTokens": 2473
+    "inputTokens": 2180,
+    "outputTokens": 92
   }
 }
