@@ -1,7 +1,7 @@
 {
   "programId": "ned-university-of-engineering-technology-neduet-karachi",
   "seedId": "neduet-scholarships",
-  "researchedAt": "2026-12-22T22:18:02.993Z",
+  "researchedAt": "2026-12-30T22:18:21.760Z",
   "notes": "The NED University of Engineering & Technology provides a centralized directory for various scholarship opportunities, including those offered by the Higher Education Commission (HEC) of Pakistan. The university serves as a hub for students to access information regarding financial aid, including the Ma'Jee Scholarship Endowment Fund, and external opportunities such as state-funded scholarships for international study.",
   "sources": [
     {
@@ -30,16 +30,10 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicantStages field incorrectly lists bachelor, master, and phd as the current stages for students applying for scholarships, whereas these are the levels being funded. For students already enrolled at the university, the stages should reflect their current enrollment status."
+        "problem": "The draft lists bachelor, master, and phd as applicant stages, but these are the levels being funded. For scholarships, the applicant stage should be the level the student is currently in (e.g., intermediate for bachelor applicants)."
       }
     ],
-    "fixes": {
-      "applicantStages": [
-        "bachelor",
-        "master",
-        "phd"
-      ]
-    },
+    "fixes": {},
     "passedFields": [
       "fundedLevels",
       "fields",
@@ -47,11 +41,10 @@
       "eligibility.other",
       "details",
       "cycles[0].apply.url",
-      "cycles[0].label",
-      "applicantStages"
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -59,7 +52,7 @@
     "turns": 4,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 9005,
-    "outputTokens": 1777
+    "inputTokens": 9004,
+    "outputTokens": 1790
   }
 }
