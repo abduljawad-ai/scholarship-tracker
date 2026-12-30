@@ -1,8 +1,8 @@
 {
   "programId": "sindh-hec-grants",
   "seedId": "program:sindh-hec-grants",
-  "researchedAt": "2026-12-24T22:18:11.071Z",
-  "notes": "The Post-Doctoral Fellowship Programme by Sindh Higher Education Commission is a government‑run post‑doctoral award in Pakistan. The official page provides no specific details on eligibility, funding, application dates or required documents, so the draft leaves those fields empty or unknown.",
+  "researchedAt": "2026-12-30T22:18:21.760Z",
+  "notes": "The Sindh Higher Education Commission launched Phase-II of its National Postdoctoral Fellowship Programme, selecting 19 scholars and allocating approximately Rs. 51 million to support early‑career faculty from Sindh universities and research organisations for postdoctoral research at national institutions, with up to Rs. 2.9 million per scholar.",
   "sources": [
     {
       "url": "https://sindhhec.gov.pk/post-doctoral-fellowship/",
@@ -17,17 +17,23 @@
     "problems": [
       {
         "field": "cycles[0].status",
-        "problem": "The cycle label 2024-2025 is in the past and the status is marked as upcoming, which is contradictory."
+        "problem": "The cycle is closed as 19 scholars have already been selected and awarded."
       },
       {
-        "field": "cycles[0].label",
-        "problem": "The provided label 2024-2025 is not supported by the source text, which refers to Phase-II and Phase-III."
+        "field": "applicantStages",
+        "problem": "The program is for faculty members, not students. 'phd' is an incorrect applicant stage for a postdoctoral fellowship."
       }
     ],
-    "fixes": {},
-    "passedFields": [],
+    "fixes": {
+      "applicantStages": []
+    },
+    "passedFields": [
+      "eligibility.nationalities",
+      "details",
+      "cycles[0].label"
+    ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:1",
     "warning": null,
     "independent": true
   },
@@ -35,7 +41,7 @@
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 3708,
-    "outputTokens": 1704
+    "inputTokens": 4336,
+    "outputTokens": 2781
   }
 }

@@ -811,7 +811,7 @@
         "2026-12-28": 35,
         "2026-12-29": 44,
         "2026-12-30": 41,
-        "2026-12-31": 52
+        "2026-12-31": 53
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -844,7 +844,7 @@
         "2026-12-28": 102376,
         "2026-12-29": 121808,
         "2026-12-30": 115320,
-        "2026-12-31": 154186
+        "2026-12-31": 156235
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -994,7 +994,7 @@
             "2026-12-28": 12,
             "2026-12-29": 6,
             "2026-12-30": 9,
-            "2026-12-31": 20
+            "2026-12-31": 21
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -1027,7 +1027,7 @@
             "2026-12-28": 36119,
             "2026-12-29": 15921,
             "2026-12-30": 31141,
-            "2026-12-31": 58027
+            "2026-12-31": 60076
           },
           "cooldownUntil": "2026-12-19T22:29:00.020Z",
           "lastError": "lease failed",
@@ -9525,23 +9525,27 @@
     "sindh-hec-grants": {
       "seedId": "program:sindh-hec-grants",
       "programId": "sindh-hec-grants",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
-      "passedFields": [],
+      "passedFields": [
+        "eligibility.nationalities",
+        "details",
+        "cycles[0].label"
+      ],
       "attempts": 5,
-      "notes": "The Post-Doctoral Fellowship Programme by Sindh Higher Education Commission is a government‑run post‑doctoral award in Pakistan. The official page provides no specific details on eligibility, funding, application dates or required documents, so the draft leaves those fields empty or unknown.",
+      "notes": "The Sindh Higher Education Commission launched Phase-II of its National Postdoctoral Fellowship Programme, selecting 19 scholars and allocating approximately Rs. 51 million to support early‑career faculty from Sindh universities and research organisations for postdoctoral research at national institutions, with up to Rs. 2.9 million per scholar.",
       "sources": [
         "https://sindhhec.gov.pk/post-doctoral-fellowship/"
       ],
       "sourceHashes": {
-        "https://sindhhec.gov.pk/post-doctoral-fellowship/": "555d6865305f7c29731b5a172b8cb4ba0b2f5073a9792eb52f7e9add86d29d28"
+        "https://sindhhec.gov.pk/post-doctoral-fellowship/": "32ef43518f3358d58453b17bd976b576cd7b91b73ca44f05270e369389c9e314"
       },
-      "lastResearchedAt": "2026-12-24T22:18:11.071Z",
-      "turns": 10,
-      "fetches": 4,
+      "lastResearchedAt": "2026-12-30T22:18:21.760Z",
+      "turns": 12,
+      "fetches": 5,
       "searches": 0,
-      "inputTokens": 20324,
-      "outputTokens": 6190,
+      "inputTokens": 24660,
+      "outputTokens": 8971,
       "lastError": null,
       "updatedAt": "2026-12-30T22:18:21.760Z"
     },
