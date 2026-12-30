@@ -803,7 +803,7 @@
         "2026-12-28": 35,
         "2026-12-29": 44,
         "2026-12-30": 41,
-        "2026-12-31": 18
+        "2026-12-31": 19
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -836,7 +836,7 @@
         "2026-12-28": 102376,
         "2026-12-29": 121808,
         "2026-12-30": 115320,
-        "2026-12-31": 59707
+        "2026-12-31": 61917
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -986,7 +986,7 @@
             "2026-12-28": 12,
             "2026-12-29": 6,
             "2026-12-30": 9,
-            "2026-12-31": 6
+            "2026-12-31": 7
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -1019,7 +1019,7 @@
             "2026-12-28": 36119,
             "2026-12-29": 15921,
             "2026-12-30": 31141,
-            "2026-12-31": 20265
+            "2026-12-31": 22475
           },
           "cooldownUntil": "2026-12-19T22:29:00.020Z",
           "lastError": "lease failed",
@@ -8711,9 +8711,10 @@
       "status": "published",
       "verification": "partial",
       "passedFields": [
-        "details"
+        "details",
+        "eligibility.nationalities"
       ],
-      "attempts": 44,
+      "attempts": 45,
       "notes": "Direct read of the official page.",
       "sources": [
         "https://www.gatescambridge.org/"
@@ -8726,14 +8727,14 @@
         "https://www.gatescambridge.org/apply/eligibility/": "8386ceb0c064e9a03c0bc3009c7bea0197965736e4defd5946db04e173122396",
         "https://www.gatescambridge.org/apply/eligibility": "8386ceb0c064e9a03c0bc3009c7bea0197965736e4defd5946db04e173122396"
       },
-      "lastResearchedAt": "2026-12-29T22:17:58.973Z",
-      "turns": 146,
-      "fetches": 71,
+      "lastResearchedAt": "2026-12-30T22:18:21.760Z",
+      "turns": 147,
+      "fetches": 72,
       "searches": 4,
-      "inputTokens": 311716,
-      "outputTokens": 76839,
+      "inputTokens": 313726,
+      "outputTokens": 77039,
       "lastError": null,
-      "updatedAt": "2026-12-29T22:17:58.973Z"
+      "updatedAt": "2026-12-30T22:18:21.760Z"
     },
     "irish-research-council-research-ireland": {
       "seedId": "government-of-ireland-postgraduate-scholarship",
@@ -10582,34 +10583,6 @@
       "outputTokens": 4606,
       "lastError": null,
       "updatedAt": "2026-12-25T22:17:59.861Z"
-    },
-    "gates-cambridge-scholarship": {
-      "seedId": "program:gates-cambridge-scholarship",
-      "programId": "gates-cambridge-scholarship",
-      "status": "published",
-      "verification": "partial",
-      "passedFields": [
-        "fundedLevels",
-        "funding.type",
-        "details",
-        "cycles[0].label"
-      ],
-      "attempts": 1,
-      "notes": "The Gates Cambridge Scholarship, offered by the Gates Cambridge Trust in the United Kingdom, provides around 70 fully funded postgraduate scholarships each year to outstanding international applicants for any subject at Cambridge. Selection is based on intellectual ability, course choice rationale, commitment to improving lives, and leadership potential.",
-      "sources": [
-        "https://www.gatescambridge.org/programme/the-scholarship/"
-      ],
-      "sourceHashes": {
-        "https://www.gatescambridge.org/programme/the-scholarship/": "ceac254e16dcf2f854748c002fc28756a80291069365e38b83356968675ef9ec"
-      },
-      "lastResearchedAt": "2026-12-29T22:17:58.973Z",
-      "turns": 2,
-      "fetches": 1,
-      "searches": 0,
-      "inputTokens": 3977,
-      "outputTokens": 1774,
-      "lastError": null,
-      "updatedAt": "2026-12-29T22:17:58.973Z"
     }
   },
   "lastSuccessfulRun": "2026-11-29T15:19:40.113Z"
