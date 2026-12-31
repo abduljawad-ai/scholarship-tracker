@@ -1,0 +1,71 @@
+{
+  "programId": "daad-cornell-exchange-fellowships-2026",
+  "seedId": "candidate:daad-cornell-exchange-fellowships-2026",
+  "researchedAt": "2026-12-31T22:17:57.231Z",
+  "notes": "The DAAD/Cornell Exchange Fellowships provide graduate scholarships for Cornell students to pursue master's degrees or research projects in Germany for the 2027-2028 academic year. The program is managed through Cornell's internal selection process, requiring applications to be submitted to the campus advisor by October 19, 2026.",
+  "sources": [
+    {
+      "url": "https://experience.cornell.edu/opportunities/daadcornell-exchange-fellowships",
+      "title": "DAAD/Cornell Exchange Fellowships | Find Your Opportunity",
+      "parentUrl": null,
+      "class": "edu"
+    }
+  ],
+  "support": [
+    {
+      "field": "cycles[0].dates.deadline",
+      "value": "2026-10-19",
+      "sourceUrl": "https://experience.cornell.edu/opportunities/daadcornell-exchange-fellowships",
+      "quote": "DEADLINE: Monday, October 19, 2026"
+    },
+    {
+      "field": "guide.steps",
+      "value": "Applicants submit all requested documents, including supporting letter of reference, via the Online Portal.",
+      "sourceUrl": "https://experience.cornell.edu/opportunities/daadcornell-exchange-fellowships",
+      "quote": "Applicants submit all requested documents, including supporting letter of reference, via the Online Portal."
+    },
+    {
+      "field": "guide.tips",
+      "value": "Please note the department deadline is earlier than the dates posted on the DAAD website to allow for review and submittal by Cornell DAAD Campus Advisors.",
+      "sourceUrl": "https://experience.cornell.edu/opportunities/daadcornell-exchange-fellowships",
+      "quote": "* Please note the department deadline is earlier than the dates posted on the DAAD website to allow for review and submittal by Cornell DAAD Campus Advisors."
+    }
+  ],
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "cycles[0].status",
+        "problem": "The deadline of 2026-10-19 has passed as of today (2027-01-01), so the status should be closed."
+      }
+    ],
+    "fixes": {},
+    "passedFields": [
+      "fundedLevels",
+      "applicantStages",
+      "fields",
+      "eligibility.nationalities",
+      "eligibility.other",
+      "funding.type",
+      "funding.monthlyStipend",
+      "funding.currency",
+      "funding.otherBenefits",
+      "guide.steps",
+      "guide.tips",
+      "details",
+      "cycles[0].dates.deadline",
+      "cycles[0].label"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:1",
+    "warning": "same-provider-key",
+    "independent": false
+  },
+  "usage": {
+    "turns": 3,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 7780,
+    "outputTokens": 2105
+  }
+}
