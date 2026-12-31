@@ -1,8 +1,8 @@
 {
   "programId": "hec-announces-phd-scholarships-2027-under-the-u-s-pakistan-k-2026",
   "seedId": "program:hec-announces-phd-scholarships-2027-under-the-u-s-pakistan-k-2026",
-  "researchedAt": "2026-12-30T22:18:21.760Z",
-  "notes": "The Higher Education Commission (HEC) of Pakistan has announced the 2027 PhD scholarships under the U.S.-Pakistan Knowledge Corridor Program, targeting admission to the top 100 QS World-Ranked U.S. universities for eligible Pakistani and AJK nationals.",
+  "researchedAt": "2026-12-31T22:17:57.231Z",
+  "notes": "The HEC PhD Scholarships 2027 under the U.S.-Pakistan Knowledge Corridor Program provides funding for Pakistani nationals to pursue PhD studies at top 100 QS World-Ranked U.S. universities. The program has two application deadlines for the 2027 intake cycles.",
   "sources": [
     {
       "url": "https://admission.uet.edu.pk/news/40",
@@ -29,12 +29,6 @@
       "value": "Eligible Pakistani/AJK nationals",
       "sourceUrl": "https://admission.uet.edu.pk/news/40",
       "quote": "Eligible Pakistani/AJK nationals are invited to apply online through the HEC Scholarship Portal before the respective application deadlines."
-    },
-    {
-      "field": "guide.steps",
-      "value": "Apply online through the HEC Scholarship Portal.",
-      "sourceUrl": "https://admission.uet.edu.pk/news/40",
-      "quote": "Eligible candidates may apply online through the HEC Scholarship Portal."
     }
   ],
   "verifier": {
@@ -42,20 +36,21 @@
     "problems": [
       {
         "field": "cycles[0].status",
-        "problem": "The deadline 2026-10-30 has passed as of today (2026-12-31), so the status must be closed."
+        "problem": "The deadline 2026-10-30 has passed as of 2027-01-01, so the status must be closed."
       },
       {
         "field": "applicantStages",
-        "problem": "The scholarship is for PhD studies; therefore, the applicant stage should be master, not master (which is already correct, but ensure consistency with the requirement that applicants must hold a master's degree)."
+        "problem": "The draft lists 'master' as the applicant stage for a PhD scholarship, but the page does not specify the required degree level for applicants, and 'master' is an assumption."
       }
     ],
-    "fixes": {},
+    "fixes": {
+      "applicantStages": []
+    },
     "passedFields": [
       "fundedLevels",
       "fields",
       "eligibility.nationalities",
       "eligibility.other",
-      "guide.steps",
       "details",
       "cycles[0].dates.deadline",
       "cycles[0].label",
@@ -63,7 +58,7 @@
       "cycles[1].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -71,7 +66,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 7655,
-    "outputTokens": 2261
+    "inputTokens": 7569,
+    "outputTokens": 2285
   }
 }
