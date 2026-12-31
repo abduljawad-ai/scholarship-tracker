@@ -1,8 +1,8 @@
 {
   "programId": "helmut-schmidt-programme-master-s-scholarships-for-public-po-2026",
   "seedId": "program:helmut-schmidt-programme-master-s-scholarships-for-public-po-2026",
-  "researchedAt": "2026-12-22T22:18:02.993Z",
-  "notes": "The DAAD has currently suspended its application systems, including the portal for the Helmut-Schmidt-Programme. While application deadlines expiring before January 10 are being extended, no new applications can be submitted at this time. Applicants are advised to monitor the official DAAD website for updates regarding the restoration of services and specific deadline extensions.",
+  "researchedAt": "2026-12-31T22:17:57.231Z",
+  "notes": "The DAAD has currently suspended its application systems, meaning no new applications can be submitted at this time. Communication via the DAAD portal is also unavailable, and the organization advises applicants to monitor their official website for updates regarding system functionality and potential extensions for deadlines.",
   "sources": [
     {
       "url": "https://static.daad.de/media/daad_de/pdfs_nicht_barrierefrei/in-deutschland-studieren-forschen-lehren/daad_helmut_schmidt_programme_current_announcement.pdf",
@@ -23,25 +23,27 @@
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].status",
-        "problem": "The status is marked as upcoming, but the provided details indicate a system shutdown and inability to submit applications, which contradicts an active upcoming cycle status."
+        "field": "applicantStages",
+        "problem": "The draft lists 'bachelor' as the applicant stage for a master's scholarship, but the provided source does not confirm this eligibility requirement."
       },
       {
-        "field": "details",
-        "problem": "The details section contains information about a temporary system shutdown and deadline extensions that are not specific to the Helmut-Schmidt-Programme but are general DAAD system-wide notices."
+        "field": "eligibility.nationalities",
+        "problem": "The provided source does not confirm that Pakistani students are eligible for this specific program."
       }
     ],
-    "fixes": {},
+    "fixes": {
+      "applicantStages": [],
+      "eligibility.nationalities": []
+    },
     "passedFields": [
       "fundedLevels",
-      "applicantStages",
       "fields",
-      "eligibility.nationalities",
       "guide.tips",
+      "details",
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -49,7 +51,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6775,
-    "outputTokens": 1839
+    "inputTokens": 6631,
+    "outputTokens": 1363
   }
 }
