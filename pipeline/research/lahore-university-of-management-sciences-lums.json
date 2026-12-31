@@ -1,7 +1,7 @@
 {
   "programId": "lahore-university-of-management-sciences-lums",
   "seedId": "lums-financial-aid-program",
-  "researchedAt": "2026-12-30T22:18:21.760Z",
+  "researchedAt": "2026-12-31T22:17:57.231Z",
   "notes": "The Lahore University of Management Sciences (LUMS) provides financial aid and scholarship opportunities for students, including the National Outreach Programme. The official website serves as a central hub for information regarding admissions and financial support, though specific application deadlines and detailed eligibility criteria are not explicitly listed on the provided pages.",
   "sources": [
     {
@@ -30,24 +30,21 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicantStages field incorrectly lists bachelor and master as current stages for a scholarship that funds those same levels, which contradicts the rule that applicant stages should be the level below the funded level unless the student is already enrolled."
+        "problem": "The applicantStages field incorrectly includes bachelor and master, which are the same as the fundedLevels. Financial aid for students already enrolled in a level should be specified, but the current draft lists them as if they are the prerequisite stages for new applicants."
       },
       {
-        "field": "funding.type",
-        "problem": "The funding type is unknown, but the page title is 'Financial Aid and Scholarships', implying financial aid."
+        "field": "cycles[0].status",
+        "problem": "The status is set to upcoming, but there is no deadline or opening date provided to verify this status."
       }
     ],
-    "fixes": {
-      "funding.type": "financial aid"
-    },
+    "fixes": {},
     "passedFields": [
       "fundedLevels",
       "fields",
       "eligibility.nationalities",
       "details",
       "cycles[0].apply.url",
-      "cycles[0].label",
-      "funding.type"
+      "cycles[0].label"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:8",
@@ -58,7 +55,7 @@
     "turns": 3,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 5800,
-    "outputTokens": 982
+    "inputTokens": 5805,
+    "outputTokens": 1008
   }
 }
