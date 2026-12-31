@@ -826,7 +826,7 @@
         "2026-12-29": 44,
         "2026-12-30": 41,
         "2026-12-31": 57,
-        "2027-01-01": 53
+        "2027-01-01": 54
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -860,7 +860,7 @@
         "2026-12-29": 121808,
         "2026-12-30": 115320,
         "2026-12-31": 165963,
-        "2027-01-01": 157502
+        "2027-01-01": 161108
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -1013,7 +1013,7 @@
             "2026-12-29": 6,
             "2026-12-30": 9,
             "2026-12-31": 21,
-            "2027-01-01": 17
+            "2027-01-01": 18
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -1047,7 +1047,7 @@
             "2026-12-29": 15921,
             "2026-12-30": 31141,
             "2026-12-31": 60076,
-            "2027-01-01": 53399
+            "2027-01-01": 57005
           },
           "cooldownUntil": "2026-12-19T22:29:00.020Z",
           "lastError": "lease failed",
@@ -11421,19 +11421,37 @@
     "sindh-blockchain-skills-development-initiative-2026": {
       "seedId": "candidate:sindh-blockchain-skills-development-initiative-2026",
       "programId": "sindh-blockchain-skills-development-initiative-2026",
-      "status": "researching",
-      "verification": null,
-      "passedFields": [],
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fundedLevels",
+        "applicantStages",
+        "fields",
+        "eligibility.nationalities",
+        "eligibility.other",
+        "funding.type",
+        "funding.currency",
+        "funding.otherBenefits",
+        "details",
+        "cycles[0].dates.deadline",
+        "cycles[0].dates.studyStart",
+        "cycles[0].apply.url",
+        "cycles[0].label"
+      ],
       "attempts": 1,
-      "notes": null,
-      "sources": [],
-      "sourceHashes": {},
-      "lastResearchedAt": null,
-      "turns": 0,
-      "fetches": 0,
+      "notes": "The Sindh Blockchain Skills Development Initiative is a government-funded training program offered by the Sindh Higher Education Commission for undergraduate students in Sindh. It provides industry-oriented training in blockchain technology, including smart contracts, DApps, and security, with 85% of the program cost covered by the HEC.",
+      "sources": [
+        "https://dosp.sindhhec.gov.pk/advertisement"
+      ],
+      "sourceHashes": {
+        "https://dosp.sindhhec.gov.pk/advertisement": "c7050b5de702b20b9c1bd8407f3c42b4052ebcf8f2a77c6b312af2c2a7ed7a62"
+      },
+      "lastResearchedAt": "2026-12-31T22:17:57.231Z",
+      "turns": 3,
+      "fetches": 1,
       "searches": 0,
-      "inputTokens": 0,
-      "outputTokens": 0,
+      "inputTokens": 7080,
+      "outputTokens": 2174,
       "lastError": null,
       "updatedAt": "2026-12-31T22:17:57.231Z"
     }

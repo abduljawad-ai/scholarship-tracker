@@ -1,0 +1,70 @@
+{
+  "programId": "sindh-blockchain-skills-development-initiative-2026",
+  "seedId": "candidate:sindh-blockchain-skills-development-initiative-2026",
+  "researchedAt": "2026-12-31T22:17:57.231Z",
+  "notes": "The Sindh Blockchain Skills Development Initiative is a government-funded training program offered by the Sindh Higher Education Commission for undergraduate students in Sindh. It provides industry-oriented training in blockchain technology, including smart contracts, DApps, and security, with 85% of the program cost covered by the HEC.",
+  "sources": [
+    {
+      "url": "https://dosp.sindhhec.gov.pk/advertisement",
+      "title": "Directorate of Strategic Planning Government of Sindh",
+      "parentUrl": null,
+      "class": "gov"
+    }
+  ],
+  "support": [
+    {
+      "field": "cycles[0].dates.deadline",
+      "value": "2026-06-25",
+      "sourceUrl": "https://dosp.sindhhec.gov.pk/advertisement",
+      "quote": "Last Date to Apply25 June 2026"
+    },
+    {
+      "field": "cycles[0].dates.studyStart",
+      "value": "2026-07-13",
+      "sourceUrl": "https://dosp.sindhhec.gov.pk/advertisement",
+      "quote": "Classes Commence13 July 2026"
+    },
+    {
+      "field": "cycles[0].apply.url",
+      "value": "https://forms.gle/kQkfFUGEDFuuz9NV7",
+      "sourceUrl": "https://dosp.sindhhec.gov.pk/advertisement",
+      "quote": "https://forms.gle/kQkfFUGEDFuuz9NV7"
+    }
+  ],
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "cycles[0].status",
+        "problem": "The deadline 2026-06-25 has passed as of 2027-01-01, so the status should be closed, not upcoming."
+      }
+    ],
+    "fixes": {},
+    "passedFields": [
+      "fundedLevels",
+      "applicantStages",
+      "fields",
+      "eligibility.nationalities",
+      "eligibility.other",
+      "funding.type",
+      "funding.currency",
+      "funding.otherBenefits",
+      "details",
+      "cycles[0].dates.deadline",
+      "cycles[0].dates.studyStart",
+      "cycles[0].apply.url",
+      "cycles[0].label"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:2",
+    "warning": "same-provider-key",
+    "independent": false
+  },
+  "usage": {
+    "turns": 3,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 7080,
+    "outputTokens": 2174
+  }
+}
