@@ -1,7 +1,7 @@
 {
   "programId": "about-romania-government-scholarships-2025-study-in-romania-2026",
   "seedId": "program:about-romania-government-scholarships-2025-study-in-romania-2026",
-  "researchedAt": "2026-12-30T22:18:21.760Z",
+  "researchedAt": "2026-12-31T22:17:57.231Z",
   "notes": "Direct read of the official page.",
   "sources": [
     {
@@ -52,34 +52,23 @@
     "problems": [
       {
         "field": "cycles[0].dates.opens",
-        "problem": "The draft leaves the opening date null, but the source specifies 16 February 2026."
+        "problem": "The draft contains an empty cycle object with null values, but the source provides specific dates for the 2026 cycle."
       },
       {
         "field": "cycles[0].dates.deadline",
-        "problem": "The draft leaves the deadline null, but the source specifies 31 March 2026."
+        "problem": "The draft contains an empty cycle object with null values, but the source provides specific dates for the 2026 cycle."
       },
       {
         "field": "cycles[0].dates.resultsDate",
-        "problem": "The draft leaves the results date null, but the source specifies 15 July 2026."
-      },
-      {
-        "field": "cycles[0].status",
-        "problem": "The cycle deadline has passed (2026-03-31), so the status should be closed."
+        "problem": "The draft contains an empty cycle object with null values, but the source provides specific dates for the 2026 cycle."
       }
     ],
-    "fixes": {
-      "cycles[0].dates.opens": "2026-02-16",
-      "cycles[0].dates.deadline": "2026-03-31",
-      "cycles[0].dates.resultsDate": "2026-07-15"
-    },
+    "fixes": {},
     "passedFields": [
       "eligibility.minMarks",
       "eligibility.nationalities",
       "eligibility.other",
-      "details",
-      "cycles[0].dates.opens",
-      "cycles[0].dates.deadline",
-      "cycles[0].dates.resultsDate"
+      "details"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:1",
@@ -91,6 +80,6 @@
     "fetches": 1,
     "searches": 0,
     "inputTokens": 2433,
-    "outputTokens": 302
+    "outputTokens": 303
   }
 }
