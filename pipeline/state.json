@@ -820,7 +820,7 @@
         "2026-12-29": 44,
         "2026-12-30": 41,
         "2026-12-31": 57,
-        "2027-01-01": 18
+        "2027-01-01": 20
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -854,7 +854,7 @@
         "2026-12-29": 121808,
         "2026-12-30": 115320,
         "2026-12-31": 165963,
-        "2027-01-01": 55987
+        "2027-01-01": 61399
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -1007,7 +1007,7 @@
             "2026-12-29": 6,
             "2026-12-30": 9,
             "2026-12-31": 21,
-            "2027-01-01": 5
+            "2027-01-01": 6
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -1041,7 +1041,7 @@
             "2026-12-29": 15921,
             "2026-12-30": 31141,
             "2026-12-31": 60076,
-            "2027-01-01": 17577
+            "2027-01-01": 20677
           },
           "cooldownUntil": "2026-12-19T22:29:00.020Z",
           "lastError": "lease failed",
@@ -1082,7 +1082,7 @@
             "2026-12-29": 13,
             "2026-12-30": 18,
             "2026-12-31": 21,
-            "2027-01-01": 6
+            "2027-01-01": 7
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -1116,7 +1116,7 @@
             "2026-12-29": 36788,
             "2026-12-30": 44490,
             "2026-12-31": 66786,
-            "2027-01-01": 17119
+            "2027-01-01": 19431
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -8355,14 +8355,14 @@
     "nus-singapore-scholarships": {
       "seedId": "nus-singapore-scholarships",
       "programId": "nus-singapore-scholarships",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
         "applicantStages",
         "cycles[0].label"
       ],
-      "attempts": 45,
+      "attempts": 46,
       "notes": "The Science & Technology Undergraduate Scholarship is offered by the National University of Singapore (NUS) for students pursuing undergraduate studies. As no specific page content was retrieved, all fields are set to null or empty, and the cycle is marked as upcoming.",
       "sources": [
         "https://nus.edu.sg/oam/scholarships"
@@ -8382,7 +8382,7 @@
       "inputTokens": 231537,
       "outputTokens": 59118,
       "lastError": null,
-      "updatedAt": "2026-12-30T22:18:21.760Z"
+      "updatedAt": "2026-12-31T22:17:57.231Z"
     },
     "unsw-international-scholarships": {
       "seedId": "unsw-international-scholarships",
@@ -9534,17 +9534,16 @@
     "king-abdullah-university-of-science-and-technology-kaust": {
       "seedId": "kaust-fellowship-saudi-arabia",
       "programId": "king-abdullah-university-of-science-and-technology-kaust",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
         "fields",
         "details",
-        "cycles[0].label",
-        "funding.tuitionCovered"
+        "cycles[0].label"
       ],
       "attempts": 41,
-      "notes": "The KAUST Fellowship is a graduate research program at King Abdullah University of Science and Technology in Saudi Arabia, covering various scientific and engineering disciplines. The provided official page excerpt was a 404 error page, resulting in no specific eligibility, funding, or cycle details being available.",
+      "notes": "The KAUST Fellowship is a graduate research program offered by King Abdullah University of Science and Technology in Saudi Arabia. The university is a graduate research institution focusing on science and technology, offering research opportunities across various divisions including Biological and Environmental Science and Engineering, Computer, Electrical and Mathematical Science and Engineering, and Physical Science and Engineering.",
       "sources": [
         "https://www.kaust.edu.sa/en/study/fellowship"
       ],
@@ -9555,12 +9554,12 @@
         "https://admissions.kaust.edu.sa/fees-funding": "a5d63c906a47c2e98f5f25be951d6753442b28c81674f38861a1be8311abd573",
         "https://admissions.kaust.edu.sa/how-to-apply/admission-timelines": "657ff534c06e0ea90ea52b4cc3ef3bf35e6e1cb5ed0241919bd8886f314ebed3"
       },
-      "lastResearchedAt": "2026-12-30T22:18:21.760Z",
-      "turns": 109,
-      "fetches": 41,
+      "lastResearchedAt": "2026-12-31T22:17:57.231Z",
+      "turns": 111,
+      "fetches": 42,
       "searches": 6,
-      "inputTokens": 241056,
-      "outputTokens": 51213,
+      "inputTokens": 245511,
+      "outputTokens": 52170,
       "lastError": null,
       "updatedAt": "2026-12-31T22:17:57.231Z"
     },
