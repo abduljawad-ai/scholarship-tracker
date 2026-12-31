@@ -816,7 +816,7 @@
         "2026-12-29": 44,
         "2026-12-30": 41,
         "2026-12-31": 57,
-        "2027-01-01": 3
+        "2027-01-01": 4
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -850,7 +850,7 @@
         "2026-12-29": 121808,
         "2026-12-30": 115320,
         "2026-12-31": 165963,
-        "2027-01-01": 10847
+        "2027-01-01": 14649
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -929,7 +929,7 @@
             "2026-12-29": 25,
             "2026-12-30": 14,
             "2026-12-31": 15,
-            "2027-01-01": 1
+            "2027-01-01": 2
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -963,7 +963,7 @@
             "2026-12-29": 69099,
             "2026-12-30": 39689,
             "2026-12-31": 39101,
-            "2027-01-01": 4415
+            "2027-01-01": 8217
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -7702,9 +7702,10 @@
         "fundedLevels",
         "eligibility.other",
         "funding.type",
-        "funding.otherBenefits"
+        "funding.otherBenefits",
+        "guide.steps"
       ],
-      "attempts": 13,
+      "attempts": 14,
       "notes": "Direct read of the official page.",
       "sources": [
         "https://habib.edu.pk/admissions/student-finance/",
@@ -7712,16 +7713,16 @@
       ],
       "sourceHashes": {
         "https://habib.edu.pk/admissions/student-finance/": "f89ea579aedb4104052d4cc5075b5ac9f3f9a6460bfd7724a0c9926b99c9d6ba",
-        "https://habib.edu.pk/": "1f5349d8dd7230ce3e689be346f43dc1a4c81e61a60d674d82229405a12cb681"
+        "https://habib.edu.pk/": "6f04fcadfd610e14ce77b976e994f05cb3bc5a08321127a5af181e65e4d48fa8"
       },
-      "lastResearchedAt": "2026-12-30T22:18:21.760Z",
-      "turns": 30,
-      "fetches": 21,
+      "lastResearchedAt": "2026-12-31T22:17:57.231Z",
+      "turns": 31,
+      "fetches": 23,
       "searches": 0,
-      "inputTokens": 71465,
-      "outputTokens": 16692,
+      "inputTokens": 75191,
+      "outputTokens": 16768,
       "lastError": null,
-      "updatedAt": "2026-12-30T22:18:21.760Z"
+      "updatedAt": "2026-12-31T22:17:57.231Z"
     },
     "higher-education-commission-hec-pakistan-bisp": {
       "seedId": "hec-ehsaas-undergraduate-scholarships",
@@ -9865,7 +9866,7 @@
     "hec-interim-placement-fresh-phds": {
       "seedId": "hec-interim-placement-fresh-phds",
       "programId": "hec-interim-placement-fresh-phds",
-      "status": "blocked",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fields",
@@ -9881,7 +9882,7 @@
         "cycles[0].label",
         "cycles[0].status"
       ],
-      "attempts": 6,
+      "attempts": 7,
       "notes": "The IPFP is a post-doctoral placement program by the HEC for fresh PhD graduates to gain academic experience. It provides a monthly stipend of PKR 150,000 for one year. It is not a traditional scholarship but a professional placement program. I have read the official HEC page.",
       "sources": [
         "https://www.hec.gov.pk/english/scholarshipsgrants/IPFP/Pages/default.aspx"
@@ -9895,13 +9896,13 @@
       "searches": 0,
       "inputTokens": 9795,
       "outputTokens": 3778,
-      "lastError": "no page read",
-      "updatedAt": "2026-12-23T22:17:57.106Z"
+      "lastError": null,
+      "updatedAt": "2026-12-31T22:17:57.231Z"
     },
     "hec-gwadar-undergraduate-scholarships": {
       "seedId": "hec-gwadar-undergraduate-scholarships",
       "programId": "hec-gwadar-undergraduate-scholarships",
-      "status": "blocked",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -9913,7 +9914,7 @@
         "cycles[0].label",
         "cycles[0].apply.url"
       ],
-      "attempts": 6,
+      "attempts": 7,
       "notes": "I have read the official HEC page for the Gwadar scholarship. It covers undergraduate studies for students from Gwadar. The program is currently closed for new applications, and no specific deadline is provided on the page.",
       "sources": [
         "https://www.hec.gov.pk/english/scholarshipsgrants/GUSP/Pages/default.aspx"
@@ -9927,8 +9928,8 @@
       "searches": 0,
       "inputTokens": 8185,
       "outputTokens": 3130,
-      "lastError": "no page read",
-      "updatedAt": "2026-12-23T22:17:57.106Z"
+      "lastError": null,
+      "updatedAt": "2026-12-31T22:17:57.231Z"
     },
     "hec-allama-iqbal-afghan-scholarships": {
       "seedId": "hec-allama-iqbal-afghan-scholarships",

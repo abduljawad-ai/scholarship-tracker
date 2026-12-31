@@ -1,7 +1,7 @@
 {
   "programId": "habib-university-karachi",
   "seedId": "habib-university-scholarships-aid",
-  "researchedAt": "2026-12-30T22:18:21.760Z",
+  "researchedAt": "2026-12-31T22:17:57.231Z",
   "notes": "Direct read of the official page.",
   "sources": [
     {
@@ -91,28 +91,20 @@
     "ok": false,
     "problems": [
       {
-        "field": "funding.otherBenefits",
-        "problem": "The draft includes 'High Academic Achievement Scholarship' and 'High Academic Leap Scholarship' as benefits, but the source indicates these are separate semester-based scholarships, not general benefits of the main scholarship program."
-      },
-      {
-        "field": "guide.steps",
-        "problem": "The draft lacks a specific URL or portal name for the application, and the provided step is vague."
+        "field": "cycles[0]",
+        "problem": "The cycle information is missing, including the status and application details which are not provided in the draft."
       }
     ],
-    "fixes": {
-      "funding.otherBenefits": [
-        "Financial aid grants",
-        "Facilitation to acquire student loans"
-      ]
-    },
+    "fixes": {},
     "passedFields": [
       "fundedLevels",
       "eligibility.other",
       "funding.type",
-      "funding.otherBenefits"
+      "funding.otherBenefits",
+      "guide.steps"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:2",
     "warning": null,
     "independent": true
   },
@@ -120,7 +112,7 @@
     "turns": 1,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 3729,
-    "outputTokens": 163
+    "inputTokens": 3726,
+    "outputTokens": 76
   }
 }
