@@ -1,7 +1,7 @@
 {
   "programId": "applications-open-for-2027-fulbright-scholarship-program-2026",
   "seedId": "program:applications-open-for-2027-fulbright-scholarship-program-2026",
-  "researchedAt": "2026-12-30T22:18:21.760Z",
+  "researchedAt": "2026-12-31T22:17:57.231Z",
   "notes": "The 2027 Fulbright Student Program, managed by the United States Educational Foundation in Pakistan (USEFP), provides funding for graduate studies in the United States for Pakistani students. The program covers tuition, living expenses, insurance, and air travel, and is open to all fields of study except clinical medicine.",
   "sources": [
     {
@@ -29,14 +29,18 @@
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].status",
-        "problem": "The deadline of 2026-04-01 has passed as of today (2026-12-31), so the status must be closed."
+        "field": "applicantStages",
+        "problem": "The draft lists 'bachelor' as the applicant stage for a program that funds master and PhD degrees. Applicants for master's programs must hold a bachelor's degree, and applicants for PhD programs must hold a master's degree. The current stage should reflect the degree held, not the degree being pursued."
       }
     ],
-    "fixes": {},
+    "fixes": {
+      "applicantStages": [
+        "bachelor",
+        "master"
+      ]
+    },
     "passedFields": [
       "fundedLevels",
-      "applicantStages",
       "fields",
       "eligibility.nationalities",
       "eligibility.other",
@@ -45,10 +49,11 @@
       "details",
       "cycles[0].dates.deadline",
       "cycles[0].apply.url",
-      "cycles[0].label"
+      "cycles[0].label",
+      "applicantStages"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -56,7 +61,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 7451,
-    "outputTokens": 1961
+    "inputTokens": 7498,
+    "outputTokens": 2108
   }
 }
