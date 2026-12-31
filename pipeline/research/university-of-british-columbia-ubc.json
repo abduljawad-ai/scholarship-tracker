@@ -1,7 +1,7 @@
 {
   "programId": "university-of-british-columbia-ubc",
   "seedId": "ubc-international-scholars-program",
-  "researchedAt": "2026-12-30T22:18:21.760Z",
+  "researchedAt": "2026-12-31T22:17:57.231Z",
   "notes": "Direct read of the official page.",
   "sources": [
     {
@@ -62,26 +62,21 @@
     "ok": false,
     "problems": [
       {
-        "field": "eligibility.other",
-        "problem": "The draft is missing the requirement: 'Your family is not able to afford a significant level of your educational costs and does not have access to external funding.'"
-      },
-      {
-        "field": "eligibility.other",
-        "problem": "The draft is missing the requirement: 'You meet UBC’s admission requirements, including general and degree-specific requirements.'"
-      },
-      {
-        "field": "eligibility.other",
-        "problem": "The draft is missing the requirement: 'You demonstrate superior academic achievement (achieve all As or equivalent standard).'"
+        "field": "cycles[0].dates.deadline",
+        "problem": "The deadline is missing but the cycle is marked as closed."
       }
     ],
-    "fixes": {},
+    "fixes": {
+      "cycles[0].dates.deadline": null
+    },
     "passedFields": [
+      "eligibility.other",
       "guide.tips",
       "details",
       "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:2",
     "warning": null,
     "independent": true
   },
@@ -90,6 +85,6 @@
     "fetches": 1,
     "searches": 0,
     "inputTokens": 3103,
-    "outputTokens": 172
+    "outputTokens": 78
   }
 }
