@@ -1,12 +1,12 @@
 {
   "programId": "nus-singapore-scholarships",
   "seedId": "nus-singapore-scholarships",
-  "researchedAt": "2026-12-30T22:18:21.760Z",
-  "notes": "The Science & Technology Undergraduate Scholarship is offered by the National University of Singapore (NUS) for students pursuing undergraduate studies. As no specific page content was retrieved, all fields are set to null or empty, and the cycle is marked as upcoming.",
+  "researchedAt": "2026-12-31T22:17:57.231Z",
+  "notes": "The Science & Technology Undergraduate Scholarship is offered by the National University of Singapore (NUS) to international students and Singapore Permanent Residents. It is a merit-based scholarship for undergraduate study in science and technology fields.",
   "sources": [
     {
       "url": "https://nus.edu.sg/oam/scholarships",
-      "title": null,
+      "title": "Scholarships",
       "parentUrl": null,
       "class": "edu"
     }
@@ -16,25 +16,33 @@
     "ok": false,
     "problems": [
       {
-        "field": "eligibility.nationalities",
-        "problem": "The provided source does not confirm that this scholarship is available to Pakistani students."
+        "field": "applicantStages",
+        "problem": "The applicant stage for a bachelor's scholarship is typically 'matric', not 'intermediate' (which refers to 11th-12th grade/higher secondary)."
       },
       {
-        "field": "fields",
-        "problem": "The provided source does not contain information about specific Science & Technology scholarships."
+        "field": "eligibility.nationalities",
+        "problem": "The draft lists 'International' as a nationality, but the source specifies 'Singapore Permanent Residents' and 'International students' as distinct categories."
+      },
+      {
+        "field": "details",
+        "problem": "The description text is not explicitly supported by the provided source excerpt."
       }
     ],
     "fixes": {
-      "eligibility.nationalities": null,
-      "fields": null
+      "eligibility.nationalities": [
+        "Singapore Permanent Resident",
+        "International"
+      ]
     },
     "passedFields": [
       "fundedLevels",
-      "applicantStages",
-      "cycles[0].label"
+      "fields",
+      "eligibility.other",
+      "cycles[0].label",
+      "eligibility.nationalities"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:8",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -42,7 +50,7 @@
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 3143,
-    "outputTokens": 666
+    "inputTokens": 4050,
+    "outputTokens": 857
   }
 }
