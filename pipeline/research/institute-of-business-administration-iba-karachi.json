@@ -1,7 +1,7 @@
 {
   "programId": "institute-of-business-administration-iba-karachi",
   "seedId": "iba-karachi-financial-assistance",
-  "researchedAt": "2026-12-26T22:18:15.239Z",
+  "researchedAt": "2026-12-31T22:17:57.231Z",
   "notes": "Direct read of the official page.",
   "sources": [
     {
@@ -42,8 +42,12 @@
     "ok": false,
     "problems": [
       {
-        "field": "cycles",
-        "problem": "The draft contains an empty cycle object with null values, which is not useful for a tracker."
+        "field": "fundedLevels",
+        "problem": "The field is empty but the source indicates the program supports students across various academic levels (undergraduate, graduate, postgraduate)."
+      },
+      {
+        "field": "applicantStages",
+        "problem": "The field is empty but the source indicates the program is for students currently enrolled at IBA."
       }
     ],
     "fixes": {},
@@ -52,7 +56,7 @@
       "funding.otherBenefits"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:1",
     "warning": null,
     "independent": true
   },
@@ -60,7 +64,7 @@
     "turns": 1,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 2536,
-    "outputTokens": 73
+    "inputTokens": 2522,
+    "outputTokens": 166
   }
 }
