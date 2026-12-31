@@ -1,7 +1,7 @@
 {
   "programId": "gates-cambridge-trust-bill-melinda-gates-foundation",
   "seedId": "gates-cambridge-scholarship",
-  "researchedAt": "2026-12-30T22:18:21.760Z",
+  "researchedAt": "2026-12-31T22:17:57.231Z",
   "notes": "Direct read of the official page.",
   "sources": [
     {
@@ -30,15 +30,15 @@
     "problems": [
       {
         "field": "fundedLevels",
-        "problem": "The field is empty but the source confirms it is for postgraduate students."
-      },
-      {
-        "field": "applicantStages",
-        "problem": "The field is empty but the source confirms it is for postgraduate students (applicants must hold a bachelor's degree)."
+        "problem": "The funded levels are missing; the page specifies postgraduate students."
       },
       {
         "field": "eligibility.nationalities",
-        "problem": "The field is empty but the source states it is an international scholarship."
+        "problem": "The nationality eligibility is missing; the page states it is an international scholarship."
+      },
+      {
+        "field": "cycles",
+        "problem": "The cycle information is empty; the page contains a 'Timeline' section."
       }
     ],
     "fixes": {
@@ -51,7 +51,7 @@
       "eligibility.nationalities"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:2",
     "warning": null,
     "independent": true
   },
@@ -60,6 +60,6 @@
     "fetches": 1,
     "searches": 0,
     "inputTokens": 2010,
-    "outputTokens": 200
+    "outputTokens": 180
   }
 }
