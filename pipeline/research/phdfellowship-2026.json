@@ -1,8 +1,8 @@
 {
   "programId": "phdfellowship-2026",
   "seedId": "program:phdfellowship-2026",
-  "researchedAt": "2026-12-24T22:18:11.071Z",
-  "notes": "The PhD Fellowship at FAST-NU provides tuition exemption for a three-year period. Recipients are required to teach one undergraduate course per semester after the first year and must adhere to specific research publication and thesis submission timelines. Applicants must be full-time students and cannot hold other employment.",
+  "researchedAt": "2026-12-31T22:17:57.231Z",
+  "notes": "The FAST-NU PhD Fellowship is a three‑year fully funded award covering tuition fees, with a requirement to publish a paper within one year of the synopsis and submit the thesis within two years of the comprehensive exam. After the first year the fellow must teach one undergraduate course each semester. Fellowship starts after resignation/leave acceptance and runs from the start of the next semester.",
   "sources": [
     {
       "url": "https://nu.edu.pk/Admissions/PhdFellowship",
@@ -11,54 +11,43 @@
       "class": "edu"
     }
   ],
-  "support": [
-    {
-      "field": "eligibility.other",
-      "value": "Must not be a full/part-time employee of any organization",
-      "sourceUrl": "https://nu.edu.pk/Admissions/PhdFellowship",
-      "quote": "Start of the Fellowship will be subject to declaration by the student that he/she is not a full/part-time employee of any organization."
-    },
-    {
-      "field": "funding.otherBenefits",
-      "value": "Exemption of tuition fee",
-      "sourceUrl": "https://nu.edu.pk/Admissions/PhdFellowship",
-      "quote": "The Tuition Fee for the selected awardee shall be exempted."
-    }
-  ],
+  "support": [],
   "verifier": {
     "ok": false,
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The applicant stage for a PhD fellowship should be 'master', not 'phd', as the applicant must already hold a master's degree to apply for a PhD."
+        "problem": "The applicant stage for a PhD fellowship is typically a master's degree, but the draft does not provide evidence that the applicant must hold a master's degree; furthermore, the current draft lists 'master' as the applicant stage, which is correct for a PhD, but the field is not supported by the provided excerpt."
+      },
+      {
+        "field": "cycles[0].label",
+        "problem": "The cycle label '2024-2025' is not supported by the provided excerpt."
+      },
+      {
+        "field": "cycles[0].status",
+        "problem": "The status 'upcoming' is an assumption not supported by the provided excerpt."
       }
     ],
     "fixes": {
-      "applicantStages": [
-        "master"
-      ]
+      "applicantStages": []
     },
     "passedFields": [
       "fundedLevels",
-      "fields",
       "eligibility.nationalities",
-      "eligibility.other",
       "funding.type",
       "funding.otherBenefits",
-      "details",
-      "cycles[0].label",
-      "applicantStages"
+      "details"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
-    "warning": "same-provider-key",
-    "independent": false
+    "keyLabel": "gemini:8",
+    "warning": null,
+    "independent": true
   },
   "usage": {
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 4251,
-    "outputTokens": 1038
+    "inputTokens": 3985,
+    "outputTokens": 1713
   }
 }
