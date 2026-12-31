@@ -1,7 +1,7 @@
 {
   "programId": "national-university-of-sciences-and-technology-nust-islamaba",
   "seedId": "nust-need-based-financial-aid",
-  "researchedAt": "2026-12-30T22:18:21.760Z",
+  "researchedAt": "2026-12-31T22:17:57.231Z",
   "notes": "Direct read of the official page.",
   "sources": [
     {
@@ -41,17 +41,27 @@
     "ok": false,
     "problems": [
       {
-        "field": "cycles",
-        "problem": "The draft contains an empty cycle object with null values, which is not useful for a tracker."
+        "field": "fundedLevels",
+        "problem": "The funded levels are missing despite the source mentioning undergraduate and doctoral programmes."
+      },
+      {
+        "field": "cycles[0]",
+        "problem": "The cycle object is empty and contains null values for required fields."
       }
     ],
-    "fixes": {},
+    "fixes": {
+      "fundedLevels": [
+        "bachelor",
+        "phd"
+      ]
+    },
     "passedFields": [
       "eligibility.other",
-      "funding.otherBenefits"
+      "funding.otherBenefits",
+      "fundedLevels"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:1",
     "warning": null,
     "independent": true
   },
@@ -60,6 +70,6 @@
     "fetches": 2,
     "searches": 0,
     "inputTokens": 2354,
-    "outputTokens": 73
+    "outputTokens": 126
   }
 }
