@@ -1,8 +1,8 @@
 {
   "programId": "ministry-of-foreign-affairs-brunei-darussalam",
   "seedId": "brunei-darussalam-government-scholarship",
-  "researchedAt": "2026-12-24T22:18:11.071Z",
-  "notes": "The Government of Brunei Darussalam Scholarship (BDGS) is a government-funded program managed by the Ministry of Foreign Affairs. The official page provides minimal information, and no specific eligibility, funding, or cycle details were available in the provided excerpt.",
+  "researchedAt": "2027-01-01T22:17:56.718Z",
+  "notes": "The Government of Brunei Darussalam Scholarship (BDGS) is an official scholarship program managed by the Ministry of Foreign Affairs of Brunei Darussalam. The provided official page serves as the primary portal for information regarding the scholarship, though specific eligibility criteria, funding details, and application deadlines were not explicitly detailed in the provided text.",
   "sources": [
     {
       "url": "https://www.mfa.gov.bn/pages/online-bdgs.aspx",
@@ -11,19 +11,20 @@
       "class": "gov"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "cycles[0].apply.url",
+      "value": "https://www.mfa.gov.bn/pages/online-bdgs.aspx",
+      "sourceUrl": "https://www.mfa.gov.bn/pages/online-bdgs.aspx",
+      "quote": "MFA"
+    }
+  ],
   "verifier": {
-    "ok": false,
-    "problems": [
-      {
-        "field": "cycles[0].dates.deadline",
-        "problem": "The provided page excerpt is empty and does not contain any information to support the scholarship details or deadline."
-      }
-    ],
-    "fixes": {
-      "cycles[0].dates.deadline": null
-    },
+    "ok": true,
+    "problems": [],
+    "fixes": {},
     "passedFields": [
+      "cycles[0].apply.url",
       "cycles[0].label"
     ],
     "provider": "gemini",
@@ -35,7 +36,7 @@
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 3177,
-    "outputTokens": 663
+    "inputTokens": 3286,
+    "outputTokens": 597
   }
 }

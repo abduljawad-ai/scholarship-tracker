@@ -835,7 +835,7 @@
         "2026-12-30": 41,
         "2026-12-31": 57,
         "2027-01-01": 54,
-        "2027-01-02": 43
+        "2027-01-02": 45
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -870,7 +870,7 @@
         "2026-12-30": 115320,
         "2026-12-31": 165963,
         "2027-01-01": 161108,
-        "2027-01-02": 150784
+        "2027-01-02": 154667
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -950,7 +950,7 @@
             "2026-12-30": 14,
             "2026-12-31": 15,
             "2027-01-01": 18,
-            "2027-01-02": 14
+            "2027-01-02": 15
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -985,7 +985,7 @@
             "2026-12-30": 39689,
             "2026-12-31": 39101,
             "2027-01-01": 51564,
-            "2027-01-02": 46757
+            "2027-01-02": 49443
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -1103,7 +1103,7 @@
             "2026-12-30": 18,
             "2026-12-31": 21,
             "2027-01-01": 18,
-            "2027-01-02": 14
+            "2027-01-02": 15
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -1138,7 +1138,7 @@
             "2026-12-30": 44490,
             "2026-12-31": 66786,
             "2027-01-01": 52539,
-            "2027-01-02": 48009
+            "2027-01-02": 49206
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -9342,25 +9342,26 @@
     "ministry-of-foreign-affairs-brunei-darussalam": {
       "seedId": "brunei-darussalam-government-scholarship",
       "programId": "ministry-of-foreign-affairs-brunei-darussalam",
-      "status": "researching",
-      "verification": "partial",
+      "status": "published",
+      "verification": "passed",
       "passedFields": [
+        "cycles[0].apply.url",
         "cycles[0].label"
       ],
       "attempts": 7,
-      "notes": "The Government of Brunei Darussalam Scholarship (BDGS) is a government-funded program managed by the Ministry of Foreign Affairs. The official page provides minimal information, and no specific eligibility, funding, or cycle details were available in the provided excerpt.",
+      "notes": "The Government of Brunei Darussalam Scholarship (BDGS) is an official scholarship program managed by the Ministry of Foreign Affairs of Brunei Darussalam. The provided official page serves as the primary portal for information regarding the scholarship, though specific eligibility criteria, funding details, and application deadlines were not explicitly detailed in the provided text.",
       "sources": [
         "https://www.mfa.gov.bn/pages/online-bdgs.aspx"
       ],
       "sourceHashes": {
         "https://www.mfa.gov.bn/pages/online-bdgs.aspx": "348ea4db85ff087a3a781978eb0addb6ef7fc120f3fc45fa548a05fc3b93c771"
       },
-      "lastResearchedAt": "2026-12-24T22:18:11.071Z",
-      "turns": 11,
-      "fetches": 5,
+      "lastResearchedAt": "2027-01-01T22:17:56.718Z",
+      "turns": 13,
+      "fetches": 6,
       "searches": 0,
-      "inputTokens": 25539,
-      "outputTokens": 8517,
+      "inputTokens": 28825,
+      "outputTokens": 9114,
       "lastError": null,
       "updatedAt": "2027-01-01T22:17:56.718Z"
     },
@@ -9405,7 +9406,7 @@
     "dutch-ministry-of-education-culture-and-science-nuffic": {
       "seedId": "netherlands-nl-scholarship",
       "programId": "dutch-ministry-of-education-culture-and-science-nuffic",
-      "status": "published",
+      "status": "researching",
       "verification": "passed",
       "passedFields": [
         "fundedLevels",
@@ -9417,7 +9418,7 @@
         "details",
         "cycles[0].label"
       ],
-      "attempts": 9,
+      "attempts": 10,
       "notes": "Direct read of the official page.",
       "sources": [
         "https://www.studyinnl.org/finances/nl-scholarship"
@@ -9432,7 +9433,7 @@
       "inputTokens": 29596,
       "outputTokens": 10747,
       "lastError": null,
-      "updatedAt": "2026-12-24T22:18:11.071Z"
+      "updatedAt": "2027-01-01T22:17:56.718Z"
     },
     "research-grants-council-rgc-of-hong-kong": {
       "seedId": "hong-kong-phd-fellowship-scheme",
