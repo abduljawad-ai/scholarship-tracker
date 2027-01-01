@@ -1,0 +1,58 @@
+{
+  "programId": "chevening-international-scholarships-2027",
+  "seedId": "candidate:chevening-international-scholarships-2027",
+  "researchedAt": "2027-01-01T22:17:56.718Z",
+  "notes": "Chevening International Scholarships are fully-funded UK government awards for one-year master's programmes, open to candidates from Chevening‑eligible countries who meet specific eligibility criteria including work experience and a commitment to return home.",
+  "sources": [
+    {
+      "url": "https://www.brighton.ac.uk/studying-here/fees-and-finance/postgraduate/international-students/scholarships/chevening-international-scholarships.aspx",
+      "title": "Chevening international scholarships",
+      "parentUrl": null,
+      "class": "edu"
+    }
+  ],
+  "support": [
+    {
+      "field": "cycles[0].apply.url",
+      "value": "https://www.chevening.org/",
+      "sourceUrl": "https://www.brighton.ac.uk/studying-here/fees-and-finance/postgraduate/international-students/scholarships/chevening-international-scholarships.aspx",
+      "quote": "Please check the Chevening website for the full criteria information."
+    }
+  ],
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "applicantStages",
+        "problem": "The draft lists 'bachelor' as the applicant stage, but the scholarship requires applicants to have already completed their undergraduate degree."
+      },
+      {
+        "field": "cycles[0].apply.url",
+        "problem": "The URL is missing from the draft."
+      }
+    ],
+    "fixes": {
+      "applicantStages": [],
+      "cycles[0].apply.url": "https://www.chevening.org"
+    },
+    "passedFields": [
+      "fundedLevels",
+      "eligibility.experienceYears",
+      "funding.type",
+      "details",
+      "cycles[0].label",
+      "cycles[0].apply.url"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:8",
+    "warning": null,
+    "independent": true
+  },
+  "usage": {
+    "turns": 3,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 7183,
+    "outputTokens": 3279
+  }
+}
