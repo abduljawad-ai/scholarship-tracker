@@ -839,7 +839,7 @@
         "2026-12-30": 41,
         "2026-12-31": 57,
         "2027-01-01": 54,
-        "2027-01-02": 65
+        "2027-01-02": 66
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -874,7 +874,7 @@
         "2026-12-30": 115320,
         "2026-12-31": 165963,
         "2027-01-01": 161108,
-        "2027-01-02": 207782
+        "2027-01-02": 211324
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -1107,7 +1107,7 @@
             "2026-12-30": 18,
             "2026-12-31": 21,
             "2027-01-01": 18,
-            "2027-01-02": 21
+            "2027-01-02": 22
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -1142,7 +1142,7 @@
             "2026-12-30": 44490,
             "2026-12-31": 66786,
             "2027-01-01": 52539,
-            "2027-01-02": 67197
+            "2027-01-02": 70739
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -11202,21 +11202,20 @@
     "dean-s-fellowship-program-habib-university-2026": {
       "seedId": "program:dean-s-fellowship-program-habib-university-2026",
       "programId": "dean-s-fellowship-program-habib-university-2026",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
+        "applicantStages",
         "fields",
-        "eligibility.ageMax",
         "eligibility.minDegree",
         "eligibility.nationalities",
-        "eligibility.other",
         "funding.otherBenefits",
         "details",
         "cycles[0].apply.url",
         "cycles[0].label",
-        "applicantStages",
-        "cycles[0].status"
+        "eligibility.ageMax",
+        "eligibility.other"
       ],
       "attempts": 3,
       "notes": "The Dean’s Fellowship Program at Habib University is a three-year pre-doctoral fellowship designed to prepare emerging scholars for competitive PhD or terminal degree programs through research, mentoring, and teaching opportunities.",
@@ -11226,12 +11225,12 @@
       "sourceHashes": {
         "https://habib.edu.pk/deans-fellowship-program/": "ce3f676fa07b030e169b4e0f77f502345374685e7c1ff94865c456c37fe0c08b"
       },
-      "lastResearchedAt": "2026-12-24T22:18:11.071Z",
-      "turns": 6,
-      "fetches": 2,
+      "lastResearchedAt": "2027-01-01T22:17:56.718Z",
+      "turns": 9,
+      "fetches": 3,
       "searches": 0,
-      "inputTokens": 13802,
-      "outputTokens": 4960,
+      "inputTokens": 20447,
+      "outputTokens": 7099,
       "lastError": null,
       "updatedAt": "2027-01-01T22:17:56.718Z"
     },
@@ -11831,6 +11830,25 @@
       "outputTokens": 2174,
       "lastError": null,
       "updatedAt": "2026-12-31T22:17:57.231Z"
+    },
+    "gates-cambridge-scholarship": {
+      "seedId": "program:gates-cambridge-scholarship",
+      "programId": "gates-cambridge-scholarship",
+      "status": "researching",
+      "verification": null,
+      "passedFields": [],
+      "attempts": 1,
+      "notes": null,
+      "sources": [],
+      "sourceHashes": {},
+      "lastResearchedAt": null,
+      "turns": 0,
+      "fetches": 0,
+      "searches": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "lastError": null,
+      "updatedAt": "2027-01-01T22:17:56.718Z"
     }
   },
   "lastSuccessfulRun": "2026-11-29T15:19:40.113Z"

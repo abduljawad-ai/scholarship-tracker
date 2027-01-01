@@ -1,7 +1,7 @@
 {
   "programId": "dean-s-fellowship-program-habib-university-2026",
   "seedId": "program:dean-s-fellowship-program-habib-university-2026",
-  "researchedAt": "2026-12-24T22:18:11.071Z",
+  "researchedAt": "2027-01-01T22:17:56.718Z",
   "notes": "The Dean’s Fellowship Program at Habib University is a three-year pre-doctoral fellowship designed to prepare emerging scholars for competitive PhD or terminal degree programs through research, mentoring, and teaching opportunities.",
   "sources": [
     {
@@ -19,45 +19,53 @@
       "quote": "Applications for the Dean's Fellowship Program are now open."
     },
     {
-      "field": "cycles[0].status",
-      "value": "open",
+      "field": "eligibility.ageMax",
+      "value": 28,
       "sourceUrl": "https://habib.edu.pk/deans-fellowship-program/",
-      "quote": "Applications for the Dean's Fellowship Program are now open."
+      "quote": "Individuals aged 28 years or under are preferred."
+    },
+    {
+      "field": "eligibility.other",
+      "value": "You need to have recently completed or are in the process of completing a Master's degree before August 1, 2025, from a high-quality academic institution within or outside Pakistan.",
+      "sourceUrl": "https://habib.edu.pk/deans-fellowship-program/",
+      "quote": "You need to have recently completed or are in the process of completing a Master's degree before August 1, 2025, from a high-quality academic institution within or outside Pakistan."
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "applicantStages",
-        "problem": "The draft lists 'master' as the applicant stage, but the program is for those who have completed or are completing a Master's degree to prepare for a PhD. The applicant stage should be 'master' if they are currently enrolled, but the eligibility criteria implies they are graduates or near-graduates. Given the program is pre-doctoral, the applicant stage is correctly 'master' if they are currently in a master's program, but the draft lacks clarity on whether it is for current students or graduates."
+        "field": "cycles[0].status",
+        "problem": "The status is marked as open, but the page does not provide a deadline or confirmation that it is currently accepting applications for a specific cycle, making the status unverifiable."
       },
       {
-        "field": "cycles[0].status",
-        "problem": "The status is set to 'open' based on the text 'Applications for the Dean's Fellowship Program are now open', but the lack of a deadline makes the cycle status unverifiable as an active, ongoing application window."
+        "field": "eligibility.ageMax",
+        "problem": "The age limit is not explicitly stated in the provided excerpt."
+      },
+      {
+        "field": "eligibility.other",
+        "problem": "The eligibility criteria regarding the Master's degree completion date (August 1, 2025) are not present in the provided excerpt."
       }
     ],
     "fixes": {
-      "applicantStages": [
-        "master"
-      ]
+      "eligibility.ageMax": null,
+      "eligibility.other": []
     },
     "passedFields": [
       "fundedLevels",
+      "applicantStages",
       "fields",
-      "eligibility.ageMax",
       "eligibility.minDegree",
       "eligibility.nationalities",
-      "eligibility.other",
       "funding.otherBenefits",
       "details",
       "cycles[0].apply.url",
       "cycles[0].label",
-      "applicantStages",
-      "cycles[0].status"
+      "eligibility.ageMax",
+      "eligibility.other"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:2",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -65,7 +73,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 6702,
-    "outputTokens": 2141
+    "inputTokens": 6645,
+    "outputTokens": 2139
   }
 }
