@@ -835,7 +835,7 @@
         "2026-12-30": 41,
         "2026-12-31": 57,
         "2027-01-01": 54,
-        "2027-01-02": 23
+        "2027-01-02": 26
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -870,7 +870,7 @@
         "2026-12-30": 115320,
         "2026-12-31": 165963,
         "2027-01-01": 161108,
-        "2027-01-02": 80878
+        "2027-01-02": 94857
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -950,7 +950,7 @@
             "2026-12-30": 14,
             "2026-12-31": 15,
             "2027-01-01": 18,
-            "2027-01-02": 7
+            "2027-01-02": 9
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -985,7 +985,7 @@
             "2026-12-30": 39689,
             "2026-12-31": 39101,
             "2027-01-01": 51564,
-            "2027-01-02": 21290
+            "2027-01-02": 28338
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -1026,7 +1026,7 @@
             "2026-12-30": 9,
             "2026-12-31": 21,
             "2027-01-01": 18,
-            "2027-01-02": 8
+            "2027-01-02": 9
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -1061,7 +1061,7 @@
             "2026-12-30": 31141,
             "2026-12-31": 60076,
             "2027-01-01": 57005,
-            "2027-01-02": 29258
+            "2027-01-02": 36189
           },
           "cooldownUntil": "2026-12-19T22:29:00.020Z",
           "lastError": "lease failed",
@@ -10613,32 +10613,35 @@
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
-        "applicantStages",
         "eligibility.nationalities",
         "eligibility.other",
         "funding.type",
+        "funding.monthlyStipend",
+        "funding.currency",
         "funding.otherBenefits",
-        "details",
-        "cycles[0].apply.url",
-        "cycles[0].label",
-        "cycles[0].dates.deadline"
+        "guide.steps",
+        "guide.documents",
+        "guide.tips",
+        "cycles[0].label"
       ],
-      "attempts": 2,
-      "notes": "I have read the official Commonwealth Master’s Scholarships page. It confirms eligibility for Pakistani citizens, the funding type, and the application process via the CSC's online application system. The 2027/28 cycle is closed.",
+      "attempts": 3,
+      "notes": "Direct read of the official page.",
       "sources": [
-        "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/"
+        "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/",
+        "https://cscuk.fcdo.gov.uk/scholarships-filter-search/"
       ],
       "sourceHashes": {
-        "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/": "e928828c2cbcdd380a5fd432420d0466db8652263efe06929a4c9da87878a560"
+        "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/": "e928828c2cbcdd380a5fd432420d0466db8652263efe06929a4c9da87878a560",
+        "https://cscuk.fcdo.gov.uk/scholarships-filter-search/": "ab45d0f9e27ddcd5e2f5a7702d60f7f64cc364605b72fd286cfdf1b8fa8b3d40"
       },
-      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
-      "turns": 4,
-      "fetches": 2,
+      "lastResearchedAt": "2027-01-01T22:17:56.718Z",
+      "turns": 5,
+      "fetches": 4,
       "searches": 0,
-      "inputTokens": 10093,
-      "outputTokens": 3447,
+      "inputTokens": 16788,
+      "outputTokens": 3683,
       "lastError": null,
-      "updatedAt": "2026-12-02T21:13:36.405Z"
+      "updatedAt": "2027-01-01T22:17:56.718Z"
     },
     "sindh-girls-stipend": {
       "seedId": "sindh-girls-stipend",
