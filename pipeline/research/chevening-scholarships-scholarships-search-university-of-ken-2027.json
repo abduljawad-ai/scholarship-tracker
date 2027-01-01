@@ -1,0 +1,63 @@
+{
+  "programId": "chevening-scholarships-scholarships-search-university-of-ken-2027",
+  "seedId": "candidate:chevening-scholarships-scholarships-search-university-of-ken-2027",
+  "researchedAt": "2027-01-01T22:17:56.718Z",
+  "notes": "The Chevening Scholarship is a UK government-funded program providing full financial support for postgraduate study at UK universities, including the University of Kent. It requires applicants to have an undergraduate degree and at least two years of work experience, with a mandatory commitment to return to their home country for two years post-scholarship.",
+  "sources": [
+    {
+      "url": "https://www.kent.ac.uk/scholarships/search/FNADCHEVEN02",
+      "title": "Chevening Scholarships - Scholarships search - University of Kent",
+      "parentUrl": null,
+      "class": "edu"
+    }
+  ],
+  "support": [
+    {
+      "field": "cycles[0].dates.deadline",
+      "value": "2027-07-08",
+      "sourceUrl": "https://www.kent.ac.uk/scholarships/search/FNADCHEVEN02",
+      "quote": "Apply to three different eligible UK university courses and have received an unconditional offer from one of these choices by 08 July 2027."
+    }
+  ],
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "cycles[0].dates.deadline",
+        "problem": "The deadline of 2027-07-08 refers to the unconditional offer deadline, not the application deadline for the 2028/29 cycle."
+      },
+      {
+        "field": "cycles[0].status",
+        "problem": "The cycle is not upcoming as applications open in August 2027."
+      }
+    ],
+    "fixes": {
+      "cycles[0].dates.deadline": null
+    },
+    "passedFields": [
+      "fundedLevels",
+      "applicantStages",
+      "fields",
+      "eligibility.minDegree",
+      "eligibility.minMarks",
+      "eligibility.experienceYears",
+      "eligibility.nationalities",
+      "eligibility.other",
+      "funding.type",
+      "funding.otherBenefits",
+      "details",
+      "cycles[0].label"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:2",
+    "warning": "same-provider-key",
+    "independent": false
+  },
+  "usage": {
+    "turns": 3,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 7208,
+    "outputTokens": 2088
+  }
+}
