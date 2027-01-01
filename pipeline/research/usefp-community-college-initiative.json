@@ -1,35 +1,69 @@
 {
   "programId": "usefp-community-college-initiative",
   "seedId": "usefp-community-college-initiative",
-  "researchedAt": "2026-12-02T21:13:36.405Z",
-  "notes": "The Community College Initiative Program (CCIP) is a non-degree program for Pakistani young professionals with 2-year bachelor's degrees and less than 3 years of work experience. It covers tuition, housing, living expenses, and airfare. The program is currently closed, with the last mentioned deadline being November 20, 2019.",
+  "researchedAt": "2027-01-01T22:17:56.718Z",
+  "notes": "The Community College Initiative Program (CCIP) is a one-year non-degree study program for Pakistani young professionals at accredited U.S. community colleges, focusing on fields like agriculture, business, and media.",
   "sources": [
     {
       "url": "https://www.usefp.org/scholarships/ccip.cfm",
-      "title": null,
+      "title": "USEFP - Ccip",
       "parentUrl": null,
+      "class": "official-provider"
+    },
+    {
+      "url": "https://www.usefp.org/",
+      "title": "USEFP",
+      "parentUrl": "https://www.usefp.org/scholarships/ccip.cfm",
       "class": "official-provider"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "eligibility.minDegree",
+      "value": "14-15 years of education (2-year Bachelors)",
+      "sourceUrl": "https://www.usefp.org/scholarships/ccip.cfm",
+      "quote": "have 14-15 years of education (2-year Bachelors)"
+    },
+    {
+      "field": "guide.documents",
+      "value": "academic transcripts and three letters of reference",
+      "sourceUrl": "https://www.usefp.org/scholarships/ccip.cfm",
+      "quote": "Complete application package, including academic transcripts and three letters of referen"
+    },
+    {
+      "field": "cycles[0].dates.deadline",
+      "value": "2019-11-20",
+      "sourceUrl": "https://www.usefp.org/scholarships/ccip.cfm",
+      "quote": "November 20, 2019"
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' as the applicant stage, but the program is for professionals with a 2-year bachelor's degree, not students currently pursuing one."
+        "problem": "The program is for professionals with a 2-year Bachelor's degree, not for students currently at the bachelor level."
+      },
+      {
+        "field": "eligibility.other",
+        "problem": "The draft omits the requirement of having less than 3 years of work experience."
       },
       {
         "field": "cycles[0].dates.deadline",
-        "problem": "The draft has null for the deadline, but the excerpt provides a specific date."
-      },
-      {
-        "field": "details",
-        "problem": "The selection process steps (Round 1-4) are not mentioned in the provided source text."
+        "problem": "The draft lists the deadline as null, but the excerpt provides a specific date."
       }
     ],
     "fixes": {
-      "applicantStages": [],
+      "applicantStages": [
+        "bachelor"
+      ],
+      "eligibility.other": [
+        "resident in Pakistan",
+        "currently employed in one of the fields listed above",
+        "potential to have a positive impact on Pakistan's future development",
+        "demonstrated leadership",
+        "less than 3 years of work experience"
+      ],
       "cycles[0].dates.deadline": "2019-11-20"
     },
     "passedFields": [
@@ -38,21 +72,24 @@
       "eligibility.minDegree",
       "eligibility.englishTest",
       "eligibility.nationalities",
-      "eligibility.other",
-      "funding.type",
       "funding.otherBenefits",
+      "guide.documents",
+      "details",
       "cycles[0].label",
+      "applicantStages",
+      "eligibility.other",
       "cycles[0].dates.deadline"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
-    "warning": "same-provider-key"
+    "keyLabel": "gemini:2",
+    "warning": "same-provider-key",
+    "independent": false
   },
   "usage": {
-    "turns": 2,
-    "fetches": 1,
+    "turns": 4,
+    "fetches": 2,
     "searches": 0,
-    "inputTokens": 5828,
-    "outputTokens": 1882
+    "inputTokens": 9100,
+    "outputTokens": 2223
   }
 }

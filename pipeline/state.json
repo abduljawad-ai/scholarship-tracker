@@ -835,7 +835,7 @@
         "2026-12-30": 41,
         "2026-12-31": 57,
         "2027-01-01": 54,
-        "2027-01-02": 26
+        "2027-01-02": 27
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -870,7 +870,7 @@
         "2026-12-30": 115320,
         "2026-12-31": 165963,
         "2027-01-01": 161108,
-        "2027-01-02": 94857
+        "2027-01-02": 98649
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -1103,7 +1103,7 @@
             "2026-12-30": 18,
             "2026-12-31": 21,
             "2027-01-01": 18,
-            "2027-01-02": 8
+            "2027-01-02": 9
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -1138,7 +1138,7 @@
             "2026-12-30": 44490,
             "2026-12-31": 66786,
             "2027-01-01": 52539,
-            "2027-01-02": 30330
+            "2027-01-02": 34122
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -8634,7 +8634,7 @@
     "commonwealth-shared-scholarships": {
       "seedId": "commonwealth-shared-scholarships-uk",
       "programId": "commonwealth-shared-scholarships",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -8650,7 +8650,7 @@
         "cycles[0].dates.deadline",
         "cycles[0].label"
       ],
-      "attempts": 46,
+      "attempts": 47,
       "notes": "Direct read of the official page.",
       "sources": [
         "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/",
@@ -8668,7 +8668,7 @@
       "inputTokens": 370182,
       "outputTokens": 89529,
       "lastError": null,
-      "updatedAt": "2026-12-31T22:17:57.231Z"
+      "updatedAt": "2027-01-01T22:17:56.718Z"
     },
     "knight-hennessy-scholars-stanford": {
       "seedId": "knight-hennessy-scholars-stanford",
@@ -10545,7 +10545,7 @@
     "usefp-community-college-initiative": {
       "seedId": "usefp-community-college-initiative",
       "programId": "usefp-community-college-initiative",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -10553,26 +10553,30 @@
         "eligibility.minDegree",
         "eligibility.englishTest",
         "eligibility.nationalities",
-        "eligibility.other",
-        "funding.type",
         "funding.otherBenefits",
+        "guide.documents",
+        "details",
         "cycles[0].label",
+        "applicantStages",
+        "eligibility.other",
         "cycles[0].dates.deadline"
       ],
       "attempts": 3,
-      "notes": "The Community College Initiative Program (CCIP) is a non-degree program for Pakistani young professionals with 2-year bachelor's degrees and less than 3 years of work experience. It covers tuition, housing, living expenses, and airfare. The program is currently closed, with the last mentioned deadline being November 20, 2019.",
+      "notes": "The Community College Initiative Program (CCIP) is a one-year non-degree study program for Pakistani young professionals at accredited U.S. community colleges, focusing on fields like agriculture, business, and media.",
       "sources": [
-        "https://www.usefp.org/scholarships/ccip.cfm"
+        "https://www.usefp.org/scholarships/ccip.cfm",
+        "https://www.usefp.org/"
       ],
       "sourceHashes": {
-        "https://www.usefp.org/scholarships/ccip.cfm": "7f4c3ab6c7392218f0aac2679aad68063b51e182cbd833822f49ed1d5077ca16"
+        "https://www.usefp.org/scholarships/ccip.cfm": "99370252288ee0b6c78bc7b25f92b72113887f6bc8ada748500d8e637e653638",
+        "https://www.usefp.org/": "a4553c6716abe877df585567476c7daa56c27e82d62dbfa79ea909aa63455920"
       },
-      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
-      "turns": 4,
-      "fetches": 2,
+      "lastResearchedAt": "2027-01-01T22:17:56.718Z",
+      "turns": 8,
+      "fetches": 4,
       "searches": 0,
-      "inputTokens": 10467,
-      "outputTokens": 3330,
+      "inputTokens": 19567,
+      "outputTokens": 5553,
       "lastError": null,
       "updatedAt": "2027-01-01T22:17:56.718Z"
     },
