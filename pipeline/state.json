@@ -839,7 +839,7 @@
         "2026-12-30": 41,
         "2026-12-31": 57,
         "2027-01-01": 54,
-        "2027-01-02": 56
+        "2027-01-02": 59
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -874,7 +874,7 @@
         "2026-12-30": 115320,
         "2026-12-31": 165963,
         "2027-01-01": 161108,
-        "2027-01-02": 183113
+        "2027-01-02": 191595
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -954,7 +954,7 @@
             "2026-12-30": 14,
             "2026-12-31": 15,
             "2027-01-01": 18,
-            "2027-01-02": 18
+            "2027-01-02": 20
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -989,7 +989,7 @@
             "2026-12-30": 39689,
             "2026-12-31": 39101,
             "2027-01-01": 51564,
-            "2027-01-02": 54763
+            "2027-01-02": 60848
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -1030,7 +1030,7 @@
             "2026-12-30": 9,
             "2026-12-31": 21,
             "2027-01-01": 18,
-            "2027-01-02": 19
+            "2027-01-02": 20
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -1065,7 +1065,7 @@
             "2026-12-30": 31141,
             "2026-12-31": 60076,
             "2027-01-01": 57005,
-            "2027-01-02": 67992
+            "2027-01-02": 70389
           },
           "cooldownUntil": "2026-12-19T22:29:00.020Z",
           "lastError": "lease failed",
@@ -11025,32 +11025,35 @@
     "commonwealth-masters-scholarships-2026": {
       "seedId": "program:commonwealth-masters-scholarships-2026",
       "programId": "commonwealth-masters-scholarships-2026",
-      "status": "researching",
-      "verification": "partial",
+      "status": "published",
+      "verification": "passed",
       "passedFields": [
         "fundedLevels",
         "applicantStages",
+        "fields",
+        "eligibility.nationalities",
         "eligibility.other",
         "funding.type",
+        "funding.currency",
         "funding.otherBenefits",
         "details",
-        "cycles[0].label",
-        "cycles[0].dates.deadline"
+        "cycles[0].dates.deadline",
+        "cycles[0].label"
       ],
       "attempts": 4,
-      "notes": "The Commonwealth Masters Scholarships, funded by the UK Foreign, Commonwealth & Development Office, support postgraduate taught master's study at the University of St Andrews for eligible Commonwealth citizens and others, covering tuition, travel and a living allowance for one year. The 2027 entry deadline has passed (20 Oct 2026).",
+      "notes": "The Commonwealth Masters Scholarships, funded by the UK Foreign, Commonwealth & Development Office (FCDO), provide full financial support for postgraduate taught study in the UK for citizens of eligible Commonwealth countries. The program aims to support individuals who could not otherwise afford to study in the UK, covering tuition, travel, and living expenses.",
       "sources": [
         "https://www.st-andrews.ac.uk/study/scholarships/scholarships-catalogue/postgraduate-scholarships/commonwealth-masters-scholarships/"
       ],
       "sourceHashes": {
-        "https://www.st-andrews.ac.uk/study/scholarships/scholarships-catalogue/postgraduate-scholarships/commonwealth-masters-scholarships/": "6416c6c064062effdd7a0040ca2dcb124ffab147a41918ed6c16a4da5ad206b0"
+        "https://www.st-andrews.ac.uk/study/scholarships/scholarships-catalogue/postgraduate-scholarships/commonwealth-masters-scholarships/": "57e64ea3dc34d397fe48053a9af93824d02935142b0c9be9485689b818b9fd3d"
       },
-      "lastResearchedAt": "2026-12-26T22:18:15.239Z",
-      "turns": 6,
-      "fetches": 2,
+      "lastResearchedAt": "2027-01-01T22:17:56.718Z",
+      "turns": 8,
+      "fetches": 3,
       "searches": 0,
-      "inputTokens": 15333,
-      "outputTokens": 5847,
+      "inputTokens": 20256,
+      "outputTokens": 7009,
       "lastError": null,
       "updatedAt": "2027-01-01T22:17:56.718Z"
     },
