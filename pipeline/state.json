@@ -827,7 +827,7 @@
         "2026-12-30": 41,
         "2026-12-31": 57,
         "2027-01-01": 54,
-        "2027-01-02": 5
+        "2027-01-02": 6
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -862,7 +862,7 @@
         "2026-12-30": 115320,
         "2026-12-31": 165963,
         "2027-01-01": 161108,
-        "2027-01-02": 22498
+        "2027-01-02": 27185
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -1095,7 +1095,7 @@
             "2026-12-30": 18,
             "2026-12-31": 21,
             "2027-01-01": 18,
-            "2027-01-02": 1
+            "2027-01-02": 2
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -1130,7 +1130,7 @@
             "2026-12-30": 44490,
             "2026-12-31": 66786,
             "2027-01-01": 52539,
-            "2027-01-02": 4813
+            "2027-01-02": 9500
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -8087,16 +8087,16 @@
     "turkiye-burslari": {
       "seedId": "turkiye",
       "programId": "turkiye-burslari",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
+        "eligibility.other",
         "funding.otherBenefits",
         "details",
         "cycles[0].dates.opens",
         "cycles[0].dates.deadline",
-        "cycles[0].label",
-        "eligibility.minMarks"
+        "cycles[0].label"
       ],
       "attempts": 10,
       "notes": "Direct read of the official page.",
@@ -8107,18 +8107,18 @@
         "https://www.turkiyeburslari.gov.tr/scholarshipsprocess"
       ],
       "sourceHashes": {
-        "https://www.turkiyeburslari.gov.tr/announcements/turkiye-scholarships-2026-applications-121": "5abd1b0e944f141461307ec57fc3b39d70beea56bff4f9f019b9bc1c3f2cf555",
+        "https://www.turkiyeburslari.gov.tr/announcements/turkiye-scholarships-2026-applications-121": "52420299e3818fef434e2aae633d31330611920800659e03564bb15f4dc8a5f3",
         "https://tbbs.turkiyeburslari.gov.tr/Home/": "5299f71e01fa8b54c6d1c1b3e9a482f87a4deeddee6d0b5dcfa3b624a2de6ba3",
-        "https://www.turkiyeburslari.gov.tr/scholarshipsprograms": "511508a0aa9a536c3e4fc9d49bbc11c428c69d85bb8c856b5bb3daefc57d1d23",
-        "https://www.turkiyeburslari.gov.tr/en": "f68e312837dd776d65856605b21c865efd90aae5cc95d3fbb80d94e55962ac6c",
-        "https://www.turkiyeburslari.gov.tr/scholarshipsprocess": "93748ad38271caa82ffc7cf33bcef9063c2cc2878157cba402463957538c9629"
+        "https://www.turkiyeburslari.gov.tr/scholarshipsprograms": "518f9fce1c546967985e16e23d4ca6f63c88e19b2d3eb88c961d7b3e3e86ad0b",
+        "https://www.turkiyeburslari.gov.tr/en": "e2e91770ae170b3192812d8073b77fb276656fa0780afdbb92ff872312bce51f",
+        "https://www.turkiyeburslari.gov.tr/scholarshipsprocess": "d6b95431c3b77243849b80ce96b74a20b0e03461ea59adefa1966d476f66e6ab"
       },
-      "lastResearchedAt": "2026-12-23T22:17:57.106Z",
-      "turns": 21,
-      "fetches": 20,
+      "lastResearchedAt": "2027-01-01T22:17:56.718Z",
+      "turns": 22,
+      "fetches": 24,
       "searches": 2,
-      "inputTokens": 55045,
-      "outputTokens": 13978,
+      "inputTokens": 59630,
+      "outputTokens": 14080,
       "lastError": null,
       "updatedAt": "2027-01-01T22:17:56.718Z"
     },
@@ -8557,13 +8557,13 @@
     "institute-of-business-administration-iba-karachi": {
       "seedId": "iba-karachi-financial-assistance",
       "programId": "institute-of-business-administration-iba-karachi",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "eligibility.other",
         "funding.otherBenefits"
       ],
-      "attempts": 12,
+      "attempts": 13,
       "notes": "Direct read of the official page.",
       "sources": [
         "https://www.iba.edu.pk/financialassistance/",
@@ -8580,7 +8580,7 @@
       "inputTokens": 77791,
       "outputTokens": 20655,
       "lastError": null,
-      "updatedAt": "2026-12-31T22:17:57.231Z"
+      "updatedAt": "2027-01-01T22:17:56.718Z"
     },
     "commonwealth-scholarship-commission-in-the-uk-csc-uk": {
       "seedId": "commonwealth-phd-scholarships-uk",
