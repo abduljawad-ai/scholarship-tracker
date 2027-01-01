@@ -1,7 +1,7 @@
 {
   "programId": "ytb-islamic-development-bank-isdb-joint-scholarship-program-",
   "seedId": "program:ytb-islamic-development-bank-isdb-joint-scholarship-program-",
-  "researchedAt": "2026-12-23T22:17:57.106Z",
+  "researchedAt": "2027-01-01T22:17:56.718Z",
   "notes": "Direct read of the official page.",
   "sources": [
     {
@@ -36,11 +36,15 @@
     "problems": [
       {
         "field": "cycles[0].status",
-        "problem": "The status is null, but the deadline 2026-02-20 is in the past relative to today (2026-12-24), so it should be 'closed'."
+        "problem": "The status is missing; since the deadline of 2026-02-20 is before today (2027-01-02), it should be marked as closed."
       },
       {
         "field": "fundedLevels",
-        "problem": "The field is empty, but the source confirms the program offers scholarships at Associate, Bachelor, Master’s, and PhD levels."
+        "problem": "The funded levels (Associate, Bachelor, Master’s, and PhD) are missing from the draft."
+      },
+      {
+        "field": "apply.url",
+        "problem": "The application URL is missing; the page states applications are accepted through the Türkiye Scholarships official website."
       }
     ],
     "fixes": {
@@ -68,6 +72,6 @@
     "fetches": 1,
     "searches": 0,
     "inputTokens": 2342,
-    "outputTokens": 188
+    "outputTokens": 241
   }
 }
