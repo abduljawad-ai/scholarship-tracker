@@ -1,0 +1,79 @@
+{
+  "programId": "chevening-abl-scholarship-2027",
+  "seedId": "candidate:chevening-abl-scholarship-2027",
+  "researchedAt": "2027-01-01T22:17:56.718Z",
+  "notes": "The Chevening-ABL Scholarship is a partnership between the UK Government’s Chevening programme and Allied Bank Limited, designed to support two Pakistani scholars annually for three academic years starting in 2027-28. The scholarship focuses on fields critical to Pakistan's future growth, including artificial intelligence, technology, cybersecurity, digital transformation, economics, and financial inclusion.",
+  "sources": [
+    {
+      "url": "https://www.gov.uk/government/news/uk-partnership-opens-more-opportunities-for-pakistanis-to-study-in-britain",
+      "title": "UK partnership opens more opportunities for Pakistanis to study in Britain - GOV.UK",
+      "parentUrl": null,
+      "class": "gov"
+    }
+  ],
+  "support": [
+    {
+      "field": "guide.steps",
+      "value": "The first two Chevening-ABL scholars will be selected from the existing applicant pool for the 2027-28 academic year.",
+      "sourceUrl": "https://www.gov.uk/government/news/uk-partnership-opens-more-opportunities-for-pakistanis-to-study-in-britain",
+      "quote": "The first two Chevening-ABL scholars will be selected from the existing applicant pool for the 2027-28 academic year."
+    },
+    {
+      "field": "fields",
+      "value": [
+        "artificial intelligence",
+        "technology",
+        "cybersecurity",
+        "digital transformation",
+        "economics",
+        "financial inclusion"
+      ],
+      "sourceUrl": "https://www.gov.uk/government/news/uk-partnership-opens-more-opportunities-for-pakistanis-to-study-in-britain",
+      "quote": "They will study subjects important to Pakistan’s future growth, including artificial intelligence, technology, cybersecurity, digital transformation, economics and financial inclusion."
+    },
+    {
+      "field": "funding.type",
+      "value": "fully-funded",
+      "sourceUrl": "https://www.gov.uk/government/news/uk-partnership-opens-more-opportunities-for-pakistanis-to-study-in-britain",
+      "quote": "Allied Bank is the first organisation to establish a locally funded Chevening Scholarship partnership in Pakistan, bringing together the UK’s flagship international scholarship programme and Pakistan’s private sector to invest in the next generation of Pakistani leaders."
+    }
+  ],
+  "verifier": {
+    "ok": false,
+    "problems": [
+      {
+        "field": "fields",
+        "problem": "The fields listed (artificial intelligence, technology, cybersecurity, digital transformation, economics, financial inclusion) are not mentioned in the provided source text."
+      },
+      {
+        "field": "funding.type",
+        "problem": "The source text states Chevening is a fully funded programme, but does not explicitly confirm the ABL-Chevening partnership is fully funded, though it is implied by the Chevening brand."
+      }
+    ],
+    "fixes": {
+      "fields": null
+    },
+    "passedFields": [
+      "fundedLevels",
+      "applicantStages",
+      "eligibility.nationalities",
+      "eligibility.other",
+      "guide.steps",
+      "details",
+      "cycles[0].label",
+      "fields",
+      "funding.type"
+    ],
+    "provider": "gemini",
+    "keyLabel": "gemini:1",
+    "warning": "same-provider-key",
+    "independent": false
+  },
+  "usage": {
+    "turns": 3,
+    "fetches": 1,
+    "searches": 0,
+    "inputTokens": 7136,
+    "outputTokens": 1929
+  }
+}

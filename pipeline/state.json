@@ -845,7 +845,7 @@
         "2026-12-30": 41,
         "2026-12-31": 57,
         "2027-01-01": 54,
-        "2027-01-02": 92
+        "2027-01-02": 93
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -880,7 +880,7 @@
         "2026-12-30": 115320,
         "2026-12-31": 165963,
         "2027-01-01": 161108,
-        "2027-01-02": 286315
+        "2027-01-02": 289967
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -1036,7 +1036,7 @@
             "2026-12-30": 9,
             "2026-12-31": 21,
             "2027-01-01": 18,
-            "2027-01-02": 31
+            "2027-01-02": 32
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -1071,7 +1071,7 @@
             "2026-12-30": 31141,
             "2026-12-31": 60076,
             "2027-01-01": 57005,
-            "2027-01-02": 101483
+            "2027-01-02": 105135
           },
           "cooldownUntil": "2026-12-19T22:29:00.020Z",
           "lastError": "lease failed",
@@ -11919,19 +11919,33 @@
     "chevening-abl-scholarship-2027": {
       "seedId": "candidate:chevening-abl-scholarship-2027",
       "programId": "chevening-abl-scholarship-2027",
-      "status": "researching",
-      "verification": null,
-      "passedFields": [],
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fundedLevels",
+        "applicantStages",
+        "eligibility.nationalities",
+        "eligibility.other",
+        "guide.steps",
+        "details",
+        "cycles[0].label",
+        "fields",
+        "funding.type"
+      ],
       "attempts": 1,
-      "notes": null,
-      "sources": [],
-      "sourceHashes": {},
-      "lastResearchedAt": null,
-      "turns": 0,
-      "fetches": 0,
+      "notes": "The Chevening-ABL Scholarship is a partnership between the UK Government’s Chevening programme and Allied Bank Limited, designed to support two Pakistani scholars annually for three academic years starting in 2027-28. The scholarship focuses on fields critical to Pakistan's future growth, including artificial intelligence, technology, cybersecurity, digital transformation, economics, and financial inclusion.",
+      "sources": [
+        "https://www.gov.uk/government/news/uk-partnership-opens-more-opportunities-for-pakistanis-to-study-in-britain"
+      ],
+      "sourceHashes": {
+        "https://www.gov.uk/government/news/uk-partnership-opens-more-opportunities-for-pakistanis-to-study-in-britain": "87fc47a65dcfdd34de3b6d55ee599441f8c4b7031714f3b8dbb1f2f487ed92ac"
+      },
+      "lastResearchedAt": "2027-01-01T22:17:56.718Z",
+      "turns": 3,
+      "fetches": 1,
       "searches": 0,
-      "inputTokens": 0,
-      "outputTokens": 0,
+      "inputTokens": 7136,
+      "outputTokens": 1929,
       "lastError": null,
       "updatedAt": "2027-01-01T22:17:56.718Z"
     }
