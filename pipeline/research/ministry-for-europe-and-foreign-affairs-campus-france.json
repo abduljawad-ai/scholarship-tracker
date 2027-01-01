@@ -1,7 +1,7 @@
 {
   "programId": "ministry-for-europe-and-foreign-affairs-campus-france",
   "seedId": "france-excellence-eiffel-scholarship",
-  "researchedAt": "2026-12-31T22:17:57.231Z",
+  "researchedAt": "2027-01-01T22:17:56.718Z",
   "notes": "Direct read of the official page.",
   "sources": [
     {
@@ -77,12 +77,15 @@
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].status",
-        "problem": "The deadline of January 6, 2027 has passed as of today's date (2027-01-01), so the status should be closed."
+        "field": "applicantStages",
+        "problem": "The draft is missing the applicant stages. The program is for students to enroll in masters and PhD programs, so the applicant stages should be bachelor and master respectively."
       }
     ],
     "fixes": {
-      "cycles[0].status": "closed"
+      "applicantStages": [
+        "bachelor",
+        "master"
+      ]
     },
     "passedFields": [
       "fundedLevels",
@@ -91,10 +94,10 @@
       "cycles[0].dates.deadline",
       "cycles[0].dates.resultsDate",
       "cycles[0].label",
-      "cycles[0].status"
+      "applicantStages"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:2",
     "warning": null,
     "independent": true
   },
@@ -102,7 +105,7 @@
     "turns": 1,
     "fetches": 2,
     "searches": 0,
-    "inputTokens": 3702,
-    "outputTokens": 103
+    "inputTokens": 3727,
+    "outputTokens": 102
   }
 }
