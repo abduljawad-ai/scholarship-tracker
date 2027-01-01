@@ -1,7 +1,7 @@
 {
   "programId": "iba-karachi-nthp",
   "seedId": "iba-karachi-nthp",
-  "researchedAt": "2026-12-31T22:17:57.231Z",
+  "researchedAt": "2027-01-01T22:17:56.718Z",
   "notes": "Direct read of the official page.",
   "sources": [
     {
@@ -129,12 +129,12 @@
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].dates.resultsDate",
-        "problem": "The results date 2027-02-01 is in the past relative to the deadline 2027-12-15, which is logically inconsistent for a single cycle."
+        "field": "applicantStages",
+        "problem": "The applicant stage for a program preparing students for undergraduate admission is intermediate, but the draft lists it as intermediate. This is correct, but the field should be checked against the requirement of holding HSSC-I."
       },
       {
-        "field": "cycles[1].dates.deadline",
-        "problem": "The deadline 2027-02-01 is in the past relative to the current date 2027-01-01, but the status is null instead of closed."
+        "field": "cycles[0].dates.resultsDate",
+        "problem": "The results date 2027-02-01 is in the past relative to the deadline 2027-12-15, which is logically inconsistent for a single cycle."
       }
     ],
     "fixes": {
@@ -142,7 +142,6 @@
     },
     "passedFields": [
       "fundedLevels",
-      "applicantStages",
       "eligibility.minMarks",
       "eligibility.other",
       "funding.otherBenefits",
@@ -151,11 +150,12 @@
       "cycles[0].apply.url",
       "cycles[0].label",
       "cycles[1].dates.opens",
+      "cycles[1].dates.deadline",
       "cycles[1].apply.url",
       "cycles[1].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
+    "keyLabel": "gemini:2",
     "warning": null,
     "independent": true
   },
@@ -164,6 +164,6 @@
     "fetches": 1,
     "searches": 0,
     "inputTokens": 3551,
-    "outputTokens": 193
+    "outputTokens": 174
   }
 }

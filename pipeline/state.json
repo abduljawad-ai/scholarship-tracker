@@ -827,7 +827,7 @@
         "2026-12-30": 41,
         "2026-12-31": 57,
         "2027-01-01": 54,
-        "2027-01-02": 4
+        "2027-01-02": 5
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -862,7 +862,7 @@
         "2026-12-30": 115320,
         "2026-12-31": 165963,
         "2027-01-01": 161108,
-        "2027-01-02": 18773
+        "2027-01-02": 22498
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -942,7 +942,7 @@
             "2026-12-30": 14,
             "2026-12-31": 15,
             "2027-01-01": 18,
-            "2027-01-02": 1
+            "2027-01-02": 2
           },
           "tokensByDay": {
             "2026-12-01": 151993,
@@ -977,7 +977,7 @@
             "2026-12-30": 39689,
             "2026-12-31": 39101,
             "2027-01-01": 51564,
-            "2027-01-02": 4370
+            "2027-01-02": 8095
           },
           "cooldownUntil": "2026-12-02T07:59:22.190Z",
           "lastError": "lease failed",
@@ -8087,7 +8087,7 @@
     "turkiye-burslari": {
       "seedId": "turkiye",
       "programId": "turkiye-burslari",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -8098,7 +8098,7 @@
         "cycles[0].label",
         "eligibility.minMarks"
       ],
-      "attempts": 9,
+      "attempts": 10,
       "notes": "Direct read of the official page.",
       "sources": [
         "https://www.turkiyeburslari.gov.tr/announcements/turkiye-scholarships-2026-applications-121",
@@ -8120,7 +8120,7 @@
       "inputTokens": 55045,
       "outputTokens": 13978,
       "lastError": null,
-      "updatedAt": "2026-12-23T22:17:57.106Z"
+      "updatedAt": "2027-01-01T22:17:56.718Z"
     },
     "habib-university-karachi": {
       "seedId": "habib-university-scholarships-aid",
@@ -10130,7 +10130,6 @@
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
-        "applicantStages",
         "eligibility.minMarks",
         "eligibility.other",
         "funding.otherBenefits",
@@ -10139,10 +10138,11 @@
         "cycles[0].apply.url",
         "cycles[0].label",
         "cycles[1].dates.opens",
+        "cycles[1].dates.deadline",
         "cycles[1].apply.url",
         "cycles[1].label"
       ],
-      "attempts": 29,
+      "attempts": 30,
       "notes": "Direct read of the official page.",
       "sources": [
         "https://nthp.iba.edu.pk/"
@@ -10150,14 +10150,14 @@
       "sourceHashes": {
         "https://nthp.iba.edu.pk/": "7a4e2a22fef3f2ba029c78acfb459acd114ded71d56ed736815eb2081e995aa1"
       },
-      "lastResearchedAt": "2026-12-31T22:17:57.231Z",
-      "turns": 69,
-      "fetches": 29,
+      "lastResearchedAt": "2027-01-01T22:17:56.718Z",
+      "turns": 70,
+      "fetches": 30,
       "searches": 0,
-      "inputTokens": 186178,
-      "outputTokens": 52740,
+      "inputTokens": 189729,
+      "outputTokens": 52914,
       "lastError": null,
-      "updatedAt": "2026-12-31T22:17:57.231Z"
+      "updatedAt": "2027-01-01T22:17:56.718Z"
     },
     "hec-indigenous-phd-5000-fellowships": {
       "seedId": "hec-indigenous-phd-5000-fellowships",
