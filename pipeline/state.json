@@ -839,7 +839,7 @@
         "2026-12-30": 41,
         "2026-12-31": 57,
         "2027-01-01": 54,
-        "2027-01-02": 66
+        "2027-01-02": 69
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -874,7 +874,7 @@
         "2026-12-30": 115320,
         "2026-12-31": 165963,
         "2027-01-01": 161108,
-        "2027-01-02": 211324
+        "2027-01-02": 219965
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -1030,7 +1030,7 @@
             "2026-12-30": 9,
             "2026-12-31": 21,
             "2027-01-01": 18,
-            "2027-01-02": 22
+            "2027-01-02": 23
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -1065,7 +1065,7 @@
             "2026-12-30": 31141,
             "2026-12-31": 60076,
             "2027-01-01": 57005,
-            "2027-01-02": 75640
+            "2027-01-02": 79270
           },
           "cooldownUntil": "2026-12-19T22:29:00.020Z",
           "lastError": "lease failed",
@@ -1107,7 +1107,7 @@
             "2026-12-30": 18,
             "2026-12-31": 21,
             "2027-01-01": 18,
-            "2027-01-02": 22
+            "2027-01-02": 24
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -1142,7 +1142,7 @@
             "2026-12-30": 44490,
             "2026-12-31": 66786,
             "2027-01-01": 52539,
-            "2027-01-02": 70739
+            "2027-01-02": 75750
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -11291,7 +11291,7 @@
     "g-t-group-funds-merit-scholarships-at-hu-2026": {
       "seedId": "program:g-t-group-funds-merit-scholarships-at-hu-2026",
       "programId": "g-t-group-funds-merit-scholarships-at-hu-2026",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -11301,7 +11301,7 @@
         "cycles[0].label",
         "funding.type"
       ],
-      "attempts": 12,
+      "attempts": 13,
       "notes": "The G&T Group Merit Scholarship at Habib University is an endowed scholarship established by the Diwan and Bilwani families to support high-achieving students. The scholarship was announced in 2021 to provide financial assistance to students demonstrating academic excellence, reflecting the university's commitment to community-owned, inclusive higher education.",
       "sources": [
         "https://habib.edu.pk/HU-news/gt-group-dedicates-scholarship-for-high-merit-students/"
@@ -11316,7 +11316,7 @@
       "inputTokens": 90882,
       "outputTokens": 23376,
       "lastError": null,
-      "updatedAt": "2026-12-31T22:17:57.231Z"
+      "updatedAt": "2027-01-01T22:17:56.718Z"
     },
     "hu-holds-4th-meritorious-awards-ceremony-2026": {
       "seedId": "program:hu-holds-4th-meritorious-awards-ceremony-2026",
@@ -11385,7 +11385,7 @@
     "hec-announces-160-fully-funded-scholarships-for-pakistani-st-2026": {
       "seedId": "program:hec-announces-160-fully-funded-scholarships-for-pakistani-st-2026",
       "programId": "hec-announces-160-fully-funded-scholarships-for-pakistani-st-2026",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -11403,7 +11403,7 @@
         "cycles[0].apply.url",
         "cycles[0].label"
       ],
-      "attempts": 7,
+      "attempts": 8,
       "notes": "The HEC International Exchange Semester Scholarship is a fully-funded program for Pakistani undergraduate students to study abroad for one semester. It covers tuition, living expenses, and travel, requiring applicants to be in their 3rd to 6th semester of a four-year degree with a minimum 2.5 CGPA.",
       "sources": [
         "https://arynews.tv/hec-announces-160-fully-funded-scholarships-for-pakistani-students-to-study-abroad"
@@ -11418,7 +11418,7 @@
       "inputTokens": 28326,
       "outputTokens": 12745,
       "lastError": null,
-      "updatedAt": "2026-12-31T22:17:57.231Z"
+      "updatedAt": "2027-01-01T22:17:56.718Z"
     },
     "postgraduate-pakistan-scholarship-2026": {
       "seedId": "program:postgraduate-pakistan-scholarship-2026",
@@ -11834,19 +11834,31 @@
     "gates-cambridge-scholarship": {
       "seedId": "program:gates-cambridge-scholarship",
       "programId": "gates-cambridge-scholarship",
-      "status": "researching",
-      "verification": null,
-      "passedFields": [],
+      "status": "published",
+      "verification": "partial",
+      "passedFields": [
+        "fundedLevels",
+        "fields",
+        "eligibility.nationalities",
+        "eligibility.other",
+        "funding.type",
+        "details",
+        "cycles[0].label"
+      ],
       "attempts": 1,
-      "notes": null,
-      "sources": [],
-      "sourceHashes": {},
-      "lastResearchedAt": null,
-      "turns": 0,
-      "fetches": 0,
+      "notes": "The Gates Cambridge Scholarship is a prestigious, fully-funded program for international students (excluding UK citizens) to pursue postgraduate degrees at the University of Cambridge. The program focuses on selecting future leaders with outstanding intellectual ability and a commitment to improving the lives of others.",
+      "sources": [
+        "https://www.gatescambridge.org/programme/the-scholarship/"
+      ],
+      "sourceHashes": {
+        "https://www.gatescambridge.org/programme/the-scholarship/": "c4588013447b21fc9e09ee8d594fd92c15f72c237e428e327c0b9f6fda990e81"
+      },
+      "lastResearchedAt": "2027-01-01T22:17:56.718Z",
+      "turns": 2,
+      "fetches": 1,
       "searches": 0,
-      "inputTokens": 0,
-      "outputTokens": 0,
+      "inputTokens": 4091,
+      "outputTokens": 920,
       "lastError": null,
       "updatedAt": "2027-01-01T22:17:56.718Z"
     }
