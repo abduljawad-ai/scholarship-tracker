@@ -1,7 +1,7 @@
 {
   "programId": "dutch-ministry-of-education-culture-and-science-nuffic",
   "seedId": "netherlands-nl-scholarship",
-  "researchedAt": "2026-12-24T22:18:11.071Z",
+  "researchedAt": "2027-01-01T22:17:56.718Z",
   "notes": "Direct read of the official page.",
   "sources": [
     {
@@ -86,8 +86,13 @@
     }
   ],
   "verifier": {
-    "ok": true,
-    "problems": [],
+    "ok": false,
+    "problems": [
+      {
+        "field": "applicantStages",
+        "problem": "The applicantStages field is empty, but the scholarship is for bachelor's or master's students. It should reflect the required prior education level (e.g., intermediate for bachelor's, bachelor's for master's)."
+      }
+    ],
     "fixes": {},
     "passedFields": [
       "fundedLevels",
@@ -109,6 +114,6 @@
     "fetches": 1,
     "searches": 0,
     "inputTokens": 2900,
-    "outputTokens": 22
+    "outputTokens": 118
   }
 }
