@@ -1,7 +1,7 @@
 {
   "programId": "unsw-international-scholarships",
   "seedId": "unsw-international-scholarships",
-  "researchedAt": "2026-12-24T22:18:11.071Z",
+  "researchedAt": "2027-01-01T22:17:56.718Z",
   "notes": "Direct read of the official page.",
   "sources": [
     {
@@ -17,33 +17,27 @@
     "problems": [
       {
         "field": "cycles[0].dates.deadline",
-        "problem": "The deadline date provided in the excerpt for 'UNSW Scholarships for International Students Commencing Term 2, 2027' is 26 February 2027, not 26 February 2026."
+        "problem": "The deadline date 26 February 2026 is in the past and logically inconsistent with the opening date of 1 December 2026."
       },
       {
         "field": "cycles[0].dates.opens",
-        "problem": "The opening date is missing."
-      },
-      {
-        "field": "cycles[0].label",
-        "problem": "The label is missing."
+        "problem": "The opening date is 2026-12-01."
       },
       {
         "field": "cycles[0].status",
-        "problem": "The status is missing."
+        "problem": "The status is open."
       }
     ],
     "fixes": {
-      "cycles[0].label": "UNSW Scholarships for International Students Commencing Term 2, 2027",
-      "cycles[0].status": "open",
-      "cycles[0].dates.opens": "2026-12-01"
+      "cycles[0].dates.opens": "2026-12-01",
+      "cycles[0].status": "open"
     },
     "passedFields": [
-      "cycles[0].label",
-      "cycles[0].status",
-      "cycles[0].dates.opens"
+      "cycles[0].dates.opens",
+      "cycles[0].status"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:8",
     "warning": null,
     "independent": true
   },
@@ -52,6 +46,6 @@
     "fetches": 1,
     "searches": 0,
     "inputTokens": 1724,
-    "outputTokens": 279
+    "outputTokens": 216
   }
 }
