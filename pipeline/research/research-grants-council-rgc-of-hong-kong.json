@@ -1,39 +1,93 @@
 {
   "programId": "research-grants-council-rgc-of-hong-kong",
   "seedId": "hong-kong-phd-fellowship-scheme",
-  "researchedAt": "2026-12-02T21:13:36.405Z",
-  "notes": "I have reviewed the official Hong Kong PhD Fellowship Scheme page. It is a prestigious, fully-funded program for international students (including Pakistanis) to pursue PhD studies at eight designated universities in Hong Kong. It provides a stipend and travel allowance. The page does not list a specific deadline for the 2027/28 cycle, so I will leave that null.",
+  "researchedAt": "2027-01-01T22:17:56.718Z",
+  "notes": "Direct read of the official page.",
   "sources": [
     {
       "url": "https://cerg1.ugc.edu.hk/hkpfs/index.html",
-      "title": null,
+      "title": "Hong Kong PhD Fellowship Scheme | Research Grants Council",
       "parentUrl": null,
       "class": "edu"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "details",
+      "value": [
+        {
+          "type": "paragraph",
+          "heading": "About the Fellowship",
+          "text": "Established by the Research Grants Council (RGC) of Hong Kong in 2009, the Hong Kong PhD Fellowship Scheme (HKPFS) aims at attracting the best and brightest students in the world to pursue their PhD studies in Hong Kong's universities."
+        }
+      ],
+      "sourceUrl": "https://cerg1.ugc.edu.hk/hkpfs/index.html",
+      "quote": "Established by the Research Grants Council (RGC) of Hong Kong in 2009, the Hong Kong PhD Fellowship Scheme (HKPFS) aims at attracting the best and brightest students in the world to pursue their PhD studies in Hong Kong's universities."
+    },
+    {
+      "field": "fundedLevels",
+      "value": [
+        "phd"
+      ],
+      "sourceUrl": "https://cerg1.ugc.edu.hk/hkpfs/index.html",
+      "quote": "Candidates who are seeking admission as new full time PhD students in the following eight universities, irrespective of their country of origin,\nprior work experience and ethnic background, should be eligible to apply."
+    },
+    {
+      "field": "eligibility.other",
+      "value": [
+        "Candidates who are seeking admission as new full time PhD students in the following eight universities, irrespective of their country of origin, prior work experience and ethnic background, should be eligible to apply."
+      ],
+      "sourceUrl": "https://cerg1.ugc.edu.hk/hkpfs/index.html",
+      "quote": "Candidates who are seeking admission as new full time PhD students in the following eight universities, irrespective of their country of origin,\nprior work experience and ethnic background, should be eligible to apply."
+    },
+    {
+      "field": "eligibility.other",
+      "value": [
+        "Applicants should demonstrate outstanding qualities of academic performance, research ability / potential, communication and interpersonal skills, and leadership abilities."
+      ],
+      "sourceUrl": "https://cerg1.ugc.edu.hk/hkpfs/index.html",
+      "quote": "Applicants should demonstrate outstanding qualities of academic performance, research ability / potential, communication and interpersonal skills, and leadership abilities."
+    },
+    {
+      "field": "funding.currency",
+      "value": "HKD",
+      "sourceUrl": "https://cerg1.ugc.edu.hk/hkpfs/index.html",
+      "quote": "In the 2026/27 academic year, the Fellowship provides an annual stipend of HK$344,400 (approximately US$44,150) and a conference and research-related travel allowance of HK$14,400 (approximately US$1,840) per year for each awardee for a period up to three years. 400 PhD Fellowships will be awarded in the 2027/28 academic year*. For awardees who need more than three years to complete the PhD degree, additional support may be provided by the chosen universities. For details, please contact the universities concerned directly."
+    },
+    {
+      "field": "funding.otherBenefits",
+      "value": [
+        "Annual stipend of HK$344,400",
+        "Conference and research-related travel allowance of HK$14,400 per year"
+      ],
+      "sourceUrl": "https://cerg1.ugc.edu.hk/hkpfs/index.html",
+      "quote": "In the 2026/27 academic year, the Fellowship provides an annual stipend of HK$344,400 (approximately US$44,150) and a conference and research-related travel allowance of HK$14,400 (approximately US$1,840) per year for each awardee for a period up to three years. 400 PhD Fellowships will be awarded in the 2027/28 academic year*. For awardees who need more than three years to complete the PhD degree, additional support may be provided by the chosen universities. For details, please contact the universities concerned directly."
+    },
+    {
+      "field": "cycles[0].label",
+      "value": "2027/28",
+      "sourceUrl": "https://cerg1.ugc.edu.hk/hkpfs/index.html",
+      "quote": "In the 2026/27 academic year, the Fellowship provides an annual stipend of HK$344,400 (approximately US$44,150) and a conference and research-related travel allowance of HK$14,400 (approximately US$1,840) per year for each awardee for a period up to three years. 400 PhD Fellowships will be awarded in the 2027/28 academic year*. For awardees who need more than three years to complete the PhD degree, additional support may be provided by the chosen universities. For details, please contact the universities concerned directly."
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "applicantStages",
-        "problem": "The draft lists 'master' and 'bachelor' as applicant stages, but the source only specifies that candidates must be seeking admission as new full-time PhD students. It does not define the required prior degree level."
+        "field": "cycles[0].status",
+        "problem": "The status is null, but the page indicates the 2027/28 cycle is active/upcoming as 400 fellowships will be awarded."
       },
       {
-        "field": "tuitionCovered",
-        "problem": "The source does not explicitly state that tuition is covered, only that a stipend and travel allowance are provided."
+        "field": "cycles[0].dates.deadline",
+        "problem": "The deadline is missing, and the page does not provide a specific date for the 2027/28 cycle."
       }
     ],
     "fixes": {
-      "applicantStages": [],
-      "tuitionCovered": null
+      "cycles[0].dates.deadline": null
     },
     "passedFields": [
       "fundedLevels",
-      "fields",
-      "eligibility.nationalities",
       "eligibility.other",
-      "funding.type",
       "funding.currency",
       "funding.otherBenefits",
       "details",
@@ -41,13 +95,14 @@
     ],
     "provider": "gemini",
     "keyLabel": "gemini:8",
-    "warning": "same-provider-key"
+    "warning": null,
+    "independent": true
   },
   "usage": {
-    "turns": 2,
+    "turns": 1,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 4563,
-    "outputTokens": 1690
+    "inputTokens": 2944,
+    "outputTokens": 160
   }
 }
