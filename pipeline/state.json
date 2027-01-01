@@ -835,7 +835,7 @@
         "2026-12-30": 41,
         "2026-12-31": 57,
         "2027-01-01": 54,
-        "2027-01-02": 27
+        "2027-01-02": 28
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -870,7 +870,7 @@
         "2026-12-30": 115320,
         "2026-12-31": 165963,
         "2027-01-01": 161108,
-        "2027-01-02": 98649
+        "2027-01-02": 105599
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -1026,7 +1026,7 @@
             "2026-12-30": 9,
             "2026-12-31": 21,
             "2027-01-01": 18,
-            "2027-01-02": 9
+            "2027-01-02": 10
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -1061,7 +1061,7 @@
             "2026-12-30": 31141,
             "2026-12-31": 60076,
             "2027-01-01": 57005,
-            "2027-01-02": 36189
+            "2027-01-02": 43139
           },
           "cooldownUntil": "2026-12-19T22:29:00.020Z",
           "lastError": "lease failed",
@@ -7994,7 +7994,7 @@
     "hec-need-based": {
       "seedId": "hec",
       "programId": "hec-need-based",
-      "status": "researching",
+      "status": "blocked",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -8022,7 +8022,7 @@
       "searches": 3,
       "inputTokens": 35352,
       "outputTokens": 9371,
-      "lastError": null,
+      "lastError": "no page read",
       "updatedAt": "2027-01-01T22:17:56.718Z"
     },
     "sindh-endowment-fund": {
@@ -8634,10 +8634,11 @@
     "commonwealth-shared-scholarships": {
       "seedId": "commonwealth-shared-scholarships-uk",
       "programId": "commonwealth-shared-scholarships",
-      "status": "researching",
-      "verification": "partial",
+      "status": "published",
+      "verification": "passed",
       "passedFields": [
         "fundedLevels",
+        "applicantStages",
         "eligibility.nationalities",
         "eligibility.other",
         "funding.type",
@@ -8661,12 +8662,12 @@
         "https://cscuk.fcdo.gov.uk/apply/": "f4e25790ee3db4ddacd10fa18d99e4fe7c6e7b621de819ab33a8682e0e27a547",
         "https://cscuk.fcdo.gov.uk/scholarships-filter-search/": "ab45d0f9e27ddcd5e2f5a7702d60f7f64cc364605b72fd286cfdf1b8fa8b3d40"
       },
-      "lastResearchedAt": "2026-12-31T22:17:57.231Z",
-      "turns": 145,
-      "fetches": 85,
+      "lastResearchedAt": "2027-01-01T22:17:56.718Z",
+      "turns": 146,
+      "fetches": 87,
       "searches": 9,
-      "inputTokens": 370182,
-      "outputTokens": 89529,
+      "inputTokens": 377110,
+      "outputTokens": 89551,
       "lastError": null,
       "updatedAt": "2027-01-01T22:17:56.718Z"
     },
