@@ -1,69 +1,109 @@
 {
   "programId": "banting-postdoctoral-fellowships-canada",
   "seedId": "banting-postdoctoral-fellowships-canada",
-  "researchedAt": "2026-12-02T21:13:36.405Z",
-  "notes": "The Banting Postdoctoral Fellowships program is a Canadian government initiative for postdoctoral researchers. The official website states that the program is currently archived and no longer accepting applications, directing users to the new Canada Postdoctoral Research Award program. I have confirmed eligibility criteria for international applicants (including Pakistan) and the nature of the fellowship.",
+  "researchedAt": "2027-01-01T22:17:56.718Z",
+  "notes": "Direct read of the official page.",
   "sources": [
     {
       "url": "https://banting.fellowships-bourses.gc.ca/en/home-accueil.html",
-      "title": null,
+      "title": "Banting Postdoctoral Fellowships",
       "parentUrl": null,
-      "class": "official-provider"
-    },
-    {
-      "url": "https://banting.fellowships-bourses.gc.ca/en/app-dem_elig-adm.html",
-      "title": null,
-      "parentUrl": "https://banting.fellowships-bourses.gc.ca/en/home-accueil.html",
       "class": "official-provider"
     }
   ],
   "support": [
     {
-      "field": "eligibility.nationalities",
-      "value": "PK",
-      "sourceUrl": "https://banting.fellowships-bourses.gc.ca/en/app-dem_elig-adm.html",
-      "quote": "Canadian citizens, permanent residents of Canada and foreign citizens are eligible to apply"
+      "field": "details",
+      "value": [
+        {
+          "type": "paragraph",
+          "heading": "Program Status",
+          "text": "We are no longer accepting applications for the Banting Postdoctoral Fellowships program. Please refer to the Canada Postdoctoral Research Award program web page for information regarding the new harmonized program."
+        }
+      ],
+      "sourceUrl": "https://banting.fellowships-bourses.gc.ca/en/home-accueil.html",
+      "quote": "We are no longer accepting applications for the Banting Postdoctoral Fellowships program. Please refer to the Canada Postdoctoral Research Award program web page for information regarding the new harmonized program."
     },
     {
-      "field": "eligibility.other",
-      "value": "Must not hold a tenure-track or tenured faculty position",
-      "sourceUrl": "https://banting.fellowships-bourses.gc.ca/en/app-dem_elig-adm.html",
-      "quote": "Applicants must not hold a tenure-track or tenured faculty position, nor can they be on leave from such a position."
+      "field": "cycles[0].status",
+      "value": "closed",
+      "sourceUrl": "https://banting.fellowships-bourses.gc.ca/en/home-accueil.html",
+      "quote": "We are no longer accepting applications for the Banting Postdoctoral Fellowships program. Please refer to the Canada Postdoctoral Research Award program web page for information regarding the new harmonized program."
+    },
+    {
+      "field": "funding.currency",
+      "value": "CAD",
+      "sourceUrl": "https://banting.fellowships-bourses.gc.ca/en/home-accueil.html",
+      "quote": "$70,000 per year (taxable)"
+    },
+    {
+      "field": "funding.otherBenefits",
+      "value": [
+        "$70,000 per year (taxable)",
+        "2 years (non-renewable)"
+      ],
+      "sourceUrl": "https://banting.fellowships-bourses.gc.ca/en/home-accueil.html",
+      "quote": "$70,000 per year (taxable)\n2 years (non-renewable)"
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
+        "field": "fundedLevels",
+        "problem": "The funded level is missing despite the page indicating it is for postdoctoral researchers."
+      },
+      {
         "field": "applicantStages",
-        "problem": "The draft lists 'phd' as the applicant stage, but the program is for postdoctoral researchers who have already completed their PhD."
+        "problem": "The applicant stage is missing despite the page indicating it is for postdoctoral researchers."
       },
       {
         "field": "eligibility.nationalities",
-        "problem": "The draft restricts eligibility to 'PK' (Pakistan), but the source states that citizens of any country are eligible."
+        "problem": "The eligibility nationalities are missing despite the page listing Canadian citizens, permanent residents, and foreign citizens."
+      },
+      {
+        "field": "fields",
+        "problem": "The research fields are missing despite the page listing Health, Natural sciences/engineering, and Social sciences/humanities."
       }
     ],
     "fixes": {
-      "applicantStages": [],
-      "eligibility.nationalities": []
+      "fundedLevels": [
+        "postdoc"
+      ],
+      "applicantStages": [
+        "phd"
+      ],
+      "eligibility.nationalities": [
+        "Canadian",
+        "Permanent resident",
+        "Foreign"
+      ],
+      "fields": [
+        "Health research",
+        "Natural sciences",
+        "Engineering",
+        "Social sciences",
+        "Humanities"
+      ]
     },
     "passedFields": [
-      "fundedLevels",
-      "eligibility.minDegree",
-      "eligibility.other",
-      "funding.type",
+      "funding.currency",
+      "funding.otherBenefits",
       "details",
-      "cycles[0].label"
+      "applicantStages",
+      "eligibility.nationalities",
+      "fields"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:1",
-    "warning": "same-provider-key"
+    "warning": null,
+    "independent": true
   },
   "usage": {
-    "turns": 3,
+    "turns": 1,
     "fetches": 1,
-    "searches": 1,
-    "inputTokens": 8275,
-    "outputTokens": 1063
+    "searches": 0,
+    "inputTokens": 1910,
+    "outputTokens": 285
   }
 }

@@ -835,7 +835,7 @@
         "2026-12-30": 41,
         "2026-12-31": 57,
         "2027-01-01": 54,
-        "2027-01-02": 42
+        "2027-01-02": 43
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -870,7 +870,7 @@
         "2026-12-30": 115320,
         "2026-12-31": 165963,
         "2027-01-01": 161108,
-        "2027-01-02": 148589
+        "2027-01-02": 150784
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -1026,7 +1026,7 @@
             "2026-12-30": 9,
             "2026-12-31": 21,
             "2027-01-01": 18,
-            "2027-01-02": 14
+            "2027-01-02": 15
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -1061,7 +1061,7 @@
             "2026-12-30": 31141,
             "2026-12-31": 60076,
             "2027-01-01": 57005,
-            "2027-01-02": 53823
+            "2027-01-02": 56018
           },
           "cooldownUntil": "2026-12-19T22:29:00.020Z",
           "lastError": "lease failed",
@@ -8706,21 +8706,20 @@
     "banting-postdoctoral-fellowships-canada": {
       "seedId": "banting-postdoctoral-fellowships-canada",
       "programId": "banting-postdoctoral-fellowships-canada",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
-        "fundedLevels",
-        "eligibility.minDegree",
-        "eligibility.other",
-        "funding.type",
+        "funding.currency",
+        "funding.otherBenefits",
         "details",
-        "cycles[0].label"
+        "applicantStages",
+        "eligibility.nationalities",
+        "fields"
       ],
       "attempts": 8,
-      "notes": "The Banting Postdoctoral Fellowships program is a Canadian government initiative for postdoctoral researchers. The official website states that the program is currently archived and no longer accepting applications, directing users to the new Canada Postdoctoral Research Award program. I have confirmed eligibility criteria for international applicants (including Pakistan) and the nature of the fellowship.",
+      "notes": "Direct read of the official page.",
       "sources": [
-        "https://banting.fellowships-bourses.gc.ca/en/home-accueil.html",
-        "https://banting.fellowships-bourses.gc.ca/en/app-dem_elig-adm.html"
+        "https://banting.fellowships-bourses.gc.ca/en/home-accueil.html"
       ],
       "sourceHashes": {
         "https://banting.fellowships-bourses.gc.ca/en/app-dem_overview-apercu.html": "fcae1c83d30dbd361d2c06f189b4825b3d54eb9bd215971c015c4e42d35a687e",
@@ -8728,12 +8727,12 @@
         "https://nserc-crsng.canada.ca/en/funding-opportunity/canada-postdoctoral-research-award-program": "0f8161d35825532de7f4d87b909f4e4eb65a20b0d917b4ee1ee8ee020ffd41c0",
         "https://banting.fellowships-bourses.gc.ca/en/app-dem_elig-adm.html": "60c9b84952d099afec6c4693bae0fc818fd40e303763b52784971848a4f3a9b4"
       },
-      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
-      "turns": 25,
-      "fetches": 5,
+      "lastResearchedAt": "2027-01-01T22:17:56.718Z",
+      "turns": 26,
+      "fetches": 6,
       "searches": 7,
-      "inputTokens": 46626,
-      "outputTokens": 8625,
+      "inputTokens": 48536,
+      "outputTokens": 8910,
       "lastError": null,
       "updatedAt": "2027-01-01T22:17:56.718Z"
     },
