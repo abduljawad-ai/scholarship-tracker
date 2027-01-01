@@ -1,7 +1,7 @@
 {
   "programId": "about-romania-government-scholarships-2025-study-in-romania-2026",
   "seedId": "program:about-romania-government-scholarships-2025-study-in-romania-2026",
-  "researchedAt": "2026-12-31T22:17:57.231Z",
+  "researchedAt": "2027-01-01T22:17:56.718Z",
   "notes": "Direct read of the official page.",
   "sources": [
     {
@@ -51,16 +51,8 @@
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].dates.opens",
-        "problem": "The draft contains an empty cycle object with null values, but the source provides specific dates for the 2026 cycle."
-      },
-      {
-        "field": "cycles[0].dates.deadline",
-        "problem": "The draft contains an empty cycle object with null values, but the source provides specific dates for the 2026 cycle."
-      },
-      {
-        "field": "cycles[0].dates.resultsDate",
-        "problem": "The draft contains an empty cycle object with null values, but the source provides specific dates for the 2026 cycle."
+        "field": "cycles",
+        "problem": "The cycle information is missing despite being available in the source text."
       }
     ],
     "fixes": {},
@@ -71,7 +63,7 @@
       "details"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:8",
     "warning": null,
     "independent": true
   },
@@ -80,6 +72,6 @@
     "fetches": 1,
     "searches": 0,
     "inputTokens": 2433,
-    "outputTokens": 303
+    "outputTokens": 108
   }
 }
