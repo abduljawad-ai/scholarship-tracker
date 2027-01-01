@@ -835,7 +835,7 @@
         "2026-12-30": 41,
         "2026-12-31": 57,
         "2027-01-01": 54,
-        "2027-01-02": 32
+        "2027-01-02": 33
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -870,7 +870,7 @@
         "2026-12-30": 115320,
         "2026-12-31": 165963,
         "2027-01-01": 161108,
-        "2027-01-02": 118452
+        "2027-01-02": 121968
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -1103,7 +1103,7 @@
             "2026-12-30": 18,
             "2026-12-31": 21,
             "2027-01-01": 18,
-            "2027-01-02": 10
+            "2027-01-02": 11
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -1138,7 +1138,7 @@
             "2026-12-30": 44490,
             "2026-12-31": 66786,
             "2027-01-01": 52539,
-            "2027-01-02": 35893
+            "2027-01-02": 39409
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -8674,7 +8674,7 @@
     "knight-hennessy-scholars-stanford": {
       "seedId": "knight-hennessy-scholars-stanford",
       "programId": "knight-hennessy-scholars-stanford",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -8687,7 +8687,7 @@
         "details",
         "cycles[0].label"
       ],
-      "attempts": 10,
+      "attempts": 11,
       "notes": "Knight-Hennessy Scholars is a multidisciplinary leadership development program at Stanford University that provides full funding for graduate studies across all schools at the university.",
       "sources": [
         "https://knight-hennessy.stanford.edu/"
@@ -8703,7 +8703,7 @@
       "inputTokens": 103885,
       "outputTokens": 20718,
       "lastError": null,
-      "updatedAt": "2026-12-24T22:18:11.071Z"
+      "updatedAt": "2027-01-01T22:17:56.718Z"
     },
     "banting-postdoctoral-fellowships-canada": {
       "seedId": "banting-postdoctoral-fellowships-canada",
@@ -9180,36 +9180,34 @@
     "the-rhodes-trust-university-of-oxford": {
       "seedId": "rhodes-scholarship-for-pakistan",
       "programId": "the-rhodes-trust-university-of-oxford",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
-        "fundedLevels",
-        "applicantStages",
-        "fields",
-        "eligibility.minDegree",
-        "eligibility.nationalities",
         "eligibility.other",
-        "funding.type",
-        "funding.otherBenefits",
+        "details",
         "cycles[0].dates.opens",
         "cycles[0].dates.deadline",
-        "cycles[0].apply.url",
-        "cycles[0].label"
+        "funding.type",
+        "funding.tuitionCovered",
+        "funding.monthlyStipend",
+        "cycles[0].status"
       ],
       "attempts": 8,
-      "notes": "The Rhodes Scholarship for Pakistan is a prestigious postgraduate opportunity at the University of Oxford. The official page provides the application process, eligibility, and contact information for the National Secretary. The 2026 cycle dates are explicitly stated.",
+      "notes": "Direct read of the official page.",
       "sources": [
-        "https://www.rhodeshouse.ox.ac.uk/scholarships/applications/pakistan/"
+        "https://www.rhodeshouse.ox.ac.uk/scholarships/applications/pakistan/",
+        "https://www.rhodeshouse.ox.ac.uk/scholarships/the-rhodes-scholarship/"
       ],
       "sourceHashes": {
-        "https://www.rhodeshouse.ox.ac.uk/scholarships/applications/pakistan/": "657a0a2c38547dd542143aa9de59a13276d786081763758de83b78d7e37b89a6"
+        "https://www.rhodeshouse.ox.ac.uk/scholarships/applications/pakistan/": "ec902091be4087d4321167ebc17093c6c45a0dfdf061b88f8b3ab7f4dcf53eb9",
+        "https://www.rhodeshouse.ox.ac.uk/scholarships/the-rhodes-scholarship/": "8d83ea1b2d1d193fdb8f5aa86d5447e85f7d26a02e90aa4ba6444f602288e449"
       },
-      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
-      "turns": 10,
-      "fetches": 5,
+      "lastResearchedAt": "2027-01-01T22:17:56.718Z",
+      "turns": 11,
+      "fetches": 7,
       "searches": 0,
-      "inputTokens": 22317,
-      "outputTokens": 8282,
+      "inputTokens": 25532,
+      "outputTokens": 8583,
       "lastError": null,
       "updatedAt": "2027-01-01T22:17:56.718Z"
     },

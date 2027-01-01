@@ -1,17 +1,43 @@
 {
   "programId": "the-rhodes-trust-university-of-oxford",
   "seedId": "rhodes-scholarship-for-pakistan",
-  "researchedAt": "2026-12-02T21:13:36.405Z",
-  "notes": "The Rhodes Scholarship for Pakistan is a prestigious postgraduate opportunity at the University of Oxford. The official page provides the application process, eligibility, and contact information for the National Secretary. The 2026 cycle dates are explicitly stated.",
+  "researchedAt": "2027-01-01T22:17:56.718Z",
+  "notes": "Direct read of the official page.",
   "sources": [
     {
       "url": "https://www.rhodeshouse.ox.ac.uk/scholarships/applications/pakistan/",
-      "title": null,
+      "title": "The Rhodes Scholarships for Pakistan | Rhodes Trust",
       "parentUrl": null,
+      "class": "edu"
+    },
+    {
+      "url": "https://www.rhodeshouse.ox.ac.uk/scholarships/the-rhodes-scholarship/",
+      "title": "The Rhodes Scholarship | Rhodes Trust",
+      "parentUrl": "https://www.rhodeshouse.ox.ac.uk/scholarships/applications/pakistan/",
       "class": "edu"
     }
   ],
   "support": [
+    {
+      "field": "details",
+      "value": [
+        {
+          "type": "paragraph",
+          "heading": "About the Scholarship",
+          "text": "The Rhodes Scholarship is a life-changing postgraduate opportunity to join outstanding people from around the world to study at the University of Oxford. Here you can find out more information, including how to apply."
+        }
+      ],
+      "sourceUrl": "https://www.rhodeshouse.ox.ac.uk/scholarships/applications/pakistan/",
+      "quote": "The Rhodes Scholarship is a life-changing postgraduate opportunity to join outstanding people from around the world to study at the University of Oxford. Here you can find out more information, including how to apply."
+    },
+    {
+      "field": "eligibility.other",
+      "value": [
+        "As the Rhodes Scholarships are place-based, the eligibility criteria, application requirements and selection process vary slightly depending on which constituency you are applying for."
+      ],
+      "sourceUrl": "https://www.rhodeshouse.ox.ac.uk/scholarships/applications/pakistan/",
+      "quote": "As the Rhodes Scholarships are place-based, the eligibility criteria, application requirements and selection process vary slightly depending on which constituency you are applying for."
+    },
     {
       "field": "cycles[0].dates.opens",
       "value": "2026-06-01",
@@ -23,48 +49,58 @@
       "value": "2026-08-05",
       "sourceUrl": "https://www.rhodeshouse.ox.ac.uk/scholarships/applications/pakistan/",
       "quote": "Closing date: 23:59 PKT, 5 August 2026"
-    },
-    {
-      "field": "cycles[0].apply.url",
-      "value": "https://www.rhodeshouse.ox.ac.uk/scholarships/applications/pakistan/",
-      "sourceUrl": "https://www.rhodeshouse.ox.ac.uk/scholarships/applications/pakistan/",
-      "quote": "If you have read all of the information above and are ready to apply for the Rhodes Scholarship, you can use the below button to to start the application process."
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "details",
-        "problem": "The contact information provided (Dr Ali Cheema and his email) is not present in the provided source text."
+        "field": "funding.type",
+        "problem": "The scholarship is fully-funded, but the draft lists it as unknown."
+      },
+      {
+        "field": "funding.tuitionCovered",
+        "problem": "The scholarship covers University of Oxford course fees, but the draft lists this as null."
+      },
+      {
+        "field": "funding.monthlyStipend",
+        "problem": "The scholarship provides a monthly stipend of £1,700, but the draft lists this as null."
+      },
+      {
+        "field": "funding.currency",
+        "problem": "The scholarship provides funding in GBP, but the draft lists this as null."
+      },
+      {
+        "field": "cycles[0].status",
+        "problem": "The deadline of 2026-08-05 has passed, so the status should be closed."
       }
     ],
     "fixes": {
-      "details": null
+      "funding.type": "fully-funded",
+      "funding.tuitionCovered": true,
+      "funding.monthlyStipend": 1700,
+      "cycles[0].status": "closed"
     },
     "passedFields": [
-      "fundedLevels",
-      "applicantStages",
-      "fields",
-      "eligibility.minDegree",
-      "eligibility.nationalities",
       "eligibility.other",
-      "funding.type",
-      "funding.otherBenefits",
+      "details",
       "cycles[0].dates.opens",
       "cycles[0].dates.deadline",
-      "cycles[0].apply.url",
-      "cycles[0].label"
+      "funding.type",
+      "funding.tuitionCovered",
+      "funding.monthlyStipend",
+      "cycles[0].status"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
-    "warning": "same-provider-key"
+    "keyLabel": "gemini:8",
+    "warning": null,
+    "independent": true
   },
   "usage": {
-    "turns": 2,
-    "fetches": 1,
+    "turns": 1,
+    "fetches": 2,
     "searches": 0,
-    "inputTokens": 5457,
-    "outputTokens": 1908
+    "inputTokens": 3215,
+    "outputTokens": 301
   }
 }
