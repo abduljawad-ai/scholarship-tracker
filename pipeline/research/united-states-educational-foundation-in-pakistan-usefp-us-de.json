@@ -1,50 +1,126 @@
 {
   "programId": "united-states-educational-foundation-in-pakistan-usefp-us-de",
   "seedId": "usefp-flta-program",
-  "researchedAt": "2026-12-02T21:13:36.405Z",
-  "notes": "The Fulbright FLTA program is a non-degree, nine-month program for early-career English teachers. It is fully funded by the US Department of State. The official page lists a deadline of May 13, 2026, for the current cycle. The program is for teachers of English or related fields at the college/university level or technical/vocational institutions.",
+  "researchedAt": "2027-01-01T22:17:56.718Z",
+  "notes": "Direct read of the official page.",
   "sources": [
     {
       "url": "https://www.usefp.org/scholarships/flta.cfm",
-      "title": null,
+      "title": "USEFP - Flta",
       "parentUrl": null,
+      "class": "official-provider"
+    },
+    {
+      "url": "https://www.usefp.org/",
+      "title": "USEFP",
+      "parentUrl": "https://www.usefp.org/scholarships/flta.cfm",
       "class": "official-provider"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "title",
+      "value": "Fulbright Foreign Language Teaching Assistant (FLTA)",
+      "sourceUrl": "https://www.usefp.org/scholarships/flta.cfm",
+      "quote": "Fulbright Foreign Language Teaching Assistant (FLTA)"
+    },
+    {
+      "field": "eligibility.nationalities",
+      "value": [
+        "PK"
+      ],
+      "sourceUrl": "https://www.usefp.org/scholarships/flta.cfm",
+      "quote": "Pakistani national with a valid Pakistani Passport."
+    },
+    {
+      "field": "applicantStages",
+      "value": [
+        "bachelor"
+      ],
+      "sourceUrl": "https://www.usefp.org/scholarships/flta.cfm",
+      "quote": "Minimum of 16 years of formal education."
+    },
+    {
+      "field": "eligibility.other",
+      "value": [
+        "Pakistani national with a valid Pakistani Passport.",
+        "Residing in Pakistan throughout the scholarship process.",
+        "Be a young, early career educator.",
+        "Minimum of 16 years of formal education.",
+        "Be a teacher of the English language or a related field at the college or university level/ English Language Teachers from Technical and Vocational Training Colleges/ Institutions are encouraged to apply.",
+        "Prior teaching experience is preferred."
+      ],
+      "sourceUrl": "https://www.usefp.org/scholarships/flta.cfm",
+      "quote": "Pakistani national with a valid Pakistani Passport."
+    },
+    {
+      "field": "guide.steps",
+      "value": [
+        "A complete application package, including academic transcripts, letters of reference must be submitted online by the application submission deadline. This is an online application. Paper copies will not be accepted."
+      ],
+      "sourceUrl": "https://www.usefp.org/scholarships/flta.cfm",
+      "quote": "A complete application package, including academic transcripts, letters of reference must be submitted online by the application submission deadline. This is an online application. Paper copies will not be accepted."
+    },
+    {
+      "field": "cycles[0].dates.deadline",
+      "value": "2026-05-13",
+      "sourceUrl": "https://www.usefp.org/scholarships/flta.cfm",
+      "quote": "Deadline\nMay 13, 2026"
+    },
+    {
+      "field": "cycles[0].status",
+      "value": "closed",
+      "sourceUrl": "https://www.usefp.org/scholarships/flta.cfm",
+      "quote": "Current Status\nClosed"
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].dates.deadline",
-        "problem": "The deadline is explicitly stated as May 13, 2026, but the draft has it as null."
+        "field": "funding.type",
+        "problem": "The funding type is known and should be set to 'scholarship' or 'fellowship' based on the text 'The grant funds tuition, airfare, textbooks, a living stipend, and health insurance.'"
       },
       {
-        "field": "details",
-        "problem": "The selection process steps listed in the details section are not mentioned in the provided source text."
+        "field": "funding.tuitionCovered",
+        "problem": "The page explicitly states 'The grant funds tuition', so this should be true."
+      },
+      {
+        "field": "funding.otherBenefits",
+        "problem": "The page lists 'airfare, textbooks, a living stipend, and health insurance' as benefits, which are missing from the draft."
       }
     ],
     "fixes": {
-      "cycles[0].dates.deadline": "2026-05-13"
+      "funding.type": "scholarship",
+      "funding.tuitionCovered": true,
+      "funding.otherBenefits": [
+        "airfare",
+        "textbooks",
+        "living stipend",
+        "health insurance"
+      ]
     },
     "passedFields": [
-      "fields",
+      "applicantStages",
+      "eligibility.minDegree",
       "eligibility.nationalities",
       "eligibility.other",
+      "guide.steps",
+      "cycles[0].dates.deadline",
       "funding.type",
-      "funding.otherBenefits",
-      "cycles[0].label",
-      "cycles[0].dates.deadline"
+      "funding.tuitionCovered",
+      "funding.otherBenefits"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
-    "warning": "same-provider-key"
+    "keyLabel": "gemini:1",
+    "warning": null,
+    "independent": true
   },
   "usage": {
-    "turns": 2,
-    "fetches": 1,
+    "turns": 1,
+    "fetches": 2,
     "searches": 0,
-    "inputTokens": 5481,
-    "outputTokens": 1805
+    "inputTokens": 3576,
+    "outputTokens": 242
   }
 }

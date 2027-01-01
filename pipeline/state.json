@@ -151,7 +151,7 @@
         "2026-12-30": 7,
         "2026-12-31": 10,
         "2027-01-01": 6,
-        "2027-01-02": 2
+        "2027-01-02": 3
       },
       "tokensByDay": {
         "2026-12-01": 113911,
@@ -186,7 +186,7 @@
         "2026-12-30": 14273,
         "2026-12-31": 25388,
         "2027-01-01": 15786,
-        "2027-01-02": 951
+        "2027-01-02": 1434
       },
       "cooldownUntil": null,
       "lastError": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kzrxd4fge5a9kzj16bvjyfse` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4807, Requested 4137. Please try again in 7.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
@@ -619,7 +619,8 @@
             "2026-12-29": 1,
             "2026-12-30": 1,
             "2026-12-31": 1,
-            "2027-01-01": 1
+            "2027-01-01": 1,
+            "2027-01-02": 1
           },
           "tokensByDay": {
             "2026-12-01": 9154,
@@ -651,7 +652,8 @@
             "2026-12-29": 507,
             "2026-12-30": 3184,
             "2026-12-31": 4495,
-            "2027-01-01": 3986
+            "2027-01-01": 3986,
+            "2027-01-02": 483
           },
           "cooldownUntil": "2026-12-01T18:02:01.890Z",
           "lastError": "lease failed",
@@ -833,7 +835,7 @@
         "2026-12-30": 41,
         "2026-12-31": 57,
         "2027-01-01": 54,
-        "2027-01-02": 21
+        "2027-01-02": 22
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -868,7 +870,7 @@
         "2026-12-30": 115320,
         "2026-12-31": 165963,
         "2027-01-01": 161108,
-        "2027-01-02": 73069
+        "2027-01-02": 76887
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -1024,7 +1026,7 @@
             "2026-12-30": 9,
             "2026-12-31": 21,
             "2027-01-01": 18,
-            "2027-01-02": 7
+            "2027-01-02": 8
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -1059,7 +1061,7 @@
             "2026-12-30": 31141,
             "2026-12-31": 60076,
             "2027-01-01": 57005,
-            "2027-01-02": 25440
+            "2027-01-02": 29258
           },
           "cooldownUntil": "2026-12-19T22:29:00.020Z",
           "lastError": "lease failed",
@@ -8533,31 +8535,35 @@
     "united-states-educational-foundation-in-pakistan-usefp-us-de": {
       "seedId": "usefp-flta-program",
       "programId": "united-states-educational-foundation-in-pakistan-usefp-us-de",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
-        "fields",
+        "applicantStages",
+        "eligibility.minDegree",
         "eligibility.nationalities",
         "eligibility.other",
+        "guide.steps",
+        "cycles[0].dates.deadline",
         "funding.type",
-        "funding.otherBenefits",
-        "cycles[0].label",
-        "cycles[0].dates.deadline"
+        "funding.tuitionCovered",
+        "funding.otherBenefits"
       ],
       "attempts": 4,
-      "notes": "The Fulbright FLTA program is a non-degree, nine-month program for early-career English teachers. It is fully funded by the US Department of State. The official page lists a deadline of May 13, 2026, for the current cycle. The program is for teachers of English or related fields at the college/university level or technical/vocational institutions.",
+      "notes": "Direct read of the official page.",
       "sources": [
-        "https://www.usefp.org/scholarships/flta.cfm"
+        "https://www.usefp.org/scholarships/flta.cfm",
+        "https://www.usefp.org/"
       ],
       "sourceHashes": {
-        "https://www.usefp.org/scholarships/flta.cfm": "3195d98043a6826a57f23c0275116ab785fce015ff21dba651ea519a5946fd03"
+        "https://www.usefp.org/scholarships/flta.cfm": "c75ef189000c94b2a25fda935585bf63988091a6bc88c8b54502e759267ba359",
+        "https://www.usefp.org/": "a4553c6716abe877df585567476c7daa56c27e82d62dbfa79ea909aa63455920"
       },
-      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
-      "turns": 4,
-      "fetches": 2,
+      "lastResearchedAt": "2027-01-01T22:17:56.718Z",
+      "turns": 5,
+      "fetches": 4,
       "searches": 0,
-      "inputTokens": 9765,
-      "outputTokens": 3297,
+      "inputTokens": 13341,
+      "outputTokens": 3539,
       "lastError": null,
       "updatedAt": "2027-01-01T22:17:56.718Z"
     },
@@ -10539,7 +10545,7 @@
     "usefp-community-college-initiative": {
       "seedId": "usefp-community-college-initiative",
       "programId": "usefp-community-college-initiative",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
@@ -10553,7 +10559,7 @@
         "cycles[0].label",
         "cycles[0].dates.deadline"
       ],
-      "attempts": 2,
+      "attempts": 3,
       "notes": "The Community College Initiative Program (CCIP) is a non-degree program for Pakistani young professionals with 2-year bachelor's degrees and less than 3 years of work experience. It covers tuition, housing, living expenses, and airfare. The program is currently closed, with the last mentioned deadline being November 20, 2019.",
       "sources": [
         "https://www.usefp.org/scholarships/ccip.cfm"
@@ -10568,7 +10574,7 @@
       "inputTokens": 10467,
       "outputTokens": 3330,
       "lastError": null,
-      "updatedAt": "2026-12-02T21:13:36.405Z"
+      "updatedAt": "2027-01-01T22:17:56.718Z"
     },
     "usefp-tea-program": {
       "seedId": "usefp-tea-program",
