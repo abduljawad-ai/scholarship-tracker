@@ -1,7 +1,7 @@
 {
   "programId": "gates-cambridge-trust-bill-melinda-gates-foundation",
   "seedId": "gates-cambridge-scholarship",
-  "researchedAt": "2026-12-31T22:17:57.231Z",
+  "researchedAt": "2027-01-01T22:17:56.718Z",
   "notes": "Direct read of the official page.",
   "sources": [
     {
@@ -30,15 +30,23 @@
     "problems": [
       {
         "field": "fundedLevels",
-        "problem": "The funded levels are missing; the page specifies postgraduate students."
+        "problem": "The funded levels are missing; the page states it is for postgraduate students."
+      },
+      {
+        "field": "applicantStages",
+        "problem": "The applicant stages are missing; the page states it is for postgraduate students."
       },
       {
         "field": "eligibility.nationalities",
         "problem": "The nationality eligibility is missing; the page states it is an international scholarship."
       },
       {
+        "field": "funding.type",
+        "problem": "The funding type is unknown; the page mentions it is a scholarship programme."
+      },
+      {
         "field": "cycles",
-        "problem": "The cycle information is empty; the page contains a 'Timeline' section."
+        "problem": "The cycle information is missing; the page contains a 'Timeline' and 'How to apply' section."
       }
     ],
     "fixes": {
@@ -51,7 +59,7 @@
       "eligibility.nationalities"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:1",
     "warning": null,
     "independent": true
   },
@@ -60,6 +68,6 @@
     "fetches": 1,
     "searches": 0,
     "inputTokens": 2010,
-    "outputTokens": 180
+    "outputTokens": 293
   }
 }
