@@ -1,51 +1,114 @@
 {
   "programId": "usefp-global-ugrad-pakistan",
   "seedId": "usefp-global-ugrad-pakistan",
-  "researchedAt": "2026-12-02T21:13:36.405Z",
-  "notes": "The Global UGRAD program is a fully funded exchange program for Pakistani undergraduate students administered by USEFP. It is currently closed for the 2024-2025 cycle. The program covers tuition, airfare, living stipends, and health insurance. Applicants must be Pakistani citizens, 18-24 years old, and in their 2nd year of a Bachelor's degree (14th year of formal education).",
+  "researchedAt": "2027-01-01T22:17:56.718Z",
+  "notes": "Direct read of the official page.",
   "sources": [
     {
       "url": "https://www.usefp.org/scholarships/global-ugrad.cfm",
-      "title": null,
+      "title": "USEFP - Global Ugrad",
       "parentUrl": null,
+      "class": "official-provider"
+    },
+    {
+      "url": "https://www.usefp.org/",
+      "title": "USEFP",
+      "parentUrl": "https://www.usefp.org/scholarships/global-ugrad.cfm",
       "class": "official-provider"
     }
   ],
-  "support": [],
+  "support": [
+    {
+      "field": "title",
+      "value": "Global Undergraduate Exchange Program (Global UGRAD)",
+      "sourceUrl": "https://www.usefp.org/scholarships/global-ugrad.cfm",
+      "quote": "Global Undergraduate Exchange Program (Global UGRAD)"
+    },
+    {
+      "field": "eligibility.nationalities",
+      "value": [
+        "PK"
+      ],
+      "sourceUrl": "https://www.usefp.org/scholarships/global-ugrad.cfm",
+      "quote": "Pakistani citizens"
+    },
+    {
+      "field": "fundedLevels",
+      "value": [
+        "bachelor"
+      ],
+      "sourceUrl": "https://www.usefp.org/scholarships/global-ugrad.cfm",
+      "quote": "Global Undergraduate Exchange Program (Global UGRAD)"
+    },
+    {
+      "field": "eligibility.ageMax",
+      "value": 24,
+      "sourceUrl": "https://www.usefp.org/scholarships/global-ugrad.cfm",
+      "quote": "Applicants should be between 18-24 years old by the deadline"
+    },
+    {
+      "field": "applicantStages",
+      "value": [
+        "bachelor"
+      ],
+      "sourceUrl": "https://www.usefp.org/scholarships/global-ugrad.cfm",
+      "quote": "Currently enrolled in a college or university in Pakistan and committed to returning to their home university following the completion of the program"
+    },
+    {
+      "field": "eligibility.other",
+      "value": [
+        "Pakistani citizens",
+        "Applicants should be between 18-24 years old by the deadline",
+        "Currently enrolled in a college or university in Pakistan and committed to returning to their home university following the completion of the program",
+        "Applicants must be in their 14th year of formal education (2nd year of Bachelor's at the time of application deadline)",
+        "Applicants are required to submit current/most recent, and old transcripts with application",
+        "Dual U.S./Pakistani nationals or U.S. permanent residents",
+        "Employees of the Fulbright organization, the U.S. Department of State, or USAID and their spouses, siblings, children, dependents, and parents",
+        "Students who have been to the United States on a J-visa or a U.S. government-funded grant"
+      ],
+      "sourceUrl": "https://www.usefp.org/scholarships/global-ugrad.cfm",
+      "quote": "Pakistani citizens"
+    },
+    {
+      "field": "cycles[0].dates.deadline",
+      "value": "2024-09-25",
+      "sourceUrl": "https://www.usefp.org/scholarships/global-ugrad.cfm",
+      "quote": "Deadline\nSeptember 25, 2024"
+    },
+    {
+      "field": "cycles[0].status",
+      "value": "closed",
+      "sourceUrl": "https://www.usefp.org/scholarships/global-ugrad.cfm",
+      "quote": "Current Status\nClosed"
+    }
+  ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].dates.deadline",
-        "problem": "The draft lists the deadline as null, but the excerpt explicitly states the deadline was September 25, 2024."
+        "field": "funding.type",
+        "problem": "The funding type is known from the page excerpts (covers tuition, airfare, living stipends, health insurance)."
       }
     ],
-    "fixes": {
-      "cycles[0].dates.deadline": "2024-09-25"
-    },
+    "fixes": {},
     "passedFields": [
       "fundedLevels",
       "applicantStages",
-      "fields",
       "eligibility.ageMax",
-      "eligibility.englishTest",
       "eligibility.nationalities",
       "eligibility.other",
-      "funding.type",
-      "funding.otherBenefits",
-      "details",
-      "cycles[0].label",
       "cycles[0].dates.deadline"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
-    "warning": "same-provider-key"
+    "keyLabel": "gemini:8",
+    "warning": null,
+    "independent": true
   },
   "usage": {
-    "turns": 2,
-    "fetches": 1,
+    "turns": 1,
+    "fetches": 2,
     "searches": 0,
-    "inputTokens": 5828,
-    "outputTokens": 1767
+    "inputTokens": 3740,
+    "outputTokens": 83
   }
 }

@@ -833,7 +833,7 @@
         "2026-12-30": 41,
         "2026-12-31": 57,
         "2027-01-01": 54,
-        "2027-01-02": 17
+        "2027-01-02": 18
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -868,7 +868,7 @@
         "2026-12-30": 115320,
         "2026-12-31": 165963,
         "2027-01-01": 161108,
-        "2027-01-02": 56261
+        "2027-01-02": 60084
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -1101,7 +1101,7 @@
             "2026-12-30": 18,
             "2026-12-31": 21,
             "2027-01-01": 18,
-            "2027-01-02": 5
+            "2027-01-02": 6
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -1136,7 +1136,7 @@
             "2026-12-30": 44490,
             "2026-12-31": 66786,
             "2027-01-01": 52539,
-            "2027-01-02": 17665
+            "2027-01-02": 21488
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -10446,33 +10446,29 @@
       "passedFields": [
         "fundedLevels",
         "applicantStages",
-        "fields",
         "eligibility.ageMax",
-        "eligibility.englishTest",
         "eligibility.nationalities",
         "eligibility.other",
-        "funding.type",
-        "funding.otherBenefits",
-        "details",
-        "cycles[0].label",
         "cycles[0].dates.deadline"
       ],
-      "attempts": 2,
-      "notes": "The Global UGRAD program is a fully funded exchange program for Pakistani undergraduate students administered by USEFP. It is currently closed for the 2024-2025 cycle. The program covers tuition, airfare, living stipends, and health insurance. Applicants must be Pakistani citizens, 18-24 years old, and in their 2nd year of a Bachelor's degree (14th year of formal education).",
+      "attempts": 3,
+      "notes": "Direct read of the official page.",
       "sources": [
-        "https://www.usefp.org/scholarships/global-ugrad.cfm"
+        "https://www.usefp.org/scholarships/global-ugrad.cfm",
+        "https://www.usefp.org/"
       ],
       "sourceHashes": {
-        "https://www.usefp.org/scholarships/global-ugrad.cfm": "52143eddb816925bbb7054ac34846c9661525a6fda235e3a5310d30a4159b543"
+        "https://www.usefp.org/scholarships/global-ugrad.cfm": "0452190ed54173d7b437d0b75805dfce1da38cefc4ce933e634bf76a0563ce99",
+        "https://www.usefp.org/": "a4553c6716abe877df585567476c7daa56c27e82d62dbfa79ea909aa63455920"
       },
-      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
-      "turns": 4,
-      "fetches": 2,
+      "lastResearchedAt": "2027-01-01T22:17:56.718Z",
+      "turns": 5,
+      "fetches": 4,
       "searches": 0,
-      "inputTokens": 10466,
-      "outputTokens": 3282,
+      "inputTokens": 14206,
+      "outputTokens": 3365,
       "lastError": null,
-      "updatedAt": "2026-12-02T21:13:36.405Z"
+      "updatedAt": "2027-01-01T22:17:56.718Z"
     },
     "usefp-hubert-humphrey-fellowship": {
       "seedId": "usefp-hubert-humphrey-fellowship",
