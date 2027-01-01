@@ -1,8 +1,8 @@
 {
   "programId": "interest-free-loan-facility-2026",
-  "seedId": "candidate:interest-free-loan-facility-2026",
-  "researchedAt": "2026-12-25T22:17:59.861Z",
-  "notes": "Ihsan Trust provides interest-free loans for higher education to needy and deserving students in Pakistan. The program operates on a need-cum-merit basis, with funds disbursed directly to the university. Students are required to repay a token amount while studying, and there are no application fees.",
+  "seedId": "program:interest-free-loan-facility-2026",
+  "researchedAt": "2027-01-01T22:17:56.718Z",
+  "notes": "Ihsan Trust offers an interest‑free loan for higher‑education students in Pakistan, disbursed directly to universities and repaid by a token amount after enrollment. Eligibility is limited to Pakistani citizens, with no processing fees, and the loan does not cover studies abroad or non‑educational purposes.",
   "sources": [
     {
       "url": "https://ihsantrust.org/how-we-work/",
@@ -13,29 +13,20 @@
   ],
   "support": [
     {
-      "field": "eligibility.nationalities",
-      "value": [
-        "PK"
-      ],
+      "field": "guide.steps[0]",
+      "value": "The student must apply through his/her university.",
       "sourceUrl": "https://ihsantrust.org/how-we-work/",
-      "quote": "Only Citizens of Pakistan (male & female) could avail the Ihsan Trust’s Interest-Free Loan facility."
+      "quote": "The student must apply through his/her university."
     },
     {
-      "field": "guide.steps",
-      "value": [
-        "Coordinate with the financial aid department or student financial aid office of your respective university.",
-        "Follow the directions provided by the university focal person to initiate the application process.",
-        "Undergo a stringent interview process conducted by Ihsan Trust and university partners."
-      ],
+      "field": "guide.steps[1]",
+      "value": "The student should coordinate with the financial aid department/student financial aid office of his/her respective university, where he/she would be directed by the focal person from the university on how to initiate the process to avail of this facility.",
       "sourceUrl": "https://ihsantrust.org/how-we-work/",
       "quote": "The student should coordinate with the financial aid department/student financial aid office of his/her respective university, where he/she would be directed by the focal person from the university on how to initiate the process to avail of this facility."
     },
     {
-      "field": "guide.tips",
-      "value": [
-        "The need must be genuine and merit must be up to the mark for the case to be approved.",
-        "There is no processing fee, hidden or any other charges for applying."
-      ],
+      "field": "guide.tips[0]",
+      "value": "No, there is no any processing fee, hidden or any other charges for applying Ihsan Trust’s Interest-Free Loan facility.",
       "sourceUrl": "https://ihsantrust.org/how-we-work/",
       "quote": "No, there is no any processing fee, hidden or any other charges for applying Ihsan Trust’s Interest-Free Loan facility."
     }
@@ -44,33 +35,40 @@
     "ok": false,
     "problems": [
       {
-        "field": "applicantStages",
-        "problem": "The draft lists bachelor, master, and phd as applicant stages, but the program is for students already enrolled in a university or professional body. The applicant stages should reflect the current enrollment status, not the degree levels being funded."
+        "field": "guide.steps",
+        "problem": "The guide.steps field is empty, but the provided support facts contain two steps that should be included."
+      },
+      {
+        "field": "guide.tips",
+        "problem": "The guide.tips field is empty, but the provided support facts contain a tip that should be included."
       }
     ],
-    "fixes": {},
+    "fixes": {
+      "guide.steps": [
+        "The student must apply through his/her university.",
+        "The student should coordinate with the financial aid department/student financial aid office of his/her respective university, where he/she would be directed by the focal person from the university on how to initiate the process to avail of this facility."
+      ],
+      "guide.tips": [
+        "No, there is no any processing fee, hidden or any other charges for applying Ihsan Trust’s Interest-Free Loan facility."
+      ]
+    },
     "passedFields": [
-      "fundedLevels",
-      "fields",
       "eligibility.nationalities",
-      "eligibility.other",
-      "funding.type",
-      "funding.otherBenefits",
-      "guide.steps",
-      "guide.tips",
       "details",
-      "cycles[0].label"
+      "cycles[0].label",
+      "guide.steps",
+      "guide.tips"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
-    "warning": "same-provider-key",
-    "independent": false
+    "keyLabel": "gemini:8",
+    "warning": null,
+    "independent": true
   },
   "usage": {
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 4905,
-    "outputTokens": 1333
+    "inputTokens": 4563,
+    "outputTokens": 2606
   }
 }
