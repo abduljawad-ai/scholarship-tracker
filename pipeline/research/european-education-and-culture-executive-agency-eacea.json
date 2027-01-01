@@ -1,7 +1,7 @@
 {
   "programId": "european-education-and-culture-executive-agency-eacea",
   "seedId": "erasmus-mundus-catalogue",
-  "researchedAt": "2026-12-31T22:17:57.231Z",
+  "researchedAt": "2027-01-01T22:17:56.718Z",
   "notes": "Direct read of the official page.",
   "sources": [
     {
@@ -25,18 +25,16 @@
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].dates.deadline",
-        "problem": "The draft leaves the deadline as null, but the source indicates applications are typically submitted between October and January."
+        "field": "cycles",
+        "problem": "The cycle structure is incomplete and contains null values for required information that can be partially inferred or needs to be cleared if not specific."
       }
     ],
-    "fixes": {
-      "cycles[0].dates.deadline": null
-    },
+    "fixes": {},
     "passedFields": [
       "fundedLevels"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:1",
+    "keyLabel": "gemini:8",
     "warning": null,
     "independent": true
   },
@@ -45,6 +43,6 @@
     "fetches": 1,
     "searches": 0,
     "inputTokens": 1691,
-    "outputTokens": 87
+    "outputTokens": 80
   }
 }
