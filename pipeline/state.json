@@ -835,7 +835,7 @@
         "2026-12-30": 41,
         "2026-12-31": 57,
         "2027-01-01": 54,
-        "2027-01-02": 34
+        "2027-01-02": 36
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -870,7 +870,7 @@
         "2026-12-30": 115320,
         "2026-12-31": 165963,
         "2027-01-01": 161108,
-        "2027-01-02": 125620
+        "2027-01-02": 130532
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -1026,7 +1026,7 @@
             "2026-12-30": 9,
             "2026-12-31": 21,
             "2027-01-01": 18,
-            "2027-01-02": 11
+            "2027-01-02": 12
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -1061,7 +1061,7 @@
             "2026-12-30": 31141,
             "2026-12-31": 60076,
             "2027-01-01": 57005,
-            "2027-01-02": 44986
+            "2027-01-02": 48099
           },
           "cooldownUntil": "2026-12-19T22:29:00.020Z",
           "lastError": "lease failed",
@@ -1103,7 +1103,7 @@
             "2026-12-30": 18,
             "2026-12-31": 21,
             "2027-01-01": 18,
-            "2027-01-02": 11
+            "2027-01-02": 12
           },
           "tokensByDay": {
             "2026-12-01": 215195,
@@ -1138,7 +1138,7 @@
             "2026-12-30": 44490,
             "2026-12-31": 66786,
             "2027-01-01": 52539,
-            "2027-01-02": 39409
+            "2027-01-02": 41208
           },
           "cooldownUntil": "2026-12-10T22:35:42.522Z",
           "lastError": "lease failed",
@@ -8674,21 +8674,19 @@
     "knight-hennessy-scholars-stanford": {
       "seedId": "knight-hennessy-scholars-stanford",
       "programId": "knight-hennessy-scholars-stanford",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
         "fields",
         "eligibility.nationalities",
-        "eligibility.other",
         "funding.type",
-        "guide.steps",
-        "guide.documents",
         "details",
+        "cycles[0].apply.url",
         "cycles[0].label"
       ],
       "attempts": 11,
-      "notes": "Knight-Hennessy Scholars is a multidisciplinary leadership development program at Stanford University that provides full funding for graduate studies across all schools at the university.",
+      "notes": "Knight-Hennessy Scholars is a multidisciplinary leadership development program at Stanford University that provides full funding for graduate study across all seven schools at the university.",
       "sources": [
         "https://knight-hennessy.stanford.edu/"
       ],
@@ -8696,12 +8694,12 @@
         "https://knight-hennessy.stanford.edu/": "dc67fa9368c51ce9c52ba0e40a431d3a8893b86b38330e920b6e285cf004b268",
         "https://knight-hennessy.stanford.edu/admission/preparing-your-applications/application-deadlines": "9e7d5329d7f9efb6acf4849083b9d59093bc626dff50e6c96c16c3513e96ac75"
       },
-      "lastResearchedAt": "2026-12-24T22:18:11.071Z",
-      "turns": 60,
-      "fetches": 7,
+      "lastResearchedAt": "2027-01-01T22:17:56.718Z",
+      "turns": 62,
+      "fetches": 8,
       "searches": 4,
-      "inputTokens": 103885,
-      "outputTokens": 20718,
+      "inputTokens": 107932,
+      "outputTokens": 21583,
       "lastError": null,
       "updatedAt": "2027-01-01T22:17:56.718Z"
     },
@@ -9619,14 +9617,14 @@
     "schwarzman-college-tsinghua-university": {
       "seedId": "schwarzman-scholars-program",
       "programId": "schwarzman-college-tsinghua-university",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "fundedLevels",
         "funding.type",
         "details"
       ],
-      "attempts": 46,
+      "attempts": 47,
       "notes": "Direct read of the official page.",
       "sources": [
         "https://www.schwarzmanscholars.org/"
@@ -9644,7 +9642,7 @@
       "inputTokens": 261121,
       "outputTokens": 65998,
       "lastError": null,
-      "updatedAt": "2026-12-31T22:17:57.231Z"
+      "updatedAt": "2027-01-01T22:17:56.718Z"
     },
     "international-cooperation-and-development-fund-taiwanicdf": {
       "seedId": "taiwan-icdf-higher-education-scholarship",
@@ -9875,13 +9873,13 @@
     "gates-cambridge-trust-bill-melinda-gates-foundation": {
       "seedId": "gates-cambridge-scholarship",
       "programId": "gates-cambridge-trust-bill-melinda-gates-foundation",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "details",
         "eligibility.nationalities"
       ],
-      "attempts": 46,
+      "attempts": 47,
       "notes": "Direct read of the official page.",
       "sources": [
         "https://www.gatescambridge.org/"
@@ -9901,7 +9899,7 @@
       "inputTokens": 315736,
       "outputTokens": 77219,
       "lastError": null,
-      "updatedAt": "2026-12-31T22:17:57.231Z"
+      "updatedAt": "2027-01-01T22:17:56.718Z"
     },
     "irish-research-council-research-ireland": {
       "seedId": "government-of-ireland-postgraduate-scholarship",
@@ -11728,37 +11726,6 @@
       "outputTokens": 4606,
       "lastError": null,
       "updatedAt": "2026-12-25T22:17:59.861Z"
-    },
-    "gates-cambridge-scholarship": {
-      "seedId": "program:gates-cambridge-scholarship",
-      "programId": "gates-cambridge-scholarship",
-      "status": "published",
-      "verification": "partial",
-      "passedFields": [
-        "fundedLevels",
-        "fields",
-        "eligibility.nationalities",
-        "eligibility.other",
-        "funding.type",
-        "details",
-        "cycles[0].label"
-      ],
-      "attempts": 1,
-      "notes": "The Gates Cambridge Scholarship is a prestigious, fully-funded program for international students (excluding UK citizens) to pursue postgraduate degrees at the University of Cambridge. The program focuses on selecting future leaders with outstanding intellectual ability and a commitment to improving the lives of others.",
-      "sources": [
-        "https://www.gatescambridge.org/programme/the-scholarship/"
-      ],
-      "sourceHashes": {
-        "https://www.gatescambridge.org/programme/the-scholarship/": "ceac254e16dcf2f854748c002fc28756a80291069365e38b83356968675ef9ec"
-      },
-      "lastResearchedAt": "2026-12-31T22:17:57.231Z",
-      "turns": 2,
-      "fetches": 1,
-      "searches": 0,
-      "inputTokens": 4091,
-      "outputTokens": 946,
-      "lastError": null,
-      "updatedAt": "2026-12-31T22:17:57.231Z"
     },
     "swiss-government-excellence-scholarships-faq-for-interested--2026": {
       "seedId": "candidate:swiss-government-excellence-scholarships-faq-for-interested--2026",
