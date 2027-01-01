@@ -1,80 +1,132 @@
 {
   "programId": "university-of-toronto",
   "seedId": "utoronto-lester-b-pearson-scholarship",
-  "researchedAt": "2026-12-02T21:13:36.405Z",
-  "notes": "The Lester B. Pearson International Student Scholarship is a prestigious, fully-funded undergraduate award at the University of Toronto for international students, including those from Pakistan. It covers tuition, books, incidental fees, and full residence support for four years. The application process requires a school nomination, an application for admission to U of T, and a separate scholarship application. Deadlines for the 2027 intake are October 9, 2026 (nomination), October 16, 2026 (admission), and November 6, 2026 (scholarship).",
+  "researchedAt": "2027-01-01T22:17:56.718Z",
+  "notes": "Direct read of the official page.",
   "sources": [
     {
       "url": "https://future.utoronto.ca/pearson-scholarships",
-      "title": null,
+      "title": "Lester B Pearson International Student Scholarships | Future Students. University of Toronto",
       "parentUrl": null,
       "class": "official-provider"
     }
   ],
   "support": [
     {
-      "field": "cycles[0].dates.deadline",
-      "value": "2026-11-06",
+      "field": "details",
+      "value": [
+        {
+          "type": "paragraph",
+          "heading": "About the Scholarship",
+          "text": "Join a global community of exceptional changemakers. The Lester B. Pearson International Scholarship is the university's most prestigious award for international students. It recognizes outstanding academic achievement, creativity and leadership potential."
+        }
+      ],
       "sourceUrl": "https://future.utoronto.ca/pearson-scholarships",
-      "quote": "The deadline to complete the Pearson International Scholarship application and submit all required documentation is November 6, 2026."
+      "quote": "Join a global community of exceptional changemakers. The Lester B. Pearson International Scholarship is the university's most prestigious award for international students. It recognizes outstanding academic achievement, creativity and leadership potential."
     },
     {
-      "field": "cycles[0].dates.studyStart",
-      "value": "2027-09-01",
+      "field": "eligibility.other",
+      "value": [
+        "an international student (i.e. a non-Canadian requiring a study permit);",
+        "enrolled in your final year of senior secondary school in 2026/2027 or have graduated no earlier than June 2026; and",
+        "beginning your studies at the University of Toronto in September 2027.",
+        "Students who are already attending post-secondary studies or students who are starting their post-secondary studies in January 2027 at U of T or another post-secondary institution are not eligible for the Pearson International Scholarship.",
+        "High schools can only nominate one student per year."
+      ],
+      "sourceUrl": "https://future.utoronto.ca/pearson-scholarships",
+      "quote": "an international student (i.e. a non-Canadian requiring a study permit);\nenrolled in your final year of senior secondary school in 2026/2027 or have graduated no earlier than June 2026; and\nbeginning your studies at the University of Toronto in September 2027.\nStudents who are already attending post-secondary studies or students who are starting their post-secondary studies in January 2027 at U of T or another post-secondary institution are not eligible for the Pearson International Scholarship."
+    },
+    {
+      "field": "eligibility.other",
+      "value": [
+        "High schools can only nominate one student per year."
+      ],
+      "sourceUrl": "https://future.utoronto.ca/pearson-scholarships",
+      "quote": "High schools can only nominate one student per year."
+    },
+    {
+      "field": "fundedLevels",
+      "value": [
+        "bachelor"
+      ],
+      "sourceUrl": "https://future.utoronto.ca/pearson-scholarships",
+      "quote": "The Pearson International Student Scholarships cover tuition, books, incidental fees and full residence support for four years. The scholarship is tenable only at the University of Toronto for first-entry, undergraduate programs. Each year approximately 37 students will be named Pearson Scholars."
+    },
+    {
+      "field": "funding.otherBenefits",
+      "value": [
+        "tuition",
+        "books",
+        "incidental fees",
+        "full residence support for four years"
+      ],
+      "sourceUrl": "https://future.utoronto.ca/pearson-scholarships",
+      "quote": "The Pearson International Student Scholarships cover tuition, books, incidental fees and full residence support for four years. The scholarship is tenable only at the University of Toronto for first-entry, undergraduate programs. Each year approximately 37 students will be named Pearson Scholars."
+    },
+    {
+      "field": "guide.timeline",
+      "value": [
+        "School nomination deadline: October 9, 2026",
+        "Student OUAC admission application deadline: October 16, 2026",
+        "Student scholarship application deadline and documentation submission deadline: November 6, 2026"
+      ],
+      "sourceUrl": "https://future.utoronto.ca/pearson-scholarships",
+      "quote": "School nomination deadline: October 9, 2026\nStudent OUAC admission application deadline: October 16, 2026\nStudent scholarship application deadline and documentation submission deadline: November 6, 2026"
+    },
+    {
+      "field": "cycles[0].label",
+      "value": "2027",
       "sourceUrl": "https://future.utoronto.ca/pearson-scholarships",
       "quote": "beginning your studies at the University of Toronto in September 2027."
     },
     {
-      "field": "guide.timeline",
-      "value": "October 9, 2026: School nomination deadline",
+      "field": "cycles[0].dates.opens",
+      "value": "2026-07-06",
       "sourceUrl": "https://future.utoronto.ca/pearson-scholarships",
-      "quote": "School nomination deadline: October 9, 2026"
+      "quote": "Schools that have previously participated will receive access to the nomination form beginning July 6, 2026. The deadline to nominate a student is October 9, 2026."
     },
     {
-      "field": "guide.timeline",
-      "value": "October 16, 2026: U of T admission application deadline",
+      "field": "cycles[0].dates.deadline",
+      "value": "2026-11-06",
       "sourceUrl": "https://future.utoronto.ca/pearson-scholarships",
-      "quote": "Student OUAC admission application deadline: October 16, 2026"
+      "quote": "The deadline to complete the Pearson International Scholarship application and submit all required documentation is November 6, 2026."
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "guide.timeline",
-        "problem": "The draft includes a 'July 6, 2026: Nomination form access begins' entry which is not supported by the provided page excerpt."
+        "field": "cycles[0].dates.opens",
+        "problem": "The field is null in the draft but the source provides a date."
+      },
+      {
+        "field": "cycles[0].status",
+        "problem": "The status is null but the deadline has passed."
       }
     ],
     "fixes": {
-      "guide.timeline": [
-        "October 9, 2026: School nomination deadline",
-        "October 16, 2026: U of T admission application deadline",
-        "November 6, 2026: Scholarship application deadline"
-      ]
+      "cycles[0].dates.opens": "2026-07-06"
     },
     "passedFields": [
       "fundedLevels",
-      "applicantStages",
-      "fields",
-      "eligibility.nationalities",
       "eligibility.other",
-      "funding.type",
       "funding.otherBenefits",
+      "guide.timeline",
       "details",
       "cycles[0].dates.deadline",
-      "cycles[0].dates.studyStart",
       "cycles[0].label",
-      "guide.timeline"
+      "cycles[0].dates.opens"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:8",
-    "warning": "same-provider-key"
+    "warning": null,
+    "independent": true
   },
   "usage": {
-    "turns": 2,
+    "turns": 1,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 5668,
-    "outputTokens": 2227
+    "inputTokens": 3430,
+    "outputTokens": 137
   }
 }
