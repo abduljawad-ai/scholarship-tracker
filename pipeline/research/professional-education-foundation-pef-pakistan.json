@@ -1,7 +1,7 @@
 {
   "programId": "professional-education-foundation-pef-pakistan",
   "seedId": "pef-financial-assistance",
-  "researchedAt": "2026-12-26T22:18:15.239Z",
+  "researchedAt": "2027-01-01T22:17:56.718Z",
   "notes": "Direct read of the official page.",
   "sources": [
     {
@@ -111,28 +111,20 @@
     "ok": false,
     "problems": [
       {
-        "field": "applicantStages",
-        "problem": "The applicant must have completed intermediate to apply for professional degrees, so the applicant stage should be intermediate, but the draft does not specify the funded level (e.g., bachelor)."
-      },
-      {
-        "field": "cycles[0]",
-        "problem": "The cycle information is empty, but the page indicates an ongoing program with active scholarship processes."
+        "field": "cycles",
+        "problem": "The cycle information is missing, including the application status and deadline, which are not provided in the source."
       }
     ],
-    "fixes": {
-      "applicantStages": [
-        "intermediate"
-      ]
-    },
+    "fixes": {},
     "passedFields": [
+      "applicantStages",
       "eligibility.minMarks",
       "eligibility.other",
       "funding.type",
-      "guide.steps",
-      "applicantStages"
+      "guide.steps"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:1",
     "warning": null,
     "independent": true
   },
@@ -141,6 +133,6 @@
     "fetches": 1,
     "searches": 0,
     "inputTokens": 2724,
-    "outputTokens": 162
+    "outputTokens": 75
   }
 }
