@@ -1,7 +1,7 @@
 {
   "programId": "ihsan-trust-pakistan",
   "seedId": "ihsan-trust-student-financial-assistance",
-  "researchedAt": "2026-12-24T22:18:11.071Z",
+  "researchedAt": "2027-01-01T22:17:56.718Z",
   "notes": "Direct read of the official page.",
   "sources": [
     {
@@ -34,23 +34,14 @@
     "ok": false,
     "problems": [
       {
-        "field": "cycles[0].status",
-        "problem": "The status is null, but the program is active and ongoing."
-      },
-      {
-        "field": "funding.type",
-        "problem": "The funding type is unknown, but the excerpt explicitly identifies it as an interest-free educational loan."
+        "field": "cycles[0]",
+        "problem": "The cycle object is empty and contains null values for required fields like status and apply URL, which are not provided in the source."
       }
     ],
-    "fixes": {
-      "cycles[0].status": "open",
-      "funding.type": "loan"
-    },
+    "fixes": {},
     "passedFields": [
       "eligibility.other",
-      "funding.otherBenefits",
-      "cycles[0].status",
-      "funding.type"
+      "funding.otherBenefits"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:2",
@@ -62,6 +53,6 @@
     "fetches": 1,
     "searches": 0,
     "inputTokens": 1706,
-    "outputTokens": 129
+    "outputTokens": 82
   }
 }
