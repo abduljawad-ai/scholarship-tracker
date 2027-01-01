@@ -1,78 +1,117 @@
 {
   "programId": "irish-research-council-research-ireland",
   "seedId": "government-of-ireland-postgraduate-scholarship",
-  "researchedAt": "2026-12-02T21:13:36.405Z",
-  "notes": "The Government of Ireland Postgraduate Scholarship Programme is a national initiative for Master's and PhD research. It is open to international students, including those from Pakistan. The program is highly competitive and provides a stipend, fee contribution, and research expenses. The 2025 call is closed.",
+  "researchedAt": "2027-01-01T22:17:56.718Z",
+  "notes": "Direct read of the official page.",
   "sources": [
     {
       "url": "https://research.ie/funding/goipg/",
-      "title": null,
+      "title": "Government of Ireland Postgraduate Scholarship Programme | Funding | Irish Research Council",
       "parentUrl": null,
       "class": "official-provider"
     }
   ],
   "support": [
     {
-      "field": "cycles[0].apply.url",
-      "value": "https://research.ie/funding/goipg/",
+      "field": "details",
+      "value": [
+        {
+          "type": "paragraph",
+          "heading": "Program Overview",
+          "text": "The Government of Ireland Postgraduate Scholarship Programme is an established national initiative, funded by the Department of Further and Higher Education, Research, Innovation and Science, and managed by the Council. A new national research agency, Taighde Éireann/Research Ireland, has been established by the government. The agency will amalgamate the work of the Irish Research Council and Science Foundation Ireland. The full operation of Taighde Éireann will be enabled over the coming period."
+        },
+        {
+          "type": "bullets",
+          "heading": "Features",
+          "items": [
+            "individual, prestigious awards for excellent research in the name of the applicant;",
+            "an objective selection process using international, independent expert peer review;",
+            "funding across all disciplines, from archaeology to zoology; and",
+            "awards for bottom-up, non-directed research, with the exception of those funded by our strategic funding partners."
+          ]
+        }
+      ],
       "sourceUrl": "https://research.ie/funding/goipg/",
-      "quote": "All participants must create and submit their forms via the online system."
+      "quote": "The Government of Ireland Postgraduate Scholarship Programme is an established national initiative, funded by the Department of Further and Higher Education, Research, Innovation and Science, and managed by the Council. A new national research agency, Taighde Éireann/Research Ireland, has been established by the government. The agency will amalgamate the work of the Irish Research Council and Science Foundation Ireland. The full operation of Taighde Éireann will be enabled over the coming period.\nThe Government of Ireland Postgraduate Scholarship Programme is unique in the Irish research landscape and complements other channels for funded postgraduate education in the Irish ecosystem. Among its features are:\nindividual, prestigious awards for excellent research in the name of the applicant;\nan objective selection process using international, independent expert peer review;\nfunding across all disciplines, from archaeology to zoology; and\nawards for bottom-up, non-directed research, with the exception of those funded by our strategic funding partners."
+    },
+    {
+      "field": "eligibility.other",
+      "value": [
+        "The Government of Ireland Postgraduate Scholarship Programme is highly competitive, with an average success rate of 18% over the past five years."
+      ],
+      "sourceUrl": "https://research.ie/funding/goipg/",
+      "quote": "The Government of Ireland Postgraduate Scholarship Programme is highly competitive, with an average success rate of 18% over the past five years. Successful awardees under the programme are recognised as demonstrating world-class potential as future research leaders."
+    },
+    {
+      "field": "funding.otherBenefits",
+      "value": [
+        "a stipend of €22,000 per annum;",
+        "a contribution to fees, including non-EU fees, up to a maximum of €5,750 per annum; and",
+        "eligible direct research expenses of €3,250 per annum."
+      ],
+      "sourceUrl": "https://research.ie/funding/goipg/",
+      "quote": "a stipend of €22,000 per annum;\na contribution to fees, including non-EU fees, up to a maximum of €5,750 per annum; and\neligible direct research expenses of €3,250 per annum."
+    },
+    {
+      "field": "cycles[0].label",
+      "value": "2025",
+      "sourceUrl": "https://research.ie/funding/goipg/",
+      "quote": "2025 Call Document"
+    },
+    {
+      "field": "cycles[0].dates.opens",
+      "value": "2024-08-29",
+      "sourceUrl": "https://research.ie/funding/goipg/",
+      "quote": "Call open\n29 August 2024"
+    },
+    {
+      "field": "cycles[0].dates.deadline",
+      "value": "2024-10-10",
+      "sourceUrl": "https://research.ie/funding/goipg/",
+      "quote": "Applicant deadline\n16:00 (Irish time) 10 October 2024"
+    },
+    {
+      "field": "cycles[0].dates.studyStart",
+      "value": "2025-09-01",
+      "sourceUrl": "https://research.ie/funding/goipg/",
+      "quote": "Award start date\n1 September 2025"
     }
   ],
   "verifier": {
     "ok": false,
     "problems": [
       {
-        "field": "applicantStages",
-        "problem": "The draft lists 'bachelor' and 'master' as applicant stages, but the program is for postgraduate study (master/PhD). Applicants for a master's degree must hold a bachelor's, and applicants for a PhD must hold a master's or equivalent. The draft incorrectly includes the funded levels as applicant stages."
+        "field": "cycles[0].status",
+        "problem": "The status is marked as closed, but the page indicates the call is for 2025 and the deadline has passed, which is correct, however, the draft lacks the apply URL which is available on the page."
       },
       {
-        "field": "cycles[0].dates.deadline",
-        "problem": "The deadline is missing from the draft despite being provided in the source text."
-      },
-      {
-        "field": "cycles[0].dates.resultsDate",
-        "problem": "The results date is missing from the draft despite being provided in the source text."
-      },
-      {
-        "field": "cycles[0].dates.studyStart",
-        "problem": "The study start date is missing from the draft despite being provided in the source text."
+        "field": "cycles[0].apply.url",
+        "problem": "The apply URL is null, but the page provides an 'Apply here' link."
       }
     ],
     "fixes": {
-      "applicantStages": [
-        "bachelor",
-        "master"
-      ],
-      "cycles[0].dates.deadline": "2024-10-10",
-      "cycles[0].dates.resultsDate": "2025-04-30",
-      "cycles[0].dates.studyStart": "2025-09-01"
+      "cycles[0].apply.url": "https://research.ie/funding/goipg/"
     },
     "passedFields": [
-      "fundedLevels",
-      "fields",
-      "eligibility.nationalities",
       "eligibility.other",
-      "funding.type",
-      "funding.currency",
       "funding.otherBenefits",
       "details",
-      "cycles[0].apply.url",
-      "cycles[0].label",
-      "applicantStages",
+      "cycles[0].dates.opens",
       "cycles[0].dates.deadline",
-      "cycles[0].dates.resultsDate",
-      "cycles[0].dates.studyStart"
+      "cycles[0].dates.studyStart",
+      "cycles[0].label",
+      "cycles[0].apply.url"
     ],
     "provider": "gemini",
     "keyLabel": "gemini:1",
-    "warning": "same-provider-key"
+    "warning": null,
+    "independent": true
   },
   "usage": {
-    "turns": 2,
+    "turns": 1,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 5310,
-    "outputTokens": 2165
+    "inputTokens": 3257,
+    "outputTokens": 164
   }
 }

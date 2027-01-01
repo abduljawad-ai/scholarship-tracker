@@ -835,7 +835,7 @@
         "2026-12-30": 41,
         "2026-12-31": 57,
         "2027-01-01": 54,
-        "2027-01-02": 39
+        "2027-01-02": 40
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -870,7 +870,7 @@
         "2026-12-30": 115320,
         "2026-12-31": 165963,
         "2027-01-01": 161108,
-        "2027-01-02": 137459
+        "2027-01-02": 140880
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -1026,7 +1026,7 @@
             "2026-12-30": 9,
             "2026-12-31": 21,
             "2027-01-01": 18,
-            "2027-01-02": 13
+            "2027-01-02": 14
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -1061,7 +1061,7 @@
             "2026-12-30": 31141,
             "2026-12-31": 60076,
             "2027-01-01": 57005,
-            "2027-01-02": 50402
+            "2027-01-02": 53823
           },
           "cooldownUntil": "2026-12-19T22:29:00.020Z",
           "lastError": "lease failed",
@@ -9279,7 +9279,7 @@
     "state-secretariat-for-education-research-and-innovation-seri": {
       "seedId": "swiss-government-excellence-scholarships",
       "programId": "state-secretariat-for-education-research-and-innovation-seri",
-      "status": "published",
+      "status": "researching",
       "verification": "partial",
       "passedFields": [
         "eligibility.ageMax",
@@ -9293,7 +9293,7 @@
         "cycles[0].dates.opens",
         "cycles[0].label"
       ],
-      "attempts": 7,
+      "attempts": 8,
       "notes": "Direct read of the official page.",
       "sources": [
         "https://www.sbfi.admin.ch/en/swiss-government-excellence-scholarships"
@@ -9309,7 +9309,7 @@
       "inputTokens": 45310,
       "outputTokens": 14584,
       "lastError": null,
-      "updatedAt": "2026-12-24T22:18:11.071Z"
+      "updatedAt": "2027-01-01T22:17:56.718Z"
     },
     "national-university-of-sciences-and-technology-nust-islamaba": {
       "seedId": "nust-need-based-financial-aid",
@@ -9904,38 +9904,32 @@
     "irish-research-council-research-ireland": {
       "seedId": "government-of-ireland-postgraduate-scholarship",
       "programId": "irish-research-council-research-ireland",
-      "status": "researching",
+      "status": "published",
       "verification": "partial",
       "passedFields": [
-        "fundedLevels",
-        "fields",
-        "eligibility.nationalities",
         "eligibility.other",
-        "funding.type",
-        "funding.currency",
         "funding.otherBenefits",
         "details",
-        "cycles[0].apply.url",
-        "cycles[0].label",
-        "applicantStages",
+        "cycles[0].dates.opens",
         "cycles[0].dates.deadline",
-        "cycles[0].dates.resultsDate",
-        "cycles[0].dates.studyStart"
+        "cycles[0].dates.studyStart",
+        "cycles[0].label",
+        "cycles[0].apply.url"
       ],
       "attempts": 7,
-      "notes": "The Government of Ireland Postgraduate Scholarship Programme is a national initiative for Master's and PhD research. It is open to international students, including those from Pakistan. The program is highly competitive and provides a stipend, fee contribution, and research expenses. The 2025 call is closed.",
+      "notes": "Direct read of the official page.",
       "sources": [
         "https://research.ie/funding/goipg/"
       ],
       "sourceHashes": {
         "https://research.ie/funding/goipg/": "50945282565442fb2d0dd20d9bfacc34920563008b3a77e5fde4f5930f60cf53"
       },
-      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
-      "turns": 9,
-      "fetches": 5,
+      "lastResearchedAt": "2027-01-01T22:17:56.718Z",
+      "turns": 10,
+      "fetches": 6,
       "searches": 0,
-      "inputTokens": 19878,
-      "outputTokens": 7610,
+      "inputTokens": 23135,
+      "outputTokens": 7774,
       "lastError": null,
       "updatedAt": "2027-01-01T22:17:56.718Z"
     },
