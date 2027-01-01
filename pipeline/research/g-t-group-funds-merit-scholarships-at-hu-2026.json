@@ -1,8 +1,8 @@
 {
   "programId": "g-t-group-funds-merit-scholarships-at-hu-2026",
   "seedId": "program:g-t-group-funds-merit-scholarships-at-hu-2026",
-  "researchedAt": "2026-12-31T22:17:57.231Z",
-  "notes": "The G&T Group Merit Scholarship at Habib University is an endowed scholarship established by the Diwan and Bilwani families to support high-achieving students. The scholarship was announced in 2021 to provide financial assistance to students demonstrating academic excellence, reflecting the university's commitment to community-owned, inclusive higher education.",
+  "researchedAt": "2027-01-01T22:17:56.718Z",
+  "notes": "The G&T Group Merit Scholarship at Habib University was established in 2021 through a memorandum of understanding between the G&T group of companies and Habib University to support high-achieving students. The scholarship is intended for students who demonstrate high academic performance and is part of the university's community-owned institutional model.",
   "sources": [
     {
       "url": "https://habib.edu.pk/HU-news/gt-group-dedicates-scholarship-for-high-merit-students/",
@@ -19,6 +19,12 @@
       "quote": "the Diwan and Bilwani families, who operate G&T group of companies, dedicated a scholarship for students who demonstrate high academic performance."
     },
     {
+      "field": "cycles[0].apply.url",
+      "value": "https://habib.edu.pk/admissions/",
+      "sourceUrl": "https://habib.edu.pk/HU-news/gt-group-dedicates-scholarship-for-high-merit-students/",
+      "quote": "Apply for Admissions"
+    },
+    {
       "field": "funding.type",
       "value": "fully-funded",
       "sourceUrl": "https://habib.edu.pk/HU-news/gt-group-dedicates-scholarship-for-high-merit-students/",
@@ -30,26 +36,27 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The scholarship is for students entering Habib University (bachelor level), so the applicant stage should be 'intermediate', not 'bachelor' if they are incoming students, or 'bachelor' if they are already enrolled. The draft lists 'intermediate' which is correct for incoming students, but the field is currently set to 'intermediate'. However, the draft does not specify if this is for incoming or current students. Given the context of 'admissions', 'intermediate' is appropriate."
+        "problem": "The scholarship is for students entering Habib University (bachelor level), so the applicant stage should be 'intermediate' (students who have completed or are completing their higher secondary education) to be eligible for a bachelor program. However, the draft does not specify if this is for incoming students or current students. Given the context of 'merit scholarship' for university, 'intermediate' is the correct applicant stage for incoming students."
       },
       {
         "field": "funding.type",
-        "problem": "The excerpt mentions an 'endowed scholarship', which implies a specific funding type rather than 'unknown'."
+        "problem": "The source text mentions an 'endowed scholarship', which implies financial support, but the draft lists the type as 'unknown'."
       }
     ],
     "fixes": {
-      "funding.type": "endowed"
+      "funding.type": "scholarship"
     },
     "passedFields": [
       "fundedLevels",
       "eligibility.nationalities",
       "eligibility.other",
       "details",
+      "cycles[0].apply.url",
       "cycles[0].label",
       "funding.type"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
+    "keyLabel": "gemini:1",
     "warning": "same-provider-key",
     "independent": false
   },
@@ -57,7 +64,7 @@
     "turns": 3,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 7499,
-    "outputTokens": 1686
+    "inputTokens": 7631,
+    "outputTokens": 1870
   }
 }
