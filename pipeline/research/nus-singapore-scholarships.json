@@ -1,8 +1,8 @@
 {
   "programId": "nus-singapore-scholarships",
   "seedId": "nus-singapore-scholarships",
-  "researchedAt": "2026-12-31T22:17:57.231Z",
-  "notes": "The Science & Technology Undergraduate Scholarship is offered by the National University of Singapore (NUS) to international students and Singapore Permanent Residents. It is a merit-based scholarship for undergraduate study in science and technology fields.",
+  "researchedAt": "2027-01-01T22:17:56.718Z",
+  "notes": "The official NUS scholarships page lists the Science & Technology Undergraduate Scholarship but provides no specific details on eligibility, funding, application dates, or process.",
   "sources": [
     {
       "url": "https://nus.edu.sg/oam/scholarships",
@@ -16,41 +16,25 @@
     "ok": false,
     "problems": [
       {
-        "field": "applicantStages",
-        "problem": "The applicant stage for a bachelor's scholarship is typically 'matric', not 'intermediate' (which refers to 11th-12th grade/higher secondary)."
-      },
-      {
-        "field": "eligibility.nationalities",
-        "problem": "The draft lists 'International' as a nationality, but the source specifies 'Singapore Permanent Residents' and 'International students' as distinct categories."
-      },
-      {
-        "field": "details",
-        "problem": "The description text is not explicitly supported by the provided source excerpt."
+        "field": "cycles[0].status",
+        "problem": "The status cannot be determined as upcoming or closed because the deadline is missing from the source."
       }
     ],
-    "fixes": {
-      "eligibility.nationalities": [
-        "Singapore Permanent Resident",
-        "International"
-      ]
-    },
+    "fixes": {},
     "passedFields": [
       "fundedLevels",
-      "fields",
-      "eligibility.other",
-      "cycles[0].label",
-      "eligibility.nationalities"
+      "cycles[0].label"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:8",
-    "warning": "same-provider-key",
-    "independent": false
+    "keyLabel": "gemini:2",
+    "warning": null,
+    "independent": true
   },
   "usage": {
     "turns": 2,
     "fetches": 1,
     "searches": 0,
-    "inputTokens": 4050,
-    "outputTokens": 857
+    "inputTokens": 3897,
+    "outputTokens": 792
   }
 }
