@@ -1,28 +1,71 @@
 {
   "programId": "usefp-hubert-humphrey-fellowship",
   "seedId": "usefp-hubert-humphrey-fellowship",
-  "researchedAt": "2026-12-02T21:13:36.405Z",
-  "notes": "The Hubert H. Humphrey Fellowship is a non-degree program for mid-career professionals from Pakistan. It provides academic coursework and professional development in the U.S. for 10-12 months. The program is fully funded. I have gathered all necessary details from the official USEFP page.",
+  "researchedAt": "2027-01-01T22:17:56.718Z",
+  "notes": "Direct read of the official page.",
   "sources": [
     {
       "url": "https://www.usefp.org/scholarships/humphrey.cfm",
-      "title": null,
+      "title": "USEFP - Humphrey",
       "parentUrl": null,
+      "class": "official-provider"
+    },
+    {
+      "url": "https://www.usefp.org/",
+      "title": "USEFP",
+      "parentUrl": "https://www.usefp.org/scholarships/humphrey.cfm",
       "class": "official-provider"
     }
   ],
   "support": [
     {
-      "field": "eligibility.other",
-      "value": "8-18 years of progressively responsible professional/work experience",
+      "field": "title",
+      "value": "Hubert H. Humphrey Fellowship",
       "sourceUrl": "https://www.usefp.org/scholarships/humphrey.cfm",
-      "quote": "They must be Pakistani citizens with 8-18 years of progressively responsible professional/work experience"
+      "quote": "Hubert H. humphrey fellowship"
     },
     {
-      "field": "funding.otherBenefits",
-      "value": "Tuition, airfare, textbooks, a living stipend, and health insurance.",
+      "field": "eligibility.nationalities",
+      "value": [
+        "PK"
+      ],
       "sourceUrl": "https://www.usefp.org/scholarships/humphrey.cfm",
-      "quote": "The grant funds tuition, airfare, textbooks, a living stipend, and health insurance."
+      "quote": "Successful applicants must be committed to serving Pakistan. They must be Pakistani citizens with 8-18 years of progressively responsible professional/work experience, coupled with 16 years of education (4 year Bachelor's or 2 year Bachelor's and a Master's degree) and a guarantee of re-employment upon return to Pakistan. Applicants must possess a high level of fluency in spoken and written English. Successful candidates should be poised to assume leadership positions in their field."
+    },
+    {
+      "field": "applicantStages",
+      "value": [
+        "bachelor",
+        "master"
+      ],
+      "sourceUrl": "https://www.usefp.org/scholarships/humphrey.cfm",
+      "quote": "Successful applicants must be committed to serving Pakistan. They must be Pakistani citizens with 8-18 years of progressively responsible professional/work experience, coupled with 16 years of education (4 year Bachelor's or 2 year Bachelor's and a Master's degree) and a guarantee of re-employment upon return to Pakistan. Applicants must possess a high level of fluency in spoken and written English. Successful candidates should be poised to assume leadership positions in their field."
+    },
+    {
+      "field": "eligibility.other",
+      "value": [
+        "Successful applicants must be committed to serving Pakistan.",
+        "They must be Pakistani citizens with 8-18 years of progressively responsible professional/work experience, coupled with 16 years of education (4 year Bachelor's or 2 year Bachelor's and a Master's degree) and a guarantee of re-employment upon return to Pakistan.",
+        "Applicants must possess a high level of fluency in spoken and written English.",
+        "Successful candidates should be poised to assume leadership positions in their field.",
+        "Applications will not be accepted from university teachers or researchers with no management experience or similar responsibilities, those who attended graduate school in the U.S. in the last seven years or who have had long-term U.S. experience within the last five years.",
+        "Also ineligible are persons with a dual U.S./Pakistan nationality or who have a spouse, parent or child over the age of 18 who is a U.S. citizen or permanent resident.",
+        "Employees of the Fulbright organization or the U.S. Department of State are also ineligible."
+      ],
+      "sourceUrl": "https://www.usefp.org/scholarships/humphrey.cfm",
+      "quote": "Successful applicants must be committed to serving Pakistan."
+    },
+    {
+      "field": "cycles[0].dates.deadline",
+      "value": "2026-05-20",
+      "sourceUrl": "https://www.usefp.org/scholarships/humphrey.cfm",
+      "quote": "Deadline\nMay 20, 2026"
+    },
+    {
+      "field": "cycles[0].status",
+      "value": "closed",
+      "sourceUrl": "https://www.usefp.org/scholarships/humphrey.cfm",
+      "quote": "Current Status\nClosed"
     }
   ],
   "verifier": {
@@ -30,38 +73,33 @@
     "problems": [
       {
         "field": "applicantStages",
-        "problem": "The draft lists 'master' as the applicant stage, but the program is for mid-career professionals, not specifically for those currently pursuing or holding a master's degree as a prerequisite stage."
+        "problem": "The program is for mid-career professionals, not students at the bachelor or master level."
       },
       {
-        "field": "cycles[0].dates.deadline",
-        "problem": "The draft lists the deadline as null, but the page excerpt explicitly states the deadline is May 20, 2026."
+        "field": "eligibility.minDegree",
+        "problem": "The program requires 16 years of education (Bachelor's or Master's), but the field is set to bachelor which is misleading for a mid-career fellowship."
       }
     ],
     "fixes": {
       "applicantStages": [],
-      "cycles[0].dates.deadline": "2026-05-20"
+      "eligibility.minDegree": "master"
     },
     "passedFields": [
-      "fields",
-      "eligibility.minDegree",
-      "eligibility.englishTest",
       "eligibility.nationalities",
       "eligibility.other",
-      "funding.type",
-      "funding.otherBenefits",
-      "details",
-      "cycles[0].label",
-      "cycles[0].dates.deadline"
+      "cycles[0].dates.deadline",
+      "eligibility.minDegree"
     ],
     "provider": "gemini",
-    "keyLabel": "gemini:2",
-    "warning": "same-provider-key"
+    "keyLabel": "gemini:1",
+    "warning": null,
+    "independent": true
   },
   "usage": {
-    "turns": 2,
-    "fetches": 1,
+    "turns": 1,
+    "fetches": 2,
     "searches": 0,
-    "inputTokens": 5601,
-    "outputTokens": 2316
+    "inputTokens": 3925,
+    "outputTokens": 145
   }
 }

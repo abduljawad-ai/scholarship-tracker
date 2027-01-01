@@ -833,7 +833,7 @@
         "2026-12-30": 41,
         "2026-12-31": 57,
         "2027-01-01": 54,
-        "2027-01-02": 18
+        "2027-01-02": 19
       },
       "tokensByDay": {
         "2026-12-01": 551015,
@@ -868,7 +868,7 @@
         "2026-12-30": 115320,
         "2026-12-31": 165963,
         "2027-01-01": 161108,
-        "2027-01-02": 60084
+        "2027-01-02": 64154
       },
       "cooldownUntil": null,
       "lastError": "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.",
@@ -1024,7 +1024,7 @@
             "2026-12-30": 9,
             "2026-12-31": 21,
             "2027-01-01": 18,
-            "2027-01-02": 6
+            "2027-01-02": 7
           },
           "tokensByDay": {
             "2026-12-01": 183827,
@@ -1059,7 +1059,7 @@
             "2026-12-30": 31141,
             "2026-12-31": 60076,
             "2027-01-01": 57005,
-            "2027-01-02": 21370
+            "2027-01-02": 25440
           },
           "cooldownUntil": "2026-12-19T22:29:00.020Z",
           "lastError": "lease failed",
@@ -10476,33 +10476,29 @@
       "status": "published",
       "verification": "partial",
       "passedFields": [
-        "fields",
-        "eligibility.minDegree",
-        "eligibility.englishTest",
         "eligibility.nationalities",
         "eligibility.other",
-        "funding.type",
-        "funding.otherBenefits",
-        "details",
-        "cycles[0].label",
-        "cycles[0].dates.deadline"
+        "cycles[0].dates.deadline",
+        "eligibility.minDegree"
       ],
-      "attempts": 2,
-      "notes": "The Hubert H. Humphrey Fellowship is a non-degree program for mid-career professionals from Pakistan. It provides academic coursework and professional development in the U.S. for 10-12 months. The program is fully funded. I have gathered all necessary details from the official USEFP page.",
+      "attempts": 3,
+      "notes": "Direct read of the official page.",
       "sources": [
-        "https://www.usefp.org/scholarships/humphrey.cfm"
+        "https://www.usefp.org/scholarships/humphrey.cfm",
+        "https://www.usefp.org/"
       ],
       "sourceHashes": {
-        "https://www.usefp.org/scholarships/humphrey.cfm": "29e76046bbea1d21790814ab7ea1cbd829f9989b4aa30edc40e9a74fee9ea5f6"
+        "https://www.usefp.org/scholarships/humphrey.cfm": "12bdf0fbfe9f50cca848b5f1671f3dc71ce76e3d62251bc5c5ccbcf8b1bc8628",
+        "https://www.usefp.org/": "a4553c6716abe877df585567476c7daa56c27e82d62dbfa79ea909aa63455920"
       },
-      "lastResearchedAt": "2026-12-02T21:13:36.405Z",
-      "turns": 4,
-      "fetches": 2,
+      "lastResearchedAt": "2027-01-01T22:17:56.718Z",
+      "turns": 5,
+      "fetches": 4,
       "searches": 0,
-      "inputTokens": 10037,
-      "outputTokens": 4318,
+      "inputTokens": 13962,
+      "outputTokens": 4463,
       "lastError": null,
-      "updatedAt": "2026-12-02T21:13:36.405Z"
+      "updatedAt": "2027-01-01T22:17:56.718Z"
     },
     "usefp-fulbright-scholar-program": {
       "seedId": "usefp-fulbright-scholar-program",
